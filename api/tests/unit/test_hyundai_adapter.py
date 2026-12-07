@@ -16,7 +16,8 @@ from evfinder.clock import FixedClock
 from evfinder.core.observability import DriftTracker
 from evfinder.normalize.geo import GeoResolver
 from evfinder.normalize.pipeline import normalize_inventory
-from tests.conftest import json_upstream_response
+from evfinder.upstream.types import UpstreamPayloadError
+from tests.conftest import RecordingTransport, json_upstream_response
 
 CLOSED_SECTION_ORDER = [
     "Pricing",
@@ -348,5 +349,215 @@ def test_detail_ref_is_deterministic_and_rejects_search_derived_fields(catalog: 
     kia = catalog.make("kia")
     assert kia is not None
     assert decode_detail_ref(ref_a, make=kia) is None
-    assert decode_detail_ref("not!!valid", make=hyundai) is None
     assert decode_detail_ref(None, make=hyundai) is None
+    assert decode_detail_ref("not-valid-base64!!!", make=hyundai) is None
+    non_dict = base64.urlsafe_b64encode(b"[1,2,3]").decode().rstrip("=")
+    assert decode_detail_ref(non_dict, make=hyundai) is None
+    bad_year = base64.urlsafe_b64encode(json.dumps({"m": "ioniq-5", "y": 1900}).encode()).decode()
+    assert decode_detail_ref(bad_year.rstrip("="), make=hyundai) is None
+    bad_code = base64.urlsafe_b64encode(
+        json.dumps({"m": "ioniq-5", "y": 2026, "d": 123}).encode()
+    ).decode()
+    assert decode_detail_ref(bad_code.rstrip("="), make=hyundai) is None
+    bad_zip = base64.urlsafe_b64encode(
+        json.dumps({"m": "ioniq-5", "y": 2026, "z": "not-a-zip"}).encode()
+    ).decode()
+    assert decode_detail_ref(bad_zip.rstrip("="), make=hyundai) is None
+
+
+async def test_hyundai_adapter_edge_branches_for_inventory_and_detail(
+    catalog: Catalog, fixed_clock
+) -> None:
+    make = catalog.make("hyundai")
+    assert make is not None
+    model = make.model("ioniq-5")
+    assert model is not None
+    adapter = HyundaiAdapter()
+    q = AdapterQuery(model=model, years=(2026,), zip="90210", radius_mi=25, geo=None)
+
+    # Empty responses list -> empty ParsedInventory.
+    empty_parsed = adapter.parse([], q)
+    assert empty_parsed.vehicles == ()
+    assert empty_parsed.total_reported == 0
+
+    # Malformed page 1 raises UpstreamPayloadError; malformed page 2 is skipped safely.
+    with pytest.raises(UpstreamPayloadError):
+        adapter.next_requests(json_upstream_response(["not-dict"]), q, max_pages=5)
+    with pytest.raises(UpstreamPayloadError):
+        adapter.next_requests(json_upstream_response({"data": "bad"}), q, max_pages=5)
+    with pytest.raises(UpstreamPayloadError):
+        adapter.parse([json_upstream_response({"data": "bad"})], q)
+
+    # Exercise image URL normalization, list/string swatches, malformed vehicle entries,
+    # alternate price fields, and non-list/malformed page 2.
+    page1 = json_upstream_response(
+        {
+            "data": {
+                "total": 2,
+                "totalPages": 2,
+                "items": [
+                    "not-a-dict",
+                    {"vin": "BAD"},
+                    {"vin": "7YAKN4DA0TY064690"},
+                    {
+                        "vin": "7YAKN4DA0TY064699",
+                        "modelYear": "2026",
+                        "trim": "LIMITED",
+                        "msrp": "bad",
+                        "price": "52000",
+                        "dealerInternetPrice": 0,
+                        "exteriorColor": "CYBER GRAY",
+                        "interiorColor": "DARK GREEN",
+                        "drivetrain": "4WD",
+                        "inventoryStatusCode": "",
+                        "plannedDeliveryDate": "not-a-date",
+                        "distanceFromOrigin": "NaN",
+                        "dealerName": "PACIFIC HYUNDAI",
+                        "dealerCode": "CA900",
+                        "dealerAddress": "1 Ocean Ave",
+                        "dealerCity": "Santa Monica",
+                        "dealerState": "CA",
+                        "dealerZip": "90401",
+                        "dealerPhone": "3105551212",
+                        "dealerUrl": "https://pacific.example.com",
+                        "exteriorImage": "//s7d1.scene7.com/is/image/hyundai/ioniq5",
+                        "bsiExteriorImage": "http://example.com/insecure.png",
+                        "bsiSwatchImages": {"exterior": [123, "#112233"]},
+                    },
+                    {
+                        "vin": "7YAKN4DA0TY064698",
+                        "modelYear": 2026,
+                        "trimDesc": "SEL",
+                        "msrp": True,
+                        "dealerInternetPrice": 46500,
+                        "drivetrain": "Custom Drive",
+                        "inventoryStatusCode": "VA",
+                        "bsiExteriorImage": "https://s7d1.scene7.com/is/image/hyundai/v2-profile",
+                        "bsiSwatchImages": {"exterior": "#AABBCC"},
+                    },
+                ],
+            }
+        }
+    )
+    page2_malformed = json_upstream_response({"data": None})
+    page3_bad_items = json_upstream_response({"data": {"items": "not-a-list"}})
+    parsed = adapter.parse([page1, page2_malformed, page3_bad_items], q)
+    assert len(parsed.vehicles) == 2
+    by_vin = {v.vin: v for v in parsed.vehicles}
+    v99 = by_vin["7YAKN4DA0TY064699"]
+    assert v99.msrp is None
+    assert v99.media.primary is not None
+    assert v99.media.primary.url == "https://s7d1.scene7.com/is/image/hyundai/ioniq5"
+    assert v99.media.primary.profile_url is None
+    assert v99.exterior_swatch_hex == "#112233"
+    assert v99.availability_status == "UNKNOWN"
+    assert v99.drivetrain == "4WD"
+    v98 = by_vin["7YAKN4DA0TY064698"]
+    assert v98.msrp is None
+    assert v98.advertised_price == 46500.0
+    assert v98.exterior_swatch_hex == "#aabbcc"
+    assert v98.drivetrain == "UNKNOWN"
+    assert v98.dealer is None
+    assert v98.media.primary is not None
+    assert v98.media.primary.url == "https://s7d1.scene7.com/is/image/hyundai/v2-profile"
+
+    with pytest.raises(UpstreamPayloadError):
+        adapter.parse([json_upstream_response({"data": {"items": "bad"}})], q)
+
+    # Detail request returns None when ref is absent or lacks model/year.
+    assert adapter.build_detail_request("7YAKN4DA0TY064699", None) is None
+    assert (
+        await adapter.detail(
+            "7YAKN4DA0TY064699",
+            None,
+            transport=RecordingTransport(lambda _r, _t: page1),
+            clock=fixed_clock,
+        )
+        is None
+    )
+
+    # Detail parsing with packages (dict w/ price, dict w/o price, str), installed accessories,
+    # interior color code, mileage, cylinders, and non-dict entries.
+    rich_detail = {
+        "status": "SUCCESS",
+        "data": [
+            {
+                "vehicle": [
+                    {
+                        "vin": "7YAKN4DA0TY064699",
+                        "modelYear": 2026,
+                        "msrp": 55000,
+                        "cylinders": 0,
+                        "mileage": 15,
+                        "drivetrain": "AWD",
+                        "packages": [
+                            {"packageDesc": "VISION PACKAGE", "packagePrice": 1200},
+                            {"name": "TECH PACK"},
+                            "WINTER PACKAGE",
+                            123,
+                        ],
+                        "accessories": [
+                            "bad-entry",
+                            {"accessoryNm": "MUDGUARDS", "accessoryPrice": 130},
+                            {"accessoryDesc": "FIRST AID KIT"},
+                        ],
+                        "colors": [
+                            {
+                                "SAPExteriorColorCode": "C5G",
+                                "SAPInteriorColorCode": [{"SAPInteriorColorCode": "NNB"}],
+                            }
+                        ],
+                        "inventoryStatus": "DS",
+                        "exteriorImage": "//s7d1.scene7.com/is/image/hyundai/detail-main",
+                    }
+                ],
+                "dealer": [],
+            }
+        ],
+    }
+    parsed_rich = adapter.parse_detail(
+        "7YAKN4DA0TY064699",
+        json_upstream_response(rich_detail),
+        ref={"model_slug": "ioniq-5", "model_year": 2026},
+        model=model,
+    )
+    items_map = [(it.section, it.label, it.value) for it in parsed_rich.items]
+    assert ("Options & packages", "Package", "Vision Package: $1,200") in items_map
+    assert ("Options & packages", "Package", "Tech Pack") in items_map
+    assert ("Options & packages", "Package", "Winter Package") in items_map
+    assert ("Options & packages", "Accessory", "Mudguards: $130") in items_map
+    assert ("Options & packages", "Accessory", "First Aid Kit") in items_map
+    assert ("Order & production", "Interior Color Code", "NNB") in items_map
+    assert ("Logistics", "Mileage", "15 mi") in items_map
+
+    # String packages + non-dict detail payload error.
+    str_pkg_detail = {
+        "status": "SUCCESS",
+        "data": [
+            {
+                "vehicle": [
+                    {
+                        "vin": "7YAKN4DA0TY064699",
+                        "modelYear": 2026,
+                        "cylinders": 4,
+                        "packages": "CONVENIENCE PACKAGE",
+                        "WebDCSAccessories": ["skip", {"Part": "CARGO TRAY"}],
+                    }
+                ],
+                "dealer": [{}],
+            }
+        ],
+    }
+    parsed_str = adapter.parse_detail(
+        "7YAKN4DA0TY064699",
+        json_upstream_response(str_pkg_detail),
+        ref={"model_slug": "ioniq-5", "model_year": 2026},
+        model=model,
+    )
+    assert any(
+        it.label == "Packages" and it.value == "Convenience Package" for it in parsed_str.items
+    )
+    assert any(it.label == "Cylinders" and it.value == "4" for it in parsed_str.items)
+
+    with pytest.raises(UpstreamPayloadError):
+        adapter.parse_detail("7YAKN4DA0TY064699", json_upstream_response(["bad"]), ref=None)

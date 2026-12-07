@@ -433,6 +433,22 @@ describe('api/client & mappers', () => {
 		expect(await reportClientError('Boom', { nowMs: 12000, fetchImpl: fetchMock })).toBe(true);
 		expect(fetchMock).toHaveBeenCalledTimes(2);
 
+		// OPS-001: when opts.appVersion is omitted, VITE_APP_VERSION is used.
+		vi.stubEnv('VITE_APP_VERSION', 'v2.0.0-rc1');
+		try {
+			const verBodies: string[] = [];
+			const verFetch = vi.fn(async (_url: RequestInfo | URL, init?: RequestInit) => {
+				verBodies.push(String(init?.body ?? ''));
+				return jsonResponse({ status: 'OK' }, 202);
+			});
+			expect(
+				await reportClientError('Versioned err', { nowMs: 15000, fetchImpl: verFetch })
+			).toBe(true);
+			expect(JSON.parse(verBodies[0])).toMatchObject({ appVersion: 'v2.0.0-rc1' });
+		} finally {
+			vi.unstubAllEnvs();
+		}
+
 		const failFetch = vi.fn(async () => {
 			throw new Error('offline');
 		});

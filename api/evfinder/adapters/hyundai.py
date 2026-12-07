@@ -223,6 +223,7 @@ class HyundaiAdapter:
         supports_vin_only_detail=False,
         unreported_fields=("upstreamDaysOnLot",),
         allowed_transports=("server",),
+        image_hosts=("https://s7d1.scene7.com", "https://www.hyundaiusa.com"),
     )
 
     policy = TermsPolicy(

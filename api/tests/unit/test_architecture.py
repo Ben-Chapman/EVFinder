@@ -52,3 +52,23 @@ def test_no_unjustified_verify_false_in_codebase() -> None:
     for path in EVFINDER_PKG.rglob("*.py"):
         text = path.read_text(encoding="utf-8")
         assert "verify=False" not in text, f"Unjustified verify=False found in {path}"
+
+
+def test_no_private_spec_references_in_public_api_and_delivery_files() -> None:
+    repo_root = EVFINDER_PKG.parents[1]
+    forbidden = ("ARCHITECTURE.md", "REQUIREMENTS.md", "docs/rewrite", "docs/private")
+    targets: list[Path] = [
+        *EVFINDER_PKG.rglob("*.py"),
+        *(repo_root / "catalog").rglob("*"),
+        repo_root / "Dockerfile",
+        repo_root / ".dockerignore",
+        repo_root / ".gcloudignore",
+        repo_root / "cloudbuild.yaml",
+        repo_root / "cloudbuild-pr.yaml",
+    ]
+    for path in targets:
+        if not path.is_file():
+            continue
+        text = path.read_text(encoding="utf-8")
+        for token in forbidden:
+            assert token not in text, f"Private reference {token!r} leaked in {path}"

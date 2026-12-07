@@ -342,10 +342,15 @@ export async function reportClientError(
 	}
 	recentErrorReports.set(trimmed, now);
 
+	const envVersion =
+		typeof import.meta !== 'undefined' && import.meta.env?.VITE_APP_VERSION
+			? String(import.meta.env.VITE_APP_VERSION)
+			: undefined;
+
 	const payload: ClientErrorIn = {
 		errorMessage: trimmed,
 		userAgent: (opts.userAgent ?? (typeof navigator !== 'undefined' ? navigator.userAgent : 'unknown')).slice(0, 1024),
-		appVersion: (opts.appVersion ?? '2.0.0').slice(0, 128)
+		appVersion: (opts.appVersion ?? envVersion ?? '2.0.0').slice(0, 128)
 	};
 
 	try {

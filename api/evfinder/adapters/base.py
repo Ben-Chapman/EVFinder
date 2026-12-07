@@ -58,6 +58,7 @@ class AdapterCapabilities:
     supports_vin_only_detail: bool = False
     unreported_fields: tuple[str, ...] = ()
     allowed_transports: tuple[Literal["server", "client-direct"], ...] = ("server",)
+    image_hosts: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True, slots=True)
@@ -152,7 +153,7 @@ class ParsedDetail:
 
 @runtime_checkable
 class Adapter(Protocol):
-    """Pure make-adapter contract (UPS-001, ARCHITECTURE.md §3.2)."""
+    """Pure make-adapter contract (UPS-001)."""
 
     id: str
     version: str
@@ -210,3 +211,11 @@ class AdapterRegistry:
 
     def all(self) -> list[Adapter]:
         return list(self._by_id.values())
+
+    def image_hosts(self) -> tuple[str, ...]:
+        """Deduplicated, sorted manufacturer image CDN origins for CSP img-src (NFR-003, NFR-004)."""
+        hosts: set[str] = set()
+        for adapter in self._by_id.values():
+            for host in adapter.capabilities.image_hosts:
+                hosts.add(host)
+        return tuple(sorted(hosts))

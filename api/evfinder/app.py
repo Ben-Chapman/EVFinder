@@ -26,6 +26,7 @@ from evfinder.routes.client_errors import ErrorSink, build_client_errors_router
 from evfinder.routes.faults import build_faults_router
 from evfinder.routes.health import build_health_router
 from evfinder.routes.inventory import build_inventory_router
+from evfinder.routes.pages import build_pages_router
 from evfinder.routes.vin import build_vin_router
 from evfinder.services.inventory import InventoryService
 from evfinder.services.vin_detail import VinDetailService
@@ -210,5 +211,16 @@ def create_app(
     app.include_router(build_client_errors_router(version=cfg.version, sink=error_sink))
     if not is_prod:
         app.include_router(build_faults_router())
+
+    if cfg.web_dir is not None and cfg.web_dir.is_dir():
+        app.include_router(
+            build_pages_router(
+                catalog=cat,
+                image_hosts=active_registry.image_hosts(),
+                settings=cfg,
+                clock=clk,
+                web_dir=cfg.web_dir,
+            )
+        )
 
     return app
