@@ -1,0 +1,352 @@
+import { expect, test, type Locator, type Page } from '@playwright/test';
+import {
+	assertNoFocusZoomAndMinFontSize,
+	assertZeroHorizontalOverflow,
+	installOfflineRoutes
+} from './helpers.ts';
+
+async function isWideLayout(page: Page): Promise<boolean> {
+	return page.evaluate(() => window.innerWidth >= 1024);
+}
+
+async function resultRows(page: Page): Promise<Locator> {
+	return (await isWideLayout(page))
+		? page.locator('tbody tr')
+		: page.getByRole('list', { name: 'Vehicles' }).locator('li');
+}
+
+async function openFirstVehicle(page: Page): Promise<void> {
+	if (await isWideLayout(page)) {
+		await page.locator('tbody tr').first().click();
+	} else {
+		await page.getByRole('button', { name: /Open details/ }).first().click();
+	}
+}
+
+test.describe('Hyundai IONIQ 5 core E2E journeys', () => {
+	test('landing search -> views -> sort -> filters -> reload -> Window Sticker -> Share & Back', async ({
+		page
+	}) => {
+		const externalHosts = await installOfflineRoutes(page);
+
+		// Track inventory API calls so view/filter/sort changes prove zero refetches (URL-004, VIEW-001).
+		const inventoryRequests: string[] = [];
+		page.on('request', (req) => {
+			if (req.url().includes('/api/v1/inventory/')) inventoryRequests.push(req.url());
+		});
+
+		await page.goto('/');
+		await expect(page).toHaveTitle('The EVFinder | Find Your New Electric Vehicle');
+		await expect(page.getByLabel('ZIP code')).toHaveValue('');
+
+		// Enter ZIP and submit search (default model Hyundai IONIQ 5, default radius 25).
+		await page.getByLabel('ZIP code').fill('90210');
+		await page.getByRole('button', { name: 'Search' }).click();
+
+		await expect(page).toHaveURL(/\/inventory\/hyundai\/ioniq-5\?zip=90210&radius=25/);
+		const rows = await resultRows(page);
+		await expect(rows.first()).toBeVisible();
+		const initialRows = await rows.count();
+		expect(initialRows).toBeGreaterThan(0);
+		expect(inventoryRequests.length).toBe(1);
+
+		// Switch views (Builds, Dealers, Map, Compare) without refetching inventory (VIEW-001).
+		await page.getByRole('tab', { name: 'Builds' }).click();
+		await expect(page).toHaveURL(/view=builds/);
+
+		await page.getByRole('tab', { name: 'Dealers' }).click();
+		await expect(page).toHaveURL(/view=dealers/);
+
+		await page.getByRole('tab', { name: 'Map' }).click();
+		await expect(page).toHaveURL(/view=map/);
+
+		await page.getByRole('tab', { name: 'Compare' }).click();
+		await expect(page).toHaveURL(/view=table/);
+		expect(inventoryRequests.length).toBe(1);
+
+		// Sort by Price (desktop table column header or mobile rail Sort control) and verify unified sort state (RES-005).
+		if (await isWideLayout(page)) {
+			await page.getByRole('button', { name: 'Price' }).click();
+			await expect(page.getByLabel('Sort by')).toHaveValue('price:1');
+		} else {
+			await page.getByLabel('Sort by').selectOption('price:1');
+		}
+		await expect(page).toHaveURL(/sort=price/);
+		expect(inventoryRequests.length).toBe(1);
+
+		// Quick filter "On lot" updates URL via replaceState without refetching, and survives reload.
+		await page.getByRole('button', { name: 'On lot', exact: true }).click();
+		await expect(page).toHaveURL(/avail=IN_STOCK/);
+		expect(inventoryRequests.length).toBe(1);
+
+		const filteredUrl = page.url();
+		await page.reload();
+		await expect(page).toHaveURL(filteredUrl);
+		await expect(page.getByRole('button', { name: 'On lot', exact: true })).toHaveAttribute(
+			'aria-pressed',
+			'true'
+		);
+
+		// Open Window Sticker from first result; verify VIN, MSRP, URL, and vehicle-only Share payload.
+		await openFirstVehicle(page);
+
+		const dialog = page.getByRole('dialog');
+		await expect(dialog).toBeVisible();
+		await expect(page).toHaveURL(/vin=[A-HJ-NPR-Z0-9]{17}/);
+		const firstVin = new URL(page.url()).searchParams.get('vin') ?? '';
+		expect(firstVin).toMatch(/^[A-HJ-NPR-Z0-9]{17}$/);
+		await expect(dialog).toContainText(firstVin);
+		await expect(dialog).toContainText('MSRP');
+
+		// Capture Share Window Sticker URL via clipboard stub (DET-004, URL-008: vehicle-only, zero zip/models).
+		await page.evaluate(() => {
+			(window as unknown as { __copied?: string }).__copied = '';
+			Object.defineProperty(navigator, 'clipboard', {
+				configurable: true,
+				value: {
+					writeText: async (text: string) => {
+						(window as unknown as { __copied?: string }).__copied = text;
+					}
+				}
+			});
+		});
+		await dialog.getByRole('button', { name: 'Share link to this vehicle' }).click();
+		const sharedUrl = await page.evaluate(() => (window as unknown as { __copied?: string }).__copied ?? '');
+		expect(sharedUrl).toContain(`/search?vin=${firstVin}&make=hyundai`);
+		expect(sharedUrl).not.toContain('zip=');
+		expect(sharedUrl).not.toContain('radius=');
+		expect(sharedUrl).not.toContain('models=');
+		expect(sharedUrl).not.toContain('view=');
+
+		// Browser Back closes the Window Sticker and keeps the results (URL-004).
+		await page.goBack();
+		await expect(dialog).toBeHidden();
+		await expect((await resultRows(page)).first()).toBeVisible();
+
+		// NFR-004: no unexpected third-party hosts contacted.
+		for (const host of externalHosts) {
+			expect(
+				host.includes('scene7.com') || host.includes('hyundaiusa.com') || host.includes('plausible.io'),
+				`Unexpected third-party host: ${host}`
+			).toBe(true);
+		}
+	});
+
+	test('standalone Window Sticker links (make+ref, bare WMI 404, 503 Retry, malformed redirect)', async ({
+		page
+	}) => {
+		await installOfflineRoutes(page);
+
+		const inventoryCalls: string[] = [];
+		page.on('request', (req) => {
+			if (req.url().includes('/api/v1/inventory/')) inventoryCalls.push(req.url());
+		});
+
+		// Pre-seed evf.pins.v1 to confirm standalone mode hides floating Comparator bar (URL-008).
+		await page.addInitScript(() => {
+			localStorage.setItem(
+				'evf.pins.v1',
+				JSON.stringify([
+					{
+						vin: '7YAKR4DA8VY083865',
+						makeSlug: 'hyundai',
+						modelSlug: 'ioniq-5',
+						savedAt: '2026-12-07T15:00:00Z'
+					}
+				])
+			);
+		});
+
+		// 1. Standalone vehicle link with make + ref opens over landing page with zero inventory GETs.
+		const ref = Buffer.from(JSON.stringify({ m: 'ioniq-5', y: 2027, dc: 'CA393' })).toString('base64url');
+		await page.goto(`/search?vin=7YAKR4DA8VY083865&make=hyundai&ref=${ref}`);
+		const dialog = page.getByRole('dialog');
+		await expect(dialog).toBeVisible();
+		await expect(dialog).toContainText('7YAKR4DA8VY083865');
+		await expect(dialog).toContainText('MSRP');
+		await expect(page.getByRole('button', { name: /Comparator \(/ })).toHaveCount(0);
+		expect(inventoryCalls).toEqual([]);
+
+		// A11Y-001 / URL-008: initial focus lands on the dialog container (tabindex="-1"), not a button.
+		const activeInfo = await page.evaluate(() => ({
+			role: document.activeElement?.getAttribute('role'),
+			tabIndex: document.activeElement?.getAttribute('tabindex')
+		}));
+		expect(activeInfo.role).toBe('dialog');
+		expect(activeInfo.tabIndex).toBe('-1');
+
+		// Closing standalone Window Sticker ends at `/` via replaceState.
+		await page.keyboard.press('Escape');
+		await expect(dialog).toBeHidden();
+		await expect(page).toHaveURL(/\/$/);
+
+		// 2. Bare VIN link without make exercises WMI fallback -> 404 shows "This vehicle is no longer listed".
+		await page.goto('/search?vin=KM8KRDDF0SU000404');
+		await expect(page.getByRole('dialog')).toBeVisible();
+		await expect(page.getByRole('dialog')).toContainText('This vehicle is no longer listed');
+		await expect(page.getByRole('dialog').getByRole('link', { name: 'Start a search' })).toHaveAttribute(
+			'href',
+			'/'
+		);
+		expect(inventoryCalls).toEqual([]);
+
+		// 3. Upstream 503 on VIN detail shows retryable error, NEVER "no longer listed" (URL-008, DET-005).
+		await page.goto(`/search?vin=KM8KRDDF0SU000503&make=hyundai&ref=${ref}`);
+		await expect(page.getByRole('dialog')).toBeVisible();
+		await expect(page.getByRole('dialog').getByRole('button', { name: 'Retry' })).toBeVisible();
+		await expect(page.getByRole('dialog')).not.toContainText('no longer listed');
+
+		// 4. Malformed VIN redirects to `/`.
+		await page.goto('/search?vin=BAD');
+		await expect(page).toHaveURL(/\/$/);
+	});
+
+	test('no-inventory card (ZIP 00501), invalid links (zip=abc, radius=300), and legacy year URLs', async ({
+		page
+	}) => {
+		await installOfflineRoutes(page);
+
+		// 1. No-inventory state (RES-007): ZIP 00501 returns empty fixture -> radius action buttons.
+		await page.goto('/inventory/hyundai/ioniq-5?zip=00501&radius=25');
+		await expect(page.getByRole('heading', { name: /No Inventory Available/i })).toBeVisible();
+		const radiusGroup = page.getByRole('group', { name: 'Search radius in miles' });
+		await expect(radiusGroup.getByRole('button', { name: '10', exact: true })).toBeDisabled();
+		await expect(radiusGroup.getByRole('button', { name: '25', exact: true })).toBeDisabled();
+		await expect(radiusGroup.getByRole('button', { name: '50', exact: true })).toBeEnabled();
+		await expect(radiusGroup.getByRole('button', { name: '100', exact: true })).toBeEnabled();
+		await expect(radiusGroup.getByRole('button', { name: '250', exact: true })).toBeEnabled();
+
+		// Pressing 100 runs search at radius=100 and pushes history; Back returns to radius=25 (RES-007, URL-004).
+		await radiusGroup.getByRole('button', { name: '100', exact: true }).click();
+		await expect(page).toHaveURL(/zip=00501&radius=100/);
+		await expect(radiusGroup.getByRole('button', { name: '100', exact: true })).toBeDisabled();
+		await page.goBack();
+		await expect(page).toHaveURL(/zip=00501&radius=25/);
+
+		// 2. Invalid zip & radius in link (URL-002): shows both messages, makes 0 requests, keeps URL.
+		const badRequests: string[] = [];
+		page.on('request', (req) => {
+			if (req.url().includes('/api/v1/inventory/')) badRequests.push(req.url());
+		});
+		await page.goto('/inventory/hyundai/ioniq-5?zip=abc&radius=300');
+		await expect(page.getByText('Please enter a valid US ZIP Code.')).toBeVisible();
+		await expect(page.getByText('Choose a search radius.')).toBeVisible();
+		expect(badRequests).toEqual([]);
+		expect(page.url()).toContain('zip=abc&radius=300');
+
+		// 3. Legacy in-window year URL with matching vehicles (2027) keeps years=2027 in canonical URL (URL-003).
+		await page.goto('/inventory/2027/hyundai/ioniq-5?zipcode=90210&radius=25');
+		await expect((await resultRows(page)).first()).toBeVisible();
+		await expect(page).toHaveURL(/\/inventory\/hyundai\/ioniq-5\?zip=90210&radius=25.*years=2027/);
+		await expect(page).toHaveTitle('Hyundai IONIQ 5 Inventory | The EVFinder');
+
+		// 3b. Legacy in-window year URL with 0 matching vehicles (2026) prunes years=2026 with notice (FLT-006).
+		await page.goto('/inventory/2026/hyundai/ioniq-5?zipcode=90210&radius=25');
+		await expect(page.getByText('No 2026 listings were found; showing all model years.')).toBeVisible();
+		await expect(page).toHaveURL(/\/inventory\/hyundai\/ioniq-5\?zip=90210&radius=25/);
+
+		// 4. Legacy out-of-window year URL redirects 301 to yearless URL without years filter.
+		await page.goto('/inventory/2023/hyundai/ioniq-5?zipcode=90210&radius=25');
+		await expect(page).toHaveURL(/\/inventory\/hyundai\/ioniq-5\?zip=90210&radius=25/);
+		expect(page.url()).not.toContain('years=2023');
+
+		// 5. Legacy pre-path query URL (URL-006) redirects to canonical yearless URL.
+		await page.goto('/?y=2027&m=Ioniq%25205&z=90210&r=25');
+		await expect((await resultRows(page)).first()).toBeVisible();
+		await expect(page).toHaveURL(/\/inventory\/hyundai\/ioniq-5\?zip=90210&radius=25.*years=2027/);
+
+		// 6. Branded 404 returns real HTTP 404 (URL-007).
+		const res404 = await page.goto('/does-not-exist');
+		expect(res404?.status()).toBe(404);
+		await expect(page.getByText(/wrong turn/i)).toBeVisible();
+	});
+
+	test('Comparator: star across views, floating bar + dismiss X, modal, Back close, Clear all, zero-ZIP localStorage', async ({
+		page
+	}) => {
+		await installOfflineRoutes(page);
+
+		await page.goto('/inventory/hyundai/ioniq-5?zip=90210&radius=25&view=table');
+		const rows = await resultRows(page);
+		await expect(rows.nth(2)).toBeVisible();
+
+		// Star first two IONIQ 5 vehicles.
+		await rows.nth(0).getByRole('button', { name: /Add to Comparator/ }).click();
+		await rows.nth(1).getByRole('button', { name: /Add to Comparator/ }).click();
+
+		const floatingCompBtn = page.locator('button.btn-volt', { hasText: 'Comparator (2)' });
+		await expect(floatingCompBtn).toBeVisible();
+		await expect(page).toHaveURL(/pins=/);
+
+		// Verify NFR-004 / VIEW-006: localStorage evf.pins.v1 has ONLY 4 keys and ZERO ZIP anywhere.
+		const storageAudit = await page.evaluate(() => {
+			const pinsRaw = localStorage.getItem('evf.pins.v1');
+			const allValues = Object.entries(localStorage)
+				.map(([k, v]) => `${k}=${v}`)
+				.join(';');
+			return { pins: pinsRaw ? JSON.parse(pinsRaw) : null, allValues };
+		});
+		expect(Array.isArray(storageAudit.pins)).toBe(true);
+		expect(storageAudit.pins).toHaveLength(2);
+		for (const pin of storageAudit.pins) {
+			expect(Object.keys(pin).sort()).toEqual(['makeSlug', 'modelSlug', 'savedAt', 'vin']);
+		}
+		expect(storageAudit.allValues).not.toContain('90210');
+
+		// Dismiss floating bar via X -> bar hides, but starred vehicles remain starred!
+		await page.getByRole('button', { name: /Hide Comparator bar/ }).click();
+		await expect(floatingCompBtn).toBeHidden();
+		await expect(rows.nth(0).getByRole('button', { name: /Remove from Comparator/ })).toBeVisible();
+
+		// Starring a 3rd vehicle brings the floating bar back.
+		await rows.nth(2).getByRole('button', { name: /Add to Comparator/ }).click();
+		const floatingCompBtn3 = page.locator('button.btn-volt', { hasText: 'Comparator (3)' });
+		await expect(floatingCompBtn3).toBeVisible();
+
+		// Open Comparator modal and verify side-by-side table, URL-004 Back close, Share link, and Clear all.
+		await floatingCompBtn3.click();
+		const dialog = page.getByRole('dialog');
+		await expect(dialog).toBeVisible();
+		await expect(dialog).toContainText('Compare 3 of 5 VINs');
+		await expect(page).toHaveURL(/compare=1/);
+		await expect(dialog.getByRole('button', { name: 'Share Comparator link' })).toBeVisible();
+
+		// URL-004: Browser Back closes the Comparator and keeps the results + starred vehicles.
+		await page.goBack();
+		await expect(dialog).toBeHidden();
+		await expect((await resultRows(page)).first()).toBeVisible();
+		await expect(floatingCompBtn3).toBeVisible();
+
+		// Re-open Comparator and Clear all.
+		await floatingCompBtn3.click();
+		await expect(dialog).toBeVisible();
+		await dialog.getByRole('button', { name: 'Clear all' }).click();
+		await expect(page.locator('button.btn-volt', { hasText: /Comparator \(/ })).toHaveCount(0);
+	});
+
+	test('native-viewport NFR-005 zero overflow & no focus zoom (real-device safe, no setViewportSize)', async ({
+		page
+	}) => {
+		await installOfflineRoutes(page);
+		await page.goto('/');
+		await expect(page.getByLabel('ZIP code')).toBeVisible();
+		await assertZeroHorizontalOverflow(page, 'native-landing');
+
+		const isMobile = await page.evaluate(() => window.innerWidth <= 430);
+		if (isMobile) {
+			await assertNoFocusZoomAndMinFontSize(page, 'native-landing');
+		}
+
+		await page.goto('/inventory/hyundai/ioniq-5?zip=90210&radius=25&view=table');
+		await expect((await resultRows(page)).first()).toBeVisible();
+		await assertZeroHorizontalOverflow(page, 'native-results-compare');
+		if (isMobile) {
+			await assertNoFocusZoomAndMinFontSize(page, 'native-results-compare');
+		}
+
+		await openFirstVehicle(page);
+		await expect(page.getByRole('dialog')).toBeVisible();
+		await expect(page.getByRole('dialog')).toContainText('MSRP');
+		await assertZeroHorizontalOverflow(page, 'native-window-sticker');
+	});
+});

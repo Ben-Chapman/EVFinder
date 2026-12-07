@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { untrack } from 'svelte';
-	import { goto, replaceState } from '$app/navigation';
+	import { goto, pushState, replaceState } from '$app/navigation';
 	import { page } from '$app/state';
 	import ExternalLink from '@lucide/svelte/icons/external-link';
 	import Info from '@lucide/svelte/icons/info';
@@ -37,6 +37,62 @@
 	let pendingCompare = $state(false);
 	let lookupVin = $state<string | null>(null);
 
+	function applyOverlayFromUrl(url: URL, isNew: boolean, readyNow: boolean) {
+		const sp = url.searchParams;
+		const urlVin = sp.get('vin')?.trim().toUpperCase() || null;
+		const urlPins = sp.get('pins')?.split(',').filter(Boolean).slice(0, SHORTLIST_MAX) ?? null;
+		const urlCompare = sp.get('compare') === '1';
+
+		if (urlPins && !shortlist.open) {
+			if (readyNow) {
+				const curVins = shortlist.vehicles.map((v) => v.vin).join(',');
+				if (curVins !== urlPins.join(',')) {
+					const byVin = new Map(results.all.map((v) => [v.vin, v]));
+					const list = urlPins.map((vin) => byVin.get(vin)).filter((v): v is UiVehicle => !!v);
+					if (list.length) shortlist.set(list);
+				}
+				pendingPins = null;
+			} else {
+				pendingPins = urlPins;
+			}
+		} else if (!urlPins) {
+			pendingPins = null;
+		}
+
+		if (!urlCompare) {
+			pendingCompare = false;
+			shortlist.open = false;
+		} else if (shortlist.open) {
+			pendingCompare = false;
+		} else if (readyNow) {
+			shortlist.open = shortlist.vehicles.length > 0;
+			pendingCompare = false;
+		} else {
+			pendingCompare = true;
+		}
+
+		if (!urlVin) {
+			pendingVin = null;
+			results.selected = null;
+			lookupVin = null;
+		} else if (results.selected?.vin === urlVin || lookupVin === urlVin) {
+			pendingVin = null;
+		} else {
+			const hit = !isNew ? results.all.find((v) => v.vin === urlVin) : undefined;
+			if (hit) {
+				results.selected = hit;
+				lookupVin = null;
+				pendingVin = null;
+			} else if (readyNow && isVin(urlVin)) {
+				results.selected = null;
+				lookupVin = urlVin;
+				pendingVin = null;
+			} else {
+				pendingVin = urlVin;
+			}
+		}
+	}
+
 	// URL → state: every navigation re-hydrates the search (URL-004); filters restore only on a new search.
 	$effect(() => {
 		const url = new URL(page.url.href);
@@ -50,6 +106,7 @@
 				q.models.join() !== results.query.models.join() ||
 				q.zip !== results.query.zip ||
 				q.radius !== results.query.radius;
+			const readyNow = !isNew && !results.loading && Object.keys(results.loads).length > 0;
 			void results.load(q);
 			if (isNew) {
 				results.readFilters(url.search);
@@ -57,10 +114,7 @@
 					results.groupBuilds = readStoredGroup();
 				}
 			}
-			const sp = url.searchParams;
-			pendingVin = sp.get('vin')?.trim().toUpperCase() || null;
-			pendingPins = sp.get('pins')?.split(',').filter(Boolean).slice(0, SHORTLIST_MAX) ?? null;
-			pendingCompare = sp.get('compare') === '1';
+			applyOverlayFromUrl(url, isNew, readyNow);
 		});
 	});
 
@@ -89,17 +143,24 @@
 		});
 	});
 
-	// State → URL (URL-001, URL-005): normalize path/zip/view and sync filters, sort, group, open vin, compare.
+	// State → URL (URL-001, URL-004, URL-005): normalize path/zip/view and sync filters, sort, group,
+	// open vin, and compare. Opening the Window Sticker or Comparator pushes one entry so Back closes it;
+	// view, filter, sort, grouping, and close updates use history replace.
 	$effect(() => {
 		if (!results.query.models.length) return;
 		const vin = results.selected?.vin ?? lookupVin ?? pendingVin;
-		const pins = pendingPins ?? (shortlist.open ? shortlist.vehicles.map((v) => v.vin) : null);
-		const next = results.buildUrl({
-			vin,
-			pins,
-			compare: shortlist.open || pendingCompare
-		});
-		if (next !== location.pathname + location.search) replaceState(next, {});
+		const compare = shortlist.open || pendingCompare;
+		const pins =
+			pendingPins ?? (shortlist.vehicles.length ? shortlist.vehicles.map((v) => v.vin) : null);
+		const next = results.buildUrl({ vin, pins, compare });
+		const current = location.pathname + location.search;
+		if (next === current) return;
+		const curParams = new URLSearchParams(location.search);
+		const curHasVin = Boolean(curParams.get('vin'));
+		const curHasCompare = curParams.get('compare') === '1';
+		const shouldPush = (!curHasVin && Boolean(vin)) || (!curHasCompare && compare);
+		if (shouldPush) pushState(next, {});
+		else replaceState(next, {});
 	});
 
 	const view = $derived(results.query.view);

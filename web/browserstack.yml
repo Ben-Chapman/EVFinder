@@ -1,0 +1,25 @@
+# BrowserStack release-tag real-device configuration (TST-005, OPS-002).
+# Runs on release tags (vX.Y.Z), not per PR. Credentials are supplied strictly via environment variables.
+userName: ${BROWSERSTACK_USERNAME}
+accessKey: ${BROWSERSTACK_ACCESS_KEY}
+framework: playwright
+projectName: The EVFinder
+buildName: ${EVF_RELEASE_TAG:-local-release}
+buildIdentifier: ${BUILD_NUMBER:-1}
+browserstackLocal: true
+debug: false
+consoleLogs: errors
+networkLogs: false
+platforms:
+  - deviceName: iPhone 16
+    osVersion: "18"
+    browserName: safari
+  - deviceName: iPhone 15
+    osVersion: "17"
+    browserName: safari
+  - deviceName: Samsung Galaxy S24
+    osVersion: "14.0"
+    browserName: chrome
+  - deviceName: Google Pixel 9
+    osVersion: "15.0"
+    browserName: chrome

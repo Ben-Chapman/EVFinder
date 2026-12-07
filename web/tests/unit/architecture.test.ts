@@ -45,4 +45,20 @@ describe('web architecture boundaries (CAT-004, TST-001)', () => {
 			expect(stripped, `Hardcoded make name found in ${file}`).not.toMatch(makePattern);
 		}
 	});
+
+	it('enforces NFR-005 viewport zoom accessibility, zero Percy usage, and env-only BrowserStack config', () => {
+		const webRoot = resolve(__dirname, '../..');
+		const appHtml = readFileSync(join(webRoot, 'src/app.html'), 'utf8');
+		expect(appHtml).toContain('width=device-width');
+		expect(appHtml).not.toMatch(/maximum-scale/i);
+		expect(appHtml).not.toMatch(/user-scalable\s*=\s*no/i);
+
+		const pkgText = readFileSync(join(webRoot, 'package.json'), 'utf8');
+		expect(pkgText).not.toMatch(/\bpercy\b/i);
+
+		const bsYaml = readFileSync(join(webRoot, 'browserstack.yml'), 'utf8');
+		expect(bsYaml).toContain('${BROWSERSTACK_USERNAME}');
+		expect(bsYaml).toContain('${BROWSERSTACK_ACCESS_KEY}');
+		expect(bsYaml).not.toMatch(/accessKey:\s*(?!\$\{BROWSERSTACK_ACCESS_KEY\})\S+/);
+	});
 });

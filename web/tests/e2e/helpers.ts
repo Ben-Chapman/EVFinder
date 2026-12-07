@@ -1,0 +1,176 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { expect, type Page } from '@playwright/test';
+
+const LOCAL_VEHICLE_WEBP = readFileSync(
+	resolve(import.meta.dirname, '../../static/img/models/2023-ioniq5-2-480.webp')
+);
+
+/**
+ * Intercepts external manufacturer CDN images and analytics so Playwright runs 100% offline
+ * and produces deterministic screenshots across runs (TST-005, TST-006, NFR-004).
+ */
+export async function installOfflineRoutes(page: Page): Promise<string[]> {
+	const externalHosts: string[] = [];
+
+	await page.route(/^https?:\/\/(?!127\.0\.0\.1|localhost)/i, async (route) => {
+		const url = route.request().url();
+		const host = new URL(url).hostname;
+		externalHosts.push(host);
+
+		if (host.includes('plausible.io')) {
+			await route.fulfill({ status: 200, contentType: 'application/javascript', body: '' });
+			return;
+		}
+		if (host.includes('scene7.com') || host.includes('hyundaiusa.com')) {
+			await route.fulfill({
+				status: 200,
+				contentType: 'image/webp',
+				body: LOCAL_VEHICLE_WEBP
+			});
+			return;
+		}
+		// Any other unexpected third-party request fails immediately (NFR-004).
+		await route.abort('blockedbyclient');
+	});
+
+	return externalHosts;
+}
+
+export interface OverflowOffender {
+	tag: string;
+	position: string;
+	left: number;
+	right: number;
+	vw: number;
+	text: string;
+}
+
+/**
+ * NFR-005 zero-horizontal-overflow check that cannot be bypassed by `overflow-x: clip/hidden`:
+ * 1. Injects `html, body { overflow-x: visible !important }` and checks document/body scrollWidth.
+ * 2. Walks every rendered element (including `position: fixed`, `position: sticky`, and portals)
+ *    and asserts `left >= -0.5` and `right <= visualViewport.width + 0.5`.
+ *    Only non-fixed elements inside a declared horizontal scroller (`overflow-x: auto | scroll`
+ *    whose own box fits within `[0, vw + 0.5]`) are exempt.
+ */
+export async function findHorizontalOverflow(page: Page): Promise<{
+	docOverflow: number;
+	bodyOverflow: number;
+	vw: number;
+	offenders: OverflowOffender[];
+}> {
+	return page.evaluate(() => {
+		const style = document.createElement('style');
+		style.id = 'evf-nfr005-overflow-check';
+		style.textContent = 'html, body { overflow-x: visible !important; }';
+		document.head.appendChild(style);
+
+		try {
+			const vw = window.visualViewport?.width ?? document.documentElement.clientWidth;
+			const docOverflow = document.documentElement.scrollWidth - document.documentElement.clientWidth;
+			const bodyOverflow = document.body.scrollWidth - document.body.clientWidth;
+			const offenders: OverflowOffender[] = [];
+
+			const isInsideValidScroller = (el: Element): boolean => {
+				let cur = el.parentElement;
+				while (cur && cur !== document.documentElement && cur !== document.body) {
+					const cs = getComputedStyle(cur);
+					if (cs.overflowX === 'auto' || cs.overflowX === 'scroll') {
+						const r = cur.getBoundingClientRect();
+						if (r.left >= -0.5 && r.right <= vw + 0.5) return true;
+					}
+					cur = cur.parentElement;
+				}
+				return false;
+			};
+
+			for (const el of document.querySelectorAll('*')) {
+				if (el === document.documentElement || el === document.body) continue;
+				const cs = getComputedStyle(el);
+				if (cs.display === 'none' || cs.visibility === 'hidden' || Number(cs.opacity) === 0) {
+					continue;
+				}
+				if (el.classList.contains('sr-only')) continue;
+				const rect = el.getBoundingClientRect();
+				if (rect.width === 0 || rect.height === 0) continue;
+
+				const isFixed = cs.position === 'fixed';
+				if (!isFixed && isInsideValidScroller(el)) continue;
+
+				if (rect.left < -0.5 || rect.right > vw + 0.5) {
+					offenders.push({
+						tag: `${el.tagName.toLowerCase()}${el.className && typeof el.className === 'string' ? '.' + el.className.trim().split(/\s+/).slice(0, 2).join('.') : ''}`,
+						position: cs.position,
+						left: Math.round(rect.left * 10) / 10,
+						right: Math.round(rect.right * 10) / 10,
+						vw: Math.round(vw * 10) / 10,
+						text: (el.textContent ?? '').trim().slice(0, 40)
+					});
+					if (offenders.length >= 10) break;
+				}
+			}
+
+			return { docOverflow, bodyOverflow, vw, offenders };
+		} finally {
+			style.remove();
+		}
+	});
+}
+
+export async function assertZeroHorizontalOverflow(page: Page, context: string): Promise<void> {
+	// Wait for finite enter/exit animations (e.g. sheet slide-in) to settle before measuring rects.
+	await page.evaluate(async () => {
+		const finite = document
+			.getAnimations()
+			.filter((a) => Number.isFinite(a.effect?.getComputedTiming().iterations ?? 1));
+		await Promise.allSettled(finite.map((a) => a.finished));
+		await new Promise<void>((r) => requestAnimationFrame(() => r()));
+	});
+	const result = await findHorizontalOverflow(page);
+	expect(
+		result.docOverflow,
+		`${context}: documentElement.scrollWidth overflow (${result.docOverflow}px at vw=${result.vw})`
+	).toBeLessThanOrEqual(0.5);
+	expect(
+		result.bodyOverflow,
+		`${context}: body.scrollWidth overflow (${result.bodyOverflow}px at vw=${result.vw})`
+	).toBeLessThanOrEqual(0.5);
+	expect(
+		result.offenders,
+		`${context}: element(s) exceeded viewport width ${result.vw}px: ${JSON.stringify(result.offenders)}`
+	).toEqual([]);
+}
+
+/**
+ * NFR-005 no-focus-zoom and WCAG 1.4.4 viewport meta checks:
+ * - Viewport meta never disables user zoom (`maximum-scale`, `user-scalable=no`).
+ * - Every visible text-entry control computes `font-size >= 16px`.
+ * - Focusing each visible text-entry control keeps `visualViewport.scale === 1` and `scrollX === 0`.
+ */
+export async function assertNoFocusZoomAndMinFontSize(page: Page, context: string): Promise<void> {
+	const meta = await page.locator('meta[name="viewport"]').getAttribute('content');
+	expect(meta ?? '', `${context}: viewport meta present`).toContain('width=device-width');
+	expect(meta ?? '', `${context}: no maximum-scale`).not.toMatch(/maximum-scale/i);
+	expect(meta ?? '', `${context}: no user-scalable=no`).not.toMatch(/user-scalable\s*=\s*no/i);
+
+	const selector =
+		'input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="button"]):not([type="submit"]):not([type="hidden"]), select, textarea, [contenteditable]:not([contenteditable="false"])';
+	const controls = page.locator(selector);
+	const count = await controls.count();
+	for (let i = 0; i < count; i++) {
+		const el = controls.nth(i);
+		if (!(await el.isVisible())) continue;
+		const fontSize = await el.evaluate((node) => parseFloat(getComputedStyle(node).fontSize));
+		expect(fontSize, `${context}: control #${i} font-size >= 16px`).toBeGreaterThanOrEqual(16);
+
+		await el.focus();
+		const vp = await page.evaluate(() => ({
+			scale: window.visualViewport?.scale ?? 1,
+			scrollX: window.scrollX
+		}));
+		expect(vp.scale, `${context}: visualViewport.scale stays 1 after focusing control #${i}`).toBe(1);
+		expect(vp.scrollX, `${context}: scrollX stays 0 after focusing control #${i}`).toBe(0);
+		await assertZeroHorizontalOverflow(page, `${context}:focused-control#${i}`);
+	}
+}
