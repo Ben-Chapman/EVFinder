@@ -1,5 +1,7 @@
 <script lang="ts">
-	import { photoSrc, plainName, type CatalogModel } from '#lib/catalog.ts';
+	import type { CatalogModel } from '#lib/api/types.ts';
+	import { photoSrc } from '#lib/state/catalog.svelte.ts';
+	import { plainName } from '#lib/url/codec.ts';
 
 	// Real model photography thumbnail; typographic plate when the catalog has no photo yet.
 	let { model, class: klass = '', eager = false }: { model: CatalogModel; class?: string; eager?: boolean } = $props();

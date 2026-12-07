@@ -13,7 +13,11 @@
 		"preview": "vite preview",
 		"prepare": "svelte-kit sync || echo ''",
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
-		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch"
+		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
+		"gen:types": "node ../scripts/generate-api-types.mjs",
+		"gen:types:check": "node ../scripts/generate-api-types.mjs --check",
+		"test": "vitest run",
+		"test:coverage": "vitest run --coverage"
 	},
 	"devDependencies": {
 		"@fontsource-variable/dm-sans": "^5.3.0",
@@ -25,7 +29,9 @@
 		"@sveltejs/kit": "^3.2.0",
 		"@sveltejs/vite-plugin-svelte": "^7.3.1",
 		"@tailwindcss/vite": "^4.3.5",
+		"@vitest/coverage-v8": "^5.1.2",
 		"bits-ui": "^2.22.0",
+		"jsdom": "^31.0.1",
 		"maplibre-gl": "^6.20.0",
 		"sharp": "^0.35.6",
 		"svelte": "^5.57.3",
@@ -33,6 +39,7 @@
 		"tailwindcss": "^4.3.5",
 		"typescript": "^6.0.3",
 		"vaul-svelte": "^1.0.0-next.7",
-		"vite": "^8.3.8"
+		"vite": "^8.3.8",
+		"vitest": "^5.1.2"
 	}
 }

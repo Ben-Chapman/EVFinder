@@ -1,19 +1,35 @@
 <script lang="ts">
+	import { replaceState } from '$app/navigation';
 	import { page } from '$app/state';
-	import { isRadius, isZip, parseSearch, searchTitle } from '#lib/search-url.ts';
+	import { catalog } from '#lib/state/catalog.svelte.ts';
+	import { readStoredView } from '#lib/state/ui.svelte.ts';
+	import { isRadius, isZip, parseSearch, searchDescription, searchTitle } from '#lib/url/codec.ts';
 	import Landing from '../landing/Landing.svelte';
 	import ResultsPage from './ResultsPage.svelte';
 
-	// A search URL (URL-001/002) searches only when its ZIP (SRCH-002) and radius (SRCH-003) are valid. Otherwise
-	// the landing form, filled from the link, shows each invalid value's message (an empty ZIP stays neutral) and
-	// nothing runs until the form is fixed and submitted (SRCH-004). Any other link goes to the results, which also
-	// send a link with no valid model home (URL-003).
-	const q = $derived(parseSearch(new URL(page.url.href), page.params));
+	// A search URL (URL-001/002) searches only when its ZIP (SRCH-002) and radius (SRCH-003) are valid.
+	// Otherwise the landing form, filled from the link, shows each invalid value's message (an empty ZIP
+	// stays neutral) and nothing runs until fixed and submitted (SRCH-004).
+	const q = $derived(
+		parseSearch(new URL(page.url.href), page.params, catalog, { preferredView: readStoredView() })
+	);
 	const unsearchable = $derived(q.models.length > 0 && !(isZip(q.zip) && isRadius(q.radius)));
+
+	// URL-003: normalize legacy /inventory/{year}/{make}/{model} without query params to yearless path.
+	$effect(() => {
+		if (!unsearchable || !q.legacyYearPath || q.models.length !== 1) return;
+		const canonical = `/inventory/${q.models[0]}${page.url.search}`;
+		if (canonical !== location.pathname + location.search) {
+			replaceState(canonical, {});
+		}
+	});
 </script>
 
 <svelte:head>
-	{#if unsearchable}<title>{searchTitle(q.models)}</title>{/if}
+	{#if unsearchable}
+		<title>{searchTitle(q.models, catalog)}</title>
+		<meta name="description" content={searchDescription(q.models, catalog)} />
+	{/if}
 </svelte:head>
 
 {#if unsearchable}

@@ -1,0 +1,657 @@
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { ApiError } from '#lib/api/client.ts';
+import { mapCatalogResponse } from '#lib/api/mappers.ts';
+import type { CatalogResponse, UiInventoryResponse, UiVehicle } from '#lib/api/types.ts';
+import { CatalogState, photoSrc, photoSrcset, searchModels } from '#lib/state/catalog.svelte.ts';
+import {
+	ResultsState,
+	buildKey,
+	dealerKey,
+	effectivePrice,
+	priceDelta
+} from '#lib/state/results.svelte.ts';
+import {
+	ShortlistState,
+	copyText,
+	readStoredGroup,
+	readStoredView,
+	theme,
+	toasts,
+	writeStoredGroup,
+	writeStoredView
+} from '#lib/state/ui.svelte.ts';
+
+const CATALOG_RESPONSE: CatalogResponse = {
+	modelYearWindow: { first: 2025, last: 2027 },
+	makes: [
+		{
+			slug: 'ford',
+			name: 'Ford',
+			brandColor: '#003478',
+			enabled: false,
+			notice: { title: 'Ford Unavailable', body: 'Disabled via CAT-005.' },
+			models: [
+				{
+					slug: 'mustang-mach-e',
+					displayName: 'Mustang Mach-E®',
+					bodyStyle: 'SUV',
+					lifecycle: 'active',
+					commercial: false,
+					supportedYears: [2026],
+					aliases: ['mach e'],
+					showcase: [],
+					capabilities: { hasDetail: true, hasWindowSticker: false, hasDealerVdp: true, needsGeo: false },
+					enabled: false
+				}
+			]
+		},
+		{
+			slug: 'hyundai',
+			name: 'Hyundai',
+			brandColor: '#002c5f',
+			enabled: true,
+			models: [
+				{
+					slug: 'ioniq-5',
+					displayName: 'IONIQ 5',
+					bodyStyle: 'SUV',
+					lifecycle: 'active',
+					commercial: false,
+					supportedYears: [2025, 2026, 2027],
+					aliases: ['ioniq5'],
+					showcase: [{ file: '2023-ioniq5-2', focus: '42% 74%' }],
+					capabilities: { hasDetail: true, hasWindowSticker: false, hasDealerVdp: true, needsGeo: false },
+					enabled: true
+				},
+				{
+					slug: 'ioniq-6',
+					displayName: 'IONIQ 6',
+					bodyStyle: 'Sedan',
+					lifecycle: 'winding-down',
+					commercial: false,
+					supportedYears: [2025],
+					aliases: ['ioniq6'],
+					showcase: [],
+					capabilities: { hasDetail: true, hasWindowSticker: false, hasDealerVdp: true, needsGeo: false },
+					enabled: true
+				}
+			]
+		}
+	]
+};
+
+const testCatalog = mapCatalogResponse(CATALOG_RESPONSE);
+
+function makeVehicle(overrides: Partial<UiVehicle> = {}): UiVehicle {
+	return {
+		vin: 'KM8KRDDF0SU000001',
+		make: 'Hyundai',
+		makeSlug: 'hyundai',
+		model: 'IONIQ 5',
+		modelSlug: 'ioniq-5',
+		modelKey: 'hyundai/ioniq-5',
+		modelVariant: null,
+		modelYear: 2026,
+		trim: 'Limited',
+		exteriorColor: 'Atlas White',
+		exteriorFamily: 'white',
+		exteriorSwatch: { hex: '#f2f2ef' },
+		interiorColor: 'Black',
+		interiorSwatch: null,
+		drivetrain: 'AWD',
+		drivetrainLabel: 'All Wheel Drive',
+		msrp: 56000,
+		pricing: { advertised: 54000 },
+		availability: { status: 'IN_STOCK', label: 'Dealer Stock', date: null },
+		seller: { type: 'DEALER' },
+		dealerCode: 'hyundai:CA001',
+		dealer: {
+			code: 'CA001',
+			name: 'Alpha Hyundai',
+			address: '100 Main St',
+			city: 'Beverly Hills',
+			state: 'CA',
+			zip: '90210',
+			phone: '+13105550100',
+			websiteUrl: 'https://alpha.example.com',
+			geo: { lat: 34.07, lon: -118.4, precision: 'EXACT' }
+		},
+		distanceMiles: 5.0,
+		upstreamDaysOnLot: 8,
+		links: {},
+		media: { kind: 'RENDER', render: 'https://img.example/1.png', profile: null, hotlinkOnly: true, attribution: null },
+		attribution: null,
+		detailRef: 'ref-1',
+		...overrides
+	};
+}
+
+function makeInventory(
+	modelKey: string,
+	vehicles: UiVehicle[],
+	overrides: Partial<UiInventoryResponse['meta']> = {}
+): UiInventoryResponse {
+	const [make, model] = modelKey.split('/');
+	return {
+		modelKey,
+		make,
+		model,
+		zip: '90210',
+		radius: 25,
+		center: { lat: 34.07, lon: -118.4 },
+		fetchedAt: '2026-12-07T12:00:00Z',
+		meta: {
+			years: [2025, 2026, 2027],
+			totalReported: vehicles.length,
+			returned: vehicles.length,
+			complete: true,
+			warnings: [],
+			unreportedFields: [],
+			totalsAllowed: true,
+			fetchedAt: '2026-12-07T12:00:00Z',
+			source: make,
+			...overrides
+		},
+		vehicles
+	};
+}
+
+describe('CatalogState', () => {
+	it('loads catalog, exposes selectable models and fuzzy search, and formats photo URLs', async () => {
+		const state = new CatalogState();
+		const fetchImpl = vi.fn(
+			async () =>
+				new Response(JSON.stringify(CATALOG_RESPONSE), {
+					status: 200,
+					headers: { 'content-type': 'application/json' }
+				})
+		);
+
+		await state.load({ fetchImpl, force: true });
+		expect(state.ready).toBe(true);
+		expect(state.modelYearWindow).toEqual({ first: 2025, last: 2027 });
+		expect(state.makes).toHaveLength(2);
+		expect(state.models).toHaveLength(3);
+		expect(state.byKey['hyundai/ioniq-5']?.model).toBe('IONIQ 5');
+		expect(state.makeSlugs.has('hyundai')).toBe(true);
+		expect(state.hasMake('ford')).toBe(true);
+		expect(state.defaultModelKey).toBe('hyundai/ioniq-5');
+		expect(state.selectableModels).toHaveLength(2);
+		expect(state.has('ford/mustang-mach-e')).toBe(true);
+		expect(state.search('ioniq5').map((m) => m.key)).toEqual(['hyundai/ioniq-5']);
+		expect(state.search('sedan').map((m) => m.key)).toEqual(['hyundai/ioniq-6']);
+		expect(state.search('nomatch')).toEqual([]);
+		expect(searchModels(state.selectableModels, '').length).toBe(2);
+
+		// Cached load returns without refetching
+		await state.load({ fetchImpl });
+		expect(fetchImpl).toHaveBeenCalledTimes(1);
+
+		const photo = { file: '2023-ioniq5-2', focus: '42% 74%' };
+		expect(photoSrc(photo, 480)).toBe('/img/models/2023-ioniq5-2-480.webp');
+		expect(photoSrcset(photo)).toContain('1600w');
+
+		// Error handling
+		const failing = new CatalogState();
+		const errFetch = vi.fn(
+			async () =>
+				new Response(
+					JSON.stringify({ error: { code: 'INTERNAL_ERROR', message: 'Boom', requestId: 'r1' } }),
+					{ status: 500, headers: { 'content-type': 'application/json' } }
+				)
+		);
+		expect(await failing.load({ fetchImpl: errFetch, force: true })).toBeNull();
+		expect(failing.status).toBe('error');
+		expect(failing.error?.code).toBe('INTERNAL_ERROR');
+
+		state.setCatalog(testCatalog);
+		expect(state.ready).toBe(true);
+		state.reset();
+		expect(state.ready).toBe(false);
+		expect(state.defaultModelKey).toBeNull();
+	});
+});
+
+describe('ResultsState (SRCH-006, CAT-005, FLT-*, RES-*, MSG-001)', () => {
+	it('skips CAT-005 disabled models with zero fetch calls and sets allDisabled', async () => {
+		const fetcher = vi.fn();
+		const state = new ResultsState({ catalog: testCatalog, fetchInventory: fetcher });
+
+		await state.load({
+			models: ['ford/mustang-mach-e'],
+			zip: '10001',
+			radius: 50,
+			view: 'table',
+			year: null
+		});
+
+		expect(fetcher).not.toHaveBeenCalled();
+		expect(state.allDisabled).toBe(true);
+		expect(state.allFailed).toBe(false);
+		expect(state.noInventory).toBe(false);
+		expect(state.loads['ford/mustang-mach-e']?.state).toBe('disabled');
+	});
+
+	it('aborts stale searches and discards late responses (SRCH-006)', async () => {
+		let resolveFirst!: (v: UiInventoryResponse) => void;
+		let capturedFirstSignal: AbortSignal | undefined;
+
+		const fetcher = vi.fn((make: string, model: string, zip: string, _radius: number, opts?: { signal?: AbortSignal }) => {
+			if (zip === '90210') {
+				capturedFirstSignal = opts?.signal;
+				return new Promise<UiInventoryResponse>((resolve) => {
+					resolveFirst = resolve;
+				});
+			}
+			return Promise.resolve(
+				makeInventory(`${make}/${model}`, [makeVehicle({ vin: 'KM8KRDDF0SU999999', msrp: 48000 })])
+			);
+		});
+
+		const state = new ResultsState({ catalog: testCatalog, fetchInventory: fetcher });
+		const firstLoad = state.load({
+			models: ['hyundai/ioniq-5'],
+			zip: '90210',
+			radius: 25,
+			view: 'table',
+			year: null
+		});
+		const secondLoad = state.load({
+			models: ['hyundai/ioniq-5'],
+			zip: '10036',
+			radius: 25,
+			view: 'table',
+			year: null
+		});
+
+		await secondLoad;
+		expect(capturedFirstSignal?.aborted).toBe(true);
+
+		// Stale search resolves late — must be discarded
+		resolveFirst(makeInventory('hyundai/ioniq-5', [makeVehicle({ vin: 'KM8KRDDF0SU111111' })]));
+		await firstLoad;
+
+		expect(state.all.map((v) => v.vin)).toEqual(['KM8KRDDF0SU999999']);
+	});
+
+	it('isolates per-model errors and supports single-model retry and retryAll (MSG-001)', async () => {
+		const reported: string[] = [];
+		let failIoniq6 = true;
+		const fetcher = vi.fn(async (make: string, model: string) => {
+			const key = `${make}/${model}`;
+			if (key === 'hyundai/ioniq-6' && failIoniq6) {
+				throw new ApiError({
+					status: 502,
+					code: 'UPSTREAM_ERROR',
+					message: 'Upstream 502',
+					retryable: true
+				});
+			}
+			return makeInventory(key, [
+				makeVehicle({ vin: key === 'hyundai/ioniq-5' ? 'KM8KRDDF0SU000001' : 'KM8KRDDF0SU000002', modelKey: key, modelSlug: model })
+			]);
+		});
+
+		const state = new ResultsState({
+			catalog: testCatalog,
+			fetchInventory: fetcher,
+			reportError: (m) => reported.push(m)
+		});
+
+		await state.load({
+			models: ['hyundai/ioniq-5', 'hyundai/ioniq-6'],
+			zip: '90210',
+			radius: 25,
+			view: 'table',
+			year: null
+		});
+
+		expect(state.allFailed).toBe(false);
+		expect(state.loads['hyundai/ioniq-5']?.state).toBe('ready');
+		expect(state.loads['hyundai/ioniq-6']?.state).toBe('error');
+		expect(state.all).toHaveLength(1);
+		expect(reported).toHaveLength(1);
+
+		// Retry only the failed model
+		failIoniq6 = false;
+		fetcher.mockClear();
+		await state.retry('hyundai/ioniq-6');
+		expect(fetcher).toHaveBeenCalledTimes(1);
+		expect(fetcher).toHaveBeenCalledWith('hyundai', 'ioniq-6', '90210', 25, expect.any(Object));
+		expect(state.all).toHaveLength(2);
+	});
+
+	it('handles all-failed error state, retryAll, MAKE_DISABLED 503, and noInventory', async () => {
+		const fetcher = vi
+			.fn()
+			.mockRejectedValueOnce(
+				new ApiError({ status: 503, code: 'UPSTREAM_ERROR', message: 'Down', retryable: true })
+			)
+			.mockResolvedValueOnce(makeInventory('hyundai/ioniq-5', []));
+
+		const state = new ResultsState({
+			catalog: testCatalog,
+			fetchInventory: fetcher,
+			reportError: () => {}
+		});
+
+		await state.load({
+			models: ['hyundai/ioniq-5'],
+			zip: '00501',
+			radius: 10,
+			view: 'table',
+			year: null
+		});
+		expect(state.allFailed).toBe(true);
+		expect(state.noInventory).toBe(false);
+
+		await state.retryAll();
+		expect(state.allFailed).toBe(false);
+		expect(state.noInventory).toBe(true);
+
+		// Runtime 503 MAKE_DISABLED turns into disabled state
+		const disabledFetcher = vi.fn().mockRejectedValue(
+			new ApiError({ status: 503, code: 'MAKE_DISABLED', message: 'Disabled now', retryable: false })
+		);
+		const s2 = new ResultsState({ catalog: testCatalog, fetchInventory: disabledFetcher });
+		await s2.load({
+			models: ['hyundai/ioniq-5'],
+			zip: '90210',
+			radius: 25,
+			view: 'table',
+			year: null
+		});
+		expect(s2.allDisabled).toBe(true);
+
+		// Mixed ready(0) + disabled sets noInventory=true (never filter EmptyState)
+		const emptyFetcher = vi.fn(async () => makeInventory('hyundai/ioniq-5', []));
+		const s3 = new ResultsState({ catalog: testCatalog, fetchInventory: emptyFetcher });
+		await s3.load({
+			models: ['hyundai/ioniq-5', 'ford/mustang-mach-e'],
+			zip: '00501',
+			radius: 10,
+			view: 'table',
+			year: null
+		});
+		expect(s3.noInventory).toBe(true);
+		expect(s3.allDisabled).toBe(false);
+		expect(s3.allFailed).toBe(false);
+
+		// Mixed error + disabled sets allNonReadyFailed=true (never filter EmptyState)
+		const errFetcher = vi
+			.fn()
+			.mockRejectedValue(new ApiError({ status: 502, code: 'UPSTREAM_ERROR', message: 'Boom', retryable: true }));
+		const s4 = new ResultsState({
+			catalog: testCatalog,
+			fetchInventory: errFetcher,
+			reportError: () => {}
+		});
+		await s4.load({
+			models: ['hyundai/ioniq-5', 'ford/mustang-mach-e'],
+			zip: '90210',
+			radius: 25,
+			view: 'table',
+			year: null
+		});
+		expect(s4.allNonReadyFailed).toBe(true);
+		expect(s4.noInventory).toBe(false);
+	});
+
+	it('filters, cross-counts facets, sorts all keys, groups builds & dealers, and prunes empty legacy year', async () => {
+		const v1 = makeVehicle({
+			vin: 'KM8KRDDF0SU000001',
+			modelYear: 2026,
+			trim: 'Limited',
+			exteriorColor: 'Atlas White',
+			exteriorFamily: 'white',
+			interiorColor: 'Black',
+			drivetrain: 'AWD',
+			msrp: 56000,
+			pricing: { advertised: 53000 },
+			availability: { status: 'IN_STOCK', label: 'Dealer Stock', date: null },
+			distanceMiles: 4.5
+		});
+		const v2 = makeVehicle({
+			vin: 'KM8KRDDF0SU000002',
+			modelYear: 2026,
+			trim: 'Limited',
+			exteriorColor: 'Atlas White',
+			exteriorFamily: 'white',
+			interiorColor: 'Black',
+			drivetrain: 'AWD',
+			msrp: 56000,
+			pricing: { advertised: 55000 },
+			availability: { status: 'IN_TRANSIT', label: 'In Transit', date: '2026-12-20' },
+			dealerCode: 'hyundai:CA002',
+			dealer: {
+				code: 'CA002',
+				name: 'Beta Hyundai',
+				address: '200 Oak Ave',
+				city: 'Santa Monica',
+				state: 'CA',
+				zip: '90401',
+				phone: null,
+				websiteUrl: null,
+				geo: { lat: 34.01, lon: -118.49, precision: 'ZIP' }
+			},
+			distanceMiles: 12.0
+		});
+		const v3 = makeVehicle({
+			vin: 'KM8KRDDF0SU000003',
+			modelYear: 2025,
+			trim: 'SEL',
+			exteriorColor: 'Lucid Blue',
+			exteriorFamily: 'blue',
+			interiorColor: null,
+			drivetrain: 'RWD',
+			msrp: 48000,
+			pricing: { advertised: null },
+			availability: { status: 'IN_PRODUCTION', label: 'In Production', date: '2027-01-10' },
+			distanceMiles: 20.0
+		});
+		const outsideRadius = makeVehicle({
+			vin: 'KM8KRDDF0SU000004',
+			distanceMiles: 35.0
+		});
+
+		const fetcher = vi.fn(async () =>
+			makeInventory('hyundai/ioniq-5', [v1, v2, v3, outsideRadius], {
+				unreportedFields: ['interiorColor']
+			})
+		);
+
+		const state = new ResultsState({ catalog: testCatalog, fetchInventory: fetcher });
+		await state.load({
+			models: ['hyundai/ioniq-5'],
+			zip: '90210',
+			radius: 25,
+			view: 'table',
+			year: 2027 // Not in results -> pruned after settle with notice (URL-003, FLT-006)
+		});
+
+		expect(state.prunedYearNotice).toBe(2027);
+		expect(state.filters.years).toEqual([]);
+		expect(state.all).toHaveLength(3); // outsideRadius clipped
+		expect(state.countFor('hyundai/ioniq-5')).toBe(3);
+		expect(effectivePrice(v1)).toBe(53000);
+		expect(priceDelta(v1)).toBe(-3000);
+		expect(priceDelta(v3)).toBeNull();
+		expect(buildKey(v1)).toBe(buildKey(v2));
+		expect(dealerKey(v1)).toBe('hyundai:CA001');
+
+		// Build groups collapse v1 & v2 into one build
+		expect(state.groups).toHaveLength(2);
+		expect(state.groups[0].vehicles).toHaveLength(2);
+		expect(state.groups[0].minPrice).toBe(53000);
+		expect(state.dealers).toHaveLength(2);
+		expect(state.mapDealers).toHaveLength(2);
+		expect(state.priceBounds).toEqual({ min: 48000, max: 55000 });
+
+		// Unified On lot toggle (FLT-001)
+		state.toggleOnLot();
+		expect(state.onLot).toBe(true);
+		expect(state.filtered.map((v) => v.vin)).toEqual(['KM8KRDDF0SU000001']);
+		expect(state.facetCounts.availability.get('IN_TRANSIT')).toBe(1); // own facet ignored in counts!
+
+		// Clear filters resets everything
+		state.clearFilters();
+		expect(state.filtered).toHaveLength(3);
+
+		// Missing-field interior guard (FLT-003)
+		state.toggle('interiors', 'hyundai/ioniq-5|Black');
+		expect(state.interiorGuard).toEqual(['Hyundai']);
+		expect(state.filtered).toHaveLength(2);
+		state.filters = { ...state.filters, includeUnspecifiedInterior: true };
+		expect(state.filtered).toHaveLength(3);
+		state.clearFilters();
+
+		// Price range and belowMsrp
+		state.filters = { ...state.filters, minPrice: 50000, maxPrice: 54000, belowMsrp: true };
+		expect(state.filtered.map((v) => v.vin)).toEqual(['KM8KRDDF0SU000001']);
+		state.clearFilters();
+
+		// Exercise every sort key in both directions
+		for (const key of ['distance', 'price', 'savings', 'stock', 'year', 'vehicle', 'color', 'drive', 'dealer'] as const) {
+			state.setSort(key, 1);
+			expect(state.sorted).toHaveLength(3);
+			state.setSort(key);
+			expect(state.sortDir).toBe(-1);
+			expect(state.sorted).toHaveLength(3);
+		}
+
+		// URL filter read/write round-trip via buildUrl + readFilters
+		state.setView('builds');
+		state.toggle('drivetrains', 'AWD');
+		const built = state.buildUrl();
+		expect(built).toContain('view=builds');
+		expect(built).toContain('drive=AWD');
+		const parsed = new URL(built, 'https://theevfinder.com');
+		state.clearFilters();
+		state.readFilters(parsed.search);
+		expect(state.filters.drivetrains).toEqual(['AWD']);
+	});
+
+	it('prunes absent facet selections after all models settle cleanly and promotes legacy ext color names (FLT-006)', async () => {
+		const v1 = makeVehicle({
+			vin: 'KM8KRDDF0SU000011',
+			exteriorColor: 'Atlas White',
+			exteriorFamily: 'white',
+			drivetrain: 'AWD',
+			trim: 'Limited'
+		});
+		const fetcher = vi.fn(async () => makeInventory('hyundai/ioniq-5', [v1]));
+		const state = new ResultsState({ catalog: testCatalog, fetchInventory: fetcher });
+
+		const loadPromise = state.load({
+			models: ['hyundai/ioniq-5'],
+			zip: '90210',
+			radius: 25,
+			view: 'table',
+			year: null
+		});
+		// Restore URL filters containing both valid and absent facet values plus exact legacy ext color
+		state.readFilters('?ext=Atlas+White&drive=AWD,FWD&trim=Limited,NonExistent&dealer=hyundai:CA001,hyundai:MISSING');
+		await loadPromise;
+
+		expect(state.filters.families).toEqual(['white']);
+		expect(state.filters.exteriorColors).toEqual([]);
+		expect(state.filters.drivetrains).toEqual(['AWD']);
+		expect(state.filters.trims).toEqual(['Limited']);
+		expect(state.filters.dealers).toEqual(['hyundai:CA001']);
+	});
+});
+
+describe('ShortlistState & localStorage privacy (VIEW-006, NFR-004)', () => {
+	beforeEach(() => {
+		localStorage.clear();
+		sessionStorage.clear();
+	});
+
+	it('persists strictly the 4 pin metadata fields in localStorage and never stores ZIP or pricing', () => {
+		const s = new ShortlistState();
+		const v1 = makeVehicle({ vin: 'KM8KRDDF0SU000001' });
+		const v2 = makeVehicle({ vin: 'KM8KRDDF0SU000002' });
+
+		s.toggle(v1);
+		s.toggle(v2);
+		expect(s.has(v1.vin)).toBe(true);
+		expect(s.vehicles).toHaveLength(2);
+
+		const raw = localStorage.getItem('evf.pins.v1');
+		expect(raw).not.toBeNull();
+		const parsed = JSON.parse(raw!) as Record<string, unknown>[];
+		expect(parsed).toHaveLength(2);
+		for (const item of parsed) {
+			expect(Object.keys(item).sort()).toEqual(['makeSlug', 'modelSlug', 'savedAt', 'vin']);
+			expect(JSON.stringify(item)).not.toContain('90210');
+			expect(JSON.stringify(item)).not.toContain('54000');
+		}
+
+		// Dismiss hides bar only — stars and localStorage remain untouched
+		s.dismiss();
+		expect(s.dismissed).toBe(true);
+		expect(s.pins).toHaveLength(2);
+		expect(localStorage.getItem('evf.pins.v1')).not.toBeNull();
+
+		// Starring a 3rd vehicle brings bar back
+		s.toggle(makeVehicle({ vin: 'KM8KRDDF0SU000003' }));
+		expect(s.dismissed).toBe(false);
+
+		// Cap at 5 vehicles
+		s.toggle(makeVehicle({ vin: 'KM8KRDDF0SU000004' }));
+		s.toggle(makeVehicle({ vin: 'KM8KRDDF0SU000005' }));
+		s.toggle(makeVehicle({ vin: 'KM8KRDDF0SU000006' }));
+		expect(s.pins).toHaveLength(5);
+		expect(s.has('KM8KRDDF0SU000006')).toBe(false);
+
+		// Reload restoration from localStorage + hydrateFromResults
+		sessionStorage.clear();
+		const reloaded = new ShortlistState();
+		expect(reloaded.pins).toHaveLength(5);
+		reloaded.hydrateFromResults([v1, v2]);
+		expect(reloaded.vehicles.map((v) => v.vin)).toEqual([v1.vin, v2.vin]);
+
+		// Clear empties stars and localStorage
+		reloaded.clear();
+		expect(reloaded.pins).toHaveLength(0);
+		expect(reloaded.vehicles).toHaveLength(0);
+		expect(localStorage.getItem('evf.pins.v1')).toBeNull();
+	});
+
+	it('stores view and group preferences without touching ZIP, and supports theme, set, showBar and copyText', async () => {
+		expect(readStoredView()).toBe('table');
+		writeStoredView('builds');
+		expect(readStoredView()).toBe('builds');
+
+		expect(readStoredGroup()).toBe(true);
+		writeStoredGroup(false);
+		expect(readStoredGroup()).toBe(false);
+
+		const initialTheme = theme.current;
+		theme.toggle();
+		expect(theme.current).not.toBe(initialTheme);
+		expect(localStorage.getItem('evf.theme')).toBe(theme.current);
+		theme.toggle();
+		expect(theme.current).toBe(initialTheme);
+
+		const s = new ShortlistState();
+		const v1 = makeVehicle({ vin: 'KM8KRDDF0SU000010' });
+		s.set([v1]);
+		expect(s.pins).toHaveLength(1);
+		s.dismiss();
+		expect(s.dismissed).toBe(true);
+		s.showBar();
+		expect(s.dismissed).toBe(false);
+		s.clear();
+
+		// copyText with Clipboard API
+		const writeText = vi.fn(async () => {});
+		Object.defineProperty(navigator, 'clipboard', {
+			value: { writeText },
+			configurable: true
+		});
+		await copyText('KM8KRDDF0SU000010', 'VIN copied');
+		expect(writeText).toHaveBeenCalledWith('KM8KRDDF0SU000010');
+		expect(toasts.items.some((t) => t.text === 'VIN copied')).toBe(true);
+	});
+});

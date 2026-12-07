@@ -2,11 +2,15 @@
 	import { untrack } from 'svelte';
 	import { goto, replaceState } from '$app/navigation';
 	import { page } from '$app/state';
-	import { ResultsState, provideResults } from '#lib/results.svelte.ts';
-	import { parseSearch, searchTitle } from '#lib/search-url.ts';
-	import type { Vehicle } from '#lib/types.ts';
-	import { SHORTLIST_MAX, desktop, shortlist, wide } from '#lib/ui.svelte.ts';
-	import { isVin } from '#lib/vin-wmi.ts';
+	import ExternalLink from '@lucide/svelte/icons/external-link';
+	import Info from '@lucide/svelte/icons/info';
+	import TriangleAlert from '@lucide/svelte/icons/triangle-alert';
+	import type { UiVehicle } from '#lib/api/types.ts';
+	import { catalog } from '#lib/state/catalog.svelte.ts';
+	import { ResultsState, provideResults } from '#lib/state/results.svelte.ts';
+	import { SHORTLIST_MAX, desktop, readStoredGroup, readStoredView, shortlist, wide } from '#lib/state/ui.svelte.ts';
+	import { parseSearch, searchDescription, searchTitle } from '#lib/url/codec.ts';
+	import { isVin } from '#lib/vin/wmi.ts';
 	import BuildsGrid from './BuildsGrid.svelte';
 	import CompareList from './CompareList.svelte';
 	import CompareTable from './CompareTable.svelte';
@@ -14,7 +18,6 @@
 	import DealersView from './DealersView.svelte';
 	import FacetPanel from './FacetPanel.svelte';
 	import FilterSheet from './FilterSheet.svelte';
-	import MapView from './MapView.svelte';
 	import ModelStrip from './ModelStrip.svelte';
 	import NoInventory from './NoInventory.svelte';
 	import Notices from './Notices.svelte';
@@ -25,29 +28,35 @@
 	const results = provideResults(new ResultsState());
 	let filtersOpen = $state(false);
 	let railOpen = $state(true);
+	let showErrorDetail = $state(false);
 
-	// Deep links: `vin` opens that vehicle's sticker (C8), `pins` restores a shared Comparator and
-	// `compare=1` opens it (D10). Read from arriving URLs and applied once the search's inventory loads.
+	// Deep links: `vin` opens that vehicle's sticker (DET-001), `pins` restores a shared Comparator
+	// and `compare=1` opens it (VIEW-006). Applied once the search's inventory loads.
 	let pendingVin = $state<string | null>(null);
 	let pendingPins = $state<string[] | null>(null);
 	let pendingCompare = $state(false);
-	// A linked VIN that isn't in these results (sold, or outside the radius): its sticker looks it up by VIN.
 	let lookupVin = $state<string | null>(null);
 
 	// URL → state: every navigation re-hydrates the search (URL-004); filters restore only on a new search.
-	// `page.url` changes only on real navigations: the shallow rewrites below leave it alone.
 	$effect(() => {
 		const url = new URL(page.url.href);
-		const q = parseSearch(url, page.params);
+		const q = parseSearch(url, page.params, catalog, { preferredView: readStoredView() });
 		untrack(() => {
 			if (!q.models.length) {
 				goto('/', { replaceState: true });
 				return;
 			}
 			const isNew =
-				q.models.join() !== results.query.models.join() || q.zip !== results.query.zip || q.radius !== results.query.radius;
-			results.load(q);
-			if (isNew) results.readFilters(url.searchParams);
+				q.models.join() !== results.query.models.join() ||
+				q.zip !== results.query.zip ||
+				q.radius !== results.query.radius;
+			void results.load(q);
+			if (isNew) {
+				results.readFilters(url.search);
+				if (!url.searchParams.has('group') && !url.searchParams.has('grp')) {
+					results.groupBuilds = readStoredGroup();
+				}
+			}
 			const sp = url.searchParams;
 			pendingVin = sp.get('vin')?.trim().toUpperCase() || null;
 			pendingPins = sp.get('pins')?.split(',').filter(Boolean).slice(0, SHORTLIST_MAX) ?? null;
@@ -55,12 +64,15 @@
 		});
 	});
 
+	// Hydrate persisted Comparator pins and pending deep-link params once inventory settles.
 	$effect(() => {
-		if (!(pendingVin || pendingPins || pendingCompare) || results.loading || !Object.keys(results.loads).length) return;
+		if (results.loading || !Object.keys(results.loads).length) return;
+		const allVehicles = results.all;
 		untrack(() => {
+			if (allVehicles.length) shortlist.hydrateFromResults(allVehicles);
 			if (pendingPins) {
-				const byVin = new Map(results.all.map((v) => [v.vin, v]));
-				const list = pendingPins.map((vin) => byVin.get(vin)).filter((v): v is Vehicle => !!v);
+				const byVin = new Map(allVehicles.map((v) => [v.vin, v]));
+				const list = pendingPins.map((vin) => byVin.get(vin)).filter((v): v is UiVehicle => !!v);
 				if (list.length) shortlist.set(list);
 				pendingPins = null;
 			}
@@ -69,7 +81,7 @@
 				pendingCompare = false;
 			}
 			if (pendingVin) {
-				const hit = results.all.find((v) => v.vin === pendingVin);
+				const hit = allVehicles.find((v) => v.vin === pendingVin);
 				if (hit) results.selected = hit;
 				else if (isVin(pendingVin)) lookupVin = pendingVin;
 				pendingVin = null;
@@ -77,35 +89,57 @@
 		});
 	});
 
-	// State → URL: filters, sort, view, the open vehicle and the open Comparator are shareable without
-	// adding history entries (URL-005). Compared with the address bar, not `page.url`, which shallow
-	// rewrites never update.
+	// State → URL (URL-001, URL-005): normalize path/zip/view and sync filters, sort, group, open vin, compare.
 	$effect(() => {
-		const url = new URL(location.href);
-		const sp = url.searchParams;
-		results.writeFilters(sp);
-		if (results.query.view === 'table') sp.delete('view');
-		else sp.set('view', results.query.view);
+		if (!results.query.models.length) return;
 		const vin = results.selected?.vin ?? lookupVin ?? pendingVin;
-		if (vin) sp.set('vin', vin);
-		else sp.delete('vin');
-		if (pendingPins) sp.set('pins', pendingPins.join(','));
-		else sp.delete('pins');
-		if (shortlist.open || pendingCompare) sp.set('compare', '1');
-		else sp.delete('compare');
-		const next = url.pathname + '?' + sp.toString().replace(/%2F/g, '/').replace(/%2C/g, ',');
+		const pins = pendingPins ?? (shortlist.open ? shortlist.vehicles.map((v) => v.vin) : null);
+		const next = results.buildUrl({
+			vin,
+			pins,
+			compare: shortlist.open || pendingCompare
+		});
 		if (next !== location.pathname + location.search) replaceState(next, {});
 	});
 
 	const view = $derived(results.query.view);
-	// Nothing to browse: a search with no stock in range (RES-007 state 1), or a ZIP the prototype has no
-	// snapshot for (Notices says so). The views, the control rail and the filters step aside.
-	const bare = $derived(results.noInventory || results.coverage === 'none');
+	// Mutually exclusive overall empty/error/disabled states (SRCH-006).
+	const bare = $derived(
+		results.noInventory || results.allFailed || results.allNonReadyFailed || results.allDisabled
+	);
 	const showRail = $derived(wide.current && railOpen && view !== 'map');
+
+	const primaryError = $derived.by(() => {
+		for (const k of results.query.models) {
+			const l = results.loads[k];
+			if (l?.state === 'error') return l.error;
+		}
+		return null;
+	});
+
+	const primaryNotice = $derived.by(() => {
+		for (const k of results.query.models) {
+			const l = results.loads[k];
+			if (l?.state === 'disabled') return { model: catalog.get(k), notice: l.notice };
+		}
+		return null;
+	});
+
+	const safeNoticeUrl = $derived.by(() => {
+		const raw = primaryNotice?.notice?.url;
+		if (!raw) return null;
+		try {
+			const parsed = new URL(raw);
+			return parsed.protocol === 'https:' || parsed.protocol === 'http:' ? parsed.href : null;
+		} catch {
+			return null;
+		}
+	});
 </script>
 
 <svelte:head>
-	<title>{searchTitle(results.query.models)}</title>
+	<title>{searchTitle(results.query.models, catalog)}</title>
+	<meta name="description" content={searchDescription(results.query.models, catalog)} />
 </svelte:head>
 
 <!-- Desktop Map is an app shell: the page stops scrolling and the map fills everything below the rail. -->
@@ -115,7 +149,51 @@
 	<Notices />
 	{#if bare}
 		<main id="main" class="mx-auto w-full max-w-[1920px] px-3 pb-28 md:px-6 xl:px-8">
-			{#if results.noInventory}<NoInventory />{/if}
+			{#if results.allDisabled && primaryNotice}
+				<!-- MSG-002 / CAT-005 informational card: plain text + sanitized link, zero raw HTML. -->
+				<section class="mx-auto mt-4 flex max-w-[600px] flex-col items-center rounded-[12px] bg-surface px-5 pt-8 pb-6 text-center shadow-[inset_0_0_0_1px_var(--line)] md:mt-8 md:px-10 md:pt-10 md:pb-8" role="status">
+					<span class="grid size-11 place-items-center rounded-full bg-info-bg text-info"><Info size={22} /></span>
+					<h2 class="display mt-3 text-[1.5rem] leading-tight font-semibold md:text-[1.75rem]">
+						{primaryNotice.notice?.title ?? 'Inventory Not Available'}
+					</h2>
+					<p class="mt-2.5 max-w-[50ch] text-[0.9375rem] leading-relaxed text-pretty text-ink-2">
+						{primaryNotice.notice?.body ??
+							`Inventory information for the ${primaryNotice.model ? `${primaryNotice.model.make} ${primaryNotice.model.model}` : 'selected vehicle'} is not available at this time.`}
+					</p>
+					{#if safeNoticeUrl}
+						<a href={safeNoticeUrl} target="_blank" rel="noopener noreferrer" class="btn-volt mt-5 h-11 px-5">
+							Visit manufacturer site <ExternalLink size={15} />
+						</a>
+					{/if}
+				</section>
+			{:else if results.allFailed || results.allNonReadyFailed}
+				<!-- MSG-001 all-failed error card -->
+				<section class="mx-auto mt-4 flex max-w-[600px] flex-col items-center rounded-[12px] bg-surface px-5 pt-8 pb-6 text-center shadow-[inset_0_0_0_1px_var(--line)] md:mt-8 md:px-10 md:pt-10 md:pb-8" role="alert">
+					<span class="grid size-11 place-items-center rounded-full bg-markup-bg text-markup"><TriangleAlert size={22} /></span>
+					<h2 class="display mt-3 text-[1.5rem] leading-tight font-semibold md:text-[1.75rem]">
+						Hmm, There's Been an Error
+					</h2>
+					<p class="mt-2.5 max-w-[50ch] text-[0.9375rem] leading-relaxed text-pretty text-ink-2">
+						{primaryError?.message ?? 'The inventory service could not complete your request.'}
+					</p>
+					<p class="mt-1 text-[0.875rem] text-ink-3">Please adjust your search and retry.</p>
+					<div class="mt-5 flex flex-wrap items-center justify-center gap-2">
+						<button type="button" class="btn-volt h-11 px-6" onclick={() => void results.retryAll()}>Retry</button>
+						{#if primaryError?.code || primaryError?.requestId}
+							<button type="button" class="btn-ghost h-11 px-4" aria-expanded={showErrorDetail} onclick={() => (showErrorDetail = !showErrorDetail)}>
+								{showErrorDetail ? 'Hide details' : 'Details'}
+							</button>
+						{/if}
+					</div>
+					{#if showErrorDetail && primaryError}
+						<p class="num mt-4 rounded-md bg-surface-2 px-3 py-2 font-mono text-[0.75rem] text-ink-3">
+							{primaryError.code}{primaryError.requestId ? ` · ${primaryError.requestId}` : ''}
+						</p>
+					{/if}
+				</section>
+			{:else if results.noInventory}
+				<NoInventory />
+			{/if}
 		</main>
 	{:else}
 		<ControlRail
@@ -128,7 +206,12 @@
 
 		{#if view === 'map'}
 			<main id="main" class="flex min-h-0 flex-1 flex-col" aria-busy={results.loading}>
-				<MapView />
+				<!-- Lazy-loaded only when the Map view is opened so maplibre-gl never enters the initial bundle (VIEW-001, NFR-001). -->
+				{#await import('./MapView.svelte')}
+					<div class="grid flex-1 place-items-center bg-sunken text-ink-3"><p class="label-micro">Loading map…</p></div>
+				{:then mod}
+					<mod.default />
+				{/await}
 			</main>
 		{:else}
 			<div class="mx-auto flex w-full max-w-[1920px] items-start gap-6 px-3 pb-28 md:px-6 xl:px-8">

@@ -1,9 +1,10 @@
 <script lang="ts">
 	import Pencil from '@lucide/svelte/icons/pencil';
 	import Star from '@lucide/svelte/icons/star';
-	import { BY_KEY, plainName } from '#lib/catalog.ts';
-	import { useResults } from '#lib/results.svelte.ts';
-	import { shortlist } from '#lib/ui.svelte.ts';
+	import { catalog } from '#lib/state/catalog.svelte.ts';
+	import { useResults } from '#lib/state/results.svelte.ts';
+	import { shortlist } from '#lib/state/ui.svelte.ts';
+	import { plainName } from '#lib/url/codec.ts';
 	import Logo from '../ui/Logo.svelte';
 	import ThemeToggle from '../ui/ThemeToggle.svelte';
 	import EditSearch from './EditSearch.svelte';
@@ -12,7 +13,7 @@
 	// after its floating bar is dismissed.
 	const results = useResults();
 	const models = $derived(results.query.models);
-	const names = $derived(models.map((k) => plainName(BY_KEY[k]?.model ?? k)));
+	const names = $derived(models.map((k) => plainName(catalog.get(k)?.model ?? k)));
 	const starred = $derived(shortlist.vehicles.length);
 </script>
 
@@ -46,7 +47,10 @@
 				type="button"
 				class="ml-auto inline-flex h-11 min-w-11 shrink-0 items-center justify-center gap-1.5 rounded-md px-2.5 text-[0.8125rem] font-semibold text-ink shadow-[inset_0_0_0_1px_var(--line-strong)] hover:bg-surface"
 				aria-label="Comparator ({starred})"
-				onclick={() => (shortlist.open = true)}
+				onclick={() => {
+					shortlist.showBar();
+					shortlist.open = true;
+				}}
 			>
 				<Star size={15} strokeWidth={2} fill="currentColor" class="text-star" />
 				<span class="num md:hidden">{starred}</span>

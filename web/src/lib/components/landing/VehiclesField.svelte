@@ -1,14 +1,21 @@
 <script lang="ts">
 	import { Popover } from 'bits-ui';
 	import ChevronDown from '@lucide/svelte/icons/chevron-down';
-	import { BY_KEY, MAX_MODELS, plainName } from '#lib/catalog.ts';
-	import { desktop } from '#lib/ui.svelte.ts';
+	import { catalog } from '#lib/state/catalog.svelte.ts';
+	import { desktop } from '#lib/state/ui.svelte.ts';
+	import { MAX_MODELS, plainName } from '#lib/url/codec.ts';
 	import Sheet from '../ui/Sheet.svelte';
 	import ModelPicker from './ModelPicker.svelte';
 
 	let { selected = $bindable(), class: klass = '' }: { selected: string[]; class?: string } = $props();
 	let open = $state(false);
-	const names = $derived(selected.map((k) => plainName(BY_KEY[k].model)));
+	const names = $derived(selected.map((k) => plainName(catalog.get(k)?.model ?? k)));
+	const fullNames = $derived(
+		selected.map((k) => {
+			const m = catalog.get(k);
+			return m ? `${m.make} ${plainName(m.model)}` : k;
+		})
+	);
 </script>
 
 {#snippet face()}
@@ -16,10 +23,10 @@
 	<span class="mt-1 flex min-w-0 items-center gap-2">
 		<!-- ≥768px: one chip per vehicle. Phones: compact "IONIQ 5, EV6 +1". -->
 		<span class="chips flex min-w-0 flex-1 items-center gap-1.5 overflow-hidden max-md:hidden">
-			{#each selected as key (key)}<span class="model-chip">{plainName(BY_KEY[key].model)}</span>{/each}
+			{#each selected as key, i (key)}<span class="model-chip">{names[i]}</span>{/each}
 		</span>
 		<span class="flex min-w-0 flex-1 items-baseline gap-1.5 md:hidden">
-			<span class="truncate text-[1.0625rem] leading-tight font-semibold text-ink">{names.slice(0, 2).join(', ')}</span>
+			<span class="truncate text-[1.0625rem] leading-tight font-semibold text-ink">{names.slice(0, 2).join(', ') || 'Select EVs'}</span>
 			{#if names.length > 2}<span class="num shrink-0 text-[0.9375rem] font-semibold text-ink-3">+{names.length - 2}</span>{/if}
 		</span>
 		<ChevronDown size={18} class="shrink-0 text-ink-3" />
@@ -28,7 +35,7 @@
 
 {#if desktop.current}
 	<Popover.Root bind:open>
-		<Popover.Trigger class="field {klass}" data-model-picker aria-label="Vehicles: {selected.map((k) => `${BY_KEY[k].make} ${plainName(BY_KEY[k].model)}`).join(', ')}. Change">
+		<Popover.Trigger class="field {klass}" data-model-picker aria-label="Vehicles: {fullNames.join(', ') || 'None selected'}. Change">
 			{@render face()}
 		</Popover.Trigger>
 		<Popover.Portal>

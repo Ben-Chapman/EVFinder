@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { count } from '#lib/format.ts';
-	import { useResults } from '#lib/results.svelte.ts';
+	import { count } from '#lib/format/format.ts';
+	import { useResults } from '#lib/state/results.svelte.ts';
 	import Sheet from '../ui/Sheet.svelte';
 	import FacetPanel from './FacetPanel.svelte';
 

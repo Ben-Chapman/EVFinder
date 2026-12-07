@@ -1,7 +1,7 @@
 <script lang="ts">
 	import Moon from '@lucide/svelte/icons/moon';
 	import Sun from '@lucide/svelte/icons/sun';
-	import { theme } from '#lib/ui.svelte.ts';
+	import { theme } from '#lib/state/ui.svelte.ts';
 
 	let { class: klass = '' }: { class?: string } = $props();
 	const next = $derived(theme.current === 'dark' ? 'light' : 'dark');

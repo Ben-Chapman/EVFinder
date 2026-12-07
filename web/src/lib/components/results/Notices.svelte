@@ -1,54 +1,82 @@
 <script lang="ts">
-	import { goto } from '$app/navigation';
-	import TriangleAlert from '@lucide/svelte/icons/triangle-alert';
 	import Info from '@lucide/svelte/icons/info';
-	import { BY_KEY, FIXTURE_KEYS, MAX_MODELS, plainName } from '#lib/catalog.ts';
-	import { SNAPSHOTS, SNAPSHOT_RADIUS, SNAPSHOT_ZIP } from '#lib/inventory.ts';
-	import { useResults } from '#lib/results.svelte.ts';
-	import { resultsHref } from '#lib/search-url.ts';
+	import TriangleAlert from '@lucide/svelte/icons/triangle-alert';
+	import { catalog } from '#lib/state/catalog.svelte.ts';
+	import { useResults } from '#lib/state/results.svelte.ts';
+	import { MODELS_MAX_MESSAGE, plainName } from '#lib/url/codec.ts';
 
-	// Prototype coverage notices with one-tap fixes (unbundled models, other ZIPs, radius scope).
+	// API-driven notices: truncated model list, pruned legacy year, upstream warnings (partial/capped),
+	// and mixed-search disabled models (URL-001, URL-003, RES-009, CAT-005).
 	const results = useResults();
-	const q = $derived(results.query);
-	const missing = $derived(q.models.filter((k) => !BY_KEY[k]?.fixture));
 
-	function swapInBundled() {
-		const keep = q.models.filter((k) => BY_KEY[k]?.fixture);
-		const fill = FIXTURE_KEYS.filter((k) => !keep.includes(k)).slice(0, Math.max(1, missing.length));
-		const models = [...keep, ...fill].slice(0, MAX_MODELS);
-		goto(resultsHref({ models, zip: SNAPSHOT_ZIP, radius: SNAPSHOT_RADIUS, view: q.view }));
-	}
+	const warnings = $derived.by(() => {
+		const out: { id: string; tone: 'warn' | 'info'; modelLabel: string; message: string }[] = [];
+		for (const key of results.query.models) {
+			const meta = results.metaFor(key);
+			if (!meta?.warnings.length) continue;
+			const entry = catalog.get(key);
+			const modelLabel = entry ? `${entry.make} ${plainName(entry.model)}` : key;
+			for (const w of meta.warnings) {
+				out.push({
+					id: `${key}:${w.code}`,
+					tone: w.code === 'PARTIAL_RESULTS' ? 'warn' : 'info',
+					modelLabel,
+					message: w.message
+				});
+			}
+		}
+		return out;
+	});
+
+	const partialDisabled = $derived.by(() => {
+		if (results.allDisabled) return [];
+		return results.query.models
+			.map((key) => ({ key, load: results.loads[key], model: catalog.get(key) }))
+			.filter((x) => x.load?.state === 'disabled');
+	});
+
+	const hasAny = $derived(
+		Boolean(results.query.truncated) ||
+			results.prunedYearNotice != null ||
+			warnings.length > 0 ||
+			partialDisabled.length > 0
+	);
 </script>
 
-{#if results.coverage === 'none' || missing.length || results.coverage === 'superset'}
+{#if hasAny}
 	<div class="mx-auto grid max-w-[1920px] grid-cols-1 gap-2 px-3 pt-3 md:px-6 xl:px-8">
-		{#if results.coverage === 'none'}
-			<div class="notice warn" role="status">
-				<TriangleAlert size={17} class="mt-0.5 shrink-0" />
-				<p class="flex-1">
-					<b>No snapshot for ZIP {q.zip}.</b> This prototype ships a static inventory snapshot for ZIP 90210 within 25 miles.
-				</p>
-				<button type="button" class="btn-ghost h-11 shrink-0 px-3 text-[0.8125rem]" onclick={() => goto(resultsHref({ ...q, zip: SNAPSHOT_ZIP, radius: SNAPSHOT_RADIUS }))}>
-					Use 90210 · 25 mi
-				</button>
+		{#if results.query.truncated}
+			<div class="notice info" role="status">
+				<Info size={17} class="mt-0.5 shrink-0" />
+				<p class="flex-1">{MODELS_MAX_MESSAGE} Showing the first 5.</p>
 			</div>
 		{/if}
-		{#if missing.length}
+		{#if results.prunedYearNotice != null}
+			<div class="notice info" role="status">
+				<Info size={17} class="mt-0.5 shrink-0" />
+				<p class="flex-1">No {results.prunedYearNotice} listings were found; showing all model years.</p>
+			</div>
+		{/if}
+		{#each warnings as w (w.id)}
+			<div class="notice {w.tone}" role="status">
+				{#if w.tone === 'warn'}
+					<TriangleAlert size={17} class="mt-0.5 shrink-0" />
+				{:else}
+					<Info size={17} class="mt-0.5 shrink-0" />
+				{/if}
+				<p class="flex-1"><b>{w.modelLabel}:</b> {w.message}</p>
+			</div>
+		{/each}
+		{#each partialDisabled as item (item.key)}
+			{@const notice = item.load?.state === 'disabled' ? item.load.notice : null}
 			<div class="notice info" role="status">
 				<Info size={17} class="mt-0.5 shrink-0" />
 				<p class="flex-1">
-					<b>{missing.map((k) => plainName(BY_KEY[k].model)).join(', ')}</b>
-					{missing.length === 1 ? 'is' : 'are'} in the catalog but not in this prototype's snapshot. Bundled: {FIXTURE_KEYS.map((k) => plainName(BY_KEY[k].model)).join(', ')}.
+					<b>{item.model ? `${item.model.make} ${plainName(item.model.model)}` : item.key}:</b>
+					{notice?.body ?? 'Inventory is temporarily unavailable.'}
 				</p>
-				<button type="button" class="btn-ghost h-11 shrink-0 px-3 text-[0.8125rem]" onclick={swapInBundled}>Swap in bundled EVs</button>
 			</div>
-		{/if}
-		{#if results.coverage === 'superset'}
-			<div class="notice info" role="status">
-				<Info size={17} class="mt-0.5 shrink-0" />
-				<p class="flex-1">The snapshot covers {SNAPSHOTS.get(q.zip)} miles of {q.zip}. Widening to {q.radius} miles adds no vehicles in this prototype.</p>
-			</div>
-		{/if}
+		{/each}
 	</div>
 {/if}
 

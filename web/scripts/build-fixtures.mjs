@@ -7,10 +7,10 @@
 // Synthetic records (flagged `synthetic: true`): MY2025 IONIQ 5 clearance units, Ford Mustang Mach-E,
 // BMW iX and Chevrolet Equinox EV, generated at real LA-area dealers with valid-format VINs.
 import { readFile, writeFile, mkdir, rm } from 'node:fs/promises';
-import { candidateMakes } from '../src/lib/vin-wmi.ts';
+import { candidateMakes } from '../src/lib/vin/wmi.ts';
 
 const RAW = new URL('./raw/', import.meta.url);
-const OUT = new URL('../static/data/90210-25/', import.meta.url);
+const OUT = new URL('../tests/fixtures/data/90210-25/', import.meta.url);
 const readJson = async (name) => JSON.parse(await readFile(new URL(name, RAW), 'utf8'));
 
 const hyRaw = await readJson('hyundai-ioniq-5-90210-25.json');
@@ -1024,7 +1024,7 @@ for (const f of files) {
 const EMPTY = { zip: '00501', radius: 10 };
 const emptyCenter = geo[`search:${EMPTY.zip}`];
 if (!emptyCenter) throw new Error(`dealer-geo.json has no search:${EMPTY.zip}; run scripts/geocode-dealers.mjs`);
-const EMPTY_OUT = new URL(`../static/data/${EMPTY.zip}-${EMPTY.radius}/`, import.meta.url);
+const EMPTY_OUT = new URL(`../tests/fixtures/data/${EMPTY.zip}-${EMPTY.radius}/`, import.meta.url);
 await rm(EMPTY_OUT, { recursive: true, force: true });
 await mkdir(EMPTY_OUT, { recursive: true });
 for (const f of files) {

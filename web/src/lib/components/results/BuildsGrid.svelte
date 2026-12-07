@@ -3,9 +3,10 @@
 	import { slide } from 'svelte/transition';
 	import ChevronDown from '@lucide/svelte/icons/chevron-down';
 	import ChevronRight from '@lucide/svelte/icons/chevron-right';
-	import { plainName } from '#lib/catalog.ts';
-	import { count, delta, miles, money, plural } from '#lib/format.ts';
-	import { effectivePrice, priceDelta, useResults, type BuildGroup } from '#lib/results.svelte.ts';
+	import { count, delta, miles, money, plural } from '#lib/format/format.ts';
+	import { effectivePrice, priceDelta, useResults, type BuildGroup } from '#lib/state/results.svelte.ts';
+	import { writeStoredGroup } from '#lib/state/ui.svelte.ts';
+	import { plainName } from '#lib/url/codec.ts';
 	import Disclaimer from '../ui/Disclaimer.svelte';
 	import PaintChip from '../ui/PaintChip.svelte';
 	import PriceDelta from '../ui/PriceDelta.svelte';
@@ -26,6 +27,7 @@
 	<label class="flex h-11 cursor-pointer items-center gap-2.5 text-[0.875rem] font-semibold">
 		<Switch.Root
 			bind:checked={results.groupBuilds}
+			onCheckedChange={(v) => writeStoredGroup(v)}
 			class="relative inline-flex h-6 w-11 shrink-0 items-center rounded-full bg-line-strong p-0.5 transition-colors data-[state=checked]:bg-volt-ink"
 		>
 			<Switch.Thumb class="block size-5 rounded-full bg-surface shadow-hair transition-transform data-[state=checked]:translate-x-5" />
@@ -39,8 +41,8 @@
 
 {#snippet groupSummary(g: BuildGroup)}
 	{#if !g.totalsAllowed}
-		{@const disclaimer = g.lead.attribution?.disclaimer ?? results.metaFor(g.lead.modelKey)?.disclaimer}
-		{@const sourceLabel = g.lead.attribution?.sourceLabel ?? results.metaFor(g.lead.modelKey)?.sourceLabel}
+		{@const disclaimer = g.lead.attribution?.disclaimer ?? undefined}
+		{@const sourceLabel = g.lead.attribution?.sourceLabel ?? undefined}
 		<p class="num flex flex-wrap items-center gap-x-1.5 text-ink-2">
 			<span class="inline-flex items-center gap-0.5">
 				<span>{g.vehicles.length > 1 ? 'From ' : ''}<b class="font-semibold text-ink">{money(g.minPrice)}</b> <span class="font-mono text-[0.6875rem] tracking-[0.06em] text-ink-3">MSRP</span></span>

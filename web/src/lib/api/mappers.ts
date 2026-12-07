@@ -1,0 +1,330 @@
+// Pure mappers from schema-generated API wire payloads to UI view models (RES-001, DET-003).
+import type {
+	ApiDealer,
+	ApiInventoryResponse,
+	ApiVehicle,
+	ApiVinDetailResponse,
+	CatalogLookup,
+	CatalogModel,
+	CatalogPhoto,
+	CatalogResponse,
+	DetailItem,
+	DetailSection,
+	Listing,
+	UiDealer,
+	UiInventoryResponse,
+	UiVehicle,
+	UiVinDetail
+} from './types.ts';
+import { DET003_SECTION_ORDER } from './types.ts';
+
+const COLOR_FAMILY_MAP: Readonly<Record<string, string>> = {
+	BLACK: 'black',
+	WHITE: 'white',
+	GRAY: 'gray',
+	SILVER: 'silver',
+	BLUE: 'blue',
+	RED: 'red',
+	GREEN: 'green',
+	BROWN: 'brown',
+	ORANGE_YELLOW: 'other',
+	OTHER: 'other'
+};
+
+export function mapColorFamily(family: ApiVehicle['exteriorColorFamily']): string | null {
+	if (!family) return null;
+	return COLOR_FAMILY_MAP[family] ?? 'other';
+}
+
+export function mapDealer(dealer: ApiDealer | null | undefined, fallbackCode: string | null): UiDealer {
+	if (!dealer) {
+		return {
+			code: fallbackCode ?? 'unknown',
+			name: 'Dealer not listed',
+			address: null,
+			city: null,
+			state: null,
+			zip: null,
+			phone: null,
+			websiteUrl: null,
+			geo: null
+		};
+	}
+	const hasCoords =
+		dealer.geo != null &&
+		dealer.geo.lat != null &&
+		dealer.geo.lon != null &&
+		dealer.geo.precision !== 'NONE';
+	return {
+		code: dealer.code ?? fallbackCode ?? dealer.name,
+		name: dealer.name,
+		address: dealer.address ?? null,
+		city: dealer.city ?? null,
+		state: dealer.state ?? null,
+		zip: dealer.zip ?? null,
+		phone: dealer.phone ?? null,
+		websiteUrl: dealer.websiteUrl ?? null,
+		geo: hasCoords
+			? {
+					lat: dealer.geo.lat as number,
+					lon: dealer.geo.lon as number,
+					precision: dealer.geo.precision
+				}
+			: null
+	};
+}
+
+function mapMedia(media: ApiVehicle['media']): UiVehicle['media'] {
+	const primary = media.primary ?? null;
+	return {
+		kind: primary?.kind ?? null,
+		render: primary?.url ?? null,
+		profile: primary?.profileUrl ?? null,
+		hotlinkOnly: media.hotlinkOnly,
+		attribution: media.attribution ?? null
+	};
+}
+
+export function mapVehicle(v: ApiVehicle, dealers: Record<string, ApiDealer>): UiVehicle {
+	const dealer = mapDealer(v.dealerCode ? dealers[v.dealerCode] : null, v.dealerCode);
+	return {
+		vin: v.vin,
+		make: v.make,
+		makeSlug: v.makeSlug,
+		model: v.model,
+		modelSlug: v.modelSlug,
+		modelKey: `${v.makeSlug}/${v.modelSlug}`,
+		modelVariant: v.modelVariant,
+		modelYear: v.modelYear,
+		trim: v.trim,
+		exteriorColor: v.exteriorColor,
+		exteriorFamily: mapColorFamily(v.exteriorColorFamily),
+		exteriorSwatch: v.exteriorSwatchHex ? { hex: v.exteriorSwatchHex } : null,
+		interiorColor: v.interiorColor,
+		interiorSwatch: null,
+		drivetrain: v.drivetrain,
+		drivetrainLabel: v.drivetrainLabel,
+		msrp: v.msrp,
+		pricing: v.pricing,
+		availability: v.availability,
+		seller: v.seller,
+		dealerCode: v.dealerCode,
+		dealer,
+		distanceMiles: v.distanceMiles,
+		upstreamDaysOnLot: v.upstreamDaysOnLot,
+		links: v.links,
+		media: mapMedia(v.media),
+		attribution: v.attribution,
+		detailRef: v.detailRef
+	};
+}
+
+export function mapListing(listing: Listing, ref: string | null): UiVehicle {
+	const dealer = mapDealer(listing.dealer, listing.dealerCode);
+	return {
+		vin: listing.vin,
+		make: listing.make,
+		makeSlug: listing.makeSlug,
+		model: listing.model,
+		modelSlug: listing.modelSlug,
+		modelKey: `${listing.makeSlug}/${listing.modelSlug}`,
+		modelVariant: listing.modelVariant,
+		modelYear: listing.modelYear,
+		trim: listing.trim,
+		exteriorColor: listing.exteriorColor,
+		exteriorFamily: mapColorFamily(listing.exteriorColorFamily),
+		exteriorSwatch: listing.exteriorSwatchHex ? { hex: listing.exteriorSwatchHex } : null,
+		interiorColor: listing.interiorColor,
+		interiorSwatch: null,
+		drivetrain: listing.drivetrain,
+		drivetrainLabel: listing.drivetrainLabel,
+		msrp: listing.msrp,
+		pricing: listing.pricing,
+		availability: listing.availability,
+		seller: listing.seller,
+		dealerCode: listing.dealerCode,
+		dealer,
+		distanceMiles: null,
+		upstreamDaysOnLot: listing.upstreamDaysOnLot,
+		links: listing.links,
+		media: mapMedia(listing.media),
+		attribution: listing.attribution,
+		detailRef: ref
+	};
+}
+
+export function mapInventoryResponse(res: ApiInventoryResponse): UiInventoryResponse {
+	const vehicles = res.vehicles.map((v) => mapVehicle(v, res.dealers));
+	const coords: { lat: number; lon: number }[] = [];
+	for (const d of Object.values(res.dealers)) {
+		if (d.geo.lat != null && d.geo.lon != null && d.geo.precision !== 'NONE') {
+			coords.push({ lat: d.geo.lat, lon: d.geo.lon });
+		}
+	}
+	const center =
+		coords.length > 0
+			? {
+					lat: coords.reduce((s, c) => s + c.lat, 0) / coords.length,
+					lon: coords.reduce((s, c) => s + c.lon, 0) / coords.length
+				}
+			: null;
+
+	return {
+		modelKey: `${res.query.make}/${res.query.model}`,
+		make: res.query.make,
+		model: res.query.model,
+		zip: res.query.zip,
+		radius: res.query.radius,
+		center,
+		fetchedAt: res.meta.fetchedAt,
+		meta: res.meta,
+		vehicles
+	};
+}
+
+const VALID_SECTIONS = new Set<string>(DET003_SECTION_ORDER);
+
+function parseNumberFromValue(value: string, pattern: RegExp): number | null {
+	const match = pattern.exec(value);
+	if (!match) return null;
+	const n = Number(match[1].replace(/,/g, ''));
+	return Number.isFinite(n) && n > 0 ? n : null;
+}
+
+export function mapVinDetailResponse(res: ApiVinDetailResponse, ref: string | null = null): UiVinDetail {
+	const listing = mapListing(res.listing, ref);
+	const mergedLinks = {
+		dealerVehiclePage: res.links.dealerVehiclePage ?? listing.links.dealerVehiclePage ?? null,
+		windowSticker: res.links.windowSticker ?? listing.links.windowSticker ?? null,
+		onlineSales: res.links.onlineSales ?? listing.links.onlineSales ?? null
+	};
+	listing.links = mergedLinks;
+
+	const sections: Partial<Record<DetailSection, DetailItem[]>> = {};
+	const cleanItems: DetailItem[] = [];
+	let rangeMiles: number | null = null;
+	let horsepower: number | null = null;
+
+	for (const item of res.items) {
+		const label = item.label.trim();
+		const value = item.value.trim();
+		if (!label || !value) continue;
+		const section: DetailSection =
+			item.section && VALID_SECTIONS.has(item.section) ? item.section : 'Specs & warranty';
+		const normalized: DetailItem = { section, label, value };
+		cleanItems.push(normalized);
+		let list = sections[section];
+		if (!list) {
+			list = [];
+			sections[section] = list;
+		}
+		list.push(normalized);
+
+		const lowerLabel = label.toLowerCase();
+		if (rangeMiles == null && lowerLabel.includes('range')) {
+			rangeMiles = parseNumberFromValue(value, /(\d{2,4})\s*(?:mi|miles)\b/i);
+		}
+		if (horsepower == null && (lowerLabel.includes('horsepower') || lowerLabel === 'power')) {
+			horsepower = parseNumberFromValue(value, /(\d{2,4})\s*hp\b/i);
+		}
+	}
+
+	return {
+		vin: res.vin,
+		listing,
+		retrievedAt: res.listing.retrievedAt,
+		items: cleanItems,
+		sections,
+		links: mergedLinks,
+		media: res.media ?? null,
+		extracted: { rangeMiles, horsepower }
+	};
+}
+
+export function mapCatalogResponse(res: CatalogResponse): CatalogLookup {
+	const models: CatalogModel[] = [];
+	const makeSlugs = new Set<string>();
+
+	for (const make of res.makes) {
+		makeSlugs.add(make.slug);
+		const sortedModels = [...make.models].sort(
+			(a, b) => Number(a.commercial) - Number(b.commercial)
+		);
+		for (const m of sortedModels) {
+			const enabled = make.enabled && m.enabled;
+			models.push({
+				key: `${make.slug}/${m.slug}`,
+				make: make.name,
+				makeSlug: make.slug,
+				brandColor: make.brandColor,
+				model: m.displayName,
+				modelSlug: m.slug,
+				body: m.bodyStyle,
+				years: m.supportedYears,
+				lifecycle: m.lifecycle,
+				commercial: m.commercial,
+				photos: m.showcase,
+				aliases: m.aliases,
+				capabilities: m.capabilities,
+				enabled,
+				notice: m.notice ?? make.notice ?? null
+			});
+		}
+	}
+
+	const byKey: Record<string, CatalogModel> = Object.fromEntries(models.map((m) => [m.key, m]));
+	const selectableModels = models.filter((m) => m.enabled);
+
+	return {
+		modelYearWindow: res.modelYearWindow,
+		makes: res.makes,
+		models,
+		selectableModels,
+		byKey,
+		makeSlugs,
+		get: (key: string) => byKey[key],
+		has: (key: string) => key in byKey,
+		hasMake: (slug: string) => makeSlugs.has(slug)
+	};
+}
+
+export type ResolvedVehicleImage =
+	| { tier: 'upstream'; url: string; kind: 'RENDER' | 'PHOTO' }
+	| { tier: 'catalog'; photo: CatalogPhoto }
+	| { tier: 'fallback' };
+
+/** RES-001 imagery priority: upstream VIN detail/record image → catalog photo → fallback. */
+export function resolveVehicleImage(
+	vehicle: Pick<UiVehicle, 'media' | 'trim' | 'exteriorColor' | 'modelKey'>,
+	opts: {
+		angle?: 'render' | 'profile';
+		failedUrl?: string | null;
+		detailUrl?: string | null;
+		photos?: readonly CatalogPhoto[];
+	} = {}
+): ResolvedVehicleImage {
+	const { angle = 'render', failedUrl = null, detailUrl = null, photos = [] } = opts;
+	const upstreamUrl =
+		detailUrl ??
+		(angle === 'profile'
+			? (vehicle.media.profile ?? vehicle.media.render)
+			: (vehicle.media.render ?? vehicle.media.profile));
+
+	if (upstreamUrl && upstreamUrl !== failedUrl) {
+		return {
+			tier: 'upstream',
+			url: upstreamUrl,
+			kind: vehicle.media.kind ?? 'RENDER'
+		};
+	}
+
+	if (photos.length > 0) {
+		let h = 0;
+		for (const c of `${vehicle.trim ?? ''}${vehicle.exteriorColor ?? ''}`) {
+			h = (h * 31 + c.charCodeAt(0)) >>> 0;
+		}
+		return { tier: 'catalog', photo: photos[h % photos.length] };
+	}
+
+	return { tier: 'fallback' };
+}

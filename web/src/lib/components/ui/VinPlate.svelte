@@ -1,6 +1,6 @@
 <script lang="ts">
 	import Copy from '@lucide/svelte/icons/copy';
-	import { copyText } from '#lib/ui.svelte.ts';
+	import { copyText } from '#lib/state/ui.svelte.ts';
 
 	// Inline VIN row: label, the VIN as one unbroken monospace string (as OEM stickers print it), one-tap copy.
 	let { vin }: { vin: string } = $props();

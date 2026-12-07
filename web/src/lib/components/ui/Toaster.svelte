@@ -1,7 +1,7 @@
 <script lang="ts">
 	import Check from '@lucide/svelte/icons/check';
 	import { fly } from 'svelte/transition';
-	import { toasts } from '#lib/ui.svelte.ts';
+	import { toasts } from '#lib/state/ui.svelte.ts';
 </script>
 
 <div class="pointer-events-none fixed inset-x-0 top-3 z-[100] flex flex-col items-center gap-2 px-3" aria-live="polite" role="status">

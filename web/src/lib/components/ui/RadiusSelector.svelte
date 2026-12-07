@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { RADII } from '#lib/catalog.ts';
+	import { RADII } from '#lib/url/codec.ts';
 
 	// Segmented search-radius control over the presets: one look, two modes.
 	// - field: a radio group bound to `value`. Arrow keys move the selection; nothing runs until its form submits.

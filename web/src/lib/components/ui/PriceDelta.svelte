@@ -1,11 +1,11 @@
 <script lang="ts">
-	import { delta } from '#lib/format.ts';
-	import { priceDelta } from '#lib/results.svelte.ts';
-	import type { Vehicle } from '#lib/types.ts';
+	import type { UiVehicle } from '#lib/api/types.ts';
+	import { delta } from '#lib/format/format.ts';
+	import { priceDelta } from '#lib/state/results.svelte.ts';
 	import Disclaimer from './Disclaimer.svelte';
 
 	// Savings (green, −) / markup (coral, +) vs MSRP; MSRP-only listings get an MSRP tag (+ disclaimer).
-	let { vehicle, class: klass = '' }: { vehicle: Vehicle; class?: string } = $props();
+	let { vehicle, class: klass = '' }: { vehicle: UiVehicle; class?: string } = $props();
 	const d = $derived(priceDelta(vehicle));
 </script>
 

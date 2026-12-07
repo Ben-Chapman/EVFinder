@@ -1,0 +1,70 @@
+import { describe, expect, it } from 'vitest';
+import vectors from '../../../catalog/validation-vectors.json';
+import { WMI_TABLE, candidateMakes, isVin, normalizeVin, type WmiTable } from '#lib/vin/wmi.ts';
+
+describe('vin/wmi (URL-008, TST-002)', () => {
+	it('validates every shared TST-007 VIN vector', () => {
+		for (const v of vectors.vin) {
+			const expected = v.ui === 'valid';
+			expect(isVin(v.value), `VIN=${JSON.stringify(v.value)}`).toBe(expected);
+			if (expected && v.normalized) {
+				expect(normalizeVin(v.value)).toBe(v.normalized);
+			}
+		}
+	});
+
+	it('resolves every seed WMI in WMI_TABLE to its declared candidate makes', () => {
+		const expectedSeed: Record<string, readonly string[]> = {
+			KM8: ['hyundai'],
+			KMH: ['hyundai'],
+			'5NM': ['hyundai'],
+			'5NP': ['hyundai'],
+			'7YA': ['hyundai'],
+			KNA: ['kia'],
+			KNC: ['kia'],
+			KND: ['kia'],
+			'5XY': ['kia', 'hyundai'],
+			'1FM': ['ford'],
+			'1FT': ['ford'],
+			'3FM': ['ford'],
+			WBA: ['bmw'],
+			WBY: ['bmw'],
+			WB5: ['bmw'],
+			'5UX': ['bmw'],
+			'1G1': ['chevrolet'],
+			'1GC': ['chevrolet'],
+			'1GN': ['chevrolet'],
+			'3GN': ['chevrolet']
+		};
+
+		for (const [wmi, makes] of Object.entries(expectedSeed)) {
+			const vin = `${wmi}KRDDF0SU123456`;
+			expect(WMI_TABLE[wmi]).toEqual(makes);
+			expect(candidateMakes(vin)).toEqual(makes);
+		}
+	});
+
+	it('resolves lowercase and padded VINs identically to uppercase', () => {
+		expect(isVin('  km8krddf0su123456  ')).toBe(true);
+		expect(candidateMakes('km8krddf0su123456')).toEqual(['hyundai']);
+		expect(candidateMakes(' 5xykrddf0su123456 ')).toEqual(['kia', 'hyundai']);
+	});
+
+	it('returns colliding WMI candidates in declared order from an injected fixture table', () => {
+		const fixtureTable: WmiTable = {
+			'5XY': ['kia', 'hyundai', 'genesis'],
+			ZZZ: ['audi', 'volkswagen']
+		};
+		expect(candidateMakes('5XYKRDDF0SU123456', fixtureTable)).toEqual(['kia', 'hyundai', 'genesis']);
+		expect(candidateMakes('zzzkrddf0su123456', fixtureTable)).toEqual(['audi', 'volkswagen']);
+	});
+
+	it('returns an empty list for unknown WMIs and malformed VINs', () => {
+		expect(candidateMakes('9ZZKRDDF0SU123456')).toEqual([]);
+		expect(candidateMakes('KM8SHORT')).toEqual([]);
+		expect(candidateMakes('KM8KRDDF0SU12345O')).toEqual([]);
+		expect(candidateMakes('KM8KRDDF0SU12345I')).toEqual([]);
+		expect(candidateMakes('KM8KRDDF0SU12345Q')).toEqual([]);
+		expect(candidateMakes('')).toEqual([]);
+	});
+});

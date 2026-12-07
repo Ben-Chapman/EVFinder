@@ -1,10 +1,10 @@
 <script lang="ts">
-	import { shortDate } from '#lib/format.ts';
-	import { STATUS_LABEL } from '#lib/results.svelte.ts';
-	import type { Vehicle } from '#lib/types.ts';
+	import type { UiVehicle } from '#lib/api/types.ts';
+	import { shortDate } from '#lib/format/format.ts';
+	import { STATUS_LABEL } from '#lib/state/results.svelte.ts';
 	import StatusIcon from '../ui/StatusIcon.svelte';
 
-	let { vehicle, detailed = false }: { vehicle: Vehicle; detailed?: boolean } = $props();
+	let { vehicle, detailed = false }: { vehicle: UiVehicle; detailed?: boolean } = $props();
 	const a = $derived(vehicle.availability);
 </script>
 

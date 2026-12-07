@@ -4,7 +4,7 @@
 </script>
 
 <script lang="ts">
-	import { copyText } from '#lib/ui.svelte.ts';
+	import { copyText } from '#lib/state/ui.svelte.ts';
 
 	// Copies a deep link. `url` runs on click, so the link always reflects the current state.
 	// Below 400px only the icon shows; the label stays in the accessible name.

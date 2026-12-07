@@ -1,9 +1,9 @@
 <script lang="ts">
 	import Star from '@lucide/svelte/icons/star';
-	import type { Vehicle } from '#lib/types.ts';
-	import { shortlist } from '#lib/ui.svelte.ts';
+	import type { UiVehicle } from '#lib/api/types.ts';
+	import { shortlist } from '#lib/state/ui.svelte.ts';
 
-	let { vehicle, class: klass = '' }: { vehicle: Vehicle; class?: string } = $props();
+	let { vehicle, class: klass = '' }: { vehicle: UiVehicle; class?: string } = $props();
 	const on = $derived(shortlist.has(vehicle.vin));
 </script>
 

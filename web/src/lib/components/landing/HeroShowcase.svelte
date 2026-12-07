@@ -2,14 +2,18 @@
 	import type { Snippet } from 'svelte';
 	import { flip } from 'svelte/animate';
 	import { cubicOut } from 'svelte/easing';
-	import { BY_KEY, photoSrc, photoSrcset, plainName } from '#lib/catalog.ts';
+	import type { CatalogModel } from '#lib/api/types.ts';
+	import { catalog, photoSrc, photoSrcset } from '#lib/state/catalog.svelte.ts';
+	import { plainName } from '#lib/url/codec.ts';
 
 	// Editorial showroom stage: one model full-bleed, morphing into a 2–5 slice filmstrip.
 	// Below 768px the photo is a fixed band and `children` (the search console) stacks under it;
 	// from 768px the stage fills the viewport and the console docks over its lower edge.
 	let { models, children }: { models: string[]; children?: Snippet } = $props();
 
-	const list = $derived(models.map((k) => BY_KEY[k]));
+	const list = $derived(
+		models.map((k) => catalog.get(k)).filter((m): m is CatalogModel => m != null)
+	);
 	const single = $derived(list.length === 1);
 
 	function grow(_node: Element, { duration = 420 } = {}) {
@@ -53,7 +57,12 @@
 
 	<div class="content">
 		<div class="headline">
-			{#if single}
+			{#if list.length === 0}
+				<p class="label-micro kicker">Find your new</p>
+				<h1 class="display title">
+					<span class="model">Electric Vehicle</span>
+				</h1>
+			{:else if single}
 				<p class="label-micro kicker">Find your new</p>
 				<h1 class="display title">
 					<span class="make">{list[0].make}</span>

@@ -1,0 +1,141 @@
+// Reactive catalog state hydrated from GET /api/v1/catalog (API-001, CAT-001, CAT-004, CAT-005).
+import { ApiError, fetchCatalog, reportClientError } from '../api/client.ts';
+import type {
+	ApiErrorInfo,
+	CatalogLookup,
+	CatalogModel,
+	CatalogPhoto,
+	YearWindow
+} from '../api/types.ts';
+import { plainName } from '../url/codec.ts';
+
+const EMPTY_CATALOG: CatalogLookup = {
+	modelYearWindow: { first: 2025, last: 2027 },
+	makes: [],
+	models: [],
+	selectableModels: [],
+	byKey: {},
+	makeSlugs: new Set<string>(),
+	get: () => undefined,
+	has: () => false,
+	hasMake: () => false
+};
+
+/** Responsive webp rendition of a model photo produced by scripts/build-images.ts. */
+export const photoSrc = (photo: CatalogPhoto, width: 480 | 960 | 1600): string =>
+	`/img/models/${photo.file}-${width}.webp`;
+
+export const photoSrcset = (photo: CatalogPhoto): string =>
+	`${photoSrc(photo, 480)} 480w, ${photoSrc(photo, 960)} 960w, ${photoSrc(photo, 1600)} 1600w`;
+
+/** Fuzzy match over selectable catalog models: every query token must prefix-match or substring-match. */
+export function searchModels(models: readonly CatalogModel[], query: string): CatalogModel[] {
+	const q = query.toLowerCase().replace(/[®™]/g, '').trim();
+	if (!q) return [...models];
+	const tokens = q.split(/\s+/);
+	const scored: [number, CatalogModel][] = [];
+	for (const m of models) {
+		const hay =
+			`${m.make} ${plainName(m.model)} ${m.modelSlug.replace(/[-.]/g, ' ')} ${m.aliases.join(' ')} ${m.body}`.toLowerCase();
+		const compact = hay.replace(/[\s.-]/g, '');
+		let score = 0;
+		let ok = true;
+		for (const t of tokens) {
+			const tc = t.replace(/[\s.-]/g, '');
+			if (hay.split(/\s+/).some((w) => w.startsWith(t))) score += 3;
+			else if (hay.includes(t)) score += 2;
+			else if (compact.includes(tc)) score += 1;
+			else {
+				ok = false;
+				break;
+			}
+		}
+		if (ok) scored.push([score, m]);
+	}
+	return scored.sort((a, b) => b[0] - a[0]).map(([, m]) => m);
+}
+
+export class CatalogState implements CatalogLookup {
+	status = $state<'idle' | 'loading' | 'ready' | 'error'>('idle');
+	error = $state<ApiErrorInfo | null>(null);
+	#data = $state.raw<CatalogLookup>(EMPTY_CATALOG);
+
+	get modelYearWindow(): YearWindow {
+		return this.#data.modelYearWindow;
+	}
+	get makes() {
+		return this.#data.makes;
+	}
+	get models(): CatalogModel[] {
+		return this.#data.models;
+	}
+	get selectableModels(): CatalogModel[] {
+		return this.#data.selectableModels;
+	}
+	get byKey(): Readonly<Record<string, CatalogModel>> {
+		return this.#data.byKey;
+	}
+	get makeSlugs(): ReadonlySet<string> {
+		return this.#data.makeSlugs;
+	}
+	get ready(): boolean {
+		return this.status === 'ready';
+	}
+	get defaultModelKey(): string | null {
+		return this.#data.selectableModels[0]?.key ?? null;
+	}
+
+	get = (key: string): CatalogModel | undefined => this.#data.get(key);
+	has = (key: string): boolean => this.#data.has(key);
+	hasMake = (slug: string): boolean => this.#data.hasMake(slug);
+
+	search(query: string): CatalogModel[] {
+		return searchModels(this.#data.selectableModels, query);
+	}
+
+	setCatalog(lookup: CatalogLookup): void {
+		this.#data = lookup;
+		this.status = 'ready';
+		this.error = null;
+	}
+
+	reset(): void {
+		this.#data = EMPTY_CATALOG;
+		this.status = 'idle';
+		this.error = null;
+	}
+
+	async load(opts: { fetchImpl?: typeof fetch; force?: boolean } = {}): Promise<CatalogLookup | null> {
+		if (!opts.force && this.status === 'ready') return this.#data;
+		this.status = 'loading';
+		this.error = null;
+		try {
+			const lookup = await fetchCatalog(opts);
+			this.#data = lookup;
+			this.status = 'ready';
+			return lookup;
+		} catch (err) {
+			this.status = 'error';
+			this.error =
+				err instanceof ApiError
+					? {
+							status: err.status,
+							code: err.code,
+							message: err.message,
+							detail: err.detail,
+							requestId: err.requestId,
+							retryable: err.retryable
+						}
+					: {
+							status: 0,
+							code: 'CATALOG_LOAD_FAILED',
+							message: 'Could not load the vehicle catalog.',
+							retryable: true
+						};
+			void reportClientError(`Catalog load failed: ${this.error.code} ${this.error.message}`);
+			return null;
+		}
+	}
+}
+
+export const catalog = new CatalogState();

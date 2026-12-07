@@ -1,27 +1,25 @@
 <script lang="ts">
-	import { BY_KEY, photoSrc, photoSrcset, plainName } from '#lib/catalog.ts';
-	import type { Vehicle } from '#lib/types.ts';
+	import { resolveVehicleImage } from '#lib/api/mappers.ts';
+	import type { UiVehicle } from '#lib/api/types.ts';
+	import { catalog, photoSrc, photoSrcset } from '#lib/state/catalog.svelte.ts';
+	import { plainName } from '#lib/url/codec.ts';
 	import PaintChip from '../ui/PaintChip.svelte';
 
 	// Exact-VIN studio render on a showroom plinth when the upstream provides one; otherwise a real
-	// representative model photo, labelled as such, with the listing's actual paint chip.
+	// representative model photo, labelled as such, with the listing's actual paint chip (RES-001).
 	let {
 		vehicle,
 		angle = 'render',
 		size = 'card',
 		eager = false,
 		class: klass = ''
-	}: { vehicle: Vehicle; angle?: 'render' | 'profile'; size?: 'card' | 'hero' | 'thumb'; eager?: boolean; class?: string } = $props();
+	}: { vehicle: UiVehicle; angle?: 'render' | 'profile'; size?: 'card' | 'hero' | 'thumb'; eager?: boolean; class?: string } = $props();
 
 	let failedSrc = $state<string | null>(null);
-	const src = $derived(angle === 'profile' ? (vehicle.media.profile ?? vehicle.media.render) : (vehicle.media.render ?? vehicle.media.profile));
-	const photos = $derived(BY_KEY[vehicle.modelKey]?.photos ?? []);
-	const photo = $derived.by(() => {
-		if (!photos.length) return null;
-		let h = 0;
-		for (const c of `${vehicle.trim}${vehicle.exteriorColor}`) h = (h * 31 + c.charCodeAt(0)) >>> 0;
-		return photos[h % photos.length];
-	});
+	const photos = $derived(catalog.get(vehicle.modelKey)?.photos ?? []);
+	const resolved = $derived(resolveVehicleImage(vehicle, { angle, failedUrl: failedSrc, photos }));
+	const src = $derived(resolved.tier === 'upstream' ? resolved.url : null);
+	const photo = $derived(resolved.tier === 'catalog' ? resolved.photo : null);
 </script>
 
 <span class="media {size} {klass}">

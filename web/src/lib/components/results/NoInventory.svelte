@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
-	import { BY_KEY, MAX_RADIUS, plainName } from '#lib/catalog.ts';
-	import { useResults } from '#lib/results.svelte.ts';
-	import { resultsHref } from '#lib/search-url.ts';
+	import { catalog } from '#lib/state/catalog.svelte.ts';
+	import { useResults } from '#lib/state/results.svelte.ts';
+	import { MAX_RADIUS, plainName, resultsHref } from '#lib/url/codec.ts';
 	import RadiusSelector from '../ui/RadiusSelector.svelte';
 
 	// RES-007 state 1: the search ran and no selected model has a new vehicle in range. Worded from the search
@@ -13,8 +13,11 @@
 	const q = $derived(results.query);
 	/** "A", "A or B", "A, B or C" */
 	const modelList = $derived.by(() => {
-		const names = q.models.map((k) => `${BY_KEY[k].make} ${plainName(BY_KEY[k].model)}`);
-		return names.length > 1 ? `${names.slice(0, -1).join(', ')} or ${names.at(-1)}` : names[0];
+		const names = q.models.map((k) => {
+			const m = catalog.get(k);
+			return m ? `${m.make} ${plainName(m.model)}` : k;
+		});
+		return names.length > 1 ? `${names.slice(0, -1).join(', ')} or ${names.at(-1)}` : (names[0] ?? 'EV');
 	});
 	const widest = $derived(q.radius >= MAX_RADIUS);
 </script>

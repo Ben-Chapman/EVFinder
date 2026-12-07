@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { useResults } from '#lib/results.svelte.ts';
+	import { useResults } from '#lib/state/results.svelte.ts';
 
 	// Inventory exists, but filters (or an "Only" model or a dealer focus) hide all of it.
 	const results = useResults();

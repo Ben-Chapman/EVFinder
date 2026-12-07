@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { plainName } from '#lib/catalog.ts';
-	import { miles, money } from '#lib/format.ts';
-	import { effectivePrice, useResults } from '#lib/results.svelte.ts';
+	import { miles, money } from '#lib/format/format.ts';
+	import { effectivePrice, useResults } from '#lib/state/results.svelte.ts';
+	import { plainName } from '#lib/url/codec.ts';
 	import PaintChip from '../ui/PaintChip.svelte';
 	import PriceDelta from '../ui/PriceDelta.svelte';
 	import Availability from './Availability.svelte';

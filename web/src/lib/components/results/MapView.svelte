@@ -2,11 +2,12 @@
 	import { onMount, untrack } from 'svelte';
 	import type { GeoJSONSource, Map as MlMap, Marker } from 'maplibre-gl';
 	import Crosshair from '@lucide/svelte/icons/crosshair';
-	import { BY_KEY, plainName } from '#lib/catalog.ts';
-	import { miles, money, plural } from '#lib/format.ts';
-	import { effectivePrice, useResults } from '#lib/results.svelte.ts';
-	import type { Vehicle } from '#lib/types.ts';
-	import { desktop, theme } from '#lib/ui.svelte.ts';
+	import type { UiVehicle } from '#lib/api/types.ts';
+	import { miles, money, plural } from '#lib/format/format.ts';
+	import { catalog } from '#lib/state/catalog.svelte.ts';
+	import { effectivePrice, useResults } from '#lib/state/results.svelte.ts';
+	import { desktop, theme } from '#lib/state/ui.svelte.ts';
+	import { plainName } from '#lib/url/codec.ts';
 	import PaintChip from '../ui/PaintChip.svelte';
 	import PriceDelta from '../ui/PriceDelta.svelte';
 	import Availability from './Availability.svelte';
@@ -47,9 +48,9 @@
 	const center = $derived.by(() => {
 		for (const key of results.query.models) {
 			const l = results.loads[key];
-			if (l?.state === 'ready') return l.response.center;
+			if (l?.state === 'ready' && l.response.center) return l.response.center;
 		}
-		return { lat: 34.0939, lng: -118.4113 };
+		return { lat: 39.8283, lon: -98.5795 };
 	});
 
 	const focusedVehicles = $derived(results.dealerFocus ? results.sorted : []);
@@ -59,12 +60,15 @@
 	const focusedDealers = $derived(results.dealerFocus ? results.mapDealers.filter((d) => results.dealerFocus!.includes(d.key)) : []);
 	// Phone legend: what each searched model puts on the map (no-totals makes show their nearest window).
 	const modelCounts = $derived(
-		results.query.models.map((key) => ({
-			key,
-			name: BY_KEY[key] ? plainName(BY_KEY[key].model) : key,
-			n: results.mapDealers.reduce((sum, d) => sum + d.vehicles.filter((v) => v.modelKey === key).length, 0),
-			totals: results.metaFor(key)?.totalsAllowed ?? true
-		}))
+		results.query.models.map((key) => {
+			const entry = catalog.get(key);
+			return {
+				key,
+				name: entry ? plainName(entry.model) : key,
+				n: results.mapDealers.reduce((sum, d) => sum + d.vehicles.filter((v) => v.modelKey === key).length, 0),
+				totals: results.metaFor(key)?.totalsAllowed ?? true
+			};
+		})
 	);
 
 	function circle(lng: number, lat: number, radiusMi: number, steps = 96) {
@@ -80,7 +84,7 @@
 
 	function addRing() {
 		if (!map) return;
-		const data = circle(center.lng, center.lat, results.query.radius);
+		const data = circle(center.lon, center.lat, results.query.radius);
 		const src = map.getSource('radius') as GeoJSONSource | undefined;
 		if (src) {
 			src.setData(data);
@@ -102,8 +106,8 @@
 		const dLng = results.query.radius / (69.17 * Math.cos((center.lat * Math.PI) / 180));
 		map.fitBounds(
 			[
-				[center.lng - dLng, center.lat - dLat],
-				[center.lng + dLng, center.lat + dLat]
+				[center.lon - dLng, center.lat - dLat],
+				[center.lon + dLng, center.lat + dLat]
 			],
 			{ padding: desktop.current ? 48 : { top: 24, left: 16, right: 16, bottom: sheetH + 16 }, duration: 0 }
 		);
@@ -113,13 +117,13 @@
 		if (!map) return;
 		const pts = results.mapDealers
 			.filter((d) => d.dealer.geo)
-			.map((d) => ({ d, p: map!.project([d.dealer.geo!.lng, d.dealer.geo!.lat]) }))
+			.map((d) => ({ d, p: map!.project([d.dealer.geo!.lon, d.dealer.geo!.lat]) }))
 			.sort((a, b) => b.d.vehicles.length - a.d.vehicles.length);
 		const out: (Cluster & { p: { x: number; y: number } })[] = [];
 		for (const pt of pts) {
 			const c = out.find((c) => Math.hypot(c.p.x - pt.p.x, c.p.y - pt.p.y) < 44);
 			if (c) c.members.push(pt.d);
-			else out.push({ id: '', p: pt.p, lngLat: [pt.d.dealer.geo!.lng, pt.d.dealer.geo!.lat], members: [pt.d] });
+			else out.push({ id: '', p: pt.p, lngLat: [pt.d.dealer.geo!.lon, pt.d.dealer.geo!.lat], members: [pt.d] });
 		}
 		for (const c of out) c.id = c.members.map((m) => m.key).sort().join('+');
 		clusters = out.map(({ id, lngLat, members }) => ({ id, lngLat, members }));
@@ -134,7 +138,7 @@
 		let approx = false;
 		for (const m of c.members) {
 			const meta = results.metaFor(m.vehicles[0].modelKey);
-			if (m.dealer.geo?.precision === 'ZIP_CENTROID') approx = true;
+			if (m.dealer.geo?.precision === 'ZIP' || m.dealer.geo?.precision === 'CITY') approx = true;
 			if (meta && !meta.totalsAllowed) continue;
 			countable = true;
 			for (const v of m.vehicles) v.availability.status === 'IN_STOCK' ? onLot++ : other++;
@@ -222,7 +226,7 @@
 				map = new ml.Map({
 					container,
 					style: STYLE[theme.current],
-					center: [center.lng, center.lat],
+					center: [center.lon, center.lat],
 					zoom: 9.4,
 					attributionControl: { compact: true },
 					dragRotate: false,
@@ -233,7 +237,7 @@
 				const el = document.createElement('div');
 				el.className = 'evf-center';
 				el.innerHTML = `<span></span><b>${esc(results.query.zip)}</b>`;
-				centerMarker = new ml.Marker({ element: el }).setLngLat([center.lng, center.lat]).addTo(map);
+				centerMarker = new ml.Marker({ element: el }).setLngLat([center.lon, center.lat]).addTo(map);
 				map.on('style.load', () => addRing());
 				map.on('moveend', () => recluster());
 				map.on('click', () => (results.dealerFocus = null));
@@ -292,7 +296,7 @@
 
 	function focusDealer(d: DealerEntry) {
 		results.dealerFocus = [d.key];
-		if (map && d.dealer.geo) map.easeTo({ center: [d.dealer.geo.lng, d.dealer.geo.lat], zoom: Math.max(map.getZoom(), 11), duration: 450 });
+		if (map && d.dealer.geo) map.easeTo({ center: [d.dealer.geo.lon, d.dealer.geo.lat], zoom: Math.max(map.getZoom(), 11), duration: 450 });
 	}
 
 	// Sheet drag
@@ -330,7 +334,7 @@
 	};
 </script>
 
-{#snippet vehicleRow(v: Vehicle)}
+{#snippet vehicleRow(v: UiVehicle)}
 	<li class="flex items-center rounded-md bg-surface-2">
 		<button type="button" class="flex min-h-12 min-w-0 flex-1 items-center gap-2 px-2.5 py-1.5 text-left" onclick={() => (results.selected = v)}>
 			<PaintChip swatch={v.exteriorSwatch} size={14} />
@@ -381,7 +385,7 @@
 							<span class="label-micro block truncate">{d.make}</span>
 							<span class="display block truncate text-[1.0625rem] leading-tight font-semibold">{d.dealer.name}</span>
 							<span class="block truncate text-[0.75rem] text-ink-3">
-								{dealerCounts(d)}{d.dealer.geo?.precision === 'ZIP_CENTROID' ? ' · approx. location' : ''}
+								{dealerCounts(d)}{d.dealer.geo?.precision === 'ZIP' || d.dealer.geo?.precision === 'CITY' ? ' · approx. location' : ''}
 							</span>
 						</span>
 						<span class="num shrink-0 font-mono text-[0.8125rem] font-semibold">{miles(d.vehicles[0].distanceMiles)}</span>

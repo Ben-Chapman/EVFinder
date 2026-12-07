@@ -4,9 +4,10 @@
 	import ExternalLink from '@lucide/svelte/icons/external-link';
 	import Navigation from '@lucide/svelte/icons/navigation';
 	import Phone from '@lucide/svelte/icons/phone';
-	import { BY_KEY, plainName } from '#lib/catalog.ts';
-	import { delta, miles, money, plural } from '#lib/format.ts';
-	import { effectivePrice, useResults, type DealerGroup } from '#lib/results.svelte.ts';
+	import { delta, miles, money, plural } from '#lib/format/format.ts';
+	import { catalog } from '#lib/state/catalog.svelte.ts';
+	import { effectivePrice, useResults, type DealerGroup } from '#lib/state/results.svelte.ts';
+	import { plainName } from '#lib/url/codec.ts';
 	import PaintChip from '../ui/PaintChip.svelte';
 	import PriceDelta from '../ui/PriceDelta.svelte';
 	import Availability from './Availability.svelte';
@@ -61,8 +62,8 @@
 						<span class="rank num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
 						<div class="min-w-0 flex-1">
 							<p class="label-micro flex min-w-0 items-center gap-1.5">
-								<span class="truncate">{d.make}{multi ? ` · ${d.models.map((k) => plainName(BY_KEY[k]?.model ?? k)).join(' + ')}` : ''}</span>
-								{#if d.dealer.geo?.precision === 'ZIP_CENTROID'}<span class="shrink-0 text-warn">· approx. location</span>{/if}
+								<span class="truncate">{d.make}{multi ? ` · ${d.models.map((k) => plainName(catalog.get(k)?.model ?? k)).join(' + ')}` : ''}</span>
+								{#if d.dealer.geo?.precision === 'ZIP' || d.dealer.geo?.precision === 'CITY'}<span class="shrink-0 text-warn">· approx. location</span>{/if}
 							</p>
 							<h3 class="display mt-0.5 truncate text-[1.25rem] leading-tight font-semibold">{d.dealer.name}</h3>
 							<p class="truncate text-[0.8125rem] text-ink-3">

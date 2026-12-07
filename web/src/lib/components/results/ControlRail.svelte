@@ -5,11 +5,12 @@
 	import MapIcon from '@lucide/svelte/icons/map';
 	import Rows3 from '@lucide/svelte/icons/rows-3';
 	import SlidersHorizontal from '@lucide/svelte/icons/sliders-horizontal';
-	import { BY_KEY, plainName } from '#lib/catalog.ts';
-	import { count } from '#lib/format.ts';
-	import { useResults } from '#lib/results.svelte.ts';
-	import { sortLabel } from '#lib/search-url.ts';
-	import type { SortDir, SortKey, View } from '#lib/types.ts';
+	import type { SortDir, SortKey, View } from '#lib/api/types.ts';
+	import { count } from '#lib/format/format.ts';
+	import { catalog } from '#lib/state/catalog.svelte.ts';
+	import { useResults } from '#lib/state/results.svelte.ts';
+	import { writeStoredView } from '#lib/state/ui.svelte.ts';
+	import { plainName, sortLabel } from '#lib/url/codec.ts';
 	import StatusIcon from '../ui/StatusIcon.svelte';
 
 	// Two-tier control: view switcher + quick rail (sort, 1-tap toggles, Filters (N), live count).
@@ -77,7 +78,10 @@
 					role="tab"
 					aria-selected={results.query.view === v.id}
 					class="seg-btn"
-					onclick={() => results.setView(v.id)}
+					onclick={() => {
+						results.setView(v.id);
+						writeStoredView(v.id);
+					}}
 				>
 					<v.icon size={16} strokeWidth={2} />
 					<span>{v.label}</span>
@@ -115,7 +119,7 @@
 							</select>
 						</label>
 					{/if}
-					<button type="button" class="chip-toggle shrink-0" aria-pressed={results.filters.onLot} onclick={() => (results.filters.onLot = !results.filters.onLot)}>
+					<button type="button" class="chip-toggle shrink-0" aria-pressed={results.onLot} onclick={() => results.toggleOnLot()}>
 						<StatusIcon status="IN_STOCK" size={13} />On lot
 					</button>
 					<button
@@ -135,11 +139,11 @@
 				{/if}
 			</div>
 			<p class="num shrink-0 pl-2 text-[0.8125rem] text-ink-2 max-lg:hidden" aria-live="polite">
-				{#if results.loading && !shown}Loading…{:else}<b class="font-semibold text-ink">{count(shown)}</b> {shown === 1 ? 'vehicle' : 'vehicles'} shown{/if}
+				{#if results.loading && !shown}Loading…{:else}<b class="font-semibold text-ink">{count(shown)}</b> {shown === 1 ? 'vehicle' : 'vehicles'} shown{#if results.loading}{' · more loading…'}{/if}{/if}
 			</p>
 		</div>
 		<p class="num -mt-0.5 text-[0.75rem] text-ink-3 lg:hidden" aria-live="polite">
-			{#if results.loading && !shown}Loading inventory…{:else}<b class="font-semibold text-ink">{count(shown)}</b> {shown === 1 ? 'vehicle' : 'vehicles'} shown{results.focusModel ? ` · ${plainName(BY_KEY[results.focusModel]?.model ?? '')} only` : ''}{results.dealerFocus ? ' · dealer focus' : ''}{/if}
+			{#if results.loading && !shown}Loading inventory…{:else}<b class="font-semibold text-ink">{count(shown)}</b> {shown === 1 ? 'vehicle' : 'vehicles'} shown{#if results.loading}{' · more loading…'}{/if}{results.focusModel ? ` · ${plainName(catalog.get(results.focusModel)?.model ?? '')} only` : ''}{results.dealerFocus ? ' · dealer focus' : ''}{/if}
 		</p>
 	</div>
 </div>

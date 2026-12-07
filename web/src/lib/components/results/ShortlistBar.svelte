@@ -1,13 +1,15 @@
 <script lang="ts">
+	import { untrack } from 'svelte';
 	import { fly } from 'svelte/transition';
+	import Copy from '@lucide/svelte/icons/copy';
 	import Star from '@lucide/svelte/icons/star';
 	import X from '@lucide/svelte/icons/x';
-	import { MAX_MODELS, plainName } from '#lib/catalog.ts';
-	import { delta, miles, money } from '#lib/format.ts';
-	import { effectivePrice, priceDelta, useResults } from '#lib/results.svelte.ts';
-	import { resultsHref } from '#lib/search-url.ts';
-	import type { Vehicle } from '#lib/types.ts';
-	import { SHORTLIST_MAX, shortlist } from '#lib/ui.svelte.ts';
+	import { cachedVinDetail, loadVinDetail } from '#lib/api/client.ts';
+	import type { UiVehicle, UiVinDetail } from '#lib/api/types.ts';
+	import { delta, miles, money } from '#lib/format/format.ts';
+	import { effectivePrice, priceDelta, useResults } from '#lib/state/results.svelte.ts';
+	import { SHORTLIST_MAX, copyText, shortlist } from '#lib/state/ui.svelte.ts';
+	import { comparatorHref, plainName } from '#lib/url/codec.ts';
 	import Disclaimer from '../ui/Disclaimer.svelte';
 	import PaintChip from '../ui/PaintChip.svelte';
 	import ShareButton from '../ui/ShareButton.svelte';
@@ -18,6 +20,40 @@
 	// The Comparator: floating ★ Comparator (N) pill and the side-by-side comparison of up to 5 starred VINs.
 	const results = useResults();
 	const list = $derived(shortlist.vehicles);
+	let details = $state.raw<Record<string, UiVinDetail>>({});
+
+	// DET-002 / VIEW-006: fetch per-VIN details (via shared session cache) when Comparator opens so
+	// EPA range, horsepower and longest-range winner highlights populate without opening each sticker first.
+	$effect(() => {
+		if (!shortlist.open || list.length === 0) return;
+		let live = true;
+		const current = untrack(() => details);
+		let next: Record<string, UiVinDetail> | null = null;
+		for (const v of list) {
+			const cached = cachedVinDetail(v.vin);
+			if (cached) {
+				if (current[v.vin] !== cached) {
+					next = { ...(next ?? current), [v.vin]: cached };
+				}
+				continue;
+			}
+			void loadVinDetail(v.vin, { make: v.makeSlug, ref: v.detailRef }).then(
+				(d) => {
+					if (live && d) details = { ...untrack(() => details), [v.vin]: d };
+				},
+				() => {}
+			);
+		}
+		if (next) details = next;
+		return () => {
+			live = false;
+		};
+	});
+
+	const rangeOf = (v: UiVehicle): number | null =>
+		details[v.vin]?.extracted.rangeMiles ?? cachedVinDetail(v.vin)?.extracted.rangeMiles ?? null;
+	const hpOf = (v: UiVehicle): number | null =>
+		details[v.vin]?.extracted.horsepower ?? cachedVinDetail(v.vin)?.extracted.horsepower ?? null;
 
 	const best = $derived.by(() => {
 		const comparablePrices =
@@ -27,28 +63,31 @@
 			? list.map((v) => v.pricing.advertised).filter((p): p is number => p != null)
 			: [];
 		const dists = list.map((v) => v.distanceMiles).filter((d): d is number => d != null);
-		const ranges = list.map((v) => v.specs.rangeMiles).filter((r): r is number => r != null);
+		const ranges = list.map(rangeOf).filter((r): r is number => r != null);
 		const minPrice = prices.length > 1 ? Math.min(...prices) : null;
 		const maxPrice = prices.length > 1 ? Math.max(...prices) : null;
 		const minDist = dists.length > 1 ? Math.min(...dists) : null;
 		const maxDist = dists.length > 1 ? Math.max(...dists) : null;
-		const minRange = ranges.length > 1 ? Math.min(...ranges) : null;
-		const maxRange = ranges.length > 1 ? Math.max(...ranges) : null;
+		const uniqueNearest = minDist != null && dists.filter((d) => d === minDist).length === 1;
+		const sortedRanges = [...ranges].sort((a, b) => b - a);
 		return {
 			price: minPrice != null && maxPrice != null && maxPrice > minPrice ? minPrice : null,
-			dist: minDist != null && maxDist != null && maxDist > minDist ? minDist : null,
-			range: minRange != null && maxRange != null && maxRange - minRange >= 5 ? maxRange : null
+			dist: uniqueNearest && maxDist != null && maxDist > minDist ? minDist : null,
+			range:
+				sortedRanges.length > 1 && sortedRanges[0] - sortedRanges[1] >= 5
+					? sortedRanges[0]
+					: null
 		};
 	});
 
-	const ROWS: { label: string; cell: (v: Vehicle) => string; best?: (v: Vehicle) => boolean }[] = [
+	const ROWS: { label: string; cell: (v: UiVehicle) => string; best?: (v: UiVehicle) => boolean }[] = [
 		{ label: 'Price', cell: (v) => money(effectivePrice(v)), best: (v) => best.price != null && v.pricing.advertised === best.price },
 		{ label: 'MSRP', cell: (v) => money(v.msrp) },
 		{ label: 'vs MSRP', cell: (v) => { const d = priceDelta(v); return d == null ? 'MSRP only' : d === 0 ? 'At MSRP' : delta(d); } },
 		{ label: 'Trim', cell: (v) => v.trim ?? 'Not listed' },
-		{ label: 'Drivetrain', cell: (v) => (v.drivetrain === 'UNKNOWN' ? 'Not listed' : (v.drivetrainLabel ?? v.drivetrain)) },
-		{ label: 'EPA range', cell: (v) => (v.specs.rangeMiles ? `${v.specs.rangeMiles} mi` : 'Not listed'), best: (v) => best.range != null && v.specs.rangeMiles === best.range },
-		{ label: 'Horsepower', cell: (v) => (v.specs.horsepower ? `${v.specs.horsepower} hp` : 'Not listed') },
+		{ label: 'Drivetrain', cell: (v) => (v.drivetrain === 'UNKNOWN' ? 'Not listed' : (v.drivetrainLabel || v.drivetrain)) },
+		{ label: 'EPA range', cell: (v) => { const r = rangeOf(v); return r ? `${r} mi` : 'Not listed'; }, best: (v) => best.range != null && rangeOf(v) === best.range },
+		{ label: 'Horsepower', cell: (v) => { const hp = hpOf(v); return hp ? `${hp} hp` : 'Not listed'; } },
 		{ label: 'Interior', cell: (v) => v.interiorColor ?? 'Not listed' },
 		{ label: 'Status', cell: () => '' },
 		{ label: 'Dealer', cell: (v) => v.dealer.name },
@@ -58,9 +97,17 @@
 
 	// A shared link carries the pinned VINs plus every model needed to load them (pinned models first).
 	function shareUrl() {
-		const models = [...new Set([...list.map((v) => v.modelKey), ...results.query.models])].slice(0, MAX_MODELS);
-		const href = resultsHref({ models, zip: results.query.zip, radius: results.query.radius });
-		return `${location.origin}${href}&pins=${list.map((v) => v.vin).join(',')}&compare=1`;
+		const models = [...new Set([...list.map((v) => v.modelKey), ...results.query.models])];
+		return (
+			location.origin +
+			comparatorHref({
+				models,
+				zip: results.query.zip,
+				radius: results.query.radius,
+				view: results.query.view,
+				pins: list.map((v) => v.vin)
+			})
+		);
 	}
 </script>
 
@@ -140,8 +187,8 @@
 										<span class="inline-flex flex-wrap items-center gap-1">
 											<span>{r.cell(v)}</span>
 											{#if v.pricing.advertised == null}
-												{@const disclaimer = v.attribution?.disclaimer ?? results.metaFor(v.modelKey)?.disclaimer}
-												{@const sourceLabel = v.attribution?.sourceLabel ?? results.metaFor(v.modelKey)?.sourceLabel}
+												{@const disclaimer = v.attribution?.disclaimer ?? undefined}
+												{@const sourceLabel = v.attribution?.sourceLabel ?? undefined}
 												<span class="msrp-tag">MSRP</span>
 												{#if disclaimer}
 													<Disclaimer text={disclaimer} source={sourceLabel ? `Source: ${sourceLabel}` : undefined} />
@@ -153,7 +200,17 @@
 									{:else if r.label === 'Interior'}
 										<span class="line-clamp-2" title={v.interiorColor ?? 'Not listed'}>{r.cell(v)}</span>
 									{:else if r.label === 'VIN'}
-										<span class="break-all">{r.cell(v)}</span>
+										<span class="inline-flex flex-wrap items-center gap-1.5">
+											<span class="break-all">{r.cell(v)}</span>
+											<button
+												type="button"
+												class="inline-flex h-7 items-center gap-1 rounded px-1.5 text-[0.75rem] font-semibold text-volt-ink hover:bg-volt-soft"
+												aria-label="Copy VIN {v.vin}"
+												onclick={() => copyText(v.vin, `VIN ${v.vin} copied`)}
+											>
+												<Copy size={12} strokeWidth={2} />Copy
+											</button>
+										</span>
 									{:else}
 										{r.cell(v)}
 									{/if}

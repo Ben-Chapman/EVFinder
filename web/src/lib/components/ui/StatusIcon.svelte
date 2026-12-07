@@ -1,5 +1,5 @@
 <script lang="ts" module>
-	import type { AvailabilityStatus } from '#lib/types.ts';
+	import type { AvailabilityStatus } from '#lib/api/types.ts';
 
 	// Font Awesome Free 6.7.2 (solid: circle-check, truck-fast, industry, circle-question), CC BY 4.0, https://fontawesome.com/license/free
 	const ICONS: Record<AvailabilityStatus, { viewBox: string; d: string }> = {

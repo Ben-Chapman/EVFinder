@@ -3,10 +3,11 @@
 	import type { Snippet } from 'svelte';
 	import Check from '@lucide/svelte/icons/check';
 	import TriangleAlert from '@lucide/svelte/icons/triangle-alert';
-	import { BY_KEY, plainName } from '#lib/catalog.ts';
-	import { count, miles, money } from '#lib/format.ts';
-	import { FAMILY_ORDER, FAMILY_SWATCH, STATUS_LABEL, dealerKey, useResults, type FacetKey } from '#lib/results.svelte.ts';
-	import type { AvailabilityStatus, Vehicle } from '#lib/types.ts';
+	import type { AvailabilityStatus, UiVehicle } from '#lib/api/types.ts';
+	import { count, miles, money } from '#lib/format/format.ts';
+	import { catalog } from '#lib/state/catalog.svelte.ts';
+	import { FAMILY_ORDER, FAMILY_SWATCH, STATUS_LABEL, dealerKey, useResults, type FacetKey } from '#lib/state/results.svelte.ts';
+	import { plainName } from '#lib/url/codec.ts';
 	import PaintChip from '../ui/PaintChip.svelte';
 	import StatusIcon from '../ui/StatusIcon.svelte';
 
@@ -15,17 +16,18 @@
 	const counts = $derived(results.facetCounts);
 	const n = (facet: FacetKey, key: string) => counts[facet].get(key) ?? 0;
 
-	const years = $derived([...new Set(results.query.models.flatMap((k) => BY_KEY[k]?.years ?? []))].sort());
+	const years = $derived([...new Set(results.query.models.flatMap((k) => catalog.get(k)?.years ?? []))].sort());
 	const DRIVES = [
 		['AWD', 'AWD'],
 		['RWD', 'RWD'],
 		['FWD', 'FWD'],
+		['4WD', '4WD'],
 		['UNKNOWN', 'Not listed']
 	] as const;
 	const STATUSES: AvailabilityStatus[] = ['IN_STOCK', 'IN_TRANSIT', 'IN_PRODUCTION'];
 
 	/** Distinct `${modelKey}|${value}` options per model, in model slot order. */
-	function byModel(pick: (v: Vehicle) => string | null) {
+	function byModel(pick: (v: UiVehicle) => string | null) {
 		const out: { key: string; options: { id: string; label: string; swatch: string | null }[] }[] = [];
 		for (const key of results.query.models) {
 			const seen = new Map<string, string | null>();
@@ -45,7 +47,7 @@
 	const interiors = $derived(byModel((v) => v.interiorColor));
 	const trims = $derived(byModel((v) => v.trim));
 	const dealers = $derived.by(() => {
-		const map = new Map<string, Vehicle>();
+		const map = new Map<string, UiVehicle>();
 		for (const v of results.all) if (!map.has(dealerKey(v))) map.set(dealerKey(v), v);
 		return [...map.entries()].sort((a, b) => (a[1].distanceMiles ?? 0) - (b[1].distanceMiles ?? 0));
 	});
@@ -170,7 +172,8 @@
 		<section>
 			{@render group('Interior color', results.filters.interiors.length)}
 			{#each interiors as g (g.key)}
-				<p class="mt-2 mb-1 font-semibold text-ink-2"><span class="text-ink-3">{BY_KEY[g.key].make}</span> {plainName(BY_KEY[g.key].model)}</p>
+				{@const m = catalog.get(g.key)}
+				<p class="mt-2 mb-1 font-semibold text-ink-2"><span class="text-ink-3">{m?.make ?? ''}</span> {plainName(m?.model ?? g.key)}</p>
 				{#each g.options as o (o.id)}
 					{#snippet chip()}<PaintChip swatch={o.swatch ? { hex: o.swatch } : null} size={14} />{/snippet}
 					{@render option('interiors', o.id, o.label, chip)}
@@ -197,7 +200,8 @@
 	<section>
 		{@render group('Trim', results.filters.trims.length)}
 		{#each trims as g (g.key)}
-			<p class="mt-2 mb-1 font-semibold text-ink-2"><span class="text-ink-3">{BY_KEY[g.key].make}</span> {plainName(BY_KEY[g.key].model)}</p>
+			{@const m = catalog.get(g.key)}
+			<p class="mt-2 mb-1 font-semibold text-ink-2"><span class="text-ink-3">{m?.make ?? ''}</span> {plainName(m?.model ?? g.key)}</p>
 			{#each g.options as o (o.id)}{@render option('trims', o.id, o.label)}{/each}
 		{/each}
 	</section>

@@ -3,7 +3,7 @@
 	import { Drawer } from 'vaul-svelte';
 	import X from '@lucide/svelte/icons/x';
 	import type { Snippet } from 'svelte';
-	import { desktop } from '#lib/ui.svelte.ts';
+	import { desktop } from '#lib/state/ui.svelte.ts';
 
 	// Responsive overlay: draggable bottom sheet below 768px (no keyboard auto-focus),
 	// right slide-over or centered dialog at 768px and up. `width` sizes the desktop panel;

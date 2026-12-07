@@ -1,0 +1,287 @@
+// App-wide client UI state: theme, viewport class, view preference, toasts, and Comparator (VIEW-006).
+// localStorage holds only evf.theme, evf.view, evf.group, evf.pins.v1 — NEVER ZIP or inventory data (NFR-004).
+import { MediaQuery } from 'svelte/reactivity';
+import type { UiVehicle, View } from '../api/types.ts';
+import { SHORTLIST_MAX } from '../url/codec.ts';
+
+export { SHORTLIST_MAX };
+export type Theme = 'light' | 'dark';
+
+const IS_BROWSER = typeof window !== 'undefined' && typeof document !== 'undefined';
+
+const THEME_KEY = 'evf.theme';
+const LEGACY_THEME_KEY = 'evf-theme-override';
+const VIEW_KEY = 'evf.view';
+const GROUP_KEY = 'evf.group';
+const PINS_KEY = 'evf.pins.v1';
+const SESSION_VEHICLES_KEY = 'evf.comparator.vehicles';
+const SESSION_HIDDEN_KEY = 'evf.comparator.hidden';
+
+const THEME_COLOR: Record<Theme, string> = { light: '#f4f6f8', dark: '#3d3d3d' };
+
+export interface PersistedPin {
+	vin: string;
+	makeSlug: string;
+	modelSlug: string;
+	savedAt: string;
+}
+
+export function readStoredView(): View {
+	if (!IS_BROWSER) return 'table';
+	try {
+		const raw = localStorage.getItem(VIEW_KEY);
+		if (raw === 'table' || raw === 'builds' || raw === 'map' || raw === 'dealers') return raw;
+	} catch {}
+	return 'table';
+}
+
+export function writeStoredView(view: View): void {
+	if (!IS_BROWSER) return;
+	try {
+		localStorage.setItem(VIEW_KEY, view);
+	} catch {}
+}
+
+export function readStoredGroup(): boolean {
+	if (!IS_BROWSER) return true;
+	try {
+		return localStorage.getItem(GROUP_KEY) !== '0';
+	} catch {
+		return true;
+	}
+}
+
+export function writeStoredGroup(group: boolean): void {
+	if (!IS_BROWSER) return;
+	try {
+		localStorage.setItem(GROUP_KEY, group ? '1' : '0');
+	} catch {}
+}
+
+class ThemeState {
+	current = $state<Theme>('light');
+	#system: MediaQueryList | undefined;
+
+	constructor() {
+		if (!IS_BROWSER) return;
+		this.current = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+		this.#system = window.matchMedia?.('(prefers-color-scheme: dark)');
+		this.#system?.addEventListener('change', (e) => {
+			this.#store(null);
+			this.#apply(e.matches ? 'dark' : 'light');
+		});
+	}
+
+	toggle() {
+		const next: Theme = this.current === 'dark' ? 'light' : 'dark';
+		this.#store(next === (this.#system?.matches ? 'dark' : 'light') ? null : next);
+		this.#apply(next);
+	}
+
+	#store(value: Theme | null) {
+		try {
+			localStorage.removeItem(LEGACY_THEME_KEY);
+			if (value) localStorage.setItem(THEME_KEY, value);
+			else localStorage.removeItem(THEME_KEY);
+		} catch {}
+	}
+
+	#apply(t: Theme) {
+		this.current = t;
+		document.documentElement.dataset.theme = t;
+		for (const meta of document.querySelectorAll<HTMLMetaElement>('meta[name=theme-color]')) {
+			meta.content = THEME_COLOR[t];
+		}
+	}
+}
+export const theme = new ThemeState();
+
+/** md breakpoint (768px): bottom sheets below, popovers/drawers at and above. */
+export const desktop = new MediaQuery('min-width: 768px', false);
+export const wide = new MediaQuery('min-width: 1024px', false);
+
+interface Toast {
+	id: number;
+	text: string;
+}
+
+class ToastState {
+	items = $state<Toast[]>([]);
+	#id = 0;
+
+	show(text: string) {
+		const id = ++this.#id;
+		this.items = [...this.items, { id, text }];
+		setTimeout(() => (this.items = this.items.filter((t) => t.id !== id)), 2400);
+	}
+}
+export const toasts = new ToastState();
+
+/**
+ * The Comparator (VIEW-006): up to 5 starred VINs.
+ * Persists strictly `{vin, makeSlug, modelSlug, savedAt}` in localStorage (`evf.pins.v1`),
+ * and keeps hydrated session vehicles in sessionStorage so reloading restores cleanly.
+ */
+export class ShortlistState {
+	pins = $state<PersistedPin[]>([]);
+	vehicles = $state<UiVehicle[]>([]);
+	open = $state(false);
+	/** Floating bar hidden with its X; stars and evf.pins.v1 stay intact. */
+	dismissed = $state(false);
+
+	constructor() {
+		if (!IS_BROWSER) return;
+		try {
+			const rawPins = JSON.parse(localStorage.getItem(PINS_KEY) ?? '[]');
+			if (Array.isArray(rawPins)) {
+				this.pins = rawPins
+					.filter(
+						(p): p is PersistedPin =>
+							p &&
+							typeof p.vin === 'string' &&
+							typeof p.makeSlug === 'string' &&
+							typeof p.modelSlug === 'string' &&
+							typeof p.savedAt === 'string'
+					)
+					.slice(0, SHORTLIST_MAX);
+			}
+		} catch {}
+		try {
+			const rawVehicles = JSON.parse(sessionStorage.getItem(SESSION_VEHICLES_KEY) ?? '[]');
+			if (Array.isArray(rawVehicles)) {
+				const pinSet = new Set(this.pins.map((p) => p.vin));
+				this.vehicles = pinSet.size
+					? rawVehicles.filter((v: UiVehicle) => pinSet.has(v.vin)).slice(0, SHORTLIST_MAX)
+					: rawVehicles.slice(0, SHORTLIST_MAX);
+			}
+			this.dismissed = sessionStorage.getItem(SESSION_HIDDEN_KEY) === '1';
+		} catch {}
+	}
+
+	has = (vin: string): boolean =>
+		this.vehicles.some((v) => v.vin === vin) || this.pins.some((p) => p.vin === vin);
+
+	toggle(v: UiVehicle): void {
+		if (this.has(v.vin)) {
+			this.vehicles = this.vehicles.filter((x) => x.vin !== v.vin);
+			this.pins = this.pins.filter((p) => p.vin !== v.vin);
+		} else if (this.pins.length >= SHORTLIST_MAX) {
+			toasts.show('You can compare up to 5 vehicles. Unstar one to add another.');
+			return;
+		} else {
+			const pin: PersistedPin = {
+				vin: v.vin,
+				makeSlug: v.makeSlug,
+				modelSlug: v.modelSlug,
+				savedAt: new Date().toISOString()
+			};
+			this.pins = [...this.pins, pin];
+			this.vehicles = [...this.vehicles.filter((x) => x.vin !== v.vin), v];
+			this.dismissed = false;
+			toasts.show(`Added · ${this.pins.length} of ${SHORTLIST_MAX} in Comparator`);
+		}
+		this.#persist();
+	}
+
+	/** Replace the list, e.g. from a shared `?pins=` link. */
+	set(list: UiVehicle[]): void {
+		const trimmed = list.slice(0, SHORTLIST_MAX);
+		const now = new Date().toISOString();
+		this.vehicles = trimmed;
+		this.pins = trimmed.map((v) => ({
+			vin: v.vin,
+			makeSlug: v.makeSlug,
+			modelSlug: v.modelSlug,
+			savedAt: now
+		}));
+		this.dismissed = false;
+		this.#persist();
+	}
+
+	/** Hydrate persisted pins from freshly loaded search results. */
+	hydrateFromResults(available: readonly UiVehicle[]): void {
+		if (!this.pins.length) return;
+		const byVin = new Map(available.map((v) => [v.vin, v]));
+		const existingByVin = new Map(this.vehicles.map((v) => [v.vin, v]));
+		const hydrated: UiVehicle[] = [];
+		for (const p of this.pins) {
+			const found = byVin.get(p.vin) ?? existingByVin.get(p.vin);
+			if (found) hydrated.push(found);
+		}
+		this.vehicles = hydrated;
+		this.#persistSession();
+	}
+
+	dismiss(): void {
+		this.dismissed = true;
+		this.#persistSession();
+	}
+
+	showBar(): void {
+		this.dismissed = false;
+		this.#persistSession();
+	}
+
+	clear(): void {
+		this.vehicles = [];
+		this.pins = [];
+		this.open = false;
+		this.dismissed = false;
+		this.#persist();
+	}
+
+	#persist(): void {
+		if (!IS_BROWSER) return;
+		try {
+			// VIEW-006 / NFR-004: store strictly the 4 pin metadata fields in localStorage.
+			const clean: PersistedPin[] = this.pins.map(({ vin, makeSlug, modelSlug, savedAt }) => ({
+				vin,
+				makeSlug,
+				modelSlug,
+				savedAt
+			}));
+			if (clean.length) localStorage.setItem(PINS_KEY, JSON.stringify(clean));
+			else localStorage.removeItem(PINS_KEY);
+		} catch {}
+		this.#persistSession();
+	}
+
+	#persistSession(): void {
+		if (!IS_BROWSER) return;
+		try {
+			if (this.vehicles.length) {
+				sessionStorage.setItem(SESSION_VEHICLES_KEY, JSON.stringify(this.vehicles));
+			} else {
+				sessionStorage.removeItem(SESSION_VEHICLES_KEY);
+			}
+			if (this.dismissed) sessionStorage.setItem(SESSION_HIDDEN_KEY, '1');
+			else sessionStorage.removeItem(SESSION_HIDDEN_KEY);
+		} catch {}
+	}
+}
+
+export const shortlist = new ShortlistState();
+
+/**
+ * Copy and confirm with a toast. Falls back to a selected textarea where the async Clipboard API
+ * is unavailable or refused; places it inside an active dialog so focus traps keep selection.
+ */
+export async function copyText(text: string, message: string): Promise<void> {
+	try {
+		await navigator.clipboard.writeText(text);
+	} catch {
+		const ta = document.createElement('textarea');
+		ta.value = text;
+		ta.setAttribute('readonly', '');
+		ta.style.cssText = 'position:fixed;inset:0 auto auto 0;opacity:0;pointer-events:none';
+		(document.activeElement?.closest('[role="dialog"]') ?? document.body).append(ta);
+		ta.select();
+		const ok = document.execCommand('copy');
+		ta.remove();
+		if (!ok) {
+			toasts.show('Copy failed. Your browser blocked clipboard access.');
+			return;
+		}
+	}
+	toasts.show(message);
+}

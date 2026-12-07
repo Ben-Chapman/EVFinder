@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { Swatch } from '#lib/types.ts';
+	import type { Swatch } from '#lib/api/types.ts';
 
 	// Flat paint chip: the listing's color as an example swatch (no gloss; the finish is named in text where
 	// it matters), with an optional two-tone roof.

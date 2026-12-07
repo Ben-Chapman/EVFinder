@@ -2,12 +2,18 @@
 	import ExternalLink from '@lucide/svelte/icons/external-link';
 	import FileText from '@lucide/svelte/icons/file-text';
 	import Navigation from '@lucide/svelte/icons/navigation';
-	import { BY_KEY, plainName } from '#lib/catalog.ts';
-	import { date, delta, miles, money, timestamp, updatedAgo } from '#lib/format.ts';
-	import { STATUS_LABEL, effectivePrice, priceDelta, useResults, type ResultsState } from '#lib/results.svelte.ts';
-	import { makeSlug, vehicleHref } from '#lib/search-url.ts';
-	import type { DetailStat, Vehicle, VinDetail } from '#lib/types.ts';
-	import { cachedVinDetail, loadVinDetail } from '#lib/vin-detail.ts';
+	import { ApiError, cachedVinDetail, isAbortError, loadVinDetail, reportClientError } from '#lib/api/client.ts';
+	import {
+		DET003_LEFT_SECTIONS,
+		DET003_RIGHT_SECTIONS,
+		type DetailItem,
+		type DetailSection,
+		type UiVehicle,
+		type UiVinDetail
+	} from '#lib/api/types.ts';
+	import { delta, miles, money, timestamp, updatedAgo } from '#lib/format/format.ts';
+	import { STATUS_LABEL, effectivePrice, priceDelta, useResults, type ResultsState } from '#lib/state/results.svelte.ts';
+	import { makeSlugOf, plainName, vehicleHref } from '#lib/url/codec.ts';
 	import Disclaimer from '../ui/Disclaimer.svelte';
 	import PaintChip from '../ui/PaintChip.svelte';
 	import ShareButton from '../ui/ShareButton.svelte';
@@ -17,10 +23,8 @@
 	import StarButton from './StarButton.svelte';
 	import VehicleMedia from './VehicleMedia.svelte';
 
-	// Window Sticker. From a search it opens at once with the listing row (image, paint, VIN, price), then
-	// fetches the VIN's manufacturer detail (DET-001). From a vehicle-only link (`standalone`, URL-008) it has
-	// only the VIN until that detail, which carries its own listing snapshot, arrives. Sections render only
-	// when the make returns them.
+	// Window Sticker (DET-001..005, URL-008). Opens immediately with the inventory record when launched from
+	// a search, then fills in GET /api/v1/vin/{make}/{vin}. In standalone mode, renders from `listing`.
 	let {
 		vin,
 		vehicle = null,
@@ -29,29 +33,23 @@
 		onclose,
 		onclosed
 	}: {
-		/** VIN on the sticker; null closes it. */
 		vin: string | null;
-		/** The search's listing row, when there is one. */
-		vehicle?: Vehicle | null;
-		/** Without a row: the make to ask (otherwise the VIN's WMI candidates) and its detail reference. */
+		vehicle?: UiVehicle | null;
 		lookup?: { make: string | null; ref: string | null };
-		/** Opened from a vehicle-only link: no search behind it, so no distance line and no Comparator bar. */
 		standalone?: boolean;
 		onclose: () => void;
-		/** After the closing animation. */
 		onclosed?: () => void;
 	} = $props();
 
-	// Absent on a vehicle-only link, which renders over the landing page with no search.
 	const results: ResultsState | undefined = useResults();
 
 	let view = $state(0);
-	let detail = $state.raw<VinDetail | null>(null);
+	let detail = $state.raw<UiVinDetail | null>(null);
 	let status = $state<'loading' | 'ready' | 'missing' | 'error'>('loading');
+	let errorMessage = $state<string | null>(null);
 	let attempt = $state(0);
-	// The last VIN and row stay on screen while the sheet animates closed.
 	let shownVin = $state<string | null>(null);
-	let searchRow = $state.raw<Vehicle | null>(null);
+	let searchRow = $state.raw<UiVehicle | null>(null);
 
 	$effect(() => {
 		if (!vin) return;
@@ -64,25 +62,37 @@
 		void attempt;
 		if (!vin) return;
 		const target = vin;
-		// Read the cache into a local: reading `detail` here would make this effect re-run on its own write.
 		const cached = cachedVinDetail(target);
 		detail = cached;
+		errorMessage = null;
 		status = cached ? 'ready' : 'loading';
 		if (cached) return;
+
+		const controller = new AbortController();
 		let live = true;
-		const ask = vehicle ? { make: makeSlug(vehicle), ref: vehicle.detailRef } : lookup;
-		loadVinDetail(target, ask).then(
+		const ask = vehicle ? { make: makeSlugOf(vehicle), ref: vehicle.detailRef } : lookup;
+
+		loadVinDetail(target, { make: ask.make, ref: ask.ref, signal: controller.signal }).then(
 			(d) => {
 				if (!live) return;
 				detail = d;
 				status = d ? 'ready' : 'missing';
 			},
-			() => {
-				if (live) status = 'error';
+			(err) => {
+				if (!live || isAbortError(err)) return;
+				status = 'error';
+				errorMessage =
+					err instanceof Error && err.message
+						? err.message
+						: "Couldn't load manufacturer details for this VIN.";
+				if (!(err instanceof ApiError && err.code === 'MAKE_DISABLED')) {
+					void reportClientError(`VIN detail error (${ask.make ?? 'wmi'}): ${errorMessage}`);
+				}
 			}
 		);
 		return () => {
 			live = false;
+			controller.abort();
 		};
 	});
 
@@ -90,94 +100,135 @@
 	/** The listing: the search's row, else the detail's own snapshot. */
 	const v = $derived(searchRow ?? info?.listing ?? null);
 
-	// Gallery: the listing's own studio render, then every extra angle the VIN detail returns.
+	// Gallery: VIN detail media takes precedence over inventory media (RES-001).
 	const views = $derived.by(() => {
-		const out: { label: string; url: string; interior: boolean }[] = [];
-		if (!v || v.media.kind !== 'studio') return out;
-		const candidates: [string, string | null | undefined, boolean][] = [
-			['3/4 front', v.media.render, false],
-			...(info?.media?.exterior ?? []).map((x): [string, string, boolean] => [x.label, x.url, false]),
-			['Profile', v.media.profile, false],
-			['Interior', v.media.interior, true],
-			...(info?.media?.interior ?? []).map((x): [string, string, boolean] => [x.label, x.url, true])
+		const out: { label: string; url: string }[] = [];
+		if (!v) return out;
+		const candidates: [string, string | null | undefined][] = [
+			['3/4 front', info?.media?.primary?.url ?? v.media.render],
+			['Profile', info?.media?.primary?.profileUrl ?? v.media.profile],
+			...(info?.media?.angles ?? []).map((url, idx): [string, string] => [`Angle ${idx + 2}`, url])
 		];
-		for (const [label, url, interior] of candidates) {
-			if (url && !out.some((o) => o.url === url)) out.push({ label, url, interior });
+		for (const [label, url] of candidates) {
+			if (url && !out.some((o) => o.url === url)) out.push({ label, url });
 		}
 		return out;
 	});
+
 	const current = $derived(views[view] ?? null);
-	const heroVehicle = $derived(v && current && !current.interior ? { ...v, media: { ...v.media, render: current.url } } : v);
+	const heroVehicle = $derived(
+		v && current ? { ...v, media: { ...v.media, render: current.url } } : v
+	);
 
 	const d = $derived(v ? priceDelta(v) : null);
-	const p = $derived(info?.pricing);
-	const disclaimer = $derived(v?.attribution?.disclaimer ?? (v ? results?.metaFor(v.modelKey)?.disclaimer : undefined));
-	// Right column: performance, then drivetrain with range, efficiency, battery and charging.
-	const performance = $derived(info?.stats?.filter((s) => s.kind === 'performance') ?? []);
-	const driveRange = $derived.by((): DetailStat[] => {
-		if (!v || !info) return [];
-		const range = info.stats?.filter((s) => s.kind === 'range') ?? [];
-		return v.drivetrain === 'UNKNOWN' ? range : [{ kind: 'range', label: 'Drivetrain', value: v.drivetrain, sub: v.drivetrainLabel ?? undefined }, ...range];
+	const disclaimer = $derived(v?.attribution?.disclaimer ?? undefined);
+
+	const rightSections = $derived.by(() => {
+		if (!info) return [] as { name: DetailSection; items: DetailItem[] }[];
+		return DET003_RIGHT_SECTIONS.map((name) => ({
+			name,
+			items: info.sections[name] ?? []
+		})).filter((s) => s.items.length > 0);
 	});
+
+	const leftSections = $derived.by(() => {
+		if (!info) return [] as { name: DetailSection; items: DetailItem[] }[];
+		return DET003_LEFT_SECTIONS.filter((name) => name !== 'Dealer')
+			.map((name) => ({
+				name,
+				items: info.sections[name] ?? []
+			}))
+			.filter((s) => s.items.length > 0);
+	});
+
 	const dealer = $derived.by(() => {
 		if (!v) return null;
-		const x = info?.dealer;
-		const street = x?.address ?? v.dealer.address;
+		const dInfo = info?.listing.dealer ?? v.dealer;
+		const street = dInfo.address ?? v.dealer.address;
+		const city = dInfo.city ?? v.dealer.city;
+		const state = dInfo.state ?? v.dealer.state;
+		const zip = dInfo.zip ?? v.dealer.zip;
+		const address = [street, city, state, zip].filter(Boolean).join(', ');
+		const extraFacts = (info?.sections.Dealer ?? []).filter(
+			(it) => !['name', 'address', 'phone', 'website'].includes(it.label.toLowerCase())
+		);
 		return {
+			name: dInfo.name || v.dealer.name,
 			street,
-			address: [street, x?.city ?? v.dealer.city, x?.state ?? v.dealer.state, x?.zip ?? v.dealer.zip].filter(Boolean).join(', '),
-			phone: x?.phone ?? v.dealer.phone,
-			website: x?.websiteUrl ?? v.dealer.websiteUrl,
-			facts: x?.facts ?? []
+			address,
+			phone: dInfo.phone ?? v.dealer.phone,
+			website: dInfo.websiteUrl ?? v.dealer.websiteUrl,
+			precision: dInfo.geo?.precision ?? v.dealer.geo?.precision ?? 'NONE',
+			extraFacts
 		};
 	});
+
 	const mapsHref = $derived(
-		v && dealer ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([v.dealer.name, dealer.address].filter(Boolean).join(', '))}` : ''
+		dealer && dealer.address
+			? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([dealer.name, dealer.address].filter(Boolean).join(', '))}`
+			: null
 	);
-	// Distance is relative to the search's ZIP, so a vehicle-only link shows none.
+
+	const dealerListingUrl = $derived(
+		info?.links.dealerVehiclePage ??
+			info?.links.onlineSales ??
+			v?.links.dealerVehiclePage ??
+			v?.links.onlineSales ??
+			null
+	);
+	const windowStickerUrl = $derived(info?.links.windowSticker ?? v?.links.windowSticker ?? null);
+
+	// Distance is relative to the search's ZIP, so a vehicle-only link shows none (URL-008).
 	const distanceFrom = $derived(!standalone && results ? results.query.zip : null);
 	const capturedAt = $derived.by(() => {
 		if (!v) return null;
 		const l = results?.loads[v.modelKey];
-		return l?.state === 'ready' ? l.response.generatedAt : (info?.snapshot.retrievedAt ?? null);
+		return l?.state === 'ready' ? l.response.fetchedAt : (info?.retrievedAt ?? null);
 	});
-	const title = $derived(v ? `${v.modelYear} ${plainName(v.model)} ${v.trim ?? ''}`.trim() : `VIN ${shownVin ?? ''}`);
+	const title = $derived(
+		v ? `${v.modelYear} ${plainName(v.model)} ${v.trim ?? ''}`.trim() : `VIN ${shownVin ?? ''}`
+	);
 	const shareUrl = () => (v ? location.origin + vehicleHref(v) : location.href);
+
+	const hasRightCol = $derived(rightSections.length > 0);
+	const hasLeftCol = $derived(leftSections.length > 0 || dealer != null);
+
+	function isStrongPricingRow(label: string): boolean {
+		const lower = label.toLowerCase();
+		return lower === 'msrp' || lower === 'total msrp' || lower === 'dealer price';
+	}
+
+	function rowTone(label: string, value: string): 'save' | 'markup' | undefined {
+		const lower = label.toLowerCase();
+		if (lower.includes('savings') || value.startsWith('−') || value.startsWith('-')) return 'save';
+		if (lower.includes('markup') || lower.includes('adjustment')) {
+			if (value.startsWith('+')) return 'markup';
+		}
+		return undefined;
+	}
 </script>
 
 <svelte:head>
 	{#if standalone}<title>{v ? `${v.modelYear} ${v.make} ${plainName(v.model)}${v.trim ? ` ${v.trim}` : ''}` : `VIN ${shownVin ?? ''}`} · The EVFinder</title>{/if}
 </svelte:head>
 
-{#snippet row(label: string, value: string, opts: { strong?: boolean; sub?: boolean; code?: string | null; tone?: 'save' | 'markup' } = {})}
-	<div class="row {opts.sub ? 'sub' : ''} {opts.strong ? 'strong' : ''}">
-		<span>{label}{#if opts.code}<span class="code">{opts.code}</span>{/if}</span>
+{#snippet row(label: string, value: string, opts: { strong?: boolean; tone?: 'save' | 'markup' } = {})}
+	<div class="row {opts.strong ? 'strong' : ''}">
+		<span>{label}</span>
 		<span class="num value {opts.tone === 'save' ? 'text-savings' : opts.tone === 'markup' ? 'text-markup' : ''}">{value}</span>
 	</div>
-{/snippet}
-
-{#snippet statGrid(list: DetailStat[])}
-	<dl class="stats">
-		{#each list as s (s.label)}
-			<div>
-				<dt class="label-micro">{s.label}</dt>
-				<dd><b class="display num">{s.value}</b>{#if s.unit}<small>{` ${s.unit}`}</small>{/if}</dd>
-				{#if s.sub}<dd class="stat-sub num">{s.sub}</dd>{/if}
-			</div>
-		{/each}
-	</dl>
 {/snippet}
 
 {#snippet pending()}
 	{#if status === 'error'}
 		<div class="loader" role="alert">
-			<span>Couldn't load manufacturer details for this VIN.</span>
-			<button type="button" class="btn-ghost h-11 px-4" onclick={() => attempt++}>Try again</button>
+			<span>{errorMessage ?? "Couldn't load manufacturer details for this VIN."}</span>
+			<button type="button" class="btn-ghost h-11 px-4" onclick={() => attempt++}>Retry</button>
 		</div>
 	{:else}
 		<div class="loader" role="status">
 			<span class="spinner" aria-hidden="true"></span>
-			Fetching manufacturer VIN details…
+			Fetching Details for This Vehicle...
 		</div>
 	{/if}
 {/snippet}
@@ -186,12 +237,12 @@
 	bind:open={() => vin != null, (o) => !o && onclose()}
 	{title}
 	kicker={v ? `Window sticker · ${v.make}` : 'Window sticker'}
-	width="clamp(600px, 60vw, 1280px)"
+	width="clamp(640px, 60vw, 1200px)"
 	{onclosed}
 >
 	{#snippet actions()}
 		{#if v}
-			<ShareButton url={shareUrl} message="Vehicle link copied to clipboard" ariaLabel="Share link to this vehicle" />
+			<ShareButton url={shareUrl} message="Link copied" ariaLabel="Share link to this vehicle" />
 			<StarButton vehicle={v} />
 		{/if}
 	{/snippet}
@@ -201,9 +252,7 @@
 			<div class="top">
 				<div class="min-w-0">
 					<div class="hero relative">
-						{#if current?.interior}
-							<img src={current.url} alt="Interior of {v.modelYear} {v.make} {v.model}" class="aspect-[16/10] w-full object-cover" />
-						{:else if heroVehicle}
+						{#if heroVehicle}
 							<VehicleMedia vehicle={heroVehicle} size="hero" eager />
 						{/if}
 						<span class="absolute top-3 left-3 rounded-full bg-surface/85 px-2.5 py-1 text-[0.6875rem] font-semibold tracking-[0.08em] text-ink uppercase shadow-[inset_0_0_0_1px_var(--line)] backdrop-blur">
@@ -223,11 +272,11 @@
 					<div>
 						<div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[0.875rem]">
 							<span class="min-w-0 text-ink-2"><Availability vehicle={v} detailed /></span>
-							{#if v.upstreamDaysOnLot != null || v.listedAt}
-								<span class="num text-[0.8125rem] text-ink-3">{v.upstreamDaysOnLot != null ? `${v.upstreamDaysOnLot} days on lot` : `Listed ${date(v.listedAt)}`}</span>
+							{#if v.upstreamDaysOnLot != null}
+								<span class="num text-[0.8125rem] text-ink-3">{v.upstreamDaysOnLot} days on lot</span>
 							{/if}
 						</div>
-						{#if standalone && info}<p class="num mt-1 text-[0.8125rem] text-ink-3">{updatedAgo(info.snapshot.retrievedAt)}</p>{/if}
+						{#if standalone && info}<p class="num mt-1 text-[0.8125rem] text-ink-3">{updatedAgo(info.retrievedAt)}</p>{/if}
 					</div>
 
 					<div>
@@ -244,14 +293,16 @@
 					</div>
 
 					<div class="flex flex-wrap gap-x-6 gap-y-3">
-						<div class="swatch">
-							<PaintChip swatch={v.exteriorSwatch} size={24} />
-							<span class="min-w-0">
-								<span class="label-micro block">Exterior</span>
-								<span class="block text-[0.875rem] leading-snug font-semibold">{v.exteriorColor ?? 'Not listed'}</span>
-								{#if v.exteriorSwatch}<span class="block text-[0.6875rem] text-ink-3 capitalize">{v.exteriorSwatch.finish}{v.exteriorSwatch.roof ? ' · two-tone' : ''}</span>{/if}
-							</span>
-						</div>
+						{#if v.exteriorColor}
+							<div class="swatch">
+								<PaintChip swatch={v.exteriorSwatch} size={24} />
+								<span class="min-w-0">
+									<span class="label-micro block">Exterior</span>
+									<span class="block text-[0.875rem] leading-snug font-semibold">{v.exteriorColor}</span>
+									{#if v.exteriorSwatch?.finish}<span class="block text-[0.6875rem] text-ink-3 capitalize">{v.exteriorSwatch.finish}{v.exteriorSwatch.roof ? ' · two-tone' : ''}</span>{/if}
+								</span>
+							</div>
+						{/if}
 						{#if v.interiorColor}
 							<div class="swatch">
 								<PaintChip swatch={v.interiorSwatch ? { hex: v.interiorSwatch } : null} size={24} />
@@ -268,128 +319,87 @@
 			</div>
 
 			{#if info}
-				<!-- Phones read top to bottom: money and performance first. Wide stickers put them in the right
-				     column and the descriptive sections (packages, codes, logistics, specs, dealer) on the left. -->
-				<div class="sections">
-					<div class="side">
-						{#if p && (p.msrp != null || p.advertised != null)}
-							<section class="sec" aria-labelledby="sec-pricing">
-								<h3 id="sec-pricing" class="sec-h">Pricing</h3>
-								{#if p.base != null}{@render row('Base vehicle & standard equipment', money(p.base))}{/if}
-								{#if p.options?.length}
-									{#if p.optionsTitle}<p class="sub-h">{p.optionsTitle}</p>{/if}
-									{#each p.options as o (o.code ?? o.name)}{@render row(o.name, o.price != null ? money(o.price) : 'Included', { sub: true, code: o.code })}{/each}
-								{/if}
-								{#if p.destination != null}{@render row('Destination', money(p.destination))}{/if}
-								{#if p.msrp != null}{@render row(p.base != null ? 'Total MSRP' : 'MSRP', money(p.msrp), { strong: true })}{/if}
-								{#if p.advertised != null}
-									{@render row(p.advertisedLabel ?? 'Dealer price', money(p.advertised), { strong: true })}
-									{#if d}{@render row(d < 0 ? 'Savings vs MSRP' : 'Markup vs MSRP', delta(d), { tone: d < 0 ? 'save' : 'markup' })}{/if}
-								{:else if disclaimer}
-									<p class="note">{disclaimer}</p>
-								{/if}
-							</section>
-						{/if}
+				<!-- Mobile/tablet (<1024px): single column in closed DET-003 order (Pricing, Performance, Drivetrain & range first).
+				     Desktop (>=1024px): two independent columns (left: Options..Dealer; right: Pricing..Drivetrain & range). -->
+				<div class="sections" class:single-col={!hasRightCol || !hasLeftCol}>
+					{#if hasRightCol}
+						<div class="side">
+							{#each rightSections as sec (sec.name)}
+								<section class="sec" aria-label={sec.name}>
+									<h3 class="sec-h">{sec.name}</h3>
+									{#each sec.items as it, idx (`${sec.name}-${idx}-${it.label}`)}
+										{@render row(it.label, it.value, {
+											strong: sec.name === 'Pricing' && isStrongPricingRow(it.label),
+											tone: sec.name === 'Pricing' ? rowTone(it.label, it.value) : undefined
+										})}
+									{/each}
+									{#if sec.name === 'Pricing' && v.pricing.advertised == null && disclaimer}
+										<p class="note">{disclaimer}</p>
+									{/if}
+								</section>
+							{/each}
+						</div>
+					{/if}
 
-						{#if performance.length}
-							<section class="sec" aria-labelledby="sec-perf">
-								<h3 id="sec-perf" class="sec-h">Performance</h3>
-								{@render statGrid(performance)}
-							</section>
-						{/if}
+					{#if hasLeftCol}
+						<div class="main">
+							{#each leftSections as sec (sec.name)}
+								<section class="sec" aria-label={sec.name}>
+									<h3 class="sec-h">{sec.name}</h3>
+									{#each sec.items as it, idx (`${sec.name}-${idx}-${it.label}`)}
+										{@render row(it.label, it.value)}
+									{/each}
+								</section>
+							{/each}
 
-						{#if driveRange.length}
-							<section class="sec" aria-labelledby="sec-range">
-								<h3 id="sec-range" class="sec-h">Drivetrain &amp; range</h3>
-								{@render statGrid(driveRange)}
-								{#if v.specs.source === 'MODEL'}<p class="note">Range and horsepower are model-level estimates for this trim. Confirm on the window sticker.</p>{/if}
-							</section>
-						{/if}
-					</div>
-
-					<div class="main">
-						{#if info.equipment?.length}
-							<section class="sec" aria-labelledby="sec-equip">
-								<h3 id="sec-equip" class="sec-h">{info.equipment.length === 1 ? info.equipment[0].title : 'Packages & equipment'}</h3>
-								{#each info.equipment as g (g.title)}
-									{#if info.equipment.length > 1}<p class="sub-h">{g.title}</p>{/if}
-									<ul class="items">
-										{#each g.items as it (it.name)}
-											<li><span class="min-w-0">{it.name}{#if it.code}<span class="code">{it.code}</span>{/if}</span>{#if it.price != null}<span class="num shrink-0">{money(it.price)}</span>{/if}</li>
-										{/each}
-									</ul>
-								{/each}
-							</section>
-						{/if}
-
-						{#if info.features?.length}
-							<section class="sec" aria-labelledby="sec-features">
-								<h3 id="sec-features" class="sec-h">{info.features.length === 1 ? info.features[0].title : 'Key features'}</h3>
-								{#each info.features as g (g.title)}
-									{#if info.features.length > 1}<p class="sub-h">{g.title}</p>{/if}
-									<ul class="bullets">
-										{#each g.items as f (f)}<li>{f}</li>{/each}
-									</ul>
-								{/each}
-							</section>
-						{/if}
-
-						{#each info.facts ?? [] as g (g.title)}
-							<section class="sec" aria-label={g.title}>
-								<h3 class="sec-h">{g.title}</h3>
-								{#each g.facts as f (f.label)}{@render row(f.label, f.value)}{/each}
-							</section>
-						{/each}
-
-						{#if dealer}
-							<section class="sec" aria-labelledby="sec-dealer">
-								<h3 id="sec-dealer" class="sec-h">Dealer</h3>
-								<p class="display text-[1.0625rem] leading-snug font-semibold">{v.dealer.name}</p>
-								<p class="text-[0.8125rem] text-ink-2">
-									{dealer.address}{#if !dealer.street && v.dealer.geo?.precision === 'ZIP_CENTROID'}<span class="text-warn">{' · location approximate (city only)'}</span>{/if}
-								</p>
-								{#if distanceFrom || dealer.phone}
-									<p class="num mt-1 text-[0.8125rem] text-ink-3">
-										{#if distanceFrom}{`${miles(v.distanceMiles)} from ${distanceFrom}`}{#if dealer.phone}{' · '}{/if}{/if}{#if dealer.phone}<a class="font-semibold text-ink-2 underline underline-offset-4" href="tel:{dealer.phone.replace(/\D/g, '')}">{dealer.phone}</a>{/if}
-									</p>
-								{/if}
-								{#if dealer.website}
-									<a class="mt-1 inline-flex min-h-11 items-center gap-1.5 text-[0.8125rem] font-semibold text-ink-2 underline underline-offset-4 hover:text-ink" href={dealer.website} target="_blank" rel="noopener noreferrer">
-										{dealer.website.replace(/^https?:\/\/(www\.)?/, '')}<ExternalLink size={13} />
-									</a>
-								{/if}
-								{#each dealer.facts as f (f.label)}{@render row(f.label, f.value)}{/each}
-							</section>
-						{/if}
-					</div>
+							{#if dealer}
+								<section class="sec" aria-labelledby="sec-dealer">
+									<h3 id="sec-dealer" class="sec-h">Dealer</h3>
+									<p class="display text-[1.0625rem] leading-snug font-semibold">{dealer.name}</p>
+									{#if dealer.address}
+										<p class="text-[0.8125rem] text-ink-2">
+											{dealer.address}{#if !dealer.street && (dealer.precision === 'ZIP' || dealer.precision === 'CITY')}<span class="text-warn">{dealer.precision === 'ZIP' ? ' · Approximate location (ZIP area)' : ' · Approximate location (city area)'}</span>{/if}
+										</p>
+									{/if}
+									{#if (distanceFrom && v.distanceMiles != null) || dealer.phone}
+										<p class="num mt-1 text-[0.8125rem] text-ink-3">
+											{#if distanceFrom && v.distanceMiles != null}{`${miles(v.distanceMiles)} from ${distanceFrom}`}{#if dealer.phone}{' · '}{/if}{/if}{#if dealer.phone}<a class="font-semibold text-ink-2 underline underline-offset-4" href="tel:{dealer.phone.replace(/\D/g, '')}">{dealer.phone}</a>{/if}
+										</p>
+									{/if}
+									{#if dealer.website}
+										<a class="mt-1 inline-flex min-h-11 items-center gap-1.5 text-[0.8125rem] font-semibold text-ink-2 underline underline-offset-4 hover:text-ink" href={dealer.website} target="_blank" rel="noopener noreferrer">
+											{dealer.website.replace(/^https?:\/\/(www\.)?/, '')}<ExternalLink size={13} />
+										</a>
+									{/if}
+									{#each dealer.extraFacts as f, idx (`dealer-${idx}-${f.label}`)}
+										{@render row(f.label, f.value)}
+									{/each}
+								</section>
+							{/if}
+						</div>
+					{/if}
 				</div>
 			{:else if status === 'missing'}
-				<p class="loader">No manufacturer details for this VIN.</p>
+				<p class="loader">No additional manufacturer details were returned for this VIN.</p>
 			{:else}
 				{@render pending()}
 			{/if}
 
 			<p class="source">
-				{#if info}
-					{`Source: ${info.source.name} (${info.source.endpoint}), fetched ${timestamp(info.fetchedAt)}. `}
-					{#if info.notReported?.length}{`Not reported by ${v.make}: ${info.notReported.join(', ')}. `}{/if}
-				{/if}
-				{#if v.synthetic || info?.source.synthetic}
-					{`Prototype record synthesized for design review (${BY_KEY[v.modelKey]?.make ?? v.make} at a real LA-area dealer); not a live listing.`}
-				{:else}
-					{`Captured from ${v.make}'s public inventory${capturedAt ? ` on ${timestamp(capturedAt)}` : ''}. Status: ${v.availability.label} (${STATUS_LABEL[v.availability.status]}).`}
-				{/if}
+				{`From ${v.make}'s public inventory${capturedAt ? ` on ${timestamp(capturedAt)}` : ''}. Status: ${v.availability.label} (${STATUS_LABEL[v.availability.status]}).`}
 				{#if v.attribution?.sourceLabel}{` Inventory from ${v.attribution.sourceLabel}.`}{/if}
-				{#if !standalone && results?.metaFor(v.modelKey)?.warnings.includes('UPSTREAM_WINDOW_CAP')}{' Results limited to the nearest vehicles per search.'}{/if}
+				{#if !standalone && results?.metaFor(v.modelKey)?.warnings.some((w) => w.code === 'UPSTREAM_WINDOW_CAP' || w.code === 'PAGE_CAP')}{' Results limited to the nearest vehicles per search.'}{/if}
 			</p>
 		</article>
 	{:else if shownVin}
-		<!-- Only the VIN so far: a vehicle-only link (or a search link whose VIN left the results). -->
+		<!-- Standalone vehicle-only link (or an in-search VIN that left the results). -->
 		<div class="lookup">
 			<VinPlate vin={shownVin} />
 			{#if status === 'missing'}
 				<div class="gone" role="alert">
-					<p class="display text-[1.375rem] leading-tight font-semibold">This vehicle is no longer listed</p>
+					<p class="display text-[1.375rem] leading-tight font-semibold">
+						{standalone ? 'This vehicle is no longer listed' : 'This vehicle is no longer in the results'}
+					</p>
 					<p class="mt-1 text-ink-3">It may have sold, or the dealer removed the listing.</p>
 					{#if standalone}
 						<a
@@ -409,21 +419,23 @@
 	{/if}
 
 	{#snippet footer()}
-		{#if v}
+		{#if v && (dealerListingUrl || windowStickerUrl || mapsHref)}
 			<div class="flex flex-wrap gap-2">
-				{#if v.links.dealerVehiclePage}
-					<a class="btn-volt h-12 min-w-0 flex-1 px-3 text-[0.9375rem] tracking-[0.04em]" href={v.links.dealerVehiclePage} target="_blank" rel="noopener noreferrer">
+				{#if dealerListingUrl}
+					<a class="btn-volt h-12 min-w-0 flex-1 px-3 text-[0.9375rem] tracking-[0.04em]" href={dealerListingUrl} target="_blank" rel="noopener noreferrer">
 						Dealer listing <ExternalLink size={16} />
 					</a>
 				{/if}
-				{#if v.links.windowSticker}
-					<a class="btn-ghost h-12 flex-1 px-4" href={v.links.windowSticker} target="_blank" rel="noopener noreferrer">
+				{#if windowStickerUrl}
+					<a class="btn-ghost h-12 flex-1 px-4" href={windowStickerUrl} target="_blank" rel="noopener noreferrer">
 						<FileText size={16} /> Window sticker<span class="sr-only"> (PDF)</span>
 					</a>
 				{/if}
-				<a class="btn-ghost h-12 flex-1 px-4 {v.links.dealerVehiclePage || v.links.windowSticker ? '' : 'basis-full'}" href={mapsHref} target="_blank" rel="noopener noreferrer">
-					<Navigation size={16} /> Directions
-				</a>
+				{#if mapsHref}
+					<a class="btn-ghost h-12 flex-1 px-4 {dealerListingUrl || windowStickerUrl ? '' : 'basis-full'}" href={mapsHref} target="_blank" rel="noopener noreferrer">
+						<Navigation size={16} /> Directions
+					</a>
+				{/if}
 			</div>
 		{/if}
 	{/snippet}
@@ -435,7 +447,7 @@
 		container-type: inline-size;
 		min-width: 0;
 		padding-bottom: 16px;
-		overflow-wrap: break-word;
+		overflow-wrap: anywhere;
 	}
 	.top {
 		display: grid;
@@ -475,14 +487,7 @@
 		letter-spacing: 0.1em;
 		text-transform: uppercase;
 	}
-	.sub-h {
-		margin: 8px 0 2px;
-		font-size: 0.75rem;
-		font-weight: 650;
-		color: var(--ink-3);
-	}
-	/* Ledger row: label flush left, value flush right; a value too long to share the line drops below, still
-	   right-aligned, instead of squeezing the label. */
+	/* Ledger row: label flush left, value flush right; long values wrap cleanly without overflow. */
 	.row {
 		display: flex;
 		flex-wrap: wrap;
@@ -497,11 +502,6 @@
 		margin-left: auto;
 		text-align: right;
 	}
-	.row.sub {
-		padding: 2px 0 2px 12px;
-		font-size: 0.8125rem;
-		color: var(--ink-3);
-	}
 	.row.strong {
 		margin-top: 4px;
 		padding-top: 8px;
@@ -513,60 +513,6 @@
 		margin-top: 0;
 		padding-top: 4px;
 		border-top: 0;
-	}
-	.code {
-		margin-left: 6px;
-		font-family: var(--font-mono);
-		font-size: 0.6875rem;
-		letter-spacing: 0.06em;
-		color: var(--ink-3);
-	}
-	.stats {
-		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
-		gap: 14px 16px;
-	}
-	.stats b {
-		font-size: 1.5rem;
-		line-height: 1.1;
-		font-weight: 700;
-	}
-	.stats small {
-		font-size: 0.75rem;
-		font-weight: 600;
-		color: var(--ink-3);
-	}
-	.stat-sub {
-		font-size: 0.6875rem;
-		color: var(--ink-3);
-	}
-	.items li {
-		display: flex;
-		justify-content: space-between;
-		gap: 16px;
-		padding: 3px 0;
-		font-size: 0.8125rem;
-		color: var(--ink-2);
-	}
-	.bullets {
-		display: grid;
-		gap: 3px;
-		font-size: 0.8125rem;
-		color: var(--ink-2);
-	}
-	.bullets li {
-		position: relative;
-		padding-left: 14px;
-	}
-	.bullets li::before {
-		content: '';
-		position: absolute;
-		left: 2px;
-		top: 0.55em;
-		width: 5px;
-		height: 5px;
-		border-radius: 99px;
-		background: var(--volt-ink);
 	}
 	.note {
 		margin-top: 8px;
@@ -639,11 +585,14 @@
 			padding: 0;
 		}
 		/* Same sides as the top row: descriptive left, money and numbers right. */
-		.sections {
+		.sections:not(.single-col) {
 			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 			grid-template-areas: 'main side';
 			align-items: start;
 			column-gap: 40px;
+			padding: 22px 24px 0;
+		}
+		.sections.single-col {
 			padding: 22px 24px 0;
 		}
 		.side {

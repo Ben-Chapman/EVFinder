@@ -1,0 +1,65 @@
+// Value formatting (RES-003): one formatter set for every make.
+
+const usd = new Intl.NumberFormat('en-US', {
+	style: 'currency',
+	currency: 'USD',
+	minimumFractionDigits: 0,
+	maximumFractionDigits: 0
+});
+const int = new Intl.NumberFormat('en-US');
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'] as const;
+
+export const money = (n: number | null | undefined): string =>
+	n == null || !Number.isFinite(n) ? 'N/A' : usd.format(Math.round(n));
+
+export const count = (n: number): string => int.format(n);
+
+/** Signed delta: "−$3,200" (savings) or "+$1,500" (markup). */
+export function delta(n: number): string {
+	const abs = usd.format(Math.abs(Math.round(n)));
+	return n < 0 ? `−${abs}` : n > 0 ? `+${abs}` : '$0';
+}
+
+export const miles = (n: number | null | undefined): string =>
+	n == null || !Number.isFinite(n) ? 'N/A' : `${(Math.round(n * 10) / 10).toFixed(1)} mi`;
+
+/** "Jun 30 2026" from the ISO date part only, so the day never shifts across timezones (RES-003). */
+export function date(iso: string | null | undefined): string {
+	if (!iso) return '';
+	const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso.trim());
+	if (!match) return '';
+	const [, y, m, d] = match;
+	const month = MONTHS[Number(m) - 1];
+	if (!month) return '';
+	return `${month} ${d} ${y}`;
+}
+
+/** Short "Dec 14" form for dense rows. */
+export function shortDate(iso: string | null | undefined): string {
+	if (!iso) return '';
+	const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso.trim());
+	if (!match) return '';
+	const [, , m, d] = match;
+	const month = MONTHS[Number(m) - 1];
+	if (!month) return '';
+	return `${month} ${Number(d)}`;
+}
+
+export function timestamp(iso: string): string {
+	const dt = new Date(iso);
+	if (Number.isNaN(dt.getTime())) return '';
+	return `${MONTHS[dt.getMonth()]} ${dt.getDate()}, ${dt.getFullYear()} ${String(dt.getHours()).padStart(2, '0')}:${String(dt.getMinutes()).padStart(2, '0')}`;
+}
+
+/** "Updated 12 min ago" from a listing's retrievedAt (URL-008); hours, then days, once older. */
+export function updatedAgo(iso: string, nowMs: number = Date.now()): string {
+	const parsed = Date.parse(iso);
+	if (Number.isNaN(parsed)) return '';
+	const min = Math.max(0, Math.floor((nowMs - parsed) / 60_000));
+	if (min < 60) return `Updated ${min} min ago`;
+	const hr = Math.floor(min / 60);
+	return hr < 48 ? `Updated ${hr} hr ago` : `Updated ${Math.floor(hr / 24)} days ago`;
+}
+
+export const plural = (n: number, one: string, many = `${one}s`): string =>
+	`${count(n)} ${n === 1 ? one : many}`;
