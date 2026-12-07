@@ -1,0 +1,95 @@
+{
+  "description": "Shared validation test vectors (TST-007, Appendix B) with per-layer expected outcomes. Imported by both API and web tests.",
+  "zip": [
+    {"value": "00501", "api": "valid", "ui": "valid"},
+    {"value": "01010", "api": "valid", "ui": "valid"},
+    {"value": "10036", "api": "valid", "ui": "valid"},
+    {"value": "90210", "api": "valid", "ui": "valid"},
+    {"value": "99950", "api": "valid", "ui": "valid"},
+    {"value": "00000", "api": "invalid", "ui": "invalid"},
+    {"value": "00500", "api": "invalid", "ui": "invalid"},
+    {"value": "99951", "api": "invalid", "ui": "invalid"},
+    {"value": "-100", "api": "invalid", "ui": "invalid"},
+    {"value": "1234", "api": "invalid", "ui": "invalid"},
+    {"value": "123456", "api": "invalid", "ui": "invalid"},
+    {"value": "abcde", "api": "invalid", "ui": "invalid"},
+    {"value": "9021O", "api": "invalid", "ui": "invalid"},
+    {"value": "", "api": "invalid", "ui": "neutral"}
+  ],
+  "radius": [
+    {"value": "1", "api": "valid", "ui": "valid", "parsed": 1},
+    {"value": "10", "api": "valid", "ui": "valid", "parsed": 10},
+    {"value": "25", "api": "valid", "ui": "valid", "parsed": 25},
+    {"value": "30", "api": "valid", "ui": "valid", "parsed": 30},
+    {"value": "100", "api": "valid", "ui": "valid", "parsed": 100},
+    {"value": "250", "api": "valid", "ui": "valid", "parsed": 250},
+    {"value": "0", "api": "invalid", "ui": "invalid"},
+    {"value": "-10", "api": "invalid", "ui": "invalid"},
+    {"value": "-100", "api": "invalid", "ui": "invalid"},
+    {"value": "251", "api": "invalid", "ui": "invalid"},
+    {"value": "500", "api": "invalid", "ui": "invalid"},
+    {"value": "9999", "api": "invalid", "ui": "invalid"},
+    {"value": "1.5", "api": "invalid", "ui": "invalid"},
+    {"value": "abc", "api": "invalid", "ui": "invalid"},
+    {"value": "", "api": "invalid", "ui": "default", "parsed": 25}
+  ],
+  "vin": [
+    {"value": "KM8KRDDF0SU123456", "api": "valid", "ui": "valid", "normalized": "KM8KRDDF0SU123456"},
+    {"value": "7YAKR4DA8VY083865", "api": "valid", "ui": "valid", "normalized": "7YAKR4DA8VY083865"},
+    {"value": "km8krddf0su123456", "api": "valid", "ui": "valid", "normalized": "KM8KRDDF0SU123456"},
+    {"value": "KM8KRDDF0SU12345", "api": "invalid", "ui": "invalid"},
+    {"value": "KM8KRDDF0SU1234567", "api": "invalid", "ui": "invalid"},
+    {"value": "KM8KRDDF0SU12345O", "api": "invalid", "ui": "invalid"},
+    {"value": "KM8KRDDF0SU12345I", "api": "invalid", "ui": "invalid"},
+    {"value": "KM8KRDDF0SU12345Q", "api": "invalid", "ui": "invalid"},
+    {"value": "}{", "api": "invalid", "ui": "invalid"},
+    {"value": "", "api": "invalid", "ui": "invalid"}
+  ],
+  "model": [
+    {"make": "hyundai", "model": "ioniq-5", "api": "accepted", "ui": "valid"},
+    {"make": "kia", "model": "ev6", "api": "accepted", "ui": "valid"},
+    {"make": "volkswagen", "model": "id.4", "api": "accepted", "ui": "valid"},
+    {"make": "ford", "model": "e-transit", "api": "accepted", "ui": "valid"},
+    {"make": "kia", "model": "ioniq-5", "api": 404, "ui": "invalid", "reason": "cross_make"},
+    {"make": "hyundai", "model": "Ioniq 5 N", "api": 404, "ui": "invalid", "reason": "non_slug"},
+    {"make": "audi", "model": "etron", "api": 404, "ui": "invalid", "reason": "legacy_code"},
+    {"make": "chevrolet", "model": "bolt-lightning", "api": 404, "ui": "invalid", "reason": "unknown"},
+    {"make": "chevrolet", "model": "bolt-ev", "api": 404, "ui": "retired", "reason": "retired"},
+    {"make": "ford", "model": "f-150-lightning", "api": 404, "ui": "retired", "reason": "retired"},
+    {"make": "genesis", "model": "electrified-g80", "api": 404, "ui": "retired", "reason": "retired"}
+  ],
+  "models": [
+    {"raw": "hyundai/ioniq-5", "expected": ["hyundai/ioniq-5"], "truncated": false},
+    {"raw": "hyundai/ioniq-5,kia/ev6", "expected": ["hyundai/ioniq-5", "kia/ev6"], "truncated": false},
+    {"raw": "hyundai/ioniq-5,hyundai/ioniq-5", "expected": ["hyundai/ioniq-5"], "truncated": false},
+    {"raw": "hyundai/ioniq-5,kia/ev6,bmw/ix,chevrolet/equinox-ev,ford/mustang-mach-e", "expected": ["hyundai/ioniq-5", "kia/ev6", "bmw/ix", "chevrolet/equinox-ev", "ford/mustang-mach-e"], "truncated": false},
+    {"raw": "hyundai/ioniq-5,kia/ev6,bmw/ix,chevrolet/equinox-ev,ford/mustang-mach-e,audi/q6-etron", "expected": ["hyundai/ioniq-5", "kia/ev6", "bmw/ix", "chevrolet/equinox-ev", "ford/mustang-mach-e"], "truncated": true},
+    {"raw": "kia/ioniq-5,chevrolet/bolt-ev,hyundai/ioniq-5", "expected": ["hyundai/ioniq-5"], "truncated": false},
+    {"raw": "", "expected": [], "truncated": false}
+  ],
+  "zipParam": [
+    {"query": "zip=90210", "expected": "90210"},
+    {"query": "zipcode=90210", "expected": "90210"},
+    {"query": "zip=90210&zipcode=10001", "expected": "90210"}
+  ],
+  "legacyYearSegment": [
+    {"value": "2025", "outcome": "serve", "year": 2025},
+    {"value": "2026", "outcome": "serve", "year": 2026},
+    {"value": "2027", "outcome": "serve", "year": 2027},
+    {"value": "2022", "outcome": "redirect"},
+    {"value": "2023", "outcome": "redirect"},
+    {"value": "2024", "outcome": "redirect"},
+    {"value": "2028", "outcome": "redirect"},
+    {"value": "20x6", "outcome": "not_year"},
+    {"value": "", "outcome": "not_year"}
+  ],
+  "view": [
+    {"value": "table", "valid": true, "resolved": "table"},
+    {"value": "builds", "valid": true, "resolved": "builds"},
+    {"value": "map", "valid": true, "resolved": "map"},
+    {"value": "dealers", "valid": true, "resolved": "dealers"},
+    {"value": "grid", "valid": false, "resolved": "table"},
+    {"value": "list", "valid": false, "resolved": "table"},
+    {"value": "", "valid": false, "resolved": "table"}
+  ]
+}

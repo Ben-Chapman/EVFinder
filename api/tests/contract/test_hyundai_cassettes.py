@@ -1,0 +1,152 @@
+"""Offline Hyundai cassette contract tests validated against api.schema.json ([TST-003], [MFR-HYU], [RES-001], [API-003], [API-004])."""
+
+from __future__ import annotations
+
+from typing import Any
+
+import httpx2
+
+from evfinder.app import create_app
+from evfinder.clock import FixedClock
+from evfinder.upstream.types import UpstreamRequest, UpstreamResponse
+from tests.conftest import (
+    RecordingTransport,
+    load_cassette_bytes,
+    make_test_settings,
+    schema_validator,
+)
+
+
+def _cassette_handler(req: UpstreamRequest, _timeout: float | None) -> UpstreamResponse:
+    if req.url.endswith("/inventory/item/v2/search"):
+        body = req.json_body or {}
+        zip_code = body.get("zipCode")
+        page = body.get("page", 1)
+        if zip_code == "90210":
+            name = "hyundai/ioniq5_90210_p1.json" if page == 1 else "hyundai/ioniq5_90210_p2.json"
+            return UpstreamResponse(
+                200, {"content-type": "application/json"}, load_cassette_bytes(name)
+            )
+        if zip_code == "00501":
+            return UpstreamResponse(
+                200,
+                {"content-type": "application/json"},
+                load_cassette_bytes("hyundai/ioniq5_00501_p1.json"),
+            )
+        return UpstreamResponse(
+            200,
+            {"content-type": "application/json"},
+            load_cassette_bytes("hyundai/ioniq5_empty.json"),
+        )
+
+    if "vehicleDetails.vin.json" in req.url:
+        vin = (req.params or {}).get("vin", "")
+        if vin == "7YAKR4DA8VY083865":
+            return UpstreamResponse(
+                200,
+                {"content-type": "application/json"},
+                load_cassette_bytes("hyundai/ioniq5_vin_detail.json"),
+            )
+        return UpstreamResponse(
+            200,
+            {"content-type": "application/json"},
+            load_cassette_bytes("hyundai/ioniq5_vin_not_found.json"),
+        )
+
+    raise AssertionError(f"Unexpected upstream request: {req.url}")
+
+
+async def test_hyundai_multipage_empty_and_vin_cassettes_validate_against_schema(
+    fixed_clock: FixedClock, api_schema: dict[str, Any]
+) -> None:
+    transport = RecordingTransport(_cassette_handler)
+    app = create_app(settings=make_test_settings(), clock=fixed_clock, transport=transport)
+
+    inv_validator = schema_validator(api_schema, "InventoryResponse")
+    vin_validator = schema_validator(api_schema, "VinDetailResponse")
+    cat_validator = schema_validator(api_schema, "CatalogResponse")
+
+    async with httpx2.AsyncClient(
+        transport=httpx2.ASGITransport(app=app), base_url="http://testserver"
+    ) as client:
+        # 1. Catalog validates against schema and exposes no upstream codes.
+        cat_res = await client.get("/api/v1/catalog")
+        assert cat_res.status_code == 200
+        cat_data = cat_res.json()
+        cat_validator.validate(cat_data)
+        assert "5004" not in cat_res.text
+
+        # 2. Multi-page 90210 inventory search replays 2 cassette pages offline.
+        inv_res = await client.get("/api/v1/inventory/hyundai/ioniq-5?zip=90210&radius=25")
+        assert inv_res.status_code == 200
+        inv_data = inv_res.json()
+        inv_validator.validate(inv_data)
+        assert inv_data["meta"]["complete"] is True
+        assert inv_data["meta"]["returned"] == len(inv_data["vehicles"]) == 14
+        assert len(transport.calls) == 2
+
+        # Every vehicle dealerCode resolves in dealers; no unreferenced dealers.
+        referenced = {v["dealerCode"] for v in inv_data["vehicles"] if v["dealerCode"]}
+        assert set(inv_data["dealers"].keys()) == referenced
+
+        # Check canonical media, swatch, VDP, pricing from real Hyundai recording.
+        first = inv_data["vehicles"][0]
+        assert first["vin"] == "7YAKR4DA8VY083865"
+        assert first["exteriorSwatchHex"] == "#203c40"
+        assert first["media"]["primary"]["url"].startswith("https://s7d1.scene7.com/")
+        assert first["media"]["hotlinkOnly"] is True
+        assert first["links"]["dealerVehiclePage"].startswith("https://")
+        assert first["detailRef"] is not None
+
+        # 3. Same vehicle found via different radius has identical detailRef (API-004 property).
+        inv_10 = await client.get("/api/v1/inventory/hyundai/ioniq-5?zip=90210&radius=10")
+        assert inv_10.status_code == 200
+        assert inv_10.json()["vehicles"][0]["detailRef"] == first["detailRef"]
+
+        # 4. 00501 cassette filters radius=10 down to vehicles <= 10 mi (2 out of 11).
+        z_10 = await client.get("/api/v1/inventory/hyundai/ioniq-5?zip=00501&radius=10")
+        assert z_10.status_code == 200
+        z_data = z_10.json()
+        inv_validator.validate(z_data)
+        assert z_data["meta"]["returned"] == 2
+        assert all(v["distanceMiles"] <= 10.0 for v in z_data["vehicles"])
+
+        # 5. Empty cassette returns 200 with vehicles: [] and dealers: {}, never {}.
+        emp = await client.get("/api/v1/inventory/hyundai/ioniq-5?zip=99950&radius=25")
+        assert emp.status_code == 200
+        emp_data = emp.json()
+        inv_validator.validate(emp_data)
+        assert emp_data["vehicles"] == []
+        assert emp_data["dealers"] == {}
+        assert emp_data["meta"]["complete"] is True
+
+        # 6. Standalone VIN detail with empty VIN index and valid ref succeeds (API-004).
+        app.state.container.vin_index.clear()
+        vin_res = await client.get(
+            f"/api/v1/vin/hyundai/{first['vin']}", params={"ref": first["detailRef"]}
+        )
+        assert vin_res.status_code == 200
+        vin_data = vin_res.json()
+        vin_validator.validate(vin_data)
+        assert vin_data["vin"] == first["vin"]
+        assert vin_data["listing"]["dealer"]["geo"]["precision"] == "EXACT"
+        assert vin_data["listing"]["retrievedAt"] is not None
+        assert len(vin_data["items"]) > 5
+        # DET-003: dates pre-formatted as MMM DD YYYY, and no TBD/placeholder values emitted.
+        assert all(it["value"].lower() != "tbd" for it in vin_data["items"])
+        date_items = [
+            it["value"] for it in vin_data["items"] if it["label"] == "Planned Delivery Date"
+        ]
+        assert date_items == ["Nov 30 2026"]
+        # Ensure no searcher ZIP leaked into upstream detail request.
+        detail_call = transport.calls[-1]
+        assert "zip" not in (detail_call.params or {})
+        assert "90210" not in str(detail_call.params)
+
+        # 7. Unlisted VIN cassette -> 404 VIN_NOT_LISTED.
+        gone = await client.get(
+            "/api/v1/vin/hyundai/KM8KRDDF0SU000000", params={"ref": first["detailRef"]}
+        )
+        assert gone.status_code == 404
+        assert gone.json()["error"]["code"] == "VIN_NOT_LISTED"
+        assert gone.headers["cache-control"] == "no-store"

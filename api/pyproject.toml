@@ -1,0 +1,62 @@
+[project]
+name = "evfinder"
+version = "0.0.0"
+description = "The EVFinder API and page server."
+requires-python = ">=3.14"
+license = { text = "GPL-3.0-or-later" }
+dependencies = [
+  "fastapi>=0.136",
+  "httpx2[http2]>=2.18",
+  "jsonschema>=4.23",
+  "pydantic>=2.11",
+  "pydantic-settings>=2.8",
+  "pyyaml>=6.0",
+  "uvicorn>=0.40",
+]
+
+[dependency-groups]
+dev = [
+  "pyright>=1.1.400",
+  "pytest>=9.0",
+  "pytest-asyncio>=1.0",
+  "pytest-cov>=6.0",
+  "ruff>=0.14",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["evfinder"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py314"
+
+[tool.ruff.lint]
+extend-select = ["I", "B", "UP", "SIM", "ASYNC"]
+
+[tool.pyright]
+include = ["evfinder", "tests"]
+pythonVersion = "3.14"
+typeCheckingMode = "standard"
+
+[tool.coverage.run]
+branch = true
+source = ["evfinder"]
+omit = ["evfinder/**/__init__.py"]
+
+[tool.coverage.report]
+show_missing = true
+exclude_also = [
+  "if TYPE_CHECKING:",
+  "if __name__ == .__main__.:",
+  "\\.\\.\\.",
+]

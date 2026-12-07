@@ -1,0 +1,6 @@
+# Catalog-wide configuration (CAT-001, CAT-003). Validated by catalog.schema.json.
+modelYearWindow:
+  first: 2025
+  last: 2027
+radiusBuckets: [25, 50, 100, 250]
+maxRadius: 250

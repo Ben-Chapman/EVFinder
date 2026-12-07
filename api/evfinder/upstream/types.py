@@ -1,0 +1,80 @@
+"""Transport-agnostic upstream request/response types and error hierarchy (UPS-001, UPS-002)."""
+
+from __future__ import annotations
+
+import json
+from dataclasses import dataclass, field
+from typing import Any, Literal, Protocol, runtime_checkable
+
+TrafficPriority = Literal["user", "probe", "panel"]
+
+
+@dataclass(frozen=True, slots=True)
+class UpstreamRequest:
+    method: Literal["GET", "POST"]
+    url: str
+    headers: dict[str, str] = field(default_factory=dict)
+    params: dict[str, str] | None = None
+    json_body: dict[str, Any] | None = None
+    idempotent: bool = True
+    fallback_user_agent: str | None = None
+    max_retries: int = 1
+    priority: TrafficPriority = "user"
+
+
+@dataclass(frozen=True, slots=True)
+class UpstreamResponse:
+    status_code: int
+    headers: dict[str, str]
+    body: bytes
+    elapsed_ms: float = 0.0
+    url: str = ""
+
+    def json(self) -> Any:
+        try:
+            return json.loads(self.body.decode("utf-8"))
+        except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+            raise UpstreamPayloadError("Upstream returned invalid JSON.") from exc
+
+    @property
+    def text(self) -> str:
+        return self.body.decode("utf-8", errors="replace")
+
+
+class UpstreamError(Exception):
+    """Base error for outbound upstream failures."""
+
+
+class UpstreamTimeoutError(UpstreamError):
+    """Raised on connect, read, write, or pool timeout (maps to 504)."""
+
+
+class UpstreamStatusError(UpstreamError):
+    """Raised when an upstream returns an unexpected HTTP status (maps to 502)."""
+
+    def __init__(self, status_code: int, message: str | None = None) -> None:
+        self.status_code = status_code
+        super().__init__(message or f"Upstream returned HTTP {status_code}.")
+
+
+class UpstreamPayloadError(UpstreamError):
+    """Raised when an upstream response body cannot be parsed or fails schema checks (502)."""
+
+
+class UpstreamResponseTooLargeError(UpstreamError):
+    """Raised when an upstream response exceeds the configured byte cap (502)."""
+
+
+class CircuitOpenError(UpstreamError):
+    """Raised when an adapter's circuit breaker is open (maps to 503)."""
+
+
+@runtime_checkable
+class UpstreamTransport(Protocol):
+    async def send(
+        self, request: UpstreamRequest, *, read_timeout: float | None = None
+    ) -> UpstreamResponse: ...
+
+    async def close(self) -> None: ...
+
+    def is_ready(self) -> bool: ...

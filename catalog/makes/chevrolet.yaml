@@ -1,0 +1,66 @@
+# Make catalog entry (CAT-001). Validated by catalog.schema.json.
+slug: chevrolet
+name: "Chevrolet"
+brandColor: "#cd9834"
+availability:
+  enabled: false
+  notice:
+    title: Inventory not available
+    body: "Chevrolet inventory is not available at this time."
+models:
+  - slug: "blazer-ev"
+    displayName: "Blazer EV"
+    bodyStyle: "SUV"
+    lifecycle: active
+    commercial: false
+    supportedYears: [2025, 2026, 2027]
+    showcase:
+      - {file: "2024-chevrolet-blazer-ev-1", focus: "50% 60%"}
+  - slug: "bolt"
+    displayName: "Bolt"
+    bodyStyle: "Hatchback"
+    lifecycle: active
+    commercial: false
+    supportedYears: [2027]
+  - slug: "equinox-ev"
+    displayName: "Equinox EV"
+    bodyStyle: "SUV"
+    lifecycle: active
+    commercial: false
+    supportedYears: [2025, 2026, 2027]
+    aliases: ["equinox"]
+    showcase:
+      - {file: "2024-chevrolet-equinox-ev-2", focus: "46% 62%"}
+      - {file: "2024-chevrolet-equinox-ev-1", focus: "58% 62%"}
+  - slug: "silverado-ev"
+    displayName: "Silverado EV"
+    bodyStyle: "Pickup"
+    lifecycle: active
+    commercial: false
+    supportedYears: [2025, 2026, 2027]
+    showcase:
+      - {file: "2024-chevrolet-silverado-ev-1", focus: "50% 60%"}
+  - slug: "brightdrop-400"
+    displayName: "BrightDrop 400"
+    bodyStyle: "Step van"
+    lifecycle: winding-down
+    commercial: true
+    supportedYears: [2025]
+  - slug: "brightdrop-600"
+    displayName: "BrightDrop 600"
+    bodyStyle: "Step van"
+    lifecycle: winding-down
+    commercial: true
+    supportedYears: [2025]
+  - slug: "bolt-ev"
+    displayName: "Bolt EV"
+    bodyStyle: "Hatchback"
+    lifecycle: retired
+    commercial: false
+    supportedYears: []
+  - slug: "bolt-euv"
+    displayName: "Bolt EUV"
+    bodyStyle: "SUV"
+    lifecycle: retired
+    commercial: false
+    supportedYears: []

@@ -1,0 +1,34 @@
+# Make catalog entry (CAT-001). Validated by catalog.schema.json.
+slug: ford
+name: "Ford"
+brandColor: "#003478"
+availability:
+  enabled: false
+  notice:
+    title: Inventory not available
+    body: "Ford inventory is not available at this time."
+models:
+  - slug: "mustang-mach-e"
+    displayName: "Mustang Mach-E®"
+    bodyStyle: "SUV"
+    lifecycle: active
+    commercial: false
+    supportedYears: [2026]
+    aliases: ["mach e", "mache", "mustang"]
+    showcase:
+      - {file: "2021-mustang-mache-3", focus: "55% 64%"}
+      - {file: "2021-mustang-mache-1", focus: "50% 60%"}
+      - {file: "2021-mustang-mache-2", focus: "60% 62%"}
+  - slug: "e-transit"
+    displayName: "E-Transit™"
+    bodyStyle: "Van"
+    lifecycle: active
+    commercial: true
+    supportedYears: [2026, 2027]
+    aliases: ["transit"]
+  - slug: "f-150-lightning"
+    displayName: "F-150® Lightning®"
+    bodyStyle: "Pickup"
+    lifecycle: retired
+    commercial: false
+    supportedYears: []

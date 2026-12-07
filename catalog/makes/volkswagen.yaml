@@ -1,0 +1,29 @@
+# Make catalog entry (CAT-001). Validated by catalog.schema.json.
+slug: volkswagen
+name: "Volkswagen"
+brandColor: "#001e50"
+availability:
+  enabled: false
+  notice:
+    title: Inventory not available
+    body: "Volkswagen inventory is not available at this time."
+models:
+  - slug: "id.4"
+    displayName: "ID.4"
+    bodyStyle: "SUV"
+    lifecycle: active
+    commercial: false
+    supportedYears: [2025]
+    aliases: ["id4"]
+    showcase:
+      - {file: "2023-id4-1", focus: "50% 60%"}
+  - slug: "id.buzz"
+    displayName: "ID. Buzz"
+    bodyStyle: "Van"
+    lifecycle: active
+    commercial: false
+    supportedYears: [2025]
+    aliases: ["buzz", "idbuzz"]
+    showcase:
+      - {file: "2025-vw-id.buzz-3", focus: "50% 64%"}
+      - {file: "2025-vw-id.buzz-1", focus: "50% 60%"}

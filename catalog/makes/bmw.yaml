@@ -1,0 +1,59 @@
+# Make catalog entry (CAT-001). Validated by catalog.schema.json.
+slug: bmw
+name: "BMW"
+brandColor: "#0066b1"
+availability:
+  enabled: false
+  notice:
+    title: Inventory not available
+    body: "BMW inventory is not available at this time."
+models:
+  - slug: "i3"
+    displayName: "i3"
+    bodyStyle: "Sedan"
+    lifecycle: active
+    commercial: false
+    supportedYears: [2027]
+    aliases: ["neue klasse"]
+  - slug: "i4"
+    displayName: "i4"
+    bodyStyle: "Sedan"
+    lifecycle: active
+    commercial: false
+    supportedYears: [2025, 2026, 2027]
+    showcase:
+      - {file: "2023-bmw-i4-2", focus: "48% 62%"}
+      - {file: "2023-bmw-i4-4", focus: "50% 60%"}
+  - slug: "i5"
+    displayName: "i5"
+    bodyStyle: "Sedan"
+    lifecycle: active
+    commercial: false
+    supportedYears: [2025, 2026, 2027]
+    showcase:
+      - {file: "2024-bmw-i5-1", focus: "50% 60%"}
+  - slug: "i7"
+    displayName: "i7"
+    bodyStyle: "Sedan"
+    lifecycle: active
+    commercial: false
+    supportedYears: [2025, 2026, 2027]
+    showcase:
+      - {file: "2023-bmw-i7-3", focus: "50% 60%"}
+  - slug: "ix"
+    displayName: "iX"
+    bodyStyle: "SUV"
+    lifecycle: active
+    commercial: false
+    supportedYears: [2025, 2026, 2027]
+    showcase:
+      - {file: "2023-bmw-ix-3", focus: "50% 64%"}
+      - {file: "2023-bmw-ix-5", focus: "58% 62%"}
+      - {file: "2023-bmw-ix-1", focus: "48% 58%"}
+  - slug: "ix3"
+    displayName: "iX3"
+    bodyStyle: "SUV"
+    lifecycle: active
+    commercial: false
+    supportedYears: [2027]
+    aliases: ["neue klasse"]

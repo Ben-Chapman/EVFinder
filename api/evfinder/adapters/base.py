@@ -1,0 +1,212 @@
+"""Adapter interface, capability declarations and terms policy (UPS-001, UPS-010)."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from datetime import date
+from typing import Any, Literal, Protocol, runtime_checkable
+
+from evfinder.catalog.models import CatalogModel
+from evfinder.clock import Clock
+from evfinder.schemas.models import (
+    Attribution,
+    AvailabilityStatus,
+    DetailItem,
+    DetailMedia,
+    Drivetrain,
+    Geo,
+    Links,
+    Media,
+)
+from evfinder.upstream.types import UpstreamRequest, UpstreamResponse, UpstreamTransport
+
+
+@dataclass(frozen=True, slots=True)
+class TermsPolicy:
+    """UPS-010 machine-readable upstream terms compliance policy."""
+
+    max_cache_ttl: int
+    history_allowed: bool
+    panel_allowed: bool
+    max_requests_per_search: int
+    max_retries: int
+    required_disclaimers: tuple[str, ...]
+    link_policy: Literal["unchanged", "standard"]
+    image_policy: Literal["hotlink_only", "rehost_allowed"]
+    geo_registry_allowed: bool
+    totals_allowed: bool
+    terms_url: str | None
+    terms_reviewed_at: date
+
+
+@dataclass(frozen=True, slots=True)
+class AdapterCapabilities:
+    """UPS-001 declared adapter capabilities."""
+
+    needs_geo: bool = False
+    has_detail: bool = False
+    has_window_sticker: bool = False
+    max_radius: int = 250
+    result_window_cap: int | None = None
+    national_query: bool = False
+    provides_in_transit: bool = True
+    provides_advertised_price: bool = False
+    provides_days_on_lot: bool = False
+    accepts_year_list: bool = False
+    provides_dealer_coordinates: bool = False
+    distance_ordered: bool = False
+    supports_vin_only_detail: bool = False
+    unreported_fields: tuple[str, ...] = ()
+    allowed_transports: tuple[Literal["server", "client-direct"], ...] = ("server",)
+
+
+@dataclass(frozen=True, slots=True)
+class AdapterQuery:
+    """Yearless adapter search query covering all model years in the catalog window."""
+
+    model: CatalogModel
+    years: tuple[int, ...]
+    zip: str
+    radius_mi: int
+    geo: Geo | None = None
+
+
+@dataclass(frozen=True, slots=True)
+class RawDealer:
+    """Dealer data emitted by an adapter prior to UPS-011 geo resolution."""
+
+    raw_code: str | None
+    name: str
+    address: str | None = None
+    city: str | None = None
+    state: str | None = None
+    zip: str | None = None
+    phone: str | None = None
+    website_url: str | None = None
+    lat: float | None = None
+    lon: float | None = None
+
+
+@dataclass(frozen=True, slots=True)
+class RawVehicle:
+    """Adapter-parsed vehicle record prior to shared normalization (color family, geo, window)."""
+
+    vin: str
+    model_year: int
+    model_variant: str | None
+    trim: str | None
+    exterior_color: str | None
+    exterior_generic_color: str | None
+    exterior_swatch_hex: str | None
+    interior_color: str | None
+    drivetrain: Drivetrain
+    drivetrain_label: str
+    msrp: float | None
+    advertised_price: float | None
+    availability_status: AvailabilityStatus
+    availability_label: str
+    availability_date: date | None
+    seller_type: Literal["DEALER", "MANUFACTURER_DIRECT"]
+    dealer: RawDealer | None
+    distance_miles: float | None
+    upstream_days_on_lot: int | None
+    media: Media
+    links: Links
+    detail_ref: str | None
+    attribution: Attribution | None = None
+
+
+@dataclass(frozen=True, slots=True)
+class DriftObservation:
+    """Structured drift signal emitted by a pure adapter ``parse`` method (UPS-007)."""
+
+    kind: str
+    value: str
+    detail: str | None = None
+
+
+@dataclass(frozen=True, slots=True)
+class ParsedInventory:
+    """Pure adapter output consumed by the shared normalization pipeline."""
+
+    vehicles: tuple[RawVehicle, ...]
+    total_reported: int | None = None
+    total_pages: int = 1
+    window_capped: bool = False
+    drift: tuple[DriftObservation, ...] = ()
+
+
+@dataclass(frozen=True, slots=True)
+class ParsedDetail:
+    """Pure adapter VIN-detail output prior to dealer geo resolution and response assembly."""
+
+    vin: str
+    model_slug: str | None
+    vehicle: RawVehicle | None
+    items: tuple[DetailItem, ...]
+    links: Links
+    media: DetailMedia | None = None
+    not_listed: bool = False
+    drift: tuple[DriftObservation, ...] = ()
+
+
+@runtime_checkable
+class Adapter(Protocol):
+    """Pure make-adapter contract (UPS-001, ARCHITECTURE.md §3.2)."""
+
+    id: str
+    version: str
+    capabilities: AdapterCapabilities
+    policy: TermsPolicy
+
+    def build_requests(self, q: AdapterQuery) -> list[UpstreamRequest]: ...
+
+    def next_requests(
+        self, first: UpstreamResponse, q: AdapterQuery, *, max_pages: int
+    ) -> list[UpstreamRequest]: ...
+
+    def parse(self, responses: list[UpstreamResponse], q: AdapterQuery) -> ParsedInventory: ...
+
+    def build_detail_request(
+        self, vin: str, ref: dict[str, Any] | None, *, model: CatalogModel | None = None
+    ) -> UpstreamRequest | None: ...
+
+    def parse_detail(
+        self,
+        vin: str,
+        response: UpstreamResponse,
+        *,
+        ref: dict[str, Any] | None = None,
+        model: CatalogModel | None = None,
+    ) -> ParsedDetail: ...
+
+    async def detail(
+        self,
+        vin: str,
+        ref: dict[str, Any] | None,
+        *,
+        transport: UpstreamTransport,
+        clock: Clock,
+        model: CatalogModel | None = None,
+        read_timeout: float | None = None,
+    ) -> ParsedDetail | None: ...
+
+
+class AdapterRegistry:
+    """Maps adapter IDs from catalog make configs to registered Adapter instances."""
+
+    def __init__(self, adapters: list[Adapter] | None = None) -> None:
+        self._by_id: dict[str, Adapter] = {}
+        for adapter in adapters or ():
+            self.register(adapter)
+
+    def register(self, adapter: Adapter) -> None:
+        self._by_id[adapter.id] = adapter
+
+    def get(self, adapter_id: str | None) -> Adapter | None:
+        if not adapter_id:
+            return None
+        return self._by_id.get(adapter_id)
+
+    def all(self) -> list[Adapter]:
+        return list(self._by_id.values())

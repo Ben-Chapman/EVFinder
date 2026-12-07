@@ -1,0 +1,291 @@
+"""Unit tests for formatters, color_family, geo resolution, and normalization pipeline ([RES-001], [RES-003], [UPS-007], [UPS-008], [UPS-011])."""
+
+from __future__ import annotations
+
+import json
+from datetime import date
+from pathlib import Path
+
+import pytest
+
+from evfinder.adapters.base import AdapterQuery, ParsedInventory, RawDealer, RawVehicle
+from evfinder.adapters.hyundai import HyundaiAdapter
+from evfinder.catalog.models import Catalog
+from evfinder.clock import FixedClock
+from evfinder.core.observability import DriftTracker
+from evfinder.normalize.color_family import classify_color_family
+from evfinder.normalize.formatters import (
+    format_currency,
+    format_date,
+    format_phone_display,
+    format_phone_e164,
+    normalize_hex_color,
+    normalize_https_url,
+    parse_iso_date,
+    title_case,
+)
+from evfinder.normalize.geo import GeoResolver, build_gzip_csv, derive_dealer_code, haversine_miles
+from evfinder.normalize.pipeline import filter_response_by_radius, normalize_inventory
+from evfinder.schemas.models import Links, Media
+
+
+def test_formatters() -> None:
+    assert title_case("ATLAS WHITE") == "Atlas White"
+    assert title_case("REAR WHEEL DRIVE") == "Rear Wheel Drive"
+    assert title_case("ALL WHEEL DRIVE") == "All Wheel Drive"
+    assert title_case("SEL") == "SEL"
+    assert title_case("ONTARIO HYUNDAI") == "Ontario Hyundai"
+    assert title_case("McGrath e-tron") == "McGrath e-tron"
+    assert title_case("   ") is None
+
+    assert format_currency(40545.0) == "$40,545"
+    assert format_currency(1600) == "$1,600"
+    assert format_currency(-500) == "-$500"
+    assert format_currency(float("nan")) is None
+    assert format_currency(None) is None
+
+    assert format_phone_e164("7472337900") == "+17472337900"
+    assert format_phone_e164("(310) 555-0100") == "+13105550100"
+    assert format_phone_display("3105550100") == "(310) 555-0100"
+
+    assert parse_iso_date("2026-06-30 07:00:00") == date(2026, 6, 30)
+    assert parse_iso_date("2026-11-30T08:00:00") == date(2026, 11, 30)
+    assert parse_iso_date("not-a-date") is None
+    assert format_date(date(2026, 6, 30)) == "Jun 30 2026"
+    assert format_date(date(2026, 11, 30)) == "Nov 30 2026"
+    assert format_date(None) is None
+
+    assert normalize_https_url("//s7d1.scene7.com/a/b") == "https://s7d1.scene7.com/a/b"
+    assert normalize_https_url("www.example.com/vdp") == "https://www.example.com/vdp"
+    assert normalize_https_url("http://insecure.example.com") is None
+    assert normalize_https_url("javascript:alert(1)") is None
+
+    assert normalize_hex_color("#203C40") == "#203c40"
+    assert normalize_hex_color("nothex") is None
+
+
+@pytest.mark.parametrize(
+    ("exterior", "generic", "expected"),
+    [
+        (None, None, None),
+        ("", "blue", None),
+        ("Digital Teal", "blue", "BLUE"),
+        ("Atlas White", None, "WHITE"),
+        ("Ice White", None, "WHITE"),
+        ("Abyss Black", None, "BLACK"),
+        ("Cyber Gray", None, "GRAY"),
+        ("Silver Frost", None, "SILVER"),
+        ("Hyper Blue", None, "BLUE"),
+        ("Ultimate Red", None, "RED"),
+        ("Forest Green", None, "GREEN"),
+        ("Desert Bronze", None, "BROWN"),
+        ("Solar Orange", None, "ORANGE_YELLOW"),
+        ("Cosmic Mystery", None, "OTHER"),
+    ],
+)
+def test_color_family_classifier(
+    exterior: str | None, generic: str | None, expected: str | None
+) -> None:
+    assert classify_color_family(exterior, generic_color=generic) == expected
+
+
+def test_haversine_and_geo_ladder_and_sanity_demotion(
+    tmp_path: Path, fixed_clock: FixedClock
+) -> None:
+    # UPS-008: LA <-> NYC within 2400-2500 mi; same point is 0.
+    la_nyc = haversine_miles(34.0522, -118.2437, 40.7128, -74.0060)
+    assert 2400 <= la_nyc <= 2500
+    assert haversine_miles(34.0522, -118.2437, 34.0522, -118.2437) == pytest.approx(0.0)
+
+    # Build offline geo dataset on disk.
+    geo_dir = tmp_path / "geo"
+    (geo_dir / "dealers").mkdir(parents=True)
+    (geo_dir / "zip5.csv.gz").write_bytes(
+        build_gzip_csv(
+            [
+                {"zip": "90210", "lat": "34.0901", "lon": "-118.4065"},
+                {"zip": "91401", "lat": "34.1808", "lon": "-118.4489"},
+            ],
+            ["zip", "lat", "lon"],
+        )
+    )
+    (geo_dir / "places.csv.gz").write_bytes(
+        build_gzip_csv(
+            [{"city": "Van Nuys", "state": "CA", "lat": "34.1867", "lon": "-118.4490"}],
+            ["city", "state", "lat", "lon"],
+        )
+    )
+    (geo_dir / "dealers" / "hyundai.json").write_text(
+        json.dumps(
+            {
+                "hyundai:CA393": {"lat": 34.1743, "lon": -118.4482},
+                "hyundai:BAD": {"lat": 40.7128, "lon": -74.0060},
+            }
+        )
+    )
+
+    resolver = GeoResolver.from_dir(geo_dir)
+    drift = DriftTracker(clock=fixed_clock, version="2.0.0")
+
+    # 1. EXACT wins over registry/ZIP/CITY
+    g_exact = resolver.resolve_dealer(
+        make_slug="hyundai",
+        dealer_code="hyundai:CA393",
+        dealer=RawDealer(
+            raw_code="CA393",
+            name="Keyes",
+            zip="91401",
+            city="Van Nuys",
+            state="CA",
+            lat=34.17,
+            lon=-118.44,
+        ),
+        geo_registry_allowed=True,
+        search_zip="90210",
+        reported_distance_miles=6.3,
+        drift=drift,
+    )
+    assert g_exact.precision == "EXACT"
+
+    # 2. ADDRESS from registry when no upstream lat/lon
+    g_addr = resolver.resolve_dealer(
+        make_slug="hyundai",
+        dealer_code="hyundai:CA393",
+        dealer=RawDealer(raw_code="CA393", name="Keyes", zip="91401", city="Van Nuys", state="CA"),
+        geo_registry_allowed=True,
+        search_zip="90210",
+        reported_distance_miles=6.3,
+        drift=drift,
+    )
+    assert g_addr.precision == "ADDRESS"
+
+    # Registry skipped when geo_registry_allowed=False (e.g. Ford) -> falls to ZIP.
+    g_zip = resolver.resolve_dealer(
+        make_slug="hyundai",
+        dealer_code="hyundai:CA393",
+        dealer=RawDealer(raw_code="CA393", name="Keyes", zip="91401", city="Van Nuys", state="CA"),
+        geo_registry_allowed=False,
+        search_zip="90210",
+        reported_distance_miles=6.3,
+        drift=drift,
+    )
+    assert g_zip.precision == "ZIP"
+
+    # 4. CITY when ZIP missing
+    g_city = resolver.resolve_dealer(
+        make_slug="hyundai",
+        dealer_code="hyundai:NOZIP",
+        dealer=RawDealer(raw_code="NOZIP", name="Keyes", city="Van Nuys", state="CA"),
+        geo_registry_allowed=True,
+    )
+    assert g_city.precision == "CITY"
+
+    # 5. NONE when nothing resolves
+    g_none = resolver.resolve_dealer(
+        make_slug="hyundai",
+        dealer_code="hyundai:NONE",
+        dealer=RawDealer(raw_code="NONE", name="Unknown"),
+        geo_registry_allowed=True,
+    )
+    assert g_none.precision == "NONE" and g_none.lat is None and g_none.lon is None
+
+    # Distance sanity check demotes mismatched ADDRESS coordinate (>400 mi off) to ZIP + raises 1 drift event.
+    g_demoted = resolver.resolve_dealer(
+        make_slug="hyundai",
+        dealer_code="hyundai:BAD",
+        dealer=RawDealer(raw_code="BAD", name="Bad Reg", zip="91401"),
+        geo_registry_allowed=True,
+        search_zip="90210",
+        reported_distance_miles=6.3,
+        drift=drift,
+    )
+    assert g_demoted.precision == "ZIP"
+    assert len(drift.events) == 1
+    assert drift.events[0]["driftKind"] == "DEALER_GEO_MISMATCH"
+
+    # Stable hash dealerCode when raw_code is absent.
+    h1 = derive_dealer_code(
+        "hyundai", RawDealer(raw_code=None, name="Test Dealer", city="LA", state="CA", zip="90210")
+    )
+    h2 = derive_dealer_code(
+        "hyundai", RawDealer(raw_code=None, name="test dealer", city="la", state="ca", zip="90210")
+    )
+    assert h1 == h2 and h1.startswith("hyundai:h-")
+
+
+def test_pipeline_year_window_drift_dedup_and_radius_filtering(
+    catalog: Catalog, fixed_clock: FixedClock
+) -> None:
+    make = catalog.make("hyundai")
+    assert make is not None
+    model = make.model("ioniq-5")
+    assert model is not None
+    adapter = HyundaiAdapter()
+    drift = DriftTracker(clock=fixed_clock, version="2.0.0")
+
+    def mk_raw(vin: str, year: int, dist: float | None, dealer_cd: str = "CA1") -> RawVehicle:
+        return RawVehicle(
+            vin=vin,
+            model_year=year,
+            model_variant=None,
+            trim="Limited",
+            exterior_color="ATLAS WHITE",
+            exterior_generic_color="white",
+            exterior_swatch_hex="#ffffff",
+            interior_color="BLACK",
+            drivetrain="RWD",
+            drivetrain_label="Rear Wheel Drive",
+            msrp=48000.0,
+            advertised_price=47000.0,
+            availability_status="IN_STOCK",
+            availability_label="Available Now",
+            availability_date=None,
+            seller_type="DEALER",
+            dealer=RawDealer(raw_code=dealer_cd, name="Test Hyundai"),
+            distance_miles=dist,
+            upstream_days_on_lot=None,
+            media=Media(hotlink_only=True),
+            links=Links(),
+            detail_ref="ref",
+        )
+
+    parsed = ParsedInventory(
+        vehicles=(
+            mk_raw("7YAKR4DA8VY000001", 2024, 5.0),  # below window -> dropped
+            mk_raw("7YAKR4DA8VY000002", 2026, 8.0, "CA1"),  # kept
+            mk_raw("7YAKR4DA8VY000002", 2026, 9.0, "CA2"),  # duplicate VIN -> dropped
+            mk_raw("7YAKR4DA8VY000003", 2028, 12.0, "CA3"),  # unlisted >= 2025 -> kept + drift
+            mk_raw("7YAKR4DA8VY000004", 2027, 45.0, "CA4"),  # beyond bucket 25 -> dropped
+            mk_raw("7YAKR4DA8VY000005", 2027, None, "CA5"),  # unknown distance -> kept, sorted last
+        ),
+        total_reported=6,
+    )
+    query = AdapterQuery(model=model, years=(2025, 2026, 2027), zip="90210", radius_mi=25)
+    resp = normalize_inventory(
+        parsed=parsed,
+        catalog=catalog,
+        make=make,
+        model=model,
+        adapter=adapter,
+        query=query,
+        geo_resolver=GeoResolver(),
+        drift=drift,
+        fetched_at=fixed_clock.now(),
+        complete=True,
+        warnings=[],
+    )
+    assert [v.vin for v in resp.vehicles] == [
+        "7YAKR4DA8VY000002",
+        "7YAKR4DA8VY000003",
+        "7YAKR4DA8VY000005",
+    ]
+    assert set(resp.dealers.keys()) == {"hyundai:CA1", "hyundai:CA3", "hyundai:CA5"}
+    assert len(drift.events) == 1
+    assert drift.events[0]["driftKind"] == "UNLISTED_MODEL_YEAR"
+
+    # Radius filter to 10 mi drops the 12 mi vehicle and its dealer, keeps unknown distance.
+    narrowed = filter_response_by_radius(resp, radius=10)
+    assert [v.vin for v in narrowed.vehicles] == ["7YAKR4DA8VY000002", "7YAKR4DA8VY000005"]
+    assert set(narrowed.dealers.keys()) == {"hyundai:CA1", "hyundai:CA5"}
+    assert narrowed.query.radius == 10
+    assert narrowed.meta.returned == 2

@@ -1,0 +1,46 @@
+# Make catalog entry (CAT-001). Validated by catalog.schema.json.
+slug: kia
+name: "Kia"
+brandColor: "#05141f"
+availability:
+  enabled: false
+  notice:
+    title: Inventory not available
+    body: "Kia inventory is not available at this time."
+models:
+  - slug: "ev3"
+    displayName: "EV3"
+    bodyStyle: "SUV"
+    lifecycle: active
+    commercial: false
+    supportedYears: [2027]
+  - slug: "ev6"
+    displayName: "EV6"
+    bodyStyle: "SUV"
+    lifecycle: active
+    commercial: false
+    supportedYears: [2025, 2026, 2027]
+    aliases: ["ev 6"]
+    showcase:
+      - {file: "2023-ev6-3", focus: "58% 64%"}
+      - {file: "2023-ev6-1", focus: "55% 62%"}
+      - {file: "2023-ev6-2", focus: "50% 60%"}
+  - slug: "ev9"
+    displayName: "EV9"
+    bodyStyle: "SUV"
+    lifecycle: active
+    commercial: false
+    supportedYears: [2025, 2026, 2027]
+    aliases: ["ev 9"]
+    showcase:
+      - {file: "2024-kia-ev9-3", focus: "45% 62%"}
+      - {file: "2024-kia-ev9-1", focus: "50% 60%"}
+  - slug: "niro-ev"
+    displayName: "Niro EV"
+    bodyStyle: "SUV"
+    lifecycle: winding-down
+    commercial: false
+    supportedYears: [2025, 2026]
+    aliases: ["niro"]
+    showcase:
+      - {file: "2023-niro-1", focus: "50% 60%"}

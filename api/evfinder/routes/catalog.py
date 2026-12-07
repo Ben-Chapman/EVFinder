@@ -1,0 +1,89 @@
+"""GET /api/v1/catalog route (API-001, API-006, CAT-001, CAT-005, CAT-006)."""
+
+from __future__ import annotations
+
+from datetime import datetime, timedelta
+
+from fastapi import APIRouter, Request, Response
+
+from evfinder.catalog.models import Catalog, Notice
+from evfinder.clock import Clock
+from evfinder.core.http_cache import cached_json_response
+from evfinder.schemas.models import (
+    CatalogCapabilities,
+    CatalogMakeOut,
+    CatalogModelOut,
+    CatalogNotice,
+    CatalogPhoto,
+    CatalogResponse,
+    YearWindow,
+)
+
+
+def _to_notice(notice: Notice | None) -> CatalogNotice | None:
+    if notice is None:
+        return None
+    return CatalogNotice(title=notice.title, body=notice.body, url=notice.url)
+
+
+def serialize_catalog(catalog: Catalog) -> CatalogResponse:
+    makes_out: list[CatalogMakeOut] = []
+    for make in catalog.makes:
+        # CAT-002: commercial models grouped after passenger models; CAT-006: retired omitted.
+        visible_models = [m for m in make.models if m.lifecycle != "retired"]
+        visible_models.sort(key=lambda m: m.commercial)
+        models_out = [
+            CatalogModelOut(
+                slug=m.slug,
+                display_name=m.display_name,
+                body_style=m.body_style,
+                lifecycle=m.lifecycle,  # type: ignore[arg-type]
+                commercial=m.commercial,
+                supported_years=list(catalog.years_in_window(m)),
+                aliases=list(m.aliases),
+                showcase=[CatalogPhoto(file=p.file, focus=p.focus) for p in m.showcase],
+                capabilities=CatalogCapabilities(
+                    has_detail=m.capabilities.has_detail,
+                    has_window_sticker=m.capabilities.has_window_sticker,
+                    has_dealer_vdp=m.capabilities.has_dealer_vdp,
+                    needs_geo=m.capabilities.needs_geo,
+                ),
+                enabled=make.enabled and m.enabled,
+                notice=_to_notice(m.notice or (None if make.enabled else make.notice)),
+            )
+            for m in visible_models
+        ]
+        makes_out.append(
+            CatalogMakeOut(
+                slug=make.slug,
+                name=make.name,
+                brand_color=make.brand_color,
+                enabled=make.enabled,
+                notice=_to_notice(make.notice),
+                models=models_out,
+            )
+        )
+    return CatalogResponse(
+        model_year_window=YearWindow(first=catalog.year_first, last=catalog.year_last),
+        makes=makes_out,
+    )
+
+
+def build_catalog_router(
+    *, catalog: Catalog, clock: Clock, ttl_seconds: int, started_at: datetime
+) -> APIRouter:
+    router = APIRouter()
+    payload_bytes = serialize_catalog(catalog).model_dump_json(by_alias=True).encode("utf-8")
+
+    @router.get("/api/v1/catalog")
+    async def get_catalog(request: Request) -> Response:
+        now = clock.now()
+        return cached_json_response(
+            request=request,
+            body=payload_bytes,
+            fetched_at=started_at,
+            expires_at=now + timedelta(seconds=ttl_seconds),
+            now=now,
+        )
+
+    return router

@@ -1,0 +1,35 @@
+# Make catalog entry (CAT-001). Validated by catalog.schema.json.
+slug: genesis
+name: "Genesis"
+brandColor: "#6d4a35"
+availability:
+  enabled: false
+  notice:
+    title: Inventory not available
+    body: "Genesis inventory is not available at this time."
+models:
+  - slug: "gv60"
+    displayName: "GV60"
+    bodyStyle: "SUV"
+    lifecycle: active
+    commercial: false
+    supportedYears: [2025, 2026, 2027]
+    aliases: ["magma"]
+    showcase:
+      - {file: "2022-gv60-1", focus: "58% 62%"}
+      - {file: "2022-gv60-2", focus: "50% 60%"}
+  - slug: "electrified-gv70"
+    displayName: "Electrified GV70"
+    bodyStyle: "SUV"
+    lifecycle: active
+    commercial: false
+    supportedYears: [2025, 2026, 2027]
+    aliases: ["gv70"]
+    showcase:
+      - {file: "2023-g70ev-1", focus: "50% 60%"}
+  - slug: "electrified-g80"
+    displayName: "Electrified G80"
+    bodyStyle: "Sedan"
+    lifecycle: retired
+    commercial: false
+    supportedYears: []

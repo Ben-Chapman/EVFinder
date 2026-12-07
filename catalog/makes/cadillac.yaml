@@ -1,0 +1,65 @@
+# Make catalog entry (CAT-001). Validated by catalog.schema.json.
+slug: cadillac
+name: "Cadillac"
+brandColor: "#8e1b27"
+availability:
+  enabled: false
+  notice:
+    title: Inventory not available
+    body: "Cadillac inventory is not available at this time."
+models:
+  - slug: "escalade-iq"
+    displayName: "ESCALADE IQ"
+    bodyStyle: "SUV"
+    lifecycle: active
+    commercial: false
+    supportedYears: [2025, 2026, 2027]
+    showcase:
+      - {file: "2025-cadillac-escalade-iq-sport-1", focus: "50% 60%"}
+  - slug: "escalade-iql"
+    displayName: "ESCALADE IQL"
+    bodyStyle: "SUV"
+    lifecycle: active
+    commercial: false
+    supportedYears: [2026, 2027]
+    showcase:
+      - {file: "2026-cadillac-escalade-iql-1", focus: "50% 60%"}
+  - slug: "lyriq"
+    displayName: "LYRIQ"
+    bodyStyle: "SUV"
+    lifecycle: active
+    commercial: false
+    supportedYears: [2025, 2026, 2027]
+    showcase:
+      - {file: "2025-cadillac-lyriq-1", focus: "50% 62%"}
+      - {file: "2025-cadillac-lyriq-2", focus: "50% 60%"}
+  - slug: "lyriq-v"
+    displayName: "LYRIQ-V"
+    bodyStyle: "SUV"
+    lifecycle: active
+    commercial: false
+    supportedYears: [2026, 2027]
+    showcase:
+      - {file: "2026-cadillac-lyriq-v-1", focus: "50% 60%"}
+  - slug: "optiq"
+    displayName: "OPTIQ"
+    bodyStyle: "SUV"
+    lifecycle: active
+    commercial: false
+    supportedYears: [2025, 2026, 2027]
+    showcase:
+      - {file: "2025-cadillac-optiq-1", focus: "50% 60%"}
+  - slug: "optiq-v"
+    displayName: "OPTIQ-V"
+    bodyStyle: "SUV"
+    lifecycle: active
+    commercial: false
+    supportedYears: [2026, 2027]
+  - slug: "vistiq"
+    displayName: "VISTIQ"
+    bodyStyle: "SUV"
+    lifecycle: active
+    commercial: false
+    supportedYears: [2026, 2027]
+    showcase:
+      - {file: "2026-cadillac-vistiq-1", focus: "50% 60%"}

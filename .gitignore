@@ -4,8 +4,9 @@ node_modules
 
 
 # local env files
-.env.local
-.env.*.local
+.env
+.env.*
+!.env.example
 
 # Log files
 npm-debug.log*
@@ -24,7 +25,22 @@ pnpm-debug.log*
 
 # Python
 __pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+coverage.xml
 *.ipynb
+
+# Web build & tooling
+web/.svelte-kit/
+web/build/
+web/test-results/
+web/playwright-report/
+
+# Local harness config
+paseo.json
 
 # Cypress
 app/cypress/videos
