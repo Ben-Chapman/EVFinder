@@ -6,11 +6,14 @@ import asyncio
 from dataclasses import dataclass
 from datetime import datetime, timedelta
 
+from pydantic import ValidationError
+
 from evfinder.adapters.base import Adapter, AdapterQuery, AdapterRegistry
 from evfinder.catalog.models import Catalog, CatalogMake, CatalogModel
 from evfinder.clock import Clock
 from evfinder.core.cache import Cache, CacheEntry, SingleFlight, VinIndex, VinIndexEntry
 from evfinder.core.errors import ApiError
+from evfinder.core.gcs_cache import CacheTierStatus, TieredCache
 from evfinder.core.observability import DriftTracker, MetricsRecorder, emit_event, zip3
 from evfinder.normalize.geo import GeoResolver
 from evfinder.normalize.pipeline import filter_response_by_radius, normalize_inventory
@@ -162,33 +165,41 @@ class InventoryService:
         bucket = self._catalog.radius_bucket(radius, adapter.capabilities.max_radius)
         cache_key = f"inv:{make.slug}:{model.slug}:{zip_code}:{bucket}"
 
-        cached = await self._cache.get(cache_key)
-        if cached is not None:
-            self._metrics.record_cache("hit")
-            bucketed = InventoryResponse.model_validate_json(cached.payload)
-            filtered = filter_response_by_radius(bucketed, radius=radius, make_name=make.name)
-            emit_event(
-                "inventory_search",
-                version=self._settings.version,
-                requestId=request_id,
-                make=make.slug,
-                model=model.slug,
-                zip3=zip3(zip_code),
-                radius=radius,
-                bucket=bucket,
-                cacheStatus="HIT",
-                returned=len(filtered.vehicles),
-                outcome="ok",
-            )
-            return InventoryResult(
-                response=filtered,
-                fetched_at=cached.fetched_at,
-                expires_at=cached.expires_at,
-                cache_status="HIT",
-            )
+        # Fast L1-only check before entering SingleFlight so concurrent cold-L1 callers coalesce L2 reads.
+        if isinstance(self._cache, TieredCache):
+            cached = await self._cache.get_l1(cache_key)
+        else:
+            cached = await self._cache.get(cache_key)
+            self._metrics.record_cache("l1_hit" if cached is not None else "l1_miss")
 
-        self._metrics.record_cache("miss")
-        entry = await self._single_flight.run(
+        if cached is not None:
+            bucketed = await self._decode_cached_response(
+                cached, cache_key=cache_key, make_slug=make.slug, tier="L1_HIT"
+            )
+            if bucketed is not None:
+                self._metrics.record_cache("hit")
+                filtered = filter_response_by_radius(bucketed, radius=radius, make_name=make.name)
+                emit_event(
+                    "inventory_search",
+                    version=self._settings.version,
+                    requestId=request_id,
+                    make=make.slug,
+                    model=model.slug,
+                    zip3=zip3(zip_code),
+                    radius=radius,
+                    bucket=bucket,
+                    cacheStatus="L1_HIT",
+                    returned=len(filtered.vehicles),
+                    outcome="ok",
+                )
+                return InventoryResult(
+                    response=filtered,
+                    fetched_at=cached.fetched_at,
+                    expires_at=cached.expires_at,
+                    cache_status="L1_HIT",
+                )
+
+        entry, cache_status, origin_request_id = await self._single_flight.run(
             cache_key,
             lambda: self._fetch_and_cache(
                 cache_key=cache_key,
@@ -203,12 +214,93 @@ class InventoryService:
         )
         bucketed = InventoryResponse.model_validate_json(entry.payload)
         filtered = filter_response_by_radius(bucketed, radius=radius, make_name=make.name)
+        if cache_status != "MISS":
+            self._metrics.record_cache("hit")
+            emit_event(
+                "inventory_search",
+                version=self._settings.version,
+                requestId=request_id,
+                make=make.slug,
+                model=model.slug,
+                zip3=zip3(zip_code),
+                radius=radius,
+                bucket=bucket,
+                cacheStatus=cache_status,
+                returned=len(filtered.vehicles),
+                outcome="ok",
+            )
+        else:
+            self._metrics.record_cache("miss")
+            if origin_request_id != request_id:
+                emit_event(
+                    "inventory_search",
+                    version=self._settings.version,
+                    requestId=request_id,
+                    make=make.slug,
+                    model=model.slug,
+                    zip3=zip3(zip_code),
+                    radius=radius,
+                    bucket=bucket,
+                    cacheStatus="MISS",
+                    coalesced=True,
+                    returned=len(filtered.vehicles),
+                    outcome="ok",
+                )
         return InventoryResult(
             response=filtered,
             fetched_at=entry.fetched_at,
             expires_at=entry.expires_at,
-            cache_status="MISS",
+            cache_status=cache_status,
         )
+
+    async def _decode_cached_response(
+        self,
+        entry: CacheEntry,
+        *,
+        cache_key: str,
+        make_slug: str,
+        tier: CacheTierStatus,
+    ) -> InventoryResponse | None:
+        """Fail-open deserialization of cached inventory payloads (API-006, NFR-002, NFR-004)."""
+        try:
+            return InventoryResponse.model_validate_json(entry.payload)
+        except (ValidationError, ValueError) as exc:
+            await self._cache.delete(cache_key)
+            self._metrics.record_cache("decode_error")
+            if tier == "L2_HIT":
+                self._metrics.record_cache("l2_read_error")
+            emit_event(
+                "cache_payload_invalid",
+                version=self._settings.version,
+                severity="WARNING",
+                make=make_slug,
+                tier=tier,
+                error=type(exc).__name__,
+            )
+            return None
+
+    def _index_inventory_vehicles(
+        self,
+        *,
+        make_slug: str,
+        normalized: InventoryResponse,
+        fetched_at: datetime,
+        max_cache_ttl: int,
+    ) -> None:
+        index_expires_at = fetched_at + timedelta(seconds=max_cache_ttl)
+        for v in normalized.vehicles:
+            core_data = v.model_dump(exclude={"distance_miles", "detail_ref"})
+            self._vin_index.put(
+                make_slug,
+                v.vin,
+                VinIndexEntry(
+                    vehicle=VehicleCore(**core_data),
+                    dealer=normalized.dealers.get(v.dealer_code) if v.dealer_code else None,
+                    detail_ref=v.detail_ref,
+                    fetched_at=fetched_at,
+                    expires_at=index_expires_at,
+                ),
+            )
 
     async def _fetch_and_cache(
         self,
@@ -221,11 +313,33 @@ class InventoryService:
         zip_code: str,
         bucket: int,
         request_id: str,
-    ) -> CacheEntry:
-        # Re-check cache in case another flight just populated it.
-        recheck = await self._cache.get(cache_key)
-        if recheck is not None:
-            return recheck
+    ) -> tuple[CacheEntry, CacheTierStatus, str]:
+        # Re-check L1 (without double-counting l1_miss) and check shared L2 once per flight.
+        if isinstance(self._cache, TieredCache):
+            recheck, tier = await self._cache.get_with_tier(
+                cache_key, check_l1=True, record_l1_miss=False
+            )
+            if recheck is not None:
+                hydrated = await self._decode_cached_response(
+                    recheck, cache_key=cache_key, make_slug=make.slug, tier=tier
+                )
+                if hydrated is not None:
+                    if tier == "L2_HIT":
+                        self._index_inventory_vehicles(
+                            make_slug=make.slug,
+                            normalized=hydrated,
+                            fetched_at=recheck.fetched_at,
+                            max_cache_ttl=adapter.policy.max_cache_ttl,
+                        )
+                    return recheck, tier, request_id
+        else:
+            recheck = await self._cache.get(cache_key)
+            if recheck is not None:
+                hydrated = await self._decode_cached_response(
+                    recheck, cache_key=cache_key, make_slug=make.slug, tier="L1_HIT"
+                )
+                if hydrated is not None:
+                    return recheck, "L1_HIT", request_id
 
         breaker = self.breaker_for(make.slug)
         if not breaker.allow_request():
@@ -422,20 +536,12 @@ class InventoryService:
         expires_at = fetched_at + timedelta(seconds=ttl_seconds)
 
         # Populate in-process VIN index with adapter's freshness window (API-004).
-        index_expires_at = fetched_at + timedelta(seconds=adapter.policy.max_cache_ttl)
-        for v in normalized.vehicles:
-            core_data = v.model_dump(exclude={"distance_miles", "detail_ref"})
-            self._vin_index.put(
-                make.slug,
-                v.vin,
-                VinIndexEntry(
-                    vehicle=VehicleCore(**core_data),
-                    dealer=normalized.dealers.get(v.dealer_code) if v.dealer_code else None,
-                    detail_ref=v.detail_ref,
-                    fetched_at=fetched_at,
-                    expires_at=index_expires_at,
-                ),
-            )
+        self._index_inventory_vehicles(
+            make_slug=make.slug,
+            normalized=normalized,
+            fetched_at=fetched_at,
+            max_cache_ttl=adapter.policy.max_cache_ttl,
+        )
 
         payload_bytes = normalized.model_dump_json(by_alias=True).encode("utf-8")
         entry = CacheEntry(payload=payload_bytes, fetched_at=fetched_at, expires_at=expires_at)
@@ -459,7 +565,7 @@ class InventoryService:
             complete=complete,
             outcome="partial" if (failed_pages or unfetched_pages) else "ok",
         )
-        return entry
+        return entry, "MISS", request_id
 
     async def _fetch_extra_pages(
         self,

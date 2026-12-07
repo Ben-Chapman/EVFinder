@@ -17,6 +17,7 @@ from evfinder.catalog.models import Catalog
 from evfinder.clock import Clock, SystemClock
 from evfinder.core.cache import Cache, MemoryCache, SingleFlight, VinIndex
 from evfinder.core.errors import register_exception_handlers
+from evfinder.core.gcs_cache import GcsCache, TieredCache
 from evfinder.core.observability import DriftTracker, MetricsRecorder
 from evfinder.core.ratelimit import RateLimiter
 from evfinder.core.security import RequestGuardMiddleware
@@ -63,6 +64,7 @@ def create_app(
     catalog: Catalog | None = None,
     clock: Clock | None = None,
     cache: Cache | None = None,
+    l2_cache: Cache | None = None,
     transport: UpstreamTransport | None = None,
     registry: AdapterRegistry | None = None,
     geo_resolver: GeoResolver | None = None,
@@ -86,8 +88,37 @@ def create_app(
         ),
     )
 
+    drift = DriftTracker(clock=clk, version=cfg.version)
+    metrics = MetricsRecorder()
+
     owns_cache = cache is None
-    active_cache: Cache = cache or MemoryCache(clock=clk, max_entries=cfg.cache_max_entries)
+    if cache is not None:
+        active_cache: Cache = cache
+    else:
+        l1 = MemoryCache(clock=clk, max_entries=cfg.cache_max_entries)
+        resolved_l2: Cache | None = l2_cache
+        if isinstance(resolved_l2, GcsCache):
+            resolved_l2.bind_metrics(metrics)
+        if resolved_l2 is None and cfg.cache_gcs_bucket and cfg.cache_gcs_bucket.strip():
+            resolved_l2 = GcsCache(
+                bucket_name=cfg.cache_gcs_bucket.strip(),
+                prefix=cfg.cache_gcs_prefix,
+                clock=clk,
+                metrics=metrics,
+                version=cfg.version,
+                timeout_seconds=cfg.cache_gcs_timeout_seconds,
+            )
+        active_cache = (
+            TieredCache(
+                l1=l1,
+                l2=resolved_l2,
+                metrics=metrics,
+                close_l2=(l2_cache is None),
+            )
+            if resolved_l2
+            else l1
+        )
+
     single_flight = SingleFlight()
     vin_index = VinIndex(clock=clk, max_entries=cfg.vin_index_max_entries)
 
@@ -98,8 +129,6 @@ def create_app(
     )
     active_registry = registry or AdapterRegistry([HyundaiAdapter(page_size=cfg.hyundai_page_size)])
 
-    drift = DriftTracker(clock=clk, version=cfg.version)
-    metrics = MetricsRecorder()
     breakers: dict[str, CircuitBreaker] = {}
     rate_limiter = RateLimiter(
         rate_per_minute=cfg.rate_limit_per_minute,

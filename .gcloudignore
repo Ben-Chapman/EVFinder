@@ -6,6 +6,7 @@
 .env.*
 paseo.json
 docs/
+deploy/
 app/
 scripts/
 

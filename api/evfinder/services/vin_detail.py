@@ -7,12 +7,15 @@ from dataclasses import dataclass
 from datetime import datetime, timedelta
 from typing import Any
 
+from pydantic import ValidationError
+
 from evfinder.adapters.base import Adapter, AdapterRegistry, ParsedDetail
 from evfinder.adapters.detail_ref import decode_detail_ref
 from evfinder.catalog.models import Catalog, CatalogMake, CatalogModel
 from evfinder.clock import Clock
 from evfinder.core.cache import Cache, CacheEntry, SingleFlight, VinIndex, VinIndexEntry
 from evfinder.core.errors import ApiError
+from evfinder.core.gcs_cache import CacheTierStatus, TieredCache
 from evfinder.core.observability import DriftTracker, MetricsRecorder, emit_event
 from evfinder.normalize.geo import GeoResolver
 from evfinder.normalize.pipeline import normalize_dealer, normalize_vehicle_core
@@ -105,20 +108,35 @@ class VinDetailService:
             )
 
         cache_key = f"vin:{make.slug}:{vin}"
-        cached = await self._cache.get(cache_key)
-        if cached is not None:
-            self._metrics.record_cache("hit")
-            detail_obj = VinDetailResponse.model_validate_json(cached.payload)
-            return VinDetailResult(
-                response=detail_obj,
-                fetched_at=cached.fetched_at,
-                expires_at=cached.expires_at,
-                cache_status="HIT",
-            )
+        if isinstance(self._cache, TieredCache):
+            cached = await self._cache.get_l1(cache_key)
+        else:
+            cached = await self._cache.get(cache_key)
+            self._metrics.record_cache("l1_hit" if cached is not None else "l1_miss")
 
-        self._metrics.record_cache("miss")
+        if cached is not None:
+            detail_obj = await self._decode_cached_detail(
+                cached, cache_key=cache_key, make_slug=make.slug, tier="L1_HIT"
+            )
+            if detail_obj is not None:
+                self._metrics.record_cache("hit")
+                emit_event(
+                    "vin_detail",
+                    version=self._settings.version,
+                    requestId=request_id,
+                    make=make.slug,
+                    cacheStatus="L1_HIT",
+                    outcome="listed",
+                )
+                return VinDetailResult(
+                    response=detail_obj,
+                    fetched_at=cached.fetched_at,
+                    expires_at=cached.expires_at,
+                    cache_status="L1_HIT",
+                )
+
         flight_key = f"{cache_key}:{'ref:' + raw_ref if raw_ref else 'bare'}"
-        entry = await self._single_flight.run(
+        entry, cache_status = await self._single_flight.run(
             flight_key,
             lambda: self._resolve_and_cache(
                 cache_key=cache_key,
@@ -129,12 +147,48 @@ class VinDetailService:
                 request_id=request_id,
             ),
         )
+        self._metrics.record_cache("miss" if cache_status == "MISS" else "hit")
+        if cache_status != "MISS":
+            emit_event(
+                "vin_detail",
+                version=self._settings.version,
+                requestId=request_id,
+                make=make.slug,
+                cacheStatus=cache_status,
+                outcome="listed",
+            )
         return VinDetailResult(
             response=VinDetailResponse.model_validate_json(entry.payload),
             fetched_at=entry.fetched_at,
             expires_at=entry.expires_at,
-            cache_status="MISS",
+            cache_status=cache_status,
         )
+
+    async def _decode_cached_detail(
+        self,
+        entry: CacheEntry,
+        *,
+        cache_key: str,
+        make_slug: str,
+        tier: CacheTierStatus,
+    ) -> VinDetailResponse | None:
+        """Fail-open deserialization of cached VIN-detail payloads (API-006, NFR-002)."""
+        try:
+            return VinDetailResponse.model_validate_json(entry.payload)
+        except (ValidationError, ValueError) as exc:
+            await self._cache.delete(cache_key)
+            self._metrics.record_cache("decode_error")
+            if tier == "L2_HIT":
+                self._metrics.record_cache("l2_read_error")
+            emit_event(
+                "cache_payload_invalid",
+                version=self._settings.version,
+                severity="WARNING",
+                make=make_slug,
+                tier=tier,
+                error=type(exc).__name__,
+            )
+            return None
 
     async def _resolve_and_cache(
         self,
@@ -145,10 +199,25 @@ class VinDetailService:
         vin: str,
         raw_ref: str | None,
         request_id: str,
-    ) -> CacheEntry:
-        recheck = await self._cache.get(cache_key)
-        if recheck is not None:
-            return recheck
+    ) -> tuple[CacheEntry, CacheTierStatus]:
+        if isinstance(self._cache, TieredCache):
+            recheck, tier = await self._cache.get_with_tier(
+                cache_key, check_l1=True, record_l1_miss=False
+            )
+            if recheck is not None:
+                valid = await self._decode_cached_detail(
+                    recheck, cache_key=cache_key, make_slug=make.slug, tier=tier
+                )
+                if valid is not None:
+                    return recheck, tier
+        else:
+            recheck = await self._cache.get(cache_key)
+            if recheck is not None:
+                valid = await self._decode_cached_detail(
+                    recheck, cache_key=cache_key, make_slug=make.slug, tier="L1_HIT"
+                )
+                if valid is not None:
+                    return recheck, "L1_HIT"
 
         breaker = self._breaker_for(make.slug)
 
@@ -189,13 +258,14 @@ class VinDetailService:
                     breaker=breaker,
                 )
             else:
-                return await self._cache_index_only_snapshot(
+                snapshot = await self._cache_index_only_snapshot(
                     cache_key=cache_key,
                     make=make,
                     adapter=adapter,
                     index_entry=index_entry,
                     request_id=request_id,
                 )
+                return snapshot, "MISS"
         else:
             # Adapter cannot answer VIN-only, no valid ref, and VIN index missed/expired.
             self._metrics.record_vin_outcome(make=make.slug, outcome="unresolvable", step="index")
@@ -316,7 +386,7 @@ class VinDetailService:
             outcome="listed",
             step=step,
         )
-        return entry
+        return entry, "MISS"
 
     async def _call_adapter_detail(
         self,

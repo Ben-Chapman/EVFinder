@@ -43,6 +43,7 @@ def test_dockerignore_and_gcloudignore_exclude_private_docs_and_local_artifacts(
             ".env",
             "paseo.json",
             "docs/",
+            "deploy/",
             "app/",
             "api/.venv",
             "api/tests",
@@ -109,3 +110,31 @@ def test_cloudbuild_release_uses_canary_and_explicit_traffic_shift() -> None:
     traffic_args = [str(a) for a in traffic_steps[0]["args"]]
     assert "--to-tags" in traffic_args
     assert any(a.startswith("canary=") for a in traffic_args)
+
+
+def test_gcs_cache_lifecycle_and_bucket_env_vars() -> None:
+    """API-006 / NFR-007: 1-day storage cleanup lifecycle rule and distinct dev/prod L2 buckets."""
+    import json
+
+    lifecycle = json.loads(
+        (_REPO_ROOT / "deploy" / "gcs-cache-lifecycle.json").read_text(encoding="utf-8")
+    )
+    rules = lifecycle["lifecycle"]["rule"]
+    assert rules == [{"action": {"type": "Delete"}, "condition": {"age": 1}}]
+
+    pr_cfg = _load_yaml(_REPO_ROOT / "cloudbuild-pr.yaml")
+    prod_cfg = _load_yaml(_REPO_ROOT / "cloudbuild.yaml")
+    assert pr_cfg["substitutions"]["_CACHE_GCS_BUCKET"] == "evfinder-cache-dev"
+    assert prod_cfg["substitutions"]["_CACHE_GCS_BUCKET"] == "evfinder-cache"
+    assert (
+        pr_cfg["substitutions"]["_CACHE_GCS_BUCKET"]
+        != prod_cfg["substitutions"]["_CACHE_GCS_BUCKET"]
+    )
+    for cfg in (pr_cfg, prod_cfg):
+        deploy_steps = [
+            s for s in cfg["steps"] if s.get("args", [])[:3] == ["gcloud", "run", "deploy"]
+        ]
+        assert len(deploy_steps) == 1
+        assert any(
+            "EVF_CACHE_GCS_BUCKET=${_CACHE_GCS_BUCKET}" in str(a) for a in deploy_steps[0]["args"]
+        )

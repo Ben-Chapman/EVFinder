@@ -6,6 +6,7 @@ substitutions:
   _ARTIFACT_REPO: "evfinder"
   _PROD_SERVICE: "evfinder"
   _SITE_ORIGIN: "https://theevfinder.com"
+  _CACHE_GCS_BUCKET: "evfinder-cache"
   _CANARY_PERCENT: "10"
   _PROD_AUTH_HEADER_SECRET: "evfinder-prod-edge-auth-header"
   _PROD_AUTH_VALUE_SECRET: "evfinder-prod-edge-auth-secret"
@@ -58,7 +59,7 @@ steps:
       - "canary"
       - "--no-traffic"
       - "--set-env-vars"
-      - "EVF_ENV=production,EVF_VERSION=${TAG_NAME},EVF_SITE_ORIGIN=${_SITE_ORIGIN}"
+      - "EVF_ENV=production,EVF_VERSION=${TAG_NAME},EVF_SITE_ORIGIN=${_SITE_ORIGIN},EVF_CACHE_GCS_BUCKET=${_CACHE_GCS_BUCKET}"
       - "--set-secrets"
       - "EVF_EDGE_AUTH_HEADER=${_PROD_AUTH_HEADER_SECRET}:latest,EVF_EDGE_AUTH_SECRET=${_PROD_AUTH_VALUE_SECRET}:latest"
     waitFor:

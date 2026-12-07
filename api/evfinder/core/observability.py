@@ -4,10 +4,10 @@ from __future__ import annotations
 
 import json
 import logging
-from collections import Counter
+from collections import Counter, deque
 from dataclasses import dataclass, field
 from datetime import UTC
-from typing import Any
+from typing import Any, Literal
 
 from evfinder.clock import Clock
 
@@ -83,9 +83,17 @@ class MetricsRecorder:
     adapter_drift: Counter[tuple[str, str]] = field(default_factory=Counter)
     vin_outcomes: Counter[tuple[str, str, str]] = field(default_factory=Counter)
     cache_events: Counter[str] = field(default_factory=Counter)
+    l2_read_latencies_ms: deque[float] = field(default_factory=lambda: deque(maxlen=1024))
+    l2_write_latencies_ms: deque[float] = field(default_factory=lambda: deque(maxlen=1024))
 
     def record_vin_outcome(self, *, make: str, outcome: str, step: str) -> None:
         self.vin_outcomes[(make, outcome, step)] += 1
 
     def record_cache(self, kind: str) -> None:
         self.cache_events[kind] += 1
+
+    def record_l2_latency(self, op: Literal["read", "write"], latency_ms: float) -> None:
+        if op == "read":
+            self.l2_read_latencies_ms.append(latency_ms)
+        else:
+            self.l2_write_latencies_ms.append(latency_ms)

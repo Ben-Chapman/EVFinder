@@ -38,11 +38,14 @@ class Settings(BaseSettings):
     analytics_host: str = "https://plausible.io"
     site_origin: str = "https://theevfinder.com"
 
-    # API-006 freshness (seconds) and bounded in-process cache.
+    # API-006 freshness (seconds), bounded L1 cache, and optional GCS L2 cache.
     cache_ttl_seconds: int = Field(default=3600, ge=1)
     partial_ttl_seconds: int = Field(default=300, ge=1)
     cache_max_entries: int = Field(default=512, ge=1)
     vin_index_max_entries: int = Field(default=20_000, ge=1)
+    cache_gcs_bucket: str | None = None
+    cache_gcs_prefix: str = "cache/v1/"
+    cache_gcs_timeout_seconds: float = Field(default=2.0, gt=0)
 
     # NFR-003 per-IP limiter on /api/v1.
     rate_limit_per_minute: int = Field(default=60, ge=1)

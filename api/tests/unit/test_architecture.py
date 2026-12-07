@@ -60,6 +60,7 @@ def test_no_private_spec_references_in_public_api_and_delivery_files() -> None:
     targets: list[Path] = [
         *EVFINDER_PKG.rglob("*.py"),
         *(repo_root / "catalog").rglob("*"),
+        *(repo_root / "deploy").rglob("*"),
         repo_root / "Dockerfile",
         repo_root / ".dockerignore",
         repo_root / ".gcloudignore",
