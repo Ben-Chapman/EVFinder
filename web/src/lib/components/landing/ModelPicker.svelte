@@ -1,0 +1,155 @@
+<script lang="ts">
+	import Check from '@lucide/svelte/icons/check';
+	import Search from '@lucide/svelte/icons/search';
+	import X from '@lucide/svelte/icons/x';
+	import { BY_KEY, CATALOG, MAX_MODELS, plainName, searchCatalog, type CatalogModel } from '#lib/catalog.ts';
+	import ModelThumb from '../ui/ModelThumb.svelte';
+
+	// 1–5 model picker over the Wave 1 catalog: makes A–Z, fuzzy search, Volt check per pick.
+	let {
+		selected = $bindable([]),
+		layout = 'sheet',
+		autofocus = false
+	}: { selected?: string[]; layout?: 'sheet' | 'two-pane'; autofocus?: boolean } = $props();
+
+	let query = $state('');
+	const makes = [...new Set(CATALOG.map((m) => m.make))];
+	let activeMake = $state<string | null>(null);
+
+	const results = $derived(searchCatalog(query));
+	const grouped = $derived.by(() => {
+		const groups: { make: string; models: CatalogModel[] }[] = [];
+		const list = query ? results : CATALOG;
+		for (const make of makes) {
+			const models = list.filter((m) => m.make === make);
+			if (models.length) groups.push({ make, models });
+		}
+		return groups;
+	});
+	const paneModels = $derived(query ? results : CATALOG.filter((m) => m.make === (activeMake ?? 'Hyundai')));
+	const full = $derived(selected.length >= MAX_MODELS);
+
+	function toggle(key: string) {
+		if (selected.includes(key)) {
+			if (selected.length > 1) selected = selected.filter((k) => k !== key);
+		} else if (!full) {
+			selected = [...selected, key];
+		}
+	}
+	const yearSpan = (m: CatalogModel) =>
+		m.years.length > 1 ? `${m.years[0]}–${String(m.years.at(-1)).slice(2)}` : String(m.years[0]);
+</script>
+
+{#snippet row(m: CatalogModel)}
+	{@const on = selected.includes(m.key)}
+	<li>
+		<button
+			type="button"
+			class="group flex min-h-[60px] w-full items-center gap-3 rounded-md px-2 py-1.5 text-left transition-colors hover:bg-surface-2 disabled:opacity-45 disabled:hover:bg-transparent {on ? 'bg-volt-soft/60' : ''}"
+			aria-pressed={on}
+			disabled={!on && full}
+			onclick={() => toggle(m.key)}
+		>
+			<ModelThumb model={m} class="h-10 w-16" />
+			<span class="min-w-0 flex-1">
+				<!-- Desktop list reads as a quiet catalog (regular weight); the phone sheet keeps the display face. -->
+				<span class="block truncate leading-tight text-ink {layout === 'two-pane' ? 'text-[0.9375rem] font-normal' : 'display text-[1.0625rem] font-semibold'}">
+					<span class="text-ink-3">{m.make}</span> {plainName(m.model)}
+				</span>
+				<span class="mt-0.5 block truncate text-[0.75rem] text-ink-3">
+					{m.body}{m.commercial ? ' · Commercial' : ''} · <span class="num">{yearSpan(m)}</span>
+				</span>
+			</span>
+			<span
+				class="grid size-6 shrink-0 place-items-center rounded-[6px] transition-colors {on
+					? 'bg-volt text-volt-on'
+					: 'text-transparent shadow-[inset_0_0_0_1.5px_var(--line-strong)] group-hover:text-ink-3'}"
+				aria-hidden="true"
+			>
+				<Check size={14} strokeWidth={2.75} />
+			</span>
+		</button>
+	</li>
+{/snippet}
+
+<div class="flex min-h-0 flex-col {layout === 'two-pane' ? 'h-[min(520px,70dvh)] shrink' : ''}">
+	<div class="shrink-0 border-b border-line bg-surface px-4 pt-3 pb-3 md:px-5 {layout === 'sheet' ? 'sticky top-0 z-[2]' : ''}">
+		<div class="mb-2.5 flex flex-wrap items-center gap-1.5" role="group" aria-label="Selected vehicles">
+			{#each selected as key (key)}
+				{@const m = BY_KEY[key]}
+				<span class="inline-flex h-9 items-center gap-1 rounded-[6px] border border-volt-ink/45 bg-volt-soft pr-1 pl-2.5 text-[0.875rem] font-medium whitespace-nowrap text-ink">
+					<span><span class="text-ink-2">{m.make}</span> {plainName(m.model)}</span>
+					<button
+						type="button"
+						class="hit relative grid size-6 place-items-center rounded text-ink-2 hover:text-ink disabled:opacity-30"
+						aria-label="Remove {m.make} {plainName(m.model)}"
+						disabled={selected.length === 1}
+						onclick={() => toggle(key)}
+					>
+						<X size={14} strokeWidth={2.25} />
+					</button>
+				</span>
+			{/each}
+			<span class="label-micro ml-auto num">{selected.length}/{MAX_MODELS}</span>
+		</div>
+		<label class="relative block">
+			<span class="sr-only">Search the EV catalog</span>
+			<Search size={17} class="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-ink-3" />
+			<!-- 16px on phones: iOS Safari zooms the whole page when a smaller input takes focus. -->
+			<!-- svelte-ignore a11y_autofocus -->
+			<input
+				type="search"
+				bind:value={query}
+				{autofocus}
+				placeholder="Search {CATALOG.length} EVs: ioniq, mach, ev6…"
+				class="h-11 w-full rounded-md border border-line-strong bg-surface pr-3 pl-10 text-base placeholder:text-ink-3 focus:border-volt-ink focus:outline-none md:text-[0.9375rem]"
+				autocomplete="off"
+				enterkeyhint="search"
+			/>
+		</label>
+		{#if full}<p class="mt-2 text-[0.75rem] text-ink-3">Five vehicles selected. Remove one to add another.</p>{/if}
+	</div>
+
+	{#if layout === 'two-pane'}
+		<div class="grid min-h-0 flex-1 grid-cols-[180px_1fr]">
+			<ul class="min-h-0 overflow-y-auto border-r border-line py-2" aria-label="Makes">
+				{#each makes as make (make)}
+					{@const n = CATALOG.filter((m) => m.make === make).length}
+					{@const picked = selected.filter((k) => BY_KEY[k].make === make).length}
+					<li>
+						<button
+							type="button"
+							class="flex h-10 w-full items-center justify-between px-4 text-left text-[0.875rem] hover:bg-surface-2 {(activeMake ?? 'Hyundai') === make && !query ? 'bg-surface-2 font-medium text-ink shadow-[inset_2px_0_0_var(--volt-ink)]' : 'text-ink-2'}"
+							onclick={() => {
+								activeMake = make;
+								query = '';
+							}}
+						>
+							<span>{make}</span>
+							<span class="num text-[0.75rem] {picked ? 'font-semibold text-volt-ink' : 'text-ink-3'}">{picked ? `${picked}✓` : n}</span>
+						</button>
+					</li>
+				{/each}
+			</ul>
+			<div class="min-h-0 overflow-y-auto px-3 py-2">
+				{#if query}<p class="label-micro px-2 pt-1 pb-2">{results.length} matches</p>{/if}
+				<ul class="grid grid-cols-1 gap-0.5">
+					{#each paneModels as m (m.key)}{@render row(m)}{/each}
+				</ul>
+				{#if !paneModels.length}<p class="px-2 py-6 text-ink-3">No EVs match “{query}”.</p>{/if}
+			</div>
+		</div>
+	{:else}
+		<div class="px-2 pb-4">
+			{#each grouped as g (g.make)}
+				<section>
+					<h3 class="label-micro px-2 pt-4 pb-1.5">{g.make}</h3>
+					<ul class="grid grid-cols-1 gap-0.5">
+						{#each g.models as m (m.key)}{@render row(m)}{/each}
+					</ul>
+				</section>
+			{/each}
+			{#if !grouped.length}<p class="px-3 py-8 text-ink-3">No EVs match “{query}”.</p>{/if}
+		</div>
+	{/if}
+</div>

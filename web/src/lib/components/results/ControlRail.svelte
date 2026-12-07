@@ -1,0 +1,204 @@
+<script lang="ts">
+	import ArrowUpDown from '@lucide/svelte/icons/arrow-up-down';
+	import Building2 from '@lucide/svelte/icons/building-2';
+	import LayoutGrid from '@lucide/svelte/icons/layout-grid';
+	import MapIcon from '@lucide/svelte/icons/map';
+	import Rows3 from '@lucide/svelte/icons/rows-3';
+	import SlidersHorizontal from '@lucide/svelte/icons/sliders-horizontal';
+	import { BY_KEY, plainName } from '#lib/catalog.ts';
+	import { count } from '#lib/format.ts';
+	import { useResults } from '#lib/results.svelte.ts';
+	import { sortLabel } from '#lib/search-url.ts';
+	import type { SortDir, SortKey, View } from '#lib/types.ts';
+	import StatusIcon from '../ui/StatusIcon.svelte';
+
+	// Two-tier control: view switcher + quick rail (sort, 1-tap toggles, Filters (N), live count).
+	let { onfilters, railOpen }: { onfilters: () => void; railOpen: boolean } = $props();
+	const results = useResults();
+
+	const VIEWS: { id: View; label: string; icon: typeof Rows3 }[] = [
+		{ id: 'table', label: 'Compare', icon: Rows3 },
+		{ id: 'builds', label: 'Builds', icon: LayoutGrid },
+		{ id: 'map', label: 'Map', icon: MapIcon },
+		{ id: 'dealers', label: 'Dealers', icon: Building2 }
+	];
+	// The menu offers every sort; a reversed sort picked from a table header joins it beside its pair, so the
+	// select always names what the list is sorted by.
+	const MENU: [SortKey, SortDir][] = [
+		['distance', 1],
+		['price', 1],
+		['price', -1],
+		['savings', 1],
+		['stock', 1],
+		['year', 1],
+		['vehicle', 1],
+		['color', 1],
+		['drive', 1],
+		['dealer', 1]
+	];
+	const sortOptions = $derived.by(() => {
+		const { sort, sortDir } = results;
+		if (MENU.some(([k, d]) => k === sort && d === sortDir)) return MENU;
+		const at = MENU.findIndex(([k]) => k === sort) + 1;
+		return [...MENU.slice(0, at), [sort, sortDir] as [SortKey, SortDir], ...MENU.slice(at)];
+	});
+	const filterBadge = $derived(results.activeFilterCount);
+	const shown = $derived(results.filtered.length);
+	const showSort = $derived(results.query.view !== 'dealers');
+
+	let strip = $state<HTMLDivElement>();
+	let fadeRight = $state(false);
+
+	function updateFade() {
+		if (!strip) return;
+		fadeRight = strip.scrollWidth - strip.clientWidth - strip.scrollLeft > 4;
+	}
+
+	$effect(() => {
+		void showSort;
+		void filterBadge;
+		void results.quickCount;
+		void results.dealerFocus;
+		void results.focusModel;
+		void results.sort;
+		void results.sortDir;
+		updateFade();
+		addEventListener('resize', updateFade);
+		return () => removeEventListener('resize', updateFade);
+	});
+</script>
+
+<div class="sticky top-[52px] z-30 border-b border-line bg-bg/92 backdrop-blur-md" data-rail>
+	<div class="mx-auto flex max-w-[1920px] flex-col gap-2 px-3 py-2 md:px-6 lg:flex-row-reverse lg:items-center lg:gap-4 xl:px-8">
+		<div class="seg grid grid-cols-4 lg:w-[400px] lg:shrink-0" role="tablist" aria-label="Results view">
+			{#each VIEWS as v (v.id)}
+				<button
+					type="button"
+					role="tab"
+					aria-selected={results.query.view === v.id}
+					class="seg-btn"
+					onclick={() => results.setView(v.id)}
+				>
+					<v.icon size={16} strokeWidth={2} />
+					<span>{v.label}</span>
+				</button>
+			{/each}
+		</div>
+
+		<div class="flex min-w-0 flex-1 items-center gap-1.5">
+			<button type="button" class="chip-toggle shrink-0" data-active={filterBadge > 0 || railOpen} aria-expanded={railOpen} onclick={onfilters}>
+				<SlidersHorizontal size={15} strokeWidth={2} />
+				Filters{#if filterBadge}<span class="badge num">{filterBadge}</span>{/if}
+			</button>
+			<div class="relative min-w-0 flex-1">
+				<div
+					bind:this={strip}
+					onscroll={updateFade}
+					class="scrollbar-none flex items-center gap-1.5 overflow-x-auto pr-4 lg:pr-0"
+				>
+					{#if showSort}
+						<!-- The chip shows the sort's name; an invisible 16px <select> over it takes the tap, so the chip
+						     sizes to the current name in every engine and iOS never zooms on focus. -->
+						<label class="sort chip-toggle relative shrink-0" data-active={results.sort !== 'distance' || results.sortDir !== 1}>
+							<ArrowUpDown size={15} strokeWidth={2} />
+							<span class="sr-only">Sort by</span>
+							<span class="font-semibold text-ink" aria-hidden="true">{sortLabel(results.sort, results.sortDir)}</span>
+							<select
+								class="absolute inset-0 size-full cursor-pointer appearance-none text-base opacity-0"
+								value="{results.sort}:{results.sortDir}"
+								onchange={(e) => {
+									const [key, dir] = e.currentTarget.value.split(':');
+									results.setSort(key as SortKey, Number(dir) as SortDir);
+								}}
+							>
+								{#each sortOptions as [k, d] (`${k}:${d}`)}<option value="{k}:{d}">{sortLabel(k, d)}</option>{/each}
+							</select>
+						</label>
+					{/if}
+					<button type="button" class="chip-toggle shrink-0" aria-pressed={results.filters.onLot} onclick={() => (results.filters.onLot = !results.filters.onLot)}>
+						<StatusIcon status="IN_STOCK" size={13} />On lot
+					</button>
+					<button
+						type="button"
+						class="chip-toggle shrink-0"
+						aria-pressed={results.filters.belowMsrp}
+						onclick={() => (results.filters.belowMsrp = !results.filters.belowMsrp)}
+					>
+						Below MSRP
+					</button>
+					{#if filterBadge || results.quickCount || results.dealerFocus || results.focusModel}
+						<button type="button" class="chip-toggle shrink-0 text-ink-3" onclick={() => { results.clearFilters(); }}>Clear all</button>
+					{/if}
+				</div>
+				{#if fadeRight}
+					<span class="fade-right pointer-events-none absolute inset-y-0 right-0 w-7 lg:hidden" aria-hidden="true"></span>
+				{/if}
+			</div>
+			<p class="num shrink-0 pl-2 text-[0.8125rem] text-ink-2 max-lg:hidden" aria-live="polite">
+				{#if results.loading && !shown}Loading…{:else}<b class="font-semibold text-ink">{count(shown)}</b> {shown === 1 ? 'vehicle' : 'vehicles'} shown{/if}
+			</p>
+		</div>
+		<p class="num -mt-0.5 text-[0.75rem] text-ink-3 lg:hidden" aria-live="polite">
+			{#if results.loading && !shown}Loading inventory…{:else}<b class="font-semibold text-ink">{count(shown)}</b> {shown === 1 ? 'vehicle' : 'vehicles'} shown{results.focusModel ? ` · ${plainName(BY_KEY[results.focusModel]?.model ?? '')} only` : ''}{results.dealerFocus ? ' · dealer focus' : ''}{/if}
+		</p>
+	</div>
+</div>
+
+<style>
+	.seg {
+		gap: 2px;
+		padding: 2px;
+		border-radius: 8px;
+		background: var(--bg-sunken);
+		box-shadow: inset 0 0 0 1px var(--line);
+	}
+	.seg-btn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 6px;
+		height: 44px;
+		border-radius: 6px;
+		font-size: 0.8125rem;
+		font-weight: 650;
+		color: var(--ink-3);
+		transition:
+			background 0.12s,
+			color 0.12s;
+	}
+	@media (min-width: 1024px) and (pointer: fine) {
+		.seg-btn {
+			height: 36px;
+		}
+	}
+	.seg-btn:hover {
+		color: var(--ink);
+	}
+	.seg-btn[aria-selected='true'] {
+		background: var(--surface);
+		color: var(--ink);
+		box-shadow:
+			var(--shadow-sm),
+			inset 0 -2px 0 var(--volt-ink);
+	}
+	.badge {
+		display: inline-grid;
+		place-items: center;
+		min-width: 18px;
+		height: 18px;
+		padding: 0 4px;
+		border-radius: 999px;
+		background: var(--volt);
+		color: var(--volt-on);
+		font-size: 0.6875rem;
+		font-weight: 800;
+	}
+	.fade-right {
+		background: linear-gradient(to left, var(--bg) 15%, transparent);
+	}
+	/* The focused <select> is invisible, so its chip carries the focus ring. */
+	.sort:has(select:focus-visible) {
+		outline: 2px solid var(--focus);
+		outline-offset: 2px;
+	}
+</style>
