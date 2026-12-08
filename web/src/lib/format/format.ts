@@ -12,6 +12,19 @@ const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', '
 export const money = (n: number | null | undefined): string =>
 	n == null || !Number.isFinite(n) ? 'N/A' : usd.format(Math.round(n));
 
+/** Compact Price filter summary: "≤ $55,000", "≥ $40,000", or "$40,000–$55,000" (FLT-004). */
+export function formatPriceRange(
+	minPrice: number | null | undefined,
+	maxPrice: number | null | undefined
+): string | null {
+	const hasMin = minPrice != null && Number.isFinite(minPrice);
+	const hasMax = maxPrice != null && Number.isFinite(maxPrice);
+	if (hasMin && hasMax) return `${money(minPrice)}–${money(maxPrice)}`;
+	if (hasMax) return `≤ ${money(maxPrice)}`;
+	if (hasMin) return `≥ ${money(minPrice)}`;
+	return null;
+}
+
 export const count = (n: number): string => int.format(n);
 
 /** Signed delta: "−$3,200" (savings) or "+$1,500" (markup). */

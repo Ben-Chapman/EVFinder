@@ -44,7 +44,7 @@
 </script>
 
 {#if hasAny}
-	<div class="mx-auto grid max-w-[1920px] grid-cols-1 gap-2 px-3 pt-3 md:px-6 xl:px-8">
+	<div class="mx-auto grid max-w-[1920px] grid-cols-1 gap-2 px-3 pt-3 md:px-6 lg:px-3 xl:px-4">
 		{#if results.query.truncated}
 			<div class="notice info" role="status">
 				<Info size={17} class="mt-0.5 shrink-0" />

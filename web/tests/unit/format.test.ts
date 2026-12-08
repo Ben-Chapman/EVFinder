@@ -1,5 +1,16 @@
 import { describe, expect, it } from 'vitest';
-import { count, date, delta, miles, money, plural, shortDate, timestamp, updatedAgo } from '#lib/format/format.ts';
+import {
+	count,
+	date,
+	delta,
+	formatPriceRange,
+	miles,
+	money,
+	plural,
+	shortDate,
+	timestamp,
+	updatedAgo
+} from '#lib/format/format.ts';
 
 describe('format (RES-003)', () => {
 	it('formats money and handles missing/non-finite numbers', () => {
@@ -10,6 +21,15 @@ describe('format (RES-003)', () => {
 		expect(money(undefined)).toBe('N/A');
 		expect(money(Number.NaN)).toBe('N/A');
 		expect(money(Number.POSITIVE_INFINITY)).toBe('N/A');
+	});
+
+	it('formats compact Price filter range summaries (FLT-004)', () => {
+		expect(formatPriceRange(null, null)).toBeNull();
+		expect(formatPriceRange(undefined, undefined)).toBeNull();
+		expect(formatPriceRange(null, 55000)).toBe('≤ $55,000');
+		expect(formatPriceRange(40000, null)).toBe('≥ $40,000');
+		expect(formatPriceRange(40000, 55000)).toBe('$40,000–$55,000');
+		expect(formatPriceRange(Number.NaN, 50000)).toBe('≤ $50,000');
 	});
 
 	it('formats signed price deltas', () => {

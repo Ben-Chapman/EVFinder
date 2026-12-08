@@ -11,7 +11,7 @@ import html
 import mimetypes
 import re
 from pathlib import Path
-from urllib.parse import quote, unquote, urlencode
+from urllib.parse import quote, unquote, urlencode, urlsplit
 
 from fastapi import APIRouter, Request, Response
 from fastapi.responses import FileResponse, HTMLResponse, RedirectResponse
@@ -21,7 +21,7 @@ from evfinder.catalog.models import Catalog, CatalogMake, CatalogModel
 from evfinder.clock import Clock
 from evfinder.core.errors import ApiError
 from evfinder.core.validation import validate_radius, validate_vin, validate_zip
-from evfinder.settings import Settings
+from evfinder.settings import Settings, parse_map_style_origin
 
 _HEAD_MARKER = "<!--evf:head-->"
 _INLINE_SCRIPT_RE = re.compile(r"<script(?:\s[^>]*)?>([\s\S]*?)</script>", re.IGNORECASE)
@@ -74,21 +74,67 @@ def _extract_inline_script_hashes(shell_html: str) -> tuple[str, ...]:
     return tuple(hashes)
 
 
+_CARTO_BASEMAP_SUFFIX = "basemaps.cartocdn.com"
+_CARTO_ASSET_SUBDOMAINS = ("tiles", "a", "b", "c", "d")
+
+
+def map_csp_origins(*style_urls: str) -> tuple[str, ...]:
+    """Derive exact CSP origins required by configured map style URLs (NFR-003, NFR-007).
+
+    Empty strings and root-relative paths (e.g. self-hosted `/tiles/...`) add zero external hosts.
+    Carto basemap styles additionally load vector tiles, glyphs, and sprites from
+    `tiles.basemaps.cartocdn.com` and `{a-d}.basemaps.cartocdn.com`.
+    """
+    origins: list[str] = []
+
+    def _add(origin: str) -> None:
+        if origin not in origins:
+            origins.append(origin)
+
+    for raw in style_urls:
+        try:
+            origin = parse_map_style_origin(raw)
+        except ValueError:
+            continue
+        if origin is None:
+            continue
+        _add(origin)
+        parsed = urlsplit(origin)
+        scheme = parsed.scheme.lower()
+        host = (parsed.hostname or "").lower()
+        if host == _CARTO_BASEMAP_SUFFIX or host.endswith(f".{_CARTO_BASEMAP_SUFFIX}"):
+            for sub in _CARTO_ASSET_SUBDOMAINS:
+                _add(f"{scheme}://{sub}.{_CARTO_BASEMAP_SUFFIX}")
+
+    return tuple(origins)
+
+
 def build_csp_header(
     *,
     analytics_host: str,
     image_hosts: tuple[str, ...],
     script_hashes: tuple[str, ...] = (),
+    map_origins: tuple[str, ...] = (),
+    allow_blob_images: bool = False,
 ) -> str:
-    """Build strict CSP header with zero unsafe-inline scripts (NFR-003, NFR-004)."""
+    """Build strict CSP header with zero unsafe-inline scripts (NFR-003, NFR-004, NFR-007)."""
     analytics = analytics_host.strip().rstrip("/")
     script_parts = ["'self'", *script_hashes]
     connect_parts = ["'self'"]
     if analytics:
         script_parts.append(analytics)
         connect_parts.append(analytics)
+    for origin in map_origins:
+        if origin not in connect_parts:
+            connect_parts.append(origin)
 
-    img_parts = ["'self'", "data:", *image_hosts]
+    img_parts = ["'self'", "data:"]
+    if allow_blob_images:
+        img_parts.append("blob:")
+    for host in (*image_hosts, *map_origins):
+        if host not in img_parts:
+            img_parts.append(host)
+
     directives = [
         "default-src 'self'",
         f"script-src {' '.join(script_parts)}",
@@ -412,10 +458,16 @@ def build_pages_router(
 
     shell_html = shell_path.read_text(encoding="utf-8")
     script_hashes = _extract_inline_script_hashes(shell_html)
+    map_origins = map_csp_origins(settings.map_style_url_light, settings.map_style_url_dark)
+    has_map_style = bool(
+        settings.map_style_url_light.strip() or settings.map_style_url_dark.strip()
+    )
     csp = build_csp_header(
         analytics_host=settings.analytics_host,
         image_hosts=image_hosts,
         script_hashes=script_hashes,
+        map_origins=map_origins,
+        allow_blob_images=has_map_style,
     )
     html_headers = _security_headers(csp=csp, is_production=is_production)
     not_found_csp = build_csp_header(

@@ -277,6 +277,10 @@ export function mapCatalogResponse(res: CatalogResponse): CatalogLookup {
 
 	return {
 		modelYearWindow: res.modelYearWindow,
+		mapStyles: {
+			light: res.map?.styleLight ?? null,
+			dark: res.map?.styleDark ?? null
+		},
 		makes: res.makes,
 		models,
 		selectableModels,

@@ -14,6 +14,7 @@ const LEGACY_THEME_KEY = 'evf-theme-override';
 const VIEW_KEY = 'evf.view';
 const GROUP_KEY = 'evf.group';
 const PINS_KEY = 'evf.pins.v1';
+const FACETS_COLLAPSED_KEY = 'evf.facets.collapsed.v1';
 const SESSION_VEHICLES_KEY = 'evf.comparator.vehicles';
 const SESSION_HIDDEN_KEY = 'evf.comparator.hidden';
 
@@ -261,6 +262,71 @@ export class ShortlistState {
 }
 
 export const shortlist = new ShortlistState();
+
+export type FacetSectionId =
+	| 'years'
+	| 'price'
+	| 'color'
+	| 'interior'
+	| 'drivetrain'
+	| 'availability'
+	| 'trim'
+	| 'dealer';
+
+/**
+ * Session-scoped collapsed facet sections (FLT-001, FLT-007).
+ * Persisted strictly in sessionStorage (`evf.facets.collapsed.v1`) as a list of section IDs so
+ * new tab sessions always start fully expanded and collapsing survives searches & reloads.
+ */
+export class FacetCollapseState {
+	ids = $state<string[]>([]);
+
+	constructor() {
+		if (!IS_BROWSER) return;
+		this.reload();
+	}
+
+	reload(): void {
+		if (!IS_BROWSER) {
+			this.ids = [];
+			return;
+		}
+		try {
+			const raw = JSON.parse(sessionStorage.getItem(FACETS_COLLAPSED_KEY) ?? '[]');
+			if (Array.isArray(raw)) {
+				const unique: string[] = [];
+				for (const item of raw) {
+					if (typeof item === 'string' && item && !unique.includes(item)) unique.push(item);
+				}
+				this.ids = unique;
+				return;
+			}
+		} catch {}
+		this.ids = [];
+	}
+
+	isCollapsed = (id: string): boolean => this.ids.includes(id);
+
+	toggle(id: string): void {
+		this.ids = this.ids.includes(id) ? this.ids.filter((x) => x !== id) : [...this.ids, id];
+		this.#persist();
+	}
+
+	reset(): void {
+		this.ids = [];
+		this.#persist();
+	}
+
+	#persist(): void {
+		if (!IS_BROWSER) return;
+		try {
+			if (this.ids.length) sessionStorage.setItem(FACETS_COLLAPSED_KEY, JSON.stringify(this.ids));
+			else sessionStorage.removeItem(FACETS_COLLAPSED_KEY);
+		} catch {}
+	}
+}
+
+export const collapsedFacets = new FacetCollapseState();
 
 /**
  * Copy and confirm with a toast. Falls back to a selected textarea where the async Clipboard API

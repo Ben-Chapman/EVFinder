@@ -242,9 +242,15 @@ class YearWindow(Wire):
     last: int
 
 
+class MapConfig(Wire):
+    style_light: str | None = _omit()
+    style_dark: str | None = _omit()
+
+
 class CatalogResponse(Wire):
     model_year_window: YearWindow
     makes: list[CatalogMakeOut]
+    map: MapConfig | None = _omit()
 
 
 # API-005 -----------------------------------------------------------------------------------

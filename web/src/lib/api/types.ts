@@ -21,6 +21,7 @@ import type {
 	InventoryResponse,
 	Links,
 	Listing,
+	MapConfig,
 	Media,
 	MediaPrimary,
 	Pricing,
@@ -54,6 +55,7 @@ export type {
 	InventoryResponse as ApiInventoryResponse,
 	Links,
 	Listing,
+	MapConfig,
 	Media,
 	MediaPrimary,
 	Pricing,
@@ -135,8 +137,14 @@ export interface CatalogModel {
 	notice: CatalogNotice | null;
 }
 
+export interface MapStyleUrls {
+	light: string | null;
+	dark: string | null;
+}
+
 export interface CatalogLookup {
 	modelYearWindow: YearWindow;
+	mapStyles: MapStyleUrls;
 	makes: CatalogMakeOut[];
 	models: CatalogModel[];
 	selectableModels: CatalogModel[];

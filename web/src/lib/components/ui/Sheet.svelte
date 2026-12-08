@@ -19,6 +19,7 @@
 		footer,
 		actions,
 		initialFocus,
+		scrollbarGutter = false,
 		onclosed
 	}: {
 		open?: boolean;
@@ -30,6 +31,7 @@
 		footer?: Snippet;
 		actions?: Snippet;
 		initialFocus?: string;
+		scrollbarGutter?: boolean;
 		onclosed?: () => void;
 	} = $props();
 
@@ -84,7 +86,7 @@
 					style="width: {width ?? 'min(560px, 100vw)'}"
 				>
 					{@render header(Dialog.Title, Dialog.Close)}
-					<div class="min-h-0 flex-1 overflow-y-auto overscroll-contain">{@render children()}</div>
+					<div class="min-h-0 flex-1 overflow-y-auto overscroll-contain {scrollbarGutter ? '[scrollbar-gutter:stable]' : ''}">{@render children()}</div>
 					{#if footer}<div class="border-t border-line bg-surface px-5 py-3">{@render footer()}</div>{/if}
 				</Dialog.Content>
 			{:else}

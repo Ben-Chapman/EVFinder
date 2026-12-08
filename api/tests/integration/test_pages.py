@@ -14,7 +14,7 @@ from evfinder.app import create_app
 from evfinder.catalog.loader import load_catalog
 from evfinder.catalog.models import Catalog, CatalogMake, CatalogModel, Photo
 from evfinder.clock import FixedClock
-from evfinder.routes.pages import build_pages_router
+from evfinder.routes.pages import build_csp_header, build_pages_router, map_csp_origins
 from evfinder.settings import Settings
 from evfinder.upstream.types import UpstreamRequest, UpstreamResponse
 
@@ -72,7 +72,14 @@ def _make_settings(
     edge_auth_enabled: bool = False,
     edge_auth_header: str | None = None,
     edge_auth_secret: str | None = None,
+    map_style_url_light: str | None = None,
+    map_style_url_dark: str | None = None,
 ) -> Settings:
+    extra: dict[str, str] = {}
+    if map_style_url_light is not None:
+        extra["map_style_url_light"] = map_style_url_light
+    if map_style_url_dark is not None:
+        extra["map_style_url_dark"] = map_style_url_dark
     return Settings(
         env=env,  # type: ignore[arg-type]
         version="2.0.0-test",
@@ -83,6 +90,7 @@ def _make_settings(
         edge_auth_secret=SecretStr(edge_auth_secret) if edge_auth_secret else None,
         site_origin="https://theevfinder.com",
         analytics_host="https://plausible.io",
+        **extra,  # type: ignore[arg-type]
     )
 
 
@@ -117,12 +125,112 @@ async def test_home_page_head_and_strict_csp(tmp_path: Path) -> None:
         assert "'sha256-" in script_directive
         assert "https://plausible.io" in script_directive
         assert "https://plausible.io" in connect_directive
+        assert "https://basemaps.cartocdn.com" in connect_directive
+        assert "https://tiles.basemaps.cartocdn.com" in connect_directive
+        for sub in ("a", "b", "c", "d"):
+            assert f"https://{sub}.basemaps.cartocdn.com" in connect_directive
+            assert f"https://{sub}.basemaps.cartocdn.com" in img_directive
+        assert "https://basemaps.cartocdn.com" in img_directive
+        assert "https://tiles.basemaps.cartocdn.com" in img_directive
+        assert "blob:" in img_directive
         assert "https://s7d1.scene7.com" in img_directive
         assert "https://www.hyundaiusa.com" in img_directive
         assert "frame-ancestors 'none'" in csp
 
+        cat_res = await client.get("/api/v1/catalog")
+        assert cat_res.status_code == 200
+        cat_map = cat_res.json().get("map")
+        assert cat_map is not None
+        assert cat_map["styleLight"].startswith("https://basemaps.cartocdn.com/")
+        assert cat_map["styleDark"].startswith("https://basemaps.cartocdn.com/")
+
         head_res = await client.head("/")
         assert head_res.status_code == 200
+
+
+async def test_csp_map_origins_from_config_and_unconfigured_adds_no_hosts(
+    tmp_path: Path,
+) -> None:
+    # Unit checks for map_csp_origins & build_csp_header.
+    assert map_csp_origins("", "  ", "/tiles/light.json", "invalid-url") == ()
+    assert map_csp_origins("https://maps.example.org/style.json") == ("https://maps.example.org",)
+    assert map_csp_origins(
+        "https://basemaps.cartocdn.com/gl/positron-gl-style/style.json",
+        "https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json",
+    ) == (
+        "https://basemaps.cartocdn.com",
+        "https://tiles.basemaps.cartocdn.com",
+        "https://a.basemaps.cartocdn.com",
+        "https://b.basemaps.cartocdn.com",
+        "https://c.basemaps.cartocdn.com",
+        "https://d.basemaps.cartocdn.com",
+    )
+    csp_none = build_csp_header(analytics_host="https://plausible.io", image_hosts=())
+    assert "cartocdn" not in csp_none
+    assert "blob:" not in next(p for p in csp_none.split("; ") if p.startswith("img-src "))
+
+    web_dir = _make_web_dir(tmp_path)
+
+    # 1. Unconfigured map styles add ZERO hosts to connect-src/img-src and omit catalog.map.
+    app_unconfigured = create_app(
+        settings=_make_settings(web_dir, map_style_url_light="", map_style_url_dark=""),
+        clock=FixedClock(datetime(2026, 12, 7, 12, 0, tzinfo=UTC)),
+        transport=_NoopTransport(),
+    )
+    async with await _client(app_unconfigured) as client:
+        res = await client.get("/")
+        csp = res.headers["content-security-policy"]
+        connect = next(p for p in csp.split("; ") if p.startswith("connect-src "))
+        img = next(p for p in csp.split("; ") if p.startswith("img-src "))
+        assert connect == "connect-src 'self' https://plausible.io"
+        assert "cartocdn" not in img
+        assert "blob:" not in img
+        cat = (await client.get("/api/v1/catalog")).json()
+        assert "map" not in cat
+
+    # 2. Custom non-Carto style URL adds strictly its origin and zero Carto hosts.
+    app_custom = create_app(
+        settings=_make_settings(
+            web_dir,
+            map_style_url_light="https://tiles.example.org/styles/light.json",
+            map_style_url_dark="/tiles/dark.json",
+        ),
+        clock=FixedClock(datetime(2026, 12, 7, 12, 0, tzinfo=UTC)),
+        transport=_NoopTransport(),
+    )
+    async with await _client(app_custom) as client:
+        res = await client.get("/")
+        csp = res.headers["content-security-policy"]
+        connect = next(p for p in csp.split("; ") if p.startswith("connect-src "))
+        img = next(p for p in csp.split("; ") if p.startswith("img-src "))
+        assert connect == "connect-src 'self' https://plausible.io https://tiles.example.org"
+        assert "https://tiles.example.org" in img
+        assert "blob:" in img
+        assert "cartocdn" not in csp
+        cat = (await client.get("/api/v1/catalog")).json()
+        assert cat["map"] == {
+            "styleLight": "https://tiles.example.org/styles/light.json",
+            "styleDark": "/tiles/dark.json",
+        }
+
+    # 3. Defense-in-depth: map_csp_origins directly ignores malformed/injection inputs
+    # and constructs origins strictly from validated scheme, host, and port.
+    assert (
+        map_csp_origins(
+            "https://evil.example;sandbox/style.json",
+            "https://evil.example,default-src/style.json",
+            "\r\nhttps://evil.example/style.json\r\n",
+            "https://user:pass@evil.example/style.json",
+            "https://evil.example:abc/style.json",
+            "/tiles/local.json",
+            "",
+        )
+        == ()
+    )
+    assert map_csp_origins(
+        "https://Tiles.Example.Org:8443/styles/light.json",
+        "https://[::1]:8443/styles/dark.json",
+    ) == ("https://tiles.example.org:8443", "https://[::1]:8443")
 
 
 async def test_single_model_deep_link_and_preload_links(tmp_path: Path) -> None:

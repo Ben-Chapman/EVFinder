@@ -29,6 +29,20 @@ test.describe('Hyundai IONIQ 5 core E2E journeys', () => {
 	}) => {
 		const externalHosts = await installOfflineRoutes(page);
 
+		// Capture any CSP violation or console error across the full journey, including Map view.
+		const consoleErrors: string[] = [];
+		page.on('console', (msg) => {
+			if (msg.type() === 'error') consoleErrors.push(msg.text());
+		});
+		await page.addInitScript(() => {
+			(window as unknown as { __cspViolations: string[] }).__cspViolations = [];
+			document.addEventListener('securitypolicyviolation', (ev) => {
+				(window as unknown as { __cspViolations: string[] }).__cspViolations.push(
+					`${ev.violatedDirective}:${ev.blockedURI}`
+				);
+			});
+		});
+
 		// Track inventory API calls so view/filter/sort changes prove zero refetches (URL-004, VIEW-001).
 		const inventoryRequests: string[] = [];
 		page.on('request', (req) => {
@@ -50,15 +64,51 @@ test.describe('Hyundai IONIQ 5 core E2E journeys', () => {
 		expect(initialRows).toBeGreaterThan(0);
 		expect(inventoryRequests.length).toBe(1);
 
-		// Switch views (Builds, Dealers, Map, Compare) without refetching inventory (VIEW-001).
+		// Model chip toggle label: literal uppercase "ONLY" with sensible accessible name (SRCH-006).
+		const onlyBtn = page.getByRole('button', { name: 'Show only Hyundai IONIQ 5' });
+		await onlyBtn.click();
+		await expect(page.getByRole('button', { name: 'Show all models' })).toHaveAttribute(
+			'aria-pressed',
+			'true'
+		);
+		await expect(page.locator('section[aria-label="Selected models"]').getByText('ONLY', { exact: true })).toBeVisible();
+		await page.getByRole('button', { name: 'Show all models' }).click();
+
+		// Switch views (Builds + grouped ×N chip, Dealers, Map + zero CSP violations, Compare) with zero refetches.
 		await page.getByRole('tab', { name: 'Builds' }).click();
 		await expect(page).toHaveURL(/view=builds/);
+
+		// Builds view: grouped cards with >1 vehicle show upper-right ×N chip; none when grouping is off.
+		const multiChip = page.getByRole('img', { name: /^\d+ identical builds$/ }).first();
+		await expect(multiChip).toBeVisible();
+		await expect(multiChip).toHaveText(/^×[2-9]\d*$/);
+		await expect(page.getByRole('img', { name: '1 identical builds' })).toHaveCount(0);
+
+		const groupSwitch = page.getByRole('switch', { name: 'Group identical builds' });
+		await groupSwitch.click();
+		await expect(page.getByRole('img', { name: /identical builds$/ })).toHaveCount(0);
+		const ungroupedStar = page.getByRole('button', { name: /Add to Comparator/ }).first();
+		await expect(ungroupedStar).toBeVisible();
+		const starBox = await ungroupedStar.boundingBox();
+		expect(starBox?.width ?? 0).toBeGreaterThanOrEqual(44);
+		expect(starBox?.height ?? 0).toBeGreaterThanOrEqual(44);
+		await groupSwitch.click();
 
 		await page.getByRole('tab', { name: 'Dealers' }).click();
 		await expect(page).toHaveURL(/view=dealers/);
 
 		await page.getByRole('tab', { name: 'Map' }).click();
 		await expect(page).toHaveURL(/view=map/);
+		await expect(page.getByRole('region', { name: 'Dealer map' })).toBeVisible();
+		// Wait for MapLibre to load style + tiles (or graceful WebGL fallback) with zero CSP violations.
+		await expect(
+			page.locator('.maplibregl-canvas').or(page.getByText('Map unavailable. Use the Dealers view instead.'))
+		).toBeVisible();
+		const mapCspViolations = await page.evaluate(
+			() => (window as unknown as { __cspViolations?: string[] }).__cspViolations ?? []
+		);
+		expect(mapCspViolations).toEqual([]);
+		expect(consoleErrors).toEqual([]);
 
 		await page.getByRole('tab', { name: 'Compare' }).click();
 		await expect(page).toHaveURL(/view=table/);
@@ -66,7 +116,7 @@ test.describe('Hyundai IONIQ 5 core E2E journeys', () => {
 
 		// Sort by Price (desktop table column header or mobile rail Sort control) and verify unified sort state (RES-005).
 		if (await isWideLayout(page)) {
-			await page.getByRole('button', { name: 'Price' }).click();
+			await page.getByRole('table').getByRole('button', { name: 'Price' }).click();
 			await expect(page.getByLabel('Sort by')).toHaveValue('price:1');
 		} else {
 			await page.getByLabel('Sort by').selectOption('price:1');
@@ -123,10 +173,14 @@ test.describe('Hyundai IONIQ 5 core E2E journeys', () => {
 		await expect(dialog).toBeHidden();
 		await expect((await resultRows(page)).first()).toBeVisible();
 
-		// NFR-004: no unexpected third-party hosts contacted.
+		// NFR-004: no unexpected third-party hosts contacted (only analytics, adapter images, configured basemap).
 		for (const host of externalHosts) {
 			expect(
-				host.includes('scene7.com') || host.includes('hyundaiusa.com') || host.includes('plausible.io'),
+				host.includes('scene7.com') ||
+					host.includes('hyundaiusa.com') ||
+					host.includes('plausible.io') ||
+					host === 'basemaps.cartocdn.com' ||
+					host.endsWith('.basemaps.cartocdn.com'),
 				`Unexpected third-party host: ${host}`
 			).toBe(true);
 		}
@@ -348,5 +402,96 @@ test.describe('Hyundai IONIQ 5 core E2E journeys', () => {
 		await expect(page.getByRole('dialog')).toBeVisible();
 		await expect(page.getByRole('dialog')).toContainText('MSRP');
 		await assertZeroHorizontalOverflow(page, 'native-window-sticker');
+	});
+
+	test('collapsible filter sections persist in sessionStorage across searches and Price shows range summary', async ({
+		page,
+		browser
+	}) => {
+		await installOfflineRoutes(page);
+
+		const filtersRoot = async (target: Page): Promise<Locator> => {
+			if (await isWideLayout(target)) {
+				return target.getByRole('complementary', { name: 'Filters' });
+			}
+			await target.getByRole('button', { name: /Filters/ }).click();
+			const dlg = target.getByRole('dialog');
+			await expect(dlg).toBeVisible();
+			return dlg;
+		};
+
+		// 1. Price header shows range summary ("≤ $45,000" / "$42,000–$45,000"), never "1 on", even when collapsed.
+		await page.goto('/inventory/hyundai/ioniq-5?zip=90210&radius=25&view=table&price=-45000');
+		await expect((await resultRows(page)).first()).toBeVisible();
+		const panel1 = await filtersRoot(page);
+
+		const priceToggle = panel1.getByRole('button', { name: /^Price/i });
+		await expect(priceToggle).toHaveAttribute('aria-expanded', 'true');
+		await expect(priceToggle).toContainText('≤ $45,000');
+		await expect(priceToggle).not.toContainText(/1\s*on/i);
+
+		// Collapse Price -> range summary stays visible on the header while slider hides,
+		// and aria-controls still resolves to a hidden element in the DOM (WAI-ARIA 1.2).
+		await priceToggle.click();
+		await expect(priceToggle).toHaveAttribute('aria-expanded', 'false');
+		await expect(priceToggle).toContainText('≤ $45,000');
+		await expect(panel1.getByRole('slider', { name: 'Maximum price' })).toHaveCount(0);
+		const priceControlsId = await priceToggle.getAttribute('aria-controls');
+		expect(priceControlsId).toBeTruthy();
+		await expect(page.locator(`#${priceControlsId}`)).toHaveAttribute('hidden', '');
+
+		// Re-expand Price and reset -> range summary disappears.
+		await priceToggle.click();
+		await expect(priceToggle).toHaveAttribute('aria-expanded', 'true');
+		await panel1.getByRole('button', { name: 'Reset', exact: true }).click();
+		await expect(priceToggle).not.toContainText('$');
+
+		// Two-ended range shows "$42,000–$45,000".
+		await page.goto('/inventory/hyundai/ioniq-5?zip=90210&radius=25&view=table&price=42000-45000');
+		await expect((await resultRows(page)).first()).toBeVisible();
+		const panel2 = await filtersRoot(page);
+		await expect(panel2.getByRole('button', { name: /^Price/i })).toContainText('$42,000–$45,000');
+
+		// 2. Select an exterior color, then collapse "Exterior color": selection stays active and persists across a new search.
+		await panel2.getByRole('button', { name: /^Blue\s+\d+$/ }).click();
+		const colorToggle = panel2.getByRole('button', { name: /^Exterior color/i });
+		await expect(colorToggle).toContainText('1 on');
+		await colorToggle.click();
+		await expect(colorToggle).toHaveAttribute('aria-expanded', 'false');
+		await expect(colorToggle).toContainText('1 on');
+		await expect(page).toHaveURL(/color=BLUE/);
+
+		const storedCollapse = await page.evaluate(() => ({
+			session: sessionStorage.getItem('evf.facets.collapsed.v1'),
+			local: localStorage.getItem('evf.facets.collapsed.v1')
+		}));
+		expect(JSON.parse(storedCollapse.session ?? '[]')).toContain('color');
+		expect(storedCollapse.local).toBeNull();
+
+		// Run a new search (radius=50) in the same tab session -> "Exterior color" stays collapsed!
+		await page.goto('/inventory/hyundai/ioniq-5?zip=90210&radius=50&view=table');
+		await expect((await resultRows(page)).first()).toBeVisible();
+		const panel3 = await filtersRoot(page);
+		await expect(panel3.getByRole('button', { name: /^Exterior color/i })).toHaveAttribute(
+			'aria-expanded',
+			'false'
+		);
+
+		// 3. A fresh browser context starts a new session with "Exterior color" expanded.
+		const vp = page.viewportSize();
+		const freshContext = await browser.newContext(vp ? { viewport: vp } : undefined);
+		try {
+			const freshPage = await freshContext.newPage();
+			await installOfflineRoutes(freshPage);
+			await freshPage.goto('/inventory/hyundai/ioniq-5?zip=90210&radius=25&view=table');
+			await expect((await resultRows(freshPage)).first()).toBeVisible();
+			const freshPanel = await filtersRoot(freshPage);
+			await expect(freshPanel.getByRole('button', { name: /^Exterior color/i })).toHaveAttribute(
+				'aria-expanded',
+				'true'
+			);
+		} finally {
+			await freshContext.close();
+		}
 	});
 });

@@ -227,6 +227,8 @@ def create_app(
             clock=clk,
             ttl_seconds=cfg.cache_ttl_seconds,
             started_at=started_at,
+            map_style_url_light=cfg.map_style_url_light,
+            map_style_url_dark=cfg.map_style_url_dark,
         )
     )
     app.include_router(

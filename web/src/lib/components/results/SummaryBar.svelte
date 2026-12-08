@@ -18,7 +18,7 @@
 </script>
 
 <header class="sticky top-0 z-40 h-[52px] border-b border-line bg-bg/92 backdrop-blur-md">
-	<div class="mx-auto flex h-full max-w-[1920px] items-center gap-1.5 px-2 md:gap-4 md:px-6 xl:px-8">
+	<div class="mx-auto flex h-full max-w-[1920px] items-center gap-1.5 px-2 md:gap-4 md:px-6 lg:px-3 xl:px-4">
 		<a href="/" class="grid h-11 shrink-0 place-items-center rounded-md px-1.5" aria-label="The EVFinder home">
 			<Logo compact class="md:hidden" />
 			<Logo class="max-md:hidden" />

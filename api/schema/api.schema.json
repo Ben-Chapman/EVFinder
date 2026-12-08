@@ -288,6 +288,17 @@
           "title": "Makes",
           "type": "array"
         },
+        "map": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MapConfig"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
         "modelYearWindow": {
           "$ref": "#/$defs/YearWindow"
         }
@@ -1016,6 +1027,37 @@
         "retrievedAt"
       ],
       "title": "Listing",
+      "type": "object"
+    },
+    "MapConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "styleDark": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Styledark"
+        },
+        "styleLight": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Stylelight"
+        }
+      },
+      "title": "MapConfig",
       "type": "object"
     },
     "Media": {

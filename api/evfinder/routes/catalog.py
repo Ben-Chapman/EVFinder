@@ -16,6 +16,7 @@ from evfinder.schemas.models import (
     CatalogNotice,
     CatalogPhoto,
     CatalogResponse,
+    MapConfig,
     YearWindow,
 )
 
@@ -26,7 +27,12 @@ def _to_notice(notice: Notice | None) -> CatalogNotice | None:
     return CatalogNotice(title=notice.title, body=notice.body, url=notice.url)
 
 
-def serialize_catalog(catalog: Catalog) -> CatalogResponse:
+def serialize_catalog(
+    catalog: Catalog,
+    *,
+    map_style_url_light: str = "",
+    map_style_url_dark: str = "",
+) -> CatalogResponse:
     makes_out: list[CatalogMakeOut] = []
     for make in catalog.makes:
         # CAT-002: commercial models grouped after passenger models; CAT-006: retired omitted.
@@ -63,17 +69,35 @@ def serialize_catalog(catalog: Catalog) -> CatalogResponse:
                 models=models_out,
             )
         )
+    light = map_style_url_light.strip() or None
+    dark = map_style_url_dark.strip() or None
+    map_cfg = MapConfig(style_light=light, style_dark=dark) if (light or dark) else None
     return CatalogResponse(
         model_year_window=YearWindow(first=catalog.year_first, last=catalog.year_last),
         makes=makes_out,
+        map=map_cfg,
     )
 
 
 def build_catalog_router(
-    *, catalog: Catalog, clock: Clock, ttl_seconds: int, started_at: datetime
+    *,
+    catalog: Catalog,
+    clock: Clock,
+    ttl_seconds: int,
+    started_at: datetime,
+    map_style_url_light: str = "",
+    map_style_url_dark: str = "",
 ) -> APIRouter:
     router = APIRouter()
-    payload_bytes = serialize_catalog(catalog).model_dump_json(by_alias=True).encode("utf-8")
+    payload_bytes = (
+        serialize_catalog(
+            catalog,
+            map_style_url_light=map_style_url_light,
+            map_style_url_dark=map_style_url_dark,
+        )
+        .model_dump_json(by_alias=True)
+        .encode("utf-8")
+    )
 
     @router.get("/api/v1/catalog")
     async def get_catalog(request: Request) -> Response:

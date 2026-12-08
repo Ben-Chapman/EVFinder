@@ -9,7 +9,7 @@
 	const n = $derived(results.filtered.length);
 </script>
 
-<Sheet bind:open title="Filters" kicker="{results.activeFilterCount} active" width="min(420px, 100vw)">
+<Sheet bind:open title="Filters" kicker="{results.activeFilterCount} active" width="min(420px, 100vw)" scrollbarGutter>
 	<div class="px-4 py-4 md:px-5"><FacetPanel /></div>
 	{#snippet footer()}
 		<div class="flex gap-2">

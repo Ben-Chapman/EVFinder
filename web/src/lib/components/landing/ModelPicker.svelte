@@ -120,7 +120,7 @@
 
 	{#if layout === 'two-pane'}
 		<div class="grid min-h-0 flex-1 grid-cols-[180px_1fr]">
-			<ul class="min-h-0 overflow-y-auto border-r border-line py-2" aria-label="Makes">
+			<ul class="min-h-0 overflow-y-auto border-r border-line py-2 [scrollbar-gutter:stable]" aria-label="Makes">
 				{#each makes as make (make)}
 					{@const n = selectable.filter((m) => m.make === make).length}
 					{@const picked = selected.filter((k) => catalog.get(k)?.make === make).length}
@@ -139,7 +139,7 @@
 					</li>
 				{/each}
 			</ul>
-			<div class="min-h-0 overflow-y-auto px-3 py-2">
+			<div class="min-h-0 overflow-y-auto px-3 py-2 [scrollbar-gutter:stable]">
 				{#if query}<p class="label-micro px-2 pt-1 pb-2">{results.length} matches</p>{/if}
 				<ul class="grid grid-cols-1 gap-0.5">
 					{#each paneModels as m (m.key)}{@render row(m)}{/each}

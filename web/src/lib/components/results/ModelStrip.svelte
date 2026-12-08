@@ -49,7 +49,7 @@
 	{#if results.loading}
 		<p class="sr-only" role="status" aria-live="polite">Fetching Vehicle Inventory...</p>
 	{/if}
-	<div class="scrollbar-none mx-auto flex max-w-[1920px] snap-x gap-2 overflow-x-auto px-3 py-2.5 md:px-6 xl:px-8">
+	<div class="scrollbar-none mx-auto flex max-w-[1920px] snap-x gap-2 overflow-x-auto px-3 py-2.5 md:px-6 lg:px-3 xl:px-4">
 		{#each results.query.models as key (key)}
 			{@const m = catalog.get(key)}
 			{@const load = results.loads[key]}
@@ -113,7 +113,7 @@
 							aria-label="{only ? 'Show all models' : `Show only ${m.make} ${plainName(m.model)}`}"
 							onclick={() => (results.focusModel = only ? null : key)}
 						></button>
-						<span class="label-micro pointer-events-none absolute top-1.5 right-2 tracking-normal normal-case {only ? 'text-volt-ink' : 'opacity-0'}" aria-hidden="true">Only</span>
+						<span class="label-micro pointer-events-none absolute top-1.5 right-2 tracking-normal {only ? 'text-volt-ink' : 'opacity-0'}" aria-hidden="true">ONLY</span>
 					{/if}
 				</div>
 			{/if}

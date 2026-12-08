@@ -25,6 +25,7 @@ describe('web architecture boundaries (CAT-004, TST-001)', () => {
 			expect(text, file).not.toContain('PrototypeBar');
 			expect(text, file).not.toContain('/data/${');
 			expect(text, file).not.toContain('simulateUpstreamDelay');
+			expect(text, file).not.toContain('cartocdn.com');
 			expect(text, file).not.toMatch(/\b(ARCHITECTURE|REQUIREMENTS)\.md\b/);
 			expect(text, file).not.toMatch(/docs\/(rewrite|private)/);
 		}

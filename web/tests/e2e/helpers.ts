@@ -6,9 +6,26 @@ const LOCAL_VEHICLE_WEBP = readFileSync(
 	resolve(import.meta.dirname, '../../static/img/models/2023-ioniq5-2-480.webp')
 );
 
+const OFFLINE_MAP_STYLE = JSON.stringify({
+	version: 8,
+	name: 'offline-test-style',
+	sources: {
+		carto: {
+			type: 'vector',
+			tiles: [
+				'https://tiles.basemaps.cartocdn.com/v/test/{z}/{x}/{y}.mvt',
+				'https://a.basemaps.cartocdn.com/v/test/{z}/{x}/{y}.mvt'
+			],
+			minzoom: 0,
+			maxzoom: 14
+		}
+	},
+	layers: [{ id: 'bg', type: 'background', paint: { 'background-color': '#f4f6f8' } }]
+});
+
 /**
- * Intercepts external manufacturer CDN images and analytics so Playwright runs 100% offline
- * and produces deterministic screenshots across runs (TST-005, TST-006, NFR-004).
+ * Intercepts external manufacturer CDN images, configured basemap hosts, and analytics so Playwright
+ * runs 100% offline while still exercising real browser CSP enforcement (TST-005, TST-006, NFR-004).
  */
 export async function installOfflineRoutes(page: Page): Promise<string[]> {
 	const externalHosts: string[] = [];
@@ -28,6 +45,23 @@ export async function installOfflineRoutes(page: Page): Promise<string[]> {
 				contentType: 'image/webp',
 				body: LOCAL_VEHICLE_WEBP
 			});
+			return;
+		}
+		if (host === 'basemaps.cartocdn.com' || host.endsWith('.basemaps.cartocdn.com')) {
+			if (url.endsWith('.json')) {
+				await route.fulfill({
+					status: 200,
+					contentType: 'application/json',
+					headers: { 'access-control-allow-origin': '*' },
+					body: OFFLINE_MAP_STYLE
+				});
+			} else {
+				await route.fulfill({
+					status: 204,
+					headers: { 'access-control-allow-origin': '*' },
+					body: ''
+				});
+			}
 			return;
 		}
 		// Any other unexpected third-party request fails immediately (NFR-004).

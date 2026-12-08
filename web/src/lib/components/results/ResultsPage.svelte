@@ -209,7 +209,7 @@
 	{#if bare || !(view === 'map' && !desktop.current)}<ModelStrip />{/if}
 	<Notices />
 	{#if bare}
-		<main id="main" class="mx-auto w-full max-w-[1920px] px-3 pb-28 md:px-6 xl:px-8">
+		<main id="main" class="mx-auto w-full max-w-[1920px] px-3 pb-28 md:px-6 lg:px-3 xl:px-4">
 			{#if results.allDisabled && primaryNotice}
 				<!-- MSG-002 / CAT-005 informational card: plain text + sanitized link, zero raw HTML. -->
 				<section class="mx-auto mt-4 flex max-w-[600px] flex-col items-center rounded-[12px] bg-surface px-5 pt-8 pb-6 text-center shadow-[inset_0_0_0_1px_var(--line)] md:mt-8 md:px-10 md:pt-10 md:pb-8" role="status">
@@ -275,9 +275,9 @@
 				{/await}
 			</main>
 		{:else}
-			<div class="mx-auto flex w-full max-w-[1920px] items-start gap-6 px-3 pb-28 md:px-6 xl:px-8">
+			<div class="mx-auto flex w-full max-w-[1920px] items-start gap-6 px-3 pb-28 md:px-6 lg:px-3 xl:px-4">
 				{#if showRail}
-					<aside class="sticky top-[108px] hidden max-h-[calc(100dvh-120px)] w-[264px] shrink-0 overflow-y-auto overscroll-contain pt-1 pb-8 lg:block" aria-label="Filters">
+					<aside class="sticky top-[108px] hidden max-h-[calc(100dvh-120px)] w-[280px] shrink-0 overflow-y-auto overscroll-contain pt-1 pr-3 pb-8 [scrollbar-gutter:stable] lg:block xl:pr-4" aria-label="Filters">
 						<FacetPanel />
 					</aside>
 				{/if}

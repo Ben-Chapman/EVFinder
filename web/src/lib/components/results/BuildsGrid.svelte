@@ -87,7 +87,10 @@
 						<button type="button" class="block text-left" onclick={() => (single ? (results.selected = v) : (expanded[g.key] = !open))} aria-expanded={single ? undefined : open}>
 							<span class="relative block">
 								<VehicleMedia vehicle={v} />
-								<span class="tag-year num">{v.modelYear}</span>
+								<span class="tag-pill tag-year num">{v.modelYear}</span>
+								{#if !single}
+									<span class="tag-pill tag-count num" role="img" aria-label="{g.vehicles.length} identical builds">×{g.vehicles.length}</span>
+								{/if}
 							</span>
 							<span class="block px-3.5 pt-3">
 								<span class="label-micro block">{v.make}</span>
@@ -144,7 +147,7 @@
 						<button type="button" class="block text-left" onclick={() => (results.selected = v)}>
 							<span class="relative block">
 								<VehicleMedia vehicle={v} />
-								<span class="tag-year num">{v.modelYear}</span>
+								<span class="tag-pill tag-year num">{v.modelYear}</span>
 								<span class="ribbon num">
 									<span class="truncate">{v.dealer.name}</span>
 									<span>{miles(v.distanceMiles)}</span>
@@ -187,10 +190,9 @@
 			inset 0 0 0 1px var(--line-strong),
 			var(--shadow-lg);
 	}
-	.tag-year {
+	.tag-pill {
 		position: absolute;
 		top: 10px;
-		left: 10px;
 		padding: 3px 8px;
 		border-radius: 99px;
 		background: color-mix(in oklab, var(--surface) 88%, transparent);
@@ -199,6 +201,12 @@
 		font-size: 0.75rem;
 		font-weight: 700;
 		box-shadow: inset 0 0 0 1px var(--line);
+	}
+	.tag-year {
+		left: 10px;
+	}
+	.tag-count {
+		right: 10px;
 	}
 	.ribbon {
 		position: absolute;

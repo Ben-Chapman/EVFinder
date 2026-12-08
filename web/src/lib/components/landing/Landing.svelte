@@ -22,7 +22,7 @@
 </script>
 
 <div class="flex min-h-dvh flex-col">
-	<header class="relative z-10 flex h-14 shrink-0 items-center justify-between px-3 md:h-16 md:px-6">
+	<header class="relative z-10 flex h-14 shrink-0 items-center justify-between px-3 md:h-16 md:px-6 lg:px-3">
 		<a href="/" class="flex h-11 items-center rounded-md px-1" aria-label="The EVFinder home">
 			<Logo />
 		</a>
@@ -31,7 +31,7 @@
 
 	<main id="main" class="flex flex-1 flex-col">
 		<HeroShowcase {models}>
-			<div class="relative mx-auto -mt-10 w-full max-w-[1240px] px-3 pb-4 md:mt-0 md:px-6 md:pb-7">
+			<div class="relative mx-auto -mt-10 w-full max-w-[1240px] px-3 pb-4 md:mt-0 md:px-6 md:pb-7 lg:px-3">
 				<SearchConsole bind:models bind:zip bind:radius onsubmit={() => goto(resultsHref({ models, zip, radius, view: readStoredView() }))} />
 			</div>
 		</HeroShowcase>

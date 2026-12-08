@@ -11,6 +11,7 @@ import {
 	priceDelta
 } from '#lib/state/results.svelte.ts';
 import {
+	FacetCollapseState,
 	ShortlistState,
 	copyText,
 	readStoredGroup,
@@ -653,5 +654,53 @@ describe('ShortlistState & localStorage privacy (VIEW-006, NFR-004)', () => {
 		await copyText('KM8KRDDF0SU000010', 'VIN copied');
 		expect(writeText).toHaveBeenCalledWith('KM8KRDDF0SU000010');
 		expect(toasts.items.some((t) => t.text === 'VIN copied')).toBe(true);
+	});
+
+	it('persists collapsed facet section IDs strictly in sessionStorage (evf.facets.collapsed.v1)', () => {
+		const c = new FacetCollapseState();
+		expect(c.ids).toEqual([]);
+		expect(c.isCollapsed('color')).toBe(false);
+
+		c.toggle('color');
+		c.toggle('price');
+		expect(c.isCollapsed('color')).toBe(true);
+		expect(c.isCollapsed('price')).toBe(true);
+		expect(sessionStorage.getItem('evf.facets.collapsed.v1')).toBe('["color","price"]');
+		expect(localStorage.getItem('evf.facets.collapsed.v1')).toBeNull();
+
+		// Reloading in the same tab session preserves collapsed sections.
+		const reloaded = new FacetCollapseState();
+		expect(reloaded.ids).toEqual(['color', 'price']);
+		expect(reloaded.isCollapsed('color')).toBe(true);
+
+		// Toggling off removes it; resetting clears sessionStorage.
+		reloaded.toggle('color');
+		expect(reloaded.ids).toEqual(['price']);
+		reloaded.reset();
+		expect(reloaded.ids).toEqual([]);
+		expect(sessionStorage.getItem('evf.facets.collapsed.v1')).toBeNull();
+
+		// Corrupt JSON fails open to all-expanded.
+		sessionStorage.setItem('evf.facets.collapsed.v1', '{bad-json');
+		reloaded.reload();
+		expect(reloaded.ids).toEqual([]);
+	});
+
+	it('maps server-configured map styles into CatalogState without hardcoding URLs', () => {
+		const cat = new CatalogState();
+		expect(cat.mapStyles).toEqual({ light: null, dark: null });
+
+		const mapped = mapCatalogResponse({
+			...CATALOG_RESPONSE,
+			map: {
+				styleLight: 'https://tiles.example.org/light.json',
+				styleDark: 'https://tiles.example.org/dark.json'
+			}
+		});
+		cat.setCatalog(mapped);
+		expect(cat.mapStyles).toEqual({
+			light: 'https://tiles.example.org/light.json',
+			dark: 'https://tiles.example.org/dark.json'
+		});
 	});
 });

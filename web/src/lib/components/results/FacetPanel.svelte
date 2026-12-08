@@ -2,17 +2,21 @@
 	import { Slider } from 'bits-ui';
 	import type { Snippet } from 'svelte';
 	import Check from '@lucide/svelte/icons/check';
+	import ChevronDown from '@lucide/svelte/icons/chevron-down';
 	import TriangleAlert from '@lucide/svelte/icons/triangle-alert';
 	import type { AvailabilityStatus, UiVehicle } from '#lib/api/types.ts';
-	import { count, miles, money } from '#lib/format/format.ts';
+	import { count, formatPriceRange, miles, money } from '#lib/format/format.ts';
 	import { catalog } from '#lib/state/catalog.svelte.ts';
 	import { FAMILY_ORDER, FAMILY_SWATCH, STATUS_LABEL, dealerKey, useResults, type FacetKey } from '#lib/state/results.svelte.ts';
+	import { collapsedFacets, type FacetSectionId } from '#lib/state/ui.svelte.ts';
 	import { plainName } from '#lib/url/codec.ts';
 	import PaintChip from '../ui/PaintChip.svelte';
 	import StatusIcon from '../ui/StatusIcon.svelte';
 
-	// Full facet set (FLT-001..005): OR within a facet, AND across facets, live per-option counts.
+	// Full facet set (FLT-001..005, FLT-007): OR within a facet, AND across facets, live per-option counts,
+	// and collapsible sections persisted in sessionStorage (`evf.facets.collapsed.v1`).
 	const results = useResults();
+	const panelId = $props.id();
 	const counts = $derived(results.facetCounts);
 	const n = (facet: FacetKey, key: string) => counts[facet].get(key) ?? 0;
 
@@ -52,6 +56,7 @@
 		return [...map.entries()].sort((a, b) => (a[1].distanceMiles ?? 0) - (b[1].distanceMiles ?? 0));
 	});
 	const bounds = $derived(results.priceBounds);
+	const priceSummary = $derived(formatPriceRange(results.filters.minPrice, results.filters.maxPrice));
 	let showAllDealers = $state(false);
 </script>
 
@@ -73,15 +78,38 @@
 	</button>
 {/snippet}
 
-{#snippet group(title: string, active: number)}
-	<div class="mb-2 flex items-baseline justify-between">
-		<h3 class="display text-[0.9375rem] font-semibold tracking-[0.06em] uppercase">{title}</h3>
-		{#if active}<span class="label-micro text-volt-ink">{active} on</span>{/if}
-	</div>
-	<div class="rule-ticks mb-2.5" aria-hidden="true"></div>
+{#snippet facetSection(id: FacetSectionId, title: string, badge: string | null, body: Snippet)}
+	{@const collapsed = collapsedFacets.isCollapsed(id)}
+	{@const bodyId = `facet-${panelId}-${id}`}
+	<section>
+		<h3 class="m-0">
+			<button
+				type="button"
+				class="group flex min-h-11 w-full items-center gap-1.5 rounded-md py-1 text-left md:min-h-8"
+				aria-expanded={!collapsed}
+				aria-controls={bodyId}
+				onclick={() => collapsedFacets.toggle(id)}
+			>
+				<ChevronDown
+					size={15}
+					strokeWidth={2.25}
+					class="shrink-0 text-ink-3 transition-transform duration-150 group-hover:text-ink {collapsed ? '-rotate-90' : ''}"
+					aria-hidden="true"
+				/>
+				<span class="display text-[0.9375rem] font-semibold tracking-[0.06em] uppercase">{title}</span>
+				{#if badge}<span class="label-micro num ml-auto shrink-0 text-volt-ink">{badge}</span>{/if}
+			</button>
+		</h3>
+		<div class="rule-ticks {collapsed ? 'mb-0' : 'mb-2.5'}" aria-hidden="true"></div>
+		<div id={bodyId} hidden={collapsed}>
+			{#if !collapsed}
+				{@render body()}
+			{/if}
+		</div>
+	</section>
 {/snippet}
 
-<div class="@container grid grid-cols-1 gap-6 text-[0.8125rem]">
+<div class="@container grid grid-cols-1 gap-5 text-[0.8125rem]">
 	{#if results.interiorGuard}
 		<div class="flex gap-2.5 rounded-[8px] bg-warn-bg p-3 text-ink shadow-[inset_3px_0_0_var(--warn)]" role="status">
 			<TriangleAlert size={16} class="mt-0.5 shrink-0 text-warn" />
@@ -99,8 +127,7 @@
 		</div>
 	{/if}
 
-	<section>
-		{@render group('Model year', results.filters.years.length)}
+	{#snippet yearsBody()}
 		<div class="grid grid-cols-3 gap-1.5">
 			{#each years as y (y)}
 				{@const c = n('years', String(y))}
@@ -110,17 +137,24 @@
 				</button>
 			{/each}
 		</div>
-	</section>
+	{/snippet}
+	{@render facetSection('years', 'Model year', results.filters.years.length ? `${results.filters.years.length} on` : null, yearsBody)}
 
 	{#if bounds && bounds.max > bounds.min}
-		<section>
-			{@render group('Price', results.filters.maxPrice != null ? 1 : 0)}
+		{#snippet priceBody()}
 			<div class="flex items-baseline justify-between">
 				<p class="text-ink-2">
-					{#if results.filters.maxPrice != null}Up to <b class="num text-ink">{money(results.filters.maxPrice)}</b>{:else}Any price{/if}
+					{#if priceSummary}<b class="num text-ink">{priceSummary}</b>{:else}Any price{/if}
 				</p>
-				{#if results.filters.maxPrice != null}
-					<button type="button" class="h-9 px-1 font-semibold text-volt-ink" onclick={() => (results.filters.maxPrice = null)}>Reset</button>
+				{#if priceSummary}
+					<button
+						type="button"
+						class="h-9 px-1 font-semibold text-volt-ink"
+						onclick={() => {
+							results.filters.minPrice = null;
+							results.filters.maxPrice = null;
+						}}>Reset</button
+					>
 				{/if}
 			</div>
 			<Slider.Root
@@ -144,11 +178,11 @@
 			</Slider.Root>
 			<p class="num flex justify-between text-[0.6875rem] text-ink-3"><span>{money(bounds.min)}</span><span>{money(bounds.max)}</span></p>
 			<p class="mt-1 text-[0.6875rem] text-ink-3">Dealer price where listed, otherwise MSRP.</p>
-		</section>
+		{/snippet}
+		{@render facetSection('price', 'Price', priceSummary, priceBody)}
 	{/if}
 
-	<section>
-		{@render group('Exterior color', results.filters.families.length)}
+	{#snippet colorBody()}
 		<div class="grid grid-cols-2 gap-1.5 @[320px]:grid-cols-3">
 			{#each FAMILY_ORDER as fam (fam)}
 				{@const c = n('families', fam)}
@@ -166,11 +200,11 @@
 				</button>
 			{/each}
 		</div>
-	</section>
+	{/snippet}
+	{@render facetSection('color', 'Exterior color', results.filters.families.length ? `${results.filters.families.length} on` : null, colorBody)}
 
 	{#if interiors.length}
-		<section>
-			{@render group('Interior color', results.filters.interiors.length)}
+		{#snippet interiorBody()}
 			{#each interiors as g (g.key)}
 				{@const m = catalog.get(g.key)}
 				<p class="mt-2 mb-1 font-semibold text-ink-2"><span class="text-ink-3">{m?.make ?? ''}</span> {plainName(m?.model ?? g.key)}</p>
@@ -179,35 +213,35 @@
 					{@render option('interiors', o.id, o.label, chip)}
 				{/each}
 			{/each}
-		</section>
+		{/snippet}
+		{@render facetSection('interior', 'Interior color', results.filters.interiors.length ? `${results.filters.interiors.length} on` : null, interiorBody)}
 	{/if}
 
-	<section>
-		{@render group('Drivetrain', results.filters.drivetrains.length)}
+	{#snippet driveBody()}
 		{#each DRIVES as [id, label] (id)}
 			{#if n('drivetrains', id) > 0 || results.filters.drivetrains.includes(id)}{@render option('drivetrains', id, label)}{/if}
 		{/each}
-	</section>
+	{/snippet}
+	{@render facetSection('drivetrain', 'Drivetrain', results.filters.drivetrains.length ? `${results.filters.drivetrains.length} on` : null, driveBody)}
 
-	<section>
-		{@render group('Availability', results.filters.availability.length)}
+	{#snippet availabilityBody()}
 		{#each STATUSES as s (s)}
 			{#snippet dot()}<StatusIcon status={s} size={13} />{/snippet}
 			{@render option('availability', s, STATUS_LABEL[s], dot)}
 		{/each}
-	</section>
+	{/snippet}
+	{@render facetSection('availability', 'Availability', results.filters.availability.length ? `${results.filters.availability.length} on` : null, availabilityBody)}
 
-	<section>
-		{@render group('Trim', results.filters.trims.length)}
+	{#snippet trimBody()}
 		{#each trims as g (g.key)}
 			{@const m = catalog.get(g.key)}
 			<p class="mt-2 mb-1 font-semibold text-ink-2"><span class="text-ink-3">{m?.make ?? ''}</span> {plainName(m?.model ?? g.key)}</p>
 			{#each g.options as o (o.id)}{@render option('trims', o.id, o.label)}{/each}
 		{/each}
-	</section>
+	{/snippet}
+	{@render facetSection('trim', 'Trim', results.filters.trims.length ? `${results.filters.trims.length} on` : null, trimBody)}
 
-	<section>
-		{@render group('Dealer', results.filters.dealers.length)}
+	{#snippet dealerBody()}
 		{#each showAllDealers ? dealers : dealers.slice(0, 8) as [key, v] (key)}
 			{@render option('dealers', key, v.dealer.name, undefined, `${v.make} · ${miles(v.distanceMiles)}`)}
 		{/each}
@@ -216,7 +250,8 @@
 				{showAllDealers ? 'Show fewer' : `Show all ${dealers.length} dealers`}
 			</button>
 		{/if}
-	</section>
+	{/snippet}
+	{@render facetSection('dealer', 'Dealer', results.filters.dealers.length ? `${results.filters.dealers.length} on` : null, dealerBody)}
 </div>
 
 <style>

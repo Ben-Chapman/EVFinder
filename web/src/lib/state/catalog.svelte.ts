@@ -5,12 +5,14 @@ import type {
 	CatalogLookup,
 	CatalogModel,
 	CatalogPhoto,
+	MapStyleUrls,
 	YearWindow
 } from '../api/types.ts';
 import { plainName } from '../url/codec.ts';
 
 const EMPTY_CATALOG: CatalogLookup = {
 	modelYearWindow: { first: 2025, last: 2027 },
+	mapStyles: { light: null, dark: null },
 	makes: [],
 	models: [],
 	selectableModels: [],
@@ -62,6 +64,9 @@ export class CatalogState implements CatalogLookup {
 
 	get modelYearWindow(): YearWindow {
 		return this.#data.modelYearWindow;
+	}
+	get mapStyles(): MapStyleUrls {
+		return this.#data.mapStyles;
 	}
 	get makes() {
 		return this.#data.makes;

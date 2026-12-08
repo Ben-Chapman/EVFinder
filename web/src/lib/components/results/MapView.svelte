@@ -15,12 +15,13 @@
 
 	// Dealer map: MapLibre is loaded only here. Pins are clustered in screen space so auto-mall
 	// neighbours merge into one multi-brand pin; clicking a pin focuses those dealers' vehicles.
+	// Basemap style URLs come from server config via /api/v1/catalog (NFR-007, VIEW-004).
 	const results = useResults();
 
-	const STYLE = {
-		light: 'https://basemaps.cartocdn.com/gl/positron-gl-style/style.json',
-		dark: 'https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json'
-	};
+	function styleUrlFor(mode: 'light' | 'dark'): string | null {
+		const { light, dark } = catalog.mapStyles;
+		return mode === 'dark' ? (dark ?? light) : (light ?? dark);
+	}
 
 	type DealerEntry = (typeof results.mapDealers)[number];
 	interface Cluster {
@@ -213,6 +214,11 @@
 		addEventListener('resize', onResize);
 		(async () => {
 			try {
+				const initialStyle = styleUrlFor(theme.current);
+				if (!initialStyle) {
+					failed = true;
+					return;
+				}
 				// The worker ships as its own module; point MapLibre at Vite's served/emitted copy.
 				const [mod, worker] = await Promise.all([
 					import('maplibre-gl'),
@@ -225,7 +231,7 @@
 				MarkerCtor = ml.Marker;
 				map = new ml.Map({
 					container,
-					style: STYLE[theme.current],
+					style: initialStyle,
 					center: [center.lon, center.lat],
 					zoom: 9.4,
 					attributionControl: { compact: true },
@@ -264,13 +270,14 @@
 		};
 	});
 
-	// Theme → basemap (light Positron / dark Dark Matter); the ring is re-added on style.load.
+	// Theme → configured basemap style; the radius ring is re-added on style.load.
 	let lastTheme = theme.current;
 	$effect(() => {
 		const t = theme.current;
 		if (!map || t === lastTheme) return;
 		lastTheme = t;
-		map.setStyle(STYLE[t]);
+		const nextStyle = styleUrlFor(t);
+		if (nextStyle) map.setStyle(nextStyle);
 	});
 
 	// Data / focus / hover → pins.

@@ -55,6 +55,7 @@ export interface CatalogPhoto {
 
 export interface CatalogResponse {
 	makes: CatalogMakeOut[];
+	map?: MapConfig | null;
 	modelYearWindow: YearWindow;
 }
 
@@ -167,6 +168,11 @@ export interface Listing {
 	trim: string | null;
 	upstreamDaysOnLot: number | null;
 	vin: string;
+}
+
+export interface MapConfig {
+	styleDark?: string | null;
+	styleLight?: string | null;
 }
 
 export interface Media {

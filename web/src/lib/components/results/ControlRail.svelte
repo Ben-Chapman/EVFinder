@@ -70,7 +70,7 @@
 </script>
 
 <div class="sticky top-[52px] z-30 border-b border-line bg-bg/92 backdrop-blur-md" data-rail>
-	<div class="mx-auto flex max-w-[1920px] flex-col gap-2 px-3 py-2 md:px-6 lg:flex-row-reverse lg:items-center lg:gap-4 xl:px-8">
+	<div class="mx-auto flex max-w-[1920px] flex-col gap-2 px-3 py-2 md:px-6 lg:flex-row-reverse lg:items-center lg:gap-4 lg:px-3 xl:px-4">
 		<div class="seg grid grid-cols-4 lg:w-[400px] lg:shrink-0" role="tablist" aria-label="Results view">
 			{#each VIEWS as v (v.id)}
 				<button
