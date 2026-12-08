@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { untrack } from 'svelte';
+	import { tick, untrack } from 'svelte';
 	import { goto, pushState, replaceState } from '$app/navigation';
 	import { page } from '$app/state';
 	import ExternalLink from '@lucide/svelte/icons/external-link';
@@ -8,7 +8,16 @@
 	import type { UiVehicle } from '#lib/api/types.ts';
 	import { catalog } from '#lib/state/catalog.svelte.ts';
 	import { ResultsState, provideResults } from '#lib/state/results.svelte.ts';
-	import { SHORTLIST_MAX, compactTable, desktop, readStoredGroup, readStoredView, shortlist, wide } from '#lib/state/ui.svelte.ts';
+	import {
+		SHORTLIST_MAX,
+		compactTable,
+		desktop,
+		filtersPanel,
+		readStoredGroup,
+		readStoredView,
+		shortlist,
+		wide
+	} from '#lib/state/ui.svelte.ts';
 	import { parseSearch, searchDescription, searchTitle } from '#lib/url/codec.ts';
 	import { isVin } from '#lib/vin/wmi.ts';
 	import BuildsGrid from './BuildsGrid.svelte';
@@ -26,8 +35,12 @@
 	import VinDrawer from './VinDrawer.svelte';
 
 	const results = provideResults(new ResultsState());
-	let filtersOpen = $state(false);
-	let railOpen = $state(true);
+	const FILTERS_SIDEBAR_ID = 'filters-sidebar';
+	const FILTERS_SHEET_ID = 'filters-sheet';
+	// Local non-persisted sheet state for phones (< 768px) and Map view overlay.
+	let localFiltersOpen = $state(false);
+	let sidebarEl = $state<HTMLElement>();
+	let filtersToggleEl = $state<HTMLButtonElement>();
 	let showErrorDetail = $state(false);
 
 	// Deep links: `vin` opens that vehicle's sticker (DET-001), `pins` restores a shared Comparator
@@ -168,7 +181,39 @@
 	const bare = $derived(
 		results.noInventory || results.allFailed || results.allNonReadyFailed || results.allDisabled
 	);
-	const showRail = $derived(wide.current && railOpen && view !== 'map');
+	const useInlineSidebar = $derived(wide.current && view !== 'map');
+	const useSessionSheet = $derived(desktop.current && !wide.current && view !== 'map');
+	const showRail = $derived(useInlineSidebar && filtersPanel.open);
+	const sheetOpen = $derived(useSessionSheet ? filtersPanel.open : localFiltersOpen);
+	const filtersExpanded = $derived(useInlineSidebar ? showRail : sheetOpen);
+	const filtersControlsId = $derived(
+		useInlineSidebar ? FILTERS_SIDEBAR_ID : sheetOpen ? FILTERS_SHEET_ID : undefined
+	);
+
+	async function toggleFilters() {
+		if (useInlineSidebar) {
+			const next = !filtersPanel.open;
+			filtersPanel.set(next);
+			if (next) {
+				await tick();
+				sidebarEl?.focus({ preventScroll: true });
+			}
+			return;
+		}
+		if (useSessionSheet) {
+			filtersPanel.toggle();
+			return;
+		}
+		localFiltersOpen = !localFiltersOpen;
+	}
+
+	function onSidebarKeydown(e: KeyboardEvent) {
+		if (e.key === 'Escape') {
+			e.stopPropagation();
+			filtersPanel.set(false);
+			filtersToggleEl?.focus({ preventScroll: true });
+		}
+	}
 
 	const primaryError = $derived.by(() => {
 		for (const k of results.query.models) {
@@ -258,11 +303,10 @@
 		</main>
 	{:else}
 		<ControlRail
-			onfilters={() => {
-				if (wide.current && view !== 'map') railOpen = !railOpen;
-				else filtersOpen = true;
-			}}
-			railOpen={showRail}
+			onfilters={toggleFilters}
+			filtersOpen={filtersExpanded}
+			controlsId={filtersControlsId}
+			bind:toggleEl={filtersToggleEl}
 		/>
 
 		{#if view === 'map'}
@@ -276,11 +320,20 @@
 			</main>
 		{:else}
 			<div class="results-shell mx-auto flex w-full max-w-[1920px] items-start gap-6 px-3 pb-28 md:px-6 lg:px-3 xl:px-4">
-				{#if showRail}
-					<aside class="sticky top-[108px] hidden max-h-[calc(100dvh-120px)] w-[280px] shrink-0 overflow-y-auto overscroll-contain pt-1 pr-3 pb-8 [scrollbar-gutter:stable] lg:block xl:pr-4" aria-label="Filters">
-						<FacetPanel />
-					</aside>
-				{/if}
+				<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
+				<aside
+					id={FILTERS_SIDEBAR_ID}
+					bind:this={sidebarEl}
+					tabindex="-1"
+					hidden={!showRail}
+					onkeydown={onSidebarKeydown}
+					class={showRail
+						? 'sticky top-[108px] max-h-[calc(100dvh-120px)] w-[280px] shrink-0 overflow-y-auto overscroll-contain pt-1 pr-3 pb-8 outline-none [scrollbar-gutter:stable] xl:pr-4'
+						: 'hidden'}
+					aria-label="Filters"
+				>
+					{#if showRail}<FacetPanel />{/if}
+				</aside>
 				<main id="main" class="min-w-0 flex-1" aria-busy={results.loading}>
 					{#if view === 'table'}
 						{#if wide.current || compactTable.current}<CompareTable />{:else}<CompareList />{/if}
@@ -294,7 +347,16 @@
 		{/if}
 	{/if}
 
-	<FilterSheet bind:open={filtersOpen} />
+	<FilterSheet
+		contentId={FILTERS_SHEET_ID}
+		bind:open={
+			() => sheetOpen,
+			(v) => {
+				if (useSessionSheet) filtersPanel.set(v);
+				else localFiltersOpen = v;
+			}
+		}
+	/>
 	<VinDrawer
 		vin={results.selected?.vin ?? lookupVin}
 		vehicle={results.selected}

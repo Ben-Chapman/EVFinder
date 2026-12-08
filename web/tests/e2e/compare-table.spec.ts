@@ -2,26 +2,48 @@ import { expect, test } from '@playwright/test';
 import { assertZeroHorizontalOverflow, installOfflineRoutes } from './helpers.ts';
 
 /**
- * Q35 CompareTable desktop verification:
- * - Column headings at 14px (0.875rem) Barlow Semi Condensed stay strictly single-line (height == line-height)
- *   with zero horizontal clipping across 1024, 1280, and 1440 px desktop widths even when sorting any column.
- * - Table scrollWidth and clientWidth stay pixel-identical to the pre-Q35 measurements at each width.
- * - Interior colour matches exterior chip size (14px), font size (13px), weight, and ink, prefixed by EXT/INT
- *   .label-micro labels aligned in a CSS grid so exterior & interior chips share identical left coordinates.
- * - VIN renders as a second line inside the Vehicle cell (no extra column) in selectable site sans at body size.
- * - Drivetrain, MSRP, PriceDelta badges, and all other body data match >= 13px table body size.
- * - Price header and cells (including MSRP + delta sub-line) are left-aligned.
+ * Q36 CompareTable & default-closed Filters verification:
+ * - Item 1: VIN is restored as its own far-right column (13px site sans, nowrap, selectable, never inside Vehicle).
+ *   Drivetrain column is narrowed to content ("Drive" heading with full "Drivetrain" aria-label/title, <= 60px).
+ *   All 7 column headings stay strictly single-line at 14px Barlow Semi Condensed across all sort states, with
+ *   zero cell wrap, full VIN visible, and zero horizontal page overflow at 1024, 1280, and 1440 px.
+ *   When the container cannot fit all columns natively (e.g. Filters sidebar open at 1024 or 1280 px), the table
+ *   scrolls cleanly inside `.wrap` with sticky Star + Vehicle columns.
+ * - Item 2: At >= 768 px (desktop + tablet), Filters starts closed on a fresh session so results take full width;
+ *   toggle in ControlRail is >= 44 px tall, exposes active filter count ("Filters · N"), aria-expanded,
+ *   aria-controls, focus management (moves to sidebar on open, Escape closes and returns focus to toggle),
+ *   and persists open/closed strictly in sessionStorage (evf.filters.open.v1), never localStorage.
  */
 
 const DESKTOP_WIDTH_BASELINES = [
-	{ width: 1024, height: 800, chromiumWidth: 679, webkitWidth: 694 },
-	{ width: 1280, height: 800, chromiumWidth: 927, webkitWidth: 942 },
-	{ width: 1440, height: 900, chromiumWidth: 1087, webkitWidth: 1102 }
+	{
+		width: 1024,
+		height: 800,
+		closedChromium: 983,
+		closedWebkit: 998,
+		openScrolls: true
+	},
+	{
+		width: 1280,
+		height: 800,
+		closedChromium: 1231,
+		closedWebkit: 1246,
+		openScrolls: true
+	},
+	{
+		width: 1440,
+		height: 900,
+		closedChromium: 1391,
+		closedWebkit: 1406,
+		openScrolls: false,
+		openChromium: 1087,
+		openWebkit: 1102
+	}
 ] as const;
 
-test.describe('CompareTable desktop typography, alignment, and empirical heading geometry (Q35)', () => {
+test.describe('CompareTable VIN column, narrow Drive, and default-closed Filters (Q36)', () => {
 	for (const vp of DESKTOP_WIDTH_BASELINES) {
-		test(`${vp.width}x${vp.height}: single-line 14px headings (all sort states) and unchanged table scrollWidth/clientWidth`, async ({
+		test(`${vp.width}x${vp.height}: single-line 14px headings (all 7 sort states), full VIN visible, zero overflow (closed & open Filters)`, async ({
 			page,
 			browserName
 		}) => {
@@ -33,57 +55,91 @@ test.describe('CompareTable desktop typography, alignment, and empirical heading
 			await expect(table).toBeVisible();
 			await expect(table.locator('tbody tr').first()).toBeVisible();
 			await page.evaluate(() => document.fonts.ready);
-			await assertZeroHorizontalOverflow(page, `compare-desktop@${vp.width}x${vp.height}`);
+			await assertZeroHorizontalOverflow(page, `compare-desktop-closed@${vp.width}x${vp.height}`);
+
+			// Filters sidebar starts closed on fresh session so results span full width.
+			const filtersToggle = page.locator('[data-filters-toggle]');
+			await expect(filtersToggle).toHaveAttribute('aria-expanded', 'false');
+			await expect(page.locator('#filters-sidebar')).toBeHidden();
 
 			const sortButtons = table.locator('thead th button.th-sort');
 			const count = await sortButtons.count();
 			expect(count).toBe(6);
 
-			// Click through every sortable column so we verify single-line geometry even with the active sort arrow.
+			// Click through every sortable column so we verify single-line geometry across all 7 headings even with active sort arrows.
 			for (let i = 0; i < count; i++) {
 				await sortButtons.nth(i).click();
 				const metrics = await page.evaluate(() => {
 					const wrap = document.querySelector('.wrap') as HTMLElement;
 					const tbl = document.querySelector('table') as HTMLElement;
+					const wrapR = wrap.getBoundingClientRect();
 					const headers = [...tbl.querySelectorAll('thead th')].slice(1).map((th) => {
-						const btn = th.querySelector('button.th-sort') as HTMLElement;
+						const btn = th.querySelector('button.th-sort') as HTMLElement | null;
 						const lbl = th.querySelector('.th-label') as HTMLElement;
 						const cs = getComputedStyle(lbl);
 						const lh = parseFloat(cs.lineHeight);
 						const r = lbl.getBoundingClientRect();
 						const thR = th.getBoundingClientRect();
-						const btnR = btn.getBoundingClientRect();
+						const btnR = btn?.getBoundingClientRect();
 						return {
 							label: lbl.textContent?.trim() ?? '',
+							ariaLabel: btn?.getAttribute('aria-label') ?? null,
+							title: btn?.getAttribute('title') ?? null,
+							width: Math.round(thR.width),
 							fontSize: parseFloat(cs.fontSize),
 							height: r.height,
 							lineHeight: lh,
 							thScrollWidth: th.scrollWidth,
 							thClientWidth: th.clientWidth,
-							btnOverflowRight: btnR.right - thR.right
+							btnOverflowRight: btnR ? btnR.right - thR.right : 0
 						};
 					});
+					const firstRow = tbl.querySelector('tbody tr') as HTMLTableRowElement;
+					const vinEl = firstRow.querySelector('td.col-vin [data-table-vin]') as HTMLElement;
+					const vinR = vinEl.getBoundingClientRect();
+					const vinCs = getComputedStyle(vinEl);
+					const priceSub = firstRow.querySelector('td.col-price .mt-0\\.5') as HTMLElement | null;
 					return {
 						wrapClientWidth: wrap.clientWidth,
+						wrapScrollWidth: wrap.scrollWidth,
 						tableClientWidth: tbl.clientWidth,
 						tableScrollWidth: tbl.scrollWidth,
+						vinFullyVisible: vinR.left >= wrapR.left - 1 && vinR.right <= wrapR.right + 1,
+						vinClipped: vinEl.scrollWidth > vinEl.clientWidth + 1,
+						vinHeightDelta: Math.abs(vinR.height - parseFloat(vinCs.lineHeight)),
+						priceSubHeight: priceSub ? priceSub.getBoundingClientRect().height : 0,
 						headers
 					};
 				});
 
-				// Table width must never grow beyond its container or its pre-Q35 desktop measurement.
+				// With Filters closed (default), all 8 columns including VIN fit natively with zero table scroll.
 				expect(metrics.tableScrollWidth).toBe(metrics.tableClientWidth);
 				expect(metrics.tableClientWidth).toBe(metrics.wrapClientWidth);
+				expect(metrics.wrapScrollWidth).toBe(metrics.wrapClientWidth);
 				if (browserName === 'chromium') {
-					expect(metrics.tableClientWidth).toBe(vp.chromiumWidth);
-					expect(metrics.tableScrollWidth).toBe(vp.chromiumWidth);
+					expect(metrics.tableClientWidth).toBe(vp.closedChromium);
 				} else if (browserName === 'webkit') {
-					expect(metrics.tableClientWidth).toBe(vp.webkitWidth);
-					expect(metrics.tableScrollWidth).toBe(vp.webkitWidth);
+					expect(metrics.tableClientWidth).toBe(vp.closedWebkit);
 				} else {
-					expect(metrics.tableClientWidth).toBeLessThanOrEqual(vp.webkitWidth);
-					expect(metrics.tableClientWidth).toBeGreaterThanOrEqual(vp.chromiumWidth);
+					expect(metrics.tableClientWidth).toBeLessThanOrEqual(vp.closedWebkit);
+					expect(metrics.tableClientWidth).toBeGreaterThanOrEqual(vp.closedChromium);
 				}
+
+				expect(metrics.vinFullyVisible, `VIN fully visible @${vp.width}`).toBe(true);
+				expect(metrics.vinClipped, `VIN not clipped @${vp.width}`).toBe(false);
+				expect(metrics.vinHeightDelta, `VIN stays single-line @${vp.width}`).toBeLessThanOrEqual(2);
+				expect(metrics.priceSubHeight, `Price sub-line stays single-line @${vp.width}`).toBeLessThanOrEqual(26);
+
+				// Drive heading is narrowed to content with full Drivetrain a11y metadata.
+				const driveHeader = metrics.headers.find((h) => h.label === 'Drive');
+				expect(driveHeader, `Drive heading exists @${vp.width}`).toBeDefined();
+				expect(driveHeader!.ariaLabel).toBe('Drivetrain');
+				expect(driveHeader!.title).toBe('Drivetrain');
+				expect(driveHeader!.width, `Drive col narrowed @${vp.width}`).toBeLessThanOrEqual(60);
+
+				// All 7 data columns are present, with VIN as the far-right column.
+				expect(metrics.headers.length).toBe(7);
+				expect(metrics.headers[metrics.headers.length - 1].label).toBe('VIN');
 
 				for (const h of metrics.headers) {
 					expect(h.fontSize, `heading "${h.label}" font-size @${vp.width}`).toBeCloseTo(14, 1);
@@ -101,10 +157,61 @@ test.describe('CompareTable desktop typography, alignment, and empirical heading
 					).toBeLessThanOrEqual(1);
 				}
 			}
+
+			// Open Filters sidebar and verify zero page overflow + graceful container scroll when narrow.
+			await filtersToggle.click();
+			await expect(filtersToggle).toHaveAttribute('aria-expanded', 'true');
+			await expect(page.locator('#filters-sidebar')).toBeVisible();
+			await assertZeroHorizontalOverflow(page, `compare-desktop-open@${vp.width}x${vp.height}`);
+
+			const openMetrics = await page.evaluate(() => {
+				const wrap = document.querySelector('.wrap') as HTMLElement;
+				const tbl = document.querySelector('table') as HTMLElement;
+				const vehicleTd = tbl.querySelector('tbody td.col-vehicle') as HTMLElement;
+				const colorTd = tbl.querySelector('tbody td.col-color') as HTMLElement;
+				const vinEl = tbl.querySelector('tbody td.col-vin [data-table-vin]') as HTMLElement;
+				const stickyPos = getComputedStyle(vehicleTd).position;
+				const beforeVehLeft = vehicleTd.getBoundingClientRect().left;
+				const beforeColLeft = colorTd.getBoundingClientRect().left;
+				wrap.scrollLeft = 400;
+				const afterScrollLeft = wrap.scrollLeft;
+				const afterVehLeft = vehicleTd.getBoundingClientRect().left;
+				const afterColLeft = colorTd.getBoundingClientRect().left;
+				const wrapR = wrap.getBoundingClientRect();
+				const vinR = vinEl.getBoundingClientRect();
+				return {
+					wrapCW: wrap.clientWidth,
+					wrapSW: wrap.scrollWidth,
+					tblCW: tbl.clientWidth,
+					stickyPos,
+					afterScrollLeft,
+					vehDelta: Math.abs(afterVehLeft - beforeVehLeft),
+					colShift: beforeColLeft - afterColLeft,
+					vinInWrapAfterScroll: vinR.left >= wrapR.left - 1 && vinR.right <= wrapR.right + 1
+				};
+			});
+
+			if (vp.openScrolls) {
+				expect(openMetrics.wrapSW).toBeGreaterThan(openMetrics.wrapCW);
+				expect(openMetrics.stickyPos).toBe('sticky');
+				expect(openMetrics.afterScrollLeft).toBeGreaterThan(20);
+				expect(openMetrics.vehDelta).toBeLessThanOrEqual(1);
+				expect(openMetrics.colShift).toBeGreaterThan(20);
+				expect(openMetrics.vinInWrapAfterScroll).toBe(true);
+			} else {
+				expect(openMetrics.wrapSW).toBe(openMetrics.wrapCW);
+				expect(openMetrics.stickyPos).toBe('static');
+				expect(openMetrics.vinInWrapAfterScroll).toBe(true);
+				if (browserName === 'chromium') {
+					expect(openMetrics.tblCW).toBe(vp.openChromium);
+				} else if (browserName === 'webkit') {
+					expect(openMetrics.tblCW).toBe(vp.openWebkit);
+				}
+			}
 		});
 	}
 
-	test('1280x800: EXT/INT parity grid, selectable sans VIN in Vehicle cell, body-size audit, left-aligned Price', async ({
+	test('1280x800: EXT/INT parity grid, far-right selectable sans VIN (reverted from Vehicle), body-size audit, left-aligned Price', async ({
 		page
 	}) => {
 		await installOfflineRoutes(page);
@@ -115,13 +222,17 @@ test.describe('CompareTable desktop typography, alignment, and empirical heading
 		await expect(table.locator('tbody tr').first()).toBeVisible();
 		await page.evaluate(() => document.fonts.ready);
 
-		// No separate VIN column — VIN lives inside Vehicle cell as line 2.
-		await expect(table.locator('.col-vin')).toHaveCount(0);
+		// Q36 Item 1: VIN is in its own far-right .col-vin column, NOT inside Vehicle cell.
+		await expect(table.locator('thead th.col-vin')).toHaveCount(1);
+		await expect(table.locator('td.col-vehicle [data-table-vin]')).toHaveCount(0);
+		await expect(table.locator('td.col-vin [data-table-vin]').first()).toBeVisible();
 
 		const audit = await page.evaluate(() => {
 			const row = document.querySelector('tbody tr') as HTMLTableRowElement;
 			const vehicleTd = row.querySelector('td.col-vehicle') as HTMLElement;
-			const vinEl = vehicleTd.querySelector('[data-table-vin]') as HTMLElement;
+			const vehicleLines = [...vehicleTd.querySelectorAll('span.block')].map((el) => el.textContent?.trim() ?? '');
+			const vinTd = row.querySelector('td.col-vin') as HTMLElement;
+			const vinEl = vinTd.querySelector('[data-table-vin]') as HTMLElement;
 			const vinCs = getComputedStyle(vinEl);
 
 			const colorTd = row.querySelector('td.col-color') as HTMLElement;
@@ -143,6 +254,7 @@ test.describe('CompareTable desktop typography, alignment, and empirical heading
 
 			const driveTd = row.querySelector('td.col-drive') as HTMLElement;
 			const driveFs = parseFloat(getComputedStyle(driveTd).fontSize);
+			const driveText = driveTd.textContent?.trim() ?? '';
 
 			const priceTh = document.querySelector('thead th.col-price') as HTMLElement;
 			const priceTd = row.querySelector('td.col-price') as HTMLElement;
@@ -168,15 +280,19 @@ test.describe('CompareTable desktop typography, alignment, and empirical heading
 
 			return {
 				bodyFontSize: parseFloat(getComputedStyle(document.querySelector('table')!).fontSize),
+				vehicleLines,
 				vinText: vinEl.textContent?.trim() ?? '',
 				vinFontFamily: vinCs.fontFamily,
 				vinFontSize: parseFloat(vinCs.fontSize),
+				vinWhiteSpace: vinCs.whiteSpace,
 				vinUserSelect: vinCs.userSelect || (vinCs as CSSStyleDeclaration & { webkitUserSelect?: string }).webkitUserSelect || '',
 				vinInsideButton: !!vinEl.closest('button'),
+				vinHasCopyButton: !!vinTd.querySelector('button'),
 				microLabels,
 				chips,
 				colorTexts,
 				driveFs,
+				driveText,
 				priceThAlign: getComputedStyle(priceTh).textAlign,
 				priceTdAlign: getComputedStyle(priceTd).textAlign,
 				priceLeftDelta: Math.abs(
@@ -188,7 +304,12 @@ test.describe('CompareTable desktop typography, alignment, and empirical heading
 			};
 		});
 
-		// 1. Interior vs Exterior parity & grid alignment.
+		// 1. Vehicle cell restored to Year+Model line 1 + Trim line 2 (no VIN).
+		expect(audit.vehicleLines.length).toBeGreaterThanOrEqual(2);
+		expect(audit.vehicleLines[0]).toMatch(/^20\d{2}\s+/);
+		expect(audit.vehicleLines.join(' ')).not.toMatch(/\b[A-HJ-NPR-Z0-9]{17}\b/);
+
+		// 2. Interior vs Exterior parity & grid alignment.
 		expect(audit.microLabels).toEqual(['EXT', 'INT']);
 		expect(audit.chips).toHaveLength(2);
 		expect(audit.chips[0].w).toBe(14);
@@ -201,27 +322,149 @@ test.describe('CompareTable desktop typography, alignment, and empirical heading
 		expect(audit.colorTexts[1].fontWeight).toBe(audit.colorTexts[0].fontWeight);
 		expect(audit.colorTexts[1].color).toBe(audit.colorTexts[0].color);
 
-		// 2. VIN in Vehicle cell: 17 contiguous chars, site sans (not monospace), body size (13px), selectable, not inside button.
+		// 3. Far-right VIN column: 17 contiguous chars, site sans (not monospace), 13px, nowrap, selectable, no button.
 		expect(audit.vinText).toMatch(/^[A-HJ-NPR-Z0-9]{17}$/);
 		expect(audit.vinFontFamily.toLowerCase()).not.toContain('mono');
 		expect(audit.vinFontFamily.toLowerCase()).not.toContain('inconsolata');
 		expect(audit.vinFontSize).toBeCloseTo(audit.bodyFontSize, 1);
+		expect(audit.vinWhiteSpace).toBe('nowrap');
 		expect(audit.vinUserSelect).not.toBe('none');
 		expect(audit.vinInsideButton).toBe(false);
+		expect(audit.vinHasCopyButton).toBe(false);
 
 		// Clicking the VIN does NOT open the detail drawer (stays selectable without accidental navigation).
-		await table.locator('[data-table-vin]').first().click();
+		await table.locator('td.col-vin [data-table-vin]').first().click();
 		await expect(page.getByRole('dialog')).toHaveCount(0);
 
-		// 3. Drivetrain & full-row body size audit (zero undersized cells).
+		// 4. Drivetrain short code & full-row body size audit (zero undersized cells).
+		expect(audit.driveText).toMatch(/^(AWD|RWD|FWD|4WD|—)$/);
 		expect(audit.driveFs).toBeCloseTo(audit.bodyFontSize, 1);
 		if (audit.msrpFs != null) expect(audit.msrpFs).toBeCloseTo(audit.bodyFontSize, 1);
 		if (audit.badgeFs != null) expect(audit.badgeFs).toBeCloseTo(audit.bodyFontSize, 1);
 		expect(audit.undersized, 'no undersized data cells in CompareTable row').toEqual([]);
 
-		// 4. Price header & cells left-aligned, including MSRP/delta sub-line.
+		// 5. Price header & cells left-aligned, including MSRP/delta sub-line.
 		expect(audit.priceThAlign).toBe('left');
 		expect(audit.priceTdAlign).toBe('left');
 		expect(audit.priceLeftDelta).toBeLessThanOrEqual(1);
+	});
+
+	test('Item 2: Filters hidden by default at >= 768px, 44px toggle with active count, focus/Escape a11y, sessionStorage-only persistence', async ({
+		page,
+		browser
+	}) => {
+		await installOfflineRoutes(page);
+		await page.setViewportSize({ width: 1280, height: 800 });
+		await page.goto('/inventory/hyundai/ioniq-5?zip=90210&radius=25&view=table');
+		await expect(page.locator('table tbody tr').first()).toBeVisible();
+
+		const toggle = page.locator('[data-filters-toggle]');
+		const sidebar = page.locator('#filters-sidebar');
+
+		// 1. Fresh session starts closed, toggle is >= 44px tall, aria-controls points to #filters-sidebar.
+		await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+		await expect(toggle).toHaveAttribute('aria-controls', 'filters-sidebar');
+		await expect(sidebar).toBeHidden();
+		await expect(sidebar).toHaveAttribute('hidden', '');
+		const toggleBox = await toggle.boundingBox();
+		expect(toggleBox?.height ?? 0).toBeGreaterThanOrEqual(44);
+		await expect(toggle).toHaveText('Filters');
+
+		// 2. Opening moves focus to #filters-sidebar and sets sessionStorage ONLY (never localStorage).
+		await toggle.click();
+		await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+		await expect(sidebar).toBeVisible();
+		const focusedOpenId = await page.evaluate(() => document.activeElement?.id ?? '');
+		expect(focusedOpenId).toBe('filters-sidebar');
+
+		const storageOpen = await page.evaluate(() => ({
+			session: sessionStorage.getItem('evf.filters.open.v1'),
+			local: localStorage.getItem('evf.filters.open.v1')
+		}));
+		expect(storageOpen.session).toBe('1');
+		expect(storageOpen.local).toBeNull();
+
+		// 3. Apply 2 filters -> toggle shows active filter count ("Filters · 2"), even after closing via Escape!
+		await sidebar.getByRole('button', { name: /^Blue\s+\d+$/ }).click();
+		await page.getByRole('button', { name: 'On lot', exact: true }).click();
+		await expect(toggle).toContainText('Filters · 2');
+
+		// Focus inside sidebar and press Escape -> closes sidebar and returns focus to toggle.
+		await sidebar.focus();
+		await page.keyboard.press('Escape');
+		await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+		await expect(sidebar).toBeHidden();
+		const focusedAfterEsc = await page.evaluate(() =>
+			document.activeElement?.hasAttribute('data-filters-toggle')
+		);
+		expect(focusedAfterEsc).toBe(true);
+		await expect(toggle).toContainText('Filters · 2');
+
+		const storageClosed = await page.evaluate(() => ({
+			session: sessionStorage.getItem('evf.filters.open.v1'),
+			local: localStorage.getItem('evf.filters.open.v1')
+		}));
+		expect(storageClosed.session).toBeNull();
+		expect(storageClosed.local).toBeNull();
+
+		// 4. Open again, reload in same session -> stays open!
+		await toggle.click();
+		await expect(sidebar).toBeVisible();
+		await page.reload();
+		await expect(page.locator('table tbody tr').first()).toBeVisible();
+		await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+		await expect(sidebar).toBeVisible();
+
+		// 5. Fresh browser context (new session) starts closed!
+		const freshCtx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+		try {
+			const freshPage = await freshCtx.newPage();
+			await installOfflineRoutes(freshPage);
+			await freshPage.goto('/inventory/hyundai/ioniq-5?zip=90210&radius=25&view=table');
+			await expect(freshPage.locator('table tbody tr').first()).toBeVisible();
+			await expect(freshPage.locator('[data-filters-toggle]')).toHaveAttribute('aria-expanded', 'false');
+			await expect(freshPage.locator('#filters-sidebar')).toBeHidden();
+		} finally {
+			await freshCtx.close();
+		}
+
+		// 6. Tablet width (820x1180) opens FilterSheet with aria-controls="filters-sheet" and persists in sessionStorage.
+		const tabletCtx = await browser.newContext({ viewport: { width: 820, height: 1180 } });
+		try {
+			const tPage = await tabletCtx.newPage();
+			await installOfflineRoutes(tPage);
+			await tPage.goto('/inventory/hyundai/ioniq-5?zip=90210&radius=25&view=table');
+			await expect(tPage.locator('table tbody tr').first()).toBeVisible();
+			const tToggle = tPage.locator('[data-filters-toggle]');
+			await expect(tToggle).toHaveAttribute('aria-expanded', 'false');
+			const tBox = await tToggle.boundingBox();
+			expect(tBox?.height ?? 0).toBeGreaterThanOrEqual(44);
+
+			await tToggle.click();
+			await expect(tToggle).toHaveAttribute('aria-expanded', 'true');
+			await expect(tToggle).toHaveAttribute('aria-controls', 'filters-sheet');
+			await expect(tPage.locator('#filters-sheet')).toBeVisible();
+			expect(await tPage.evaluate(() => sessionStorage.getItem('evf.filters.open.v1'))).toBe('1');
+			expect(await tPage.evaluate(() => localStorage.getItem('evf.filters.open.v1'))).toBeNull();
+		} finally {
+			await tabletCtx.close();
+		}
+
+		// 7. Phone (< 768px, 390x844) behavior unchanged: starts closed, never writes evf.filters.open.v1.
+		const phoneCtx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+		try {
+			const pPage = await phoneCtx.newPage();
+			await installOfflineRoutes(pPage);
+			await pPage.goto('/inventory/hyundai/ioniq-5?zip=90210&radius=25&view=table');
+			await expect(pPage.getByRole('list', { name: 'Vehicles' }).locator('li').first()).toBeVisible();
+			const pToggle = pPage.locator('[data-filters-toggle]');
+			await expect(pToggle).toHaveAttribute('aria-expanded', 'false');
+			await pToggle.click();
+			await expect(pPage.locator('#filters-sheet')).toBeVisible();
+			expect(await pPage.evaluate(() => sessionStorage.getItem('evf.filters.open.v1'))).toBeNull();
+			expect(await pPage.evaluate(() => localStorage.getItem('evf.filters.open.v1'))).toBeNull();
+		} finally {
+			await phoneCtx.close();
+		}
 	});
 });

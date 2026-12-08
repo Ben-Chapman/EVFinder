@@ -20,6 +20,7 @@
 		actions,
 		initialFocus,
 		scrollbarGutter = false,
+		contentId,
 		onclosed
 	}: {
 		open?: boolean;
@@ -32,6 +33,7 @@
 		actions?: Snippet;
 		initialFocus?: string;
 		scrollbarGutter?: boolean;
+		contentId?: string;
 		onclosed?: () => void;
 	} = $props();
 
@@ -51,7 +53,8 @@
 	// Opening focuses the panel itself, not its first button: focus is inside the dialog (screen readers
 	// announce it, Tab reaches the header actions next) but no button lights up before the user presses a key.
 	// Looked up by id because vaul binds its `ref` only after this first focus has run.
-	const panelId = $props.id();
+	const generatedId = $props.id();
+	const panelId = $derived(contentId ?? generatedId);
 	function focusPanel(e: Event) {
 		e.preventDefault();
 		const panel = document.getElementById(panelId);

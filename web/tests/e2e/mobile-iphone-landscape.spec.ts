@@ -89,21 +89,31 @@ test.describe('Phone landscape layout, sticky CompareTable, 3-4 col Builds, and 
 			expect(stickyCheck.vehicleDelta, `vehicle column stays pinned @${vp.name}`).toBeLessThanOrEqual(1);
 			expect(stickyCheck.colorShift, `non-sticky column scrolls left @${vp.name}`).toBeGreaterThan(20);
 
-			// Q35: every column heading stays strictly single-line in phone landscape.
-			const headerAudit = await page.evaluate(() =>
-				[...document.querySelectorAll('thead th .th-label')].map((el) => {
-					const cs = getComputedStyle(el);
-					return {
-						label: el.textContent?.trim() ?? '',
-						h: el.getBoundingClientRect().height,
-						lh: parseFloat(cs.lineHeight)
-					};
-				})
-			);
-			expect(headerAudit.length).toBe(6);
-			for (const h of headerAudit) {
+			// Q36 Item 1: all 7 column headings (including Drive and far-right VIN) stay strictly single-line,
+			// and VIN renders in its own far-right column (never inside Vehicle).
+			const headerAudit = await page.evaluate(() => {
+				const vinEl = document.querySelector('tbody td.col-vin [data-table-vin]') as HTMLElement | null;
+				const vehicleVin = document.querySelector('tbody td.col-vehicle [data-table-vin]');
+				return {
+					headers: [...document.querySelectorAll('thead th .th-label')].map((el) => {
+						const cs = getComputedStyle(el);
+						return {
+							label: el.textContent?.trim() ?? '',
+							h: el.getBoundingClientRect().height,
+							lh: parseFloat(cs.lineHeight)
+						};
+					}),
+					vinText: vinEl?.textContent?.trim() ?? '',
+					vinInVehicle: !!vehicleVin
+				};
+			});
+			expect(headerAudit.headers.length).toBe(7);
+			expect(headerAudit.headers[headerAudit.headers.length - 1].label).toBe('VIN');
+			for (const h of headerAudit.headers) {
 				expect(Math.abs(h.h - h.lh), `landscape heading "${h.label}" single-line @${vp.name}`).toBeLessThanOrEqual(1.5);
 			}
+			expect(headerAudit.vinInVehicle).toBe(false);
+			expect(headerAudit.vinText).toMatch(/^[A-HJ-NPR-Z0-9]{17}$/);
 
 			// Focus-zoom check on visible inputs in Compare view (Sort select) AND Edit search (ZIP + ModelPicker search).
 			await assertNoFocusZoomAndMinFontSize(page, `landscape-compare-rail@${vp.name}`);

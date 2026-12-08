@@ -13,8 +13,18 @@
 	import { plainName, sortLabel } from '#lib/url/codec.ts';
 	import StatusIcon from '../ui/StatusIcon.svelte';
 
-	// Two-tier control: view switcher + quick rail (sort, 1-tap toggles, Filters (N), live count).
-	let { onfilters, railOpen }: { onfilters: () => void; railOpen: boolean } = $props();
+	// Two-tier control: view switcher + quick rail (sort, 1-tap toggles, Filters · N, live count).
+	let {
+		onfilters,
+		filtersOpen,
+		controlsId,
+		toggleEl = $bindable()
+	}: {
+		onfilters: () => void;
+		filtersOpen: boolean;
+		controlsId?: string;
+		toggleEl?: HTMLButtonElement;
+	} = $props();
 	const results = useResults();
 
 	const VIEWS: { id: View; label: string; icon: typeof Rows3 }[] = [
@@ -70,7 +80,7 @@
 </script>
 
 <div class="rail-bar sticky top-[52px] z-30 border-b border-line bg-bg/92 backdrop-blur-md" data-rail>
-	<div class="rail-inner mx-auto flex max-w-[1920px] flex-col gap-2 px-3 py-2 md:px-6 lg:flex-row-reverse lg:items-center lg:gap-4 lg:px-3 xl:px-4">
+	<div class="rail-inner mx-auto flex max-w-[1920px] flex-col gap-2 px-3 py-2 md:px-6 lg:flex-row-reverse lg:items-center lg:gap-4 lg:px-3 lg:py-1.5 xl:px-4">
 		<div class="seg grid grid-cols-4 lg:w-[400px] lg:shrink-0" role="tablist" aria-label="Results view">
 			{#each VIEWS as v (v.id)}
 				<button
@@ -90,9 +100,18 @@
 		</div>
 
 		<div class="flex min-w-0 flex-1 items-center gap-1.5">
-			<button type="button" class="chip-toggle shrink-0" data-active={filterBadge > 0 || railOpen} aria-expanded={railOpen} onclick={onfilters}>
+			<button
+				bind:this={toggleEl}
+				type="button"
+				class="chip-toggle filters-toggle shrink-0"
+				data-filters-toggle
+				data-active={filterBadge > 0 || filtersOpen}
+				aria-expanded={filtersOpen}
+				aria-controls={controlsId}
+				onclick={onfilters}
+			>
 				<SlidersHorizontal size={15} strokeWidth={2} />
-				Filters{#if filterBadge}<span class="badge num">{filterBadge}</span>{/if}
+				<span class="inline-flex items-center gap-1">Filters{#if filterBadge}{' '}<span class="text-ink-3">·</span>{' '}<span class="badge num">{filterBadge}</span>{/if}</span>
 			</button>
 			<div class="relative min-w-0 flex-1">
 				<div
@@ -172,8 +191,15 @@
 	}
 	@media (min-width: 1024px) and (pointer: fine) {
 		.seg-btn {
-			height: 36px;
+			height: 40px;
 		}
+		.rail-inner :global(.chip-toggle) {
+			height: 44px;
+		}
+	}
+	.filters-toggle {
+		min-height: 44px;
+		height: 44px;
 	}
 	.seg-btn:hover {
 		color: var(--ink);
@@ -226,7 +252,9 @@
 			gap: 0.25rem;
 			font-size: 0.75rem;
 		}
-		.rail-inner :global(.chip-toggle) {
+		.rail-inner :global(.chip-toggle),
+		.filters-toggle {
+			min-height: 32px;
 			height: 32px;
 			padding: 0 0.5rem;
 			font-size: 0.75rem;

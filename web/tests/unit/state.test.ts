@@ -12,6 +12,7 @@ import {
 } from '#lib/state/results.svelte.ts';
 import {
 	FacetCollapseState,
+	FiltersPanelState,
 	ShortlistState,
 	copyText,
 	readStoredGroup,
@@ -685,6 +686,36 @@ describe('ShortlistState & localStorage privacy (VIEW-006, NFR-004)', () => {
 		sessionStorage.setItem('evf.facets.collapsed.v1', '{bad-json');
 		reloaded.reload();
 		expect(reloaded.ids).toEqual([]);
+	});
+
+	it('persists desktop/tablet Filters panel open state strictly in sessionStorage (evf.filters.open.v1)', () => {
+		const f = new FiltersPanelState();
+		expect(f.open).toBe(false);
+		expect(sessionStorage.getItem('evf.filters.open.v1')).toBeNull();
+		expect(localStorage.getItem('evf.filters.open.v1')).toBeNull();
+
+		f.toggle();
+		expect(f.open).toBe(true);
+		expect(sessionStorage.getItem('evf.filters.open.v1')).toBe('1');
+		expect(localStorage.getItem('evf.filters.open.v1')).toBeNull();
+
+		// Reloading in the same tab session preserves the open state.
+		const reloaded = new FiltersPanelState();
+		expect(reloaded.open).toBe(true);
+
+		// Closing removes the sessionStorage key; resetting also closes.
+		reloaded.set(false);
+		expect(reloaded.open).toBe(false);
+		expect(sessionStorage.getItem('evf.filters.open.v1')).toBeNull();
+		reloaded.set(true);
+		reloaded.reset();
+		expect(reloaded.open).toBe(false);
+		expect(sessionStorage.getItem('evf.filters.open.v1')).toBeNull();
+
+		// Unexpected values fail closed (default hidden).
+		sessionStorage.setItem('evf.filters.open.v1', 'true');
+		reloaded.reload();
+		expect(reloaded.open).toBe(false);
 	});
 
 	it('maps server-configured map styles into CatalogState without hardcoding URLs', () => {

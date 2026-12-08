@@ -4,12 +4,12 @@
 	import Sheet from '../ui/Sheet.svelte';
 	import FacetPanel from './FacetPanel.svelte';
 
-	let { open = $bindable(false) }: { open?: boolean } = $props();
+	let { open = $bindable(false), contentId = 'filters-sheet' }: { open?: boolean; contentId?: string } = $props();
 	const results = useResults();
 	const n = $derived(results.filtered.length);
 </script>
 
-<Sheet bind:open title="Filters" kicker="{results.activeFilterCount} active" width="min(420px, 100vw)" scrollbarGutter>
+<Sheet bind:open {contentId} title="Filters" kicker="{results.activeFilterCount} active" width="min(420px, 100vw)" scrollbarGutter>
 	<div class="px-4 py-4 md:px-5"><FacetPanel /></div>
 	{#snippet footer()}
 		<div class="flex gap-2">

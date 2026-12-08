@@ -547,10 +547,16 @@ test.describe('Hyundai IONIQ 5 core E2E journeys', () => {
 		await installOfflineRoutes(page);
 
 		const filtersRoot = async (target: Page): Promise<Locator> => {
+			const toggle = target.locator('[data-filters-toggle]');
 			if (await isWideLayout(target)) {
-				return target.getByRole('complementary', { name: 'Filters' });
+				if ((await toggle.getAttribute('aria-expanded')) !== 'true') {
+					await toggle.click();
+				}
+				const aside = target.getByRole('complementary', { name: 'Filters' });
+				await expect(aside).toBeVisible();
+				return aside;
 			}
-			await target.getByRole('button', { name: /Filters/ }).click();
+			await toggle.click();
 			const dlg = target.getByRole('dialog');
 			await expect(dlg).toBeVisible();
 			return dlg;

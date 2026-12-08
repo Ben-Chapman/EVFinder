@@ -15,6 +15,7 @@ const VIEW_KEY = 'evf.view';
 const GROUP_KEY = 'evf.group';
 const PINS_KEY = 'evf.pins.v1';
 const FACETS_COLLAPSED_KEY = 'evf.facets.collapsed.v1';
+const FILTERS_OPEN_KEY = 'evf.filters.open.v1';
 const SESSION_VEHICLES_KEY = 'evf.comparator.vehicles';
 const SESSION_HIDDEN_KEY = 'evf.comparator.hidden';
 
@@ -332,6 +333,55 @@ export class FacetCollapseState {
 }
 
 export const collapsedFacets = new FacetCollapseState();
+
+/**
+ * Session-scoped open/closed state for the Filters sidebar/panel at >= 768px (FLT-001, §9 Q36).
+ * Starts closed in every new tab session so results take the full width; persisted strictly in
+ * sessionStorage (`evf.filters.open.v1`), never localStorage. Phone (< 768px) does not use this state.
+ */
+export class FiltersPanelState {
+	open = $state(false);
+
+	constructor() {
+		if (!IS_BROWSER) return;
+		this.reload();
+	}
+
+	reload(): void {
+		if (!IS_BROWSER) {
+			this.open = false;
+			return;
+		}
+		try {
+			this.open = sessionStorage.getItem(FILTERS_OPEN_KEY) === '1';
+		} catch {
+			this.open = false;
+		}
+	}
+
+	set(value: boolean): void {
+		this.open = value;
+		this.#persist();
+	}
+
+	toggle(): void {
+		this.set(!this.open);
+	}
+
+	reset(): void {
+		this.set(false);
+	}
+
+	#persist(): void {
+		if (!IS_BROWSER) return;
+		try {
+			if (this.open) sessionStorage.setItem(FILTERS_OPEN_KEY, '1');
+			else sessionStorage.removeItem(FILTERS_OPEN_KEY);
+		} catch {}
+	}
+}
+
+export const filtersPanel = new FiltersPanelState();
 
 /**
  * Copy and confirm with a toast. Falls back to a selected textarea where the async Clipboard API
