@@ -131,10 +131,17 @@ test.describe('Hyundai IONIQ 5 core E2E journeys', () => {
 			).toBeVisible();
 		}
 		if (await mapCanvas.isVisible()) {
-			// VIEW-004: origin marker labelled with 90210 is visible and map center is within search radius of 90210 centroid.
+			// VIEW-004 / UPS-011: origin marker labelled 90210 AND >= 1 geolocated dealer marker are visible,
+			// and the map center fits pins + origin within the search radius of 90210 centroid.
 			const originMarker = page.locator('[data-origin-zip="90210"]');
 			await expect(originMarker).toBeVisible();
 			await expect(originMarker).toContainText('90210');
+
+			const dealerPins = page.locator('button.evf-pin');
+			await expect(dealerPins.first()).toBeVisible();
+			expect(await dealerPins.count()).toBeGreaterThanOrEqual(1);
+			await expect(dealerPins.first()).toHaveAttribute('data-precision', 'ADDRESS');
+
 			await expect(mapRegion).toHaveAttribute('data-map-center', /^-?\d+\.\d+,-?\d+\.\d+$/);
 			const rawCenter = (await mapRegion.getAttribute('data-map-center')) ?? '';
 			const [centerLat, centerLng] = rawCenter.split(',').map(Number);

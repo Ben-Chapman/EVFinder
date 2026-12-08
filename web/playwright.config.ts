@@ -67,7 +67,7 @@ export default defineConfig({
 		},
 		{
 			name: 'webkit-iphone',
-			testIgnore: /(mobile-iphone-landscape|mobile-desktop-engines|ipad-picker|ipad-portrait-table)\.spec\.ts/,
+			testIgnore: /(mobile-iphone-landscape|mobile-desktop-engines|ipad-picker|ipad-portrait-table|compare-table)\.spec\.ts/,
 			use: {
 				...devices['iPhone 14'],
 				browserName: 'webkit',

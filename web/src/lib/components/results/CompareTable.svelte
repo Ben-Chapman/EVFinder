@@ -18,14 +18,13 @@
 	const multi = $derived(results.query.models.length > 1);
 
 	// Header clicks drive the same sort as the rail's menu (results.setSort), so the two never disagree.
-	const COLS: { id: string; sort: SortKey | null; label: string; class?: string; width: string }[] = [
+	const COLS: { id: string; sort: SortKey; label: string; width: string }[] = [
 		{ id: 'vehicle', sort: 'vehicle', label: 'Vehicle', width: '21%' },
-		{ id: 'color', sort: 'color', label: 'Exterior / Interior', width: '19%' },
-		{ id: 'drive', sort: 'drive', label: 'Drive', width: '64px' },
-		{ id: 'price', sort: 'price', label: 'Price', class: 'text-right', width: '156px' },
-		{ id: 'status', sort: 'stock', label: 'Availability', width: '16%' },
-		{ id: 'dealer', sort: 'distance', label: 'Dealer · Distance', width: '20%' },
-		{ id: 'vin', sort: null, label: 'VIN', class: 'col-vin', width: '168px' }
+		{ id: 'color', sort: 'color', label: 'Exterior / Interior', width: '22%' },
+		{ id: 'drive', sort: 'drive', label: 'Drive', width: '56px' },
+		{ id: 'price', sort: 'price', label: 'Price', width: '19.5%' },
+		{ id: 'status', sort: 'stock', label: 'Availability', width: '16.5%' },
+		{ id: 'dealer', sort: 'distance', label: 'Dealer · Distance', width: '21%' }
 	];
 	/** Column showing the current sort; the dealer column also stands for the menu's sort by dealer name. */
 	const activeId = $derived(results.sort === 'dealer' ? 'dealer' : COLS.find((c) => c.sort === results.sort)?.id);
@@ -41,7 +40,7 @@
 	<div class="wrap mt-3 rounded-[10px] border border-line bg-surface">
 		<table class="w-full table-fixed border-separate border-spacing-0 text-[0.8125rem]">
 			<colgroup>
-				<col class="col-star" style="width: 48px" />
+				<col class="col-star" style="width: 44px" />
 				{#each COLS as c (c.id)}<col class="col-{c.id}" style="width: {c.width}" />{/each}
 			</colgroup>
 			<caption class="sr-only">Matching vehicles, {results.sorted.length} rows. Column headers sort.</caption>
@@ -50,18 +49,13 @@
 					<th scope="col" class="col-star w-11"><span class="sr-only">Compare</span></th>
 					{#each COLS as c (c.id)}
 						{@const on = activeId === c.id}
-						<th scope="col" class="col-{c.id} {c.class ?? ''}" aria-sort={c.sort ? (on ? (results.sortDir === 1 ? 'ascending' : 'descending') : 'none') : undefined}>
-							{#if c.sort}
-								{@const key = c.sort}
-								<button type="button" class="inline-flex h-9 items-center gap-1 hover:text-ink {c.class === 'text-right' ? 'flex-row-reverse' : ''}" onclick={() => results.setSort(key)}>
-									{c.label}
-									{#if on}
-										{#if results.sortDir === 1}<ArrowUp size={12} strokeWidth={2.5} />{:else}<ArrowDown size={12} strokeWidth={2.5} />{/if}
-									{/if}
-								</button>
-							{:else}
-								{c.label}
-							{/if}
+						<th scope="col" class="col-{c.id}" aria-sort={on ? (results.sortDir === 1 ? 'ascending' : 'descending') : 'none'}>
+							<button type="button" class="th-sort inline-flex items-center gap-0.5 hover:text-ink" onclick={() => results.setSort(c.sort)}>
+								<span class="th-label">{c.label}</span>
+								{#if on}
+									{#if results.sortDir === 1}<ArrowUp size={12} strokeWidth={2.5} class="shrink-0" />{:else}<ArrowDown size={12} strokeWidth={2.5} class="shrink-0" />{/if}
+								{/if}
+							</button>
 						</th>
 					{/each}
 				</tr>
@@ -69,27 +63,35 @@
 			<tbody>
 				{#each results.sorted.slice(0, limit) as v (v.vin)}
 					<tr class="group" onclick={() => (results.selected = v)}>
-						<td class="col-star w-11 pl-1"><StarButton vehicle={v} /></td>
+						<td class="col-star w-11"><StarButton vehicle={v} /></td>
 						<td class="col-vehicle">
 							<button type="button" class="block w-full min-w-0 text-left" onclick={(e) => { e.stopPropagation(); results.selected = v; }}>
-								<span class="display block truncate text-[0.9688rem] leading-tight font-semibold group-hover:underline group-hover:decoration-line-strong group-hover:underline-offset-4">
-									<span class="num text-ink-3">{v.modelYear}</span>{#if multi}&nbsp;<span class="text-ink-2">{v.make}</span>{/if} {plainName(v.model)}
+								<span
+									class="display block truncate text-[0.9688rem] leading-tight font-semibold group-hover:underline group-hover:decoration-line-strong group-hover:underline-offset-4"
+									title="{v.modelYear} {v.make} {plainName(v.model)}{v.trim ? ` ${v.trim}` : ''}"
+								>
+									<span class="num text-ink-3">{v.modelYear}</span>{#if multi}&nbsp;<span class="text-ink-2">{v.make}</span>{/if} {plainName(v.model)}{#if v.trim}&nbsp;<span class="text-ink-2">{v.trim}</span>{/if}
 								</span>
-								<span class="block truncate text-ink-2">{v.trim ?? 'N/A'}</span>
 							</button>
+							<div class="mt-0.5 min-w-0" onclick={(e) => e.stopPropagation()} role="presentation">
+								<span class="num block truncate font-sans text-[0.8125rem] text-ink-3 select-text cursor-text" data-table-vin title={v.vin}>{v.vin}</span>
+							</div>
 						</td>
 						<td class="col-color">
-							<span class="flex items-center gap-1.5"><PaintChip swatch={v.exteriorSwatch} size={14} /><span class="truncate">{v.exteriorColor ?? 'N/A'}</span></span>
-							<span class="mt-0.5 flex items-center gap-1.5 text-ink-3">
-								<PaintChip swatch={v.interiorSwatch ? { hex: v.interiorSwatch } : null} size={10} />
-								<span class="truncate" title={v.interiorColor ?? 'Not listed by manufacturer'}>{v.interiorColor ?? 'Not listed'}</span>
-							</span>
+							<div class="color-grid">
+								<span class="label-micro">EXT</span>
+								<PaintChip swatch={v.exteriorSwatch} size={14} />
+								<span class="truncate text-ink">{v.exteriorColor ?? 'N/A'}</span>
+								<span class="label-micro">INT</span>
+								<PaintChip swatch={v.interiorSwatch ? { hex: v.interiorSwatch } : null} size={14} />
+								<span class="truncate text-ink" title={v.interiorColor ?? 'Not listed by manufacturer'}>{v.interiorColor ?? 'Not listed'}</span>
+							</div>
 						</td>
-						<td class="col-drive font-mono text-[0.75rem] font-semibold tracking-[0.06em] text-ink-2">{v.drivetrain === 'UNKNOWN' ? '—' : v.drivetrain}</td>
-						<td class="col-price text-right">
+						<td class="col-drive font-medium text-ink-2">{v.drivetrain === 'UNKNOWN' ? '—' : v.drivetrain}</td>
+						<td class="col-price text-left">
 							<span class="num block text-[0.9375rem] font-bold">{money(effectivePrice(v))}</span>
-							<span class="mt-0.5 flex items-center justify-end gap-1.5" onclick={(e) => e.stopPropagation()} role="presentation">
-								{#if v.pricing.advertised != null}<span class="num text-[0.75rem] whitespace-nowrap text-ink-3">MSRP {money(v.msrp)}</span>{/if}
+							<span class="mt-0.5 flex flex-wrap items-center justify-start gap-x-1.5 gap-y-0.5">
+								{#if v.pricing.advertised != null}<span class="num whitespace-nowrap text-ink-3">MSRP {money(v.msrp)}</span>{/if}
 								<PriceDelta vehicle={v} />
 							</span>
 						</td>
@@ -98,7 +100,6 @@
 							<span class="block truncate font-medium">{v.dealer.name}</span>
 							<span class="num block text-ink-3">{miles(v.distanceMiles)}{v.dealer.city ? ` · ${v.dealer.city}` : ''}</span>
 						</td>
-						<td class="col-vin font-mono text-[0.8125rem] tracking-[0.02em] text-ink-2">{v.vin}</td>
 					</tr>
 				{/each}
 			</tbody>
@@ -119,14 +120,21 @@
 		text-align: left;
 		background: var(--surface-2);
 		border-bottom: 1px solid var(--line-strong);
-		font-family: var(--font-mono);
-		font-size: 0.6875rem;
-		font-weight: 700;
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
-		color: var(--ink-3);
-		white-space: nowrap;
-		overflow: hidden;
+		font-family: var(--font-display);
+		font-size: 0.875rem;
+		line-height: 1.2;
+		font-weight: 600;
+		letter-spacing: 0.01em;
+		color: var(--ink-2);
+	}
+	th.col-star {
+		padding: 0;
+	}
+	.th-sort {
+		min-height: 36px;
+		max-width: 100%;
+		text-align: left;
+		line-height: 1.2;
 	}
 	th:first-child {
 		border-top-left-radius: 10px;
@@ -142,16 +150,12 @@
 	.wrap {
 		container-type: inline-size;
 	}
-	@container (max-width: 1180px) {
-		.col-vin {
-			display: none;
-		}
-	}
 	@container (max-width: 820px) {
 		th {
-			padding: 0 5px;
-			font-size: 0.625rem;
-			letter-spacing: 0.04em;
+			padding: 0 4px;
+		}
+		td {
+			padding: 7px 5px;
 		}
 	}
 	td {
@@ -160,6 +164,23 @@
 		border-bottom: 1px solid var(--line);
 		vertical-align: middle;
 		cursor: pointer;
+	}
+	td.col-star {
+		padding: 0;
+	}
+	.color-grid {
+		display: grid;
+		grid-template-columns: auto 14px minmax(0, 1fr);
+		align-items: center;
+		gap: 2px 6px;
+	}
+	.col-price :global(.badge) {
+		height: 21px;
+		font-size: 0.8125rem;
+	}
+	.col-price :global(.badge.flat) {
+		font-size: 0.8125rem;
+		letter-spacing: 0.04em;
 	}
 	tbody tr:last-child td {
 		border-bottom: 0;
@@ -178,44 +199,34 @@
 			-webkit-overflow-scrolling: touch;
 		}
 		table {
-			width: 1010px;
-			min-width: 1010px;
+			width: 980px;
+			min-width: 980px;
 		}
 		col.col-star {
 			width: 44px !important;
 		}
 		col.col-vehicle {
-			width: 164px !important;
+			width: 184px !important;
 		}
 		col.col-color {
-			width: 158px !important;
+			width: 180px !important;
 		}
 		col.col-drive {
-			width: 56px !important;
+			width: 64px !important;
 		}
 		col.col-price {
-			width: 138px !important;
+			width: 164px !important;
 		}
 		col.col-status {
-			width: 144px !important;
+			width: 152px !important;
 		}
 		col.col-dealer {
-			width: 156px !important;
-		}
-		col.col-vin {
-			display: table-column;
-			width: 150px !important;
-		}
-		th.col-vin,
-		td.col-vin {
-			display: table-cell;
+			width: 192px !important;
 		}
 		th {
 			top: 0;
-			height: 34px;
+			height: 36px;
 			padding: 0 7px;
-			font-size: 0.625rem;
-			letter-spacing: 0.05em;
 		}
 		td {
 			padding: 5px 7px;

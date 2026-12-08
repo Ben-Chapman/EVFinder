@@ -67,6 +67,22 @@ test.describe('iPad portrait CompareTable layout & sticky vehicle column (WebKit
 			expect(stickyCheck.afterScrollLeft).toBeGreaterThan(20);
 			expect(stickyCheck.vehicleDelta, `vehicle column stays pinned @${vp.name}`).toBeLessThanOrEqual(1);
 			expect(stickyCheck.colorShift, `non-sticky column scrolls left @${vp.name}`).toBeGreaterThan(20);
+
+			// Q35: every column heading stays strictly single-line at 14px in tablet portrait.
+			const headerAudit = await page.evaluate(() =>
+				[...document.querySelectorAll('thead th .th-label')].map((el) => {
+					const cs = getComputedStyle(el);
+					return {
+						label: el.textContent?.trim() ?? '',
+						h: el.getBoundingClientRect().height,
+						lh: parseFloat(cs.lineHeight)
+					};
+				})
+			);
+			expect(headerAudit.length).toBe(6);
+			for (const h of headerAudit) {
+				expect(Math.abs(h.h - h.lh), `tablet heading "${h.label}" single-line @${vp.name}`).toBeLessThanOrEqual(1.5);
+			}
 		});
 	}
 

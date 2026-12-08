@@ -236,9 +236,23 @@
 			hovered && c.members.some((m) => m.key === hovered) ? 'hot' : ''
 		].join(' ');
 		const names = c.members.map((m) => `${m.dealer.name} (${m.make})`).join(', ');
+		const precisions = c.members.map((m) => m.dealer.geo?.precision).filter(Boolean);
+		const approxDetail = precisions.includes('CITY')
+			? '. Approximate location (city area)'
+			: s.approx
+				? '. Approximate location (ZIP area)'
+				: '';
+		el.dataset.dealerPin = c.id;
+		el.dataset.precision = s.approx
+			? precisions.includes('CITY')
+				? 'CITY'
+				: 'ZIP'
+			: precisions.includes('ADDRESS')
+				? 'ADDRESS'
+				: (precisions[0] ?? 'EXACT');
 		el.setAttribute(
 			'aria-label',
-			`${names}. ${s.countable ? `${s.onLot} on lot, ${s.other} arriving` : 'Listings available'}${s.approx ? '. Approximate location' : ''}`
+			`${names}. ${s.countable ? `${s.onLot} on lot, ${s.other} arriving` : 'Listings available'}${approxDetail}`
 		);
 		el.setAttribute('aria-pressed', String(focused));
 		el.innerHTML =
@@ -479,7 +493,11 @@
 							<span class="label-micro block truncate">{d.make}</span>
 							<span class="display block truncate text-[1.0625rem] leading-tight font-semibold">{d.dealer.name}</span>
 							<span class="block truncate text-[0.75rem] text-ink-3">
-								{dealerCounts(d)}{d.dealer.geo?.precision === 'ZIP' || d.dealer.geo?.precision === 'CITY' ? ' · approx. location' : ''}
+								{dealerCounts(d)}{d.dealer.geo?.precision === 'ZIP'
+									? ' · Approximate location (ZIP area)'
+									: d.dealer.geo?.precision === 'CITY'
+										? ' · Approximate location (city area)'
+										: ''}
 							</span>
 						</span>
 						<span class="num shrink-0 font-mono text-[0.8125rem] font-semibold">{miles(d.vehicles[0].distanceMiles)}</span>

@@ -92,6 +92,16 @@ async def test_hyundai_multipage_empty_and_vin_cassettes_validate_against_schema
         referenced = {v["dealerCode"] for v in inv_data["vehicles"] if v["dealerCode"]}
         assert set(inv_data["dealers"].keys()) == referenced
 
+        # UPS-011: every 90210 Hyundai dealer resolves non-null coordinates from the offline registry.
+        assert len(inv_data["dealers"]) >= 1
+        for dealer_code, dealer in inv_data["dealers"].items():
+            geo = dealer["geo"]
+            assert geo["lat"] is not None, f"{dealer_code} missing geo.lat"
+            assert geo["lon"] is not None, f"{dealer_code} missing geo.lon"
+            assert geo["precision"] == "ADDRESS", f"{dealer_code} expected ADDRESS precision"
+            assert 33.5 <= geo["lat"] <= 34.6
+            assert -119.0 <= geo["lon"] <= -117.5
+
         # Check canonical media, swatch, VDP, pricing from real Hyundai recording.
         first = inv_data["vehicles"][0]
         assert first["vin"] == "7YAKR4DA8VY083865"

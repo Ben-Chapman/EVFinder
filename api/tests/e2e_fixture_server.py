@@ -7,6 +7,8 @@ the committed scrubbed Hyundai cassettes and a fixed UTC clock, with zero live u
 from __future__ import annotations
 
 import argparse
+import asyncio
+import base64
 import copy
 import json
 from datetime import UTC, datetime
@@ -170,6 +172,23 @@ def main() -> None:
     parser.add_argument("--port", type=int, default=18765)
     args = parser.parse_args()
     app = build_fixture_app(host=args.host, port=args.port)
+    # Pre-cache the cold standalone Window Sticker VIN before any parallel worker runs an inventory
+    # search, keeping visual.spec.ts deterministic regardless of Playwright worker ordering (TST-006).
+    standalone_ref = (
+        base64.urlsafe_b64encode(
+            json.dumps({"m": "ioniq-5", "y": 2027, "dc": "CA393"}).encode("utf-8")
+        )
+        .decode("ascii")
+        .rstrip("=")
+    )
+    asyncio.run(
+        app.state.container.vin_detail_service.get_detail(
+            make_slug="hyundai",
+            vin="7YAKR4DA8VY083865",
+            raw_ref=standalone_ref,
+            request_id="e2e-standalone-prewarm",
+        )
+    )
     uvicorn.run(app, host=args.host, port=args.port, ws="none", log_level="warning")
 
 

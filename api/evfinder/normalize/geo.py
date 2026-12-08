@@ -8,6 +8,7 @@ import hashlib
 import io
 import json
 import math
+import re
 from pathlib import Path
 from typing import Any
 
@@ -16,6 +17,138 @@ from evfinder.core.observability import DriftTracker
 from evfinder.schemas.models import Geo
 
 EARTH_RADIUS_MILES = 3958.8
+
+_US_STATE_CODES: frozenset[str] = frozenset(
+    {
+        "AL",
+        "AK",
+        "AZ",
+        "AR",
+        "CA",
+        "CO",
+        "CT",
+        "DE",
+        "DC",
+        "FL",
+        "GA",
+        "HI",
+        "ID",
+        "IL",
+        "IN",
+        "IA",
+        "KS",
+        "KY",
+        "LA",
+        "ME",
+        "MD",
+        "MA",
+        "MI",
+        "MN",
+        "MS",
+        "MO",
+        "MT",
+        "NE",
+        "NV",
+        "NH",
+        "NJ",
+        "NM",
+        "NY",
+        "NC",
+        "ND",
+        "OH",
+        "OK",
+        "OR",
+        "PA",
+        "PR",
+        "RI",
+        "SC",
+        "SD",
+        "TN",
+        "TX",
+        "UT",
+        "VT",
+        "VA",
+        "VI",
+        "WA",
+        "WV",
+        "WI",
+        "WY",
+    }
+)
+
+_STATE_ZIP_RE = re.compile(r"\b([A-Za-z]{2})\s+(\d{5})(?:-\d{4})?\b")
+_TRAILING_COMMA_ZIP_RE = re.compile(
+    r"[A-Za-z]\.?\s*,\s*(\d{5})(?:-\d{4})?(?:\s*,?\s*(?:USA?|United States))?\s*$",
+    re.IGNORECASE,
+)
+_TRAILING_COUNTRY_RE = re.compile(r"(?:,\s*|\s+)(?:USA?|United States)\s*$", re.IGNORECASE)
+_STATE_ONLY_OR_ZIP_RE = re.compile(r"^([A-Za-z]{2})(?:\s+\d{5}(?:-\d{4})?)?$")
+_CITY_STATE_TAIL_RE = re.compile(
+    r"^([A-Za-z][A-Za-z.\s'-]*?)\s+([A-Za-z]{2})(?:\s+\d{5}(?:-\d{4})?)?$"
+)
+
+
+def _valid_coords(lat: float, lon: float) -> bool:
+    return (
+        math.isfinite(lat)
+        and math.isfinite(lon)
+        and -90.0 <= lat <= 90.0
+        and -180.0 <= lon <= 180.0
+    )
+
+
+def _normalize_place_name(city: str) -> str:
+    return " ".join(city.strip().lower().split())
+
+
+def extract_zip_from_address(address: str | None) -> str | None:
+    """Extract a 5-digit US ZIP code from a formatted dealer address, ignoring street numbers."""
+    if not address or not address.strip():
+        return None
+    text = " ".join(address.strip().split())
+
+    # Prefer explicit `<ST> <ZIP5>` where <ST> is a valid US state/territory abbreviation.
+    state_matches = [
+        m.group(2)
+        for m in _STATE_ZIP_RE.finditer(text)
+        if m.group(1).upper() in _US_STATE_CODES and "00501" <= m.group(2) <= "99950"
+    ]
+    if state_matches:
+        return state_matches[-1]
+
+    # Fallback: trailing `, <ZIP5>` preceded by alphabetic city/region text (never leading house numbers).
+    trailing = _TRAILING_COMMA_ZIP_RE.search(text)
+    if trailing:
+        z = trailing.group(1)
+        if "00501" <= z <= "99950":
+            return z
+    return None
+
+
+def extract_city_state_from_address(address: str | None) -> tuple[str, str] | None:
+    """Extract `(city, state)` from a formatted US street/city address when structured fields are absent."""
+    if not address or not address.strip():
+        return None
+    text = _TRAILING_COUNTRY_RE.sub("", " ".join(address.strip().split())).strip().rstrip(",")
+    parts = [p.strip() for p in text.split(",") if p.strip()]
+    if not parts:
+        return None
+
+    last = parts[-1]
+    state_match = _STATE_ONLY_OR_ZIP_RE.match(last)
+    if state_match and len(parts) >= 2:
+        state = state_match.group(1).upper()
+        city = parts[-2]
+        if state in _US_STATE_CODES and any(ch.isalpha() for ch in city):
+            return city, state
+
+    tail_match = _CITY_STATE_TAIL_RE.match(last)
+    if tail_match:
+        city, state_raw = tail_match.group(1).strip(), tail_match.group(2).upper()
+        if state_raw in _US_STATE_CODES and any(ch.isalpha() for ch in city):
+            return city, state_raw
+
+    return None
 
 
 def haversine_miles(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
@@ -82,23 +215,27 @@ class GeoResolver:
                     lon_s = row.get("lon") or row.get("INTPTLONG")
                     if len(code) == 5 and lat_s and lon_s:
                         try:
-                            zip5[code] = (float(lat_s), float(lon_s))
+                            lat_f, lon_f = float(lat_s), float(lon_s)
                         except ValueError:
                             continue
+                        if _valid_coords(lat_f, lon_f):
+                            zip5[code] = (lat_f, lon_f)
 
         places_path = geo_dir / "places.csv.gz"
         if places_path.is_file():
             with gzip.open(places_path, "rt", encoding="utf-8") as fh:
                 for row in csv.DictReader(fh):
-                    city = (row.get("city") or "").strip().lower()
+                    city = _normalize_place_name(row.get("city") or "")
                     state = (row.get("state") or "").strip().upper()
                     lat_s = row.get("lat")
                     lon_s = row.get("lon")
                     if city and state and lat_s and lon_s:
                         try:
-                            places[(city, state)] = (float(lat_s), float(lon_s))
+                            lat_f, lon_f = float(lat_s), float(lon_s)
                         except ValueError:
                             continue
+                        if _valid_coords(lat_f, lon_f):
+                            places[(city, state)] = (lat_f, lon_f)
 
         dealers_dir = geo_dir / "dealers"
         if dealers_dir.is_dir():
@@ -108,20 +245,28 @@ class GeoResolver:
                 entries = raw.get("dealers", raw) if isinstance(raw, dict) else raw
                 if isinstance(entries, dict):
                     for code, info in entries.items():
-                        if isinstance(info, dict) and "lat" in info and "lon" in info:
-                            make_map[str(code)] = (float(info["lat"]), float(info["lon"]))
+                        if isinstance(info, dict) and "lat" in info:
+                            lon_val = info.get("lon", info.get("lng"))
+                            if lon_val is None:
+                                continue
+                            try:
+                                lat_f, lon_f = float(info["lat"]), float(lon_val)
+                            except TypeError, ValueError:
+                                continue
+                            if _valid_coords(lat_f, lon_f):
+                                make_map[str(code)] = (lat_f, lon_f)
                 elif isinstance(entries, list):
                     for info in entries:
-                        if (
-                            isinstance(info, dict)
-                            and "dealerCode" in info
-                            and "lat" in info
-                            and "lon" in info
-                        ):
-                            make_map[str(info["dealerCode"])] = (
-                                float(info["lat"]),
-                                float(info["lon"]),
-                            )
+                        if isinstance(info, dict) and "dealerCode" in info and "lat" in info:
+                            lon_val = info.get("lon", info.get("lng"))
+                            if lon_val is None:
+                                continue
+                            try:
+                                lat_f, lon_f = float(info["lat"]), float(lon_val)
+                            except TypeError, ValueError:
+                                continue
+                            if _valid_coords(lat_f, lon_f):
+                                make_map[str(info["dealerCode"])] = (lat_f, lon_f)
                 dealers[path.stem] = make_map
 
         return cls(
@@ -166,27 +311,44 @@ class GeoResolver:
         """Resolve dealer coordinates in strict UPS-011 precision order with distance sanity checks."""
         candidates: list[Geo] = []
 
-        if dealer.lat is not None and dealer.lon is not None:
+        if (
+            dealer.lat is not None
+            and dealer.lon is not None
+            and _valid_coords(dealer.lat, dealer.lon)
+        ):
             candidates.append(Geo(lat=dealer.lat, lon=dealer.lon, precision="EXACT"))
 
         if geo_registry_allowed:
             make_registry = self._dealers.get(make_slug, {})
             reg_coords = make_registry.get(dealer_code)
+            if reg_coords is None and dealer.raw_code and dealer.raw_code.strip():
+                reg_coords = make_registry.get(dealer.raw_code.strip())
             if reg_coords is not None:
                 candidates.append(Geo(lat=reg_coords[0], lon=reg_coords[1], precision="ADDRESS"))
 
-        if dealer.zip:
-            z = dealer.zip.strip()[:5]
-            zip_coords = self._zip5.get(z)
-            if zip_coords is not None:
-                candidates.append(Geo(lat=zip_coords[0], lon=zip_coords[1], precision="ZIP"))
+        zip_coords: tuple[float, float] | None = None
+        if dealer.zip and dealer.zip.strip():
+            zip_coords = self._zip5.get(dealer.zip.strip()[:5])
+        if zip_coords is None:
+            extracted_zip = extract_zip_from_address(dealer.address)
+            if extracted_zip:
+                zip_coords = self._zip5.get(extracted_zip)
+        if zip_coords is not None:
+            candidates.append(Geo(lat=zip_coords[0], lon=zip_coords[1], precision="ZIP"))
 
-        if dealer.city and dealer.state:
+        place_coords: tuple[float, float] | None = None
+        if dealer.city and dealer.city.strip() and dealer.state and dealer.state.strip():
             place_coords = self._places.get(
-                (dealer.city.strip().lower(), dealer.state.strip().upper())
+                (_normalize_place_name(dealer.city), dealer.state.strip().upper())
             )
-            if place_coords is not None:
-                candidates.append(Geo(lat=place_coords[0], lon=place_coords[1], precision="CITY"))
+        if place_coords is None:
+            extracted_place = extract_city_state_from_address(dealer.address)
+            if extracted_place is not None:
+                place_coords = self._places.get(
+                    (_normalize_place_name(extracted_place[0]), extracted_place[1].strip().upper())
+                )
+        if place_coords is not None:
+            candidates.append(Geo(lat=place_coords[0], lon=place_coords[1], precision="CITY"))
 
         search_geo = self.lookup_zip(search_zip) if search_zip else None
 

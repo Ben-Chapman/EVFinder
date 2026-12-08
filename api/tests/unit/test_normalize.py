@@ -24,7 +24,14 @@ from evfinder.normalize.formatters import (
     parse_iso_date,
     title_case,
 )
-from evfinder.normalize.geo import GeoResolver, build_gzip_csv, derive_dealer_code, haversine_miles
+from evfinder.normalize.geo import (
+    GeoResolver,
+    build_gzip_csv,
+    derive_dealer_code,
+    extract_city_state_from_address,
+    extract_zip_from_address,
+    haversine_miles,
+)
 from evfinder.normalize.pipeline import (
     filter_response_by_radius,
     normalize_inventory,
@@ -385,3 +392,264 @@ def test_committed_offline_zip5_dataset_loads_major_us_zips() -> None:
 
     # Non-ZCTA USPS unique ZIP returns None cleanly (never crashes).
     assert resolver.lookup_zip("00501") is None
+
+
+@pytest.mark.parametrize(
+    ("address", "expected_zip"),
+    [
+        ("5746 Van Nuys Blvd, Van Nuys, CA 91401", "91401"),
+        ("5746 Van Nuys Blvd, Van Nuys, CA 91401-1234", "91401"),
+        ("123 Main St, Holtsville, NY 00501, USA", "00501"),
+        ("123 Main St, Beverly Hills, 90210", "90210"),
+        ("123 Main St, Beverly Hills, 90210-4321, United States", "90210"),
+        # 5-digit house numbers and suite numbers must NEVER be misread as ZIP codes.
+        ("20433 Hawthorne Blvd", None),
+        ("10919 Sepulveda Blvd", None),
+        ("10901 183rd St", None),
+        ("123 Main St, Suite 10001", None),
+        ("123 Main St, XX 90210", None),
+        ("", None),
+        (None, None),
+    ],
+)
+def test_extract_zip_from_address(address: str | None, expected_zip: str | None) -> None:
+    assert extract_zip_from_address(address) == expected_zip
+
+
+@pytest.mark.parametrize(
+    ("address", "expected_place"),
+    [
+        ("5746 Van Nuys Blvd, Van Nuys, CA 91401", ("Van Nuys", "CA")),
+        ("801 Santa Monica Blvd, Santa Monica, CA", ("Santa Monica", "CA")),
+        ("801 Santa Monica Blvd, Santa Monica, CA 90401, USA", ("Santa Monica", "CA")),
+        ("100 Congress Ave, Austin TX 78701", ("Austin", "TX")),
+        ("Austin, TX", ("Austin", "TX")),
+        ("5746 Van Nuys Blvd", None),
+        ("123 Main St, Nowhere, ZZ 99999", None),
+        ("", None),
+        (None, None),
+    ],
+)
+def test_extract_city_state_from_address(
+    address: str | None, expected_place: tuple[str, str] | None
+) -> None:
+    assert extract_city_state_from_address(address) == expected_place
+
+
+@pytest.mark.parametrize(
+    ("case_id", "dealer_code", "dealer", "geo_registry_allowed", "expected_precision"),
+    [
+        (
+            "exact_wins_over_all",
+            "hyundai:CA393",
+            RawDealer(
+                raw_code="CA393",
+                name="Keyes Hyundai",
+                address="5746 Van Nuys Blvd, Van Nuys, CA 91401",
+                city="Los Angeles",
+                state="CA",
+                zip="91401",
+                lat=34.174,
+                lon=-118.448,
+            ),
+            True,
+            "EXACT",
+        ),
+        (
+            "address_from_canonical_registry",
+            "hyundai:CA393",
+            RawDealer(raw_code="CA393", name="Keyes Hyundai", address="5746 Van Nuys Blvd"),
+            True,
+            "ADDRESS",
+        ),
+        (
+            "address_from_bare_code_and_lng_key",
+            "hyundai:BARE1",
+            RawDealer(raw_code="BARE1", name="Bare Code Hyundai", address="100 Main St"),
+            True,
+            "ADDRESS",
+        ),
+        (
+            "zip_from_structured_field_when_registry_disallowed",
+            "hyundai:CA393",
+            RawDealer(
+                raw_code="CA393",
+                name="Ford-like Dealer",
+                zip="91401",
+                city="Los Angeles",
+                state="CA",
+            ),
+            False,
+            "ZIP",
+        ),
+        (
+            "zip_extracted_from_address_when_zip_field_missing",
+            "hyundai:ADDRZIP",
+            RawDealer(
+                raw_code="ADDRZIP",
+                name="Address ZIP Dealer",
+                address="801 Santa Monica Blvd, Santa Monica, CA 90401",
+            ),
+            True,
+            "ZIP",
+        ),
+        (
+            "city_from_structured_fields_when_zip_absent",
+            "hyundai:CITYONLY",
+            RawDealer(raw_code="CITYONLY", name="City Dealer", city="Santa Monica", state="CA"),
+            True,
+            "CITY",
+        ),
+        (
+            "city_extracted_from_address_when_zip_and_city_fields_absent",
+            "hyundai:ADDRCITY",
+            RawDealer(
+                raw_code="ADDRCITY",
+                name="Address City Dealer",
+                address="801 Santa Monica Blvd, Santa Monica, CA",
+            ),
+            True,
+            "CITY",
+        ),
+        (
+            "street_only_5digit_house_number_resolves_none",
+            "hyundai:STREETONLY",
+            RawDealer(
+                raw_code="STREETONLY",
+                name="South Bay Hyundai",
+                address="20433 Hawthorne Blvd",
+            ),
+            True,
+            "NONE",
+        ),
+        (
+            "invalid_upstream_lat_falls_down_ladder",
+            "hyundai:BADLAT",
+            RawDealer(
+                raw_code="BADLAT",
+                name="Bad Lat Dealer",
+                address="801 Santa Monica Blvd, Santa Monica, CA 90401",
+                lat=999.0,
+                lon=-118.5,
+            ),
+            True,
+            "ZIP",
+        ),
+    ],
+)
+def test_ups011_geo_ladder_all_rungs(
+    tmp_path: Path,
+    case_id: str,
+    dealer_code: str,
+    dealer: RawDealer,
+    geo_registry_allowed: bool,
+    expected_precision: str,
+) -> None:
+    """UPS-011: table-driven verification of every ladder rung (EXACT, ADDRESS, ZIP, CITY, NONE)."""
+    del case_id
+    geo_dir = tmp_path / "geo"
+    (geo_dir / "dealers").mkdir(parents=True)
+    (geo_dir / "zip5.csv.gz").write_bytes(
+        build_gzip_csv(
+            [
+                {"zip": "90210", "lat": "34.10052", "lon": "-118.41463"},
+                {"zip": "90401", "lat": "34.01480", "lon": "-118.49390"},
+                {"zip": "91401", "lat": "34.18080", "lon": "-118.44890"},
+            ],
+            ["zip", "lat", "lon"],
+        )
+    )
+    (geo_dir / "places.csv.gz").write_bytes(
+        build_gzip_csv(
+            [
+                {"city": "Los Angeles", "state": "CA", "lat": "34.01939", "lon": "-118.41083"},
+                {"city": "Santa Monica", "state": "CA", "lat": "34.01091", "lon": "-118.49824"},
+            ],
+            ["city", "state", "lat", "lon"],
+        )
+    )
+    (geo_dir / "dealers" / "hyundai.json").write_text(
+        json.dumps(
+            {
+                "hyundai:CA393": {"lat": 34.17473, "lon": -118.44861},
+                "BARE1": {"lat": 34.01547, "lng": -118.49635},
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    resolver = GeoResolver.from_dir(geo_dir)
+    geo = resolver.resolve_dealer(
+        make_slug="hyundai",
+        dealer_code=dealer_code,
+        dealer=dealer,
+        geo_registry_allowed=geo_registry_allowed,
+        search_zip="90210",
+        reported_distance_miles=6.3,
+    )
+    assert geo.precision == expected_precision
+    if expected_precision == "NONE":
+        assert geo.lat is None and geo.lon is None
+    else:
+        assert geo.lat is not None and geo.lon is not None
+
+
+def test_committed_offline_places_and_dealer_registry_hygiene() -> None:
+    """UPS-011: committed places.csv.gz and dealers/*.json validate, exclude Ford, and carry no PII."""
+    geo_dir = Path(__file__).resolve().parents[3] / "data" / "geo"
+    places_path = geo_dir / "places.csv.gz"
+    dealers_dir = geo_dir / "dealers"
+    assert places_path.is_file()
+    assert dealers_dir.is_dir()
+
+    dealer_files = sorted(dealers_dir.glob("*.json"))
+    assert any(p.name == "hyundai.json" for p in dealer_files)
+    assert all(p.stem.lower() != "ford" for p in dealer_files)
+
+    allowed_fields = {"dealerCode", "name", "address", "city", "state", "zip", "lat", "lon"}
+    for path in dealer_files:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        assert isinstance(data, dict) and len(data) > 0
+        for code, entry in data.items():
+            assert not code.lower().startswith("ford:")
+            assert isinstance(entry, dict)
+            assert set(entry.keys()).issubset(allowed_fields)
+            assert entry.get("dealerCode") == code
+            assert -90.0 <= float(entry["lat"]) <= 90.0
+            assert -180.0 <= float(entry["lon"]) <= 180.0
+
+    resolver = GeoResolver.from_dir(geo_dir)
+    # Registry lookup resolves seeded LA Hyundai dealer at ADDRESS precision.
+    ca393 = resolver.resolve_dealer(
+        make_slug="hyundai",
+        dealer_code="hyundai:CA393",
+        dealer=RawDealer(
+            raw_code="CA393", name="Keyes Hyundai Of Van Nuys", address="5746 Van Nuys Blvd"
+        ),
+        geo_registry_allowed=True,
+        search_zip="90210",
+        reported_distance_miles=6.3,
+    )
+    assert ca393.precision == "ADDRESS"
+    assert ca393.lat == pytest.approx(34.17473)
+    assert ca393.lon == pytest.approx(-118.44861)
+
+    # Committed Census places.csv.gz resolves city/state dealers offline at CITY precision.
+    for city, state in [
+        ("Santa Monica", "CA"),
+        ("Austin", "TX"),
+        ("Salt Lake City", "UT"),
+        ("New York", "NY"),
+    ]:
+        g_city = resolver.resolve_dealer(
+            make_slug="hyundai",
+            dealer_code="hyundai:UNLISTED",
+            dealer=RawDealer(
+                raw_code="UNLISTED",
+                name="Sample Dealer",
+                address=f"100 Main St, {city}, {state}",
+            ),
+            geo_registry_allowed=True,
+        )
+        assert g_city.precision == "CITY", f"Expected CITY precision for {city}, {state}"
+        assert g_city.lat is not None and g_city.lon is not None
