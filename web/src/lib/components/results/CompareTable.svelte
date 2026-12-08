@@ -126,6 +126,7 @@
 		text-transform: uppercase;
 		color: var(--ink-3);
 		white-space: nowrap;
+		overflow: hidden;
 	}
 	th:first-child {
 		border-top-left-radius: 10px;
@@ -144,6 +145,13 @@
 	@container (max-width: 1180px) {
 		.col-vin {
 			display: none;
+		}
+	}
+	@container (max-width: 820px) {
+		th {
+			padding: 0 5px;
+			font-size: 0.625rem;
+			letter-spacing: 0.04em;
 		}
 	}
 	td {

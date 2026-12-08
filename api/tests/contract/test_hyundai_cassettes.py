@@ -93,7 +93,21 @@ async def test_hyundai_multipage_empty_and_vin_cassettes_validate_against_schema
         first = inv_data["vehicles"][0]
         assert first["vin"] == "7YAKR4DA8VY083865"
         assert first["exteriorSwatchHex"] == "#203c40"
-        assert first["media"]["primary"]["url"].startswith("https://s7d1.scene7.com/")
+        assert first["interiorColor"] == "Dark Green"
+        assert first["interiorSwatchHex"] == "#2f3d34"
+        assert all(v["interiorSwatchHex"] is not None for v in inv_data["vehicles"])
+        interior_hexes = {v["interiorColor"]: v["interiorSwatchHex"] for v in inv_data["vehicles"]}
+        assert interior_hexes == {
+            "Dark Green": "#2f3d34",
+            "Gray": "#8d9094",
+            "Black": "#1c1d20",
+        }
+        primary_media = first["media"]["primary"]
+        assert primary_media["url"].startswith("https://s7d1.scene7.com/is/image/hyundai/")
+        assert "wid=960" in primary_media["url"]
+        assert "fmt=webp-alpha" in primary_media["url"]
+        assert [v["width"] for v in primary_media["variants"]] == [480, 640, 960, 1280, 1600]
+        assert [v["width"] for v in primary_media["profileVariants"]] == [480, 640, 960, 1280, 1600]
         assert first["media"]["hotlinkOnly"] is True
         assert first["links"]["dealerVehiclePage"].startswith("https://")
         assert first["detailRef"] is not None
@@ -129,6 +143,8 @@ async def test_hyundai_multipage_empty_and_vin_cassettes_validate_against_schema
         vin_data = vin_res.json()
         vin_validator.validate(vin_data)
         assert vin_data["vin"] == first["vin"]
+        assert vin_data["listing"]["interiorColor"] == "Dark Green"
+        assert vin_data["listing"]["interiorSwatchHex"] == "#2f3d34"
         assert vin_data["listing"]["dealer"]["geo"]["precision"] == "EXACT"
         assert vin_data["listing"]["retrievedAt"] is not None
         assert len(vin_data["items"]) > 5

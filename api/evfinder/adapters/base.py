@@ -115,6 +115,7 @@ class RawVehicle:
     links: Links
     detail_ref: str | None
     attribution: Attribution | None = None
+    interior_swatch_hex: str | None = None
 
 
 @dataclass(frozen=True, slots=True)

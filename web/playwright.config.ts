@@ -42,7 +42,7 @@ export default defineConfig({
 	projects: [
 		{
 			name: 'chromium',
-			testIgnore: /mobile-iphone\.spec\.ts/,
+			testIgnore: /(mobile-iphone|ipad-picker)\.spec\.ts/,
 			use: {
 				...devices['Desktop Chrome'],
 				viewport: { width: 1280, height: 800 }
@@ -50,7 +50,7 @@ export default defineConfig({
 		},
 		{
 			name: 'firefox',
-			testIgnore: /(mobile-iphone|visual)\.spec\.ts/,
+			testIgnore: /(mobile-iphone|ipad-picker|visual)\.spec\.ts/,
 			use: {
 				...devices['Desktop Firefox'],
 				viewport: { width: 1280, height: 800 }
@@ -67,7 +67,7 @@ export default defineConfig({
 		},
 		{
 			name: 'webkit-iphone',
-			testIgnore: /mobile-desktop-engines\.spec\.ts/,
+			testIgnore: /(mobile-desktop-engines|ipad-picker)\.spec\.ts/,
 			use: {
 				...devices['iPhone 14'],
 				browserName: 'webkit',

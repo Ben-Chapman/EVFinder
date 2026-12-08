@@ -1,9 +1,10 @@
-"""Canonical exterior color-family classifier (RES-001)."""
+"""Canonical exterior color-family classifier and interior upholstery swatch table (RES-001)."""
 
 from __future__ import annotations
 
 import re
 
+from evfinder.normalize.formatters import normalize_hex_color
 from evfinder.schemas.models import ColorFamily
 
 _GENERIC_MAP: dict[str, ColorFamily] = {
@@ -128,3 +129,73 @@ def classify_color_family(
             return family
 
     return "OTHER"
+
+
+# Representative upholstery swatch hexes keyed on interior color names (RES-001).
+# Ordered from distinctive hues and compound tones down to generic grays and black so
+# two-tone names (e.g. "Saturn Black / Off-White" or "Black / Dark Green") resolve to
+# their distinctive upholstery tone while truly unknown strings return None.
+_INTERIOR_SWATCH_RULES: tuple[tuple[re.Pattern[str], str], ...] = (
+    (re.compile(r"\b(dark\s+green|forest\s+green|deep\s+green|cypress)\b"), "#2f3d34"),
+    (re.compile(r"\b(olive|sage|moss|green)\b"), "#4a5c47"),
+    (re.compile(r"\b(burgundy|bordeaux|merlot|oxblood|wine|dark\s+red)\b"), "#5c1f28"),
+    (re.compile(r"\b(adrenaline\s+red|crimson|carmine|scarlet|red)\b"), "#8a222b"),
+    (re.compile(r"\b(navy|midnight\s+blue|dark\s+blue|indigo)\b"), "#24344d"),
+    (re.compile(r"\b(blue|petrol|denim|lagoon|teal)\b"), "#375375"),
+    (re.compile(r"\b(espresso|dark\s+brown|mocha|java|truffle|cocoa)\b"), "#4e392d"),
+    (
+        re.compile(
+            r"\b(cognac|saddle|castanea|terracotta|camel|caramel|toffee|amber|tan|pecan|chestnut|walnut|nougat|okapi|brown)\b"
+        ),
+        "#7a5338",
+    ),
+    (
+        re.compile(
+            r"\b(beige|sand|macchiato|cashmere|parchment|linen|taupe|khaki|ecru|dune|champagne)\b"
+        ),
+        "#c7b89e",
+    ),
+    (
+        re.compile(
+            r"\b(off[\s-]?white|ivory|cream|oyster|alabaster|chalk|vanilla|ceramic|white|snow|pearl)\b"
+        ),
+        "#e5e1d8",
+    ),
+    (
+        re.compile(r"\b(light\s+gr[ae]y|stone|ash|dove|silver|frost|cloud|mist|lunar\s+gr[ae]y)\b"),
+        "#b2b5b8",
+    ),
+    (
+        re.compile(
+            r"\b(dark\s+gr[ae]y|charcoal|graphite|anthracite|basalt|slate|titanium|gunmetal|iron)\b"
+        ),
+        "#43464b",
+    ),
+    (
+        re.compile(r"(?=.*\b(black|ebony|obsidian|onyx|jet)\b)(?=.*\b(gr[ae]y|pewter)\b)"),
+        "#55575b",
+    ),
+    (re.compile(r"\b(gr[ae]y|pewter)\b"), "#8d9094"),
+    (re.compile(r"\b(black|ebony|obsidian|onyx|noir|nero|jet|midnight|carbon)\b"), "#1c1d20"),
+)
+
+
+def resolve_interior_swatch_hex(
+    interior_color: str | None, *, upstream_hex: str | None = None
+) -> str | None:
+    """Resolve an interior upholstery color to a normalized ``#rrggbb`` swatch hex.
+
+    Prefers an upstream-provided hex when valid. Otherwise matches ``interior_color`` against
+    the canonical interior swatch table. Returns ``None`` only when no color is provided or the
+    label cannot be mapped to a known upholstery color family.
+    """
+    direct = normalize_hex_color(upstream_hex)
+    if direct:
+        return direct
+    if not interior_color or not interior_color.strip():
+        return None
+    lower = interior_color.strip().lower()
+    for pattern, hex_val in _INTERIOR_SWATCH_RULES:
+        if pattern.search(lower):
+            return hex_val
+    return None

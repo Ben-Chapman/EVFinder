@@ -64,10 +64,17 @@ class Dealer(Wire):
     geo: Geo
 
 
+class MediaVariant(Wire):
+    width: int
+    url: str
+
+
 class MediaPrimary(Wire):
     url: str
     profile_url: str | None = _omit()
     kind: Literal["RENDER", "PHOTO"]
+    variants: list[MediaVariant] | None = _omit()
+    profile_variants: list[MediaVariant] | None = _omit()
 
 
 class Media(Wire):
@@ -120,6 +127,7 @@ class VehicleCore(Wire):
     exterior_color_family: ColorFamily | None
     exterior_swatch_hex: str | None
     interior_color: str | None
+    interior_swatch_hex: str | None = None
     drivetrain: Drivetrain
     drivetrain_label: str
     msrp: float | None

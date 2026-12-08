@@ -5,6 +5,7 @@ from __future__ import annotations
 import math
 from datetime import date
 from typing import Any
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 from evfinder.adapters.base import (
     AdapterCapabilities,
@@ -36,6 +37,7 @@ from evfinder.schemas.models import (
     Links,
     Media,
     MediaPrimary,
+    MediaVariant,
 )
 from evfinder.upstream.types import (
     UpstreamPayloadError,
@@ -163,31 +165,68 @@ def _parse_status(
     return status, label
 
 
-def _extract_swatch_hex(item: dict[str, Any]) -> str | None:
+_SCENE7_HOST = "s7d1.scene7.com"
+_SCENE7_WIDTHS: tuple[int, ...] = (480, 640, 960, 1280, 1600)
+_SCENE7_DEFAULT_WIDTH = 960
+
+
+def _extract_swatch_hex(item: dict[str, Any], *, key: str = "exterior") -> str | None:
     swatches = item.get("bsiSwatchImages")
     if isinstance(swatches, dict):
-        ext = swatches.get("exterior")
-        if isinstance(ext, list):
-            for candidate in ext:
+        val = swatches.get(key)
+        if isinstance(val, list):
+            for candidate in val:
                 hex_val = normalize_hex_color(candidate if isinstance(candidate, str) else None)
                 if hex_val:
                     return hex_val
-        elif isinstance(ext, str):
-            return normalize_hex_color(ext)
+        elif isinstance(val, str):
+            return normalize_hex_color(val)
     return None
 
 
+def _scene7_url(url: str, width: int) -> str:
+    parsed = urlsplit(url)
+    params = [
+        (k, v)
+        for k, v in parse_qsl(parsed.query, keep_blank_values=False)
+        if k.lower() not in {"wid", "hei", "fmt", "qlt"}
+    ]
+    params.extend([("wid", str(width)), ("fmt", "webp-alpha"), ("qlt", "85")])
+    return urlunsplit((parsed.scheme, parsed.netloc, parsed.path, urlencode(params), ""))
+
+
+def _normalize_media_url(raw_url: Any) -> tuple[str | None, list[MediaVariant] | None]:
+    url = normalize_https_url(raw_url)
+    if not url:
+        return None, None
+    parsed = urlsplit(url)
+    if (parsed.hostname or "").lower() == _SCENE7_HOST and parsed.path.startswith("/is/image/"):
+        variants = [MediaVariant(width=w, url=_scene7_url(url, w)) for w in _SCENE7_WIDTHS]
+        return _scene7_url(url, _SCENE7_DEFAULT_WIDTH), variants
+    return url, None
+
+
 def _extract_media(item: dict[str, Any]) -> Media:
-    hero = normalize_https_url(item.get("exteriorImage"))
-    profile = normalize_https_url(item.get("bsiExteriorImage"))
+    hero, hero_variants = _normalize_media_url(item.get("exteriorImage"))
+    profile, profile_variants = _normalize_media_url(item.get("bsiExteriorImage"))
     if hero:
         return Media(
-            primary=MediaPrimary(url=hero, profile_url=profile, kind="RENDER"),
+            primary=MediaPrimary(
+                url=hero,
+                profile_url=profile,
+                kind="RENDER",
+                variants=hero_variants,
+                profile_variants=profile_variants,
+            ),
             hotlink_only=True,
         )
     if profile:
         return Media(
-            primary=MediaPrimary(url=profile, kind="RENDER"),
+            primary=MediaPrimary(
+                url=profile,
+                kind="RENDER",
+                variants=profile_variants,
+            ),
             hotlink_only=True,
         )
     return Media(hotlink_only=True)
@@ -387,8 +426,9 @@ class HyundaiAdapter:
             trim=_format_trim(item),
             exterior_color=_clean_str(item.get("exteriorColor")),
             exterior_generic_color=_clean_str(item.get("exteriorGenericColor")),
-            exterior_swatch_hex=_extract_swatch_hex(item),
+            exterior_swatch_hex=_extract_swatch_hex(item, key="exterior"),
             interior_color=_clean_str(item.get("interiorColor")),
+            interior_swatch_hex=_extract_swatch_hex(item, key="interior"),
             drivetrain=dt_code,
             drivetrain_label=dt_label,
             msrp=_positive_float(item.get("msrp")),

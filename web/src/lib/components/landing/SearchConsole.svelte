@@ -18,7 +18,8 @@
 		radius = $bindable(),
 		onsubmit,
 		submitLabel = 'Search',
-		layout = 'console'
+		layout = 'console',
+		pickerPresentation = 'popover'
 	}: {
 		models: string[];
 		zip: string;
@@ -26,6 +27,7 @@
 		onsubmit: () => void;
 		submitLabel?: string;
 		layout?: 'console' | 'stack';
+		pickerPresentation?: 'popover' | 'dialog';
 	} = $props();
 
 	// A typed ZIP shows its message once left or submitted; one that arrives invalid from a link shows it at once
@@ -65,7 +67,7 @@
 <form class="console {layout}" method="GET" action="/search" onsubmit={submit} novalidate aria-label="Search EV inventory">
 	<input type="hidden" name="models" value={models.join(',')} />
 	<div class="vehicles">
-		<VehiclesField bind:selected={models} class="h-full" />
+		<VehiclesField bind:selected={models} {pickerPresentation} class="h-full" />
 		{#if modelsError}<p id="models-err-{layout}" class="mt-1 text-[0.75rem] font-medium text-markup" role="alert">{modelsError}</p>{/if}
 	</div>
 

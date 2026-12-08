@@ -19,6 +19,15 @@ test.describe('RES-004 / NFR-005 mobile overflow on desktop engines', () => {
 			await page.goto('/inventory/hyundai/ioniq-5?zip=90210&radius=25&view=table');
 			await expect(page.getByRole('button', { name: /Add to Comparator/ }).first()).toBeVisible();
 			await assertZeroHorizontalOverflow(page, `results-compare@${vp.width}x${vp.height}`);
+
+			if (vp.width === 320) {
+				await page.getByRole('button', { name: /Add to Comparator/ }).nth(0).click();
+				await page.getByRole('button', { name: /Add to Comparator/ }).nth(1).click();
+				await page.locator('button.btn-volt', { hasText: 'Comparator (2)' }).click();
+				await expect(page.getByRole('dialog')).toBeVisible();
+				await assertZeroHorizontalOverflow(page, `comparator@${vp.width}x${vp.height}`);
+				await page.getByRole('dialog').getByRole('button', { name: 'Clear all' }).click();
+			}
 		}
 	});
 });

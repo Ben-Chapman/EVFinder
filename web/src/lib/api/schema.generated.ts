@@ -153,6 +153,7 @@ export interface Listing {
 	exteriorColorFamily: "WHITE" | "BLACK" | "GRAY" | "SILVER" | "BLUE" | "RED" | "GREEN" | "BROWN" | "ORANGE_YELLOW" | "OTHER" | null;
 	exteriorSwatchHex: string | null;
 	interiorColor: string | null;
+	interiorSwatchHex?: string | null;
 	links: Links;
 	make: string;
 	makeSlug: string;
@@ -184,7 +185,14 @@ export interface Media {
 export interface MediaPrimary {
 	kind: "RENDER" | "PHOTO";
 	profileUrl?: string | null;
+	profileVariants?: MediaVariant[] | null;
 	url: string;
+	variants?: MediaVariant[] | null;
+}
+
+export interface MediaVariant {
+	url: string;
+	width: number;
 }
 
 export interface Pricing {
@@ -207,6 +215,7 @@ export interface Vehicle {
 	exteriorColorFamily: "WHITE" | "BLACK" | "GRAY" | "SILVER" | "BLUE" | "RED" | "GREEN" | "BROWN" | "ORANGE_YELLOW" | "OTHER" | null;
 	exteriorSwatchHex: string | null;
 	interiorColor: string | null;
+	interiorSwatchHex?: string | null;
 	links: Links;
 	make: string;
 	makeSlug: string;

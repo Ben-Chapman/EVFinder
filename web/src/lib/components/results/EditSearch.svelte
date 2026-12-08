@@ -49,7 +49,7 @@
 {#if desktop.current}
 	<Sheet bind:open={() => open, (o) => !o && (results.editSearch = null)} {initialFocus} title="Edit search" kicker="Vehicles · ZIP · Radius" variant="center">
 		<div class="p-5">
-			<SearchConsole bind:models bind:zip bind:radius onsubmit={submit} submitLabel="Update" />
+			<SearchConsole bind:models bind:zip bind:radius onsubmit={submit} submitLabel="Update" pickerPresentation="dialog" />
 		</div>
 	</Sheet>
 {:else}

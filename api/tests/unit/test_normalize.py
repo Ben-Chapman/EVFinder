@@ -13,7 +13,7 @@ from evfinder.adapters.hyundai import HyundaiAdapter
 from evfinder.catalog.models import Catalog
 from evfinder.clock import FixedClock
 from evfinder.core.observability import DriftTracker
-from evfinder.normalize.color_family import classify_color_family
+from evfinder.normalize.color_family import classify_color_family, resolve_interior_swatch_hex
 from evfinder.normalize.formatters import (
     format_currency,
     format_date,
@@ -87,6 +87,46 @@ def test_color_family_classifier(
     exterior: str | None, generic: str | None, expected: str | None
 ) -> None:
     assert classify_color_family(exterior, generic_color=generic) == expected
+
+
+@pytest.mark.parametrize(
+    ("interior", "upstream_hex", "expected"),
+    [
+        (None, None, None),
+        ("", None, None),
+        ("   ", None, None),
+        ("Dark Green", "#123456", "#123456"),
+        (None, "#ABCDEF", "#abcdef"),
+        ("Dark Green", "https://s7d1.scene7.com/is/image/hyundai/swatch", "#2f3d34"),
+        ("Black", None, "#1c1d20"),
+        ("Ebony", None, "#1c1d20"),
+        ("Gray", None, "#8d9094"),
+        ("Light Gray", None, "#b2b5b8"),
+        ("Stone Grey Microfiber/Wool", None, "#b2b5b8"),
+        ("Dark Gray", None, "#43464b"),
+        ("Charcoal", None, "#43464b"),
+        ("Jet Black/Gray", None, "#55575b"),
+        ("Beige", None, "#c7b89e"),
+        ("Cashmere", None, "#c7b89e"),
+        ("Tan", None, "#7a5338"),
+        ("Castanea Natural Leather", None, "#7a5338"),
+        ("Mocha Sensafin", None, "#4e392d"),
+        ("Espresso", None, "#4e392d"),
+        ("Ivory", None, "#e5e1d8"),
+        ("Saturn Black / Off-White Vegan SynTex", None, "#e5e1d8"),
+        ("White", None, "#e5e1d8"),
+        ("Navy", None, "#24344d"),
+        ("Denim Blue", None, "#375375"),
+        ("Burgundy", None, "#5c1f28"),
+        ("Jet Black w/ Adrenaline Red accents", None, "#8a222b"),
+        ("Olive", None, "#4a5c47"),
+        ("Unclassified Trim Code XYZ", None, None),
+    ],
+)
+def test_interior_swatch_hex_resolution(
+    interior: str | None, upstream_hex: str | None, expected: str | None
+) -> None:
+    assert resolve_interior_swatch_hex(interior, upstream_hex=upstream_hex) == expected
 
 
 def test_haversine_and_geo_ladder_and_sanity_demotion(

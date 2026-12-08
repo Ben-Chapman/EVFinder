@@ -24,6 +24,7 @@ import type {
 	MapConfig,
 	Media,
 	MediaPrimary,
+	MediaVariant,
 	Pricing,
 	Seller,
 	Vehicle,
@@ -58,6 +59,7 @@ export type {
 	MapConfig,
 	Media,
 	MediaPrimary,
+	MediaVariant,
 	Pricing,
 	Seller,
 	Vehicle as ApiVehicle,
@@ -197,6 +199,8 @@ export interface UiVehicle {
 		kind: MediaPrimary['kind'] | null;
 		render: string | null;
 		profile: string | null;
+		renderVariants?: readonly MediaVariant[];
+		profileVariants?: readonly MediaVariant[];
 		hotlinkOnly: boolean;
 		attribution: string | null;
 	};

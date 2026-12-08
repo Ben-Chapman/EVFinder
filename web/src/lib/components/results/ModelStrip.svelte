@@ -105,7 +105,7 @@
 							</p>
 						{/if}
 					</div>
-					{#if load?.state === 'ready' && s.n > 0}
+					{#if load?.state === 'ready'}
 						<button
 							type="button"
 							class="absolute inset-0 rounded-[10px]"

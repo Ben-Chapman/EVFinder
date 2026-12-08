@@ -74,9 +74,13 @@ test.describe('Hyundai IONIQ 5 core E2E journeys', () => {
 		await expect(page.locator('section[aria-label="Selected models"]').getByText('ONLY', { exact: true })).toBeVisible();
 		await page.getByRole('button', { name: 'Show all models' }).click();
 
-		// Switch views (Builds + grouped ×N chip, Dealers, Map + zero CSP violations, Compare) with zero refetches.
+		// Switch views (Builds + grouped ×N chip + responsive 640/1280 srcset, Dealers, Map + zero CSP violations, Compare) with zero refetches.
 		await page.getByRole('tab', { name: 'Builds' }).click();
 		await expect(page).toHaveURL(/view=builds/);
+
+		const cardImg = page.locator('.media.card img.render').first();
+		await expect(cardImg).toHaveAttribute('src', /wid=640&fmt=webp-alpha/);
+		await expect(cardImg).toHaveAttribute('srcset', /wid=640.*1x.*wid=1280.*2x/);
 
 		// Builds view: grouped cards with >1 vehicle show upper-right ×N chip; none when grouping is off.
 		const multiChip = page.getByRole('img', { name: /^\d+ identical builds$/ }).first();
@@ -147,6 +151,9 @@ test.describe('Hyundai IONIQ 5 core E2E journeys', () => {
 		expect(firstVin).toMatch(/^[A-HJ-NPR-Z0-9]{17}$/);
 		await expect(dialog).toContainText(firstVin);
 		await expect(dialog).toContainText('MSRP');
+		const heroImg = dialog.locator('.media.hero img.render').first();
+		await expect(heroImg).toHaveAttribute('src', /wid=960&fmt=webp-alpha/);
+		await expect(heroImg).toHaveAttribute('srcset', /wid=960.*1x.*wid=1600.*2x/);
 
 		// Capture Share Window Sticker URL via clipboard stub (DET-004, URL-008: vehicle-only, zero zip/models).
 		await page.evaluate(() => {
@@ -365,6 +372,82 @@ test.describe('Hyundai IONIQ 5 core E2E journeys', () => {
 		await expect(page).toHaveURL(/compare=1/);
 		await expect(dialog.getByRole('button', { name: 'Share Comparator link' })).toBeVisible();
 
+		// VIEW-006: VIN row uses site sans font at table size (not monospace), 17 contiguous chars,
+		// per-VIN Copy button copies raw VIN, equal column widths, identical 16:10 media boxes,
+		// responsive thumb srcset (480/960), and interior color swatches (no hatched disc).
+		const thumbImg = dialog.locator('.media.thumb img.render').first();
+		await expect(thumbImg).toHaveAttribute('src', /wid=480&fmt=webp-alpha/);
+		await expect(thumbImg).toHaveAttribute('srcset', /wid=480.*1x.*wid=960.*2x/);
+
+		const vinSpans = dialog.locator('[data-comparator-vin]');
+		await expect(vinSpans).toHaveCount(3);
+		const comparatorAudit = await dialog.evaluate((dlg) => {
+			const vins = [...dlg.querySelectorAll('[data-comparator-vin]')];
+			const firstVin = vins[0] as HTMLElement | undefined;
+			const trimRow = [...dlg.querySelectorAll('tbody tr')].find(
+				(tr) => tr.querySelector('th')?.textContent?.trim() === 'Trim'
+			);
+			const trimCell = trimRow?.querySelector('td') as HTMLElement | null;
+			const vinStyle = firstVin ? getComputedStyle(firstVin) : null;
+			const trimStyle = trimCell ? getComputedStyle(trimCell) : null;
+			const colWidths = [...dlg.querySelectorAll('thead th.vcol')].map((el) =>
+				Math.round(el.getBoundingClientRect().width)
+			);
+			const mediaBoxes = [...dlg.querySelectorAll('thead .media')].map((el) => {
+				const r = el.getBoundingClientRect();
+				return { w: Math.round(r.width), h: Math.round(r.height) };
+			});
+			const interiorRow = [...dlg.querySelectorAll('tbody tr')].find(
+				(tr) => tr.querySelector('th')?.textContent?.trim() === 'Interior'
+			);
+			const hatchedInteriorChips = interiorRow?.querySelectorAll('.chip.none').length ?? -1;
+			return {
+				texts: vins.map((v) => v.textContent ?? ''),
+				vinFont: vinStyle?.fontFamily ?? '',
+				trimFont: trimStyle?.fontFamily ?? '',
+				vinSize: vinStyle?.fontSize ?? '',
+				trimSize: trimStyle?.fontSize ?? '',
+				colWidths,
+				mediaBoxes,
+				hatchedInteriorChips
+			};
+		});
+		for (const vinText of comparatorAudit.texts) {
+			expect(vinText).toMatch(/^[A-HJ-NPR-Z0-9]{17}$/);
+		}
+		expect(comparatorAudit.vinFont).toBe(comparatorAudit.trimFont);
+		expect(comparatorAudit.vinFont.toLowerCase()).not.toContain('mono');
+		expect(comparatorAudit.vinFont.toLowerCase()).not.toContain('inconsolata');
+		expect(comparatorAudit.vinSize).toBe(comparatorAudit.trimSize);
+		expect(Math.max(...comparatorAudit.colWidths) - Math.min(...comparatorAudit.colWidths)).toBeLessThanOrEqual(1);
+		expect(
+			Math.max(...comparatorAudit.mediaBoxes.map((b) => b.w)) -
+				Math.min(...comparatorAudit.mediaBoxes.map((b) => b.w))
+		).toBeLessThanOrEqual(1);
+		expect(
+			Math.max(...comparatorAudit.mediaBoxes.map((b) => b.h)) -
+				Math.min(...comparatorAudit.mediaBoxes.map((b) => b.h))
+		).toBeLessThanOrEqual(1);
+		expect(comparatorAudit.hatchedInteriorChips).toBe(0);
+
+		const firstVinText = comparatorAudit.texts[0];
+		await page.evaluate(() => {
+			(window as unknown as { __copiedVin?: string }).__copiedVin = '';
+			Object.defineProperty(navigator, 'clipboard', {
+				configurable: true,
+				value: {
+					writeText: async (text: string) => {
+						(window as unknown as { __copiedVin?: string }).__copiedVin = text;
+					}
+				}
+			});
+		});
+		await dialog.getByRole('button', { name: `Copy VIN ${firstVinText}` }).click();
+		const copiedVin = await page.evaluate(
+			() => (window as unknown as { __copiedVin?: string }).__copiedVin ?? ''
+		);
+		expect(copiedVin).toBe(firstVinText);
+
 		// URL-004: Browser Back closes the Comparator and keeps the results + starred vehicles.
 		await page.goBack();
 		await expect(dialog).toBeHidden();
@@ -493,5 +576,36 @@ test.describe('Hyundai IONIQ 5 core E2E journeys', () => {
 		} finally {
 			await freshContext.close();
 		}
+	});
+
+	test('0-inventory model chip is selectable with ONLY, shows per-model empty message, and Clear filters resets it', async ({
+		page
+	}) => {
+		await installOfflineRoutes(page);
+
+		// Multi-model search: IONIQ 5 returns 14 vehicles; IONIQ 6 returns 0 vehicles from offline fixture server.
+		await page.goto('/search?models=hyundai/ioniq-5,hyundai/ioniq-6&zip=90210&radius=25&view=table');
+		await expect((await resultRows(page)).first()).toBeVisible();
+
+		// Interior swatches are resolved server-side (no hatched disc on known Hyundai interior colors).
+		if (await isWideLayout(page)) {
+			const firstInteriorChip = page.locator('tbody tr').first().locator('td').nth(2).locator('.chip').nth(1);
+			await expect(firstInteriorChip).not.toHaveClass(/\bnone\b/);
+		}
+
+		// The 0-vehicle IONIQ 6 chip is clickable for ONLY isolation.
+		const zeroOnlyBtn = page.getByRole('button', { name: 'Show only Hyundai IONIQ 6' });
+		await expect(zeroOnlyBtn).toBeVisible();
+		await expect(zeroOnlyBtn).toHaveAttribute('aria-pressed', 'false');
+		await zeroOnlyBtn.click();
+
+		await expect(page).toHaveURL(/only=hyundai\/ioniq-6/);
+		await expect(page.getByRole('button', { name: 'Show all models' })).toHaveAttribute('aria-pressed', 'true');
+		await expect(page.getByText('No Hyundai IONIQ 6 vehicles within 25 miles')).toBeVisible();
+
+		// Clear filters resets ONLY isolation and restores IONIQ 5 vehicles.
+		await page.getByRole('button', { name: 'Clear filters' }).click();
+		await expect(page).not.toHaveURL(/only=/);
+		await expect((await resultRows(page)).first()).toBeVisible();
 	});
 });

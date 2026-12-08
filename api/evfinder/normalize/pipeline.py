@@ -7,7 +7,7 @@ from datetime import datetime
 from evfinder.adapters.base import Adapter, AdapterQuery, ParsedInventory, RawDealer, RawVehicle
 from evfinder.catalog.models import Catalog, CatalogMake, CatalogModel
 from evfinder.core.observability import DriftTracker
-from evfinder.normalize.color_family import classify_color_family
+from evfinder.normalize.color_family import classify_color_family, resolve_interior_swatch_hex
 from evfinder.normalize.formatters import (
     format_phone_e164,
     normalize_hex_color,
@@ -92,6 +92,9 @@ def normalize_vehicle_core(
         exterior_color_family=family,
         exterior_swatch_hex=normalize_hex_color(raw.exterior_swatch_hex),
         interior_color=int_color,
+        interior_swatch_hex=resolve_interior_swatch_hex(
+            int_color, upstream_hex=raw.interior_swatch_hex
+        ),
         drivetrain=raw.drivetrain,
         drivetrain_label=raw.drivetrain_label,
         msrp=msrp,

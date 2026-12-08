@@ -198,17 +198,21 @@
 									{:else if r.label === 'Status'}
 										<span class="block min-w-0 [&>span]:whitespace-normal"><Availability vehicle={v} /></span>
 									{:else if r.label === 'Interior'}
-										<span class="line-clamp-2" title={v.interiorColor ?? 'Not listed'}>{r.cell(v)}</span>
+										<span class="flex min-w-0 items-center gap-1.5" title={v.interiorColor ?? 'Not listed'}>
+											<PaintChip swatch={v.interiorSwatch ? { hex: v.interiorSwatch } : null} size={12} />
+											<span class="min-w-0 line-clamp-2">{r.cell(v)}</span>
+										</span>
 									{:else if r.label === 'VIN'}
-										<span class="inline-flex flex-wrap items-center gap-1.5">
-											<span class="break-all">{r.cell(v)}</span>
+										<span class="inline-flex items-center gap-1.5">
+											<span class="whitespace-nowrap text-ink" data-comparator-vin>{r.cell(v)}</span>
 											<button
 												type="button"
-												class="inline-flex h-7 items-center gap-1 rounded px-1.5 text-[0.75rem] font-semibold text-volt-ink hover:bg-volt-soft"
+												class="inline-flex size-7 shrink-0 items-center justify-center rounded text-ink-3 hover:bg-volt-soft hover:text-volt-ink"
 												aria-label="Copy VIN {v.vin}"
+												title="Copy VIN"
 												onclick={() => copyText(v.vin, `VIN ${v.vin} copied`)}
 											>
-												<Copy size={12} strokeWidth={2} />Copy
+												<Copy size={13} strokeWidth={2} />
 											</button>
 										</span>
 									{:else}
@@ -244,8 +248,8 @@
 	table {
 		table-layout: fixed;
 		width: 100%;
-		/* 160px per vehicle keeps a full VIN on one line. */
-		min-width: calc(var(--label) + var(--n) * 160px);
+		/* 196px per vehicle keeps a full 17-char sans VIN plus its copy button on one contiguous line. */
+		min-width: calc(var(--label) + var(--n) * 196px);
 	}
 	.label-col {
 		width: var(--label);
@@ -288,10 +292,10 @@
 			letter-spacing: 0.08em;
 		}
 		.vcol {
-			padding: 12px;
+			padding: 10px 12px;
 		}
 		td {
-			padding: 9px 12px;
+			padding: 7px 12px;
 		}
 	}
 	.msrp-tag {

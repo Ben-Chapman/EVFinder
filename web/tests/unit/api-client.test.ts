@@ -11,7 +11,7 @@ import {
 	loadVinDetail,
 	reportClientError
 } from '#lib/api/client.ts';
-import { mapColorFamily, mapDealer, resolveVehicleImage } from '#lib/api/mappers.ts';
+import { mapColorFamily, mapDealer, pickMediaSrcset, resolveVehicleImage } from '#lib/api/mappers.ts';
 import type {
 	ApiInventoryResponse,
 	ApiVinDetailResponse,
@@ -472,6 +472,14 @@ describe('api/client & mappers', () => {
 				kind: 'RENDER' as const,
 				render: 'https://img.example/render.png',
 				profile: 'https://img.example/profile.png',
+				renderVariants: [
+					{ width: 480, url: 'https://img.example/render?wid=480' },
+					{ width: 640, url: 'https://img.example/render?wid=640' },
+					{ width: 960, url: 'https://img.example/render?wid=960' },
+					{ width: 1280, url: 'https://img.example/render?wid=1280' },
+					{ width: 1600, url: 'https://img.example/render?wid=1600' }
+				],
+				profileVariants: [{ width: 960, url: 'https://img.example/profile?wid=960' }],
 				hotlinkOnly: true,
 				attribution: null
 			}
@@ -481,11 +489,13 @@ describe('api/client & mappers', () => {
 		expect(resolveVehicleImage(v, { photos })).toEqual({
 			tier: 'upstream',
 			url: 'https://img.example/render.png',
+			variants: v.media.renderVariants,
 			kind: 'RENDER'
 		});
 		expect(resolveVehicleImage(v, { angle: 'profile', photos })).toEqual({
 			tier: 'upstream',
 			url: 'https://img.example/profile.png',
+			variants: v.media.profileVariants,
 			kind: 'RENDER'
 		});
 		expect(
@@ -497,5 +507,27 @@ describe('api/client & mappers', () => {
 		expect(
 			resolveVehicleImage(v, { failedUrl: 'https://img.example/render.png', photos: [] })
 		).toEqual({ tier: 'fallback' });
+
+		// Responsive 1x/2x srcset per display slot (thumb, card, hero) and fallback without variants.
+		expect(pickMediaSrcset(v.media.render, v.media.renderVariants, 'thumb')).toEqual({
+			src: 'https://img.example/render?wid=480',
+			srcset: 'https://img.example/render?wid=480 1x, https://img.example/render?wid=960 2x'
+		});
+		expect(pickMediaSrcset(v.media.render, v.media.renderVariants, 'card')).toEqual({
+			src: 'https://img.example/render?wid=640',
+			srcset: 'https://img.example/render?wid=640 1x, https://img.example/render?wid=1280 2x'
+		});
+		expect(pickMediaSrcset(v.media.render, v.media.renderVariants, 'hero')).toEqual({
+			src: 'https://img.example/render?wid=960',
+			srcset: 'https://img.example/render?wid=960 1x, https://img.example/render?wid=1600 2x'
+		});
+		expect(pickMediaSrcset(v.media.profile, v.media.profileVariants, 'card')).toEqual({
+			src: 'https://img.example/profile?wid=960',
+			srcset: undefined
+		});
+		expect(pickMediaSrcset('https://img.example/raw.png', undefined, 'card')).toEqual({
+			src: 'https://img.example/raw.png',
+			srcset: undefined
+		});
 	});
 });

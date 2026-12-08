@@ -8,6 +8,7 @@
 		DET003_RIGHT_SECTIONS,
 		type DetailItem,
 		type DetailSection,
+		type MediaVariant,
 		type UiVehicle,
 		type UiVinDetail
 	} from '#lib/api/types.ts';
@@ -102,22 +103,37 @@
 
 	// Gallery: VIN detail media takes precedence over inventory media (RES-001).
 	const views = $derived.by(() => {
-		const out: { label: string; url: string }[] = [];
+		const out: { label: string; url: string; variants?: readonly MediaVariant[] }[] = [];
 		if (!v) return out;
-		const candidates: [string, string | null | undefined][] = [
-			['3/4 front', info?.media?.primary?.url ?? v.media.render],
-			['Profile', info?.media?.primary?.profileUrl ?? v.media.profile],
-			...(info?.media?.angles ?? []).map((url, idx): [string, string] => [`Angle ${idx + 2}`, url])
+		const detailPrimary = info?.media?.primary ?? null;
+		const candidates: [string, string | null | undefined, readonly MediaVariant[] | undefined][] = [
+			[
+				'3/4 front',
+				detailPrimary?.url ?? v.media.render,
+				detailPrimary?.url ? (detailPrimary.variants ?? undefined) : v.media.renderVariants
+			],
+			[
+				'Profile',
+				detailPrimary?.profileUrl ?? v.media.profile,
+				detailPrimary?.profileUrl
+					? (detailPrimary.profileVariants ?? undefined)
+					: v.media.profileVariants
+			],
+			...(info?.media?.angles ?? []).map(
+				(url, idx): [string, string, undefined] => [`Angle ${idx + 2}`, url, undefined]
+			)
 		];
-		for (const [label, url] of candidates) {
-			if (url && !out.some((o) => o.url === url)) out.push({ label, url });
+		for (const [label, url, variants] of candidates) {
+			if (url && !out.some((o) => o.url === url)) out.push({ label, url, variants });
 		}
 		return out;
 	});
 
 	const current = $derived(views[view] ?? null);
 	const heroVehicle = $derived(
-		v && current ? { ...v, media: { ...v.media, render: current.url } } : v
+		v && current
+			? { ...v, media: { ...v.media, render: current.url, renderVariants: current.variants } }
+			: v
 	);
 
 	const d = $derived(v ? priceDelta(v) : null);

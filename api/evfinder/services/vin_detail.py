@@ -347,6 +347,11 @@ class VinDetailService:
             ):
                 updates["exterior_swatch_hex"] = index_entry.vehicle.exterior_swatch_hex
             if (
+                core.interior_swatch_hex is None
+                and index_entry.vehicle.interior_swatch_hex is not None
+            ):
+                updates["interior_swatch_hex"] = index_entry.vehicle.interior_swatch_hex
+            if (
                 core.links.dealer_vehicle_page is None
                 and index_entry.vehicle.links.dealer_vehicle_page is not None
             ):

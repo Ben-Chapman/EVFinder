@@ -9,7 +9,7 @@ const TARGET_URL = process.env.EVF_E2E_BASE_URL ?? 'http://127.0.0.1:18765';
 
 export default defineConfig({
 	testDir: './tests/e2e',
-	testIgnore: /(visual|mobile-iphone|mobile-desktop-engines)\.spec\.ts/,
+	testIgnore: /(visual|mobile-iphone|mobile-desktop-engines|ipad-picker)\.spec\.ts/,
 	fullyParallel: false,
 	forbidOnly: true,
 	retries: 1,

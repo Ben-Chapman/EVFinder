@@ -184,8 +184,12 @@ def test_hyundai_inventory_pinned_behaviors_and_multi_year_and_drift(
     assert v0.availability.label == "Available Now"
     assert v0.availability.date is None
     assert v0.media.primary is not None
-    assert v0.media.primary.url == "https://s7d1.scene7.com/is/image/hyundai/ioniq5-hero"
-    assert v0.media.primary.profile_url == "https://s7d1.scene7.com/is/image/hyundai/ioniq5-profile"
+    assert v0.media.primary.url == (
+        "https://s7d1.scene7.com/is/image/hyundai/ioniq5-hero?wid=960&fmt=webp-alpha&qlt=85"
+    )
+    assert v0.media.primary.profile_url == (
+        "https://s7d1.scene7.com/is/image/hyundai/ioniq5-profile?wid=960&fmt=webp-alpha&qlt=85"
+    )
     assert v0.media.primary.kind == "RENDER"
     assert v0.media.hotlink_only is True
     assert (
@@ -447,7 +451,9 @@ async def test_hyundai_adapter_edge_branches_for_inventory_and_detail(
     v99 = by_vin["7YAKN4DA0TY064699"]
     assert v99.msrp is None
     assert v99.media.primary is not None
-    assert v99.media.primary.url == "https://s7d1.scene7.com/is/image/hyundai/ioniq5"
+    assert v99.media.primary.url == (
+        "https://s7d1.scene7.com/is/image/hyundai/ioniq5?wid=960&fmt=webp-alpha&qlt=85"
+    )
     assert v99.media.primary.profile_url is None
     assert v99.exterior_swatch_hex == "#112233"
     assert v99.availability_status == "UNKNOWN"
@@ -459,7 +465,9 @@ async def test_hyundai_adapter_edge_branches_for_inventory_and_detail(
     assert v98.drivetrain == "UNKNOWN"
     assert v98.dealer is None
     assert v98.media.primary is not None
-    assert v98.media.primary.url == "https://s7d1.scene7.com/is/image/hyundai/v2-profile"
+    assert v98.media.primary.url == (
+        "https://s7d1.scene7.com/is/image/hyundai/v2-profile?wid=960&fmt=webp-alpha&qlt=85"
+    )
 
     with pytest.raises(UpstreamPayloadError):
         adapter.parse([json_upstream_response({"data": {"items": "bad"}})], q)
@@ -561,3 +569,67 @@ async def test_hyundai_adapter_edge_branches_for_inventory_and_detail(
 
     with pytest.raises(UpstreamPayloadError):
         adapter.parse_detail("7YAKN4DA0TY064699", json_upstream_response(["bad"]), ref=None)
+
+
+def test_hyundai_scene7_media_variants_and_interior_swatch(catalog: Catalog) -> None:
+    make = catalog.make("hyundai")
+    assert make is not None
+    model = make.model("ioniq-5")
+    assert model is not None
+    adapter = HyundaiAdapter()
+    q = AdapterQuery(model=model, years=(2025, 2026, 2027), zip="90210", radius_mi=25)
+
+    items = [
+        # 1. Scene7 hero + profile + existing wid override + direct upstream interior hex.
+        _make_bsi_item(
+            vin="7YAKN4DA0TY064701",
+            exteriorImage="//s7d1.scene7.com/is/image/hyundai/ioniq5-hero?wid=400&bgc=fff",
+            bsiExteriorImage="//s7d1.scene7.com/is/image/hyundai/ioniq5-profile",
+            bsiSwatchImages={"exterior": ["#203c40"], "interior": ["#3A4B5C"]},
+        ),
+        # 2. Profile-only Scene7 image + Scene7 URL interior swatch (not hex).
+        _make_bsi_item(
+            vin="7YAKN4DA0TY064702",
+            exteriorImage=None,
+            bsiExteriorImage="//s7d1.scene7.com/is/image/hyundai/ioniq5-profile",
+            bsiSwatchImages={
+                "exterior": "#112233",
+                "interior": "//s7d1.scene7.com/is/image/hyundai/swatch-dark-green",
+            },
+        ),
+        # 3. Non-Scene7 HTTPS image passes through unchanged without synthetic variants.
+        _make_bsi_item(
+            vin="7YAKN4DA0TY064703",
+            exteriorImage="https://www.hyundaiusa.com/assets/ioniq5.png",
+            bsiExteriorImage=None,
+            bsiSwatchImages={"exterior": ["#445566"], "interior": "#778899"},
+        ),
+    ]
+    parsed = adapter.parse(
+        [json_upstream_response({"data": {"total": 3, "totalPages": 1, "items": items}})], q
+    )
+    by_vin = {v.vin: v for v in parsed.vehicles}
+
+    v1 = by_vin["7YAKN4DA0TY064701"]
+    assert v1.interior_swatch_hex == "#3a4b5c"
+    assert v1.media.primary is not None
+    assert v1.media.primary.url == (
+        "https://s7d1.scene7.com/is/image/hyundai/ioniq5-hero?bgc=fff&wid=960&fmt=webp-alpha&qlt=85"
+    )
+    assert v1.media.primary.variants is not None
+    assert [var.width for var in v1.media.primary.variants] == [480, 640, 960, 1280, 1600]
+    assert v1.media.primary.profile_variants is not None
+    assert [var.width for var in v1.media.primary.profile_variants] == [480, 640, 960, 1280, 1600]
+
+    v2 = by_vin["7YAKN4DA0TY064702"]
+    assert v2.interior_swatch_hex is None
+    assert v2.media.primary is not None
+    assert "ioniq5-profile?wid=960&fmt=webp-alpha&qlt=85" in v2.media.primary.url
+    assert v2.media.primary.variants is not None
+    assert len(v2.media.primary.variants) == 5
+
+    v3 = by_vin["7YAKN4DA0TY064703"]
+    assert v3.interior_swatch_hex == "#778899"
+    assert v3.media.primary is not None
+    assert v3.media.primary.url == "https://www.hyundaiusa.com/assets/ioniq5.png"
+    assert v3.media.primary.variants is None

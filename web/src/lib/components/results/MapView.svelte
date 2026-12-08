@@ -11,6 +11,7 @@
 	import PaintChip from '../ui/PaintChip.svelte';
 	import PriceDelta from '../ui/PriceDelta.svelte';
 	import Availability from './Availability.svelte';
+	import EmptyState from './EmptyState.svelte';
 	import StarButton from './StarButton.svelte';
 
 	// Dealer map: MapLibre is loaded only here. Pins are clustered in screen space so auto-mall
@@ -377,6 +378,8 @@
 			<button type="button" class="chip-toggle shrink-0" onclick={() => (results.dealerFocus = null)}>All dealers</button>
 		</div>
 		<ul class="grid grid-cols-1 gap-1">{#each focusedVehicles as v (v.vin)}{@render vehicleRow(v)}{/each}</ul>
+	{:else if listDealers.length === 0}
+		<EmptyState />
 	{:else}
 		<ul class="grid grid-cols-1 gap-1.5">
 			{#each listDealers as d (d.key)}

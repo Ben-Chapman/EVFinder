@@ -1,14 +1,20 @@
 <script lang="ts">
-	import { Popover } from 'bits-ui';
+	import { Dialog, Popover } from 'bits-ui';
 	import ChevronDown from '@lucide/svelte/icons/chevron-down';
+	import X from '@lucide/svelte/icons/x';
 	import { catalog } from '#lib/state/catalog.svelte.ts';
 	import { desktop } from '#lib/state/ui.svelte.ts';
 	import { MAX_MODELS, plainName } from '#lib/url/codec.ts';
 	import Sheet from '../ui/Sheet.svelte';
 	import ModelPicker from './ModelPicker.svelte';
 
-	let { selected = $bindable(), class: klass = '' }: { selected: string[]; class?: string } = $props();
+	let {
+		selected = $bindable(),
+		pickerPresentation = 'popover',
+		class: klass = ''
+	}: { selected: string[]; pickerPresentation?: 'popover' | 'dialog'; class?: string } = $props();
 	let open = $state(false);
+	const dialogId = $props.id();
 	const names = $derived(selected.map((k) => plainName(catalog.get(k)?.model ?? k)));
 	const fullNames = $derived(
 		selected.map((k) => {
@@ -16,6 +22,11 @@
 			return m ? `${m.make} ${plainName(m.model)}` : k;
 		})
 	);
+
+	function focusDialog(e: Event) {
+		e.preventDefault();
+		document.getElementById(dialogId)?.focus({ preventScroll: true });
+	}
 </script>
 
 {#snippet face()}
@@ -33,7 +44,46 @@
 	</span>
 {/snippet}
 
-{#if desktop.current}
+{#if desktop.current && pickerPresentation === 'dialog'}
+	<button
+		type="button"
+		class="field {klass}"
+		data-model-picker
+		aria-haspopup="dialog"
+		aria-expanded={open}
+		aria-label="Vehicles: {fullNames.join(', ') || 'None selected'}. Change"
+		onclick={() => (open = true)}
+	>
+		{@render face()}
+	</button>
+	<Dialog.Root bind:open>
+		<Dialog.Portal>
+			<Dialog.Overlay class="anim-fade fixed inset-0 z-[70] bg-[rgb(var(--scrim)/0.55)] backdrop-blur-[2px]" />
+			<Dialog.Content
+				id={dialogId}
+				tabindex={-1}
+				onOpenAutoFocus={focusDialog}
+				data-model-picker-dialog
+				class="anim-pop fixed top-1/2 left-1/2 z-[71] flex h-[min(80dvh,720px)] w-[min(780px,calc(100vw-32px))] -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-[12px] border border-line bg-surface shadow-lift outline-none"
+			>
+				<div class="flex min-h-14 shrink-0 items-center gap-2 border-b border-line px-5 py-2">
+					<div class="min-w-0 flex-1">
+						<p class="label-micro truncate">Vehicles</p>
+						<Dialog.Title class="display truncate text-[1.25rem] leading-tight font-semibold">Choose 1–5 EVs</Dialog.Title>
+					</div>
+					<Dialog.Close class="-mr-2 grid size-11 shrink-0 place-items-center rounded-md text-ink-2 hover:bg-surface-2 hover:text-ink" aria-label="Close">
+						<X size={20} strokeWidth={1.75} />
+					</Dialog.Close>
+				</div>
+				<ModelPicker bind:selected layout="two-pane" fill />
+				<div class="flex shrink-0 items-center justify-between border-t border-line px-5 py-3">
+					<p class="text-[0.8125rem] text-ink-3">Pick up to five EVs to cross-shop in one search.</p>
+					<Dialog.Close class="btn-volt h-10 px-5">Done</Dialog.Close>
+				</div>
+			</Dialog.Content>
+		</Dialog.Portal>
+	</Dialog.Root>
+{:else if desktop.current}
 	<Popover.Root bind:open>
 		<Popover.Trigger class="field {klass}" data-model-picker aria-label="Vehicles: {fullNames.join(', ') || 'None selected'}. Change">
 			{@render face()}

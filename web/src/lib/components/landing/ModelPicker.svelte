@@ -11,8 +11,9 @@
 	let {
 		selected = $bindable([]),
 		layout = 'sheet',
-		autofocus = false
-	}: { selected?: string[]; layout?: 'sheet' | 'two-pane'; autofocus?: boolean } = $props();
+		autofocus = false,
+		fill = false
+	}: { selected?: string[]; layout?: 'sheet' | 'two-pane'; autofocus?: boolean; fill?: boolean } = $props();
 
 	let query = $state('');
 	const selectable = $derived(catalog.selectableModels);
@@ -78,7 +79,7 @@
 	</li>
 {/snippet}
 
-<div class="flex min-h-0 flex-col {layout === 'two-pane' ? 'h-[min(520px,70dvh)] shrink' : ''}">
+<div class="flex min-h-0 flex-col {layout === 'two-pane' ? (fill ? 'flex-1' : 'h-[min(520px,70dvh)] shrink') : ''}">
 	<div class="shrink-0 border-b border-line bg-surface px-4 pt-3 pb-3 md:px-5 {layout === 'sheet' ? 'sticky top-0 z-[2]' : ''}">
 		<div class="mb-2.5 flex flex-wrap items-center gap-1.5" role="group" aria-label="Selected vehicles">
 			{#each selected as key (key)}

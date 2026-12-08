@@ -11,6 +11,7 @@ import type {
 	DetailItem,
 	DetailSection,
 	Listing,
+	MediaVariant,
 	UiDealer,
 	UiInventoryResponse,
 	UiVehicle,
@@ -80,6 +81,8 @@ function mapMedia(media: ApiVehicle['media']): UiVehicle['media'] {
 		kind: primary?.kind ?? null,
 		render: primary?.url ?? null,
 		profile: primary?.profileUrl ?? null,
+		renderVariants: primary?.variants ?? [],
+		profileVariants: primary?.profileVariants ?? [],
 		hotlinkOnly: media.hotlinkOnly,
 		attribution: media.attribution ?? null
 	};
@@ -101,7 +104,7 @@ export function mapVehicle(v: ApiVehicle, dealers: Record<string, ApiDealer>): U
 		exteriorFamily: mapColorFamily(v.exteriorColorFamily),
 		exteriorSwatch: v.exteriorSwatchHex ? { hex: v.exteriorSwatchHex } : null,
 		interiorColor: v.interiorColor,
-		interiorSwatch: null,
+		interiorSwatch: v.interiorSwatchHex ?? null,
 		drivetrain: v.drivetrain,
 		drivetrainLabel: v.drivetrainLabel,
 		msrp: v.msrp,
@@ -135,7 +138,7 @@ export function mapListing(listing: Listing, ref: string | null): UiVehicle {
 		exteriorFamily: mapColorFamily(listing.exteriorColorFamily),
 		exteriorSwatch: listing.exteriorSwatchHex ? { hex: listing.exteriorSwatchHex } : null,
 		interiorColor: listing.interiorColor,
-		interiorSwatch: null,
+		interiorSwatch: listing.interiorSwatchHex ?? null,
 		drivetrain: listing.drivetrain,
 		drivetrainLabel: listing.drivetrainLabel,
 		msrp: listing.msrp,
@@ -293,9 +296,36 @@ export function mapCatalogResponse(res: CatalogResponse): CatalogLookup {
 }
 
 export type ResolvedVehicleImage =
-	| { tier: 'upstream'; url: string; kind: 'RENDER' | 'PHOTO' }
+	| { tier: 'upstream'; url: string; variants?: readonly MediaVariant[]; kind: 'RENDER' | 'PHOTO' }
 	| { tier: 'catalog'; photo: CatalogPhoto }
 	| { tier: 'fallback' };
+
+const MEDIA_SLOT_WIDTHS: Readonly<Record<'thumb' | 'card' | 'hero', readonly [number, number]>> = {
+	thumb: [480, 960],
+	card: [640, 1280],
+	hero: [960, 1600]
+};
+
+/** Pick 1x/2x URLs from server-normalized responsive media variants for a display slot. */
+export function pickMediaSrcset(
+	fallbackUrl: string,
+	variants: readonly MediaVariant[] | undefined,
+	slot: 'thumb' | 'card' | 'hero'
+): { src: string; srcset: string | undefined } {
+	if (!variants || variants.length === 0) {
+		return { src: fallbackUrl, srcset: undefined };
+	}
+	const sorted = [...variants].sort((a, b) => a.width - b.width);
+	const pickAtLeast = (target: number): MediaVariant =>
+		sorted.find((v) => v.width >= target) ?? sorted[sorted.length - 1];
+	const [w1x, w2x] = MEDIA_SLOT_WIDTHS[slot];
+	const v1x = pickAtLeast(w1x);
+	const v2x = pickAtLeast(w2x);
+	return {
+		src: v1x.url,
+		srcset: v2x.url !== v1x.url ? `${v1x.url} 1x, ${v2x.url} 2x` : undefined
+	};
+}
 
 /** RES-001 imagery priority: upstream VIN detail/record image → catalog photo → fallback. */
 export function resolveVehicleImage(
@@ -308,16 +338,32 @@ export function resolveVehicleImage(
 	} = {}
 ): ResolvedVehicleImage {
 	const { angle = 'render', failedUrl = null, detailUrl = null, photos = [] } = opts;
-	const upstreamUrl =
-		detailUrl ??
-		(angle === 'profile'
-			? (vehicle.media.profile ?? vehicle.media.render)
-			: (vehicle.media.render ?? vehicle.media.profile));
+	let upstreamUrl: string | null = null;
+	let variants: readonly MediaVariant[] | undefined;
+
+	if (detailUrl) {
+		upstreamUrl = detailUrl;
+	} else if (angle === 'profile') {
+		if (vehicle.media.profile) {
+			upstreamUrl = vehicle.media.profile;
+			variants = vehicle.media.profileVariants;
+		} else {
+			upstreamUrl = vehicle.media.render;
+			variants = vehicle.media.renderVariants;
+		}
+	} else if (vehicle.media.render) {
+		upstreamUrl = vehicle.media.render;
+		variants = vehicle.media.renderVariants;
+	} else {
+		upstreamUrl = vehicle.media.profile;
+		variants = vehicle.media.profileVariants;
+	}
 
 	if (upstreamUrl && upstreamUrl !== failedUrl) {
 		return {
 			tier: 'upstream',
 			url: upstreamUrl,
+			variants,
 			kind: vehicle.media.kind ?? 'RENDER'
 		};
 	}

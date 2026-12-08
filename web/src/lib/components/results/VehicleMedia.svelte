@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { resolveVehicleImage } from '#lib/api/mappers.ts';
+	import { pickMediaSrcset, resolveVehicleImage } from '#lib/api/mappers.ts';
 	import type { UiVehicle } from '#lib/api/types.ts';
 	import { catalog, photoSrc, photoSrcset } from '#lib/state/catalog.svelte.ts';
 	import { plainName } from '#lib/url/codec.ts';
@@ -18,21 +18,30 @@
 	let failedSrc = $state<string | null>(null);
 	const photos = $derived(catalog.get(vehicle.modelKey)?.photos ?? []);
 	const resolved = $derived(resolveVehicleImage(vehicle, { angle, failedUrl: failedSrc, photos }));
-	const src = $derived(resolved.tier === 'upstream' ? resolved.url : null);
+	const upstream = $derived(
+		resolved.tier === 'upstream'
+			? {
+					key: resolved.url,
+					...pickMediaSrcset(resolved.url, resolved.variants, size)
+				}
+			: null
+	);
 	const photo = $derived(resolved.tier === 'catalog' ? resolved.photo : null);
 </script>
 
 <span class="media {size} {klass}">
-	{#if src && failedSrc !== src}
+	{#if upstream && failedSrc !== upstream.key}
 		<span class="plinth absolute inset-0"></span>
 		<span class="horizon" aria-hidden="true"></span>
 		<img
-			{src}
+			src={upstream.src}
+			srcset={upstream.srcset}
 			alt="{vehicle.modelYear} {vehicle.make} {vehicle.model} {vehicle.trim ?? ''} in {vehicle.exteriorColor ?? 'unlisted color'}"
 			loading={eager ? 'eager' : 'lazy'}
 			decoding="async"
+			referrerpolicy="no-referrer"
 			class="render"
-			onerror={() => (failedSrc = src)}
+			onerror={() => (failedSrc = upstream.key)}
 		/>
 	{:else if photo}
 		<img
@@ -56,7 +65,7 @@
 			{/if}
 		</span>
 	{/if}
-	{#if size !== 'thumb' && !(src && failedSrc !== src)}
+	{#if size !== 'thumb' && !(upstream && failedSrc !== upstream.key)}
 		<span class="paint" title="Listing paint: {vehicle.exteriorColor ?? 'not listed'}">
 			<PaintChip swatch={vehicle.exteriorSwatch} size={size === 'hero' ? 26 : 20} />
 		</span>

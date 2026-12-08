@@ -55,7 +55,13 @@ class CassetteFixtureTransport:
             body = request.json_body or {}
             zip_code = str(body.get("zipCode") or "")
             page = int(body.get("page") or 1)
-            if zip_code == "00501":
+            models = body.get("modelName")
+            model_code = (
+                str(models[0].get("code") or "")
+                if isinstance(models, list) and models and isinstance(models[0], dict)
+                else ""
+            )
+            if zip_code == "00501" or (model_code and model_code != "5004"):
                 return UpstreamResponse(
                     status_code=200,
                     headers={"content-type": "application/json"},

@@ -913,6 +913,18 @@
           ],
           "title": "Interiorcolor"
         },
+        "interiorSwatchHex": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Interiorswatchhex"
+        },
         "links": {
           "$ref": "#/$defs/Links"
         },
@@ -1120,9 +1132,39 @@
           "default": null,
           "title": "Profileurl"
         },
+        "profileVariants": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/MediaVariant"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Profilevariants"
+        },
         "url": {
           "title": "Url",
           "type": "string"
+        },
+        "variants": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/MediaVariant"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Variants"
         }
       },
       "required": [
@@ -1130,6 +1172,25 @@
         "kind"
       ],
       "title": "MediaPrimary",
+      "type": "object"
+    },
+    "MediaVariant": {
+      "additionalProperties": false,
+      "properties": {
+        "url": {
+          "title": "Url",
+          "type": "string"
+        },
+        "width": {
+          "title": "Width",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "width",
+        "url"
+      ],
+      "title": "MediaVariant",
       "type": "object"
     },
     "Pricing": {
@@ -1291,6 +1352,18 @@
             }
           ],
           "title": "Interiorcolor"
+        },
+        "interiorSwatchHex": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Interiorswatchhex"
         },
         "links": {
           "$ref": "#/$defs/Links"
