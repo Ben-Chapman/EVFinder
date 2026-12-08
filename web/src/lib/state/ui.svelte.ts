@@ -16,6 +16,7 @@ const GROUP_KEY = 'evf.group';
 const PINS_KEY = 'evf.pins.v1';
 const FACETS_COLLAPSED_KEY = 'evf.facets.collapsed.v1';
 const FILTERS_OPEN_KEY = 'evf.filters.open.v1';
+const MAP_DEALERS_OPEN_KEY = 'evf.map.dealers.open.v1';
 const SESSION_VEHICLES_KEY = 'evf.comparator.vehicles';
 const SESSION_HIDDEN_KEY = 'evf.comparator.hidden';
 
@@ -382,6 +383,55 @@ export class FiltersPanelState {
 }
 
 export const filtersPanel = new FiltersPanelState();
+
+/**
+ * Session-scoped open/closed state for the Map view dealer list panel (VIEW-004, §9 Q38).
+ * Starts closed (OFF) in every new tab session so the map fills the container; persisted strictly
+ * in sessionStorage (`evf.map.dealers.open.v1`), never localStorage.
+ */
+export class MapDealersPanelState {
+	open = $state(false);
+
+	constructor() {
+		if (!IS_BROWSER) return;
+		this.reload();
+	}
+
+	reload(): void {
+		if (!IS_BROWSER) {
+			this.open = false;
+			return;
+		}
+		try {
+			this.open = sessionStorage.getItem(MAP_DEALERS_OPEN_KEY) === '1';
+		} catch {
+			this.open = false;
+		}
+	}
+
+	set(value: boolean): void {
+		this.open = value;
+		this.#persist();
+	}
+
+	toggle(): void {
+		this.set(!this.open);
+	}
+
+	reset(): void {
+		this.set(false);
+	}
+
+	#persist(): void {
+		if (!IS_BROWSER) return;
+		try {
+			if (this.open) sessionStorage.setItem(MAP_DEALERS_OPEN_KEY, '1');
+			else sessionStorage.removeItem(MAP_DEALERS_OPEN_KEY);
+		} catch {}
+	}
+}
+
+export const mapDealersPanel = new MapDealersPanelState();
 
 /**
  * Copy and confirm with a toast. Falls back to a selected textarea where the async Clipboard API

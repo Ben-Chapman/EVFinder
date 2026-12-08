@@ -74,6 +74,14 @@ test.describe('NFR-005 WebKit iPhone mobile fit, overflow & focus-zoom suite', (
 			await page.getByRole('tab', { name: 'Map' }).click();
 			await expect(page).toHaveURL(/view=map/);
 			await assertZeroHorizontalOverflow(page, `results-map@${width}px`);
+			const mapDealersBtn = page.locator('[data-map-dealers-toggle]');
+			await expect(mapDealersBtn).toBeVisible();
+			await expect(mapDealersBtn).toHaveAttribute('aria-expanded', 'false');
+			await mapDealersBtn.click();
+			await expect(mapDealersBtn).toHaveAttribute('aria-expanded', 'true');
+			await assertZeroHorizontalOverflow(page, `results-map-dealers-open@${width}px`);
+			await mapDealersBtn.click();
+			await expect(mapDealersBtn).toHaveAttribute('aria-expanded', 'false');
 
 			await page.getByRole('tab', { name: 'Dealers' }).click();
 			await assertZeroHorizontalOverflow(page, `results-dealers@${width}px`);

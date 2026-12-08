@@ -13,6 +13,7 @@ import {
 import {
 	FacetCollapseState,
 	FiltersPanelState,
+	MapDealersPanelState,
 	ShortlistState,
 	copyText,
 	readStoredGroup,
@@ -716,6 +717,47 @@ describe('ShortlistState & localStorage privacy (VIEW-006, NFR-004)', () => {
 		sessionStorage.setItem('evf.filters.open.v1', 'true');
 		reloaded.reload();
 		expect(reloaded.open).toBe(false);
+	});
+
+	it('persists Map view dealer list open state strictly in sessionStorage (evf.map.dealers.open.v1)', () => {
+		const m = new MapDealersPanelState();
+		expect(m.open).toBe(false);
+		expect(sessionStorage.getItem('evf.map.dealers.open.v1')).toBeNull();
+		expect(localStorage.getItem('evf.map.dealers.open.v1')).toBeNull();
+
+		m.toggle();
+		expect(m.open).toBe(true);
+		expect(sessionStorage.getItem('evf.map.dealers.open.v1')).toBe('1');
+		expect(localStorage.getItem('evf.map.dealers.open.v1')).toBeNull();
+
+		// Reloading in the same tab session preserves the open state.
+		const reloaded = new MapDealersPanelState();
+		expect(reloaded.open).toBe(true);
+
+		// Closing removes the sessionStorage key; resetting also closes.
+		reloaded.set(false);
+		expect(reloaded.open).toBe(false);
+		expect(sessionStorage.getItem('evf.map.dealers.open.v1')).toBeNull();
+		reloaded.set(true);
+		reloaded.reset();
+		expect(reloaded.open).toBe(false);
+		expect(sessionStorage.getItem('evf.map.dealers.open.v1')).toBeNull();
+
+		// Unexpected values fail closed (default OFF).
+		sessionStorage.setItem('evf.map.dealers.open.v1', 'true');
+		reloaded.reload();
+		expect(reloaded.open).toBe(false);
+
+		// Storage errors fail safely without throwing.
+		const spy = vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
+			throw new Error('blocked');
+		});
+		try {
+			reloaded.reload();
+			expect(reloaded.open).toBe(false);
+		} finally {
+			spy.mockRestore();
+		}
 	});
 
 	it('maps server-configured map styles into CatalogState without hardcoding URLs', () => {

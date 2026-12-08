@@ -1,13 +1,14 @@
 <script lang="ts">
-	import { onMount, untrack } from 'svelte';
+	import { onMount, tick, untrack } from 'svelte';
 	import type { GeoJSONSource, Map as MlMap, Marker } from 'maplibre-gl';
 	import Crosshair from '@lucide/svelte/icons/crosshair';
+	import List from '@lucide/svelte/icons/list';
 	import type { UiVehicle } from '#lib/api/types.ts';
 	import { computeMapFitTarget } from '#lib/api/mappers.ts';
 	import { miles, money, plural } from '#lib/format/format.ts';
 	import { catalog } from '#lib/state/catalog.svelte.ts';
 	import { effectivePrice, useResults } from '#lib/state/results.svelte.ts';
-	import { desktop, theme } from '#lib/state/ui.svelte.ts';
+	import { desktop, mapDealersPanel, theme } from '#lib/state/ui.svelte.ts';
 	import { plainName } from '#lib/url/codec.ts';
 	import PaintChip from '../ui/PaintChip.svelte';
 	import PriceDelta from '../ui/PriceDelta.svelte';
@@ -32,7 +33,10 @@
 		members: DealerEntry[];
 	}
 
+	const DEALERS_PANEL_ID = 'map-dealers-panel';
+
 	let container = $state<HTMLDivElement>();
+	let dealersToggleEl = $state<HTMLButtonElement>();
 	let map: MlMap | undefined;
 	let MarkerCtor: typeof Marker | undefined;
 	let markers = new Map<string, { marker: Marker; el: HTMLButtonElement }>();
@@ -42,14 +46,10 @@
 	let failed = $state(false);
 	let hovered = $state<string | null>(null);
 	let clusters = $state<Cluster[]>([]);
-	let mapTop = $state(0);
 	let mapCenter = $state<{ lat: number; lng: number } | null>(null);
 	let mapZoom = $state<number | null>(null);
 
-	// Mobile sheet: peek / half / full, draggable by its handle.
-	const SNAP = { peek: 148, half: 0.5, full: 0.86 };
-	let sheetH = $state(148);
-	let dragging = $state(false);
+	const dealersOpen = $derived(mapDealersPanel.open);
 
 	/** Server-resolved ZIP centroid from inventory meta.origin (SRCH-007, VIEW-004). Never geocoded in browser. */
 	const origin = $derived.by(() => {
@@ -173,7 +173,7 @@
 	 */
 	function fit() {
 		if (!map) return;
-		const padding = desktop.current ? 48 : { top: 24, left: 16, right: 16, bottom: sheetH + 16 };
+		const padding = desktop.current ? 48 : { top: 58, left: 20, right: 20, bottom: 52 };
 		const pins = results.mapDealers
 			.filter((d) => d.dealer.geo != null)
 			.map((d) => ({ lat: d.dealer.geo!.lat, lon: d.dealer.geo!.lon }));
@@ -228,13 +228,12 @@
 	function renderPin(el: HTMLButtonElement, c: Cluster) {
 		const s = pinState(c);
 		const focused = !!results.dealerFocus && c.members.every((m) => results.dealerFocus!.includes(m.key));
-		el.className = [
-			'evf-pin',
-			s.onLot > 0 ? 'solid' : 'hollow',
-			s.approx ? 'approx' : '',
-			focused ? 'focused' : '',
-			hovered && c.members.some((m) => m.key === hovered) ? 'hot' : ''
-		].join(' ');
+		el.classList.add('evf-pin');
+		el.classList.toggle('solid', s.onLot > 0);
+		el.classList.toggle('hollow', s.onLot === 0);
+		el.classList.toggle('approx', s.approx);
+		el.classList.toggle('focused', focused);
+		el.classList.toggle('hot', Boolean(hovered && c.members.some((m) => m.key === hovered)));
 		const names = c.members.map((m) => `${m.dealer.name} (${m.make})`).join(', ');
 		const precisions = c.members.map((m) => m.dealer.geo?.precision).filter(Boolean);
 		const approxDetail = precisions.includes('CITY')
@@ -281,7 +280,7 @@
 					e.stopPropagation();
 					const same = results.dealerFocus?.length === keys.length && keys.every((k) => results.dealerFocus!.includes(k));
 					results.dealerFocus = same ? null : keys;
-					if (!desktop.current && !same && sheetH < innerHeight * 0.4) sheetH = Math.round(innerHeight * SNAP.half);
+					if (!same && !mapDealersPanel.open) mapDealersPanel.set(true);
 				});
 				el.addEventListener('mouseenter', () => (hovered = keys[0]));
 				el.addEventListener('mouseleave', () => (hovered = null));
@@ -293,16 +292,8 @@
 		}
 	}
 
-	function measureTop() {
-		const rail = document.querySelector('[data-rail]');
-		mapTop = rail ? Math.round(rail.getBoundingClientRect().bottom) : 0;
-	}
-
 	onMount(() => {
 		let disposed = false;
-		measureTop();
-		const onResize = () => measureTop();
-		addEventListener('resize', onResize);
 		(async () => {
 			try {
 				const initialStyle = styleUrlFor(theme.current);
@@ -343,6 +334,7 @@
 				});
 				map.on('click', () => (results.dealerFocus = null));
 				map.on('load', () => {
+					map?.resize();
 					syncOriginMarker();
 					addRing(true);
 					fit();
@@ -359,7 +351,6 @@
 		})();
 		return () => {
 			disposed = true;
-			removeEventListener('resize', onResize);
 			for (const m of markers.values()) m.marker.remove();
 			markers.clear();
 			centerMarker?.remove();
@@ -375,6 +366,18 @@
 		lastTheme = t;
 		const nextStyle = styleUrlFor(t);
 		if (nextStyle) map.setStyle(nextStyle);
+	});
+
+	// Search origin / radius / dealer coords → refit camera BEFORE projecting & syncing pins.
+	$effect(() => {
+		void searchFitKey;
+		if (!loaded) return;
+		untrack(() => {
+			syncOriginMarker();
+			addRing();
+			fit();
+			recluster();
+		});
 	});
 
 	// Data / focus / hover → pins.
@@ -393,47 +396,44 @@
 		void hovered;
 		if (loaded) untrack(syncMarkers);
 	});
+
+	// Layout toggle or breakpoint change → resize MapLibre canvas after DOM update, then refit pins + origin.
+	let lastLayoutKey: string | null = null;
 	$effect(() => {
-		void searchFitKey;
-		if (!loaded) return;
-		untrack(() => {
-			syncOriginMarker();
-			addRing();
+		const layoutKey = `${dealersOpen ? 1 : 0}:${desktop.current ? 1 : 0}`;
+		if (!loaded || !map) {
+			lastLayoutKey = layoutKey;
+			return;
+		}
+		if (layoutKey === lastLayoutKey) return;
+		lastLayoutKey = layoutKey;
+		let cancelled = false;
+		void tick().then(() => {
+			if (cancelled || !map) return;
+			map.resize();
 			fit();
 			recluster();
 		});
+		return () => {
+			cancelled = true;
+		};
 	});
+
+	function toggleDealers() {
+		mapDealersPanel.toggle();
+	}
+
+	function onPanelKeydown(e: KeyboardEvent) {
+		if (e.key === 'Escape') {
+			e.stopPropagation();
+			mapDealersPanel.set(false);
+			dealersToggleEl?.focus({ preventScroll: true });
+		}
+	}
 
 	function focusDealer(d: DealerEntry) {
 		results.dealerFocus = [d.key];
 		if (map && d.dealer.geo) map.easeTo({ center: [d.dealer.geo.lon, d.dealer.geo.lat], zoom: Math.max(map.getZoom(), 11), duration: 450 });
-	}
-
-	// Sheet drag
-	let startY = 0;
-	let startH = 0;
-	function onDown(e: PointerEvent) {
-		dragging = true;
-		startY = e.clientY;
-		startH = sheetH;
-		(e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
-	}
-	function onMove(e: PointerEvent) {
-		if (!dragging) return;
-		const max = (innerHeight - mapTop) * 0.96;
-		sheetH = Math.min(max, Math.max(96, startH + (startY - e.clientY)));
-	}
-	function onUp(e: PointerEvent) {
-		if (!dragging) return;
-		dragging = false;
-		const avail = innerHeight - mapTop;
-		const moved = Math.abs(e.clientY - startY) > 6;
-		const snaps = [SNAP.peek, Math.round(avail * SNAP.half), Math.round(avail * SNAP.full)];
-		if (!moved) {
-			sheetH = sheetH <= SNAP.peek + 4 ? snaps[1] : SNAP.peek;
-			return;
-		}
-		sheetH = snaps.reduce((best, s) => (Math.abs(s - sheetH) < Math.abs(best - sheetH) ? s : best));
 	}
 
 	const dealerCounts = (d: DealerEntry) => {
@@ -512,90 +512,155 @@
 	{/if}
 {/snippet}
 
-<div class="mapview {desktop.current ? 'split' : 'mobile'}" style={desktop.current ? '' : `top: ${mapTop}px`}>
-	{#if desktop.current}
-		<aside class="overflow-y-auto overscroll-contain border-r border-line bg-bg p-3" aria-label="Dealers on the map">
-			<p class="num px-1 pb-2 text-[0.8125rem] text-ink-3">
-				<b class="font-semibold text-ink-2">{plural(results.mapDealers.length, 'dealer')}</b> within {results.query.radius} mi of {results.query.zip}
+<div class="mapview" data-map-view>
+	<div class="map-toolbar shrink-0 border-b border-line bg-bg" data-map-toolbar>
+		<div class="mx-auto flex w-full max-w-[1920px] items-center justify-between gap-2 px-3 py-1.5 md:px-6 lg:px-3 xl:px-4">
+			<p class="num min-w-0 truncate text-[0.8125rem] text-ink-3">
+				<b class="font-semibold text-ink-2">{plural(results.mapDealers.length, 'dealer')}</b><span class="max-[380px]:hidden">{' '}within {results.query.radius} mi of {results.query.zip}</span><span class="min-[381px]:hidden">{' '}· {results.query.radius} mi</span>
 			</p>
-			{@render list()}
-		</aside>
-	{/if}
-	<div class="relative min-h-0 min-w-0 flex-1">
-		<!-- MapLibre sets position: relative on its container, so size it with width/height, not insets. -->
-		<div
-			bind:this={container}
-			class="h-full w-full"
-			role="region"
-			aria-label="Dealer map"
-			data-map-center={mapCenter ? `${mapCenter.lat.toFixed(5)},${mapCenter.lng.toFixed(5)}` : undefined}
-			data-map-zoom={mapZoom != null ? mapZoom.toFixed(2) : undefined}
-		></div>
-		{#if !loaded && !failed}
-			<div class="absolute inset-0 grid animate-pulse place-items-center bg-sunken text-ink-3"><p class="label-micro">Loading map…</p></div>
-		{/if}
-		{#if failed}
-			<div class="absolute inset-0 grid place-items-center bg-sunken p-6 text-center text-ink-2">Map unavailable. Use the Dealers view instead.</div>
-		{/if}
-		<div class="legend label-micro" role="region" aria-label="Map legend">
-			<span><i class="lg solid" aria-hidden="true"></i>On lot</span>
-			<span><i class="lg hollow" aria-hidden="true"></i>Arriving only</span>
-			<span><i class="lg approx" aria-hidden="true"></i>Approx. location</span>
-			<span><i class="lg cluster" aria-hidden="true">2</i># dealers</span>
-			{#if !desktop.current && modelCounts.length > 1}
-				<div class="legend-models">
-					{#each modelCounts as m (m.key)}
-						<span class="legend-model">{m.name} <b class="num">{m.totals ? m.n : `nearest ${m.n}`}</b></span>
-					{/each}
-				</div>
+			<button
+				bind:this={dealersToggleEl}
+				type="button"
+				class="chip-toggle dealers-toggle shrink-0"
+				data-map-dealers-toggle
+				data-active={dealersOpen}
+				aria-expanded={dealersOpen}
+				aria-controls={DEALERS_PANEL_ID}
+				onclick={toggleDealers}
+			>
+				<List size={15} strokeWidth={2} />
+				<span class="inline-flex items-center gap-1">Dealers <span class="text-ink-3" aria-hidden="true">·</span> <span class="num font-bold">{results.mapDealers.length}</span></span>
+			</button>
+		</div>
+	</div>
+
+	<div class="map-body {desktop.current ? 'desktop' : 'phone'}" class:has-list={dealersOpen} data-map-body>
+		<div class="map-stage" data-map-stage>
+			<!-- MapLibre sets position: relative on its container, so size it with width/height, not insets. -->
+			<div
+				bind:this={container}
+				class="map-canvas-host"
+				role="region"
+				aria-label="Dealer map"
+				data-map-center={mapCenter ? `${mapCenter.lat.toFixed(5)},${mapCenter.lng.toFixed(5)}` : undefined}
+				data-map-zoom={mapZoom != null ? mapZoom.toFixed(2) : undefined}
+			></div>
+			{#if !loaded && !failed}
+				<div class="absolute inset-0 grid animate-pulse place-items-center bg-sunken text-ink-3"><p class="label-micro">Loading map…</p></div>
+			{/if}
+			{#if failed}
+				<div class="absolute inset-0 grid place-items-center bg-sunken p-6 text-center text-ink-2">Map unavailable. Use the Dealers view instead.</div>
+			{/if}
+			<div class="legend label-micro" role="region" aria-label="Map legend">
+				<span><i class="lg solid" aria-hidden="true"></i>On lot</span>
+				<span><i class="lg hollow" aria-hidden="true"></i>Arriving only</span>
+				<span><i class="lg approx" aria-hidden="true"></i>Approx. location</span>
+				<span><i class="lg cluster" aria-hidden="true">2</i># dealers</span>
+				{#if !desktop.current && modelCounts.length > 1}
+					<div class="legend-models">
+						{#each modelCounts as m (m.key)}
+							<span class="legend-model">{m.name} <b class="num">{m.totals ? m.n : `nearest ${m.n}`}</b></span>
+						{/each}
+					</div>
+				{/if}
+			</div>
+			{#if loaded}
+				<button type="button" class="recenter" onclick={fit} aria-label="Recenter on search radius"><Crosshair size={18} /></button>
 			{/if}
 		</div>
-		{#if loaded}
-			<button type="button" class="recenter" onclick={fit} aria-label="Recenter on search radius"><Crosshair size={18} /></button>
-		{/if}
 
-		{#if !desktop.current}
-			<section class="sheet" style="height: {sheetH}px" class:dragging aria-label="Dealers and vehicles">
-				<button
-					type="button"
-					class="flex h-11 w-full shrink-0 touch-none flex-col items-center justify-center gap-1"
-					aria-label={sheetH <= SNAP.peek + 4 ? 'Expand list' : 'Collapse list'}
-					onpointerdown={onDown}
-					onpointermove={onMove}
-					onpointerup={onUp}
-					onpointercancel={onUp}
-				>
-					<span class="h-1.5 w-11 rounded-full bg-line-strong"></span>
-				</button>
-				<p class="label-micro shrink-0 px-4 pb-2">
-					{plural(results.mapDealers.length, 'dealer')} · {plural(results.filtered.length, 'vehicle')} · tap a pin to focus
-				</p>
-				<div class="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 pb-[max(12px,env(safe-area-inset-bottom))]">{@render list()}</div>
-			</section>
-		{/if}
+		<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
+		<aside
+			id={DEALERS_PANEL_ID}
+			hidden={!dealersOpen}
+			onkeydown={onPanelKeydown}
+			class={dealersOpen ? 'dealers-panel' : 'hidden'}
+			aria-label="Dealers on the map"
+		>
+			{#if dealersOpen}
+				{@render list()}
+			{/if}
+		</aside>
 	</div>
 </div>
 
 <style>
-	/* Desktop: fills the app shell below the rail (ResultsPage stops page scroll in Map view). */
-	.mapview.split {
+	.mapview {
+		display: flex;
+		flex-direction: column;
+		flex: 1 1 0;
+		min-height: 0;
+		width: 100%;
+	}
+	.dealers-toggle {
+		min-height: 44px;
+		height: 44px;
+	}
+	/* Desktop/tablet (>= 768px): map fills full width when closed; docks 320px list on the RIGHT when open. */
+	.map-body.desktop {
 		display: grid;
 		flex: 1 1 0;
-		grid-template-columns: minmax(340px, 420px) 1fr;
 		min-height: 0;
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-rows: minmax(0, 1fr);
+	}
+	.map-body.desktop.has-list {
+		grid-template-columns: minmax(0, 1fr) 320px;
 	}
 	@media (orientation: landscape) and (max-height: 500px) {
-		.mapview.split {
-			grid-template-columns: minmax(240px, 310px) 1fr;
+		.map-body.desktop.has-list {
+			grid-template-columns: minmax(0, 1fr) 260px;
 		}
 	}
-	.mapview.mobile {
-		position: fixed;
-		left: 0;
-		right: 0;
-		bottom: 0;
-		z-index: 20;
+	/* Phone (< 768px): full-bleed map by default; when open, list stacks cleanly below a usable-height map. */
+	.map-body.phone {
 		display: flex;
+		flex-direction: column;
+		flex: 1 1 0;
+		min-height: 0;
+	}
+	.map-stage {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		flex: 1 1 0;
+		min-width: 0;
+		min-height: 0;
+	}
+	.map-body.phone .map-stage {
+		min-height: 300px;
+	}
+	.map-body.phone.has-list .map-stage {
+		flex: none;
+		height: clamp(260px, 46dvh, 420px);
+		min-height: 260px;
+	}
+	@media (orientation: landscape) and (max-height: 500px) {
+		.map-body.phone .map-stage {
+			min-height: 220px;
+		}
+		.map-body.phone.has-list .map-stage {
+			height: 220px;
+			min-height: 220px;
+		}
+	}
+	.map-canvas-host {
+		flex: 1 1 0;
+		width: 100%;
+		min-height: 0;
+	}
+	.map-body.desktop .dealers-panel {
+		min-height: 0;
+		overflow-y: auto;
+		overscroll-behavior: contain;
+		border-left: 1px solid var(--line);
+		background: var(--bg);
+		padding: 0.75rem 0.75rem 5rem;
+	}
+	.map-body.phone .dealers-panel {
+		border-top: 1px solid var(--line);
+		background: var(--bg);
+		padding: 0.75rem 0.75rem max(5rem, env(safe-area-inset-bottom));
 	}
 	.dealer-row {
 		background: var(--surface);
@@ -604,24 +669,6 @@
 	.dealer-row:hover,
 	.dealer-row.hot {
 		box-shadow: inset 0 0 0 1.5px var(--volt-ink);
-	}
-	.sheet {
-		position: absolute;
-		left: 0;
-		right: 0;
-		bottom: 0;
-		z-index: 5;
-		display: flex;
-		flex-direction: column;
-		border-radius: 14px 14px 0 0;
-		background: var(--surface);
-		box-shadow:
-			0 -10px 30px -12px rgb(0 0 0 / 0.4),
-			inset 0 1px 0 var(--line);
-		transition: height 0.28s var(--ease-snap);
-	}
-	.sheet.dragging {
-		transition: none;
 	}
 	.legend {
 		position: absolute;
@@ -745,7 +792,6 @@
 		filter: invert(1);
 	}
 	:global(.evf-pin) {
-		position: relative;
 		display: inline-flex;
 		align-items: center;
 		gap: 3px;
