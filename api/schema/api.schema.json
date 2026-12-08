@@ -640,6 +640,17 @@
           "title": "Fetchedat",
           "type": "string"
         },
+        "origin": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SearchOrigin"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
         "returned": {
           "title": "Returned",
           "type": "integer"
@@ -1212,6 +1223,31 @@
         "advertised"
       ],
       "title": "Pricing",
+      "type": "object"
+    },
+    "SearchOrigin": {
+      "additionalProperties": false,
+      "description": "Server-resolved ZIP centroid for map framing (VIEW-004, SRCH-007).",
+      "properties": {
+        "lat": {
+          "title": "Lat",
+          "type": "number"
+        },
+        "lng": {
+          "title": "Lng",
+          "type": "number"
+        },
+        "zip": {
+          "title": "Zip",
+          "type": "string"
+        }
+      },
+      "required": [
+        "zip",
+        "lat",
+        "lng"
+      ],
+      "title": "SearchOrigin",
       "type": "object"
     },
     "Seller": {

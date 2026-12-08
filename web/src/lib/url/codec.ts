@@ -18,7 +18,11 @@ export const RADII = [10, 25, 50, 100, MAX_RADIUS] as const;
 export const MAX_MODELS = 5;
 export const SHORTLIST_MAX = 5;
 
-export const DEFAULT_TITLE = 'The EVFinder | Find Your New Electric Vehicle';
+/** Browser tab / OpenGraph / manifest title text (Q34); intentionally split from in-page BRAND_NAME. */
+export const SITE_TITLE = 'The EV Finder';
+/** Visible logo, wordmark, footer, and in-page brand copy (Q25). */
+export const BRAND_NAME = 'The EVFinder';
+export const DEFAULT_TITLE = `${SITE_TITLE} | Find Your New Electric Vehicle`;
 export const DEFAULT_DESCRIPTION =
 	'Search new electric vehicle inventory from every major manufacturer near you. Compare up to five EVs at once.';
 
@@ -204,9 +208,9 @@ export function searchTitle(
 		.map((m) => `${m.make} ${m.model}`);
 
 	if (names.length === 0) return DEFAULT_TITLE;
-	if (names.length === 1) return `${names[0]} Inventory | The EVFinder`;
-	if (names.length === 2) return `${names[0]} + ${names[1]} Inventory | The EVFinder`;
-	return `${names[0]}, ${names[1]} + ${names.length - 2} More Inventory | The EVFinder`;
+	if (names.length === 1) return `${names[0]} Inventory | ${SITE_TITLE}`;
+	if (names.length === 2) return `${names[0]} + ${names[1]} Inventory | ${SITE_TITLE}`;
+	return `${names[0]}, ${names[1]} + ${names.length - 2} More Inventory | ${SITE_TITLE}`;
 }
 
 /** SRCH-008: meta description for 0, 1, or 2–5 models. */

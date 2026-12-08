@@ -76,3 +76,16 @@ export function updatedAgo(iso: string, nowMs: number = Date.now()): string {
 
 export const plural = (n: number, one: string, many = `${one}s`): string =>
 	`${count(n)} ${n === 1 ? one : many}`;
+
+export type CountChipTier = 1 | 2 | 3 | 4;
+
+/**
+ * Volt Green shading tier for the Builds `×N` identical-build count chip (VIEW-003):
+ * 2 -> tier 1 (light tint), 3-4 -> tier 2 (medium), 5-9 -> tier 3 (strong), 10+ -> tier 4 (solid).
+ */
+export function buildCountTier(n: number): CountChipTier {
+	if (n >= 10) return 4;
+	if (n >= 5) return 3;
+	if (n >= 3) return 2;
+	return 1;
+}

@@ -3,7 +3,7 @@
 	import { slide } from 'svelte/transition';
 	import ChevronDown from '@lucide/svelte/icons/chevron-down';
 	import ChevronRight from '@lucide/svelte/icons/chevron-right';
-	import { count, delta, miles, money, plural } from '#lib/format/format.ts';
+	import { buildCountTier, count, delta, miles, money, plural } from '#lib/format/format.ts';
 	import { effectivePrice, priceDelta, useResults, type BuildGroup } from '#lib/state/results.svelte.ts';
 	import { writeStoredGroup } from '#lib/state/ui.svelte.ts';
 	import { plainName } from '#lib/url/codec.ts';
@@ -23,7 +23,7 @@
 	const items = $derived(results.groupBuilds ? results.groups : results.sorted);
 </script>
 
-<div class="mt-3 flex flex-wrap items-center justify-between gap-2">
+<div class="builds-toolbar mt-3 flex flex-wrap items-center justify-between gap-2">
 	<label class="flex h-11 cursor-pointer items-center gap-2.5 text-[0.875rem] font-semibold">
 		<Switch.Root
 			bind:checked={results.groupBuilds}
@@ -71,13 +71,13 @@
 <!-- Columns follow the grid's own width, so opening or closing the filter rail re-flows the cards. -->
 <div class="@container">
 	{#if results.loading && !items.length}
-		<div class="mt-3 grid grid-cols-1 gap-3 @[600px]:grid-cols-2 @[900px]:grid-cols-3 @[1180px]:grid-cols-4" aria-hidden="true">
+		<div class="builds-grid mt-3 grid grid-cols-1 gap-3 @[600px]:grid-cols-2 @[900px]:grid-cols-3 @[1180px]:grid-cols-4" aria-hidden="true">
 			{#each Array(6) as _, i (i)}<div class="aspect-[16/14] animate-pulse rounded-[12px] bg-surface"></div>{/each}
 		</div>
 	{:else if !items.length}
 		<EmptyState />
 	{:else}
-		<ul class="mt-3 grid grid-cols-1 gap-3 @[600px]:grid-cols-2 @[900px]:grid-cols-3 @[1180px]:grid-cols-4" aria-label={results.groupBuilds ? 'Builds' : 'Vehicles'}>
+		<ul class="builds-grid mt-3 grid grid-cols-1 gap-3 @[600px]:grid-cols-2 @[900px]:grid-cols-3 @[1180px]:grid-cols-4" aria-label={results.groupBuilds ? 'Builds' : 'Vehicles'}>
 			{#if results.groupBuilds}
 				{#each results.groups.slice(0, limit) as g (g.key)}
 					{@const v = g.lead}
@@ -89,12 +89,17 @@
 								<VehicleMedia vehicle={v} />
 								<span class="tag-pill tag-year num">{v.modelYear}</span>
 								{#if !single}
-									<span class="tag-pill tag-count num" role="img" aria-label="{g.vehicles.length} identical builds">×{g.vehicles.length}</span>
+									<span
+										class="tag-pill tag-count num"
+										data-tier={buildCountTier(g.vehicles.length)}
+										role="img"
+										aria-label="{g.vehicles.length} identical builds"
+									>×{g.vehicles.length}</span>
 								{/if}
 							</span>
-							<span class="block px-3.5 pt-3">
+							<span class="builds-card-body block px-3.5 pt-3">
 								<span class="label-micro block">{v.make}</span>
-								<span class="display block text-[1.25rem] leading-tight font-semibold">
+								<span class="builds-card-title display block text-[1.25rem] leading-tight font-semibold">
 									{plainName(v.model)} {v.trim ?? ''} <span class="text-ink-3">{v.drivetrain === 'UNKNOWN' ? '' : v.drivetrain}</span>
 								</span>
 								<span class="mt-1 flex items-center gap-1.5 text-[0.8125rem] text-ink-2">
@@ -102,14 +107,14 @@
 								</span>
 							</span>
 						</button>
-						<div class="mt-auto px-3.5 pt-2 pb-3 text-[0.8125rem]">
+						<div class="builds-card-foot mt-auto px-3.5 pt-2 pb-3 text-[0.8125rem]">
 							{@render groupSummary(g)}
 							{#if single}
 								<p class="mt-1 flex items-center gap-1.5 text-ink-3"><Availability vehicle={v} /><span class="shrink-0">·</span><span class="min-w-0 truncate">{v.dealer.name}</span></p>
 							{:else}
 								<button
 									type="button"
-									class="mt-2 flex h-11 w-full items-center justify-between rounded-md px-3 font-semibold shadow-[inset_0_0_0_1px_var(--line-strong)] hover:bg-surface-2"
+									class="builds-expand-btn mt-2 flex h-11 w-full items-center justify-between rounded-md px-3 font-semibold shadow-[inset_0_0_0_1px_var(--line-strong)] hover:bg-surface-2"
 									aria-expanded={open}
 									onclick={() => (expanded[g.key] = !open)}
 								>
@@ -154,9 +159,9 @@
 									<span class={d == null ? 'text-white/70' : d < 0 ? 'text-[#9ff26a]' : d > 0 ? 'text-[#ffb199]' : ''}>{d == null ? 'MSRP only' : d === 0 ? 'At MSRP' : delta(d)}</span>
 								</span>
 							</span>
-							<span class="block px-3.5 pt-3 pb-3">
+							<span class="builds-card-body block px-3.5 pt-3 pb-3">
 								<span class="label-micro block">{v.make}</span>
-								<span class="display block text-[1.1875rem] leading-tight font-semibold">{plainName(v.model)} {v.trim ?? ''} <span class="text-ink-3">{v.drivetrain === 'UNKNOWN' ? '' : v.drivetrain}</span></span>
+								<span class="builds-card-title display block text-[1.1875rem] leading-tight font-semibold">{plainName(v.model)} {v.trim ?? ''} <span class="text-ink-3">{v.drivetrain === 'UNKNOWN' ? '' : v.drivetrain}</span></span>
 								<span class="mt-1 flex items-center gap-1.5 text-[0.8125rem] text-ink-2"><PaintChip swatch={v.exteriorSwatch} size={14} />{v.exteriorColor}</span>
 								<span class="num mt-1.5 flex items-center justify-between text-[0.8125rem]">
 									<Availability vehicle={v} />
@@ -207,6 +212,73 @@
 	}
 	.tag-count {
 		right: 10px;
+		backdrop-filter: none;
+	}
+	.tag-count[data-tier='1'] {
+		background: var(--count-t1-bg);
+		color: var(--count-t1-fg);
+		box-shadow: inset 0 0 0 1px var(--count-t1-border);
+	}
+	.tag-count[data-tier='2'] {
+		background: var(--count-t2-bg);
+		color: var(--count-t2-fg);
+		box-shadow: inset 0 0 0 1px var(--count-t2-border);
+	}
+	.tag-count[data-tier='3'] {
+		background: var(--count-t3-bg);
+		color: var(--count-t3-fg);
+		box-shadow: inset 0 0 0 1px var(--count-t3-border);
+	}
+	.tag-count[data-tier='4'] {
+		background: var(--count-t4-bg);
+		color: var(--count-t4-fg);
+		box-shadow: inset 0 0 0 1px var(--count-t4-border);
+	}
+	/* Phone landscape (667x375, 844x390, 932x430): 3–4 dense build columns; portrait/tablet/desktop unchanged. */
+	@media (orientation: landscape) and (max-height: 500px) {
+		.builds-toolbar {
+			margin-top: 0.375rem;
+		}
+		.builds-toolbar label {
+			height: 2.25rem;
+			font-size: 0.8125rem;
+		}
+		.builds-grid {
+			margin-top: 0.375rem;
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			gap: 0.5rem;
+		}
+		.builds-card-body {
+			padding: 0.5rem 0.625rem 0;
+		}
+		.builds-card-foot {
+			padding: 0.375rem 0.625rem 0.5rem;
+			font-size: 0.75rem;
+		}
+		.builds-card-title {
+			font-size: 0.9688rem;
+		}
+		.builds-expand-btn {
+			height: 2.25rem;
+			padding: 0 0.5rem;
+			font-size: 0.75rem;
+		}
+		.tag-pill {
+			top: 6px;
+			padding: 2px 6px;
+			font-size: 0.6875rem;
+		}
+		.tag-year {
+			left: 6px;
+		}
+		.tag-count {
+			right: 6px;
+		}
+	}
+	@media (orientation: landscape) and (max-height: 500px) and (min-width: 820px) {
+		.builds-grid {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+		}
 	}
 	.ribbon {
 		position: absolute;

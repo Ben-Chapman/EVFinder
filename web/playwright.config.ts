@@ -42,7 +42,7 @@ export default defineConfig({
 	projects: [
 		{
 			name: 'chromium',
-			testIgnore: /(mobile-iphone|ipad-picker)\.spec\.ts/,
+			testIgnore: /(mobile-iphone(?:-landscape)?|ipad-picker|ipad-portrait-table)\.spec\.ts/,
 			use: {
 				...devices['Desktop Chrome'],
 				viewport: { width: 1280, height: 800 }
@@ -50,7 +50,7 @@ export default defineConfig({
 		},
 		{
 			name: 'firefox',
-			testIgnore: /(mobile-iphone|ipad-picker|visual)\.spec\.ts/,
+			testIgnore: /(mobile-iphone(?:-landscape)?|ipad-picker|ipad-portrait-table|visual)\.spec\.ts/,
 			use: {
 				...devices['Desktop Firefox'],
 				viewport: { width: 1280, height: 800 }
@@ -58,7 +58,7 @@ export default defineConfig({
 		},
 		{
 			name: 'webkit',
-			testIgnore: /(mobile-iphone|visual)\.spec\.ts/,
+			testIgnore: /(mobile-iphone(?:-landscape)?|ipad-portrait-table|visual)\.spec\.ts/,
 			use: {
 				...devices['Desktop Safari'],
 				viewport: { width: 1280, height: 800 },
@@ -67,11 +67,32 @@ export default defineConfig({
 		},
 		{
 			name: 'webkit-iphone',
-			testIgnore: /(mobile-desktop-engines|ipad-picker)\.spec\.ts/,
+			testIgnore: /(mobile-iphone-landscape|mobile-desktop-engines|ipad-picker|ipad-portrait-table)\.spec\.ts/,
 			use: {
 				...devices['iPhone 14'],
 				browserName: 'webkit',
 				viewport: { width: 390, height: 844 },
+				...(WEBKIT_LAUNCH_OPTIONS ? { launchOptions: WEBKIT_LAUNCH_OPTIONS } : {})
+			}
+		},
+		{
+			name: 'webkit-iphone-landscape',
+			testMatch: /mobile-iphone-landscape\.spec\.ts/,
+			use: {
+				...devices['iPhone 14'],
+				browserName: 'webkit',
+				viewport: { width: 844, height: 390 },
+				...(WEBKIT_LAUNCH_OPTIONS ? { launchOptions: WEBKIT_LAUNCH_OPTIONS } : {})
+			}
+		},
+		{
+			name: 'webkit-ipad-portrait',
+			testMatch: /ipad-portrait-table\.spec\.ts/,
+			use: {
+				...devices['iPad (gen 7)'],
+				browserName: 'webkit',
+				hasTouch: true,
+				viewport: { width: 820, height: 1180 },
 				...(WEBKIT_LAUNCH_OPTIONS ? { launchOptions: WEBKIT_LAUNCH_OPTIONS } : {})
 			}
 		}

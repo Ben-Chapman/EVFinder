@@ -28,33 +28,35 @@ _INLINE_SCRIPT_RE = re.compile(r"<script(?:\s[^>]*)?>([\s\S]*?)</script>", re.IG
 _YEAR_RE = re.compile(r"^\d{4}$")
 _CONTROL_CHARS_RE = re.compile(r"[\r\n\x00-\x1f\x7f]")
 
-_DEFAULT_TITLE = "The EVFinder | Find Your New Electric Vehicle"
+SITE_TITLE = "The EV Finder"
+BRAND_NAME = "The EVFinder"
+_DEFAULT_TITLE = f"{SITE_TITLE} | Find Your New Electric Vehicle"
 _MAX_MODELS = 5
 _DEFAULT_RADIUS = 25
 
-_NOT_FOUND_HTML = """<!doctype html>
+_NOT_FOUND_HTML = f"""<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="robots" content="noindex" />
 <meta http-equiv="refresh" content="5;url=/" />
-<title>Page Not Found | The EVFinder</title>
+<title>Page Not Found | {SITE_TITLE}</title>
 <style>
-body{margin:0;min-height:100dvh;display:grid;place-items:center;background:#f4f6f8;color:#0d1217;font-family:system-ui,-apple-system,sans-serif;padding:24px}
-@media(prefers-color-scheme:dark){body{background:#3d3d3d;color:#f5f7f9}a{color:#70e000}}
-main{max-width:46ch;text-align:center}
-h1{font-size:1.5rem;margin:0 0 12px}
-p{margin:0 0 16px;line-height:1.5}
-a{font-weight:600;color:#1f7a00}
+body{{margin:0;min-height:100dvh;display:grid;place-items:center;background:#f4f6f8;color:#0d1217;font-family:system-ui,-apple-system,sans-serif;padding:24px}}
+@media(prefers-color-scheme:dark){{body{{background:#3d3d3d;color:#f5f7f9}}a{{color:#70e000}}}}
+main{{max-width:46ch;text-align:center}}
+h1{{font-size:1.5rem;margin:0 0 12px}}
+p{{margin:0 0 16px;line-height:1.5}}
+a{{font-weight:600;color:#1f7a00}}
 </style>
 </head>
 <body>
 <main>
-<a href="/" aria-label="The EVFinder home"><img src="/brand/EVFinder-Logo.svg" alt="The EVFinder Logo" width="180" height="40" style="margin-bottom:16px" /></a>
-<h1>The EVFinder</h1>
+<a href="/" aria-label="{BRAND_NAME} home"><img src="/brand/EVFinder-Logo.svg" alt="{BRAND_NAME} Logo" width="180" height="40" style="margin-bottom:16px" /></a>
+<h1>{BRAND_NAME}</h1>
 <p>Looks like you&#x27;ve taken a wrong turn and the page you&#x27;re looking for does not exist. Sending you to the home page shortly.</p>
-<p><a href="/">Go to The EVFinder home page</a></p>
+<p><a href="/">Go to {BRAND_NAME} home page</a></p>
 </main>
 </body>
 </html>"""
@@ -192,15 +194,15 @@ def _home_description(catalog: Catalog) -> str:
 
 
 def _format_title(items: list[tuple[CatalogMake, CatalogModel]]) -> str:
-    """SRCH-008 title format."""
+    """SRCH-008 / Q34 browser title format (SITE_TITLE is distinct from in-page BRAND_NAME)."""
     if not items:
         return _DEFAULT_TITLE
     names = [f"{mk.name} {md.display_name}" for mk, md in items]
     if len(names) == 1:
-        return f"{names[0]} Inventory | The EVFinder"
+        return f"{names[0]} Inventory | {SITE_TITLE}"
     if len(names) == 2:
-        return f"{names[0]} + {names[1]} Inventory | The EVFinder"
-    return f"{names[0]}, {names[1]} + {len(names) - 2} More Inventory | The EVFinder"
+        return f"{names[0]} + {names[1]} Inventory | {SITE_TITLE}"
+    return f"{names[0]}, {names[1]} + {len(names) - 2} More Inventory | {SITE_TITLE}"
 
 
 def _format_description(items: list[tuple[CatalogMake, CatalogModel]], catalog: Catalog) -> str:
@@ -233,12 +235,14 @@ def _build_head_markup(
 ) -> str:
     """Escape every attribute and element value for HTML context (NFR-003, SEO-002)."""
     esc_title = html.escape(title, quote=True)
+    esc_site = html.escape(SITE_TITLE, quote=True)
     esc_desc = html.escape(description, quote=True)
     esc_canon = html.escape(canonical, quote=True)
     lines = [
         f"<title>{esc_title}</title>",
         f'<meta name="description" content="{esc_desc}" />',
         f'<link rel="canonical" href="{esc_canon}" />',
+        f'<meta property="og:site_name" content="{esc_site}" />',
         f'<meta property="og:title" content="{esc_title}" />',
         f'<meta property="og:description" content="{esc_desc}" />',
         '<meta property="og:type" content="website" />',

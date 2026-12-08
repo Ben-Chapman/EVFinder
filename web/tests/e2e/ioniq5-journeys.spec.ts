@@ -25,7 +25,8 @@ async function openFirstVehicle(page: Page): Promise<void> {
 
 test.describe('Hyundai IONIQ 5 core E2E journeys', () => {
 	test('landing search -> views -> sort -> filters -> reload -> Window Sticker -> Share & Back', async ({
-		page
+		page,
+		browserName
 	}) => {
 		const externalHosts = await installOfflineRoutes(page);
 
@@ -43,14 +44,18 @@ test.describe('Hyundai IONIQ 5 core E2E journeys', () => {
 			});
 		});
 
-		// Track inventory API calls so view/filter/sort changes prove zero refetches (URL-004, VIEW-001).
+		// Track inventory API calls and external request URLs (URL-004, VIEW-001, VIEW-004, NFR-004).
 		const inventoryRequests: string[] = [];
+		const externalUrls: string[] = [];
 		page.on('request', (req) => {
-			if (req.url().includes('/api/v1/inventory/')) inventoryRequests.push(req.url());
+			const url = req.url();
+			if (url.includes('/api/v1/inventory/')) inventoryRequests.push(url);
+			if (/^https?:\/\/(?!127\.0\.0\.1|localhost)/i.test(url)) externalUrls.push(url);
 		});
 
 		await page.goto('/');
-		await expect(page).toHaveTitle('The EVFinder | Find Your New Electric Vehicle');
+		await expect(page).toHaveTitle('The EV Finder | Find Your New Electric Vehicle');
+		await expect(page.locator('footer')).toContainText('The EVFinder');
 		await expect(page.getByLabel('ZIP code')).toHaveValue('');
 
 		// Enter ZIP and submit search (default model Hyundai IONIQ 5, default radius 25).
@@ -82,10 +87,21 @@ test.describe('Hyundai IONIQ 5 core E2E journeys', () => {
 		await expect(cardImg).toHaveAttribute('src', /wid=640&fmt=webp-alpha/);
 		await expect(cardImg).toHaveAttribute('srcset', /wid=640.*1x.*wid=1280.*2x/);
 
-		// Builds view: grouped cards with >1 vehicle show upper-right ×N chip; none when grouping is off.
+		// Builds view: grouped cards with >1 vehicle show Volt-tiered upper-right ×N chip; year stays neutral.
 		const multiChip = page.getByRole('img', { name: /^\d+ identical builds$/ }).first();
 		await expect(multiChip).toBeVisible();
 		await expect(multiChip).toHaveText(/^×[2-9]\d*$/);
+		await expect(multiChip).toHaveAttribute('data-tier', /^[1-4]$/);
+		const chipStyles = await page.evaluate(() => {
+			const countEl = document.querySelector('.tag-count') as HTMLElement | null;
+			const yearEl = document.querySelector('.tag-year') as HTMLElement | null;
+			return {
+				countBg: countEl ? getComputedStyle(countEl).backgroundColor : '',
+				yearBg: yearEl ? getComputedStyle(yearEl).backgroundColor : ''
+			};
+		});
+		expect(chipStyles.countBg).not.toBe('');
+		expect(chipStyles.countBg).not.toBe(chipStyles.yearBg);
 		await expect(page.getByRole('img', { name: '1 identical builds' })).toHaveCount(0);
 
 		const groupSwitch = page.getByRole('switch', { name: 'Group identical builds' });
@@ -103,11 +119,41 @@ test.describe('Hyundai IONIQ 5 core E2E journeys', () => {
 
 		await page.getByRole('tab', { name: 'Map' }).click();
 		await expect(page).toHaveURL(/view=map/);
-		await expect(page.getByRole('region', { name: 'Dealer map' })).toBeVisible();
+		const mapRegion = page.getByRole('region', { name: 'Dealer map' });
+		await expect(mapRegion).toBeVisible();
 		// Wait for MapLibre to load style + tiles (or graceful WebGL fallback) with zero CSP violations.
-		await expect(
-			page.locator('.maplibregl-canvas').or(page.getByText('Map unavailable. Use the Dealers view instead.'))
-		).toBeVisible();
+		const mapCanvas = page.locator('.maplibregl-canvas');
+		if (browserName !== 'firefox') {
+			await expect(mapCanvas).toBeVisible();
+		} else {
+			await expect(
+				mapCanvas.or(page.getByText('Map unavailable. Use the Dealers view instead.'))
+			).toBeVisible();
+		}
+		if (await mapCanvas.isVisible()) {
+			// VIEW-004: origin marker labelled with 90210 is visible and map center is within search radius of 90210 centroid.
+			const originMarker = page.locator('[data-origin-zip="90210"]');
+			await expect(originMarker).toBeVisible();
+			await expect(originMarker).toContainText('90210');
+			await expect(mapRegion).toHaveAttribute('data-map-center', /^-?\d+\.\d+,-?\d+\.\d+$/);
+			const rawCenter = (await mapRegion.getAttribute('data-map-center')) ?? '';
+			const [centerLat, centerLng] = rawCenter.split(',').map(Number);
+			// Haversine distance (miles) from Beverly Hills 90210 Census ZCTA centroid (34.10052, -118.41463).
+			const toRad = (deg: number) => (deg * Math.PI) / 180;
+			const dLat = toRad(centerLat - 34.10052);
+			const dLng = toRad(centerLng - -118.41463);
+			const a =
+				Math.sin(dLat / 2) ** 2 +
+				Math.cos(toRad(34.10052)) * Math.cos(toRad(centerLat)) * Math.sin(dLng / 2) ** 2;
+			const distMiles = 3958.8 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(Math.max(0, 1 - a)));
+			expect(distMiles, `Map center (${rawCenter}) should be within 25 mi of 90210 centroid`).toBeLessThanOrEqual(
+				25
+			);
+		}
+		// SRCH-007 / VIEW-004: ZIP code is never sent to external tile/style hosts.
+		for (const extUrl of externalUrls) {
+			expect(extUrl, `External request leaked ZIP 90210: ${extUrl}`).not.toContain('90210');
+		}
 		const mapCspViolations = await page.evaluate(
 			() => (window as unknown as { __cspViolations?: string[] }).__cspViolations ?? []
 		);
@@ -299,7 +345,7 @@ test.describe('Hyundai IONIQ 5 core E2E journeys', () => {
 		await page.goto('/inventory/2027/hyundai/ioniq-5?zipcode=90210&radius=25');
 		await expect((await resultRows(page)).first()).toBeVisible();
 		await expect(page).toHaveURL(/\/inventory\/hyundai\/ioniq-5\?zip=90210&radius=25.*years=2027/);
-		await expect(page).toHaveTitle('Hyundai IONIQ 5 Inventory | The EVFinder');
+		await expect(page).toHaveTitle('Hyundai IONIQ 5 Inventory | The EV Finder');
 
 		// 3b. Legacy in-window year URL with 0 matching vehicles (2026) prunes years=2026 with notice (FLT-006).
 		await page.goto('/inventory/2026/hyundai/ioniq-5?zipcode=90210&radius=25');

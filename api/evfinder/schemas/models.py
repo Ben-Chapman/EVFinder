@@ -168,6 +168,14 @@ class Warning(Wire):
     params: dict[str, Any] | None = _omit()
 
 
+class SearchOrigin(Wire):
+    """Server-resolved ZIP centroid for map framing (VIEW-004, SRCH-007)."""
+
+    zip: str
+    lat: float
+    lng: float
+
+
 class InventoryMeta(Wire):
     years: list[int]
     total_reported: int | None
@@ -178,6 +186,7 @@ class InventoryMeta(Wire):
     totals_allowed: bool
     fetched_at: datetime
     source: str
+    origin: SearchOrigin | None = _omit()
 
 
 class InventoryResponse(Wire):

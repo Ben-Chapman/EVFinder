@@ -22,11 +22,20 @@ from evfinder.schemas.models import (
     InventoryQuery,
     InventoryResponse,
     Pricing,
+    SearchOrigin,
     Seller,
     Vehicle,
     VehicleCore,
     Warning,
 )
+
+
+def resolve_search_origin(geo_resolver: GeoResolver, zip_code: str) -> SearchOrigin | None:
+    """Resolve the offline ZIP centroid into a wire SearchOrigin, or None if unknown (SRCH-007, VIEW-004)."""
+    geo = geo_resolver.lookup_zip(zip_code)
+    if geo is None or geo.lat is None or geo.lon is None:
+        return None
+    return SearchOrigin(zip=zip_code, lat=round(geo.lat, 5), lng=round(geo.lon, 5))
 
 
 def normalize_dealer(
@@ -242,6 +251,12 @@ def normalize_inventory(
 
     synced_warnings = sync_cap_warnings(warnings, returned=len(vehicles), make_name=make.name)
 
+    origin = (
+        SearchOrigin(zip=query.zip, lat=round(search_geo.lat, 5), lng=round(search_geo.lon, 5))
+        if search_geo is not None and search_geo.lat is not None and search_geo.lon is not None
+        else None
+    )
+
     return InventoryResponse(
         query=InventoryQuery(
             make=make.slug,
@@ -261,6 +276,7 @@ def normalize_inventory(
             totals_allowed=adapter.policy.totals_allowed,
             fetched_at=fetched_at,
             source=make.slug,
+            origin=origin,
         ),
     )
 
@@ -301,5 +317,6 @@ def filter_response_by_radius(
             totals_allowed=response.meta.totals_allowed,
             fetched_at=response.meta.fetched_at,
             source=response.meta.source,
+            origin=response.meta.origin,
         ),
     )

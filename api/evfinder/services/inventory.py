@@ -16,7 +16,11 @@ from evfinder.core.errors import ApiError
 from evfinder.core.gcs_cache import CacheTierStatus, TieredCache
 from evfinder.core.observability import DriftTracker, MetricsRecorder, emit_event, zip3
 from evfinder.normalize.geo import GeoResolver
-from evfinder.normalize.pipeline import filter_response_by_radius, normalize_inventory
+from evfinder.normalize.pipeline import (
+    filter_response_by_radius,
+    normalize_inventory,
+    resolve_search_origin,
+)
 from evfinder.schemas.models import (
     InventoryMeta,
     InventoryQuery,
@@ -153,6 +157,7 @@ class InventoryService:
                     totals_allowed=adapter.policy.totals_allowed,
                     fetched_at=now,
                     source=make.slug,
+                    origin=resolve_search_origin(self._geo_resolver, zip_code),
                 ),
             )
             return InventoryResult(

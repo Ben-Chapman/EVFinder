@@ -109,7 +109,12 @@ async def test_home_page_head_and_strict_csp(tmp_path: Path) -> None:
     async with await _client(app) as client:
         res = await client.get("/")
         assert res.status_code == 200
-        assert "<title>The EVFinder | Find Your New Electric Vehicle</title>" in res.text
+        assert "<title>The EV Finder | Find Your New Electric Vehicle</title>" in res.text
+        assert '<meta property="og:site_name" content="The EV Finder" />' in res.text
+        assert (
+            '<meta property="og:title" content="The EV Finder | Find Your New Electric Vehicle" />'
+            in res.text
+        )
         assert '<link rel="canonical" href="https://theevfinder.com/" />' in res.text
         assert "Hyundai IONIQ 5" in res.text
         assert res.headers["cache-control"] == "no-cache"
@@ -244,7 +249,12 @@ async def test_single_model_deep_link_and_preload_links(tmp_path: Path) -> None:
         # Without query string: no preload header, exact SEO metadata.
         res_no_qs = await client.get("/inventory/hyundai/ioniq-5")
         assert res_no_qs.status_code == 200
-        assert "<title>Hyundai IONIQ 5 Inventory | The EVFinder</title>" in res_no_qs.text
+        assert "<title>Hyundai IONIQ 5 Inventory | The EV Finder</title>" in res_no_qs.text
+        assert '<meta property="og:site_name" content="The EV Finder" />' in res_no_qs.text
+        assert (
+            '<meta property="og:title" content="Hyundai IONIQ 5 Inventory | The EV Finder" />'
+            in res_no_qs.text
+        )
         assert (
             '<link rel="canonical" href="https://theevfinder.com/inventory/hyundai/ioniq-5" />'
             in res_no_qs.text
@@ -295,7 +305,7 @@ async def test_legacy_year_paths_and_normalization(tmp_path: Path) -> None:
         # URL-003 / SEO-002: in-window legacy year returns 200 with yearless canonical.
         res_ok = await client.get("/inventory/2026/bmw/ix?zipcode=90210&radius=10")
         assert res_ok.status_code == 200
-        assert "<title>BMW iX Inventory | The EVFinder</title>" in res_ok.text
+        assert "<title>BMW iX Inventory | The EV Finder</title>" in res_ok.text
         assert (
             '<link rel="canonical" href="https://theevfinder.com/inventory/bmw/ix" />'
             in res_ok.text
@@ -376,7 +386,7 @@ async def test_multi_model_search_and_standalone_vin_link(tmp_path: Path) -> Non
         r2 = await client.get("/search?models=hyundai/ioniq-5,hyundai/ioniq-9&zip=90210&radius=25")
         assert r2.status_code == 200
         assert (
-            "<title>Hyundai IONIQ 5 + Hyundai IONIQ 9 Inventory | The EVFinder</title>" in r2.text
+            "<title>Hyundai IONIQ 5 + Hyundai IONIQ 9 Inventory | The EV Finder</title>" in r2.text
         )
         assert '<meta name="robots" content="noindex,follow" />' in r2.text
         assert (
@@ -391,7 +401,7 @@ async def test_multi_model_search_and_standalone_vin_link(tmp_path: Path) -> Non
         )
         assert r3.status_code == 200
         assert (
-            "<title>Hyundai IONIQ 5, Hyundai IONIQ 9 + 1 More Inventory | The EVFinder</title>"
+            "<title>Hyundai IONIQ 5, Hyundai IONIQ 9 + 1 More Inventory | The EV Finder</title>"
             in r3.text
         )
 
@@ -406,7 +416,7 @@ async def test_multi_model_search_and_standalone_vin_link(tmp_path: Path) -> Non
         # Standalone VIN link (URL-008 / SEO-002): generic home head, noindex, no preload, no leak.
         r_vin = await client.get("/search?vin=KM8KRDDF0SU123456&make=hyundai&ref=opaque-secret-ref")
         assert r_vin.status_code == 200
-        assert "<title>The EVFinder | Find Your New Electric Vehicle</title>" in r_vin.text
+        assert "<title>The EV Finder | Find Your New Electric Vehicle</title>" in r_vin.text
         assert '<meta name="robots" content="noindex,follow" />' in r_vin.text
         assert '<link rel="canonical" href="https://theevfinder.com/" />' in r_vin.text
         assert r_vin.headers.get_list("link") == []
@@ -556,8 +566,10 @@ async def test_static_assets_404_and_injection_defense(tmp_path: Path) -> None:
         assert '<meta name="robots" content="noindex" />' in nf.text
         assert 'content="5;url=/"' in nf.text
         assert "wrong turn" in nf.text
+        assert "<title>Page Not Found | The EV Finder</title>" in nf.text
         assert "/brand/EVFinder-Logo.svg" in nf.text
         assert 'alt="The EVFinder Logo"' in nf.text
+        assert "<h1>The EVFinder</h1>" in nf.text
         assert "/_app/immutable" not in nf.text
 
         # Injection defense (NFR-003): HTML and CR/LF never injected.
@@ -692,7 +704,7 @@ async def test_search_caps_at_five_models_and_serves_real_web_build_if_present(
             "hyundai/ioniq-9,hyundai/kona-ev,bmw/ix,bad-token"
         )
         assert r6.status_code == 200
-        assert "+ 3 More Inventory | The EVFinder" in r6.text
+        assert "+ 3 More Inventory | The EV Finder" in r6.text
 
     real_build = _REPO_ROOT / "web" / "build"
     if (real_build / "200.html").is_file():
@@ -704,5 +716,9 @@ async def test_search_caps_at_five_models_and_serves_real_web_build_if_present(
         async with await _client(real_app) as client:
             r = await client.get("/inventory/hyundai/ioniq-5?zip=90210&radius=25")
             assert r.status_code == 200
-            assert "<title>Hyundai IONIQ 5 Inventory | The EVFinder</title>" in r.text
+            assert "<title>Hyundai IONIQ 5 Inventory | The EV Finder</title>" in r.text
+            assert '<meta property="og:site_name" content="The EV Finder" />' in r.text
             assert "'sha256-" in r.headers["content-security-policy"]
+            manifest = await client.get("/site.webmanifest")
+            assert manifest.status_code == 200
+            assert manifest.json()["name"] == "The EV Finder"

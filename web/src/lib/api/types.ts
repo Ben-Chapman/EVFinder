@@ -26,6 +26,7 @@ import type {
 	MediaPrimary,
 	MediaVariant,
 	Pricing,
+	SearchOrigin,
 	Seller,
 	Vehicle,
 	VersionResponse,
@@ -61,6 +62,7 @@ export type {
 	MediaPrimary,
 	MediaVariant,
 	Pricing,
+	SearchOrigin,
 	Seller,
 	Vehicle as ApiVehicle,
 	VersionResponse,
@@ -214,6 +216,7 @@ export interface UiInventoryResponse {
 	model: string;
 	zip: string;
 	radius: number;
+	origin: SearchOrigin | null;
 	center: { lat: number; lon: number } | null;
 	fetchedAt: string;
 	meta: InventoryMeta;

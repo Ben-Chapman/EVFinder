@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+	buildCountTier,
 	count,
 	date,
 	delta,
@@ -74,5 +75,18 @@ describe('format (RES-003)', () => {
 		expect(updatedAgo('2026-12-07T09:00:00Z', base)).toBe('Updated 3 hr ago');
 		expect(updatedAgo('2026-12-05T10:00:00Z', base)).toBe('Updated 2 days ago');
 		expect(updatedAgo('invalid', base)).toBe('');
+	});
+
+	it('maps Builds identical-count chips to Volt Green tiers (VIEW-003)', () => {
+		expect(buildCountTier(2)).toBe(1);
+		expect(buildCountTier(3)).toBe(2);
+		expect(buildCountTier(4)).toBe(2);
+		expect(buildCountTier(5)).toBe(3);
+		expect(buildCountTier(9)).toBe(3);
+		expect(buildCountTier(10)).toBe(4);
+		expect(buildCountTier(25)).toBe(4);
+		// Defensive floor for values below 2
+		expect(buildCountTier(1)).toBe(1);
+		expect(buildCountTier(0)).toBe(1);
 	});
 });

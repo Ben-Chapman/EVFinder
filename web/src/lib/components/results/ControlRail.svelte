@@ -69,8 +69,8 @@
 	});
 </script>
 
-<div class="sticky top-[52px] z-30 border-b border-line bg-bg/92 backdrop-blur-md" data-rail>
-	<div class="mx-auto flex max-w-[1920px] flex-col gap-2 px-3 py-2 md:px-6 lg:flex-row-reverse lg:items-center lg:gap-4 lg:px-3 xl:px-4">
+<div class="rail-bar sticky top-[52px] z-30 border-b border-line bg-bg/92 backdrop-blur-md" data-rail>
+	<div class="rail-inner mx-auto flex max-w-[1920px] flex-col gap-2 px-3 py-2 md:px-6 lg:flex-row-reverse lg:items-center lg:gap-4 lg:px-3 xl:px-4">
 		<div class="seg grid grid-cols-4 lg:w-[400px] lg:shrink-0" role="tablist" aria-label="Results view">
 			{#each VIEWS as v (v.id)}
 				<button
@@ -142,7 +142,7 @@
 				{#if results.loading && !shown}Loading…{:else}<b class="font-semibold text-ink">{count(shown)}</b> {shown === 1 ? 'vehicle' : 'vehicles'} shown{#if results.loading}{' · more loading…'}{/if}{/if}
 			</p>
 		</div>
-		<p class="num -mt-0.5 text-[0.75rem] text-ink-3 lg:hidden" aria-live="polite">
+		<p class="rail-count-mobile num -mt-0.5 text-[0.75rem] text-ink-3 lg:hidden" aria-live="polite">
 			{#if results.loading && !shown}Loading inventory…{:else}<b class="font-semibold text-ink">{count(shown)}</b> {shown === 1 ? 'vehicle' : 'vehicles'} shown{#if results.loading}{' · more loading…'}{/if}{results.focusModel ? ` · ${plainName(catalog.get(results.focusModel)?.model ?? '')} only` : ''}{results.dealerFocus ? ' · dealer focus' : ''}{/if}
 		</p>
 	</div>
@@ -204,5 +204,35 @@
 	.sort:has(select:focus-visible) {
 		outline: 2px solid var(--focus);
 		outline-offset: 2px;
+	}
+	/* Phone landscape (667x375, 844x390, 932x430): compact single-row rail flush under the 42px header. */
+	@media (orientation: landscape) and (max-height: 500px) {
+		.rail-bar {
+			top: 42px;
+		}
+		.rail-inner {
+			flex-direction: row-reverse;
+			align-items: center;
+			gap: 0.5rem;
+			padding: 0.25rem 0.75rem;
+		}
+		.seg {
+			flex-shrink: 0;
+			width: auto;
+		}
+		.seg-btn {
+			height: 32px;
+			padding: 0 0.5rem;
+			gap: 0.25rem;
+			font-size: 0.75rem;
+		}
+		.rail-inner :global(.chip-toggle) {
+			height: 32px;
+			padding: 0 0.5rem;
+			font-size: 0.75rem;
+		}
+		.rail-count-mobile {
+			display: none;
+		}
 	}
 </style>

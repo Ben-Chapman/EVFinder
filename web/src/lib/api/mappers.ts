@@ -12,6 +12,7 @@ import type {
 	DetailSection,
 	Listing,
 	MediaVariant,
+	SearchOrigin,
 	UiDealer,
 	UiInventoryResponse,
 	UiVehicle,
@@ -158,19 +159,25 @@ export function mapListing(listing: Listing, ref: string | null): UiVehicle {
 
 export function mapInventoryResponse(res: ApiInventoryResponse): UiInventoryResponse {
 	const vehicles = res.vehicles.map((v) => mapVehicle(v, res.dealers));
+	const rawOrigin = res.meta.origin ?? null;
+	const origin: SearchOrigin | null =
+		rawOrigin && Number.isFinite(rawOrigin.lat) && Number.isFinite(rawOrigin.lng)
+			? { zip: rawOrigin.zip, lat: rawOrigin.lat, lng: rawOrigin.lng }
+			: null;
 	const coords: { lat: number; lon: number }[] = [];
 	for (const d of Object.values(res.dealers)) {
 		if (d.geo.lat != null && d.geo.lon != null && d.geo.precision !== 'NONE') {
 			coords.push({ lat: d.geo.lat, lon: d.geo.lon });
 		}
 	}
-	const center =
+	const dealerCenter =
 		coords.length > 0
 			? {
 					lat: coords.reduce((s, c) => s + c.lat, 0) / coords.length,
 					lon: coords.reduce((s, c) => s + c.lon, 0) / coords.length
 				}
 			: null;
+	const center = origin ? { lat: origin.lat, lon: origin.lng } : dealerCenter;
 
 	return {
 		modelKey: `${res.query.make}/${res.query.model}`,
@@ -178,6 +185,7 @@ export function mapInventoryResponse(res: ApiInventoryResponse): UiInventoryResp
 		model: res.query.model,
 		zip: res.query.zip,
 		radius: res.query.radius,
+		origin,
 		center,
 		fetchedAt: res.meta.fetchedAt,
 		meta: res.meta,
@@ -377,4 +385,45 @@ export function resolveVehicleImage(
 	}
 
 	return { tier: 'fallback' };
+}
+
+export type MapFitTarget =
+	| { kind: 'bounds'; sw: [number, number]; ne: [number, number]; maxZoom?: number }
+	| { kind: 'center'; center: [number, number]; zoom: number };
+
+/**
+ * VIEW-004 map framing: fit all geolocated dealer pins PLUS the search origin;
+ * with no geolocated dealers, frame the search-radius box centered on the origin.
+ */
+export function computeMapFitTarget(
+	origin: Pick<SearchOrigin, 'lat' | 'lng'> | null,
+	pins: readonly { lat: number; lon: number }[],
+	radiusMi: number
+): MapFitTarget {
+	if (pins.length > 0) {
+		let minLng = Infinity;
+		let maxLng = -Infinity;
+		let minLat = Infinity;
+		let maxLat = -Infinity;
+		const extend = (lng: number, lat: number) => {
+			if (lng < minLng) minLng = lng;
+			if (lng > maxLng) maxLng = lng;
+			if (lat < minLat) minLat = lat;
+			if (lat > maxLat) maxLat = lat;
+		};
+		if (origin) extend(origin.lng, origin.lat);
+		for (const p of pins) extend(p.lon, p.lat);
+		return { kind: 'bounds', sw: [minLng, minLat], ne: [maxLng, maxLat], maxZoom: 12 };
+	}
+	if (origin) {
+		const dLat = radiusMi / 69.05;
+		const cosLat = Math.max(0.1, Math.cos((origin.lat * Math.PI) / 180));
+		const dLng = radiusMi / (69.17 * cosLat);
+		return {
+			kind: 'bounds',
+			sw: [origin.lng - dLng, origin.lat - dLat],
+			ne: [origin.lng + dLng, origin.lat + dLat]
+		};
+	}
+	return { kind: 'center', center: [-98.5795, 39.8283], zoom: 4 };
 }

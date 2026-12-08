@@ -8,7 +8,7 @@
 	import type { UiVehicle } from '#lib/api/types.ts';
 	import { catalog } from '#lib/state/catalog.svelte.ts';
 	import { ResultsState, provideResults } from '#lib/state/results.svelte.ts';
-	import { SHORTLIST_MAX, desktop, readStoredGroup, readStoredView, shortlist, wide } from '#lib/state/ui.svelte.ts';
+	import { SHORTLIST_MAX, compactTable, desktop, readStoredGroup, readStoredView, shortlist, wide } from '#lib/state/ui.svelte.ts';
 	import { parseSearch, searchDescription, searchTitle } from '#lib/url/codec.ts';
 	import { isVin } from '#lib/vin/wmi.ts';
 	import BuildsGrid from './BuildsGrid.svelte';
@@ -275,7 +275,7 @@
 				{/await}
 			</main>
 		{:else}
-			<div class="mx-auto flex w-full max-w-[1920px] items-start gap-6 px-3 pb-28 md:px-6 lg:px-3 xl:px-4">
+			<div class="results-shell mx-auto flex w-full max-w-[1920px] items-start gap-6 px-3 pb-28 md:px-6 lg:px-3 xl:px-4">
 				{#if showRail}
 					<aside class="sticky top-[108px] hidden max-h-[calc(100dvh-120px)] w-[280px] shrink-0 overflow-y-auto overscroll-contain pt-1 pr-3 pb-8 [scrollbar-gutter:stable] lg:block xl:pr-4" aria-label="Filters">
 						<FacetPanel />
@@ -283,7 +283,7 @@
 				{/if}
 				<main id="main" class="min-w-0 flex-1" aria-busy={results.loading}>
 					{#if view === 'table'}
-						{#if wide.current}<CompareTable />{:else}<CompareList />{/if}
+						{#if wide.current || compactTable.current}<CompareTable />{:else}<CompareList />{/if}
 					{:else if view === 'builds'}
 						<BuildsGrid />
 					{:else}
@@ -305,3 +305,13 @@
 	/>
 	<ShortlistBar />
 </div>
+
+<style>
+	@media (orientation: landscape) and (max-height: 500px) {
+		.results-shell {
+			padding-left: 0.75rem;
+			padding-right: 0.75rem;
+			padding-bottom: 4.5rem;
+		}
+	}
+</style>

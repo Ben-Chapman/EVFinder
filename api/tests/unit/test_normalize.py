@@ -25,7 +25,11 @@ from evfinder.normalize.formatters import (
     title_case,
 )
 from evfinder.normalize.geo import GeoResolver, build_gzip_csv, derive_dealer_code, haversine_miles
-from evfinder.normalize.pipeline import filter_response_by_radius, normalize_inventory
+from evfinder.normalize.pipeline import (
+    filter_response_by_radius,
+    normalize_inventory,
+    resolve_search_origin,
+)
 from evfinder.schemas.models import Links, Media
 
 
@@ -329,3 +333,55 @@ def test_pipeline_year_window_drift_dedup_and_radius_filtering(
     assert set(narrowed.dealers.keys()) == {"hyundai:CA1", "hyundai:CA5"}
     assert narrowed.query.radius == 10
     assert narrowed.meta.returned == 2
+    assert narrowed.meta.origin is None
+
+    # With ZIP centroids loaded, meta.origin carries {zip, lat, lng} and survives radius filtering (VIEW-004).
+    geo_with_zip = GeoResolver(zip5={"90210": (34.100517, -118.41463)})
+    with_origin = normalize_inventory(
+        parsed=parsed,
+        catalog=catalog,
+        make=make,
+        model=model,
+        adapter=adapter,
+        query=query,
+        geo_resolver=geo_with_zip,
+        drift=drift,
+        fetched_at=fixed_clock.now(),
+        complete=True,
+        warnings=[],
+    )
+    assert with_origin.meta.origin is not None
+    assert with_origin.meta.origin.zip == "90210"
+    assert with_origin.meta.origin.lat == pytest.approx(34.10052)
+    assert with_origin.meta.origin.lng == pytest.approx(-118.41463)
+
+    narrowed_with_origin = filter_response_by_radius(with_origin, radius=10)
+    assert narrowed_with_origin.meta.origin == with_origin.meta.origin
+
+    assert resolve_search_origin(geo_with_zip, "90210") == with_origin.meta.origin
+    assert resolve_search_origin(geo_with_zip, "00501") is None
+
+
+def test_committed_offline_zip5_dataset_loads_major_us_zips() -> None:
+    """SRCH-007 / VIEW-004: committed offline US Census ZCTA dataset resolves search origins."""
+    geo_dir = Path(__file__).resolve().parents[3] / "data" / "geo"
+    resolver = GeoResolver.from_dir(geo_dir)
+    assert (geo_dir / "zip5.csv.gz").is_file()
+
+    bh = resolver.lookup_zip("90210")
+    assert bh is not None and bh.precision == "ZIP"
+    assert bh.lat is not None and bh.lon is not None
+    assert 34.0 <= bh.lat <= 34.2
+    assert -118.5 <= bh.lon <= -118.3
+
+    # Leading-zero ZIPs preserve exact 5-digit keys.
+    ma = resolver.lookup_zip("01010")
+    assert ma is not None and ma.lat is not None and ma.lon is not None
+    assert 42.0 <= ma.lat <= 42.3
+
+    nyc = resolver.lookup_zip("10036")
+    assert nyc is not None and nyc.lat is not None and nyc.lon is not None
+    assert 40.7 <= nyc.lat <= 40.85
+
+    # Non-ZCTA USPS unique ZIP returns None cleanly (never crashes).
+    assert resolver.lookup_zip("00501") is None

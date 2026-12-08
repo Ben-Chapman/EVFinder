@@ -14,7 +14,7 @@
 	} from '#lib/api/types.ts';
 	import { delta, miles, money, timestamp, updatedAgo } from '#lib/format/format.ts';
 	import { STATUS_LABEL, effectivePrice, priceDelta, useResults, type ResultsState } from '#lib/state/results.svelte.ts';
-	import { makeSlugOf, plainName, vehicleHref } from '#lib/url/codec.ts';
+	import { SITE_TITLE, makeSlugOf, plainName, vehicleHref } from '#lib/url/codec.ts';
 	import Disclaimer from '../ui/Disclaimer.svelte';
 	import PaintChip from '../ui/PaintChip.svelte';
 	import ShareButton from '../ui/ShareButton.svelte';
@@ -225,7 +225,7 @@
 </script>
 
 <svelte:head>
-	{#if standalone}<title>{v ? `${v.modelYear} ${v.make} ${plainName(v.model)}${v.trim ? ` ${v.trim}` : ''}` : `VIN ${shownVin ?? ''}`} · The EVFinder</title>{/if}
+	{#if standalone}<title>{v ? `${v.modelYear} ${v.make} ${plainName(v.model)}${v.trim ? ` ${v.trim}` : ''}` : `VIN ${shownVin ?? ''}`} · {SITE_TITLE}</title>{/if}
 </svelte:head>
 
 {#snippet row(label: string, value: string, opts: { strong?: boolean; tone?: 'save' | 'markup' } = {})}

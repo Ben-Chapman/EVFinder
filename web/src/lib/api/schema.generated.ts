@@ -113,6 +113,7 @@ export interface Geo {
 export interface InventoryMeta {
 	complete: boolean;
 	fetchedAt: string;
+	origin?: SearchOrigin | null;
 	returned: number;
 	source: string;
 	totalReported: number | null;
@@ -197,6 +198,12 @@ export interface MediaVariant {
 
 export interface Pricing {
 	advertised: number | null;
+}
+
+export interface SearchOrigin {
+	lat: number;
+	lng: number;
+	zip: string;
 }
 
 export interface Seller {

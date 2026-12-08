@@ -24,7 +24,9 @@ def test_dockerfile_multistage_nonroot_and_single_version() -> None:
     assert "VITE_APP_VERSION=${APP_VERSION}" in text
     assert "EVF_VERSION=${APP_VERSION}" in text
     assert "EVF_CATALOG_DIR=/app/catalog" in text
+    assert "EVF_GEO_DIR=/app/data/geo" in text
     assert "EVF_WEB_DIR=/app/web/build" in text
+    assert "COPY data/geo ./data/geo" in text
     assert "uv sync --project /app/api --frozen --no-dev" in text
     assert "chown -R" not in text
     assert "USER evfinder" in text

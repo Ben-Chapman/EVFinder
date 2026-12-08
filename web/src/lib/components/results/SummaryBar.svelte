@@ -17,15 +17,15 @@
 	const starred = $derived(shortlist.vehicles.length);
 </script>
 
-<header class="sticky top-0 z-40 h-[52px] border-b border-line bg-bg/92 backdrop-blur-md">
-	<div class="mx-auto flex h-full max-w-[1920px] items-center gap-1.5 px-2 md:gap-4 md:px-6 lg:px-3 xl:px-4">
-		<a href="/" class="grid h-11 shrink-0 place-items-center rounded-md px-1.5" aria-label="The EVFinder home">
+<header class="summary-bar sticky top-0 z-40 h-[52px] border-b border-line bg-bg/92 backdrop-blur-md">
+	<div class="summary-bar-inner mx-auto flex h-full max-w-[1920px] items-center gap-1.5 px-2 md:gap-4 md:px-6 lg:px-3 xl:px-4">
+		<a href="/" class="summary-bar-logo grid h-11 shrink-0 place-items-center rounded-md px-1.5" aria-label="The EVFinder home">
 			<Logo compact class="md:hidden" />
 			<Logo class="max-md:hidden" />
 		</a>
 		<button
 			type="button"
-			class="group flex h-11 min-w-0 flex-1 items-center gap-2.5 rounded-[8px] px-2.5 text-left shadow-[inset_0_0_0_1px_var(--line-strong)] hover:bg-surface md:max-w-[760px] md:flex-none md:pl-2"
+			class="summary-bar-edit group flex h-11 min-w-0 flex-1 items-center gap-2.5 rounded-[8px] px-2.5 text-left shadow-[inset_0_0_0_1px_var(--line-strong)] hover:bg-surface md:max-w-[760px] md:flex-none md:pl-2"
 			onclick={() => (results.editSearch = 'sheet')}
 			aria-label="Edit search: {names.join(', ')}, ZIP {results.query.zip}, {results.query.radius} miles"
 		>
@@ -45,7 +45,7 @@
 		{#if starred}
 			<button
 				type="button"
-				class="ml-auto inline-flex h-11 min-w-11 shrink-0 items-center justify-center gap-1.5 rounded-md px-2.5 text-[0.8125rem] font-semibold text-ink shadow-[inset_0_0_0_1px_var(--line-strong)] hover:bg-surface"
+				class="summary-bar-comp ml-auto inline-flex h-11 min-w-11 shrink-0 items-center justify-center gap-1.5 rounded-md px-2.5 text-[0.8125rem] font-semibold text-ink shadow-[inset_0_0_0_1px_var(--line-strong)] hover:bg-surface"
 				aria-label="Comparator ({starred})"
 				onclick={() => {
 					shortlist.showBar();
@@ -57,8 +57,36 @@
 				<span class="num max-md:hidden">Comparator ({starred})</span>
 			</button>
 		{/if}
-		<div class="shrink-0 {starred ? '' : 'ml-auto'}"><ThemeToggle /></div>
+		<div class="summary-bar-theme shrink-0 {starred ? '' : 'ml-auto'}"><ThemeToggle /></div>
 	</div>
 </header>
 
 <EditSearch />
+
+<style>
+	/* Phone landscape (667x375, 844x390, 932x430): compact 42px single-line header to reclaim vertical space. */
+	@media (orientation: landscape) and (max-height: 500px) {
+		.summary-bar {
+			height: 42px;
+		}
+		.summary-bar-inner {
+			gap: 0.5rem;
+			padding-left: 0.75rem;
+			padding-right: 0.75rem;
+		}
+		.summary-bar-logo,
+		.summary-bar-edit,
+		.summary-bar-comp {
+			height: 34px;
+		}
+		.summary-bar-edit :global(.model-chip) {
+			height: 24px;
+			padding: 0 6px;
+			font-size: 0.8125rem;
+		}
+		.summary-bar-theme :global(button) {
+			width: 34px;
+			height: 34px;
+		}
+	}
+</style>

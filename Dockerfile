@@ -40,6 +40,7 @@ RUN --mount=from=ghcr.io/astral-sh/uv:0.13.13,source=/uv,target=/bin/uv \
     uv sync --project /app/api --frozen --no-dev --no-editable
 
 COPY catalog ./catalog
+COPY data/geo ./data/geo
 COPY --from=web-builder /src/web/build ./web/build
 
 USER evfinder

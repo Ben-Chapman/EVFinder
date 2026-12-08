@@ -83,6 +83,9 @@ async def test_hyundai_multipage_empty_and_vin_cassettes_validate_against_schema
         inv_validator.validate(inv_data)
         assert inv_data["meta"]["complete"] is True
         assert inv_data["meta"]["returned"] == len(inv_data["vehicles"]) == 14
+        assert inv_data["meta"]["origin"]["zip"] == "90210"
+        assert 34.0 <= inv_data["meta"]["origin"]["lat"] <= 34.2
+        assert -118.5 <= inv_data["meta"]["origin"]["lng"] <= -118.3
         assert len(transport.calls) == 2
 
         # Every vehicle dealerCode resolves in dealers; no unreferenced dealers.
@@ -112,10 +115,12 @@ async def test_hyundai_multipage_empty_and_vin_cassettes_validate_against_schema
         assert first["links"]["dealerVehiclePage"].startswith("https://")
         assert first["detailRef"] is not None
 
-        # 3. Same vehicle found via different radius has identical detailRef (API-004 property).
+        # 3. Same vehicle found via different radius has identical detailRef and preserves meta.origin (API-004, VIEW-004).
         inv_10 = await client.get("/api/v1/inventory/hyundai/ioniq-5?zip=90210&radius=10")
         assert inv_10.status_code == 200
-        assert inv_10.json()["vehicles"][0]["detailRef"] == first["detailRef"]
+        inv_10_data = inv_10.json()
+        assert inv_10_data["vehicles"][0]["detailRef"] == first["detailRef"]
+        assert inv_10_data["meta"]["origin"] == inv_data["meta"]["origin"]
 
         # 4. 00501 cassette filters radius=10 down to vehicles <= 10 mi (2 out of 11).
         z_10 = await client.get("/api/v1/inventory/hyundai/ioniq-5?zip=00501&radius=10")
@@ -133,6 +138,17 @@ async def test_hyundai_multipage_empty_and_vin_cassettes_validate_against_schema
         assert emp_data["vehicles"] == []
         assert emp_data["dealers"] == {}
         assert emp_data["meta"]["complete"] is True
+        assert "origin" not in emp_data["meta"]
+
+        # 5b. Empty cassette for a known ZCTA ZIP still carries meta.origin for map framing (VIEW-004).
+        emp_known = await client.get("/api/v1/inventory/hyundai/ioniq-5?zip=10036&radius=25")
+        assert emp_known.status_code == 200
+        emp_known_data = emp_known.json()
+        inv_validator.validate(emp_known_data)
+        assert emp_known_data["vehicles"] == []
+        assert emp_known_data["meta"]["origin"]["zip"] == "10036"
+        assert 40.7 <= emp_known_data["meta"]["origin"]["lat"] <= 40.85
+        assert -74.05 <= emp_known_data["meta"]["origin"]["lng"] <= -73.95
 
         # 6. Standalone VIN detail with empty VIN index and valid ref succeeds (API-004).
         app.state.container.vin_index.clear()

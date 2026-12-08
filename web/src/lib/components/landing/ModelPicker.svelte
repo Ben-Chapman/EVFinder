@@ -111,7 +111,7 @@
 				bind:value={query}
 				{autofocus}
 				placeholder="Search {selectable.length} EVs by make or model…"
-				class="h-11 w-full rounded-md border border-line-strong bg-surface pr-3 pl-10 text-base placeholder:text-ink-3 focus:border-volt-ink focus:outline-none md:text-[0.9375rem]"
+				class="picker-search h-11 w-full rounded-md border border-line-strong bg-surface pr-3 pl-10 text-base placeholder:text-ink-3 focus:border-volt-ink focus:outline-none md:text-[0.9375rem]"
 				autocomplete="off"
 				enterkeyhint="search"
 			/>
@@ -162,3 +162,12 @@
 		</div>
 	{/if}
 </div>
+
+<style>
+	/* Keep 16px in phone landscape (844x390 / 932x430 match md:) so iOS never focus-zooms (NFR-005). */
+	@media (orientation: landscape) and (max-height: 500px) {
+		.picker-search {
+			font-size: 1rem;
+		}
+	}
+</style>

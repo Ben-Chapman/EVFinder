@@ -30,6 +30,19 @@
 	--volt-ink: #1f7a00;
 	--volt-on: #0a1400;
 	--volt-soft: #e5f6d3;
+	/* Builds ×N count-chip Volt Green tiers (VIEW-003): solid fills, each >= 4.5:1 WCAG AA. */
+	--count-t1-bg: #e8f7d6;
+	--count-t1-fg: #185c00;
+	--count-t1-border: #b9e08c;
+	--count-t2-bg: #c8f097;
+	--count-t2-fg: #124700;
+	--count-t2-border: #8cd43d;
+	--count-t3-bg: #9ee84c;
+	--count-t3-fg: #0b2e00;
+	--count-t3-border: #66c400;
+	--count-t4-bg: #70e000;
+	--count-t4-fg: #0a1400;
+	--count-t4-border: #4d9c00;
 	--savings: #1b6e00;
 	--savings-bg: #e1f3d2;
 	--markup: #a8391a;
@@ -70,6 +83,19 @@
 	--volt-ink: #7ce81a;
 	--volt-on: #0a1400;
 	--volt-soft: rgba(112, 224, 0, 0.13);
+	/* Builds ×N count-chip Volt Green tiers on dark surface #3d3d3d / cards #2f2f2f (>= 4.5:1 AA). */
+	--count-t1-bg: #323d28;
+	--count-t1-fg: #cbf2a0;
+	--count-t1-border: #4c6633;
+	--count-t2-bg: #395220;
+	--count-t2-fg: #dcfaa8;
+	--count-t2-border: #5d8c2e;
+	--count-t3-bg: #49731b;
+	--count-t3-fg: #f2ffe0;
+	--count-t3-border: #6db324;
+	--count-t4-bg: #70e000;
+	--count-t4-fg: #0a1400;
+	--count-t4-border: #95f238;
 	--savings: #86ea4a;
 	--savings-bg: rgba(112, 224, 0, 0.13);
 	--markup: #ff9170;

@@ -3,8 +3,10 @@ import vectors from '../../../catalog/validation-vectors.json';
 import { mapCatalogResponse } from '#lib/api/mappers.ts';
 import type { CatalogResponse } from '#lib/api/types.ts';
 import {
+	BRAND_NAME,
 	DEFAULT_DESCRIPTION,
 	DEFAULT_TITLE,
+	SITE_TITLE,
 	buildResultsUrl,
 	comparatorHref,
 	decodeFilterParams,
@@ -338,23 +340,26 @@ describe('url/codec builders & titles (URL-001, URL-005, URL-008, SRCH-008)', ()
 		);
 	});
 
-	it('produces exact SRCH-008 titles and descriptions for 0, 1, 2, and 3-5 models', () => {
+	it('produces exact SRCH-008 / Q34 titles (SITE_TITLE) and descriptions (BRAND_NAME) for 0, 1, 2, and 3-5 models', () => {
+		expect(SITE_TITLE).toBe('The EV Finder');
+		expect(BRAND_NAME).toBe('The EVFinder');
+		expect(DEFAULT_TITLE).toBe('The EV Finder | Find Your New Electric Vehicle');
 		expect(searchTitle([], catalog)).toBe(DEFAULT_TITLE);
 		expect(searchDescription([], catalog)).toBe(DEFAULT_DESCRIPTION);
 
-		expect(searchTitle(['bmw/ix'], catalog)).toBe('BMW iX Inventory | The EVFinder');
+		expect(searchTitle(['bmw/ix'], catalog)).toBe('BMW iX Inventory | The EV Finder');
 		expect(searchDescription(['bmw/ix'], catalog)).toBe(
 			'Easily search hundreds of car dealers in your area to find your perfect new BMW iX with the EVFinder.'
 		);
 
-		expect(searchTitle(['bmw/ix', 'kia/ev6'], catalog)).toBe('BMW iX + Kia EV6 Inventory | The EVFinder');
+		expect(searchTitle(['bmw/ix', 'kia/ev6'], catalog)).toBe('BMW iX + Kia EV6 Inventory | The EV Finder');
 		expect(searchDescription(['bmw/ix', 'kia/ev6'], catalog)).toBe(
 			'Easily search hundreds of car dealers in your area to compare new BMW iX and Kia EV6 with the EVFinder.'
 		);
 
 		expect(
 			searchTitle(['bmw/ix', 'kia/ev6', 'hyundai/ioniq-5', 'ford/mustang-mach-e'], catalog)
-		).toBe('BMW iX, Kia EV6 + 2 More Inventory | The EVFinder');
+		).toBe('BMW iX, Kia EV6 + 2 More Inventory | The EV Finder');
 		expect(
 			searchDescription(['bmw/ix', 'kia/ev6', 'hyundai/ioniq-5'], catalog)
 		).toBe(

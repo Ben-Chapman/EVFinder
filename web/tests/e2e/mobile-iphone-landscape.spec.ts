@@ -1,0 +1,151 @@
+import { expect, test, type Page } from '@playwright/test';
+import {
+	assertNoFocusZoomAndMinFontSize,
+	assertZeroHorizontalOverflow,
+	installOfflineRoutes
+} from './helpers.ts';
+
+const FIXED_BROWSER_TIME = new Date('2026-12-07T15:05:00Z');
+
+const LANDSCAPE_VIEWPORTS = [
+	{ name: '667x375', width: 667, height: 375, expectedBuildCols: 3 },
+	{ name: '844x390', width: 844, height: 390, expectedBuildCols: 4 },
+	{ name: '932x430', width: 932, height: 430, expectedBuildCols: 4 }
+] as const;
+
+async function prepVisualPage(page: Page, theme: 'light' | 'dark'): Promise<void> {
+	await page.clock.install({ time: FIXED_BROWSER_TIME });
+	await page.addInitScript((mode) => {
+		localStorage.setItem('evf.theme', mode);
+		document.documentElement.dataset.theme = mode;
+	}, theme);
+	await installOfflineRoutes(page);
+}
+
+test.describe('Phone landscape layout, sticky CompareTable, 3-4 col Builds, and focus-zoom suite', () => {
+	for (const vp of LANDSCAPE_VIEWPORTS) {
+		test(`${vp.name}: CompareTable sticky vehicle column, 3-4 col Builds, compact chrome, zero overflow & scale=1`, async ({
+			page
+		}) => {
+			await installOfflineRoutes(page);
+			await page.setViewportSize({ width: vp.width, height: vp.height });
+
+			// 1. Compare view switches to CompareTable in phone landscape with compact single-line chrome.
+			await page.goto('/inventory/hyundai/ioniq-5?zip=90210&radius=25&view=table');
+			const table = page.locator('table');
+			await expect(table).toBeVisible();
+			await expect(table.locator('tbody tr').first()).toBeVisible();
+			await assertZeroHorizontalOverflow(page, `landscape-compare@${vp.name}`);
+
+			// Compact sticky header and single-line ModelStrip with no strip thumbnails.
+			const chromeMetrics = await page.evaluate(() => {
+				const header = document.querySelector('header.summary-bar');
+				const strip = document.querySelector('section[aria-label="Selected models"]');
+				const visibleThumbs = [...document.querySelectorAll('section[aria-label="Selected models"] .strip-thumb')]
+					.filter((el) => getComputedStyle(el).display !== 'none' && el.getBoundingClientRect().width > 0);
+				return {
+					headerH: header ? Math.round(header.getBoundingClientRect().height) : 999,
+					stripH: strip ? Math.round(strip.getBoundingClientRect().height) : 999,
+					visibleThumbCount: visibleThumbs.length
+				};
+			});
+			expect(chromeMetrics.headerH, `compact header @${vp.name}`).toBeLessThanOrEqual(44);
+			expect(chromeMetrics.stripH, `single-line summary strip @${vp.name}`).toBeLessThanOrEqual(42);
+			expect(chromeMetrics.visibleThumbCount, `no strip thumbnails @${vp.name}`).toBe(0);
+
+			// Vehicle column is sticky and stays pinned while extra columns scroll horizontally inside .wrap.
+			const stickyCheck = await page.evaluate(() => {
+				const wrap = document.querySelector('.wrap') as HTMLElement | null;
+				const vehicleCell = document.querySelector('tbody td.col-vehicle') as HTMLElement | null;
+				const colorCell = document.querySelector('tbody td.col-color') as HTMLElement | null;
+				if (!wrap || !vehicleCell || !colorCell) {
+					return { ok: false, reason: 'missing elements' };
+				}
+				const vehiclePos = getComputedStyle(vehicleCell).position;
+				const overflowX = getComputedStyle(wrap).overflowX;
+				const beforeVehicleLeft = vehicleCell.getBoundingClientRect().left;
+				const beforeColorLeft = colorCell.getBoundingClientRect().left;
+
+				wrap.scrollLeft = 240;
+				const afterScrollLeft = wrap.scrollLeft;
+				const afterVehicleLeft = vehicleCell.getBoundingClientRect().left;
+				const afterColorLeft = colorCell.getBoundingClientRect().left;
+
+				return {
+					ok: true,
+					vehiclePos,
+					overflowX,
+					canScroll: wrap.scrollWidth > wrap.clientWidth,
+					afterScrollLeft,
+					vehicleDelta: Math.abs(afterVehicleLeft - beforeVehicleLeft),
+					colorShift: beforeColorLeft - afterColorLeft
+				};
+			});
+			expect(stickyCheck.ok).toBe(true);
+			expect(stickyCheck.vehiclePos).toBe('sticky');
+			expect(stickyCheck.overflowX).toBe('auto');
+			expect(stickyCheck.canScroll, `table scrolls inside container @${vp.name}`).toBe(true);
+			expect(stickyCheck.afterScrollLeft).toBeGreaterThan(20);
+			expect(stickyCheck.vehicleDelta, `vehicle column stays pinned @${vp.name}`).toBeLessThanOrEqual(1);
+			expect(stickyCheck.colorShift, `non-sticky column scrolls left @${vp.name}`).toBeGreaterThan(20);
+
+			// Focus-zoom check on visible inputs in Compare view (Sort select) AND Edit search (ZIP + ModelPicker search).
+			await assertNoFocusZoomAndMinFontSize(page, `landscape-compare-rail@${vp.name}`);
+
+			await page.getByRole('button', { name: /Edit search:/ }).click();
+			const editDialog = page.getByRole('dialog', { name: 'Edit search' });
+			await expect(editDialog).toBeVisible();
+			await assertZeroHorizontalOverflow(page, `landscape-edit-search@${vp.name}`);
+			await assertNoFocusZoomAndMinFontSize(page, `landscape-edit-search@${vp.name}`);
+
+			const pickerTrigger = editDialog.locator('[data-model-picker]');
+			if (await pickerTrigger.isVisible()) {
+				await pickerTrigger.click();
+				const pickerDialog = page.getByRole('dialog', { name: 'Choose 1–5 EVs' });
+				await expect(pickerDialog).toBeVisible();
+				await expect(page.getByRole('searchbox', { name: 'Search the EV catalog' })).toBeVisible();
+				await assertNoFocusZoomAndMinFontSize(page, `landscape-model-picker@${vp.name}`);
+				await page.keyboard.press('Escape');
+				await expect(pickerDialog).toBeHidden();
+			}
+			await page.keyboard.press('Escape');
+			await expect(editDialog).toBeHidden();
+
+			// 2. Builds view shows 3-4 columns in phone landscape with zero page overflow.
+			await page.getByRole('tab', { name: 'Builds' }).click();
+			await expect(page).toHaveURL(/view=builds/);
+			const buildCards = page.locator('.builds-grid > li');
+			await expect(buildCards.first()).toBeVisible();
+			await assertZeroHorizontalOverflow(page, `landscape-builds@${vp.name}`);
+
+			const firstRowCols = await page.evaluate(() => {
+				const cards = [...document.querySelectorAll('.builds-grid > li')];
+				if (!cards.length) return 0;
+				const topY = Math.round(cards[0].getBoundingClientRect().top);
+				return cards.filter((c) => Math.abs(Math.round(c.getBoundingClientRect().top) - topY) <= 4).length;
+			});
+			expect(firstRowCols, `Builds columns @${vp.name}`).toBe(vp.expectedBuildCols);
+			expect(firstRowCols).toBeGreaterThanOrEqual(3);
+			expect(firstRowCols).toBeLessThanOrEqual(4);
+		});
+	}
+
+	test('landscape visual baseline: Compare view (light, 844x390)', async ({ page }) => {
+		await prepVisualPage(page, 'light');
+		await page.setViewportSize({ width: 844, height: 390 });
+		await page.goto('/inventory/hyundai/ioniq-5?zip=90210&radius=25&view=table');
+		await expect(page.locator('table tbody tr').first()).toBeVisible();
+		await page.evaluate(() => document.fonts.ready);
+		await expect(page).toHaveScreenshot('results-compare-light.png');
+	});
+
+	test('landscape visual baseline: Builds view (light, 844x390)', async ({ page }) => {
+		await prepVisualPage(page, 'light');
+		await page.setViewportSize({ width: 844, height: 390 });
+		await page.goto('/inventory/hyundai/ioniq-5?zip=90210&radius=25&view=builds');
+		await expect(page.locator('.builds-grid > li').first()).toBeVisible();
+		await expect(page.getByText(/from \d+ vehicles?/i)).toBeVisible();
+		await page.evaluate(() => document.fonts.ready);
+		await expect(page).toHaveScreenshot('results-builds-light.png');
+	});
+});

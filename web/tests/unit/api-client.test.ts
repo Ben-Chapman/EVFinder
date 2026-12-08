@@ -11,7 +11,13 @@ import {
 	loadVinDetail,
 	reportClientError
 } from '#lib/api/client.ts';
-import { mapColorFamily, mapDealer, pickMediaSrcset, resolveVehicleImage } from '#lib/api/mappers.ts';
+import {
+	computeMapFitTarget,
+	mapColorFamily,
+	mapDealer,
+	pickMediaSrcset,
+	resolveVehicleImage
+} from '#lib/api/mappers.ts';
 import type {
 	ApiInventoryResponse,
 	ApiVinDetailResponse,
@@ -257,7 +263,27 @@ describe('api/client & mappers', () => {
 		expect(inv.vehicles[0].dealer.name).toBe('Example Hyundai');
 		expect(inv.vehicles[0].exteriorFamily).toBe('white');
 		expect(inv.vehicles[0].exteriorSwatch).toEqual({ hex: '#f2f2ef' });
+		expect(inv.origin).toBeNull();
 		expect(inv.center).toEqual({ lat: 34.0736, lon: -118.4004 });
+
+		// When the server supplies meta.origin, UiInventoryResponse exposes origin and prefers it for center (VIEW-004).
+		const withOrigin: ApiInventoryResponse = {
+			...SAMPLE_INVENTORY,
+			dealers: {
+				'hyundai:CA123': {
+					...SAMPLE_INVENTORY.dealers['hyundai:CA123'],
+					geo: { lat: null, lon: null, precision: 'NONE' }
+				}
+			},
+			meta: {
+				...SAMPLE_INVENTORY.meta,
+				origin: { zip: '90210', lat: 34.10052, lng: -118.41463 }
+			}
+		};
+		const originFetch = vi.fn(async () => jsonResponse(withOrigin));
+		const invOrigin = await fetchInventory('hyundai', 'ioniq-5', '90210', 25, { fetchImpl: originFetch });
+		expect(invOrigin.origin).toEqual({ zip: '90210', lat: 34.10052, lng: -118.41463 });
+		expect(invOrigin.center).toEqual({ lat: 34.10052, lon: -118.41463 });
 	});
 
 	it('propagates AbortError and maps timeouts and network failures to ApiError', async () => {
@@ -528,6 +554,51 @@ describe('api/client & mappers', () => {
 		expect(pickMediaSrcset('https://img.example/raw.png', undefined, 'card')).toEqual({
 			src: 'https://img.example/raw.png',
 			srcset: undefined
+		});
+	});
+
+	it('computes VIEW-004 map fit target for pins+origin, origin-only radius, pins-only, and fallback', () => {
+		const bh = { lat: 34.10052, lng: -118.41463 };
+
+		// 1. Origin + dealer pins: bounds strictly enclose both origin and every pin.
+		const withPins = computeMapFitTarget(
+			bh,
+			[
+				{ lat: 34.1808, lon: -118.4489 },
+				{ lat: 34.0195, lon: -118.4912 }
+			],
+			25
+		);
+		expect(withPins.kind).toBe('bounds');
+		if (withPins.kind === 'bounds') {
+			expect(withPins.sw).toEqual([-118.4912, 34.0195]);
+			expect(withPins.ne).toEqual([-118.41463, 34.1808]);
+			expect(withPins.maxZoom).toBe(12);
+		}
+
+		// 2. Origin with zero geolocated dealers: centered symmetrically on origin at radius span.
+		const originOnly = computeMapFitTarget(bh, [], 25);
+		expect(originOnly.kind).toBe('bounds');
+		if (originOnly.kind === 'bounds') {
+			expect((originOnly.sw[0] + originOnly.ne[0]) / 2).toBeCloseTo(bh.lng, 5);
+			expect((originOnly.sw[1] + originOnly.ne[1]) / 2).toBeCloseTo(bh.lat, 5);
+			expect(originOnly.ne[1] - originOnly.sw[1]).toBeCloseTo((2 * 25) / 69.05, 4);
+		}
+
+		// 3. Unknown origin with geolocated pins: fits pins.
+		const pinsOnly = computeMapFitTarget(null, [{ lat: 40.75, lon: -73.99 }], 25);
+		expect(pinsOnly).toEqual({
+			kind: 'bounds',
+			sw: [-73.99, 40.75],
+			ne: [-73.99, 40.75],
+			maxZoom: 12
+		});
+
+		// 4. Neither origin nor pins: US fallback.
+		expect(computeMapFitTarget(null, [], 25)).toEqual({
+			kind: 'center',
+			center: [-98.5795, 39.8283],
+			zoom: 4
 		});
 	});
 });

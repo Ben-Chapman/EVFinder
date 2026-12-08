@@ -3,6 +3,7 @@
 	import type { GeoJSONSource, Map as MlMap, Marker } from 'maplibre-gl';
 	import Crosshair from '@lucide/svelte/icons/crosshair';
 	import type { UiVehicle } from '#lib/api/types.ts';
+	import { computeMapFitTarget } from '#lib/api/mappers.ts';
 	import { miles, money, plural } from '#lib/format/format.ts';
 	import { catalog } from '#lib/state/catalog.svelte.ts';
 	import { effectivePrice, useResults } from '#lib/state/results.svelte.ts';
@@ -36,23 +37,54 @@
 	let MarkerCtor: typeof Marker | undefined;
 	let markers = new Map<string, { marker: Marker; el: HTMLButtonElement }>();
 	let centerMarker: Marker | undefined;
+	let centerMarkerEl: HTMLDivElement | undefined;
 	let loaded = $state(false);
 	let failed = $state(false);
 	let hovered = $state<string | null>(null);
 	let clusters = $state<Cluster[]>([]);
 	let mapTop = $state(0);
+	let mapCenter = $state<{ lat: number; lng: number } | null>(null);
+	let mapZoom = $state<number | null>(null);
 
 	// Mobile sheet: peek / half / full, draggable by its handle.
 	const SNAP = { peek: 148, half: 0.5, full: 0.86 };
 	let sheetH = $state(148);
 	let dragging = $state(false);
 
-	const center = $derived.by(() => {
+	/** Server-resolved ZIP centroid from inventory meta.origin (SRCH-007, VIEW-004). Never geocoded in browser. */
+	const origin = $derived.by(() => {
+		for (const key of results.query.models) {
+			const l = results.loads[key];
+			if (l?.state === 'ready' && l.response.origin) return l.response.origin;
+		}
+		return null;
+	});
+
+	/** Fallback center when origin is absent (e.g. non-ZCTA ZIP or before first response settles). */
+	const initialCenter = $derived.by(() => {
+		if (origin) return { lat: origin.lat, lon: origin.lng };
 		for (const key of results.query.models) {
 			const l = results.loads[key];
 			if (l?.state === 'ready' && l.response.center) return l.response.center;
 		}
 		return { lat: 39.8283, lon: -98.5795 };
+	});
+
+	/** Stable key of search origin + radius + all geolocated dealer pins so initial/new-search framing refits cleanly. */
+	const searchFitKey = $derived.by(() => {
+		const coords: string[] = [];
+		const seen = new Set<string>();
+		for (const v of results.all) {
+			const g = v.dealer.geo;
+			if (!g) continue;
+			const k = `${v.dealerCode ?? v.dealer.code}:${g.lat.toFixed(5)},${g.lon.toFixed(5)}`;
+			if (!seen.has(k)) {
+				seen.add(k);
+				coords.push(k);
+			}
+		}
+		coords.sort();
+		return `${origin ? `${origin.zip}:${origin.lat.toFixed(5)},${origin.lng.toFixed(5)}` : 'none'}|${results.query.radius}|${coords.join(';')}`;
 	});
 
 	const focusedVehicles = $derived(results.dealerFocus ? results.sorted : []);
@@ -84,9 +116,42 @@
 		return { type: 'Feature' as const, properties: {}, geometry: { type: 'Polygon' as const, coordinates: [coords] } };
 	}
 
-	function addRing() {
+	const EMPTY_FC = { type: 'FeatureCollection' as const, features: [] };
+
+	function syncViewportTelemetry() {
 		if (!map) return;
-		const data = circle(center.lon, center.lat, results.query.radius);
+		const c = map.getCenter();
+		mapCenter = { lat: c.lat, lng: c.lng };
+		mapZoom = map.getZoom();
+	}
+
+	function syncOriginMarker() {
+		if (!map || !MarkerCtor) return;
+		if (!origin) {
+			centerMarker?.remove();
+			centerMarker = undefined;
+			centerMarkerEl = undefined;
+			return;
+		}
+		const labelZip = origin.zip || results.query.zip;
+		if (!centerMarker || !centerMarkerEl) {
+			const el = document.createElement('div');
+			el.className = 'evf-center';
+			el.setAttribute('role', 'img');
+			centerMarkerEl = el;
+			centerMarker = new MarkerCtor({ element: el }).setLngLat([origin.lng, origin.lat]).addTo(map);
+		} else {
+			centerMarker.setLngLat([origin.lng, origin.lat]);
+		}
+		centerMarkerEl.dataset.originZip = labelZip;
+		centerMarkerEl.setAttribute('aria-label', `Search origin ZIP ${labelZip}`);
+		centerMarkerEl.innerHTML = `<span></span><b>${esc(labelZip)}</b>`;
+	}
+
+	function addRing(force = false) {
+		if (!map) return;
+		if (!force && !map.isStyleLoaded()) return;
+		const data = origin ? circle(origin.lng, origin.lat, results.query.radius) : EMPTY_FC;
 		const src = map.getSource('radius') as GeoJSONSource | undefined;
 		if (src) {
 			src.setData(data);
@@ -102,17 +167,28 @@
 		});
 	}
 
+	/**
+	 * VIEW-004 framing: fit all geolocated dealer pins PLUS the search origin; when no geolocated
+	 * dealers are present, center on the origin at a zoom that frames the search-radius ring.
+	 */
 	function fit() {
 		if (!map) return;
-		const dLat = results.query.radius / 69.05;
-		const dLng = results.query.radius / (69.17 * Math.cos((center.lat * Math.PI) / 180));
-		map.fitBounds(
-			[
-				[center.lon - dLng, center.lat - dLat],
-				[center.lon + dLng, center.lat + dLat]
-			],
-			{ padding: desktop.current ? 48 : { top: 24, left: 16, right: 16, bottom: sheetH + 16 }, duration: 0 }
-		);
+		const padding = desktop.current ? 48 : { top: 24, left: 16, right: 16, bottom: sheetH + 16 };
+		const pins = results.mapDealers
+			.filter((d) => d.dealer.geo != null)
+			.map((d) => ({ lat: d.dealer.geo!.lat, lon: d.dealer.geo!.lon }));
+		const target = computeMapFitTarget(origin, pins, results.query.radius);
+
+		if (target.kind === 'bounds') {
+			map.fitBounds([target.sw, target.ne], {
+				padding,
+				...(target.maxZoom != null ? { maxZoom: target.maxZoom } : {}),
+				duration: 0
+			});
+		} else {
+			map.jumpTo({ center: target.center, zoom: target.zoom });
+		}
+		syncViewportTelemetry();
 	}
 
 	function recluster() {
@@ -233,7 +309,7 @@
 				map = new ml.Map({
 					container,
 					style: initialStyle,
-					center: [center.lon, center.lat],
+					center: [initialCenter.lon, initialCenter.lat],
 					zoom: 9.4,
 					attributionControl: { compact: true },
 					dragRotate: false,
@@ -241,14 +317,16 @@
 				});
 				map.touchZoomRotate.disableRotation();
 				map.addControl(new ml.NavigationControl({ showCompass: false }), 'top-right');
-				const el = document.createElement('div');
-				el.className = 'evf-center';
-				el.innerHTML = `<span></span><b>${esc(results.query.zip)}</b>`;
-				centerMarker = new ml.Marker({ element: el }).setLngLat([center.lon, center.lat]).addTo(map);
-				map.on('style.load', () => addRing());
-				map.on('moveend', () => recluster());
+				syncOriginMarker();
+				map.on('style.load', () => addRing(true));
+				map.on('moveend', () => {
+					syncViewportTelemetry();
+					recluster();
+				});
 				map.on('click', () => (results.dealerFocus = null));
 				map.on('load', () => {
+					syncOriginMarker();
+					addRing(true);
 					fit();
 					recluster();
 					loaded = true;
@@ -298,8 +376,14 @@
 		if (loaded) untrack(syncMarkers);
 	});
 	$effect(() => {
-		void results.query.radius;
-		if (loaded) untrack(() => (addRing(), fit()));
+		void searchFitKey;
+		if (!loaded) return;
+		untrack(() => {
+			syncOriginMarker();
+			addRing();
+			fit();
+			recluster();
+		});
 	});
 
 	function focusDealer(d: DealerEntry) {
@@ -417,7 +501,14 @@
 	{/if}
 	<div class="relative min-h-0 min-w-0 flex-1">
 		<!-- MapLibre sets position: relative on its container, so size it with width/height, not insets. -->
-		<div bind:this={container} class="h-full w-full" role="region" aria-label="Dealer map"></div>
+		<div
+			bind:this={container}
+			class="h-full w-full"
+			role="region"
+			aria-label="Dealer map"
+			data-map-center={mapCenter ? `${mapCenter.lat.toFixed(5)},${mapCenter.lng.toFixed(5)}` : undefined}
+			data-map-zoom={mapZoom != null ? mapZoom.toFixed(2) : undefined}
+		></div>
 		{#if !loaded && !failed}
 			<div class="absolute inset-0 grid animate-pulse place-items-center bg-sunken text-ink-3"><p class="label-micro">Loading map…</p></div>
 		{/if}
@@ -470,6 +561,11 @@
 		flex: 1 1 0;
 		grid-template-columns: minmax(340px, 420px) 1fr;
 		min-height: 0;
+	}
+	@media (orientation: landscape) and (max-height: 500px) {
+		.mapview.split {
+			grid-template-columns: minmax(240px, 310px) 1fr;
+		}
 	}
 	.mapview.mobile {
 		position: fixed;

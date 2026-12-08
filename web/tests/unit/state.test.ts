@@ -139,6 +139,7 @@ function makeInventory(
 		model,
 		zip: '90210',
 		radius: 25,
+		origin: { zip: '90210', lat: 34.10052, lng: -118.41463 },
 		center: { lat: 34.07, lon: -118.4 },
 		fetchedAt: '2026-12-07T12:00:00Z',
 		meta: {
