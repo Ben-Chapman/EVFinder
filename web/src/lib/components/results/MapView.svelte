@@ -325,7 +325,11 @@
 					style: initialStyle,
 					center: [initialCenter.lon, initialCenter.lat],
 					zoom: 9.4,
-					attributionControl: { compact: true },
+					attributionControl: {
+						compact: true,
+						customAttribution:
+							'Dealer locations © <a href="https://overturemaps.org" target="_blank" rel="noopener noreferrer">Overture Maps Foundation</a> (<a href="https://cdla.dev/permissive-2-0/" target="_blank" rel="noopener noreferrer">CDLA-Permissive-2.0</a>)'
+					},
 					dragRotate: false,
 					pitchWithRotate: false
 				});

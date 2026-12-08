@@ -27,11 +27,11 @@ def _cassette_handler(req: UpstreamRequest, _timeout: float | None) -> UpstreamR
             return UpstreamResponse(
                 200, {"content-type": "application/json"}, load_cassette_bytes(name)
             )
-        if zip_code == "00501":
+        if zip_code in {"00501", "10001", "60601", "33101"}:
             return UpstreamResponse(
                 200,
                 {"content-type": "application/json"},
-                load_cassette_bytes("hyundai/ioniq5_00501_p1.json"),
+                load_cassette_bytes(f"hyundai/ioniq5_{zip_code}_p1.json"),
             )
         return UpstreamResponse(
             200,
@@ -192,3 +192,50 @@ async def test_hyundai_multipage_empty_and_vin_cassettes_validate_against_schema
         assert gone.status_code == 404
         assert gone.json()["error"]["code"] == "VIN_NOT_LISTED"
         assert gone.headers["cache-control"] == "no-store"
+
+
+async def test_hyundai_multi_metro_cassettes_resolve_overture_dealer_coordinates(
+    fixed_clock: FixedClock, api_schema: dict[str, Any]
+) -> None:
+    """UPS-011 / Q37: offline cassettes across 5 US metros resolve nationwide dealer pins."""
+    transport = RecordingTransport(_cassette_handler)
+    app = create_app(settings=make_test_settings(), clock=fixed_clock, transport=transport)
+    inv_validator = schema_validator(api_schema, "InventoryResponse")
+
+    metro_bounds: list[tuple[str, int, tuple[float, float, float, float]]] = [
+        ("90210", 25, (33.5, 34.7, -119.0, -117.5)),
+        ("00501", 25, (40.5, 41.1, -73.8, -72.8)),
+        ("10001", 50, (40.1, 41.6, -75.1, -73.1)),
+        ("60601", 50, (41.3, 42.6, -88.6, -87.1)),
+        ("33101", 50, (25.5, 26.7, -80.6, -79.9)),
+    ]
+
+    unique_dealers: dict[str, dict[str, Any]] = {}
+    async with httpx2.AsyncClient(
+        transport=httpx2.ASGITransport(app=app), base_url="http://testserver"
+    ) as client:
+        for zip_code, radius, (min_lat, max_lat, min_lon, max_lon) in metro_bounds:
+            res = await client.get(
+                f"/api/v1/inventory/hyundai/ioniq-5?zip={zip_code}&radius={radius}"
+            )
+            assert res.status_code == 200
+            data = res.json()
+            inv_validator.validate(data)
+            assert len(data["dealers"]) >= 1
+            for code, dealer in data["dealers"].items():
+                geo = dealer["geo"]
+                assert geo["lat"] is not None, f"{zip_code} {code} ({dealer['name']}) missing lat"
+                assert geo["lon"] is not None, f"{zip_code} {code} ({dealer['name']}) missing lon"
+                assert geo["precision"] == "ADDRESS", f"{zip_code} {code} expected ADDRESS"
+                assert min_lat <= geo["lat"] <= max_lat, (
+                    f"{zip_code} {code} lat {geo['lat']} out of bounds"
+                )
+                assert min_lon <= geo["lon"] <= max_lon, (
+                    f"{zip_code} {code} lon {geo['lon']} out of bounds"
+                )
+                unique_dealers[code] = dealer
+
+    assert len(unique_dealers) >= 35
+    assert app.state.container.drift.events == [] or all(
+        ev["driftKind"] != "DEALER_GEO_UNMATCHED" for ev in app.state.container.drift.events
+    )

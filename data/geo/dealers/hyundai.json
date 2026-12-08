@@ -108,5 +108,15 @@
     "zip": "91345",
     "lat": 34.26233,
     "lon": -118.46723
+  },
+  "hyundai:IL098": {
+    "dealerCode": "hyundai:IL098",
+    "name": "Castle Hyundai Downers Grove",
+    "address": "1866 Ogden Ave",
+    "city": "Downers Grove",
+    "state": "IL",
+    "zip": "60515",
+    "lat": 41.80773,
+    "lon": -88.03403
   }
 }

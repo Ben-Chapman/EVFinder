@@ -46,6 +46,7 @@ def normalize_dealer(
     geo_registry_allowed: bool,
     search_zip: str | None = None,
     reported_distance_miles: float | None = None,
+    vdp_url: str | None = None,
     drift: DriftTracker | None = None,
 ) -> tuple[str, Dealer]:
     code = derive_dealer_code(make_slug, raw)
@@ -56,6 +57,7 @@ def normalize_dealer(
         geo_registry_allowed=geo_registry_allowed,
         search_zip=search_zip,
         reported_distance_miles=reported_distance_miles,
+        vdp_url=vdp_url,
         drift=drift,
     )
     dealer = Dealer(
@@ -191,6 +193,10 @@ def normalize_inventory(
                 detail=f"Upstream returned MY{raw.model_year} not in supportedYears.",
             )
 
+        # Skip vehicles already known to be beyond the bucket radius before resolving dealers.
+        if raw.distance_miles is not None and raw.distance_miles > query.radius_mi:
+            continue
+
         dealer_code: str | None = None
         dealer_obj: Dealer | None = None
         if raw.dealer is not None:
@@ -201,6 +207,7 @@ def normalize_inventory(
                 geo_registry_allowed=adapter.policy.geo_registry_allowed,
                 search_zip=query.zip,
                 reported_distance_miles=raw.distance_miles,
+                vdp_url=raw.links.dealer_vehicle_page,
                 drift=drift,
             )
 

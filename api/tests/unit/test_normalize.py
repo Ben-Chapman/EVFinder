@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import gzip
 import json
 from datetime import date
 from pathlib import Path
@@ -31,6 +32,7 @@ from evfinder.normalize.geo import (
     extract_city_state_from_address,
     extract_zip_from_address,
     haversine_miles,
+    normalize_dealer_name,
 )
 from evfinder.normalize.pipeline import (
     filter_response_by_radius,
@@ -653,3 +655,310 @@ def test_committed_offline_places_and_dealer_registry_hygiene() -> None:
         )
         assert g_city.precision == "CITY", f"Expected CITY precision for {city}, {state}"
         assert g_city.lat is not None and g_city.lon is not None
+
+    # Committed Overture offline registries validate, exclude Ford, and resolve non-LA dealers offline.
+    overture_files = sorted(dealers_dir.glob("*.overture.json.gz"))
+    assert any(p.name == "hyundai.overture.json.gz" for p in overture_files)
+    assert all(not p.name.lower().startswith("ford.") for p in overture_files)
+    for path in overture_files:
+        payload = json.loads(gzip.decompress(path.read_bytes()).decode("utf-8"))
+        assert payload["schemaVersion"] == 1
+        assert "CDLA-Permissive-2.0" in payload["licenses"]
+        assert payload["count"] == len(payload["dealers"]) > 500
+
+    # Non-LA dealer resolved from hyundai.overture.json.gz (not in LA override file).
+    nyc_dealer = resolver.resolve_dealer(
+        make_slug="hyundai",
+        dealer_code="hyundai:NY110",
+        dealer=RawDealer(
+            raw_code="NY110", name="Advantage Hyundai", address="430-440 Plainview Road"
+        ),
+        geo_registry_allowed=True,
+        search_zip="10001",
+        reported_distance_miles=25.9,
+    )
+    assert nyc_dealer.precision == "ADDRESS"
+    assert nyc_dealer.lat == pytest.approx(40.76977, abs=0.01)
+    assert nyc_dealer.lon == pytest.approx(-73.50312, abs=0.01)
+
+    # Hand-kept override IL098 resolves Castle Hyundai Downers Grove even though absent from Overture.
+    il098 = resolver.resolve_dealer(
+        make_slug="hyundai",
+        dealer_code="hyundai:IL098",
+        dealer=RawDealer(
+            raw_code="IL098", name="Castle Hyundai Downers Grove", address="1866 Ogden Ave"
+        ),
+        geo_registry_allowed=True,
+        search_zip="60601",
+        reported_distance_miles=22.0,
+    )
+    assert il098.precision == "ADDRESS"
+    assert il098.lat == pytest.approx(41.80773, abs=0.01)
+    assert il098.lon == pytest.approx(-88.03403, abs=0.01)
+
+
+def test_overture_name_normalization_tiebreaks_sanity_fallback_and_unmatched_drift(
+    tmp_path: Path, fixed_clock: FixedClock
+) -> None:
+    """UPS-011 / Q37: name-primary matching, tie-breakers, candidate fallback, and privacy-safe drift."""
+    tokens, full_norm, compact = normalize_dealer_name(
+        "AutoNation Hyundai O'Hare, LLC", make_slug="hyundai"
+    )
+    assert tokens == frozenset({"autonation", "ohare"})
+    assert "hyundai" in full_norm
+    assert compact == "autonationohare"
+
+    tokens_st, _, _ = normalize_dealer_name("St. Paul Hyu Motors Inc.", make_slug="hyundai")
+    assert tokens_st == frozenset({"paul", "saint"})
+
+    geo_dir = tmp_path / "geo"
+    (geo_dir / "dealers").mkdir(parents=True)
+    (geo_dir / "zip5.csv.gz").write_bytes(
+        build_gzip_csv(
+            [
+                {"zip": "33101", "lat": "25.77976", "lon": "-80.19876"},
+                {"zip": "60601", "lat": "41.88515", "lon": "-87.62151"},
+                {"zip": "33317", "lat": "26.13500", "lon": "-80.20300"},
+            ],
+            ["zip", "lat", "lon"],
+        )
+    )
+    (geo_dir / "dealers" / "hyundai.json").write_text(
+        json.dumps({"hyundai:FL999": {"lat": 25.80000, "lon": -80.20000}}),
+        encoding="utf-8",
+    )
+
+    overture_payload = {
+        "schemaVersion": 1,
+        "make": "hyundai",
+        "release": "2026-11-18.0",
+        "licenses": ["CDLA-Permissive-2.0"],
+        "count": 7,
+        "dealers": [
+            # Override precedence check: same name in Overture at different coord; hyundai.json must win.
+            {
+                "id": "ov-override-loser",
+                "name": "Override Hyundai",
+                "tokens": ["override"],
+                "street": "1 Override St",
+                "city": "Miami",
+                "state": "FL",
+                "zip5": "33101",
+                "lat": 25.90000,
+                "lon": -80.30000,
+                "domain": None,
+                "category": "auto_dealer",
+                "release": "2026-11-18.0",
+            },
+            # Tie-break #1 (street): two identical-score "Rick Case Hyundai" entries in FL.
+            {
+                "id": "ov-rc-davie",
+                "name": "Rick Case Hyundai Davie",
+                "tokens": ["case", "davie", "rick"],
+                "street": "3550 Weston Rd",
+                "city": "Davie",
+                "state": "FL",
+                "zip5": "33331",
+                "lat": 26.07606,
+                "lon": -80.36168,
+                "domain": "rickcasehyundaidavie.com",
+                "category": "auto_dealer",
+                "release": "2026-11-18.0",
+            },
+            {
+                "id": "ov-rc-plantation",
+                "name": "Rick Case Hyundai Plantation",
+                "tokens": ["case", "plantation", "rick"],
+                "street": "925 N State Rd 7",
+                "city": "Plantation",
+                "state": "FL",
+                "zip5": "33317",
+                "lat": 26.13470,
+                "lon": -80.20311,
+                "domain": "ftlauderdalehyundai.com",
+                "category": "auto_dealer",
+                "release": "2026-11-18.0",
+            },
+            # Tie-break #2 (domain): two identical-name entries with no matching street.
+            {
+                "id": "ov-dom-wrong",
+                "name": "Bayview Hyundai",
+                "tokens": ["bayview"],
+                "street": "10 First St",
+                "city": "Miami",
+                "state": "FL",
+                "zip5": "33101",
+                "lat": 25.78500,
+                "lon": -80.21000,
+                "domain": "otherbayview.com",
+                "category": "auto_dealer",
+                "release": "2026-11-18.0",
+            },
+            {
+                "id": "ov-dom-right",
+                "name": "Bayview Hyundai",
+                "tokens": ["bayview"],
+                "street": "20 Second St",
+                "city": "Miami",
+                "state": "FL",
+                "zip5": "33101",
+                "lat": 25.81000,
+                "lon": -80.19500,
+                "domain": "bayviewhyundai.com",
+                "category": "auto_dealer",
+                "release": "2026-11-18.0",
+            },
+            # Distance sanity check fallback: higher name match is 150 mi away -> demoted, tries next candidate!
+            {
+                "id": "ov-sanity-far",
+                "name": "Gerald Hyundai Of Countryside",
+                "tokens": ["countryside", "gerald"],
+                "street": "999 Far Rd",
+                "city": "Springfield",
+                "state": "IL",
+                "zip5": "62701",
+                "lat": 39.78172,
+                "lon": -89.65015,
+                "domain": None,
+                "category": "auto_dealer",
+                "release": "2026-11-18.0",
+            },
+            {
+                "id": "ov-sanity-near",
+                "name": "Gerald Hyundai",
+                "tokens": ["gerald"],
+                "street": "5631 S Lagrange Rd",
+                "city": "Countryside",
+                "state": "IL",
+                "zip5": "60525",
+                "lat": 41.78734,
+                "lon": -87.86787,
+                "domain": None,
+                "category": "auto_dealer",
+                "release": "2026-11-18.0",
+            },
+        ],
+    }
+    (geo_dir / "dealers" / "hyundai.overture.json.gz").write_bytes(
+        gzip.compress(json.dumps(overture_payload).encode("utf-8"))
+    )
+
+    resolver = GeoResolver.from_dir(geo_dir)
+    drift = DriftTracker(clock=fixed_clock, version="2.0.0")
+
+    # 1. Override by dealerCode beats Overture name match.
+    g_ovr = resolver.resolve_dealer(
+        make_slug="hyundai",
+        dealer_code="hyundai:FL999",
+        dealer=RawDealer(raw_code="FL999", name="Override Hyundai"),
+        geo_registry_allowed=True,
+        search_zip="33101",
+        reported_distance_miles=1.4,
+        drift=drift,
+    )
+    assert g_ovr.precision == "ADDRESS"
+    assert g_ovr.lat == pytest.approx(25.80000)
+
+    # 2. Street tie-breaker separates equal-name Rick Case Plantation vs Davie.
+    g_st = resolver.resolve_dealer(
+        make_slug="hyundai",
+        dealer_code="hyundai:FL005",
+        dealer=RawDealer(
+            raw_code="FL005", name="Rick Case Hyundai", address="925 North State Road 7"
+        ),
+        geo_registry_allowed=True,
+        search_zip="33101",
+        reported_distance_miles=24.6,
+        drift=drift,
+    )
+    assert g_st.precision == "ADDRESS"
+    assert g_st.lat == pytest.approx(26.13470)
+
+    # 3. Domain tie-breaker via vdp_url separates identical-name Bayview Hyundai entries.
+    g_dom = resolver.resolve_dealer(
+        make_slug="hyundai",
+        dealer_code="hyundai:FL009",
+        dealer=RawDealer(raw_code="FL009", name="Bayview Hyundai", address="999 Unknown Way"),
+        geo_registry_allowed=True,
+        search_zip="33101",
+        reported_distance_miles=2.0,
+        vdp_url="https://www.bayviewhyundai.com/inventory/new-123",
+        drift=drift,
+    )
+    assert g_dom.precision == "ADDRESS"
+    assert g_dom.lat == pytest.approx(25.81000)
+
+    # 4. geo_registry_allowed=False (e.g. Ford policy) skips BOTH override and Overture -> falls to ZIP.
+    g_no_reg = resolver.resolve_dealer(
+        make_slug="hyundai",
+        dealer_code="hyundai:FL005",
+        dealer=RawDealer(
+            raw_code="FL005",
+            name="Rick Case Hyundai",
+            address="925 North State Road 7, Plantation, FL 33317",
+        ),
+        geo_registry_allowed=False,
+        search_zip="33101",
+        reported_distance_miles=24.6,
+        drift=drift,
+    )
+    assert g_no_reg.precision == "ZIP"
+
+    # 5. Distance sanity failure on top Overture candidate demotes it and tries the next candidate!
+    g_fb = resolver.resolve_dealer(
+        make_slug="hyundai",
+        dealer_code="hyundai:IL104",
+        dealer=RawDealer(
+            raw_code="IL104",
+            name="Gerald Hyundai Of Countryside",
+            address="5631 S Lagrange Road",
+        ),
+        geo_registry_allowed=True,
+        search_zip="60601",
+        reported_distance_miles=14.5,
+        drift=drift,
+    )
+    assert g_fb.precision == "ADDRESS"
+    assert g_fb.lat == pytest.approx(41.78734)
+    assert any(
+        ev["driftKind"] == "DEALER_GEO_MISMATCH" and ev["driftValue"] == "hyundai:IL104"
+        for ev in drift.events
+    )
+
+    # 6. Unmatched dealer logs DEALER_GEO_UNMATCHED with code + name ONLY (never user ZIP!).
+    g_miss = resolver.resolve_dealer(
+        make_slug="hyundai",
+        dealer_code="hyundai:TX777",
+        dealer=RawDealer(raw_code="TX777", name="Nonexistent Lone Star Hyundai"),
+        geo_registry_allowed=True,
+        search_zip="33101",
+        reported_distance_miles=12.0,
+        drift=drift,
+    )
+    assert g_miss.precision == "NONE"
+    unmatched_events = [ev for ev in drift.events if ev["driftKind"] == "DEALER_GEO_UNMATCHED"]
+    assert len(unmatched_events) == 1
+    assert unmatched_events[0]["driftValue"] == "hyundai:TX777"
+    assert "Nonexistent Lone Star Hyundai" in (unmatched_events[0].get("detail") or "")
+    assert "33101" not in json.dumps(unmatched_events[0])
+
+    # 7. Unmatched dealer with ZIP fallback still records DEALER_GEO_UNMATCHED (zero user ZIP).
+    g_zip_drift = resolver.resolve_dealer(
+        make_slug="hyundai",
+        dealer_code="hyundai:FL888",
+        dealer=RawDealer(
+            raw_code="FL888",
+            name="Brand New Coral Hyundai",
+            address="100 Miracle Mile, Plantation, FL 33317",
+        ),
+        geo_registry_allowed=True,
+        search_zip="33101",
+        reported_distance_miles=24.6,
+        drift=drift,
+    )
+    assert g_zip_drift.precision == "ZIP"
+    unmatched_events = [ev for ev in drift.events if ev["driftKind"] == "DEALER_GEO_UNMATCHED"]
+    assert len(unmatched_events) == 2
+    assert unmatched_events[1]["driftValue"] == "hyundai:FL888"
+    assert "Brand New Coral Hyundai" in (unmatched_events[1].get("detail") or "")
+    assert "33101" not in json.dumps(unmatched_events[1])

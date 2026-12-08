@@ -34,15 +34,19 @@ class CassetteFixtureTransport:
     def __init__(self) -> None:
         self._p1_raw = (_CASSETTES / "ioniq5_90210_p1.json").read_bytes()
         self._p2_raw = (_CASSETTES / "ioniq5_90210_p2.json").read_bytes()
+        self._metro_raw: dict[str, bytes] = {
+            zip_code: (_CASSETTES / f"ioniq5_{zip_code}_p1.json").read_bytes()
+            for zip_code in ("10001", "60601", "33101")
+        }
         self._empty_raw = (_CASSETTES / "ioniq5_empty.json").read_bytes()
         self._vin_template: dict[str, Any] = json.loads(
             (_CASSETTES / "ioniq5_vin_detail.json").read_text(encoding="utf-8")
         )
         self._vin_not_found_raw = (_CASSETTES / "ioniq5_vin_not_found.json").read_bytes()
 
-        # Index all vehicles in the 90210 cassettes so clicking any row opens a matching Window Sticker.
+        # Index all vehicles in the cassettes so clicking any row opens a matching Window Sticker.
         self._by_vin: dict[str, dict[str, Any]] = {}
-        for raw in (self._p1_raw, self._p2_raw):
+        for raw in (self._p1_raw, self._p2_raw, *self._metro_raw.values()):
             parsed = json.loads(raw.decode("utf-8"))
             for item in parsed.get("data", {}).get("items", []):
                 vin = str(item.get("vin") or "").upper()
@@ -71,6 +75,12 @@ class CassetteFixtureTransport:
                 )
             if zip_code == "99950":
                 raise UpstreamStatusError(503, "Simulated upstream outage for E2E")
+            if zip_code in self._metro_raw:
+                return UpstreamResponse(
+                    status_code=200,
+                    headers={"content-type": "application/json"},
+                    body=self._metro_raw[zip_code],
+                )
             raw = self._p2_raw if page >= 2 else self._p1_raw
             return UpstreamResponse(
                 status_code=200,

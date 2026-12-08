@@ -667,4 +667,59 @@ test.describe('Hyundai IONIQ 5 core E2E journeys', () => {
 		await expect(page).not.toHaveURL(/only=/);
 		await expect((await resultRows(page)).first()).toBeVisible();
 	});
+
+	test('non-LA search (10001 NYC) renders Overture-resolved dealer pins and attribution with zero ZIP leakage', async ({
+		page,
+		browserName
+	}) => {
+		await installOfflineRoutes(page);
+
+		const externalUrls: string[] = [];
+		page.on('request', (req) => {
+			const url = req.url();
+			if (/^https?:\/\/(?!127\.0\.0\.1|localhost)/i.test(url)) externalUrls.push(url);
+		});
+
+		await page.goto('/inventory/hyundai/ioniq-5?zip=10001&radius=50&view=map');
+		const mapRegion = page.getByRole('region', { name: 'Dealer map' });
+		await expect(mapRegion).toBeVisible();
+
+		const mapCanvas = page.locator('.maplibregl-canvas');
+		if (browserName !== 'firefox') {
+			await expect(mapCanvas).toBeVisible();
+		} else {
+			await expect(
+				mapCanvas.or(page.getByText('Map unavailable. Use the Dealers view instead.'))
+			).toBeVisible();
+		}
+
+		if (await mapCanvas.isVisible()) {
+			const originMarker = page.locator('[data-origin-zip="10001"]');
+			await expect(originMarker).toBeVisible();
+			await expect(originMarker).toContainText('10001');
+
+			// Multiple NYC/NJ/CT dealers resolved via offline Overture registry (zero LA overrides).
+			const dealerPins = page.locator('button.evf-pin');
+			await expect(dealerPins.first()).toBeVisible();
+			expect(await dealerPins.count()).toBeGreaterThanOrEqual(5);
+			await expect(dealerPins.first()).toHaveAttribute('data-precision', 'ADDRESS');
+
+			// Map centers in NYC metro area (near 40.75, -74.00) and includes Overture Maps attribution.
+			await expect(mapRegion).toHaveAttribute('data-map-center', /^-?\d+\.\d+,-?\d+\.\d+$/);
+			const [centerLat, centerLng] = ((await mapRegion.getAttribute('data-map-center')) ?? '')
+				.split(',')
+				.map(Number);
+			expect(centerLat).toBeGreaterThan(40.0);
+			expect(centerLat).toBeLessThan(41.6);
+			expect(centerLng).toBeGreaterThan(-75.2);
+			expect(centerLng).toBeLessThan(-73.0);
+
+			await expect(page.locator('.maplibregl-ctrl-attrib')).toContainText('Overture Maps');
+		}
+
+		// SRCH-007: search ZIP 10001 never sent to external tile/style/CDN hosts.
+		for (const extUrl of externalUrls) {
+			expect(extUrl, `External request leaked ZIP 10001: ${extUrl}`).not.toContain('10001');
+		}
+	});
 });
