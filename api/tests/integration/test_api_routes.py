@@ -3,11 +3,14 @@
 from __future__ import annotations
 
 import asyncio
+import json
+import logging
 from collections.abc import AsyncIterator
 from datetime import timedelta
 from typing import Any
 
 import httpx2
+import pytest
 
 from evfinder.adapters.detail_ref import encode_detail_ref
 from evfinder.app import create_app
@@ -255,6 +258,59 @@ async def test_partial_page_failure_deadline_and_page_cap(fixed_clock: FixedCloc
         narrow_warn = next(w for w in narrow_data["meta"]["warnings"] if w["code"] == "PAGE_CAP")
         assert narrow_warn["params"]["returned"] == narrow_data["meta"]["returned"] == 30
         assert "30" in narrow_warn["message"]
+
+
+async def test_hyundai_malformed_followup_pages_are_partial_and_cached(
+    fixed_clock: FixedClock, caplog: pytest.LogCaptureFixture
+) -> None:
+    caplog.set_level(logging.INFO, logger="evfinder")
+    for malformed in (b"not JSON", b'{"unexpected":true}'):
+
+        def handler(
+            req: UpstreamRequest, _timeout: float | None, malformed_body: bytes = malformed
+        ) -> UpstreamResponse:
+            page = (req.json_body or {}).get("page", 1)
+            if page == 2:
+                return UpstreamResponse(200, {"content-type": "application/json"}, malformed_body)
+            if page == 3:
+                return UpstreamResponse(503, {}, b"unavailable")
+            return json_upstream_response(
+                {
+                    "data": {
+                        "page": 1,
+                        "pageSize": 24,
+                        "total": 3,
+                        "totalPages": 3,
+                        "items": [_bsi_item("7YAKR4DA8VY000101", 5.0)],
+                    }
+                }
+            )
+
+        transport = RecordingTransport(handler)
+        app = create_app(settings=make_test_settings(), clock=fixed_clock, transport=transport)
+        async with httpx2.AsyncClient(
+            transport=httpx2.ASGITransport(app=app), base_url="http://testserver"
+        ) as client:
+            response = await client.get("/api/v1/inventory/hyundai/ioniq-5?zip=90210&radius=25")
+            assert response.status_code == 200
+            body = response.json()
+            assert body["meta"]["complete"] is False
+            assert body["meta"]["returned"] == 1
+            warning = next(w for w in body["meta"]["warnings"] if w["code"] == "PARTIAL_RESULTS")
+            assert warning["params"]["failedPages"] == 2
+            assert response.headers["cache-control"] == "public, max-age=300"
+            cached = await client.get("/api/v1/inventory/hyundai/ioniq-5?zip=90210&radius=25")
+            assert cached.status_code == 200
+            assert len(transport.calls) == 3
+
+        events = [
+            json.loads(record.getMessage())
+            for record in caplog.records
+            if record.name == "evfinder"
+        ]
+        search = next(event for event in events if event["event"] == "inventory_search")
+        assert search["upstreamCalls"] == 3
+        caplog.clear()
 
 
 async def test_validation_disabled_retired_and_fault_injection(

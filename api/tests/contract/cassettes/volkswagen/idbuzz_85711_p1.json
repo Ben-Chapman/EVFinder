@@ -1,0 +1,431 @@
+{
+  "cars": [
+    {
+      "availableFrom": "Immediately",
+      "basemodelKtText": "ID. Buzz",
+      "buildMyDealLinks": {},
+      "businessModel": "dealer_stock",
+      "campaigns": [],
+      "carid": "USA22234V2501208",
+      "carline": "72006",
+      "carTypeLabel": "New vehicle",
+      "cartype": {
+        "code": "N",
+        "value": "New vehicle"
+      },
+      "color": {
+        "in": [],
+        "out": {
+          "code": "05",
+          "value": "Deep Black Pearl"
+        }
+      },
+      "configurationPrice": 62316,
+      "dateoffer": "2026-08-06T17:59:16Z",
+      "dateproduction": "2024-12-17T00:00:00Z",
+      "dealer": {
+        "chain": {
+          "key": ""
+        },
+        "country": "USA",
+        "gvoStatus": "HS",
+        "hid": "22234",
+        "key": "USA22234",
+        "city": {
+          "key": "city",
+          "value": "Tucson"
+        },
+        "fax": {
+          "key": "fax",
+          "value": "5205550150"
+        },
+        "name": {
+          "key": "name",
+          "value": "Chapman Volkswagen"
+        },
+        "phone": {
+          "key": "phone",
+          "value": "5205550100"
+        },
+        "position": {
+          "key": "position",
+          "latitude": {
+            "key": "latitude",
+            "value": "32.2065"
+          },
+          "longitude": {
+            "key": "longitude",
+            "value": "-110.896"
+          }
+        },
+        "region": {
+          "key": "region",
+          "value": "AZ"
+        },
+        "street": {
+          "key": "street",
+          "value": "4500 E 22nd St"
+        },
+        "zip": {
+          "key": "zip",
+          "value": "85711"
+        }
+      },
+      "deliveryInfo": {
+        "code": "10",
+        "value": "NEW in stock"
+      },
+      "drive": {
+        "key": "drive",
+        "value": "Rear-wheel drive"
+      },
+      "gear": {
+        "key": "gear",
+        "value": "Automatic"
+      },
+      "hypermediadealerperson": [],
+      "hypermediaTechData": {
+        "EngineDataBusiness": {
+          "consumption": {
+            "name": "fuel consumption",
+            "data": [
+              {
+                "key": "electrical",
+                "name": "electricity",
+                "values": [
+                  {
+                    "key": "EPA",
+                    "values": [
+                      {
+                        "key": "ELECTRICAL",
+                        "name": "electrical",
+                        "values": [
+                          {
+                            "key": "URBAN",
+                            "name": "City EPA est",
+                            "items": [
+                              {
+                                "key": "HIGHLIGHTING",
+                                "value": "EXTENDED,RESULT,DETAIL"
+                              }
+                            ],
+                            "value": "90.0",
+                            "rawValue": 90,
+                            "unit": "MPGe"
+                          },
+                          {
+                            "key": "EXTRAURBAN",
+                            "name": "Highway EPA est",
+                            "items": [
+                              {
+                                "key": "HIGHLIGHTING",
+                                "value": "EXTENDED,RESULT,DETAIL"
+                              }
+                            ],
+                            "value": "75.0",
+                            "rawValue": 75,
+                            "unit": "MPGe"
+                          },
+                          {
+                            "key": "COMBINED",
+                            "name": "Combined EPA est",
+                            "items": [
+                              {
+                                "key": "HIGHLIGHTING",
+                                "value": "EXTENDED"
+                              }
+                            ],
+                            "value": "83.0",
+                            "rawValue": 83,
+                            "unit": "MPGe"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "images": [
+        {
+          "key": "front_right_false_",
+          "href": "https://media.volkswagen.com/Vilma/V/EBJ/2025/Front_Right/b302f591b84a4804807325ae5149304eb30e62e0ecff40f3596e1a360880680f.png?width=1920",
+          "type": "render",
+          "contenttype": "image/png",
+          "srcSet": [
+            "https://media.volkswagen.com/Vilma/V/EBJ/2025/Front_Right/b302f591b84a4804807325ae5149304eb30e62e0ecff40f3596e1a360880680f.png?width=160 160w",
+            "https://media.volkswagen.com/Vilma/V/EBJ/2025/Front_Right/b302f591b84a4804807325ae5149304eb30e62e0ecff40f3596e1a360880680f.png?width=320 320w",
+            "https://media.volkswagen.com/Vilma/V/EBJ/2025/Front_Right/b302f591b84a4804807325ae5149304eb30e62e0ecff40f3596e1a360880680f.png?width=640 640w",
+            "https://media.volkswagen.com/Vilma/V/EBJ/2025/Front_Right/b302f591b84a4804807325ae5149304eb30e62e0ecff40f3596e1a360880680f.png?width=960 960w",
+            "https://media.volkswagen.com/Vilma/V/EBJ/2025/Front_Right/b302f591b84a4804807325ae5149304eb30e62e0ecff40f3596e1a360880680f.png?width=1280 1280w",
+            "https://media.volkswagen.com/Vilma/V/EBJ/2025/Front_Right/b302f591b84a4804807325ae5149304eb30e62e0ecff40f3596e1a360880680f.png?width=1920 1920w",
+            "https://media.volkswagen.com/Vilma/V/EBJ/2025/Front_Right/b302f591b84a4804807325ae5149304eb30e62e0ecff40f3596e1a360880680f.png?width=2560 2560w"
+          ]
+        },
+        {
+          "key": "cockpit_dashboard_driver_true_",
+          "href": "https://media.volkswagen.com/Vilma/V/EBJ/2025/Interior_Cockpit_Dashboard_Driver/f6a2ecf79de9de8adeabc245d3971a7548671100ab0f459136625bb76cb24d0f.png?width=1920",
+          "type": "render",
+          "contenttype": "image/png",
+          "srcSet": [
+            "https://media.volkswagen.com/Vilma/V/EBJ/2025/Interior_Cockpit_Dashboard_Driver/f6a2ecf79de9de8adeabc245d3971a7548671100ab0f459136625bb76cb24d0f.png?width=160 160w",
+            "https://media.volkswagen.com/Vilma/V/EBJ/2025/Interior_Cockpit_Dashboard_Driver/f6a2ecf79de9de8adeabc245d3971a7548671100ab0f459136625bb76cb24d0f.png?width=320 320w",
+            "https://media.volkswagen.com/Vilma/V/EBJ/2025/Interior_Cockpit_Dashboard_Driver/f6a2ecf79de9de8adeabc245d3971a7548671100ab0f459136625bb76cb24d0f.png?width=640 640w",
+            "https://media.volkswagen.com/Vilma/V/EBJ/2025/Interior_Cockpit_Dashboard_Driver/f6a2ecf79de9de8adeabc245d3971a7548671100ab0f459136625bb76cb24d0f.png?width=960 960w",
+            "https://media.volkswagen.com/Vilma/V/EBJ/2025/Interior_Cockpit_Dashboard_Driver/f6a2ecf79de9de8adeabc245d3971a7548671100ab0f459136625bb76cb24d0f.png?width=1280 1280w",
+            "https://media.volkswagen.com/Vilma/V/EBJ/2025/Interior_Cockpit_Dashboard_Driver/f6a2ecf79de9de8adeabc245d3971a7548671100ab0f459136625bb76cb24d0f.png?width=1920 1920w",
+            "https://media.volkswagen.com/Vilma/V/EBJ/2025/Interior_Cockpit_Dashboard_Driver/f6a2ecf79de9de8adeabc245d3971a7548671100ab0f459136625bb76cb24d0f.png?width=2560 2560w"
+          ]
+        },
+        {
+          "key": "back_left_false_",
+          "href": "https://media.volkswagen.com/Vilma/V/EBJ/2025/Back_Left/3c49330e1470d47bbe55317dd0c0537c5556fea63c7a78ca89a3c0b4176e33c8.png?width=1920",
+          "type": "render",
+          "contenttype": "image/png",
+          "srcSet": [
+            "https://media.volkswagen.com/Vilma/V/EBJ/2025/Back_Left/3c49330e1470d47bbe55317dd0c0537c5556fea63c7a78ca89a3c0b4176e33c8.png?width=160 160w",
+            "https://media.volkswagen.com/Vilma/V/EBJ/2025/Back_Left/3c49330e1470d47bbe55317dd0c0537c5556fea63c7a78ca89a3c0b4176e33c8.png?width=320 320w",
+            "https://media.volkswagen.com/Vilma/V/EBJ/2025/Back_Left/3c49330e1470d47bbe55317dd0c0537c5556fea63c7a78ca89a3c0b4176e33c8.png?width=640 640w",
+            "https://media.volkswagen.com/Vilma/V/EBJ/2025/Back_Left/3c49330e1470d47bbe55317dd0c0537c5556fea63c7a78ca89a3c0b4176e33c8.png?width=960 960w",
+            "https://media.volkswagen.com/Vilma/V/EBJ/2025/Back_Left/3c49330e1470d47bbe55317dd0c0537c5556fea63c7a78ca89a3c0b4176e33c8.png?width=1280 1280w",
+            "https://media.volkswagen.com/Vilma/V/EBJ/2025/Back_Left/3c49330e1470d47bbe55317dd0c0537c5556fea63c7a78ca89a3c0b4176e33c8.png?width=1920 1920w",
+            "https://media.volkswagen.com/Vilma/V/EBJ/2025/Back_Left/3c49330e1470d47bbe55317dd0c0537c5556fea63c7a78ca89a3c0b4176e33c8.png?width=2560 2560w"
+          ]
+        },
+        {
+          "key": "front_center_false_",
+          "href": "https://media.volkswagen.com/Vilma/V/EBJ/2025/Front_Center/ff0ee04a7ecdab9e21b37a76efdd9a151faabdbdfa94a7c8582f66f378b855cb.png?width=1920",
+          "type": "render",
+          "contenttype": "image/png",
+          "srcSet": [
+            "https://media.volkswagen.com/Vilma/V/EBJ/2025/Front_Center/ff0ee04a7ecdab9e21b37a76efdd9a151faabdbdfa94a7c8582f66f378b855cb.png?width=160 160w",
+            "https://media.volkswagen.com/Vilma/V/EBJ/2025/Front_Center/ff0ee04a7ecdab9e21b37a76efdd9a151faabdbdfa94a7c8582f66f378b855cb.png?width=320 320w",
+            "https://media.volkswagen.com/Vilma/V/EBJ/2025/Front_Center/ff0ee04a7ecdab9e21b37a76efdd9a151faabdbdfa94a7c8582f66f378b855cb.png?width=640 640w",
+            "https://media.volkswagen.com/Vilma/V/EBJ/2025/Front_Center/ff0ee04a7ecdab9e21b37a76efdd9a151faabdbdfa94a7c8582f66f378b855cb.png?width=960 960w",
+            "https://media.volkswagen.com/Vilma/V/EBJ/2025/Front_Center/ff0ee04a7ecdab9e21b37a76efdd9a151faabdbdfa94a7c8582f66f378b855cb.png?width=1280 1280w",
+            "https://media.volkswagen.com/Vilma/V/EBJ/2025/Front_Center/ff0ee04a7ecdab9e21b37a76efdd9a151faabdbdfa94a7c8582f66f378b855cb.png?width=1920 1920w",
+            "https://media.volkswagen.com/Vilma/V/EBJ/2025/Front_Center/ff0ee04a7ecdab9e21b37a76efdd9a151faabdbdfa94a7c8582f66f378b855cb.png?width=2560 2560w"
+          ]
+        },
+        {
+          "key": "side_left_false_",
+          "href": "https://media.volkswagen.com/Vilma/V/EBJ/2025/Side_Left/62cf4badc43a150b665462f364a2b98f3230b72e41ef87457667343fa87281a9.png?width=1920",
+          "type": "render",
+          "contenttype": "image/png",
+          "srcSet": [
+            "https://media.volkswagen.com/Vilma/V/EBJ/2025/Side_Left/62cf4badc43a150b665462f364a2b98f3230b72e41ef87457667343fa87281a9.png?width=160 160w",
+            "https://media.volkswagen.com/Vilma/V/EBJ/2025/Side_Left/62cf4badc43a150b665462f364a2b98f3230b72e41ef87457667343fa87281a9.png?width=320 320w",
+            "https://media.volkswagen.com/Vilma/V/EBJ/2025/Side_Left/62cf4badc43a150b665462f364a2b98f3230b72e41ef87457667343fa87281a9.png?width=640 640w",
+            "https://media.volkswagen.com/Vilma/V/EBJ/2025/Side_Left/62cf4badc43a150b665462f364a2b98f3230b72e41ef87457667343fa87281a9.png?width=960 960w",
+            "https://media.volkswagen.com/Vilma/V/EBJ/2025/Side_Left/62cf4badc43a150b665462f364a2b98f3230b72e41ef87457667343fa87281a9.png?width=1280 1280w",
+            "https://media.volkswagen.com/Vilma/V/EBJ/2025/Side_Left/62cf4badc43a150b665462f364a2b98f3230b72e41ef87457667343fa87281a9.png?width=1920 1920w",
+            "https://media.volkswagen.com/Vilma/V/EBJ/2025/Side_Left/62cf4badc43a150b665462f364a2b98f3230b72e41ef87457667343fa87281a9.png?width=2560 2560w"
+          ]
+        },
+        {
+          "key": "side_right_false_",
+          "href": "https://media.volkswagen.com/Vilma/V/EBJ/2025/Side_Right/98cf57609ef36642c30a32600dab06612601e8aa3ada86c854dd01bd10c4412e.png?width=1920",
+          "type": "render",
+          "contenttype": "image/png",
+          "srcSet": [
+            "https://media.volkswagen.com/Vilma/V/EBJ/2025/Side_Right/98cf57609ef36642c30a32600dab06612601e8aa3ada86c854dd01bd10c4412e.png?width=160 160w",
+            "https://media.volkswagen.com/Vilma/V/EBJ/2025/Side_Right/98cf57609ef36642c30a32600dab06612601e8aa3ada86c854dd01bd10c4412e.png?width=320 320w",
+            "https://media.volkswagen.com/Vilma/V/EBJ/2025/Side_Right/98cf57609ef36642c30a32600dab06612601e8aa3ada86c854dd01bd10c4412e.png?width=640 640w",
+            "https://media.volkswagen.com/Vilma/V/EBJ/2025/Side_Right/98cf57609ef36642c30a32600dab06612601e8aa3ada86c854dd01bd10c4412e.png?width=960 960w",
+            "https://media.volkswagen.com/Vilma/V/EBJ/2025/Side_Right/98cf57609ef36642c30a32600dab06612601e8aa3ada86c854dd01bd10c4412e.png?width=1280 1280w",
+            "https://media.volkswagen.com/Vilma/V/EBJ/2025/Side_Right/98cf57609ef36642c30a32600dab06612601e8aa3ada86c854dd01bd10c4412e.png?width=1920 1920w",
+            "https://media.volkswagen.com/Vilma/V/EBJ/2025/Side_Right/98cf57609ef36642c30a32600dab06612601e8aa3ada86c854dd01bd10c4412e.png?width=2560 2560w"
+          ]
+        },
+        {
+          "key": "side__true_",
+          "href": "https://media.volkswagen.com/Vilma/V/EBJ/2025/Interior_Side/013accb9c381bdef7393ffa57bbc9823c7eefcdfdbff3baad2932deda3477581.png?width=1920",
+          "type": "render",
+          "contenttype": "image/png",
+          "srcSet": [
+            "https://media.volkswagen.com/Vilma/V/EBJ/2025/Interior_Side/013accb9c381bdef7393ffa57bbc9823c7eefcdfdbff3baad2932deda3477581.png?width=160 160w",
+            "https://media.volkswagen.com/Vilma/V/EBJ/2025/Interior_Side/013accb9c381bdef7393ffa57bbc9823c7eefcdfdbff3baad2932deda3477581.png?width=320 320w",
+            "https://media.volkswagen.com/Vilma/V/EBJ/2025/Interior_Side/013accb9c381bdef7393ffa57bbc9823c7eefcdfdbff3baad2932deda3477581.png?width=640 640w",
+            "https://media.volkswagen.com/Vilma/V/EBJ/2025/Interior_Side/013accb9c381bdef7393ffa57bbc9823c7eefcdfdbff3baad2932deda3477581.png?width=960 960w",
+            "https://media.volkswagen.com/Vilma/V/EBJ/2025/Interior_Side/013accb9c381bdef7393ffa57bbc9823c7eefcdfdbff3baad2932deda3477581.png?width=1280 1280w",
+            "https://media.volkswagen.com/Vilma/V/EBJ/2025/Interior_Side/013accb9c381bdef7393ffa57bbc9823c7eefcdfdbff3baad2932deda3477581.png?width=1920 1920w",
+            "https://media.volkswagen.com/Vilma/V/EBJ/2025/Interior_Side/013accb9c381bdef7393ffa57bbc9823c7eefcdfdbff3baad2932deda3477581.png?width=2560 2560w"
+          ]
+        },
+        {
+          "key": "back_right_false_",
+          "href": "https://media.volkswagen.com/Vilma/V/EBJ/2025/Back_Right/487322190ec329b3d6a1b9fffc2495a218b91dcb3e57b5d8aa5751ab7f99e77d.png?width=1920",
+          "type": "render",
+          "contenttype": "image/png",
+          "srcSet": [
+            "https://media.volkswagen.com/Vilma/V/EBJ/2025/Back_Right/487322190ec329b3d6a1b9fffc2495a218b91dcb3e57b5d8aa5751ab7f99e77d.png?width=160 160w",
+            "https://media.volkswagen.com/Vilma/V/EBJ/2025/Back_Right/487322190ec329b3d6a1b9fffc2495a218b91dcb3e57b5d8aa5751ab7f99e77d.png?width=320 320w",
+            "https://media.volkswagen.com/Vilma/V/EBJ/2025/Back_Right/487322190ec329b3d6a1b9fffc2495a218b91dcb3e57b5d8aa5751ab7f99e77d.png?width=640 640w",
+            "https://media.volkswagen.com/Vilma/V/EBJ/2025/Back_Right/487322190ec329b3d6a1b9fffc2495a218b91dcb3e57b5d8aa5751ab7f99e77d.png?width=960 960w",
+            "https://media.volkswagen.com/Vilma/V/EBJ/2025/Back_Right/487322190ec329b3d6a1b9fffc2495a218b91dcb3e57b5d8aa5751ab7f99e77d.png?width=1280 1280w",
+            "https://media.volkswagen.com/Vilma/V/EBJ/2025/Back_Right/487322190ec329b3d6a1b9fffc2495a218b91dcb3e57b5d8aa5751ab7f99e77d.png?width=1920 1920w",
+            "https://media.volkswagen.com/Vilma/V/EBJ/2025/Back_Right/487322190ec329b3d6a1b9fffc2495a218b91dcb3e57b5d8aa5751ab7f99e77d.png?width=2560 2560w"
+          ]
+        },
+        {
+          "key": "front_left_false_",
+          "href": "https://media.volkswagen.com/Vilma/V/EBJ/2025/Front_Left/0612a79302152d6fbbe4cff8b405480025cdef888a903386b6bf7d8d14838c00.png?width=1920",
+          "type": "render",
+          "contenttype": "image/png",
+          "srcSet": [
+            "https://media.volkswagen.com/Vilma/V/EBJ/2025/Front_Left/0612a79302152d6fbbe4cff8b405480025cdef888a903386b6bf7d8d14838c00.png?width=160 160w",
+            "https://media.volkswagen.com/Vilma/V/EBJ/2025/Front_Left/0612a79302152d6fbbe4cff8b405480025cdef888a903386b6bf7d8d14838c00.png?width=320 320w",
+            "https://media.volkswagen.com/Vilma/V/EBJ/2025/Front_Left/0612a79302152d6fbbe4cff8b405480025cdef888a903386b6bf7d8d14838c00.png?width=640 640w",
+            "https://media.volkswagen.com/Vilma/V/EBJ/2025/Front_Left/0612a79302152d6fbbe4cff8b405480025cdef888a903386b6bf7d8d14838c00.png?width=960 960w",
+            "https://media.volkswagen.com/Vilma/V/EBJ/2025/Front_Left/0612a79302152d6fbbe4cff8b405480025cdef888a903386b6bf7d8d14838c00.png?width=1280 1280w",
+            "https://media.volkswagen.com/Vilma/V/EBJ/2025/Front_Left/0612a79302152d6fbbe4cff8b405480025cdef888a903386b6bf7d8d14838c00.png?width=1920 1920w",
+            "https://media.volkswagen.com/Vilma/V/EBJ/2025/Front_Left/0612a79302152d6fbbe4cff8b405480025cdef888a903386b6bf7d8d14838c00.png?width=2560 2560w"
+          ]
+        }
+      ],
+      "initialreg": "without",
+      "isCarCommercial": true,
+      "isCarComparable": false,
+      "isDwa": false,
+      "isLeasing": false,
+      "isTradeport": false,
+      "isVat": false,
+      "key": "VVNBMjIyMzRWMjUwMTIwOA=",
+      "knr": {
+        "key": "knr",
+        "value": "V2501208"
+      },
+      "localCarTitle": {
+        "key": "localCarTitle",
+        "value": "ID. Buzz Pro S"
+      },
+      "manuf": {
+        "key": "manuf",
+        "value": "Volkswagen"
+      },
+      "mbvManuf": {
+        "key": "mbvManuf",
+        "code": "V",
+        "value": "VW PKW"
+      },
+      "model": {
+        "key": "model",
+        "mbv": {
+          "code": "EBJR7S",
+          "extension": "WF2/ZA2/ZC6/ZM1/ZR1/ZV1"
+        },
+        "value": "Volkswagen ID. Buzz"
+      },
+      "modelKtText": "ID. Buzz",
+      "modelyear": {
+        "key": "modelyear",
+        "value": "2025"
+      },
+      "motor": {
+        "fuel": {
+          "key": "fuel",
+          "code": "E",
+          "value": "Electric"
+        },
+        "powerPs": {
+          "key": "power.ps",
+          "unit": "HP",
+          "value": "282",
+          "raw_value": 282
+        }
+      },
+      "msrpNetAmount": 60766,
+      "parsedPrice": {
+        "expenses": {},
+        "label": " $ 62,316",
+        "suffix": {
+          "label": "Total MSRP"
+        },
+        "symbol": "$",
+        "totalPrice": {},
+        "unit": "USD",
+        "value": 62316,
+        "valueString": "62,316"
+      },
+      "parsedPriceDetailsShort": {
+        "hasAdditionalInfo": false,
+        "items": [
+          {
+            "amount": " $ 60,766",
+            "bold": true,
+            "hideable": false,
+            "label": "MSRP",
+            "separator": false
+          },
+          {
+            "amount": " $ 1,550",
+            "bold": false,
+            "hideable": false,
+            "label": "Destination charge",
+            "separator": true
+          },
+          {
+            "amount": " $ 62,316",
+            "bold": true,
+            "disclaimerLabel": "Price excludes taxes, title, other options, and dealer charges. Dealer sets actual price.",
+            "hideable": false,
+            "label": "Total MSRP",
+            "separator": false
+          }
+        ]
+      },
+      "powerLabel": " (282 HP)",
+      "preuse": {
+        "key": "preuse",
+        "code": "L",
+        "value": "hidden"
+      },
+      "prices": {},
+      "salesgroup": "74305",
+      "salesModelCode": "EBJR7S",
+      "salesModelYear": {
+        "key": "salesModelYear",
+        "value": "2025"
+      },
+      "shouldFetchReserved": false,
+      "showLeasingPurchasePrice": false,
+      "subtitle": {
+        "key": "subtitle",
+        "value": "ID. Buzz Pro S"
+      },
+      "title": "Volkswagen ID. Buzz Pro S",
+      "trimName": "Pro S",
+      "vin": "WVGAWVEB3SH021175",
+      "webcalcOption": [],
+      "contactData": {
+        "contactPersonPhone": "5205550100",
+        "dealerAddress": "85711 Tucson",
+        "dealerFax": "5205550100",
+        "dealerLabel": "Chapman Volkswagen",
+        "dealerPhone": "5205550100",
+        "dealerPosition": {
+          "latitude": 32.2065,
+          "longitude": -110.896
+        },
+        "dealerStreet": "4500 E 22nd St",
+        "dealerZipCode": "85711"
+      }
+    }
+  ],
+  "meta": {
+    "page": 1,
+    "pageItems": 12,
+    "pageMax": 1,
+    "priceMin": {
+      "symbol": "$",
+      "unit": "USD",
+      "value": "62,316"
+    },
+    "resultNumber": 1,
+    "sort": "DISTANCE",
+    "sortDirection": "ASC"
+  }
+}

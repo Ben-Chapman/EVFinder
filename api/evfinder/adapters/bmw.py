@@ -7,6 +7,7 @@ from datetime import date
 from typing import Any
 
 from evfinder.adapters.base import (
+    MALFORMED_PAGE,
     AdapterCapabilities,
     AdapterQuery,
     DriftObservation,
@@ -625,7 +626,7 @@ class BmwAdapter:
             except UpstreamPayloadError:
                 if idx == 0:
                     raise
-                drift.append(DriftObservation(kind="MALFORMED_PAGE", value=str(idx + 1)))
+                drift.append(DriftObservation(kind=MALFORMED_PAGE, value=str(idx + 1)))
                 continue
 
             if idx == 0:
@@ -646,7 +647,7 @@ class BmwAdapter:
             if not isinstance(result_list, list):
                 if idx == 0:
                     raise UpstreamPayloadError("BMW 'getInventory.result' is not a list.")
-                drift.append(DriftObservation(kind="MALFORMED_PAGE", value=str(idx + 1)))
+                drift.append(DriftObservation(kind=MALFORMED_PAGE, value=str(idx + 1)))
                 continue
 
             page_rows.append([r for r in result_list if isinstance(r, dict)])

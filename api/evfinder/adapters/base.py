@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from datetime import date
-from typing import Any, Literal, Protocol, runtime_checkable
+from typing import TYPE_CHECKING, Any, Literal, Protocol, runtime_checkable
 from urllib.parse import urlsplit
 
 from evfinder.catalog.models import CatalogModel
@@ -20,6 +20,9 @@ from evfinder.schemas.models import (
     Media,
 )
 from evfinder.upstream.types import UpstreamRequest, UpstreamResponse, UpstreamTransport
+
+if TYPE_CHECKING:
+    from evfinder.core.observability import DriftTracker
 
 
 @dataclass(frozen=True, slots=True)
@@ -166,6 +169,9 @@ class RawVehicle:
     interior_swatch_hex: str | None = None
 
 
+MALFORMED_PAGE = "MALFORMED_PAGE"
+
+
 @dataclass(frozen=True, slots=True)
 class DriftObservation:
     """Structured drift signal emitted by a pure adapter ``parse`` method (UPS-007)."""
@@ -240,6 +246,24 @@ class Adapter(Protocol):
         model: CatalogModel | None = None,
         read_timeout: float | None = None,
     ) -> ParsedDetail | None: ...
+
+
+@runtime_checkable
+class RequestPreparer(Protocol):
+    """Optional adapter hook: resolve runtime configuration before requests are built (UPS-005).
+
+    Implementations must absorb upstream failures by falling back to last-known-good or configured
+    values and reporting drift; only cancellation may propagate.
+    """
+
+    async def prepare(
+        self,
+        *,
+        transport: UpstreamTransport,
+        clock: Clock,
+        drift: DriftTracker,
+        read_timeout: float | None = None,
+    ) -> None: ...
 
 
 class AdapterRegistry:

@@ -10,6 +10,7 @@ from typing import Any
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 from evfinder.adapters.base import (
+    MALFORMED_PAGE,
     AdapterCapabilities,
     AdapterQuery,
     DriftObservation,
@@ -678,7 +679,7 @@ class AudiAdapter:
             except UpstreamPayloadError:
                 if idx == 0:
                     raise
-                drift.append(DriftObservation(kind="MALFORMED_PAGE", value=str(idx + 1)))
+                drift.append(DriftObservation(kind=MALFORMED_PAGE, value=str(idx + 1)))
                 continue
 
             if idx == 0:
@@ -692,7 +693,7 @@ class AudiAdapter:
             if not isinstance(results, dict):
                 if idx == 0:
                     raise UpstreamPayloadError("Audi 'stockCarSearch.results' is not an object.")
-                drift.append(DriftObservation(kind="MALFORMED_PAGE", value=str(idx + 1)))
+                drift.append(DriftObservation(kind=MALFORMED_PAGE, value=str(idx + 1)))
                 continue
 
             cars = results.get("cars")
@@ -701,7 +702,7 @@ class AudiAdapter:
             if not isinstance(cars, list):
                 if idx == 0:
                     raise UpstreamPayloadError("Audi 'results.cars' is not a list.")
-                drift.append(DriftObservation(kind="MALFORMED_PAGE", value=str(idx + 1)))
+                drift.append(DriftObservation(kind=MALFORMED_PAGE, value=str(idx + 1)))
                 continue
 
             for entry in cars:

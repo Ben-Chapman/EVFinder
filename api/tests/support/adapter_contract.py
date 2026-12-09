@@ -207,6 +207,20 @@ ADAPTER_FIXTURE_SPECS: tuple[AdapterFixtureSpec, ...] = (
         detail_ref={"model_slug": "ev6", "model_year": 2026, "dealer_zip": "90404"},
         detail_cassette=CASSETTES_ROOT / "kia" / "ev6_vin_detail.json",
     ),
+    AdapterFixtureSpec(
+        adapter_id="volkswagen",
+        make_slug="volkswagen",
+        model_slug="id.4",
+        search_zip="90210",
+        radius_mi=25,
+        search_cassettes=tuple(
+            CASSETTES_ROOT / "volkswagen" / f"id4_90210_p{page}.json" for page in range(1, 6)
+        ),
+        empty_cassette=CASSETTES_ROOT / "volkswagen" / "id4_99701_empty.json",
+        detail_vin="1V2CRPE80TC001130",
+        detail_ref={"model_slug": "id.4", "model_year": 2026, "dealer_code": "USA22507VW260090"},
+        detail_cassette=CASSETTES_ROOT / "volkswagen" / "vin_detail.json",
+    ),
 )
 
 
@@ -319,15 +333,30 @@ def assert_adapter_headers_compliant(adapter: Adapter, requests: Sequence[Upstre
     assert not violations, "Outbound header policy violations:\n" + "\n".join(violations)
 
 
-def assert_adapter_detail_consistency(adapter: Adapter, model: CatalogModel) -> None:
-    """Verify ``capabilities.has_detail`` agrees with ``build_detail_request``."""
-    sample_ref: dict[str, Any] = {
-        "model_slug": model.slug,
-        "model_year": model.supported_years[0],
-        "dealer_code": "SAMPLE1",
-        "dealer_zip": "90404",
-    }
+def assert_adapter_detail_consistency(
+    adapter: Adapter, model: CatalogModel, *, ref: dict[str, Any] | None = None
+) -> None:
+    """Verify ``capabilities.has_detail`` agrees with ``build_detail_request``.
+
+    ``ref`` is the make's recorded detail ref. Adapters that cannot build a detail request from a
+    VIN alone (``supports_vin_only_detail=False``, e.g. Volkswagen needs its car ID key) must be
+    exercised with that recorded ref; without one, the generic model slug/year ref must not
+    fabricate a request.
+    """
+    sample_ref: dict[str, Any] | None = (
+        dict(ref)
+        if ref
+        else {
+            "model_slug": model.slug,
+            "model_year": model.supported_years[0],
+        }
+    )
     req = adapter.build_detail_request(_SAMPLE_VIN, sample_ref, model=model)
+    if ref is None and not adapter.capabilities.supports_vin_only_detail:
+        assert req is None, (
+            f"{adapter.id}: build_detail_request fabricated a request without a recorded detail ref"
+        )
+        return
     if adapter.capabilities.has_detail:
         assert req is not None, (
             f"{adapter.id}: has_detail=True but build_detail_request returned None"

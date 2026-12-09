@@ -2,8 +2,9 @@
 slug: volkswagen
 name: "Volkswagen"
 brandColor: "#001e50"
+adapter: volkswagen
 availability:
-  enabled: false
+  enabled: true
   notice:
     title: Inventory not available
     body: "Volkswagen inventory is not available at this time."
@@ -13,10 +14,13 @@ models:
     bodyStyle: "SUV"
     lifecycle: active
     commercial: false
-    supportedYears: [2025]
+    supportedYears: [2025, 2026]
     aliases: ["id4"]
     showcase:
       - {file: "2023-id4-1", focus: "50% 60%"}
+    upstream:
+      code: "BQIE"
+    capabilities: {hasDetail: true, hasWindowSticker: false, hasDealerVdp: true, needsGeo: true}
   - slug: "id.buzz"
     displayName: "ID. Buzz"
     bodyStyle: "Van"
@@ -27,3 +31,6 @@ models:
     showcase:
       - {file: "2025-vw-id.buzz-3", focus: "50% 64%"}
       - {file: "2025-vw-id.buzz-1", focus: "50% 60%"}
+    upstream:
+      code: "BQII"
+    capabilities: {hasDetail: true, hasWindowSticker: false, hasDealerVdp: true, needsGeo: true}

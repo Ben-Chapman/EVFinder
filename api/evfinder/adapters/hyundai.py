@@ -8,6 +8,7 @@ from typing import TYPE_CHECKING, Any
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 from evfinder.adapters.base import (
+    MALFORMED_PAGE,
     AdapterCapabilities,
     AdapterQuery,
     DriftObservation,
@@ -359,11 +360,16 @@ class HyundaiAdapter:
         total_pages = 1
 
         for idx, resp in enumerate(responses):
-            payload = resp.json()
+            try:
+                payload = resp.json()
+            except UpstreamPayloadError:
+                if idx == 0:
+                    raise
+                payload = None
             if not isinstance(payload, dict) or not isinstance(payload.get("data"), dict):
                 if idx == 0:
                     raise UpstreamPayloadError("Hyundai BSI page 1 response has unexpected shape.")
-                drift.append(DriftObservation(kind="MALFORMED_PAGE", value=str(idx + 1)))
+                drift.append(DriftObservation(kind=MALFORMED_PAGE, value=str(idx + 1)))
                 continue
 
             data = payload["data"]

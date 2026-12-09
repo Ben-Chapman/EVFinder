@@ -8,7 +8,13 @@ from datetime import datetime, timedelta
 
 from pydantic import ValidationError
 
-from evfinder.adapters.base import Adapter, AdapterQuery, AdapterRegistry
+from evfinder.adapters.base import (
+    MALFORMED_PAGE,
+    Adapter,
+    AdapterQuery,
+    AdapterRegistry,
+    RequestPreparer,
+)
 from evfinder.catalog.models import Catalog, CatalogMake, CatalogModel
 from evfinder.clock import Clock
 from evfinder.core.cache import Cache, CacheEntry, SingleFlight, VinIndex, VinIndexEntry
@@ -374,6 +380,27 @@ class InventoryService:
         start_mono = loop.time()
         max_pages = min(self._settings.max_pages_per_search, adapter.policy.max_requests_per_search)
 
+        if isinstance(adapter, RequestPreparer):
+            # UPS-005: refresh runtime upstream config (cached, absorbs its own failures) before building.
+            prepare_timeout = min(
+                max(0.05, deadline_mono - loop.time()), self._settings.read_timeout_for(adapter.id)
+            )
+            try:
+                await asyncio.wait_for(
+                    adapter.prepare(
+                        transport=self._transport,
+                        clock=self._clock,
+                        drift=self._drift,
+                        read_timeout=prepare_timeout,
+                    ),
+                    timeout=prepare_timeout,
+                )
+            except asyncio.CancelledError:
+                breaker.release_half_open()
+                raise
+            except TimeoutError:
+                pass  # The preparer records the failure and retains its fallback configuration.
+
         initial_requests = adapter.build_requests(query)
         if not initial_requests:
             breaker.release_half_open()
@@ -516,8 +543,8 @@ class InventoryService:
             ) from exc
 
         # An unreadable HTTP-200 page is still a partial failure, not a complete result.
-        malformed_pages = sum(obs.kind == "MALFORMED_PAGE" for obs in parsed.drift)
-        failed_pages += malformed_pages
+        upstream_calls = len(responses) + failed_pages
+        failed_pages += sum(obs.kind == MALFORMED_PAGE for obs in parsed.drift)
 
         breaker.record_success()
         fetched_at = self._clock.now()
@@ -617,7 +644,7 @@ class InventoryService:
             model=model.slug,
             zip3=zip3(zip_code),
             radius=bucket,
-            upstreamCalls=len(responses) + failed_pages - malformed_pages,
+            upstreamCalls=upstream_calls,
             upstreamDurationMs=elapsed_ms,
             cacheStatus="MISS",
             returned=len(normalized.vehicles),

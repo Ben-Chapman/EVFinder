@@ -135,6 +135,12 @@ class Settings(BaseSettings):
     adapter_page_sizes: dict[str, int] = Field(default_factory=dict)
     adapter_read_timeouts: dict[str, float] = Field(default_factory=dict)
 
+    # MFR-VW / UPS-005: GSL BFF discovery source, fallback host/key and cache TTL.
+    vw_discovery_url: str = "https://www.vw.com/en/inventory.html"
+    vw_bff_host: str = "v3-128-1.gsl.feature-app.io"
+    vw_bff_api_key: SecretStr | None = None
+    vw_config_ttl_seconds: int = Field(default=6 * 60 * 60, ge=60)
+
     @field_validator("adapter_page_sizes", "adapter_read_timeouts", mode="before")
     @classmethod
     def _normalize_adapter_override_keys(cls, value: object) -> object:

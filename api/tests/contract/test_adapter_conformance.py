@@ -52,7 +52,10 @@ def test_registered_adapter_protocol_headers_detail_and_challenge_guard(adapter:
     assert len(requests) >= 1, f"{adapter.id}: build_requests() returned empty list"
     assert len(requests) <= adapter.policy.max_requests_per_search
     assert_adapter_headers_compliant(adapter, requests)
-    assert_adapter_detail_consistency(adapter, model)
+    spec = next((s for s in ADAPTER_FIXTURE_SPECS if s.adapter_id == adapter.id), None)
+    assert_adapter_detail_consistency(
+        adapter, model, ref=spec.detail_ref if spec is not None else None
+    )
     assert_adapter_rejects_challenge_html(adapter, query)
 
 

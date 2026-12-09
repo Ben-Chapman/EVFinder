@@ -18,6 +18,7 @@ from evfinder.adapters.genesis import GenesisAdapter
 from evfinder.adapters.gm_aec import CadillacAdapter, ChevroletAdapter, GmcAdapter
 from evfinder.adapters.hyundai import HyundaiAdapter
 from evfinder.adapters.kia import KiaAdapter
+from evfinder.adapters.volkswagen import VolkswagenAdapter
 from evfinder.clock import Clock
 from evfinder.settings import Settings
 
@@ -33,6 +34,7 @@ REGISTERED_ADAPTERS: tuple[AdapterFactory, ...] = (
     GmcAdapter,
     HyundaiAdapter,
     KiaAdapter,
+    VolkswagenAdapter,
 )
 
 

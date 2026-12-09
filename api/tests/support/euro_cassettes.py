@@ -13,6 +13,7 @@ import math
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
+from urllib.parse import parse_qs, urlsplit
 
 from evfinder.normalize.geo import GeoResolver
 from evfinder.upstream.types import UpstreamRequest, UpstreamResponse
@@ -270,3 +271,81 @@ def register_bmw_routes(transport: CassetteTransport, *, synthesize_detail: bool
 def register_bmw_e2e_routes(transport: CassetteTransport) -> None:
     """E2E fixture-server registrar for BMW (see ``E2E_ROUTE_REGISTRARS``)."""
     register_bmw_routes(transport, synthesize_detail=True)
+
+
+# Volkswagen (GSL discovery and onehub BFF search/detail)
+VW_DISCOVERY_HOST = "www.vw.com"
+VW_BFF_HOST = "v3-128-1.gsl.feature-app.io"
+VW_DETAIL_KEY = "VVNBMjI1MDdWVzI2MDA5MA="
+_VW_PAGE_COUNTS = {"90210": 5, "10001": 1, "60601": 1, "33101": 3, "98101": 2}
+
+
+def _vw_search_cassette(model: str, zip_code: str | None, page: int) -> str:
+    if model == "BQII" and zip_code == "85711" and page == 1:
+        return "idbuzz_85711_p1.json"
+    if (
+        model == "BQIE"
+        and zip_code is not None
+        and zip_code in _VW_PAGE_COUNTS
+        and 1 <= page <= _VW_PAGE_COUNTS[zip_code]
+    ):
+        return f"id4_{zip_code}_p{page}.json"
+    return "id4_99701_empty.json"
+
+
+@lru_cache(maxsize=1)
+def _vw_stock_by_key() -> dict[str, dict[str, Any]]:
+    names = [
+        f"id4_{zip_code}_p{page}.json"
+        for zip_code, count in _VW_PAGE_COUNTS.items()
+        for page in range(1, count + 1)
+    ]
+    names.append("idbuzz_85711_p1.json")
+    cars: dict[str, dict[str, Any]] = {}
+    for name in names:
+        for car in json.loads(read_cassette("volkswagen", name))["cars"]:
+            cars[car["key"]] = car
+    return cars
+
+
+def register_volkswagen_routes(
+    transport: CassetteTransport, *, synthesize_detail: bool = False
+) -> None:
+    """Replay scrubbed VW discovery, search, and vehicle detail responses."""
+
+    def discovery(_req: UpstreamRequest) -> UpstreamResponse:
+        return UpstreamResponse(
+            200,
+            {"content-type": "text/html; charset=utf-8"},
+            read_cassette("volkswagen", "discovery_inventory.html"),
+        )
+
+    def bff(req: UpstreamRequest) -> UpstreamResponse:
+        parsed = urlsplit(req.url)
+        params = parse_qs(parsed.query)
+        if parsed.path == "/bff/car/get":
+            key = params.get("key", [""])[0]
+            if key == VW_DETAIL_KEY:
+                return json_response(read_cassette("volkswagen", "vin_detail.json"))
+            car = _vw_stock_by_key().get(key) if synthesize_detail else None
+            if car is not None:
+                detail = json.loads(read_cassette("volkswagen", "vin_detail.json"))
+                _deep_merge(detail, car)
+                return json_response(json.dumps(detail).encode("utf-8"))
+            return json_response(read_cassette("volkswagen", "vin_not_found.json"), status_code=500)
+
+        if parsed.path == "/bff/car/search":
+            lat, lon, _radius = params["t_geo"][0].split(",")
+            name = _vw_search_cassette(
+                params["t_model"][0], metro_zip_for(float(lat), float(lon)), int(params["page"][0])
+            )
+            return json_response(read_cassette("volkswagen", name))
+        raise ValueError(f"Unexpected Volkswagen BFF route: {parsed.path}")
+
+    transport.register_handler(VW_DISCOVERY_HOST, discovery, make="volkswagen")
+    transport.register_handler(VW_BFF_HOST, bff, make="volkswagen")
+
+
+def register_volkswagen_e2e_routes(transport: CassetteTransport) -> None:
+    """Replay detail for all recorded search results on the offline E2E server."""
+    register_volkswagen_routes(transport, synthesize_detail=True)

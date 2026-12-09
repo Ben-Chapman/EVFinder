@@ -1,0 +1,3332 @@
+{
+  "cars": [
+    {
+      "availableFrom": "Immediately",
+      "buildMyDealLinks": {
+        "dealerDeepLink": "https://www.vwmanhattan.com/new-Manhattan-2026-Volkswagen-ID4-Pro+S+Plus+AWD-1V2JSPE80TC003746?dlaunch=true",
+        "onlineSalesUrl": "https://www.vwmanhattan.com/new-New+York-2026-Volkswagen-ID4-Pro+S+Plus+AWD-1V2JSPE80TC003746"
+      },
+      "businessModel": "dealer_stock",
+      "campaigns": [],
+      "carid": "USA08310V13409",
+      "carline": "30291",
+      "carTypeLabel": "New vehicle",
+      "cartype": {
+        "code": "N",
+        "value": "New vehicle"
+      },
+      "color": {
+        "in": [],
+        "out": {
+          "code": "01",
+          "value": "Mountain Lake Blue Metallic"
+        }
+      },
+      "configurationPrice": 59935,
+      "dateoffer": "2026-08-06T16:30:36Z",
+      "dateproduction": "2026-04-07T00:00:00Z",
+      "dealer": {
+        "chain": {
+          "key": ""
+        },
+        "country": "USA",
+        "gvoStatus": "HS",
+        "hid": "08310",
+        "key": "USA08310",
+        "city": {
+          "key": "city",
+          "value": "New York"
+        },
+        "fax": {
+          "key": "fax",
+          "value": "6465550150"
+        },
+        "name": {
+          "key": "name",
+          "value": "Open Road Volkswagen of Manhattan"
+        },
+        "phone": {
+          "key": "phone",
+          "value": "6465550100"
+        },
+        "position": {
+          "key": "position",
+          "latitude": {
+            "key": "latitude",
+            "value": "40.7693"
+          },
+          "longitude": {
+            "key": "longitude",
+            "value": "-73.9917"
+          }
+        },
+        "region": {
+          "key": "region",
+          "value": "NY"
+        },
+        "street": {
+          "key": "street",
+          "value": "802 11th Avenue"
+        },
+        "zip": {
+          "key": "zip",
+          "value": "10019"
+        }
+      },
+      "deliveryInfo": {
+        "code": "10",
+        "value": "NEW in stock"
+      },
+      "drive": {
+        "key": "drive",
+        "value": "All-wheel drive"
+      },
+      "gear": {
+        "key": "gear",
+        "value": "Automatic"
+      },
+      "hypermediadealerperson": [],
+      "hypermediaTechData": {
+        "EngineDataBusiness": {
+          "consumption": {
+            "name": "fuel consumption",
+            "data": [
+              {
+                "key": "electrical",
+                "name": "electricity",
+                "values": [
+                  {
+                    "key": "EPA",
+                    "values": [
+                      {
+                        "key": "ELECTRICAL",
+                        "name": "electrical",
+                        "values": [
+                          {
+                            "key": "URBAN",
+                            "name": "City EPA est",
+                            "items": [
+                              {
+                                "key": "HIGHLIGHTING",
+                                "value": "EXTENDED,RESULT,DETAIL"
+                              }
+                            ],
+                            "value": "108.0",
+                            "rawValue": 108,
+                            "unit": "MPGe"
+                          },
+                          {
+                            "key": "EXTRAURBAN",
+                            "name": "Highway EPA est",
+                            "items": [
+                              {
+                                "key": "HIGHLIGHTING",
+                                "value": "EXTENDED,RESULT,DETAIL"
+                              }
+                            ],
+                            "value": "96.0",
+                            "rawValue": 96,
+                            "unit": "MPGe"
+                          },
+                          {
+                            "key": "COMBINED",
+                            "name": "Combined EPA est",
+                            "items": [
+                              {
+                                "key": "HIGHLIGHTING",
+                                "value": "EXTENDED"
+                              }
+                            ],
+                            "value": "102.0",
+                            "rawValue": 102,
+                            "unit": "MPGe"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "images": [
+        {
+          "key": "front_right_false_",
+          "href": "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Right/693bf7e770077a70d4f5c3b1f8e93337021b8fd7184a16b7a6254d583af2fdaf.png?width=1920",
+          "type": "render",
+          "contenttype": "image/png",
+          "srcSet": [
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Right/693bf7e770077a70d4f5c3b1f8e93337021b8fd7184a16b7a6254d583af2fdaf.png?width=160 160w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Right/693bf7e770077a70d4f5c3b1f8e93337021b8fd7184a16b7a6254d583af2fdaf.png?width=320 320w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Right/693bf7e770077a70d4f5c3b1f8e93337021b8fd7184a16b7a6254d583af2fdaf.png?width=640 640w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Right/693bf7e770077a70d4f5c3b1f8e93337021b8fd7184a16b7a6254d583af2fdaf.png?width=960 960w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Right/693bf7e770077a70d4f5c3b1f8e93337021b8fd7184a16b7a6254d583af2fdaf.png?width=1280 1280w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Right/693bf7e770077a70d4f5c3b1f8e93337021b8fd7184a16b7a6254d583af2fdaf.png?width=1920 1920w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Right/693bf7e770077a70d4f5c3b1f8e93337021b8fd7184a16b7a6254d583af2fdaf.png?width=2560 2560w"
+          ]
+        },
+        {
+          "key": "cockpit_dashboard_driver_true_",
+          "href": "https://media.volkswagen.com/Vilma/V/E81/2026/Interior_Cockpit_Dashboard_Driver/04c56433e7ad8c6e8198848f6fb69776cc432e2943f452300a52211cd65cdeff.png?width=1920",
+          "type": "render",
+          "contenttype": "image/png",
+          "srcSet": [
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Interior_Cockpit_Dashboard_Driver/04c56433e7ad8c6e8198848f6fb69776cc432e2943f452300a52211cd65cdeff.png?width=160 160w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Interior_Cockpit_Dashboard_Driver/04c56433e7ad8c6e8198848f6fb69776cc432e2943f452300a52211cd65cdeff.png?width=320 320w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Interior_Cockpit_Dashboard_Driver/04c56433e7ad8c6e8198848f6fb69776cc432e2943f452300a52211cd65cdeff.png?width=640 640w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Interior_Cockpit_Dashboard_Driver/04c56433e7ad8c6e8198848f6fb69776cc432e2943f452300a52211cd65cdeff.png?width=960 960w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Interior_Cockpit_Dashboard_Driver/04c56433e7ad8c6e8198848f6fb69776cc432e2943f452300a52211cd65cdeff.png?width=1280 1280w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Interior_Cockpit_Dashboard_Driver/04c56433e7ad8c6e8198848f6fb69776cc432e2943f452300a52211cd65cdeff.png?width=1920 1920w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Interior_Cockpit_Dashboard_Driver/04c56433e7ad8c6e8198848f6fb69776cc432e2943f452300a52211cd65cdeff.png?width=2560 2560w"
+          ]
+        },
+        {
+          "key": "back_left_false_",
+          "href": "https://media.volkswagen.com/Vilma/V/E81/2026/Back_Left/777429a3e08fefbe10c3c8854a4450bd994c236ba86edd4fc65202e296271e5c.png?width=1920",
+          "type": "render",
+          "contenttype": "image/png",
+          "srcSet": [
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Back_Left/777429a3e08fefbe10c3c8854a4450bd994c236ba86edd4fc65202e296271e5c.png?width=160 160w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Back_Left/777429a3e08fefbe10c3c8854a4450bd994c236ba86edd4fc65202e296271e5c.png?width=320 320w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Back_Left/777429a3e08fefbe10c3c8854a4450bd994c236ba86edd4fc65202e296271e5c.png?width=640 640w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Back_Left/777429a3e08fefbe10c3c8854a4450bd994c236ba86edd4fc65202e296271e5c.png?width=960 960w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Back_Left/777429a3e08fefbe10c3c8854a4450bd994c236ba86edd4fc65202e296271e5c.png?width=1280 1280w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Back_Left/777429a3e08fefbe10c3c8854a4450bd994c236ba86edd4fc65202e296271e5c.png?width=1920 1920w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Back_Left/777429a3e08fefbe10c3c8854a4450bd994c236ba86edd4fc65202e296271e5c.png?width=2560 2560w"
+          ]
+        },
+        {
+          "key": "front_center_false_",
+          "href": "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Center/9fdba9e0ab95a4b14d38d168804cbca155a5f897c802f2c8d7c9896052ad2c5d.png?width=1920",
+          "type": "render",
+          "contenttype": "image/png",
+          "srcSet": [
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Center/9fdba9e0ab95a4b14d38d168804cbca155a5f897c802f2c8d7c9896052ad2c5d.png?width=160 160w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Center/9fdba9e0ab95a4b14d38d168804cbca155a5f897c802f2c8d7c9896052ad2c5d.png?width=320 320w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Center/9fdba9e0ab95a4b14d38d168804cbca155a5f897c802f2c8d7c9896052ad2c5d.png?width=640 640w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Center/9fdba9e0ab95a4b14d38d168804cbca155a5f897c802f2c8d7c9896052ad2c5d.png?width=960 960w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Center/9fdba9e0ab95a4b14d38d168804cbca155a5f897c802f2c8d7c9896052ad2c5d.png?width=1280 1280w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Center/9fdba9e0ab95a4b14d38d168804cbca155a5f897c802f2c8d7c9896052ad2c5d.png?width=1920 1920w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Center/9fdba9e0ab95a4b14d38d168804cbca155a5f897c802f2c8d7c9896052ad2c5d.png?width=2560 2560w"
+          ]
+        },
+        {
+          "key": "side_left_false_",
+          "href": "https://media.volkswagen.com/Vilma/V/E81/2026/Side_Left/e7395c829c79719b0cf40537e24d9d9cf1df18fc698e48d9c21d4ffd4e86b766.png?width=1920",
+          "type": "render",
+          "contenttype": "image/png",
+          "srcSet": [
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Side_Left/e7395c829c79719b0cf40537e24d9d9cf1df18fc698e48d9c21d4ffd4e86b766.png?width=160 160w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Side_Left/e7395c829c79719b0cf40537e24d9d9cf1df18fc698e48d9c21d4ffd4e86b766.png?width=320 320w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Side_Left/e7395c829c79719b0cf40537e24d9d9cf1df18fc698e48d9c21d4ffd4e86b766.png?width=640 640w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Side_Left/e7395c829c79719b0cf40537e24d9d9cf1df18fc698e48d9c21d4ffd4e86b766.png?width=960 960w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Side_Left/e7395c829c79719b0cf40537e24d9d9cf1df18fc698e48d9c21d4ffd4e86b766.png?width=1280 1280w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Side_Left/e7395c829c79719b0cf40537e24d9d9cf1df18fc698e48d9c21d4ffd4e86b766.png?width=1920 1920w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Side_Left/e7395c829c79719b0cf40537e24d9d9cf1df18fc698e48d9c21d4ffd4e86b766.png?width=2560 2560w"
+          ]
+        },
+        {
+          "key": "side_right_false_",
+          "href": "https://media.volkswagen.com/Vilma/V/E81/2026/Side_Right/4061e3f138cb67114c9f3ce9352c62cdb73acdfdeebbd140a1c55b1161c45798.png?width=1920",
+          "type": "render",
+          "contenttype": "image/png",
+          "srcSet": [
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Side_Right/4061e3f138cb67114c9f3ce9352c62cdb73acdfdeebbd140a1c55b1161c45798.png?width=160 160w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Side_Right/4061e3f138cb67114c9f3ce9352c62cdb73acdfdeebbd140a1c55b1161c45798.png?width=320 320w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Side_Right/4061e3f138cb67114c9f3ce9352c62cdb73acdfdeebbd140a1c55b1161c45798.png?width=640 640w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Side_Right/4061e3f138cb67114c9f3ce9352c62cdb73acdfdeebbd140a1c55b1161c45798.png?width=960 960w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Side_Right/4061e3f138cb67114c9f3ce9352c62cdb73acdfdeebbd140a1c55b1161c45798.png?width=1280 1280w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Side_Right/4061e3f138cb67114c9f3ce9352c62cdb73acdfdeebbd140a1c55b1161c45798.png?width=1920 1920w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Side_Right/4061e3f138cb67114c9f3ce9352c62cdb73acdfdeebbd140a1c55b1161c45798.png?width=2560 2560w"
+          ]
+        },
+        {
+          "key": "side__true_",
+          "href": "https://media.volkswagen.com/Vilma/V/E81/2026/Interior_Side/4eab18d2dbd0379e6cc0998eca84b2b38d196e1752126707cb48124a4eebbb6c.png?width=1920",
+          "type": "render",
+          "contenttype": "image/png",
+          "srcSet": [
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Interior_Side/4eab18d2dbd0379e6cc0998eca84b2b38d196e1752126707cb48124a4eebbb6c.png?width=160 160w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Interior_Side/4eab18d2dbd0379e6cc0998eca84b2b38d196e1752126707cb48124a4eebbb6c.png?width=320 320w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Interior_Side/4eab18d2dbd0379e6cc0998eca84b2b38d196e1752126707cb48124a4eebbb6c.png?width=640 640w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Interior_Side/4eab18d2dbd0379e6cc0998eca84b2b38d196e1752126707cb48124a4eebbb6c.png?width=960 960w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Interior_Side/4eab18d2dbd0379e6cc0998eca84b2b38d196e1752126707cb48124a4eebbb6c.png?width=1280 1280w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Interior_Side/4eab18d2dbd0379e6cc0998eca84b2b38d196e1752126707cb48124a4eebbb6c.png?width=1920 1920w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Interior_Side/4eab18d2dbd0379e6cc0998eca84b2b38d196e1752126707cb48124a4eebbb6c.png?width=2560 2560w"
+          ]
+        },
+        {
+          "key": "back_right_false_",
+          "href": "https://media.volkswagen.com/Vilma/V/E81/2026/Back_Right/69b259740fcbf7f1c8ddc02abe5dc25866acdb330fa01f4e05c54e48595d3278.png?width=1920",
+          "type": "render",
+          "contenttype": "image/png",
+          "srcSet": [
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Back_Right/69b259740fcbf7f1c8ddc02abe5dc25866acdb330fa01f4e05c54e48595d3278.png?width=160 160w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Back_Right/69b259740fcbf7f1c8ddc02abe5dc25866acdb330fa01f4e05c54e48595d3278.png?width=320 320w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Back_Right/69b259740fcbf7f1c8ddc02abe5dc25866acdb330fa01f4e05c54e48595d3278.png?width=640 640w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Back_Right/69b259740fcbf7f1c8ddc02abe5dc25866acdb330fa01f4e05c54e48595d3278.png?width=960 960w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Back_Right/69b259740fcbf7f1c8ddc02abe5dc25866acdb330fa01f4e05c54e48595d3278.png?width=1280 1280w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Back_Right/69b259740fcbf7f1c8ddc02abe5dc25866acdb330fa01f4e05c54e48595d3278.png?width=1920 1920w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Back_Right/69b259740fcbf7f1c8ddc02abe5dc25866acdb330fa01f4e05c54e48595d3278.png?width=2560 2560w"
+          ]
+        },
+        {
+          "key": "front_left_false_",
+          "href": "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Left/b4473ecdbbac59158408d76be3d5699acad36928b69287be30d9c09a8927ebf8.png?width=1920",
+          "type": "render",
+          "contenttype": "image/png",
+          "srcSet": [
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Left/b4473ecdbbac59158408d76be3d5699acad36928b69287be30d9c09a8927ebf8.png?width=160 160w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Left/b4473ecdbbac59158408d76be3d5699acad36928b69287be30d9c09a8927ebf8.png?width=320 320w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Left/b4473ecdbbac59158408d76be3d5699acad36928b69287be30d9c09a8927ebf8.png?width=640 640w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Left/b4473ecdbbac59158408d76be3d5699acad36928b69287be30d9c09a8927ebf8.png?width=960 960w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Left/b4473ecdbbac59158408d76be3d5699acad36928b69287be30d9c09a8927ebf8.png?width=1280 1280w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Left/b4473ecdbbac59158408d76be3d5699acad36928b69287be30d9c09a8927ebf8.png?width=1920 1920w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Left/b4473ecdbbac59158408d76be3d5699acad36928b69287be30d9c09a8927ebf8.png?width=2560 2560w"
+          ]
+        }
+      ],
+      "initialreg": "without",
+      "isCarCommercial": false,
+      "isCarComparable": false,
+      "isDwa": false,
+      "isLeasing": false,
+      "isTradeport": false,
+      "isVat": false,
+      "key": "VVNBMDgzMTBWMTM0MDk=",
+      "knr": {
+        "key": "knr",
+        "value": "V13409"
+      },
+      "localCarTitle": {
+        "key": "localCarTitle",
+        "value": "AWD Pro"
+      },
+      "manuf": {
+        "key": "manuf",
+        "value": "Volkswagen"
+      },
+      "mbvManuf": {
+        "key": "mbvManuf",
+        "code": "V",
+        "value": "VW PKW"
+      },
+      "model": {
+        "key": "model",
+        "mbv": {
+          "code": "E813VN"
+        },
+        "value": "Volkswagen ID.4"
+      },
+      "modelKtText": "ID.4",
+      "modelyear": {
+        "key": "modelyear",
+        "value": "2026"
+      },
+      "motor": {
+        "fuel": {
+          "key": "fuel",
+          "code": "E",
+          "value": "Electric"
+        },
+        "powerPs": {
+          "key": "power.ps",
+          "unit": "HP",
+          "value": "335",
+          "raw_value": 335
+        }
+      },
+      "msrpNetAmount": 58460,
+      "parsedPrice": {
+        "expenses": {},
+        "label": " $ 59,935",
+        "suffix": {
+          "label": "Total MSRP"
+        },
+        "symbol": "$",
+        "totalPrice": {},
+        "unit": "USD",
+        "value": 59935,
+        "valueString": "59,935"
+      },
+      "parsedPriceDetailsShort": {
+        "hasAdditionalInfo": false,
+        "items": [
+          {
+            "amount": " $ 58,460",
+            "bold": true,
+            "hideable": false,
+            "label": "MSRP",
+            "separator": false
+          },
+          {
+            "amount": " $ 1,475",
+            "bold": false,
+            "hideable": false,
+            "label": "Destination charge",
+            "separator": true
+          },
+          {
+            "amount": " $ 59,935",
+            "bold": true,
+            "disclaimerLabel": "Price excludes taxes, title, other options, and dealer charges. Dealer sets actual price.",
+            "hideable": false,
+            "label": "Total MSRP",
+            "separator": false
+          }
+        ]
+      },
+      "powerLabel": " (335 HP)",
+      "preuse": {
+        "key": "preuse",
+        "code": "L",
+        "value": "hidden"
+      },
+      "prices": {},
+      "salesgroup": "34812",
+      "salesModelCode": "E815SN",
+      "salesModelYear": {
+        "key": "salesModelYear",
+        "value": "2026"
+      },
+      "shouldFetchReserved": false,
+      "showLeasingPurchasePrice": false,
+      "subtitle": {
+        "key": "subtitle",
+        "value": "AWD Pro"
+      },
+      "title": "Volkswagen ID.4 Pro S Plus",
+      "trimName": "Pro S Plus",
+      "vin": "1V2JSPE80TC003746",
+      "webcalcOption": [],
+      "contactData": {
+        "contactPersonPhone": "6465550100",
+        "dealerAddress": "10019 New York",
+        "dealerFax": "6465550100",
+        "dealerLabel": "Open Road Volkswagen of Manhattan",
+        "dealerPhone": "6465550100",
+        "dealerPosition": {
+          "latitude": 40.7693,
+          "longitude": -73.9917
+        },
+        "dealerStreet": "802 11th Avenue",
+        "dealerZipCode": "10019"
+      }
+    },
+    {
+      "availableFrom": "Immediately",
+      "buildMyDealLinks": {
+        "dealerDeepLink": "https://www.vwmanhattan.com/new-Manhattan-2026-Volkswagen-ID4-Pro+S+Plus+AWD-1V2JSPE86TC003931?dlaunch=true",
+        "onlineSalesUrl": "https://www.vwmanhattan.com/new-New+York-2026-Volkswagen-ID4-Pro+S+Plus+AWD-1V2JSPE86TC003931"
+      },
+      "businessModel": "dealer_stock",
+      "campaigns": [],
+      "carid": "USA08310V13422",
+      "carline": "30291",
+      "carTypeLabel": "New vehicle",
+      "cartype": {
+        "code": "N",
+        "value": "New vehicle"
+      },
+      "color": {
+        "in": [],
+        "out": {
+          "code": "01",
+          "value": "Arctic Blue Metallic"
+        }
+      },
+      "configurationPrice": 60390,
+      "dateoffer": "2026-08-06T16:32:16Z",
+      "dateproduction": "2026-04-09T00:00:00Z",
+      "dealer": {
+        "chain": {
+          "key": ""
+        },
+        "country": "USA",
+        "gvoStatus": "HS",
+        "hid": "08310",
+        "key": "USA08310",
+        "city": {
+          "key": "city",
+          "value": "New York"
+        },
+        "fax": {
+          "key": "fax",
+          "value": "6465550151"
+        },
+        "name": {
+          "key": "name",
+          "value": "Open Road Volkswagen of Manhattan"
+        },
+        "phone": {
+          "key": "phone",
+          "value": "6465550101"
+        },
+        "position": {
+          "key": "position",
+          "latitude": {
+            "key": "latitude",
+            "value": "40.7693"
+          },
+          "longitude": {
+            "key": "longitude",
+            "value": "-73.9917"
+          }
+        },
+        "region": {
+          "key": "region",
+          "value": "NY"
+        },
+        "street": {
+          "key": "street",
+          "value": "802 11th Avenue"
+        },
+        "zip": {
+          "key": "zip",
+          "value": "10019"
+        }
+      },
+      "deliveryInfo": {
+        "code": "10",
+        "value": "NEW in stock"
+      },
+      "drive": {
+        "key": "drive",
+        "value": "All-wheel drive"
+      },
+      "gear": {
+        "key": "gear",
+        "value": "Automatic"
+      },
+      "hypermediadealerperson": [],
+      "hypermediaTechData": {
+        "EngineDataBusiness": {
+          "consumption": {
+            "name": "fuel consumption",
+            "data": [
+              {
+                "key": "electrical",
+                "name": "electricity",
+                "values": [
+                  {
+                    "key": "EPA",
+                    "values": [
+                      {
+                        "key": "ELECTRICAL",
+                        "name": "electrical",
+                        "values": [
+                          {
+                            "key": "URBAN",
+                            "name": "City EPA est",
+                            "items": [
+                              {
+                                "key": "HIGHLIGHTING",
+                                "value": "EXTENDED,RESULT,DETAIL"
+                              }
+                            ],
+                            "value": "108.0",
+                            "rawValue": 108,
+                            "unit": "MPGe"
+                          },
+                          {
+                            "key": "EXTRAURBAN",
+                            "name": "Highway EPA est",
+                            "items": [
+                              {
+                                "key": "HIGHLIGHTING",
+                                "value": "EXTENDED,RESULT,DETAIL"
+                              }
+                            ],
+                            "value": "96.0",
+                            "rawValue": 96,
+                            "unit": "MPGe"
+                          },
+                          {
+                            "key": "COMBINED",
+                            "name": "Combined EPA est",
+                            "items": [
+                              {
+                                "key": "HIGHLIGHTING",
+                                "value": "EXTENDED"
+                              }
+                            ],
+                            "value": "102.0",
+                            "rawValue": 102,
+                            "unit": "MPGe"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "images": [
+        {
+          "key": "front_right_false_",
+          "href": "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Right/a0a49d763b656c11522a1882f32d5ca1e1fb44cb25c2d74b76cf0939c3066ad2.png?width=1920",
+          "type": "render",
+          "contenttype": "image/png",
+          "srcSet": [
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Right/a0a49d763b656c11522a1882f32d5ca1e1fb44cb25c2d74b76cf0939c3066ad2.png?width=160 160w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Right/a0a49d763b656c11522a1882f32d5ca1e1fb44cb25c2d74b76cf0939c3066ad2.png?width=320 320w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Right/a0a49d763b656c11522a1882f32d5ca1e1fb44cb25c2d74b76cf0939c3066ad2.png?width=640 640w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Right/a0a49d763b656c11522a1882f32d5ca1e1fb44cb25c2d74b76cf0939c3066ad2.png?width=960 960w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Right/a0a49d763b656c11522a1882f32d5ca1e1fb44cb25c2d74b76cf0939c3066ad2.png?width=1280 1280w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Right/a0a49d763b656c11522a1882f32d5ca1e1fb44cb25c2d74b76cf0939c3066ad2.png?width=1920 1920w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Right/a0a49d763b656c11522a1882f32d5ca1e1fb44cb25c2d74b76cf0939c3066ad2.png?width=2560 2560w"
+          ]
+        },
+        {
+          "key": "cockpit_dashboard_driver_true_",
+          "href": "https://media.volkswagen.com/Vilma/V/E81/2026/Interior_Cockpit_Dashboard_Driver/ed9b3d10e3c46b180ac35fa27ef18b69269639b2b330e7c42772c76b914e47c7.png?width=1920",
+          "type": "render",
+          "contenttype": "image/png",
+          "srcSet": [
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Interior_Cockpit_Dashboard_Driver/ed9b3d10e3c46b180ac35fa27ef18b69269639b2b330e7c42772c76b914e47c7.png?width=160 160w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Interior_Cockpit_Dashboard_Driver/ed9b3d10e3c46b180ac35fa27ef18b69269639b2b330e7c42772c76b914e47c7.png?width=320 320w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Interior_Cockpit_Dashboard_Driver/ed9b3d10e3c46b180ac35fa27ef18b69269639b2b330e7c42772c76b914e47c7.png?width=640 640w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Interior_Cockpit_Dashboard_Driver/ed9b3d10e3c46b180ac35fa27ef18b69269639b2b330e7c42772c76b914e47c7.png?width=960 960w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Interior_Cockpit_Dashboard_Driver/ed9b3d10e3c46b180ac35fa27ef18b69269639b2b330e7c42772c76b914e47c7.png?width=1280 1280w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Interior_Cockpit_Dashboard_Driver/ed9b3d10e3c46b180ac35fa27ef18b69269639b2b330e7c42772c76b914e47c7.png?width=1920 1920w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Interior_Cockpit_Dashboard_Driver/ed9b3d10e3c46b180ac35fa27ef18b69269639b2b330e7c42772c76b914e47c7.png?width=2560 2560w"
+          ]
+        },
+        {
+          "key": "back_left_false_",
+          "href": "https://media.volkswagen.com/Vilma/V/E81/2026/Back_Left/10cb5e314fd59822a634c9cd1bccf80308cc665892134048a79635dde034f37d.png?width=1920",
+          "type": "render",
+          "contenttype": "image/png",
+          "srcSet": [
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Back_Left/10cb5e314fd59822a634c9cd1bccf80308cc665892134048a79635dde034f37d.png?width=160 160w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Back_Left/10cb5e314fd59822a634c9cd1bccf80308cc665892134048a79635dde034f37d.png?width=320 320w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Back_Left/10cb5e314fd59822a634c9cd1bccf80308cc665892134048a79635dde034f37d.png?width=640 640w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Back_Left/10cb5e314fd59822a634c9cd1bccf80308cc665892134048a79635dde034f37d.png?width=960 960w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Back_Left/10cb5e314fd59822a634c9cd1bccf80308cc665892134048a79635dde034f37d.png?width=1280 1280w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Back_Left/10cb5e314fd59822a634c9cd1bccf80308cc665892134048a79635dde034f37d.png?width=1920 1920w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Back_Left/10cb5e314fd59822a634c9cd1bccf80308cc665892134048a79635dde034f37d.png?width=2560 2560w"
+          ]
+        },
+        {
+          "key": "front_center_false_",
+          "href": "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Center/6accebd8074084a7cf8afb725469a97e345105fc60dc1b245041319d813f3687.png?width=1920",
+          "type": "render",
+          "contenttype": "image/png",
+          "srcSet": [
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Center/6accebd8074084a7cf8afb725469a97e345105fc60dc1b245041319d813f3687.png?width=160 160w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Center/6accebd8074084a7cf8afb725469a97e345105fc60dc1b245041319d813f3687.png?width=320 320w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Center/6accebd8074084a7cf8afb725469a97e345105fc60dc1b245041319d813f3687.png?width=640 640w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Center/6accebd8074084a7cf8afb725469a97e345105fc60dc1b245041319d813f3687.png?width=960 960w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Center/6accebd8074084a7cf8afb725469a97e345105fc60dc1b245041319d813f3687.png?width=1280 1280w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Center/6accebd8074084a7cf8afb725469a97e345105fc60dc1b245041319d813f3687.png?width=1920 1920w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Center/6accebd8074084a7cf8afb725469a97e345105fc60dc1b245041319d813f3687.png?width=2560 2560w"
+          ]
+        },
+        {
+          "key": "side_left_false_",
+          "href": "https://media.volkswagen.com/Vilma/V/E81/2026/Side_Left/555c28b3f8c8eda8f6000d8bdeb1a3cf1744586554171e57dd53383b072601ac.png?width=1920",
+          "type": "render",
+          "contenttype": "image/png",
+          "srcSet": [
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Side_Left/555c28b3f8c8eda8f6000d8bdeb1a3cf1744586554171e57dd53383b072601ac.png?width=160 160w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Side_Left/555c28b3f8c8eda8f6000d8bdeb1a3cf1744586554171e57dd53383b072601ac.png?width=320 320w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Side_Left/555c28b3f8c8eda8f6000d8bdeb1a3cf1744586554171e57dd53383b072601ac.png?width=640 640w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Side_Left/555c28b3f8c8eda8f6000d8bdeb1a3cf1744586554171e57dd53383b072601ac.png?width=960 960w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Side_Left/555c28b3f8c8eda8f6000d8bdeb1a3cf1744586554171e57dd53383b072601ac.png?width=1280 1280w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Side_Left/555c28b3f8c8eda8f6000d8bdeb1a3cf1744586554171e57dd53383b072601ac.png?width=1920 1920w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Side_Left/555c28b3f8c8eda8f6000d8bdeb1a3cf1744586554171e57dd53383b072601ac.png?width=2560 2560w"
+          ]
+        },
+        {
+          "key": "side_right_false_",
+          "href": "https://media.volkswagen.com/Vilma/V/E81/2026/Side_Right/2edf884dcce7bc7b330a291749e8d05bfce78a2ca51065bb66ca85571e5add5c.png?width=1920",
+          "type": "render",
+          "contenttype": "image/png",
+          "srcSet": [
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Side_Right/2edf884dcce7bc7b330a291749e8d05bfce78a2ca51065bb66ca85571e5add5c.png?width=160 160w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Side_Right/2edf884dcce7bc7b330a291749e8d05bfce78a2ca51065bb66ca85571e5add5c.png?width=320 320w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Side_Right/2edf884dcce7bc7b330a291749e8d05bfce78a2ca51065bb66ca85571e5add5c.png?width=640 640w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Side_Right/2edf884dcce7bc7b330a291749e8d05bfce78a2ca51065bb66ca85571e5add5c.png?width=960 960w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Side_Right/2edf884dcce7bc7b330a291749e8d05bfce78a2ca51065bb66ca85571e5add5c.png?width=1280 1280w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Side_Right/2edf884dcce7bc7b330a291749e8d05bfce78a2ca51065bb66ca85571e5add5c.png?width=1920 1920w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Side_Right/2edf884dcce7bc7b330a291749e8d05bfce78a2ca51065bb66ca85571e5add5c.png?width=2560 2560w"
+          ]
+        },
+        {
+          "key": "side__true_",
+          "href": "https://media.volkswagen.com/Vilma/V/E81/2026/Interior_Side/aeaf38c6876b8d13a88ca3080e4c2e6f8305d6b46a342a65fc83a6a678929a0e.png?width=1920",
+          "type": "render",
+          "contenttype": "image/png",
+          "srcSet": [
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Interior_Side/aeaf38c6876b8d13a88ca3080e4c2e6f8305d6b46a342a65fc83a6a678929a0e.png?width=160 160w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Interior_Side/aeaf38c6876b8d13a88ca3080e4c2e6f8305d6b46a342a65fc83a6a678929a0e.png?width=320 320w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Interior_Side/aeaf38c6876b8d13a88ca3080e4c2e6f8305d6b46a342a65fc83a6a678929a0e.png?width=640 640w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Interior_Side/aeaf38c6876b8d13a88ca3080e4c2e6f8305d6b46a342a65fc83a6a678929a0e.png?width=960 960w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Interior_Side/aeaf38c6876b8d13a88ca3080e4c2e6f8305d6b46a342a65fc83a6a678929a0e.png?width=1280 1280w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Interior_Side/aeaf38c6876b8d13a88ca3080e4c2e6f8305d6b46a342a65fc83a6a678929a0e.png?width=1920 1920w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Interior_Side/aeaf38c6876b8d13a88ca3080e4c2e6f8305d6b46a342a65fc83a6a678929a0e.png?width=2560 2560w"
+          ]
+        },
+        {
+          "key": "back_right_false_",
+          "href": "https://media.volkswagen.com/Vilma/V/E81/2026/Back_Right/a0fd77c9e91cafe3d5ab5e947ff161b975ffe0279fa95a011a7cd99ddbdefc8a.png?width=1920",
+          "type": "render",
+          "contenttype": "image/png",
+          "srcSet": [
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Back_Right/a0fd77c9e91cafe3d5ab5e947ff161b975ffe0279fa95a011a7cd99ddbdefc8a.png?width=160 160w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Back_Right/a0fd77c9e91cafe3d5ab5e947ff161b975ffe0279fa95a011a7cd99ddbdefc8a.png?width=320 320w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Back_Right/a0fd77c9e91cafe3d5ab5e947ff161b975ffe0279fa95a011a7cd99ddbdefc8a.png?width=640 640w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Back_Right/a0fd77c9e91cafe3d5ab5e947ff161b975ffe0279fa95a011a7cd99ddbdefc8a.png?width=960 960w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Back_Right/a0fd77c9e91cafe3d5ab5e947ff161b975ffe0279fa95a011a7cd99ddbdefc8a.png?width=1280 1280w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Back_Right/a0fd77c9e91cafe3d5ab5e947ff161b975ffe0279fa95a011a7cd99ddbdefc8a.png?width=1920 1920w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Back_Right/a0fd77c9e91cafe3d5ab5e947ff161b975ffe0279fa95a011a7cd99ddbdefc8a.png?width=2560 2560w"
+          ]
+        },
+        {
+          "key": "front_left_false_",
+          "href": "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Left/7b5967162cb6c9614d123ad2ac819216fd0a46804b5f505ef9eb177c3b5d0ee7.png?width=1920",
+          "type": "render",
+          "contenttype": "image/png",
+          "srcSet": [
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Left/7b5967162cb6c9614d123ad2ac819216fd0a46804b5f505ef9eb177c3b5d0ee7.png?width=160 160w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Left/7b5967162cb6c9614d123ad2ac819216fd0a46804b5f505ef9eb177c3b5d0ee7.png?width=320 320w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Left/7b5967162cb6c9614d123ad2ac819216fd0a46804b5f505ef9eb177c3b5d0ee7.png?width=640 640w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Left/7b5967162cb6c9614d123ad2ac819216fd0a46804b5f505ef9eb177c3b5d0ee7.png?width=960 960w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Left/7b5967162cb6c9614d123ad2ac819216fd0a46804b5f505ef9eb177c3b5d0ee7.png?width=1280 1280w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Left/7b5967162cb6c9614d123ad2ac819216fd0a46804b5f505ef9eb177c3b5d0ee7.png?width=1920 1920w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Left/7b5967162cb6c9614d123ad2ac819216fd0a46804b5f505ef9eb177c3b5d0ee7.png?width=2560 2560w"
+          ]
+        }
+      ],
+      "initialreg": "without",
+      "isCarCommercial": false,
+      "isCarComparable": false,
+      "isDwa": false,
+      "isLeasing": false,
+      "isTradeport": false,
+      "isVat": false,
+      "key": "VVNBMDgzMTBWMTM0MjI=",
+      "knr": {
+        "key": "knr",
+        "value": "V13422"
+      },
+      "localCarTitle": {
+        "key": "localCarTitle",
+        "value": "AWD Pro"
+      },
+      "manuf": {
+        "key": "manuf",
+        "value": "Volkswagen"
+      },
+      "mbvManuf": {
+        "key": "mbvManuf",
+        "code": "V",
+        "value": "VW PKW"
+      },
+      "model": {
+        "key": "model",
+        "mbv": {
+          "code": "E813VN"
+        },
+        "value": "Volkswagen ID.4"
+      },
+      "modelKtText": "ID.4",
+      "modelyear": {
+        "key": "modelyear",
+        "value": "2026"
+      },
+      "motor": {
+        "fuel": {
+          "key": "fuel",
+          "code": "E",
+          "value": "Electric"
+        },
+        "powerPs": {
+          "key": "power.ps",
+          "unit": "HP",
+          "value": "335",
+          "raw_value": 335
+        }
+      },
+      "msrpNetAmount": 58915,
+      "parsedPrice": {
+        "expenses": {},
+        "label": " $ 60,390",
+        "suffix": {
+          "label": "Total MSRP"
+        },
+        "symbol": "$",
+        "totalPrice": {},
+        "unit": "USD",
+        "value": 60390,
+        "valueString": "60,390"
+      },
+      "parsedPriceDetailsShort": {
+        "hasAdditionalInfo": false,
+        "items": [
+          {
+            "amount": " $ 58,915",
+            "bold": true,
+            "hideable": false,
+            "label": "MSRP",
+            "separator": false
+          },
+          {
+            "amount": " $ 1,475",
+            "bold": false,
+            "hideable": false,
+            "label": "Destination charge",
+            "separator": true
+          },
+          {
+            "amount": " $ 60,390",
+            "bold": true,
+            "disclaimerLabel": "Price excludes taxes, title, other options, and dealer charges. Dealer sets actual price.",
+            "hideable": false,
+            "label": "Total MSRP",
+            "separator": false
+          }
+        ]
+      },
+      "powerLabel": " (335 HP)",
+      "preuse": {
+        "key": "preuse",
+        "code": "L",
+        "value": "hidden"
+      },
+      "prices": {},
+      "salesgroup": "34812",
+      "salesModelCode": "E815SN",
+      "salesModelYear": {
+        "key": "salesModelYear",
+        "value": "2026"
+      },
+      "shouldFetchReserved": false,
+      "showLeasingPurchasePrice": false,
+      "subtitle": {
+        "key": "subtitle",
+        "value": "AWD Pro"
+      },
+      "title": "Volkswagen ID.4 Pro S Plus",
+      "trimName": "Pro S Plus",
+      "vin": "1V2JSPE86TC003931",
+      "webcalcOption": [],
+      "contactData": {
+        "contactPersonPhone": "6465550101",
+        "dealerAddress": "10019 New York",
+        "dealerFax": "6465550101",
+        "dealerLabel": "Open Road Volkswagen of Manhattan",
+        "dealerPhone": "6465550101",
+        "dealerPosition": {
+          "latitude": 40.7693,
+          "longitude": -73.9917
+        },
+        "dealerStreet": "802 11th Avenue",
+        "dealerZipCode": "10019"
+      }
+    },
+    {
+      "availableFrom": "Immediately",
+      "buildMyDealLinks": {
+        "dealerDeepLink": "https://www.vwmanhattan.com/new-Manhattan-2026-Volkswagen-ID4-Pro+S+Plus+AWD-1V2JSPE88TC002375?dlaunch=true",
+        "onlineSalesUrl": "https://www.vwmanhattan.com/new-New+York-2026-Volkswagen-ID4-Pro+S+Plus+AWD-1V2JSPE88TC002375"
+      },
+      "businessModel": "dealer_stock",
+      "campaigns": [],
+      "carid": "USA08310V13672CD",
+      "carline": "30291",
+      "carTypeLabel": "New vehicle",
+      "cartype": {
+        "code": "N",
+        "value": "New vehicle"
+      },
+      "color": {
+        "in": [],
+        "out": {
+          "code": "01",
+          "value": "Mountain Lake Blue Metallic"
+        }
+      },
+      "configurationPrice": 60391,
+      "dateoffer": "2026-08-05T14:26:32Z",
+      "dateproduction": "2026-03-18T00:00:00Z",
+      "dealer": {
+        "chain": {
+          "key": ""
+        },
+        "country": "USA",
+        "gvoStatus": "HS",
+        "hid": "08310",
+        "key": "USA08310",
+        "city": {
+          "key": "city",
+          "value": "New York"
+        },
+        "fax": {
+          "key": "fax",
+          "value": "6465550152"
+        },
+        "name": {
+          "key": "name",
+          "value": "Open Road Volkswagen of Manhattan"
+        },
+        "phone": {
+          "key": "phone",
+          "value": "6465550102"
+        },
+        "position": {
+          "key": "position",
+          "latitude": {
+            "key": "latitude",
+            "value": "40.7693"
+          },
+          "longitude": {
+            "key": "longitude",
+            "value": "-73.9917"
+          }
+        },
+        "region": {
+          "key": "region",
+          "value": "NY"
+        },
+        "street": {
+          "key": "street",
+          "value": "802 11th Avenue"
+        },
+        "zip": {
+          "key": "zip",
+          "value": "10019"
+        }
+      },
+      "deliveryInfo": {
+        "code": "10",
+        "value": "NEW in stock"
+      },
+      "drive": {
+        "key": "drive",
+        "value": "All-wheel drive"
+      },
+      "gear": {
+        "key": "gear",
+        "value": "Automatic"
+      },
+      "hypermediadealerperson": [],
+      "hypermediaTechData": {
+        "EngineDataBusiness": {
+          "consumption": {
+            "name": "fuel consumption",
+            "data": [
+              {
+                "key": "electrical",
+                "name": "electricity",
+                "values": [
+                  {
+                    "key": "EPA",
+                    "values": [
+                      {
+                        "key": "ELECTRICAL",
+                        "name": "electrical",
+                        "values": [
+                          {
+                            "key": "URBAN",
+                            "name": "City EPA est",
+                            "items": [
+                              {
+                                "key": "HIGHLIGHTING",
+                                "value": "EXTENDED,RESULT,DETAIL"
+                              }
+                            ],
+                            "value": "108.0",
+                            "rawValue": 108,
+                            "unit": "MPGe"
+                          },
+                          {
+                            "key": "EXTRAURBAN",
+                            "name": "Highway EPA est",
+                            "items": [
+                              {
+                                "key": "HIGHLIGHTING",
+                                "value": "EXTENDED,RESULT,DETAIL"
+                              }
+                            ],
+                            "value": "96.0",
+                            "rawValue": 96,
+                            "unit": "MPGe"
+                          },
+                          {
+                            "key": "COMBINED",
+                            "name": "Combined EPA est",
+                            "items": [
+                              {
+                                "key": "HIGHLIGHTING",
+                                "value": "EXTENDED"
+                              }
+                            ],
+                            "value": "102.0",
+                            "rawValue": 102,
+                            "unit": "MPGe"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "images": [
+        {
+          "key": "front_right_false_",
+          "href": "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Right/160bfc85ffd23802030f6b1ecd99f2b523569edad496f8e0ad501bf4ffae1df0.png?width=1920",
+          "type": "render",
+          "contenttype": "image/png",
+          "srcSet": [
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Right/160bfc85ffd23802030f6b1ecd99f2b523569edad496f8e0ad501bf4ffae1df0.png?width=160 160w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Right/160bfc85ffd23802030f6b1ecd99f2b523569edad496f8e0ad501bf4ffae1df0.png?width=320 320w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Right/160bfc85ffd23802030f6b1ecd99f2b523569edad496f8e0ad501bf4ffae1df0.png?width=640 640w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Right/160bfc85ffd23802030f6b1ecd99f2b523569edad496f8e0ad501bf4ffae1df0.png?width=960 960w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Right/160bfc85ffd23802030f6b1ecd99f2b523569edad496f8e0ad501bf4ffae1df0.png?width=1280 1280w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Right/160bfc85ffd23802030f6b1ecd99f2b523569edad496f8e0ad501bf4ffae1df0.png?width=1920 1920w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Right/160bfc85ffd23802030f6b1ecd99f2b523569edad496f8e0ad501bf4ffae1df0.png?width=2560 2560w"
+          ]
+        },
+        {
+          "key": "cockpit_dashboard_driver_true_",
+          "href": "https://media.volkswagen.com/Vilma/V/E81/2026/Interior_Cockpit_Dashboard_Driver/6327b8a98b29706d5ba36bab4caab13c84dbd95b860d01ebe6569afe5751a531.png?width=1920",
+          "type": "render",
+          "contenttype": "image/png",
+          "srcSet": [
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Interior_Cockpit_Dashboard_Driver/6327b8a98b29706d5ba36bab4caab13c84dbd95b860d01ebe6569afe5751a531.png?width=160 160w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Interior_Cockpit_Dashboard_Driver/6327b8a98b29706d5ba36bab4caab13c84dbd95b860d01ebe6569afe5751a531.png?width=320 320w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Interior_Cockpit_Dashboard_Driver/6327b8a98b29706d5ba36bab4caab13c84dbd95b860d01ebe6569afe5751a531.png?width=640 640w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Interior_Cockpit_Dashboard_Driver/6327b8a98b29706d5ba36bab4caab13c84dbd95b860d01ebe6569afe5751a531.png?width=960 960w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Interior_Cockpit_Dashboard_Driver/6327b8a98b29706d5ba36bab4caab13c84dbd95b860d01ebe6569afe5751a531.png?width=1280 1280w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Interior_Cockpit_Dashboard_Driver/6327b8a98b29706d5ba36bab4caab13c84dbd95b860d01ebe6569afe5751a531.png?width=1920 1920w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Interior_Cockpit_Dashboard_Driver/6327b8a98b29706d5ba36bab4caab13c84dbd95b860d01ebe6569afe5751a531.png?width=2560 2560w"
+          ]
+        },
+        {
+          "key": "back_left_false_",
+          "href": "https://media.volkswagen.com/Vilma/V/E81/2026/Back_Left/e3ef967eef0718c3ab35eb41f9f116da72a1c7afc37c111872cea015226b6405.png?width=1920",
+          "type": "render",
+          "contenttype": "image/png",
+          "srcSet": [
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Back_Left/e3ef967eef0718c3ab35eb41f9f116da72a1c7afc37c111872cea015226b6405.png?width=160 160w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Back_Left/e3ef967eef0718c3ab35eb41f9f116da72a1c7afc37c111872cea015226b6405.png?width=320 320w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Back_Left/e3ef967eef0718c3ab35eb41f9f116da72a1c7afc37c111872cea015226b6405.png?width=640 640w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Back_Left/e3ef967eef0718c3ab35eb41f9f116da72a1c7afc37c111872cea015226b6405.png?width=960 960w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Back_Left/e3ef967eef0718c3ab35eb41f9f116da72a1c7afc37c111872cea015226b6405.png?width=1280 1280w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Back_Left/e3ef967eef0718c3ab35eb41f9f116da72a1c7afc37c111872cea015226b6405.png?width=1920 1920w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Back_Left/e3ef967eef0718c3ab35eb41f9f116da72a1c7afc37c111872cea015226b6405.png?width=2560 2560w"
+          ]
+        },
+        {
+          "key": "front_center_false_",
+          "href": "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Center/9635e7b8d66033daace057471a92e692e1bf1ef2f72084bdd164c96d51908512.png?width=1920",
+          "type": "render",
+          "contenttype": "image/png",
+          "srcSet": [
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Center/9635e7b8d66033daace057471a92e692e1bf1ef2f72084bdd164c96d51908512.png?width=160 160w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Center/9635e7b8d66033daace057471a92e692e1bf1ef2f72084bdd164c96d51908512.png?width=320 320w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Center/9635e7b8d66033daace057471a92e692e1bf1ef2f72084bdd164c96d51908512.png?width=640 640w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Center/9635e7b8d66033daace057471a92e692e1bf1ef2f72084bdd164c96d51908512.png?width=960 960w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Center/9635e7b8d66033daace057471a92e692e1bf1ef2f72084bdd164c96d51908512.png?width=1280 1280w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Center/9635e7b8d66033daace057471a92e692e1bf1ef2f72084bdd164c96d51908512.png?width=1920 1920w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Center/9635e7b8d66033daace057471a92e692e1bf1ef2f72084bdd164c96d51908512.png?width=2560 2560w"
+          ]
+        },
+        {
+          "key": "side_left_false_",
+          "href": "https://media.volkswagen.com/Vilma/V/E81/2026/Side_Left/debf86391306cc41b0a18573a7bfd1187fa438c168ae3468380fe9dea630a4c3.png?width=1920",
+          "type": "render",
+          "contenttype": "image/png",
+          "srcSet": [
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Side_Left/debf86391306cc41b0a18573a7bfd1187fa438c168ae3468380fe9dea630a4c3.png?width=160 160w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Side_Left/debf86391306cc41b0a18573a7bfd1187fa438c168ae3468380fe9dea630a4c3.png?width=320 320w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Side_Left/debf86391306cc41b0a18573a7bfd1187fa438c168ae3468380fe9dea630a4c3.png?width=640 640w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Side_Left/debf86391306cc41b0a18573a7bfd1187fa438c168ae3468380fe9dea630a4c3.png?width=960 960w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Side_Left/debf86391306cc41b0a18573a7bfd1187fa438c168ae3468380fe9dea630a4c3.png?width=1280 1280w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Side_Left/debf86391306cc41b0a18573a7bfd1187fa438c168ae3468380fe9dea630a4c3.png?width=1920 1920w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Side_Left/debf86391306cc41b0a18573a7bfd1187fa438c168ae3468380fe9dea630a4c3.png?width=2560 2560w"
+          ]
+        },
+        {
+          "key": "side_right_false_",
+          "href": "https://media.volkswagen.com/Vilma/V/E81/2026/Side_Right/865a800a0e27ab04be9c05f64a5f8d0994a02a51130c45ffd1f89634cf9ba72b.png?width=1920",
+          "type": "render",
+          "contenttype": "image/png",
+          "srcSet": [
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Side_Right/865a800a0e27ab04be9c05f64a5f8d0994a02a51130c45ffd1f89634cf9ba72b.png?width=160 160w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Side_Right/865a800a0e27ab04be9c05f64a5f8d0994a02a51130c45ffd1f89634cf9ba72b.png?width=320 320w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Side_Right/865a800a0e27ab04be9c05f64a5f8d0994a02a51130c45ffd1f89634cf9ba72b.png?width=640 640w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Side_Right/865a800a0e27ab04be9c05f64a5f8d0994a02a51130c45ffd1f89634cf9ba72b.png?width=960 960w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Side_Right/865a800a0e27ab04be9c05f64a5f8d0994a02a51130c45ffd1f89634cf9ba72b.png?width=1280 1280w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Side_Right/865a800a0e27ab04be9c05f64a5f8d0994a02a51130c45ffd1f89634cf9ba72b.png?width=1920 1920w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Side_Right/865a800a0e27ab04be9c05f64a5f8d0994a02a51130c45ffd1f89634cf9ba72b.png?width=2560 2560w"
+          ]
+        },
+        {
+          "key": "side__true_",
+          "href": "https://media.volkswagen.com/Vilma/V/E81/2026/Interior_Side/99e66c5e624ad8229da8a1cf5420a1833159eb3e4d2ea78c29c3c6d008752f82.png?width=1920",
+          "type": "render",
+          "contenttype": "image/png",
+          "srcSet": [
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Interior_Side/99e66c5e624ad8229da8a1cf5420a1833159eb3e4d2ea78c29c3c6d008752f82.png?width=160 160w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Interior_Side/99e66c5e624ad8229da8a1cf5420a1833159eb3e4d2ea78c29c3c6d008752f82.png?width=320 320w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Interior_Side/99e66c5e624ad8229da8a1cf5420a1833159eb3e4d2ea78c29c3c6d008752f82.png?width=640 640w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Interior_Side/99e66c5e624ad8229da8a1cf5420a1833159eb3e4d2ea78c29c3c6d008752f82.png?width=960 960w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Interior_Side/99e66c5e624ad8229da8a1cf5420a1833159eb3e4d2ea78c29c3c6d008752f82.png?width=1280 1280w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Interior_Side/99e66c5e624ad8229da8a1cf5420a1833159eb3e4d2ea78c29c3c6d008752f82.png?width=1920 1920w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Interior_Side/99e66c5e624ad8229da8a1cf5420a1833159eb3e4d2ea78c29c3c6d008752f82.png?width=2560 2560w"
+          ]
+        },
+        {
+          "key": "back_right_false_",
+          "href": "https://media.volkswagen.com/Vilma/V/E81/2026/Back_Right/0884e0f3462436ba6404c3f79b51e9b347ad06940e0073b82a91a5f4e9fb80e3.png?width=1920",
+          "type": "render",
+          "contenttype": "image/png",
+          "srcSet": [
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Back_Right/0884e0f3462436ba6404c3f79b51e9b347ad06940e0073b82a91a5f4e9fb80e3.png?width=160 160w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Back_Right/0884e0f3462436ba6404c3f79b51e9b347ad06940e0073b82a91a5f4e9fb80e3.png?width=320 320w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Back_Right/0884e0f3462436ba6404c3f79b51e9b347ad06940e0073b82a91a5f4e9fb80e3.png?width=640 640w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Back_Right/0884e0f3462436ba6404c3f79b51e9b347ad06940e0073b82a91a5f4e9fb80e3.png?width=960 960w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Back_Right/0884e0f3462436ba6404c3f79b51e9b347ad06940e0073b82a91a5f4e9fb80e3.png?width=1280 1280w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Back_Right/0884e0f3462436ba6404c3f79b51e9b347ad06940e0073b82a91a5f4e9fb80e3.png?width=1920 1920w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Back_Right/0884e0f3462436ba6404c3f79b51e9b347ad06940e0073b82a91a5f4e9fb80e3.png?width=2560 2560w"
+          ]
+        },
+        {
+          "key": "front_left_false_",
+          "href": "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Left/ad41f9af733db1e906d41efda518b485dc04aa2652ebb76ce002d55199bb92ab.png?width=1920",
+          "type": "render",
+          "contenttype": "image/png",
+          "srcSet": [
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Left/ad41f9af733db1e906d41efda518b485dc04aa2652ebb76ce002d55199bb92ab.png?width=160 160w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Left/ad41f9af733db1e906d41efda518b485dc04aa2652ebb76ce002d55199bb92ab.png?width=320 320w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Left/ad41f9af733db1e906d41efda518b485dc04aa2652ebb76ce002d55199bb92ab.png?width=640 640w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Left/ad41f9af733db1e906d41efda518b485dc04aa2652ebb76ce002d55199bb92ab.png?width=960 960w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Left/ad41f9af733db1e906d41efda518b485dc04aa2652ebb76ce002d55199bb92ab.png?width=1280 1280w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Left/ad41f9af733db1e906d41efda518b485dc04aa2652ebb76ce002d55199bb92ab.png?width=1920 1920w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Left/ad41f9af733db1e906d41efda518b485dc04aa2652ebb76ce002d55199bb92ab.png?width=2560 2560w"
+          ]
+        }
+      ],
+      "initialreg": "without",
+      "isCarCommercial": false,
+      "isCarComparable": false,
+      "isDwa": false,
+      "isLeasing": false,
+      "isTradeport": false,
+      "isVat": false,
+      "key": "VVNBMDgzMTBWMTM2NzJDRA=",
+      "knr": {
+        "key": "knr",
+        "value": "V13672CD"
+      },
+      "localCarTitle": {
+        "key": "localCarTitle",
+        "value": "AWD Pro"
+      },
+      "manuf": {
+        "key": "manuf",
+        "value": "Volkswagen"
+      },
+      "mbvManuf": {
+        "key": "mbvManuf",
+        "code": "V",
+        "value": "VW PKW"
+      },
+      "model": {
+        "key": "model",
+        "mbv": {
+          "code": "E813VN"
+        },
+        "value": "Volkswagen ID.4"
+      },
+      "modelKtText": "ID.4",
+      "modelyear": {
+        "key": "modelyear",
+        "value": "2026"
+      },
+      "motor": {
+        "fuel": {
+          "key": "fuel",
+          "code": "E",
+          "value": "Electric"
+        },
+        "powerPs": {
+          "key": "power.ps",
+          "unit": "HP",
+          "value": "335",
+          "raw_value": 335
+        }
+      },
+      "msrpNetAmount": 58916,
+      "parsedPrice": {
+        "expenses": {},
+        "label": " $ 60,391",
+        "suffix": {
+          "label": "Total MSRP"
+        },
+        "symbol": "$",
+        "totalPrice": {},
+        "unit": "USD",
+        "value": 60391,
+        "valueString": "60,391"
+      },
+      "parsedPriceDetailsShort": {
+        "hasAdditionalInfo": false,
+        "items": [
+          {
+            "amount": " $ 58,916",
+            "bold": true,
+            "hideable": false,
+            "label": "MSRP",
+            "separator": false
+          },
+          {
+            "amount": " $ 1,475",
+            "bold": false,
+            "hideable": false,
+            "label": "Destination charge",
+            "separator": true
+          },
+          {
+            "amount": " $ 60,391",
+            "bold": true,
+            "disclaimerLabel": "Price excludes taxes, title, other options, and dealer charges. Dealer sets actual price.",
+            "hideable": false,
+            "label": "Total MSRP",
+            "separator": false
+          }
+        ]
+      },
+      "powerLabel": " (335 HP)",
+      "preuse": {
+        "key": "preuse",
+        "code": "L",
+        "value": "hidden"
+      },
+      "prices": {},
+      "salesgroup": "34812",
+      "salesModelCode": "E815SN",
+      "salesModelYear": {
+        "key": "salesModelYear",
+        "value": "2026"
+      },
+      "shouldFetchReserved": false,
+      "showLeasingPurchasePrice": false,
+      "subtitle": {
+        "key": "subtitle",
+        "value": "AWD Pro"
+      },
+      "title": "Volkswagen ID.4 Pro S Plus",
+      "trimName": "Pro S Plus",
+      "vin": "1V2JSPE88TC002375",
+      "webcalcOption": [],
+      "contactData": {
+        "contactPersonPhone": "6465550102",
+        "dealerAddress": "10019 New York",
+        "dealerFax": "6465550102",
+        "dealerLabel": "Open Road Volkswagen of Manhattan",
+        "dealerPhone": "6465550102",
+        "dealerPosition": {
+          "latitude": 40.7693,
+          "longitude": -73.9917
+        },
+        "dealerStreet": "802 11th Avenue",
+        "dealerZipCode": "10019"
+      }
+    },
+    {
+      "availableFrom": "Immediately",
+      "buildMyDealLinks": {
+        "onlineSalesUrl": "https://www.reydelvwfreehold.com/new-Freehold-2025-Volkswagen-ID4-Pro-1V2DSPE81SC018395"
+      },
+      "businessModel": "dealer_stock",
+      "campaigns": [],
+      "carid": "USA082960266",
+      "carline": "30291",
+      "carTypeLabel": "New vehicle",
+      "cartype": {
+        "code": "N",
+        "value": "New vehicle"
+      },
+      "color": {
+        "in": [],
+        "out": {
+          "code": "07",
+          "value": "Silver Mist Metallic"
+        }
+      },
+      "configurationPrice": 51282,
+      "dateoffer": "2026-08-06T16:36:34Z",
+      "dateproduction": "2025-10-03T00:00:00Z",
+      "dealer": {
+        "chain": {
+          "key": ""
+        },
+        "country": "USA",
+        "gvoStatus": "HS",
+        "hid": "08296",
+        "key": "USA08296",
+        "city": {
+          "key": "city",
+          "value": "Freehold"
+        },
+        "fax": {
+          "key": "fax",
+          "value": "7325550153"
+        },
+        "name": {
+          "key": "name",
+          "value": "Reydel Volkswagen of Freehold"
+        },
+        "phone": {
+          "key": "phone",
+          "value": "7325550103"
+        },
+        "position": {
+          "key": "position",
+          "latitude": {
+            "key": "latitude",
+            "value": "40.2823"
+          },
+          "longitude": {
+            "key": "longitude",
+            "value": "-74.2955"
+          }
+        },
+        "region": {
+          "key": "region",
+          "value": "NJ"
+        },
+        "street": {
+          "key": "street",
+          "value": "4360 Us Highway 9"
+        },
+        "zip": {
+          "key": "zip",
+          "value": "07728"
+        }
+      },
+      "deliveryInfo": {
+        "code": "10",
+        "value": "NEW in stock"
+      },
+      "drive": {
+        "key": "drive",
+        "value": "All-wheel drive"
+      },
+      "gear": {
+        "key": "gear",
+        "value": "Automatic"
+      },
+      "hypermediadealerperson": [],
+      "hypermediaTechData": {
+        "EngineDataBusiness": {
+          "consumption": {
+            "name": "fuel consumption",
+            "data": [
+              {
+                "key": "electrical",
+                "name": "electricity",
+                "values": [
+                  {
+                    "key": "EPA",
+                    "values": [
+                      {
+                        "key": "ELECTRICAL",
+                        "name": "electrical",
+                        "values": [
+                          {
+                            "key": "URBAN",
+                            "name": "City EPA est",
+                            "items": [
+                              {
+                                "key": "HIGHLIGHTING",
+                                "value": "EXTENDED,RESULT,DETAIL"
+                              }
+                            ],
+                            "value": "108.0",
+                            "rawValue": 108,
+                            "unit": "MPGe"
+                          },
+                          {
+                            "key": "EXTRAURBAN",
+                            "name": "Highway EPA est",
+                            "items": [
+                              {
+                                "key": "HIGHLIGHTING",
+                                "value": "EXTENDED,RESULT,DETAIL"
+                              }
+                            ],
+                            "value": "96.0",
+                            "rawValue": 96,
+                            "unit": "MPGe"
+                          },
+                          {
+                            "key": "COMBINED",
+                            "name": "Combined EPA est",
+                            "items": [
+                              {
+                                "key": "HIGHLIGHTING",
+                                "value": "EXTENDED"
+                              }
+                            ],
+                            "value": "102.0",
+                            "rawValue": 102,
+                            "unit": "MPGe"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "images": [
+        {
+          "key": "front_right_false_",
+          "href": "https://media.volkswagen.com/Vilma/V/E81/2025/Front_Right/f7b86424d8f215f5f604e0205ea63d38456b6ca73368707ba5b546774dc0ee22.png?width=1920",
+          "type": "render",
+          "contenttype": "image/png",
+          "srcSet": [
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Front_Right/f7b86424d8f215f5f604e0205ea63d38456b6ca73368707ba5b546774dc0ee22.png?width=160 160w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Front_Right/f7b86424d8f215f5f604e0205ea63d38456b6ca73368707ba5b546774dc0ee22.png?width=320 320w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Front_Right/f7b86424d8f215f5f604e0205ea63d38456b6ca73368707ba5b546774dc0ee22.png?width=640 640w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Front_Right/f7b86424d8f215f5f604e0205ea63d38456b6ca73368707ba5b546774dc0ee22.png?width=960 960w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Front_Right/f7b86424d8f215f5f604e0205ea63d38456b6ca73368707ba5b546774dc0ee22.png?width=1280 1280w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Front_Right/f7b86424d8f215f5f604e0205ea63d38456b6ca73368707ba5b546774dc0ee22.png?width=1920 1920w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Front_Right/f7b86424d8f215f5f604e0205ea63d38456b6ca73368707ba5b546774dc0ee22.png?width=2560 2560w"
+          ]
+        },
+        {
+          "key": "cockpit_dashboard_driver_true_",
+          "href": "https://media.volkswagen.com/Vilma/V/E81/2025/Interior_Cockpit_Dashboard_Driver/6e0312b613311d985dbde118d5a6224a3226a93e12f60f53f574618b7c516ad8.png?width=1920",
+          "type": "render",
+          "contenttype": "image/png",
+          "srcSet": [
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Interior_Cockpit_Dashboard_Driver/6e0312b613311d985dbde118d5a6224a3226a93e12f60f53f574618b7c516ad8.png?width=160 160w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Interior_Cockpit_Dashboard_Driver/6e0312b613311d985dbde118d5a6224a3226a93e12f60f53f574618b7c516ad8.png?width=320 320w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Interior_Cockpit_Dashboard_Driver/6e0312b613311d985dbde118d5a6224a3226a93e12f60f53f574618b7c516ad8.png?width=640 640w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Interior_Cockpit_Dashboard_Driver/6e0312b613311d985dbde118d5a6224a3226a93e12f60f53f574618b7c516ad8.png?width=960 960w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Interior_Cockpit_Dashboard_Driver/6e0312b613311d985dbde118d5a6224a3226a93e12f60f53f574618b7c516ad8.png?width=1280 1280w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Interior_Cockpit_Dashboard_Driver/6e0312b613311d985dbde118d5a6224a3226a93e12f60f53f574618b7c516ad8.png?width=1920 1920w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Interior_Cockpit_Dashboard_Driver/6e0312b613311d985dbde118d5a6224a3226a93e12f60f53f574618b7c516ad8.png?width=2560 2560w"
+          ]
+        },
+        {
+          "key": "back_left_false_",
+          "href": "https://media.volkswagen.com/Vilma/V/E81/2025/Back_Left/38d816f75612fab6cfc04b85d6723edebc5e4884f980ac1add504597dcd03e79.png?width=1920",
+          "type": "render",
+          "contenttype": "image/png",
+          "srcSet": [
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Back_Left/38d816f75612fab6cfc04b85d6723edebc5e4884f980ac1add504597dcd03e79.png?width=160 160w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Back_Left/38d816f75612fab6cfc04b85d6723edebc5e4884f980ac1add504597dcd03e79.png?width=320 320w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Back_Left/38d816f75612fab6cfc04b85d6723edebc5e4884f980ac1add504597dcd03e79.png?width=640 640w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Back_Left/38d816f75612fab6cfc04b85d6723edebc5e4884f980ac1add504597dcd03e79.png?width=960 960w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Back_Left/38d816f75612fab6cfc04b85d6723edebc5e4884f980ac1add504597dcd03e79.png?width=1280 1280w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Back_Left/38d816f75612fab6cfc04b85d6723edebc5e4884f980ac1add504597dcd03e79.png?width=1920 1920w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Back_Left/38d816f75612fab6cfc04b85d6723edebc5e4884f980ac1add504597dcd03e79.png?width=2560 2560w"
+          ]
+        },
+        {
+          "key": "front_center_false_",
+          "href": "https://media.volkswagen.com/Vilma/V/E81/2025/Front_Center/0b1b1db3b537b5dd8acc79e1b91143581b24491d52955c835798a67622ab92a5.png?width=1920",
+          "type": "render",
+          "contenttype": "image/png",
+          "srcSet": [
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Front_Center/0b1b1db3b537b5dd8acc79e1b91143581b24491d52955c835798a67622ab92a5.png?width=160 160w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Front_Center/0b1b1db3b537b5dd8acc79e1b91143581b24491d52955c835798a67622ab92a5.png?width=320 320w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Front_Center/0b1b1db3b537b5dd8acc79e1b91143581b24491d52955c835798a67622ab92a5.png?width=640 640w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Front_Center/0b1b1db3b537b5dd8acc79e1b91143581b24491d52955c835798a67622ab92a5.png?width=960 960w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Front_Center/0b1b1db3b537b5dd8acc79e1b91143581b24491d52955c835798a67622ab92a5.png?width=1280 1280w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Front_Center/0b1b1db3b537b5dd8acc79e1b91143581b24491d52955c835798a67622ab92a5.png?width=1920 1920w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Front_Center/0b1b1db3b537b5dd8acc79e1b91143581b24491d52955c835798a67622ab92a5.png?width=2560 2560w"
+          ]
+        },
+        {
+          "key": "side_left_false_",
+          "href": "https://media.volkswagen.com/Vilma/V/E81/2025/Side_Left/dd1b6b807de69884e415101c9e41ae511c942b3641533bfb33b63a9e24c45972.png?width=1920",
+          "type": "render",
+          "contenttype": "image/png",
+          "srcSet": [
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Side_Left/dd1b6b807de69884e415101c9e41ae511c942b3641533bfb33b63a9e24c45972.png?width=160 160w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Side_Left/dd1b6b807de69884e415101c9e41ae511c942b3641533bfb33b63a9e24c45972.png?width=320 320w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Side_Left/dd1b6b807de69884e415101c9e41ae511c942b3641533bfb33b63a9e24c45972.png?width=640 640w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Side_Left/dd1b6b807de69884e415101c9e41ae511c942b3641533bfb33b63a9e24c45972.png?width=960 960w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Side_Left/dd1b6b807de69884e415101c9e41ae511c942b3641533bfb33b63a9e24c45972.png?width=1280 1280w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Side_Left/dd1b6b807de69884e415101c9e41ae511c942b3641533bfb33b63a9e24c45972.png?width=1920 1920w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Side_Left/dd1b6b807de69884e415101c9e41ae511c942b3641533bfb33b63a9e24c45972.png?width=2560 2560w"
+          ]
+        },
+        {
+          "key": "side_right_false_",
+          "href": "https://media.volkswagen.com/Vilma/V/E81/2025/Side_Right/48c9f5d3eb5e3277c6f401564eaffe60aed04ebc483319dadb9cd4be347273de.png?width=1920",
+          "type": "render",
+          "contenttype": "image/png",
+          "srcSet": [
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Side_Right/48c9f5d3eb5e3277c6f401564eaffe60aed04ebc483319dadb9cd4be347273de.png?width=160 160w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Side_Right/48c9f5d3eb5e3277c6f401564eaffe60aed04ebc483319dadb9cd4be347273de.png?width=320 320w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Side_Right/48c9f5d3eb5e3277c6f401564eaffe60aed04ebc483319dadb9cd4be347273de.png?width=640 640w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Side_Right/48c9f5d3eb5e3277c6f401564eaffe60aed04ebc483319dadb9cd4be347273de.png?width=960 960w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Side_Right/48c9f5d3eb5e3277c6f401564eaffe60aed04ebc483319dadb9cd4be347273de.png?width=1280 1280w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Side_Right/48c9f5d3eb5e3277c6f401564eaffe60aed04ebc483319dadb9cd4be347273de.png?width=1920 1920w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Side_Right/48c9f5d3eb5e3277c6f401564eaffe60aed04ebc483319dadb9cd4be347273de.png?width=2560 2560w"
+          ]
+        },
+        {
+          "key": "side__true_",
+          "href": "https://media.volkswagen.com/Vilma/V/E81/2025/Interior_Side/cff2a23e0e66bab83326323c2cf89e302a8d705ae24911909b1663388ca3fc01.png?width=1920",
+          "type": "render",
+          "contenttype": "image/png",
+          "srcSet": [
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Interior_Side/cff2a23e0e66bab83326323c2cf89e302a8d705ae24911909b1663388ca3fc01.png?width=160 160w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Interior_Side/cff2a23e0e66bab83326323c2cf89e302a8d705ae24911909b1663388ca3fc01.png?width=320 320w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Interior_Side/cff2a23e0e66bab83326323c2cf89e302a8d705ae24911909b1663388ca3fc01.png?width=640 640w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Interior_Side/cff2a23e0e66bab83326323c2cf89e302a8d705ae24911909b1663388ca3fc01.png?width=960 960w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Interior_Side/cff2a23e0e66bab83326323c2cf89e302a8d705ae24911909b1663388ca3fc01.png?width=1280 1280w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Interior_Side/cff2a23e0e66bab83326323c2cf89e302a8d705ae24911909b1663388ca3fc01.png?width=1920 1920w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Interior_Side/cff2a23e0e66bab83326323c2cf89e302a8d705ae24911909b1663388ca3fc01.png?width=2560 2560w"
+          ]
+        },
+        {
+          "key": "back_right_false_",
+          "href": "https://media.volkswagen.com/Vilma/V/E81/2025/Back_Right/3ee30bea1230875d7a07a03067c4e536216480e453b76d876c838a9a2e04764b.png?width=1920",
+          "type": "render",
+          "contenttype": "image/png",
+          "srcSet": [
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Back_Right/3ee30bea1230875d7a07a03067c4e536216480e453b76d876c838a9a2e04764b.png?width=160 160w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Back_Right/3ee30bea1230875d7a07a03067c4e536216480e453b76d876c838a9a2e04764b.png?width=320 320w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Back_Right/3ee30bea1230875d7a07a03067c4e536216480e453b76d876c838a9a2e04764b.png?width=640 640w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Back_Right/3ee30bea1230875d7a07a03067c4e536216480e453b76d876c838a9a2e04764b.png?width=960 960w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Back_Right/3ee30bea1230875d7a07a03067c4e536216480e453b76d876c838a9a2e04764b.png?width=1280 1280w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Back_Right/3ee30bea1230875d7a07a03067c4e536216480e453b76d876c838a9a2e04764b.png?width=1920 1920w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Back_Right/3ee30bea1230875d7a07a03067c4e536216480e453b76d876c838a9a2e04764b.png?width=2560 2560w"
+          ]
+        },
+        {
+          "key": "front_left_false_",
+          "href": "https://media.volkswagen.com/Vilma/V/E81/2025/Front_Left/170cae93d828644dfcac7c4b8683a18abbb4103c016f59c47a7ff42c8b96a7b3.png?width=1920",
+          "type": "render",
+          "contenttype": "image/png",
+          "srcSet": [
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Front_Left/170cae93d828644dfcac7c4b8683a18abbb4103c016f59c47a7ff42c8b96a7b3.png?width=160 160w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Front_Left/170cae93d828644dfcac7c4b8683a18abbb4103c016f59c47a7ff42c8b96a7b3.png?width=320 320w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Front_Left/170cae93d828644dfcac7c4b8683a18abbb4103c016f59c47a7ff42c8b96a7b3.png?width=640 640w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Front_Left/170cae93d828644dfcac7c4b8683a18abbb4103c016f59c47a7ff42c8b96a7b3.png?width=960 960w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Front_Left/170cae93d828644dfcac7c4b8683a18abbb4103c016f59c47a7ff42c8b96a7b3.png?width=1280 1280w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Front_Left/170cae93d828644dfcac7c4b8683a18abbb4103c016f59c47a7ff42c8b96a7b3.png?width=1920 1920w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Front_Left/170cae93d828644dfcac7c4b8683a18abbb4103c016f59c47a7ff42c8b96a7b3.png?width=2560 2560w"
+          ]
+        }
+      ],
+      "initialreg": "without",
+      "isCarCommercial": false,
+      "isCarComparable": false,
+      "isDwa": false,
+      "isLeasing": false,
+      "isTradeport": false,
+      "isVat": false,
+      "key": "VVNBMDgyOTYwMjY2=",
+      "knr": {
+        "key": "knr",
+        "value": "0266"
+      },
+      "localCarTitle": {
+        "key": "localCarTitle",
+        "value": "ID.4 AWD Pro"
+      },
+      "manuf": {
+        "key": "manuf",
+        "value": "Volkswagen"
+      },
+      "mbvManuf": {
+        "key": "mbvManuf",
+        "code": "V",
+        "value": "VW PKW"
+      },
+      "model": {
+        "key": "model",
+        "mbv": {
+          "code": "E813VN"
+        },
+        "value": "Volkswagen ID.4"
+      },
+      "modelKtText": "ID.4",
+      "modelyear": {
+        "key": "modelyear",
+        "value": "2025"
+      },
+      "motor": {
+        "fuel": {
+          "key": "fuel",
+          "code": "E",
+          "value": "Electric"
+        },
+        "powerPs": {
+          "key": "power.ps",
+          "unit": "HP",
+          "value": "335",
+          "raw_value": 335
+        }
+      },
+      "msrpNetAmount": 49857,
+      "parsedPrice": {
+        "expenses": {},
+        "label": " $ 51,282",
+        "suffix": {
+          "label": "Total MSRP"
+        },
+        "symbol": "$",
+        "totalPrice": {},
+        "unit": "USD",
+        "value": 51282,
+        "valueString": "51,282"
+      },
+      "parsedPriceDetailsShort": {
+        "hasAdditionalInfo": false,
+        "items": [
+          {
+            "amount": " $ 49,857",
+            "bold": true,
+            "hideable": false,
+            "label": "MSRP",
+            "separator": false
+          },
+          {
+            "amount": " $ 1,425",
+            "bold": false,
+            "hideable": false,
+            "label": "Destination charge",
+            "separator": true
+          },
+          {
+            "amount": " $ 51,282",
+            "bold": true,
+            "disclaimerLabel": "Price excludes taxes, title, other options, and dealer charges. Dealer sets actual price.",
+            "hideable": false,
+            "label": "Total MSRP",
+            "separator": false
+          }
+        ]
+      },
+      "powerLabel": " (335 HP)",
+      "preuse": {
+        "key": "preuse",
+        "code": "L",
+        "value": "hidden"
+      },
+      "prices": {},
+      "salesgroup": "33812",
+      "salesModelCode": "E813SN",
+      "salesModelYear": {
+        "key": "salesModelYear",
+        "value": "2025"
+      },
+      "shouldFetchReserved": false,
+      "showLeasingPurchasePrice": false,
+      "subtitle": {
+        "key": "subtitle",
+        "value": "ID.4 AWD Pro"
+      },
+      "title": "Volkswagen ID.4 Pro",
+      "trimName": "Pro",
+      "vin": "1V2DSPE81SC018395",
+      "webcalcOption": [],
+      "contactData": {
+        "contactPersonPhone": "7325550103",
+        "dealerAddress": "07728 Freehold",
+        "dealerFax": "7325550103",
+        "dealerLabel": "Reydel Volkswagen of Freehold",
+        "dealerPhone": "7325550103",
+        "dealerPosition": {
+          "latitude": 40.2823,
+          "longitude": -74.2955
+        },
+        "dealerStreet": "4360 Us Highway 9",
+        "dealerZipCode": "07728"
+      }
+    },
+    {
+      "availableFrom": "Immediately",
+      "buildMyDealLinks": {
+        "onlineSalesUrl": "https://www.reydelvwfreehold.com/new-Freehold-2025-Volkswagen-ID4-Pro-1V2DSPE83SC017989"
+      },
+      "businessModel": "dealer_stock",
+      "campaigns": [],
+      "carid": "USA082960324",
+      "carline": "30291",
+      "carTypeLabel": "New vehicle",
+      "cartype": {
+        "code": "N",
+        "value": "New vehicle"
+      },
+      "color": {
+        "in": [],
+        "out": {
+          "code": "05",
+          "value": "Deep Black Pearl"
+        }
+      },
+      "configurationPrice": 51687,
+      "dateoffer": "2026-08-06T15:59:45Z",
+      "dateproduction": "2025-09-25T00:00:00Z",
+      "dealer": {
+        "chain": {
+          "key": ""
+        },
+        "country": "USA",
+        "gvoStatus": "HS",
+        "hid": "08296",
+        "key": "USA08296",
+        "city": {
+          "key": "city",
+          "value": "Freehold"
+        },
+        "fax": {
+          "key": "fax",
+          "value": "7325550154"
+        },
+        "name": {
+          "key": "name",
+          "value": "Reydel Volkswagen of Freehold"
+        },
+        "phone": {
+          "key": "phone",
+          "value": "7325550104"
+        },
+        "position": {
+          "key": "position",
+          "latitude": {
+            "key": "latitude",
+            "value": "40.2823"
+          },
+          "longitude": {
+            "key": "longitude",
+            "value": "-74.2955"
+          }
+        },
+        "region": {
+          "key": "region",
+          "value": "NJ"
+        },
+        "street": {
+          "key": "street",
+          "value": "4360 Us Highway 9"
+        },
+        "zip": {
+          "key": "zip",
+          "value": "07728"
+        }
+      },
+      "deliveryInfo": {
+        "code": "10",
+        "value": "NEW in stock"
+      },
+      "drive": {
+        "key": "drive",
+        "value": "All-wheel drive"
+      },
+      "gear": {
+        "key": "gear",
+        "value": "Automatic"
+      },
+      "hypermediadealerperson": [],
+      "hypermediaTechData": {
+        "EngineDataBusiness": {
+          "consumption": {
+            "name": "fuel consumption",
+            "data": [
+              {
+                "key": "electrical",
+                "name": "electricity",
+                "values": [
+                  {
+                    "key": "EPA",
+                    "values": [
+                      {
+                        "key": "ELECTRICAL",
+                        "name": "electrical",
+                        "values": [
+                          {
+                            "key": "URBAN",
+                            "name": "City EPA est",
+                            "items": [
+                              {
+                                "key": "HIGHLIGHTING",
+                                "value": "EXTENDED,RESULT,DETAIL"
+                              }
+                            ],
+                            "value": "108.0",
+                            "rawValue": 108,
+                            "unit": "MPGe"
+                          },
+                          {
+                            "key": "EXTRAURBAN",
+                            "name": "Highway EPA est",
+                            "items": [
+                              {
+                                "key": "HIGHLIGHTING",
+                                "value": "EXTENDED,RESULT,DETAIL"
+                              }
+                            ],
+                            "value": "96.0",
+                            "rawValue": 96,
+                            "unit": "MPGe"
+                          },
+                          {
+                            "key": "COMBINED",
+                            "name": "Combined EPA est",
+                            "items": [
+                              {
+                                "key": "HIGHLIGHTING",
+                                "value": "EXTENDED"
+                              }
+                            ],
+                            "value": "102.0",
+                            "rawValue": 102,
+                            "unit": "MPGe"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "images": [
+        {
+          "key": "front_right_false_",
+          "href": "https://media.volkswagen.com/Vilma/V/E81/2025/Front_Right/1309e1d8fc8d58eab135969178324e81343343b5c64e712120612366060b689a.png?width=1920",
+          "type": "render",
+          "contenttype": "image/png",
+          "srcSet": [
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Front_Right/1309e1d8fc8d58eab135969178324e81343343b5c64e712120612366060b689a.png?width=160 160w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Front_Right/1309e1d8fc8d58eab135969178324e81343343b5c64e712120612366060b689a.png?width=320 320w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Front_Right/1309e1d8fc8d58eab135969178324e81343343b5c64e712120612366060b689a.png?width=640 640w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Front_Right/1309e1d8fc8d58eab135969178324e81343343b5c64e712120612366060b689a.png?width=960 960w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Front_Right/1309e1d8fc8d58eab135969178324e81343343b5c64e712120612366060b689a.png?width=1280 1280w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Front_Right/1309e1d8fc8d58eab135969178324e81343343b5c64e712120612366060b689a.png?width=1920 1920w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Front_Right/1309e1d8fc8d58eab135969178324e81343343b5c64e712120612366060b689a.png?width=2560 2560w"
+          ]
+        },
+        {
+          "key": "cockpit_dashboard_driver_true_",
+          "href": "https://media.volkswagen.com/Vilma/V/E81/2025/Interior_Cockpit_Dashboard_Driver/cc6f18281eba0e7a169a83a710ae2e9dfaab704302358baf7d5fec8b526d43a3.png?width=1920",
+          "type": "render",
+          "contenttype": "image/png",
+          "srcSet": [
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Interior_Cockpit_Dashboard_Driver/cc6f18281eba0e7a169a83a710ae2e9dfaab704302358baf7d5fec8b526d43a3.png?width=160 160w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Interior_Cockpit_Dashboard_Driver/cc6f18281eba0e7a169a83a710ae2e9dfaab704302358baf7d5fec8b526d43a3.png?width=320 320w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Interior_Cockpit_Dashboard_Driver/cc6f18281eba0e7a169a83a710ae2e9dfaab704302358baf7d5fec8b526d43a3.png?width=640 640w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Interior_Cockpit_Dashboard_Driver/cc6f18281eba0e7a169a83a710ae2e9dfaab704302358baf7d5fec8b526d43a3.png?width=960 960w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Interior_Cockpit_Dashboard_Driver/cc6f18281eba0e7a169a83a710ae2e9dfaab704302358baf7d5fec8b526d43a3.png?width=1280 1280w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Interior_Cockpit_Dashboard_Driver/cc6f18281eba0e7a169a83a710ae2e9dfaab704302358baf7d5fec8b526d43a3.png?width=1920 1920w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Interior_Cockpit_Dashboard_Driver/cc6f18281eba0e7a169a83a710ae2e9dfaab704302358baf7d5fec8b526d43a3.png?width=2560 2560w"
+          ]
+        },
+        {
+          "key": "back_left_false_",
+          "href": "https://media.volkswagen.com/Vilma/V/E81/2025/Back_Left/f2e7a4e06dc0e2bcee7959ddad40dd90e9cb6270b754407d26252ecca3bdc3db.png?width=1920",
+          "type": "render",
+          "contenttype": "image/png",
+          "srcSet": [
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Back_Left/f2e7a4e06dc0e2bcee7959ddad40dd90e9cb6270b754407d26252ecca3bdc3db.png?width=160 160w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Back_Left/f2e7a4e06dc0e2bcee7959ddad40dd90e9cb6270b754407d26252ecca3bdc3db.png?width=320 320w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Back_Left/f2e7a4e06dc0e2bcee7959ddad40dd90e9cb6270b754407d26252ecca3bdc3db.png?width=640 640w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Back_Left/f2e7a4e06dc0e2bcee7959ddad40dd90e9cb6270b754407d26252ecca3bdc3db.png?width=960 960w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Back_Left/f2e7a4e06dc0e2bcee7959ddad40dd90e9cb6270b754407d26252ecca3bdc3db.png?width=1280 1280w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Back_Left/f2e7a4e06dc0e2bcee7959ddad40dd90e9cb6270b754407d26252ecca3bdc3db.png?width=1920 1920w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Back_Left/f2e7a4e06dc0e2bcee7959ddad40dd90e9cb6270b754407d26252ecca3bdc3db.png?width=2560 2560w"
+          ]
+        },
+        {
+          "key": "front_center_false_",
+          "href": "https://media.volkswagen.com/Vilma/V/E81/2025/Front_Center/435556afe86f1392df8f8cf6574e65017a5e86eabeb2e8355bd3952fbe22fbef.png?width=1920",
+          "type": "render",
+          "contenttype": "image/png",
+          "srcSet": [
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Front_Center/435556afe86f1392df8f8cf6574e65017a5e86eabeb2e8355bd3952fbe22fbef.png?width=160 160w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Front_Center/435556afe86f1392df8f8cf6574e65017a5e86eabeb2e8355bd3952fbe22fbef.png?width=320 320w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Front_Center/435556afe86f1392df8f8cf6574e65017a5e86eabeb2e8355bd3952fbe22fbef.png?width=640 640w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Front_Center/435556afe86f1392df8f8cf6574e65017a5e86eabeb2e8355bd3952fbe22fbef.png?width=960 960w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Front_Center/435556afe86f1392df8f8cf6574e65017a5e86eabeb2e8355bd3952fbe22fbef.png?width=1280 1280w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Front_Center/435556afe86f1392df8f8cf6574e65017a5e86eabeb2e8355bd3952fbe22fbef.png?width=1920 1920w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Front_Center/435556afe86f1392df8f8cf6574e65017a5e86eabeb2e8355bd3952fbe22fbef.png?width=2560 2560w"
+          ]
+        },
+        {
+          "key": "side_left_false_",
+          "href": "https://media.volkswagen.com/Vilma/V/E81/2025/Side_Left/aef447a7a5ac99133684c15dac7ea783a1068f84f582aa9aee5770a11e6b0f4e.png?width=1920",
+          "type": "render",
+          "contenttype": "image/png",
+          "srcSet": [
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Side_Left/aef447a7a5ac99133684c15dac7ea783a1068f84f582aa9aee5770a11e6b0f4e.png?width=160 160w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Side_Left/aef447a7a5ac99133684c15dac7ea783a1068f84f582aa9aee5770a11e6b0f4e.png?width=320 320w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Side_Left/aef447a7a5ac99133684c15dac7ea783a1068f84f582aa9aee5770a11e6b0f4e.png?width=640 640w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Side_Left/aef447a7a5ac99133684c15dac7ea783a1068f84f582aa9aee5770a11e6b0f4e.png?width=960 960w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Side_Left/aef447a7a5ac99133684c15dac7ea783a1068f84f582aa9aee5770a11e6b0f4e.png?width=1280 1280w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Side_Left/aef447a7a5ac99133684c15dac7ea783a1068f84f582aa9aee5770a11e6b0f4e.png?width=1920 1920w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Side_Left/aef447a7a5ac99133684c15dac7ea783a1068f84f582aa9aee5770a11e6b0f4e.png?width=2560 2560w"
+          ]
+        },
+        {
+          "key": "side_right_false_",
+          "href": "https://media.volkswagen.com/Vilma/V/E81/2025/Side_Right/d967c0cf136e410b72fddebfeb672a65b018c6fa3b593c608cc970029207e83b.png?width=1920",
+          "type": "render",
+          "contenttype": "image/png",
+          "srcSet": [
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Side_Right/d967c0cf136e410b72fddebfeb672a65b018c6fa3b593c608cc970029207e83b.png?width=160 160w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Side_Right/d967c0cf136e410b72fddebfeb672a65b018c6fa3b593c608cc970029207e83b.png?width=320 320w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Side_Right/d967c0cf136e410b72fddebfeb672a65b018c6fa3b593c608cc970029207e83b.png?width=640 640w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Side_Right/d967c0cf136e410b72fddebfeb672a65b018c6fa3b593c608cc970029207e83b.png?width=960 960w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Side_Right/d967c0cf136e410b72fddebfeb672a65b018c6fa3b593c608cc970029207e83b.png?width=1280 1280w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Side_Right/d967c0cf136e410b72fddebfeb672a65b018c6fa3b593c608cc970029207e83b.png?width=1920 1920w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Side_Right/d967c0cf136e410b72fddebfeb672a65b018c6fa3b593c608cc970029207e83b.png?width=2560 2560w"
+          ]
+        },
+        {
+          "key": "side__true_",
+          "href": "https://media.volkswagen.com/Vilma/V/E81/2025/Interior_Side/bd18689b564eb32d840d0cac2442661bcec9789f308cacdf3cc15eb930133433.png?width=1920",
+          "type": "render",
+          "contenttype": "image/png",
+          "srcSet": [
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Interior_Side/bd18689b564eb32d840d0cac2442661bcec9789f308cacdf3cc15eb930133433.png?width=160 160w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Interior_Side/bd18689b564eb32d840d0cac2442661bcec9789f308cacdf3cc15eb930133433.png?width=320 320w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Interior_Side/bd18689b564eb32d840d0cac2442661bcec9789f308cacdf3cc15eb930133433.png?width=640 640w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Interior_Side/bd18689b564eb32d840d0cac2442661bcec9789f308cacdf3cc15eb930133433.png?width=960 960w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Interior_Side/bd18689b564eb32d840d0cac2442661bcec9789f308cacdf3cc15eb930133433.png?width=1280 1280w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Interior_Side/bd18689b564eb32d840d0cac2442661bcec9789f308cacdf3cc15eb930133433.png?width=1920 1920w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Interior_Side/bd18689b564eb32d840d0cac2442661bcec9789f308cacdf3cc15eb930133433.png?width=2560 2560w"
+          ]
+        },
+        {
+          "key": "back_right_false_",
+          "href": "https://media.volkswagen.com/Vilma/V/E81/2025/Back_Right/f508e688b5e4c709e233d760ad77191737639aa00aee40b6b04c61ea71d6e848.png?width=1920",
+          "type": "render",
+          "contenttype": "image/png",
+          "srcSet": [
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Back_Right/f508e688b5e4c709e233d760ad77191737639aa00aee40b6b04c61ea71d6e848.png?width=160 160w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Back_Right/f508e688b5e4c709e233d760ad77191737639aa00aee40b6b04c61ea71d6e848.png?width=320 320w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Back_Right/f508e688b5e4c709e233d760ad77191737639aa00aee40b6b04c61ea71d6e848.png?width=640 640w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Back_Right/f508e688b5e4c709e233d760ad77191737639aa00aee40b6b04c61ea71d6e848.png?width=960 960w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Back_Right/f508e688b5e4c709e233d760ad77191737639aa00aee40b6b04c61ea71d6e848.png?width=1280 1280w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Back_Right/f508e688b5e4c709e233d760ad77191737639aa00aee40b6b04c61ea71d6e848.png?width=1920 1920w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Back_Right/f508e688b5e4c709e233d760ad77191737639aa00aee40b6b04c61ea71d6e848.png?width=2560 2560w"
+          ]
+        },
+        {
+          "key": "front_left_false_",
+          "href": "https://media.volkswagen.com/Vilma/V/E81/2025/Front_Left/902935dfde0cac2180bd3327ceb71c0743235a92aec4851644ea55a6970bf045.png?width=1920",
+          "type": "render",
+          "contenttype": "image/png",
+          "srcSet": [
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Front_Left/902935dfde0cac2180bd3327ceb71c0743235a92aec4851644ea55a6970bf045.png?width=160 160w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Front_Left/902935dfde0cac2180bd3327ceb71c0743235a92aec4851644ea55a6970bf045.png?width=320 320w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Front_Left/902935dfde0cac2180bd3327ceb71c0743235a92aec4851644ea55a6970bf045.png?width=640 640w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Front_Left/902935dfde0cac2180bd3327ceb71c0743235a92aec4851644ea55a6970bf045.png?width=960 960w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Front_Left/902935dfde0cac2180bd3327ceb71c0743235a92aec4851644ea55a6970bf045.png?width=1280 1280w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Front_Left/902935dfde0cac2180bd3327ceb71c0743235a92aec4851644ea55a6970bf045.png?width=1920 1920w",
+            "https://media.volkswagen.com/Vilma/V/E81/2025/Front_Left/902935dfde0cac2180bd3327ceb71c0743235a92aec4851644ea55a6970bf045.png?width=2560 2560w"
+          ]
+        }
+      ],
+      "initialreg": "without",
+      "isCarCommercial": false,
+      "isCarComparable": false,
+      "isDwa": false,
+      "isLeasing": false,
+      "isTradeport": false,
+      "isVat": false,
+      "key": "VVNBMDgyOTYwMzI0=",
+      "knr": {
+        "key": "knr",
+        "value": "0324"
+      },
+      "localCarTitle": {
+        "key": "localCarTitle",
+        "value": "ID.4 AWD Pro"
+      },
+      "manuf": {
+        "key": "manuf",
+        "value": "Volkswagen"
+      },
+      "mbvManuf": {
+        "key": "mbvManuf",
+        "code": "V",
+        "value": "VW PKW"
+      },
+      "model": {
+        "key": "model",
+        "mbv": {
+          "code": "E813VN"
+        },
+        "value": "Volkswagen ID.4"
+      },
+      "modelKtText": "ID.4",
+      "modelyear": {
+        "key": "modelyear",
+        "value": "2025"
+      },
+      "motor": {
+        "fuel": {
+          "key": "fuel",
+          "code": "E",
+          "value": "Electric"
+        },
+        "powerPs": {
+          "key": "power.ps",
+          "unit": "HP",
+          "value": "335",
+          "raw_value": 335
+        }
+      },
+      "msrpNetAmount": 50262,
+      "parsedPrice": {
+        "expenses": {},
+        "label": " $ 51,687",
+        "suffix": {
+          "label": "Total MSRP"
+        },
+        "symbol": "$",
+        "totalPrice": {},
+        "unit": "USD",
+        "value": 51687,
+        "valueString": "51,687"
+      },
+      "parsedPriceDetailsShort": {
+        "hasAdditionalInfo": false,
+        "items": [
+          {
+            "amount": " $ 50,262",
+            "bold": true,
+            "hideable": false,
+            "label": "MSRP",
+            "separator": false
+          },
+          {
+            "amount": " $ 1,425",
+            "bold": false,
+            "hideable": false,
+            "label": "Destination charge",
+            "separator": true
+          },
+          {
+            "amount": " $ 51,687",
+            "bold": true,
+            "disclaimerLabel": "Price excludes taxes, title, other options, and dealer charges. Dealer sets actual price.",
+            "hideable": false,
+            "label": "Total MSRP",
+            "separator": false
+          }
+        ]
+      },
+      "powerLabel": " (335 HP)",
+      "preuse": {
+        "key": "preuse",
+        "code": "L",
+        "value": "hidden"
+      },
+      "prices": {},
+      "salesgroup": "33812",
+      "salesModelCode": "E813SN",
+      "salesModelYear": {
+        "key": "salesModelYear",
+        "value": "2025"
+      },
+      "shouldFetchReserved": false,
+      "showLeasingPurchasePrice": false,
+      "subtitle": {
+        "key": "subtitle",
+        "value": "ID.4 AWD Pro"
+      },
+      "title": "Volkswagen ID.4 Pro",
+      "trimName": "Pro",
+      "vin": "1V2DSPE83SC017989",
+      "webcalcOption": [],
+      "contactData": {
+        "contactPersonPhone": "7325550104",
+        "dealerAddress": "07728 Freehold",
+        "dealerFax": "7325550104",
+        "dealerLabel": "Reydel Volkswagen of Freehold",
+        "dealerPhone": "7325550104",
+        "dealerPosition": {
+          "latitude": 40.2823,
+          "longitude": -74.2955
+        },
+        "dealerStreet": "4360 Us Highway 9",
+        "dealerZipCode": "07728"
+      }
+    },
+    {
+      "availableFrom": "Immediately",
+      "buildMyDealLinks": {},
+      "businessModel": "dealer_stock",
+      "campaigns": [],
+      "carid": "USA08386MV858",
+      "carline": "30291",
+      "carTypeLabel": "New vehicle",
+      "cartype": {
+        "code": "N",
+        "value": "New vehicle"
+      },
+      "color": {
+        "in": [],
+        "out": {
+          "code": "08",
+          "value": "Pure Gray"
+        }
+      },
+      "configurationPrice": 50972,
+      "dateoffer": "2026-08-06T16:45:23Z",
+      "dateproduction": "2026-04-13T00:00:00Z",
+      "dealer": {
+        "chain": {
+          "key": ""
+        },
+        "country": "USA",
+        "gvoStatus": "HS",
+        "hid": "08386",
+        "key": "USA08386",
+        "city": {
+          "key": "city",
+          "value": "Mohegan Lake"
+        },
+        "fax": {
+          "key": "fax",
+          "value": "9145550155"
+        },
+        "name": {
+          "key": "name",
+          "value": "Volkswagen Mohegan Lake"
+        },
+        "phone": {
+          "key": "phone",
+          "value": "9145550105"
+        },
+        "position": {
+          "key": "position",
+          "latitude": {
+            "key": "latitude",
+            "value": "41.3243"
+          },
+          "longitude": {
+            "key": "longitude",
+            "value": "-73.8521"
+          }
+        },
+        "region": {
+          "key": "region",
+          "value": "NY"
+        },
+        "street": {
+          "key": "street",
+          "value": "1744 E Main St"
+        },
+        "zip": {
+          "key": "zip",
+          "value": "10547"
+        }
+      },
+      "deliveryInfo": {
+        "code": "10",
+        "value": "NEW in stock"
+      },
+      "drive": {
+        "key": "drive",
+        "value": "All-wheel drive"
+      },
+      "gear": {
+        "key": "gear",
+        "value": "Automatic"
+      },
+      "hypermediadealerperson": [],
+      "hypermediaTechData": {
+        "EngineDataBusiness": {
+          "consumption": {
+            "name": "fuel consumption",
+            "data": [
+              {
+                "key": "electrical",
+                "name": "electricity",
+                "values": [
+                  {
+                    "key": "EPA",
+                    "values": [
+                      {
+                        "key": "ELECTRICAL",
+                        "name": "electrical",
+                        "values": [
+                          {
+                            "key": "URBAN",
+                            "name": "City EPA est",
+                            "items": [
+                              {
+                                "key": "HIGHLIGHTING",
+                                "value": "EXTENDED,RESULT,DETAIL"
+                              }
+                            ],
+                            "value": "108.0",
+                            "rawValue": 108,
+                            "unit": "MPGe"
+                          },
+                          {
+                            "key": "EXTRAURBAN",
+                            "name": "Highway EPA est",
+                            "items": [
+                              {
+                                "key": "HIGHLIGHTING",
+                                "value": "EXTENDED,RESULT,DETAIL"
+                              }
+                            ],
+                            "value": "96.0",
+                            "rawValue": 96,
+                            "unit": "MPGe"
+                          },
+                          {
+                            "key": "COMBINED",
+                            "name": "Combined EPA est",
+                            "items": [
+                              {
+                                "key": "HIGHLIGHTING",
+                                "value": "EXTENDED"
+                              }
+                            ],
+                            "value": "102.0",
+                            "rawValue": 102,
+                            "unit": "MPGe"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "images": [
+        {
+          "key": "front_right_false_",
+          "href": "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Right/d47c549561a41e9580c78af2554fbeb70e058a09ac4fb25c1e4a63700bc188f2.png?width=1920",
+          "type": "render",
+          "contenttype": "image/png",
+          "srcSet": [
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Right/d47c549561a41e9580c78af2554fbeb70e058a09ac4fb25c1e4a63700bc188f2.png?width=160 160w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Right/d47c549561a41e9580c78af2554fbeb70e058a09ac4fb25c1e4a63700bc188f2.png?width=320 320w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Right/d47c549561a41e9580c78af2554fbeb70e058a09ac4fb25c1e4a63700bc188f2.png?width=640 640w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Right/d47c549561a41e9580c78af2554fbeb70e058a09ac4fb25c1e4a63700bc188f2.png?width=960 960w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Right/d47c549561a41e9580c78af2554fbeb70e058a09ac4fb25c1e4a63700bc188f2.png?width=1280 1280w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Right/d47c549561a41e9580c78af2554fbeb70e058a09ac4fb25c1e4a63700bc188f2.png?width=1920 1920w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Right/d47c549561a41e9580c78af2554fbeb70e058a09ac4fb25c1e4a63700bc188f2.png?width=2560 2560w"
+          ]
+        },
+        {
+          "key": "cockpit_dashboard_driver_true_",
+          "href": "https://media.volkswagen.com/Vilma/V/E81/2026/Interior_Cockpit_Dashboard_Driver/d410db22b5b57b21ed5fc0d4b80af2f79a329e97eb17fcda0bd73091500b93af.png?width=1920",
+          "type": "render",
+          "contenttype": "image/png",
+          "srcSet": [
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Interior_Cockpit_Dashboard_Driver/d410db22b5b57b21ed5fc0d4b80af2f79a329e97eb17fcda0bd73091500b93af.png?width=160 160w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Interior_Cockpit_Dashboard_Driver/d410db22b5b57b21ed5fc0d4b80af2f79a329e97eb17fcda0bd73091500b93af.png?width=320 320w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Interior_Cockpit_Dashboard_Driver/d410db22b5b57b21ed5fc0d4b80af2f79a329e97eb17fcda0bd73091500b93af.png?width=640 640w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Interior_Cockpit_Dashboard_Driver/d410db22b5b57b21ed5fc0d4b80af2f79a329e97eb17fcda0bd73091500b93af.png?width=960 960w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Interior_Cockpit_Dashboard_Driver/d410db22b5b57b21ed5fc0d4b80af2f79a329e97eb17fcda0bd73091500b93af.png?width=1280 1280w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Interior_Cockpit_Dashboard_Driver/d410db22b5b57b21ed5fc0d4b80af2f79a329e97eb17fcda0bd73091500b93af.png?width=1920 1920w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Interior_Cockpit_Dashboard_Driver/d410db22b5b57b21ed5fc0d4b80af2f79a329e97eb17fcda0bd73091500b93af.png?width=2560 2560w"
+          ]
+        },
+        {
+          "key": "back_left_false_",
+          "href": "https://media.volkswagen.com/Vilma/V/E81/2026/Back_Left/d7b692d5d7c30fc601c09a2629a6f788ff40186df63b45f805fd303eb69a7aee.png?width=1920",
+          "type": "render",
+          "contenttype": "image/png",
+          "srcSet": [
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Back_Left/d7b692d5d7c30fc601c09a2629a6f788ff40186df63b45f805fd303eb69a7aee.png?width=160 160w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Back_Left/d7b692d5d7c30fc601c09a2629a6f788ff40186df63b45f805fd303eb69a7aee.png?width=320 320w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Back_Left/d7b692d5d7c30fc601c09a2629a6f788ff40186df63b45f805fd303eb69a7aee.png?width=640 640w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Back_Left/d7b692d5d7c30fc601c09a2629a6f788ff40186df63b45f805fd303eb69a7aee.png?width=960 960w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Back_Left/d7b692d5d7c30fc601c09a2629a6f788ff40186df63b45f805fd303eb69a7aee.png?width=1280 1280w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Back_Left/d7b692d5d7c30fc601c09a2629a6f788ff40186df63b45f805fd303eb69a7aee.png?width=1920 1920w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Back_Left/d7b692d5d7c30fc601c09a2629a6f788ff40186df63b45f805fd303eb69a7aee.png?width=2560 2560w"
+          ]
+        },
+        {
+          "key": "front_center_false_",
+          "href": "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Center/d711e037f854b217deba111c16e7f9de4cacc2dd472ba2c2c246b1fd62acb939.png?width=1920",
+          "type": "render",
+          "contenttype": "image/png",
+          "srcSet": [
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Center/d711e037f854b217deba111c16e7f9de4cacc2dd472ba2c2c246b1fd62acb939.png?width=160 160w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Center/d711e037f854b217deba111c16e7f9de4cacc2dd472ba2c2c246b1fd62acb939.png?width=320 320w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Center/d711e037f854b217deba111c16e7f9de4cacc2dd472ba2c2c246b1fd62acb939.png?width=640 640w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Center/d711e037f854b217deba111c16e7f9de4cacc2dd472ba2c2c246b1fd62acb939.png?width=960 960w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Center/d711e037f854b217deba111c16e7f9de4cacc2dd472ba2c2c246b1fd62acb939.png?width=1280 1280w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Center/d711e037f854b217deba111c16e7f9de4cacc2dd472ba2c2c246b1fd62acb939.png?width=1920 1920w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Center/d711e037f854b217deba111c16e7f9de4cacc2dd472ba2c2c246b1fd62acb939.png?width=2560 2560w"
+          ]
+        },
+        {
+          "key": "side_left_false_",
+          "href": "https://media.volkswagen.com/Vilma/V/E81/2026/Side_Left/b257ed1938b55cc2ee3f0ce4408b165d363a33842646466436467c3e66779410.png?width=1920",
+          "type": "render",
+          "contenttype": "image/png",
+          "srcSet": [
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Side_Left/b257ed1938b55cc2ee3f0ce4408b165d363a33842646466436467c3e66779410.png?width=160 160w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Side_Left/b257ed1938b55cc2ee3f0ce4408b165d363a33842646466436467c3e66779410.png?width=320 320w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Side_Left/b257ed1938b55cc2ee3f0ce4408b165d363a33842646466436467c3e66779410.png?width=640 640w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Side_Left/b257ed1938b55cc2ee3f0ce4408b165d363a33842646466436467c3e66779410.png?width=960 960w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Side_Left/b257ed1938b55cc2ee3f0ce4408b165d363a33842646466436467c3e66779410.png?width=1280 1280w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Side_Left/b257ed1938b55cc2ee3f0ce4408b165d363a33842646466436467c3e66779410.png?width=1920 1920w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Side_Left/b257ed1938b55cc2ee3f0ce4408b165d363a33842646466436467c3e66779410.png?width=2560 2560w"
+          ]
+        },
+        {
+          "key": "side_right_false_",
+          "href": "https://media.volkswagen.com/Vilma/V/E81/2026/Side_Right/baa583447927b2482f534db521a1b7af989d88e1fa6992b6ba91de302a69e64f.png?width=1920",
+          "type": "render",
+          "contenttype": "image/png",
+          "srcSet": [
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Side_Right/baa583447927b2482f534db521a1b7af989d88e1fa6992b6ba91de302a69e64f.png?width=160 160w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Side_Right/baa583447927b2482f534db521a1b7af989d88e1fa6992b6ba91de302a69e64f.png?width=320 320w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Side_Right/baa583447927b2482f534db521a1b7af989d88e1fa6992b6ba91de302a69e64f.png?width=640 640w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Side_Right/baa583447927b2482f534db521a1b7af989d88e1fa6992b6ba91de302a69e64f.png?width=960 960w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Side_Right/baa583447927b2482f534db521a1b7af989d88e1fa6992b6ba91de302a69e64f.png?width=1280 1280w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Side_Right/baa583447927b2482f534db521a1b7af989d88e1fa6992b6ba91de302a69e64f.png?width=1920 1920w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Side_Right/baa583447927b2482f534db521a1b7af989d88e1fa6992b6ba91de302a69e64f.png?width=2560 2560w"
+          ]
+        },
+        {
+          "key": "side__true_",
+          "href": "https://media.volkswagen.com/Vilma/V/E81/2026/Interior_Side/716dbf5e1971753d40877cb19f3d2a8f25c07887e374e3ba3422657a78a90d92.png?width=1920",
+          "type": "render",
+          "contenttype": "image/png",
+          "srcSet": [
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Interior_Side/716dbf5e1971753d40877cb19f3d2a8f25c07887e374e3ba3422657a78a90d92.png?width=160 160w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Interior_Side/716dbf5e1971753d40877cb19f3d2a8f25c07887e374e3ba3422657a78a90d92.png?width=320 320w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Interior_Side/716dbf5e1971753d40877cb19f3d2a8f25c07887e374e3ba3422657a78a90d92.png?width=640 640w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Interior_Side/716dbf5e1971753d40877cb19f3d2a8f25c07887e374e3ba3422657a78a90d92.png?width=960 960w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Interior_Side/716dbf5e1971753d40877cb19f3d2a8f25c07887e374e3ba3422657a78a90d92.png?width=1280 1280w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Interior_Side/716dbf5e1971753d40877cb19f3d2a8f25c07887e374e3ba3422657a78a90d92.png?width=1920 1920w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Interior_Side/716dbf5e1971753d40877cb19f3d2a8f25c07887e374e3ba3422657a78a90d92.png?width=2560 2560w"
+          ]
+        },
+        {
+          "key": "back_right_false_",
+          "href": "https://media.volkswagen.com/Vilma/V/E81/2026/Back_Right/bfe4f442d693452a17dbbfee4bcf73d304ccbccf6c5b8071f633047fcd88dfb8.png?width=1920",
+          "type": "render",
+          "contenttype": "image/png",
+          "srcSet": [
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Back_Right/bfe4f442d693452a17dbbfee4bcf73d304ccbccf6c5b8071f633047fcd88dfb8.png?width=160 160w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Back_Right/bfe4f442d693452a17dbbfee4bcf73d304ccbccf6c5b8071f633047fcd88dfb8.png?width=320 320w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Back_Right/bfe4f442d693452a17dbbfee4bcf73d304ccbccf6c5b8071f633047fcd88dfb8.png?width=640 640w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Back_Right/bfe4f442d693452a17dbbfee4bcf73d304ccbccf6c5b8071f633047fcd88dfb8.png?width=960 960w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Back_Right/bfe4f442d693452a17dbbfee4bcf73d304ccbccf6c5b8071f633047fcd88dfb8.png?width=1280 1280w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Back_Right/bfe4f442d693452a17dbbfee4bcf73d304ccbccf6c5b8071f633047fcd88dfb8.png?width=1920 1920w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Back_Right/bfe4f442d693452a17dbbfee4bcf73d304ccbccf6c5b8071f633047fcd88dfb8.png?width=2560 2560w"
+          ]
+        },
+        {
+          "key": "front_left_false_",
+          "href": "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Left/4239758cfc742a1bcda7ff8575c881e63f8ec7ab9af14e33f2e49493569eb4f5.png?width=1920",
+          "type": "render",
+          "contenttype": "image/png",
+          "srcSet": [
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Left/4239758cfc742a1bcda7ff8575c881e63f8ec7ab9af14e33f2e49493569eb4f5.png?width=160 160w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Left/4239758cfc742a1bcda7ff8575c881e63f8ec7ab9af14e33f2e49493569eb4f5.png?width=320 320w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Left/4239758cfc742a1bcda7ff8575c881e63f8ec7ab9af14e33f2e49493569eb4f5.png?width=640 640w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Left/4239758cfc742a1bcda7ff8575c881e63f8ec7ab9af14e33f2e49493569eb4f5.png?width=960 960w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Left/4239758cfc742a1bcda7ff8575c881e63f8ec7ab9af14e33f2e49493569eb4f5.png?width=1280 1280w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Left/4239758cfc742a1bcda7ff8575c881e63f8ec7ab9af14e33f2e49493569eb4f5.png?width=1920 1920w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Left/4239758cfc742a1bcda7ff8575c881e63f8ec7ab9af14e33f2e49493569eb4f5.png?width=2560 2560w"
+          ]
+        }
+      ],
+      "initialreg": "without",
+      "isCarCommercial": false,
+      "isCarComparable": false,
+      "isDwa": false,
+      "isLeasing": false,
+      "isTradeport": false,
+      "isVat": false,
+      "key": "VVNBMDgzODZNVjg1OA=",
+      "knr": {
+        "key": "knr",
+        "value": "MV858"
+      },
+      "localCarTitle": {
+        "key": "localCarTitle",
+        "value": "AWD Pro"
+      },
+      "manuf": {
+        "key": "manuf",
+        "value": "Volkswagen"
+      },
+      "mbvManuf": {
+        "key": "mbvManuf",
+        "code": "V",
+        "value": "VW PKW"
+      },
+      "model": {
+        "key": "model",
+        "mbv": {
+          "code": "E813VN"
+        },
+        "value": "Volkswagen ID.4"
+      },
+      "modelKtText": "ID.4",
+      "modelyear": {
+        "key": "modelyear",
+        "value": "2026"
+      },
+      "motor": {
+        "fuel": {
+          "key": "fuel",
+          "code": "E",
+          "value": "Electric"
+        },
+        "powerPs": {
+          "key": "power.ps",
+          "unit": "HP",
+          "value": "335",
+          "raw_value": 335
+        }
+      },
+      "msrpNetAmount": 49497,
+      "parsedPrice": {
+        "expenses": {},
+        "label": " $ 50,972",
+        "suffix": {
+          "label": "Total MSRP"
+        },
+        "symbol": "$",
+        "totalPrice": {},
+        "unit": "USD",
+        "value": 50972,
+        "valueString": "50,972"
+      },
+      "parsedPriceDetailsShort": {
+        "hasAdditionalInfo": false,
+        "items": [
+          {
+            "amount": " $ 49,497",
+            "bold": true,
+            "hideable": false,
+            "label": "MSRP",
+            "separator": false
+          },
+          {
+            "amount": " $ 1,475",
+            "bold": false,
+            "hideable": false,
+            "label": "Destination charge",
+            "separator": true
+          },
+          {
+            "amount": " $ 50,972",
+            "bold": true,
+            "disclaimerLabel": "Price excludes taxes, title, other options, and dealer charges. Dealer sets actual price.",
+            "hideable": false,
+            "label": "Total MSRP",
+            "separator": false
+          }
+        ]
+      },
+      "powerLabel": " (335 HP)",
+      "preuse": {
+        "key": "preuse",
+        "code": "L",
+        "value": "hidden"
+      },
+      "prices": {},
+      "salesgroup": "34812",
+      "salesModelCode": "E813SN",
+      "salesModelYear": {
+        "key": "salesModelYear",
+        "value": "2026"
+      },
+      "shouldFetchReserved": false,
+      "showLeasingPurchasePrice": false,
+      "subtitle": {
+        "key": "subtitle",
+        "value": "AWD Pro"
+      },
+      "title": "Volkswagen ID.4 Pro",
+      "trimName": "Pro",
+      "vin": "1V2DSPE80TC004134",
+      "webcalcOption": [],
+      "contactData": {
+        "contactPersonPhone": "9145550105",
+        "dealerAddress": "10547 Mohegan Lake",
+        "dealerFax": "9145550105",
+        "dealerLabel": "Volkswagen Mohegan Lake",
+        "dealerPhone": "9145550105",
+        "dealerPosition": {
+          "latitude": 41.3243,
+          "longitude": -73.8521
+        },
+        "dealerStreet": "1744 E Main St",
+        "dealerZipCode": "10547"
+      }
+    },
+    {
+      "availableFrom": "Immediately",
+      "buildMyDealLinks": {
+        "dealerDeepLink": "https://www.vwprinceton.com/viewdetails/new/1v2dspe87tc003496/2026-volkswagen-id-d-4-sport-utility#transact",
+        "onlineSalesUrl": "https://www.vwprinceton.com/viewdetails/new/1v2dspe87tc003496/2026-volkswagen-id-d-4-sport-utility"
+      },
+      "businessModel": "dealer_stock",
+      "campaigns": [],
+      "carid": "USA08295V41376",
+      "carline": "30291",
+      "carTypeLabel": "New vehicle",
+      "cartype": {
+        "code": "N",
+        "value": "New vehicle"
+      },
+      "color": {
+        "in": [],
+        "out": {
+          "code": "04",
+          "value": "Opal White"
+        }
+      },
+      "configurationPrice": 51427,
+      "dateoffer": "2026-08-06T16:16:46Z",
+      "dateproduction": "2026-04-02T00:00:00Z",
+      "dealer": {
+        "chain": {
+          "key": ""
+        },
+        "country": "USA",
+        "gvoStatus": "HS",
+        "hid": "08295",
+        "key": "USA08295",
+        "city": {
+          "key": "city",
+          "value": "Princeton"
+        },
+        "fax": {
+          "key": "fax",
+          "value": "6095550156"
+        },
+        "name": {
+          "key": "name",
+          "value": "Volkswagen Princeton"
+        },
+        "phone": {
+          "key": "phone",
+          "value": "6095550106"
+        },
+        "position": {
+          "key": "position",
+          "latitude": {
+            "key": "latitude",
+            "value": "40.3912"
+          },
+          "longitude": {
+            "key": "longitude",
+            "value": "-74.6543"
+          }
+        },
+        "region": {
+          "key": "region",
+          "value": "NJ"
+        },
+        "street": {
+          "key": "street",
+          "value": "902 State Rd. 206"
+        },
+        "zip": {
+          "key": "zip",
+          "value": "08540"
+        }
+      },
+      "deliveryInfo": {
+        "code": "10",
+        "value": "NEW in stock"
+      },
+      "drive": {
+        "key": "drive",
+        "value": "All-wheel drive"
+      },
+      "gear": {
+        "key": "gear",
+        "value": "Automatic"
+      },
+      "hypermediadealerperson": [],
+      "hypermediaTechData": {
+        "EngineDataBusiness": {
+          "consumption": {
+            "name": "fuel consumption",
+            "data": [
+              {
+                "key": "electrical",
+                "name": "electricity",
+                "values": [
+                  {
+                    "key": "EPA",
+                    "values": [
+                      {
+                        "key": "ELECTRICAL",
+                        "name": "electrical",
+                        "values": [
+                          {
+                            "key": "URBAN",
+                            "name": "City EPA est",
+                            "items": [
+                              {
+                                "key": "HIGHLIGHTING",
+                                "value": "EXTENDED,RESULT,DETAIL"
+                              }
+                            ],
+                            "value": "108.0",
+                            "rawValue": 108,
+                            "unit": "MPGe"
+                          },
+                          {
+                            "key": "EXTRAURBAN",
+                            "name": "Highway EPA est",
+                            "items": [
+                              {
+                                "key": "HIGHLIGHTING",
+                                "value": "EXTENDED,RESULT,DETAIL"
+                              }
+                            ],
+                            "value": "96.0",
+                            "rawValue": 96,
+                            "unit": "MPGe"
+                          },
+                          {
+                            "key": "COMBINED",
+                            "name": "Combined EPA est",
+                            "items": [
+                              {
+                                "key": "HIGHLIGHTING",
+                                "value": "EXTENDED"
+                              }
+                            ],
+                            "value": "102.0",
+                            "rawValue": 102,
+                            "unit": "MPGe"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "images": [
+        {
+          "key": "front_right_false_",
+          "href": "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Right/ff65d6720896fc19a234c8564f57878f66b758108ccf8f4c495e7789a2713fab.png?width=1920",
+          "type": "render",
+          "contenttype": "image/png",
+          "srcSet": [
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Right/ff65d6720896fc19a234c8564f57878f66b758108ccf8f4c495e7789a2713fab.png?width=160 160w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Right/ff65d6720896fc19a234c8564f57878f66b758108ccf8f4c495e7789a2713fab.png?width=320 320w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Right/ff65d6720896fc19a234c8564f57878f66b758108ccf8f4c495e7789a2713fab.png?width=640 640w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Right/ff65d6720896fc19a234c8564f57878f66b758108ccf8f4c495e7789a2713fab.png?width=960 960w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Right/ff65d6720896fc19a234c8564f57878f66b758108ccf8f4c495e7789a2713fab.png?width=1280 1280w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Right/ff65d6720896fc19a234c8564f57878f66b758108ccf8f4c495e7789a2713fab.png?width=1920 1920w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Right/ff65d6720896fc19a234c8564f57878f66b758108ccf8f4c495e7789a2713fab.png?width=2560 2560w"
+          ]
+        },
+        {
+          "key": "cockpit_dashboard_driver_true_",
+          "href": "https://media.volkswagen.com/Vilma/V/E81/2026/Interior_Cockpit_Dashboard_Driver/9d5e6ff36f2249fb1ff2db32f66514fc547c5e2420a129bec7ae1d1bd44683f9.png?width=1920",
+          "type": "render",
+          "contenttype": "image/png",
+          "srcSet": [
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Interior_Cockpit_Dashboard_Driver/9d5e6ff36f2249fb1ff2db32f66514fc547c5e2420a129bec7ae1d1bd44683f9.png?width=160 160w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Interior_Cockpit_Dashboard_Driver/9d5e6ff36f2249fb1ff2db32f66514fc547c5e2420a129bec7ae1d1bd44683f9.png?width=320 320w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Interior_Cockpit_Dashboard_Driver/9d5e6ff36f2249fb1ff2db32f66514fc547c5e2420a129bec7ae1d1bd44683f9.png?width=640 640w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Interior_Cockpit_Dashboard_Driver/9d5e6ff36f2249fb1ff2db32f66514fc547c5e2420a129bec7ae1d1bd44683f9.png?width=960 960w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Interior_Cockpit_Dashboard_Driver/9d5e6ff36f2249fb1ff2db32f66514fc547c5e2420a129bec7ae1d1bd44683f9.png?width=1280 1280w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Interior_Cockpit_Dashboard_Driver/9d5e6ff36f2249fb1ff2db32f66514fc547c5e2420a129bec7ae1d1bd44683f9.png?width=1920 1920w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Interior_Cockpit_Dashboard_Driver/9d5e6ff36f2249fb1ff2db32f66514fc547c5e2420a129bec7ae1d1bd44683f9.png?width=2560 2560w"
+          ]
+        },
+        {
+          "key": "back_left_false_",
+          "href": "https://media.volkswagen.com/Vilma/V/E81/2026/Back_Left/adb710819a04b8b08b2488b9da16b02f32676e7c612e66b98df535b301a0306a.png?width=1920",
+          "type": "render",
+          "contenttype": "image/png",
+          "srcSet": [
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Back_Left/adb710819a04b8b08b2488b9da16b02f32676e7c612e66b98df535b301a0306a.png?width=160 160w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Back_Left/adb710819a04b8b08b2488b9da16b02f32676e7c612e66b98df535b301a0306a.png?width=320 320w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Back_Left/adb710819a04b8b08b2488b9da16b02f32676e7c612e66b98df535b301a0306a.png?width=640 640w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Back_Left/adb710819a04b8b08b2488b9da16b02f32676e7c612e66b98df535b301a0306a.png?width=960 960w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Back_Left/adb710819a04b8b08b2488b9da16b02f32676e7c612e66b98df535b301a0306a.png?width=1280 1280w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Back_Left/adb710819a04b8b08b2488b9da16b02f32676e7c612e66b98df535b301a0306a.png?width=1920 1920w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Back_Left/adb710819a04b8b08b2488b9da16b02f32676e7c612e66b98df535b301a0306a.png?width=2560 2560w"
+          ]
+        },
+        {
+          "key": "front_center_false_",
+          "href": "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Center/85017e86796be053cc0a81719b6c2a42987f89441a1a09808c8cd18abf8ad17a.png?width=1920",
+          "type": "render",
+          "contenttype": "image/png",
+          "srcSet": [
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Center/85017e86796be053cc0a81719b6c2a42987f89441a1a09808c8cd18abf8ad17a.png?width=160 160w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Center/85017e86796be053cc0a81719b6c2a42987f89441a1a09808c8cd18abf8ad17a.png?width=320 320w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Center/85017e86796be053cc0a81719b6c2a42987f89441a1a09808c8cd18abf8ad17a.png?width=640 640w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Center/85017e86796be053cc0a81719b6c2a42987f89441a1a09808c8cd18abf8ad17a.png?width=960 960w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Center/85017e86796be053cc0a81719b6c2a42987f89441a1a09808c8cd18abf8ad17a.png?width=1280 1280w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Center/85017e86796be053cc0a81719b6c2a42987f89441a1a09808c8cd18abf8ad17a.png?width=1920 1920w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Center/85017e86796be053cc0a81719b6c2a42987f89441a1a09808c8cd18abf8ad17a.png?width=2560 2560w"
+          ]
+        },
+        {
+          "key": "side_left_false_",
+          "href": "https://media.volkswagen.com/Vilma/V/E81/2026/Side_Left/273a3be19a90ff2f47dcb01abfae80b7e82ed2e1e533076ab50b76e741a5da44.png?width=1920",
+          "type": "render",
+          "contenttype": "image/png",
+          "srcSet": [
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Side_Left/273a3be19a90ff2f47dcb01abfae80b7e82ed2e1e533076ab50b76e741a5da44.png?width=160 160w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Side_Left/273a3be19a90ff2f47dcb01abfae80b7e82ed2e1e533076ab50b76e741a5da44.png?width=320 320w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Side_Left/273a3be19a90ff2f47dcb01abfae80b7e82ed2e1e533076ab50b76e741a5da44.png?width=640 640w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Side_Left/273a3be19a90ff2f47dcb01abfae80b7e82ed2e1e533076ab50b76e741a5da44.png?width=960 960w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Side_Left/273a3be19a90ff2f47dcb01abfae80b7e82ed2e1e533076ab50b76e741a5da44.png?width=1280 1280w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Side_Left/273a3be19a90ff2f47dcb01abfae80b7e82ed2e1e533076ab50b76e741a5da44.png?width=1920 1920w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Side_Left/273a3be19a90ff2f47dcb01abfae80b7e82ed2e1e533076ab50b76e741a5da44.png?width=2560 2560w"
+          ]
+        },
+        {
+          "key": "side_right_false_",
+          "href": "https://media.volkswagen.com/Vilma/V/E81/2026/Side_Right/ca36a6b209ef7fd8e1927fa4c6c2183b227b6b0926d463023e45c3ac5b60a916.png?width=1920",
+          "type": "render",
+          "contenttype": "image/png",
+          "srcSet": [
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Side_Right/ca36a6b209ef7fd8e1927fa4c6c2183b227b6b0926d463023e45c3ac5b60a916.png?width=160 160w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Side_Right/ca36a6b209ef7fd8e1927fa4c6c2183b227b6b0926d463023e45c3ac5b60a916.png?width=320 320w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Side_Right/ca36a6b209ef7fd8e1927fa4c6c2183b227b6b0926d463023e45c3ac5b60a916.png?width=640 640w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Side_Right/ca36a6b209ef7fd8e1927fa4c6c2183b227b6b0926d463023e45c3ac5b60a916.png?width=960 960w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Side_Right/ca36a6b209ef7fd8e1927fa4c6c2183b227b6b0926d463023e45c3ac5b60a916.png?width=1280 1280w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Side_Right/ca36a6b209ef7fd8e1927fa4c6c2183b227b6b0926d463023e45c3ac5b60a916.png?width=1920 1920w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Side_Right/ca36a6b209ef7fd8e1927fa4c6c2183b227b6b0926d463023e45c3ac5b60a916.png?width=2560 2560w"
+          ]
+        },
+        {
+          "key": "side__true_",
+          "href": "https://media.volkswagen.com/Vilma/V/E81/2026/Interior_Side/e94911f05bf83ffc508f64c60d2344b1a4db55f66768227997b6fa578d1c7656.png?width=1920",
+          "type": "render",
+          "contenttype": "image/png",
+          "srcSet": [
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Interior_Side/e94911f05bf83ffc508f64c60d2344b1a4db55f66768227997b6fa578d1c7656.png?width=160 160w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Interior_Side/e94911f05bf83ffc508f64c60d2344b1a4db55f66768227997b6fa578d1c7656.png?width=320 320w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Interior_Side/e94911f05bf83ffc508f64c60d2344b1a4db55f66768227997b6fa578d1c7656.png?width=640 640w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Interior_Side/e94911f05bf83ffc508f64c60d2344b1a4db55f66768227997b6fa578d1c7656.png?width=960 960w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Interior_Side/e94911f05bf83ffc508f64c60d2344b1a4db55f66768227997b6fa578d1c7656.png?width=1280 1280w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Interior_Side/e94911f05bf83ffc508f64c60d2344b1a4db55f66768227997b6fa578d1c7656.png?width=1920 1920w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Interior_Side/e94911f05bf83ffc508f64c60d2344b1a4db55f66768227997b6fa578d1c7656.png?width=2560 2560w"
+          ]
+        },
+        {
+          "key": "back_right_false_",
+          "href": "https://media.volkswagen.com/Vilma/V/E81/2026/Back_Right/5ada714e5b94bb8748a294feab61e15a34755f26a30f3b5a80208652d739d2e2.png?width=1920",
+          "type": "render",
+          "contenttype": "image/png",
+          "srcSet": [
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Back_Right/5ada714e5b94bb8748a294feab61e15a34755f26a30f3b5a80208652d739d2e2.png?width=160 160w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Back_Right/5ada714e5b94bb8748a294feab61e15a34755f26a30f3b5a80208652d739d2e2.png?width=320 320w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Back_Right/5ada714e5b94bb8748a294feab61e15a34755f26a30f3b5a80208652d739d2e2.png?width=640 640w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Back_Right/5ada714e5b94bb8748a294feab61e15a34755f26a30f3b5a80208652d739d2e2.png?width=960 960w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Back_Right/5ada714e5b94bb8748a294feab61e15a34755f26a30f3b5a80208652d739d2e2.png?width=1280 1280w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Back_Right/5ada714e5b94bb8748a294feab61e15a34755f26a30f3b5a80208652d739d2e2.png?width=1920 1920w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Back_Right/5ada714e5b94bb8748a294feab61e15a34755f26a30f3b5a80208652d739d2e2.png?width=2560 2560w"
+          ]
+        },
+        {
+          "key": "front_left_false_",
+          "href": "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Left/dfcdd95662e2116ebb3ba8fe35a6bd764b2262bb533c764df1c656ab3b0247f5.png?width=1920",
+          "type": "render",
+          "contenttype": "image/png",
+          "srcSet": [
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Left/dfcdd95662e2116ebb3ba8fe35a6bd764b2262bb533c764df1c656ab3b0247f5.png?width=160 160w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Left/dfcdd95662e2116ebb3ba8fe35a6bd764b2262bb533c764df1c656ab3b0247f5.png?width=320 320w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Left/dfcdd95662e2116ebb3ba8fe35a6bd764b2262bb533c764df1c656ab3b0247f5.png?width=640 640w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Left/dfcdd95662e2116ebb3ba8fe35a6bd764b2262bb533c764df1c656ab3b0247f5.png?width=960 960w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Left/dfcdd95662e2116ebb3ba8fe35a6bd764b2262bb533c764df1c656ab3b0247f5.png?width=1280 1280w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Left/dfcdd95662e2116ebb3ba8fe35a6bd764b2262bb533c764df1c656ab3b0247f5.png?width=1920 1920w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Left/dfcdd95662e2116ebb3ba8fe35a6bd764b2262bb533c764df1c656ab3b0247f5.png?width=2560 2560w"
+          ]
+        }
+      ],
+      "initialreg": "without",
+      "isCarCommercial": false,
+      "isCarComparable": false,
+      "isDwa": false,
+      "isLeasing": false,
+      "isTradeport": false,
+      "isVat": false,
+      "key": "VVNBMDgyOTVWNDEzNzY=",
+      "knr": {
+        "key": "knr",
+        "value": "V41376"
+      },
+      "localCarTitle": {
+        "key": "localCarTitle",
+        "value": "AWD Pro"
+      },
+      "manuf": {
+        "key": "manuf",
+        "value": "Volkswagen"
+      },
+      "mbvManuf": {
+        "key": "mbvManuf",
+        "code": "V",
+        "value": "VW PKW"
+      },
+      "model": {
+        "key": "model",
+        "mbv": {
+          "code": "E813VN"
+        },
+        "value": "Volkswagen ID.4"
+      },
+      "modelKtText": "ID.4",
+      "modelyear": {
+        "key": "modelyear",
+        "value": "2026"
+      },
+      "motor": {
+        "fuel": {
+          "key": "fuel",
+          "code": "E",
+          "value": "Electric"
+        },
+        "powerPs": {
+          "key": "power.ps",
+          "unit": "HP",
+          "value": "335",
+          "raw_value": 335
+        }
+      },
+      "msrpNetAmount": 49952,
+      "parsedPrice": {
+        "expenses": {},
+        "label": " $ 51,427",
+        "suffix": {
+          "label": "Total MSRP"
+        },
+        "symbol": "$",
+        "totalPrice": {},
+        "unit": "USD",
+        "value": 51427,
+        "valueString": "51,427"
+      },
+      "parsedPriceDetailsShort": {
+        "hasAdditionalInfo": false,
+        "items": [
+          {
+            "amount": " $ 49,952",
+            "bold": true,
+            "hideable": false,
+            "label": "MSRP",
+            "separator": false
+          },
+          {
+            "amount": " $ 1,475",
+            "bold": false,
+            "hideable": false,
+            "label": "Destination charge",
+            "separator": true
+          },
+          {
+            "amount": " $ 51,427",
+            "bold": true,
+            "disclaimerLabel": "Price excludes taxes, title, other options, and dealer charges. Dealer sets actual price.",
+            "hideable": false,
+            "label": "Total MSRP",
+            "separator": false
+          }
+        ]
+      },
+      "powerLabel": " (335 HP)",
+      "preuse": {
+        "key": "preuse",
+        "code": "L",
+        "value": "hidden"
+      },
+      "prices": {},
+      "salesgroup": "34812",
+      "salesModelCode": "E813SN",
+      "salesModelYear": {
+        "key": "salesModelYear",
+        "value": "2026"
+      },
+      "shouldFetchReserved": false,
+      "showLeasingPurchasePrice": false,
+      "subtitle": {
+        "key": "subtitle",
+        "value": "AWD Pro"
+      },
+      "title": "Volkswagen ID.4 Pro",
+      "trimName": "Pro",
+      "vin": "1V2DSPE87TC003496",
+      "webcalcOption": [],
+      "contactData": {
+        "contactPersonPhone": "6095550106",
+        "dealerAddress": "08540 Princeton",
+        "dealerFax": "6095550106",
+        "dealerLabel": "Volkswagen Princeton",
+        "dealerPhone": "6095550106",
+        "dealerPosition": {
+          "latitude": 40.3912,
+          "longitude": -74.6543
+        },
+        "dealerStreet": "902 State Rd. 206",
+        "dealerZipCode": "08540"
+      }
+    },
+    {
+      "availableFrom": "Immediately",
+      "buildMyDealLinks": {
+        "dealerDeepLink": "https://www.volkswagenofsmithtown.com/new-St+James-2026-Volkswagen-ID4-Pro+S-1V2WSPE80TC003851#gg_vr_1V2WSPE80TC003851",
+        "onlineSalesUrl": "https://www.volkswagenofsmithtown.com/new-St+James-2026-Volkswagen-ID4-Pro+S-1V2WSPE80TC003851"
+      },
+      "businessModel": "dealer_stock",
+      "campaigns": [],
+      "carid": "USA08389260569",
+      "carline": "30291",
+      "carTypeLabel": "New vehicle",
+      "cartype": {
+        "code": "N",
+        "value": "New vehicle"
+      },
+      "color": {
+        "in": [],
+        "out": {
+          "code": "04",
+          "value": "Opal White"
+        }
+      },
+      "configurationPrice": 56120,
+      "dateoffer": "2026-08-06T17:04:29Z",
+      "dateproduction": "2026-04-09T00:00:00Z",
+      "dealer": {
+        "chain": {
+          "key": ""
+        },
+        "country": "USA",
+        "gvoStatus": "HS",
+        "hid": "08389",
+        "key": "USA08389",
+        "city": {
+          "key": "city",
+          "value": "St. James"
+        },
+        "fax": {
+          "key": "fax",
+          "value": "6315550157"
+        },
+        "name": {
+          "key": "name",
+          "value": "Smithtown Volkswagen"
+        },
+        "phone": {
+          "key": "phone",
+          "value": "6315550107"
+        },
+        "position": {
+          "key": "position",
+          "latitude": {
+            "key": "latitude",
+            "value": "40.8584"
+          },
+          "longitude": {
+            "key": "longitude",
+            "value": "-73.1615"
+          }
+        },
+        "region": {
+          "key": "region",
+          "value": "NY"
+        },
+        "street": {
+          "key": "street",
+          "value": "530 East Jericho Turnpike"
+        },
+        "zip": {
+          "key": "zip",
+          "value": "11780"
+        }
+      },
+      "deliveryInfo": {
+        "code": "10",
+        "value": "NEW in stock"
+      },
+      "drive": {
+        "key": "drive",
+        "value": "All-wheel drive"
+      },
+      "gear": {
+        "key": "gear",
+        "value": "Automatic"
+      },
+      "hypermediadealerperson": [],
+      "hypermediaTechData": {
+        "EngineDataBusiness": {
+          "consumption": {
+            "name": "fuel consumption",
+            "data": [
+              {
+                "key": "electrical",
+                "name": "electricity",
+                "values": [
+                  {
+                    "key": "EPA",
+                    "values": [
+                      {
+                        "key": "ELECTRICAL",
+                        "name": "electrical",
+                        "values": [
+                          {
+                            "key": "URBAN",
+                            "name": "City EPA est",
+                            "items": [
+                              {
+                                "key": "HIGHLIGHTING",
+                                "value": "EXTENDED,RESULT,DETAIL"
+                              }
+                            ],
+                            "value": "108.0",
+                            "rawValue": 108,
+                            "unit": "MPGe"
+                          },
+                          {
+                            "key": "EXTRAURBAN",
+                            "name": "Highway EPA est",
+                            "items": [
+                              {
+                                "key": "HIGHLIGHTING",
+                                "value": "EXTENDED,RESULT,DETAIL"
+                              }
+                            ],
+                            "value": "96.0",
+                            "rawValue": 96,
+                            "unit": "MPGe"
+                          },
+                          {
+                            "key": "COMBINED",
+                            "name": "Combined EPA est",
+                            "items": [
+                              {
+                                "key": "HIGHLIGHTING",
+                                "value": "EXTENDED"
+                              }
+                            ],
+                            "value": "102.0",
+                            "rawValue": 102,
+                            "unit": "MPGe"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "images": [
+        {
+          "key": "front_right_false_",
+          "href": "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Right/9f71133249b4fc08400abdbd6f9aab4b3fe033130718e01d589b1e2e15b3907b.png?width=1920",
+          "type": "render",
+          "contenttype": "image/png",
+          "srcSet": [
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Right/9f71133249b4fc08400abdbd6f9aab4b3fe033130718e01d589b1e2e15b3907b.png?width=160 160w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Right/9f71133249b4fc08400abdbd6f9aab4b3fe033130718e01d589b1e2e15b3907b.png?width=320 320w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Right/9f71133249b4fc08400abdbd6f9aab4b3fe033130718e01d589b1e2e15b3907b.png?width=640 640w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Right/9f71133249b4fc08400abdbd6f9aab4b3fe033130718e01d589b1e2e15b3907b.png?width=960 960w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Right/9f71133249b4fc08400abdbd6f9aab4b3fe033130718e01d589b1e2e15b3907b.png?width=1280 1280w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Right/9f71133249b4fc08400abdbd6f9aab4b3fe033130718e01d589b1e2e15b3907b.png?width=1920 1920w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Right/9f71133249b4fc08400abdbd6f9aab4b3fe033130718e01d589b1e2e15b3907b.png?width=2560 2560w"
+          ]
+        },
+        {
+          "key": "cockpit_dashboard_driver_true_",
+          "href": "https://media.volkswagen.com/Vilma/V/E81/2026/Interior_Cockpit_Dashboard_Driver/f4ee33641f2153a2b832859eaa12327e3b14de981693e99d392169db736256ff.png?width=1920",
+          "type": "render",
+          "contenttype": "image/png",
+          "srcSet": [
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Interior_Cockpit_Dashboard_Driver/f4ee33641f2153a2b832859eaa12327e3b14de981693e99d392169db736256ff.png?width=160 160w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Interior_Cockpit_Dashboard_Driver/f4ee33641f2153a2b832859eaa12327e3b14de981693e99d392169db736256ff.png?width=320 320w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Interior_Cockpit_Dashboard_Driver/f4ee33641f2153a2b832859eaa12327e3b14de981693e99d392169db736256ff.png?width=640 640w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Interior_Cockpit_Dashboard_Driver/f4ee33641f2153a2b832859eaa12327e3b14de981693e99d392169db736256ff.png?width=960 960w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Interior_Cockpit_Dashboard_Driver/f4ee33641f2153a2b832859eaa12327e3b14de981693e99d392169db736256ff.png?width=1280 1280w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Interior_Cockpit_Dashboard_Driver/f4ee33641f2153a2b832859eaa12327e3b14de981693e99d392169db736256ff.png?width=1920 1920w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Interior_Cockpit_Dashboard_Driver/f4ee33641f2153a2b832859eaa12327e3b14de981693e99d392169db736256ff.png?width=2560 2560w"
+          ]
+        },
+        {
+          "key": "back_left_false_",
+          "href": "https://media.volkswagen.com/Vilma/V/E81/2026/Back_Left/cf793c87b47f420b9f71f816ea4408a4b5ffb8819ef2de66c778af101c1b777e.png?width=1920",
+          "type": "render",
+          "contenttype": "image/png",
+          "srcSet": [
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Back_Left/cf793c87b47f420b9f71f816ea4408a4b5ffb8819ef2de66c778af101c1b777e.png?width=160 160w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Back_Left/cf793c87b47f420b9f71f816ea4408a4b5ffb8819ef2de66c778af101c1b777e.png?width=320 320w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Back_Left/cf793c87b47f420b9f71f816ea4408a4b5ffb8819ef2de66c778af101c1b777e.png?width=640 640w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Back_Left/cf793c87b47f420b9f71f816ea4408a4b5ffb8819ef2de66c778af101c1b777e.png?width=960 960w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Back_Left/cf793c87b47f420b9f71f816ea4408a4b5ffb8819ef2de66c778af101c1b777e.png?width=1280 1280w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Back_Left/cf793c87b47f420b9f71f816ea4408a4b5ffb8819ef2de66c778af101c1b777e.png?width=1920 1920w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Back_Left/cf793c87b47f420b9f71f816ea4408a4b5ffb8819ef2de66c778af101c1b777e.png?width=2560 2560w"
+          ]
+        },
+        {
+          "key": "front_center_false_",
+          "href": "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Center/79519e07bec94647160eaaab42dbd1a3f99aa8e1fd5b98078678d70c59871190.png?width=1920",
+          "type": "render",
+          "contenttype": "image/png",
+          "srcSet": [
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Center/79519e07bec94647160eaaab42dbd1a3f99aa8e1fd5b98078678d70c59871190.png?width=160 160w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Center/79519e07bec94647160eaaab42dbd1a3f99aa8e1fd5b98078678d70c59871190.png?width=320 320w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Center/79519e07bec94647160eaaab42dbd1a3f99aa8e1fd5b98078678d70c59871190.png?width=640 640w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Center/79519e07bec94647160eaaab42dbd1a3f99aa8e1fd5b98078678d70c59871190.png?width=960 960w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Center/79519e07bec94647160eaaab42dbd1a3f99aa8e1fd5b98078678d70c59871190.png?width=1280 1280w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Center/79519e07bec94647160eaaab42dbd1a3f99aa8e1fd5b98078678d70c59871190.png?width=1920 1920w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Center/79519e07bec94647160eaaab42dbd1a3f99aa8e1fd5b98078678d70c59871190.png?width=2560 2560w"
+          ]
+        },
+        {
+          "key": "side_left_false_",
+          "href": "https://media.volkswagen.com/Vilma/V/E81/2026/Side_Left/49412195f0c28a41e5c5d340d5e79a478c2e7f27d4a8c8e2827a7d818a88b9c1.png?width=1920",
+          "type": "render",
+          "contenttype": "image/png",
+          "srcSet": [
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Side_Left/49412195f0c28a41e5c5d340d5e79a478c2e7f27d4a8c8e2827a7d818a88b9c1.png?width=160 160w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Side_Left/49412195f0c28a41e5c5d340d5e79a478c2e7f27d4a8c8e2827a7d818a88b9c1.png?width=320 320w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Side_Left/49412195f0c28a41e5c5d340d5e79a478c2e7f27d4a8c8e2827a7d818a88b9c1.png?width=640 640w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Side_Left/49412195f0c28a41e5c5d340d5e79a478c2e7f27d4a8c8e2827a7d818a88b9c1.png?width=960 960w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Side_Left/49412195f0c28a41e5c5d340d5e79a478c2e7f27d4a8c8e2827a7d818a88b9c1.png?width=1280 1280w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Side_Left/49412195f0c28a41e5c5d340d5e79a478c2e7f27d4a8c8e2827a7d818a88b9c1.png?width=1920 1920w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Side_Left/49412195f0c28a41e5c5d340d5e79a478c2e7f27d4a8c8e2827a7d818a88b9c1.png?width=2560 2560w"
+          ]
+        },
+        {
+          "key": "side_right_false_",
+          "href": "https://media.volkswagen.com/Vilma/V/E81/2026/Side_Right/c9a4f464d5f57bec1b11b7ac3c630dfd6543a644556a55420d300cfa52c7e57d.png?width=1920",
+          "type": "render",
+          "contenttype": "image/png",
+          "srcSet": [
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Side_Right/c9a4f464d5f57bec1b11b7ac3c630dfd6543a644556a55420d300cfa52c7e57d.png?width=160 160w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Side_Right/c9a4f464d5f57bec1b11b7ac3c630dfd6543a644556a55420d300cfa52c7e57d.png?width=320 320w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Side_Right/c9a4f464d5f57bec1b11b7ac3c630dfd6543a644556a55420d300cfa52c7e57d.png?width=640 640w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Side_Right/c9a4f464d5f57bec1b11b7ac3c630dfd6543a644556a55420d300cfa52c7e57d.png?width=960 960w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Side_Right/c9a4f464d5f57bec1b11b7ac3c630dfd6543a644556a55420d300cfa52c7e57d.png?width=1280 1280w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Side_Right/c9a4f464d5f57bec1b11b7ac3c630dfd6543a644556a55420d300cfa52c7e57d.png?width=1920 1920w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Side_Right/c9a4f464d5f57bec1b11b7ac3c630dfd6543a644556a55420d300cfa52c7e57d.png?width=2560 2560w"
+          ]
+        },
+        {
+          "key": "side__true_",
+          "href": "https://media.volkswagen.com/Vilma/V/E81/2026/Interior_Side/4121dd7027b239775e88066bc4714f317eefa05d8cce4a094fbb37934e963de6.png?width=1920",
+          "type": "render",
+          "contenttype": "image/png",
+          "srcSet": [
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Interior_Side/4121dd7027b239775e88066bc4714f317eefa05d8cce4a094fbb37934e963de6.png?width=160 160w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Interior_Side/4121dd7027b239775e88066bc4714f317eefa05d8cce4a094fbb37934e963de6.png?width=320 320w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Interior_Side/4121dd7027b239775e88066bc4714f317eefa05d8cce4a094fbb37934e963de6.png?width=640 640w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Interior_Side/4121dd7027b239775e88066bc4714f317eefa05d8cce4a094fbb37934e963de6.png?width=960 960w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Interior_Side/4121dd7027b239775e88066bc4714f317eefa05d8cce4a094fbb37934e963de6.png?width=1280 1280w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Interior_Side/4121dd7027b239775e88066bc4714f317eefa05d8cce4a094fbb37934e963de6.png?width=1920 1920w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Interior_Side/4121dd7027b239775e88066bc4714f317eefa05d8cce4a094fbb37934e963de6.png?width=2560 2560w"
+          ]
+        },
+        {
+          "key": "back_right_false_",
+          "href": "https://media.volkswagen.com/Vilma/V/E81/2026/Back_Right/ae5f7e2bc423452c0d0b4583fec6ece46fea08a5cf6b4b2aad5673fab8616fc6.png?width=1920",
+          "type": "render",
+          "contenttype": "image/png",
+          "srcSet": [
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Back_Right/ae5f7e2bc423452c0d0b4583fec6ece46fea08a5cf6b4b2aad5673fab8616fc6.png?width=160 160w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Back_Right/ae5f7e2bc423452c0d0b4583fec6ece46fea08a5cf6b4b2aad5673fab8616fc6.png?width=320 320w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Back_Right/ae5f7e2bc423452c0d0b4583fec6ece46fea08a5cf6b4b2aad5673fab8616fc6.png?width=640 640w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Back_Right/ae5f7e2bc423452c0d0b4583fec6ece46fea08a5cf6b4b2aad5673fab8616fc6.png?width=960 960w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Back_Right/ae5f7e2bc423452c0d0b4583fec6ece46fea08a5cf6b4b2aad5673fab8616fc6.png?width=1280 1280w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Back_Right/ae5f7e2bc423452c0d0b4583fec6ece46fea08a5cf6b4b2aad5673fab8616fc6.png?width=1920 1920w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Back_Right/ae5f7e2bc423452c0d0b4583fec6ece46fea08a5cf6b4b2aad5673fab8616fc6.png?width=2560 2560w"
+          ]
+        },
+        {
+          "key": "front_left_false_",
+          "href": "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Left/5672b12c6d1858d45743a25748dd9c2272f6fa78a7f13eaf91fa6cabfe96feee.png?width=1920",
+          "type": "render",
+          "contenttype": "image/png",
+          "srcSet": [
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Left/5672b12c6d1858d45743a25748dd9c2272f6fa78a7f13eaf91fa6cabfe96feee.png?width=160 160w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Left/5672b12c6d1858d45743a25748dd9c2272f6fa78a7f13eaf91fa6cabfe96feee.png?width=320 320w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Left/5672b12c6d1858d45743a25748dd9c2272f6fa78a7f13eaf91fa6cabfe96feee.png?width=640 640w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Left/5672b12c6d1858d45743a25748dd9c2272f6fa78a7f13eaf91fa6cabfe96feee.png?width=960 960w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Left/5672b12c6d1858d45743a25748dd9c2272f6fa78a7f13eaf91fa6cabfe96feee.png?width=1280 1280w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Left/5672b12c6d1858d45743a25748dd9c2272f6fa78a7f13eaf91fa6cabfe96feee.png?width=1920 1920w",
+            "https://media.volkswagen.com/Vilma/V/E81/2026/Front_Left/5672b12c6d1858d45743a25748dd9c2272f6fa78a7f13eaf91fa6cabfe96feee.png?width=2560 2560w"
+          ]
+        }
+      ],
+      "initialreg": "without",
+      "isCarCommercial": false,
+      "isCarComparable": false,
+      "isDwa": false,
+      "isLeasing": false,
+      "isTradeport": false,
+      "isVat": false,
+      "key": "VVNBMDgzODkyNjA1Njk=",
+      "knr": {
+        "key": "knr",
+        "value": "260569"
+      },
+      "localCarTitle": {
+        "key": "localCarTitle",
+        "value": "AWD Pro"
+      },
+      "manuf": {
+        "key": "manuf",
+        "value": "Volkswagen"
+      },
+      "mbvManuf": {
+        "key": "mbvManuf",
+        "code": "V",
+        "value": "VW PKW"
+      },
+      "model": {
+        "key": "model",
+        "mbv": {
+          "code": "E813VN"
+        },
+        "value": "Volkswagen ID.4"
+      },
+      "modelKtText": "ID.4",
+      "modelyear": {
+        "key": "modelyear",
+        "value": "2026"
+      },
+      "motor": {
+        "fuel": {
+          "key": "fuel",
+          "code": "E",
+          "value": "Electric"
+        },
+        "powerPs": {
+          "key": "power.ps",
+          "unit": "HP",
+          "value": "335",
+          "raw_value": 335
+        }
+      },
+      "msrpNetAmount": 54645,
+      "parsedPrice": {
+        "expenses": {},
+        "label": " $ 56,120",
+        "suffix": {
+          "label": "Total MSRP"
+        },
+        "symbol": "$",
+        "totalPrice": {},
+        "unit": "USD",
+        "value": 56120,
+        "valueString": "56,120"
+      },
+      "parsedPriceDetailsShort": {
+        "hasAdditionalInfo": false,
+        "items": [
+          {
+            "amount": " $ 54,645",
+            "bold": true,
+            "hideable": false,
+            "label": "MSRP",
+            "separator": false
+          },
+          {
+            "amount": " $ 1,475",
+            "bold": false,
+            "hideable": false,
+            "label": "Destination charge",
+            "separator": true
+          },
+          {
+            "amount": " $ 56,120",
+            "bold": true,
+            "disclaimerLabel": "Price excludes taxes, title, other options, and dealer charges. Dealer sets actual price.",
+            "hideable": false,
+            "label": "Total MSRP",
+            "separator": false
+          }
+        ]
+      },
+      "powerLabel": " (335 HP)",
+      "preuse": {
+        "key": "preuse",
+        "code": "L",
+        "value": "hidden"
+      },
+      "prices": {},
+      "salesgroup": "34812",
+      "salesModelCode": "E814SN",
+      "salesModelYear": {
+        "key": "salesModelYear",
+        "value": "2026"
+      },
+      "shouldFetchReserved": false,
+      "showLeasingPurchasePrice": false,
+      "subtitle": {
+        "key": "subtitle",
+        "value": "AWD Pro"
+      },
+      "title": "Volkswagen ID.4 Pro S",
+      "trimName": "Pro S",
+      "vin": "1V2WSPE80TC003851",
+      "webcalcOption": [],
+      "contactData": {
+        "contactPersonPhone": "6315550107",
+        "dealerAddress": "11780 St. James",
+        "dealerFax": "6315550107",
+        "dealerLabel": "Smithtown Volkswagen",
+        "dealerPhone": "6315550107",
+        "dealerPosition": {
+          "latitude": 40.8584,
+          "longitude": -73.1615
+        },
+        "dealerStreet": "530 East Jericho Turnpike",
+        "dealerZipCode": "11780"
+      }
+    }
+  ],
+  "meta": {
+    "page": 1,
+    "pageItems": 12,
+    "pageMax": 1,
+    "priceMin": {
+      "symbol": "$",
+      "unit": "USD",
+      "value": "50,972"
+    },
+    "resultNumber": 8,
+    "sort": "DISTANCE",
+    "sortDirection": "ASC"
+  }
+}
