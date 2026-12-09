@@ -14,13 +14,7 @@ from evfinder.catalog.models import Catalog
 from evfinder.clock import FixedClock
 from tests.conftest import CASSETTES_DIR, make_test_settings, schema_validator
 from tests.support.cassettes import CassetteTransport
-from tests.support.catalog_overrides import with_model_enabled
 from tests.support.e2e_kia import OUTAGE_ZIP, register_kia_e2e_routes
-
-
-def _with_ev3_enabled(catalog: Catalog) -> Catalog:
-    """EV3 ships model-level disabled ("Coming soon") until its showcase photos land."""
-    return with_model_enabled(catalog, "kia", "ev3")
 
 
 def _kia_transport() -> CassetteTransport:
@@ -35,7 +29,7 @@ async def test_kia_multiyear_multipage_empty_error_and_vin_cassettes_validate_ag
     transport = _kia_transport()
     app = create_app(
         settings=make_test_settings(),
-        catalog=_with_ev3_enabled(catalog),
+        catalog=catalog,
         clock=fixed_clock,
         transport=transport,
         registry=AdapterRegistry([KiaAdapter()]),

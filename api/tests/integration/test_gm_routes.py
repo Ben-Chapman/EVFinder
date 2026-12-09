@@ -89,7 +89,6 @@ CHEVROLET_CASE = GmCase(
     no_call_models=(
         ("brightdrop-400", 503, "MODEL_DISABLED"),
         ("brightdrop-600", 503, "MODEL_DISABLED"),
-        ("bolt", 503, "MODEL_DISABLED"),
         ("bolt-ev", 404, "UNKNOWN_MODEL"),
         ("bolt-euv", 404, "UNKNOWN_MODEL"),
     ),
@@ -135,8 +134,6 @@ CADILLAC_CASE = GmCase(
     detail_vin="1GYKPURK5VZ305779",
     detail_slug="lyriq",
     detail_inventory_slug="lyriq",
-    # OPTIQ-V has no showcase on v2 yet, so the catalog holds it at "Coming soon".
-    no_call_models=(("optiq-v", 503, "MODEL_DISABLED"),),
 )
 
 GM_CASES: tuple[GmCase, ...] = (CHEVROLET_CASE, GMC_CASE, CADILLAC_CASE)
@@ -296,6 +293,31 @@ async def test_disabled_retired_and_unknown_models_make_zero_upstream_calls(case
             assert res.json()["error"]["code"] == code, slug
             assert res.headers["cache-control"] == "no-store"
         assert h.transport.calls == ()
+
+
+#: Models whose showcase photography landed on v2: their CAT-005 gate lifted, so they now search
+#: the recorded 90210 inventory (one search + one facets call) instead of returning 503.
+SHOWCASE_ENABLED_CASES = (
+    pytest.param(CHEVROLET_CASE, "bolt", 20, id="chevrolet-bolt"),
+    pytest.param(CADILLAC_CASE, "optiq-v", 20, id="cadillac-optiq-v"),
+)
+
+
+@pytest.mark.parametrize(("case", "slug", "returned"), SHOWCASE_ENABLED_CASES)
+async def test_showcase_enabled_models_search_recorded_inventory(
+    case: GmCase, slug: str, returned: int, api_schema: dict[str, Any]
+) -> None:
+    validator = schema_validator(api_schema, "InventoryResponse")
+    async with gm_harness(case.bundle) as h:
+        # radius 250 covers every recorded 90210 hit (the furthest is 234 mi out).
+        res = await h.client.get(_inventory_url(case, slug, radius=250))
+        assert res.status_code == 200
+        data = res.json()
+        assert_inventory_wire(data, validator, image_hosts=case.config.image_hosts, geo=GEO)
+        assert data["meta"]["totalReported"] == data["meta"]["returned"] == returned
+        assert len(data["vehicles"]) == returned
+        assert {v["modelSlug"] for v in data["vehicles"]} == {slug}
+        assert h.transport.call_count(make=case.make) == 2  # one search + one facets call
 
 
 @pytest.mark.parametrize("case", GM_CASES, ids=lambda c: c.make)

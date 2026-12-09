@@ -2,8 +2,8 @@
 
 Covers the Wave 1 test matrix for MFR-BMW: inventory + VIN routes, request budget, cache TTL,
 partial failure (UPS-004), upstream error and challenge handling, GraphQL variables-only requests
-(no ZIP/VIN interpolation), CSP image hosts, CAT-005 "Coming soon" models with zero upstream calls,
-and exact upstream dealer coordinates (UPS-011).
+(no ZIP/VIN interpolation), CSP image hosts, the showcase-enabled i3/iX3 now searching real
+inventory, a synthetic-disabled CAT-005 model, and exact upstream dealer coordinates (UPS-011).
 """
 
 from __future__ import annotations
@@ -12,9 +12,13 @@ from datetime import timedelta
 from pathlib import Path
 from typing import Any
 
+from evfinder.app import create_app
+from evfinder.catalog.loader import load_catalog
 from evfinder.clock import FixedClock
 from evfinder.upstream.types import UpstreamRequest
+from tests.conftest import CATALOG_DIR, make_test_settings
 from tests.support.cassettes import CassetteTransport, read_cassette
+from tests.support.catalog_overrides import with_model_disabled
 from tests.support.euro_app import FIXED_NOW, asgi_client, build_app, make_web_dir
 from tests.support.euro_cassettes import (
     BMW_DETAIL_VIN,
@@ -188,9 +192,7 @@ async def test_vin_detail_budget_not_listed_and_invalid_vin() -> None:
         assert transport.call_count(host=BMW_HOST) == calls
 
 
-async def test_csp_lists_registered_image_hosts_and_coming_soon_models_cost_nothing(
-    tmp_path: Path,
-) -> None:
+async def test_csp_lists_registered_image_hosts(tmp_path: Path) -> None:
     transport = _bmw_transport()
     app = build_app(transport=transport, web_dir=make_web_dir(tmp_path))
 
@@ -203,13 +205,41 @@ async def test_csp_lists_registered_image_hosts_and_coming_soon_models_cost_noth
         assert manufacturer_hosts == set(app.state.container.registry.image_hosts())
         assert "https://prod.cosy.bmw.cloud" in manufacturer_hosts
 
-        # i3 and iX3 wait for showcase photography: catalog-disabled, 503 and zero upstream calls.
-        for slug in ("i3", "ix3"):
-            res = await client.get(f"/api/v1/inventory/bmw/{slug}?zip=90210&radius=25")
-            assert res.status_code == 503
-            assert res.json()["error"]["code"] == "MODEL_DISABLED"
-            assert "coming soon" in res.json()["error"]["message"]
-        assert transport.call_count() == 0
+
+async def test_showcase_enabled_models_search_real_inventory() -> None:
+    transport = _bmw_transport()
+    app = build_app(transport=transport)
+
+    async with asgi_client(app) as client:
+        # radius 250 covers the whole recorded 90210 window for both series (the furthest is 131 mi).
+        for slug, expected in (("i3", 12), ("ix3", 27)):
+            transport.reset_counts()
+            res = await client.get(f"/api/v1/inventory/bmw/{slug}?zip=90210&radius=250")
+            assert res.status_code == 200, slug
+            body = res.json()
+            assert body["meta"]["totalReported"] == body["meta"]["returned"] == expected, slug
+            assert len(body["vehicles"]) == expected, slug
+            assert {v["modelSlug"] for v in body["vehicles"]} == {slug}, slug
+            assert _search_pages(transport) == [1], slug
+
+
+async def test_disabled_model_is_503_and_never_reaches_upstream() -> None:
+    transport = _bmw_transport()
+    catalog = with_model_disabled(load_catalog(CATALOG_DIR), "bmw", "i3")
+    app = create_app(
+        settings=make_test_settings(),
+        catalog=catalog,
+        clock=FixedClock(FIXED_NOW),
+        transport=transport,
+    )
+
+    async with asgi_client(app) as client:
+        res = await client.get("/api/v1/inventory/bmw/i3?zip=90210&radius=25")
+
+    assert res.status_code == 503
+    assert res.json()["error"]["code"] == "MODEL_DISABLED"
+    assert res.headers["cache-control"] == "no-store"
+    assert transport.call_count() == 0
 
 
 async def test_dealers_carry_exact_upstream_coordinates() -> None:

@@ -4,7 +4,7 @@ import { assertZeroHorizontalOverflow, installOfflineRoutes } from './helpers.ts
 /**
  * Hyundai Motor Group lane journeys (MFR-HYU remaining models, MFR-KIA, MFR-GEN) on the offline
  * fixture server: per-make search -> Builds / Map / Compare -> Window Sticker -> outbound links,
- * the picker's alphabetical make order, the CAT-005 "Coming soon" model, and a per-make outage.
+ * the picker's alphabetical make order, EV3 search, and a per-make outage.
  */
 
 interface Journey {
@@ -251,7 +251,7 @@ test.describe('Hyundai Motor Group journeys', () => {
 		await expect(source).toContainText(['Genesis', 'Hyundai', 'Kia']);
 	});
 
-	test('a "Coming soon" model is not selectable and its URL shows the notice', async ({ page }) => {
+	test('EV3 is selectable and its inventory can be searched', async ({ page }) => {
 		await installOfflineRoutes(page);
 		const inventoryCalls: string[] = [];
 		page.on('request', (req) => {
@@ -260,19 +260,16 @@ test.describe('Hyundai Motor Group journeys', () => {
 
 		await page.goto('/');
 		await page.locator('[data-model-picker]').click();
-		// The two-pane picker lists one make at a time (Genesis first); the phone sheet lists every make.
+		// The two-pane picker lists one make at a time; the phone sheet lists every make.
 		const kiaMake = page.locator('[aria-label="Makes"] button', { hasText: 'Kia' });
 		if ((await kiaMake.count()) > 0) await kiaMake.click();
 		await expect(page.getByRole('searchbox', { name: 'Search the EV catalog' })).toBeVisible();
-		await expect(page.getByRole('button', { name: /^Kia EV3/ })).toHaveCount(0);
+		await expect(page.getByRole('button', { name: /^Kia EV3/ })).toBeVisible();
 		await expect(page.getByRole('button', { name: /^Kia EV6/ })).toBeVisible();
 
 		await page.goto('/inventory/kia/ev3?zip=90210&radius=100');
-		await expect(page.getByText('Coming soon').first()).toBeVisible();
-		// CAT-005: a disabled model never reaches upstream.
-		expect(
-			inventoryCalls.filter((url) => url.includes('/api/v1/inventory/kia/ev3')).length
-		).toBe(0);
+		await expect((await resultRows(page)).first()).toBeVisible();
+		expect(inventoryCalls.some((url) => url.includes('/api/v1/inventory/kia/ev3'))).toBe(true);
 	});
 
 	for (const journey of JOURNEYS) {

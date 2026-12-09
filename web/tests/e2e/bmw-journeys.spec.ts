@@ -11,8 +11,8 @@ import {
 
 /**
  * BMW E2E journeys (MFR-BMW) on the offline fixture server: landing picker → search → Builds / Map /
- * Compare → Window Sticker → outbound dealer link, the CAT-005 "Coming soon" card for the models
- * still waiting on photography, the empty state, and NFR-005 phone-width overflow (TST-005, TST-006).
+ * Compare → Window Sticker → outbound dealer link, searches for the newly enabled models,
+ * the empty state, and NFR-005 phone-width overflow (TST-005, TST-006).
  */
 
 const BMW_IMAGE_HOST = 'prod.cosy.bmw.cloud';
@@ -125,28 +125,14 @@ test.describe('BMW core E2E journeys', () => {
 		}
 	});
 
-	test('catalog-disabled "Coming soon" models show the CAT-005 card with zero upstream search', async ({
-		page
-	}) => {
+	test('newly enabled i3 and iX3 reach inventory search', async ({ page }) => {
 		await installOfflineRoutes(page);
-
-		const inventoryRequests: string[] = [];
-		page.on('request', (req) => {
-			if (req.url().includes('/api/v1/inventory/')) inventoryRequests.push(req.url());
-		});
-
-		for (const [slug, name] of [
-			['i3', 'i3'],
-			['ix3', 'iX3']
-		] as const) {
+		for (const slug of ['i3', 'ix3']) {
+			const response = page.waitForResponse((res) => res.url().includes(`/api/v1/inventory/bmw/${slug}`));
 			await page.goto(`/inventory/bmw/${slug}?zip=90210&radius=25`);
-			const card = page.getByRole('status').filter({ hasText: 'Coming soon' });
-			await expect(card).toBeVisible();
-			await expect(card).toContainText(`${name} inventory is coming soon.`);
-			await expect(page.getByRole('table')).toHaveCount(0);
+			expect((await response).status()).toBe(200);
+			await expect((await resultRows(page)).first().or(page.getByRole('heading', { name: /No Inventory Available/i }))).toBeVisible();
 		}
-		// CAT-005: a catalog-disabled model costs zero inventory fetches.
-		expect(inventoryRequests).toEqual([]);
 	});
 
 	test('no-inventory ZIP shows the empty state and widens the radius action', async ({ page }) => {

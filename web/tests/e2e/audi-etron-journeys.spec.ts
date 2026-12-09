@@ -11,16 +11,15 @@ import {
 
 /**
  * Audi e-tron E2E journeys (MFR-AUD) on the offline fixture server: landing picker → search →
- * Builds / Map / Compare → Window Sticker → outbound dealer link, the CAT-005 "Coming soon" card
- * for catalog-disabled models, and NFR-005 zero horizontal overflow at phone widths with long Audi
- * model names (TST-005, TST-006).
+ * Builds / Map / Compare → Window Sticker → outbound dealer link, Sportback searches, and
+ * NFR-005 zero horizontal overflow at phone widths with long Audi model names (TST-005, TST-006).
  */
 
 const AUDI_IMAGE_HOST = 'mediaservice.audi.com';
 const ALLOWED_EXTERNAL_HOSTS = ['plausible.io', 'cartocdn.com', AUDI_IMAGE_HOST];
 const PHONE_WIDTHS = [320, 360, 390, 430] as const;
-// Longest Audi display names; these models wait for showcase photography and stay "Coming soon".
-const LONG_NAME_COMING_SOON = [
+// Longest Audi display names, including the newly enabled Sportbacks.
+const LONG_NAME_MODELS = [
 	{ slug: 'sq6-sportback-etron', name: 'SQ6 Sportback e-tron' },
 	{ slug: 'q6-sportback-etron', name: 'Q6 Sportback e-tron' }
 ] as const;
@@ -142,25 +141,12 @@ test.describe('Audi e-tron core E2E journeys', () => {
 		}
 	});
 
-	test('catalog-disabled "Coming soon" model shows the CAT-005 card with zero upstream search', async ({
-		page
-	}) => {
+	test('Sportback model reaches inventory search', async ({ page }) => {
 		await installOfflineRoutes(page);
-
-		const inventoryRequests: string[] = [];
-		page.on('request', (req) => {
-			if (req.url().includes('/api/v1/inventory/')) inventoryRequests.push(req.url());
-		});
-
-		const { slug, name } = LONG_NAME_COMING_SOON[0];
-		await page.goto(`/inventory/audi/${slug}?zip=90210&radius=25`);
-		const card = page.getByRole('status').filter({ hasText: 'Coming soon' });
-		await expect(card).toBeVisible();
-		await expect(card.getByRole('heading', { name: 'Coming soon' })).toBeVisible();
-		await expect(card).toContainText(`${name}® inventory is coming soon.`);
-		await expect(page.getByRole('table')).toHaveCount(0);
-		// CAT-005: a catalog-disabled model costs zero inventory fetches.
-		expect(inventoryRequests).toEqual([]);
+		const response = page.waitForResponse((res) => res.url().includes('/api/v1/inventory/audi/sq6-sportback-etron'));
+		await page.goto('/inventory/audi/sq6-sportback-etron?zip=90210&radius=25');
+		expect((await response).status()).toBe(200);
+		await expect(page.getByRole('heading', { name: /No Inventory Available/i })).toBeVisible();
 	});
 
 	test('no-inventory ZIP shows the empty state and widens the radius action', async ({ page }) => {
@@ -196,10 +182,10 @@ test.describe('Audi e-tron core E2E journeys', () => {
 				await assertZeroHorizontalOverflow(page, `${context}: ${slug} compare`);
 			}
 
-			for (const { slug, name } of LONG_NAME_COMING_SOON) {
+			for (const { slug } of LONG_NAME_MODELS) {
 				await page.goto(`/inventory/audi/${slug}?zip=90210&radius=25`);
-				await expect(page.getByText(`${name}® inventory is coming soon.`)).toBeVisible();
-				await assertZeroHorizontalOverflow(page, `${context}: ${slug} notice`);
+				await expect(page.getByRole('heading', { name: /No Inventory Available/i })).toBeVisible();
+				await assertZeroHorizontalOverflow(page, `${context}: ${slug} results`);
 			}
 
 			await page.goto('/inventory/audi/q6-etron?zip=90210&radius=25&view=table');

@@ -31,7 +31,7 @@ pytestmark = pytest.mark.parametrize("bundle", GM_BUNDLES, ids=lambda b: b.make)
 
 
 def _with_every_model_enabled(catalog: Catalog, make_slug: str) -> Catalog:
-    """Replay catalog: models held at "Coming soon" (no showcase yet) still prove their cassette."""
+    """Replay all recorded model partitions independently of catalog availability."""
     make = catalog.make(make_slug)
     assert make is not None
     models = tuple(replace(m, enabled=True, notice=None) for m in make.models)

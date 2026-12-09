@@ -1,8 +1,9 @@
 """Audi ASGI integration tests: default-registry wiring over the offline cassette transport.
 
 Covers the Wave 1 test matrix for MFR-AUD: inventory + VIN routes, request budget, cache TTL,
-partial failure (UPS-004), challenge HTML handling, CSP image hosts, CAT-005 "Coming soon" models with
-zero upstream calls, the search deadline (UPS-003), and dealer geo precision (UPS-011).
+partial failure (UPS-004), challenge HTML handling, CSP image hosts, the showcase-enabled Sportback
+models now reaching upstream, a synthetic-disabled CAT-005 model, the search deadline (UPS-003), and
+dealer geo precision (UPS-011).
 """
 
 from __future__ import annotations
@@ -12,9 +13,13 @@ from datetime import timedelta
 from pathlib import Path
 from typing import Any
 
+from evfinder.app import create_app
+from evfinder.catalog.loader import load_catalog
 from evfinder.clock import FixedClock
 from evfinder.upstream.types import UpstreamRequest, UpstreamResponse
+from tests.conftest import CATALOG_DIR, make_test_settings
 from tests.support.cassettes import CassetteTransport
+from tests.support.catalog_overrides import with_model_disabled
 from tests.support.euro_app import FIXED_NOW, asgi_client, build_app, make_web_dir
 from tests.support.euro_cassettes import AUDI_DETAIL_VIN, AUDI_HOST, register_audi_routes
 
@@ -132,9 +137,7 @@ async def test_vin_detail_budget_not_listed_and_invalid_vin() -> None:
         assert transport.call_count(host=AUDI_HOST) == calls
 
 
-async def test_csp_lists_registered_image_hosts_and_coming_soon_models_cost_nothing(
-    tmp_path: Path,
-) -> None:
+async def test_csp_lists_registered_image_hosts(tmp_path: Path) -> None:
     transport = _audi_transport()
     app = build_app(transport=transport, web_dir=make_web_dir(tmp_path))
 
@@ -147,12 +150,41 @@ async def test_csp_lists_registered_image_hosts_and_coming_soon_models_cost_noth
         assert manufacturer_hosts == set(app.state.container.registry.image_hosts())
         assert "https://mediaservice.audi.com" in manufacturer_hosts
 
-        # Models whose photography has not landed are catalog-disabled: 503 and zero upstream calls.
+
+async def test_showcase_enabled_sportback_model_searches_upstream() -> None:
+    transport = _audi_transport()
+    app = build_app(transport=transport)
+
+    async with asgi_client(app) as client:
         res = await client.get("/api/v1/inventory/audi/sq6-sportback-etron?zip=90210&radius=25")
-        assert res.status_code == 503
-        assert res.json()["error"]["code"] == "MODEL_DISABLED"
-        assert "coming soon" in res.json()["error"]["message"]
-        assert transport.call_count() == 0
+
+    assert res.status_code == 200
+    body = res.json()
+    # No Sportback stock was recorded, so the enabled model makes a real, complete, empty search.
+    assert body["vehicles"] == [] and body["meta"]["complete"] is True
+    [request] = transport.requests_for(host=AUDI_HOST)
+    variables = (request.json_body or {})["variables"]
+    criteria = {c["id"]: c["items"] for c in variables["searchParameter"]["criteria"]}
+    assert criteria["carline"] == ["sq6sbetron"]
+
+
+async def test_disabled_model_is_503_and_never_reaches_upstream() -> None:
+    transport = _audi_transport()
+    catalog = with_model_disabled(load_catalog(CATALOG_DIR), "audi", "sq6-sportback-etron")
+    app = create_app(
+        settings=make_test_settings(),
+        catalog=catalog,
+        clock=FixedClock(FIXED_NOW),
+        transport=transport,
+    )
+
+    async with asgi_client(app) as client:
+        res = await client.get("/api/v1/inventory/audi/sq6-sportback-etron?zip=90210&radius=25")
+
+    assert res.status_code == 503
+    assert res.json()["error"]["code"] == "MODEL_DISABLED"
+    assert res.headers["cache-control"] == "no-store"
+    assert transport.call_count() == 0
 
 
 class _HangingAudi(CassetteTransport):

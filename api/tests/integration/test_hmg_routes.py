@@ -3,7 +3,8 @@
 Full ASGI round trips over the offline fixture transport (the routes the Playwright fixture
 server replays), covering the plan's integration matrix for each lane make: inventory + VIN
 routes, request budgets, partial failure, per-make cache TTL, declared header exceptions, CSP
-image hosts, CAT-005 "Coming soon" models and CAT-006 retired slugs.
+image hosts, the showcase-enabled EV3 now searching real inventory, a synthetic-disabled CAT-005
+model and CAT-006 retired slugs.
 """
 
 from __future__ import annotations
@@ -29,7 +30,7 @@ from evfinder.clock import FixedClock
 from evfinder.settings import Settings
 from tests.conftest import REPO_ROOT, make_test_settings, schema_validator
 from tests.e2e_fixture_server import FIXED_NOW, build_fixture_transport
-from tests.support.catalog_overrides import with_model_enabled
+from tests.support.catalog_overrides import with_model_disabled
 
 RECORDER_PATH = REPO_ROOT / "scripts" / "record_cassette.py"
 _HYUNDAI_SEARCH_HOST = "papp-bsi-api.hyundaiusa.com"
@@ -170,8 +171,7 @@ def _hmg_app(catalog: Catalog) -> tuple[Any, Any]:
     clock = FixedClock(FIXED_NOW)
     app = create_app(
         settings=_settings(),
-        # EV3 ships model-level disabled ("Coming soon"); its adapter path is still exercised.
-        catalog=with_model_enabled(catalog, "kia", "ev3"),
+        catalog=catalog,
         clock=clock,
         transport=transport,
         registry=build_default_registry(_settings(), clock=clock),
@@ -630,31 +630,39 @@ async def test_unknown_vin_is_unresolvable_without_upstream_calls(
     assert len(transport.calls) == 0
 
 
-async def test_coming_soon_model_is_disabled_and_retired_slug_is_unknown(
+async def test_retired_slug_is_unknown_and_ev3_searches_recorded_inventory(
     catalog: Catalog,
 ) -> None:
-    transport = build_fixture_transport()
-    app = create_app(settings=_settings(), transport=transport)
+    app, transport = _hmg_app(catalog)
     async with _client(app) as client:
-        res = await _search(client, "kia", "ev3", "90210", 100)
-        assert res.status_code == 503
-        body = res.json()
-        assert body["error"]["code"] == "MODEL_DISABLED"
-        assert body["error"]["message"] == "The Kia EV3 will be available to search soon."
-        assert res.headers["cache-control"] == "no-store"
-
-        # CAT-006: a retired slug is unknown, with zero upstream calls for both paths.
-        assert len(transport.calls) == 0
+        # CAT-006: a retired slug is unknown, with zero upstream calls.
         res = await _search(client, "genesis", "electrified-g80", "90210", 100)
         assert res.status_code == 404
         assert res.json()["error"]["code"] == "UNKNOWN_MODEL"
         assert len(transport.calls) == 0
 
-    enabled_app = _hmg_app(catalog)[0]
-    async with _client(enabled_app) as client:
+        # EV3's showcase photography landed on v2: it now searches real recorded inventory.
         res = await _search(client, "kia", "ev3", "90210", 100)
         assert res.status_code == 200
         assert res.json()["meta"]["years"] == [2027]
+        assert res.json()["meta"]["returned"] == 8
+        assert len(transport.requests_for(make="kia")) == 1
+
+
+async def test_disabled_model_is_503_and_never_reaches_upstream(catalog: Catalog) -> None:
+    transport = build_fixture_transport()
+    app = create_app(
+        settings=_settings(),
+        catalog=with_model_disabled(catalog, "kia", "ev3"),
+        transport=transport,
+    )
+    async with _client(app) as client:
+        res = await _search(client, "kia", "ev3", "90210", 100)
+
+    assert res.status_code == 503
+    assert res.json()["error"]["code"] == "MODEL_DISABLED"
+    assert res.headers["cache-control"] == "no-store"
+    assert len(transport.calls) == 0
 
 
 async def test_csp_img_src_lists_exactly_the_registered_image_hosts(

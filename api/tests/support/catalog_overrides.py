@@ -22,3 +22,23 @@ def with_model_enabled(catalog: Catalog, make_slug: str, model_slug: str) -> Cat
         for make in catalog.makes
     )
     return replace(catalog, makes=makes)
+
+
+def with_model_disabled(catalog: Catalog, make_slug: str, model_slug: str) -> Catalog:
+    """Return ``catalog`` with one model forced disabled (the CAT-005 gated path).
+
+    Keeps the disabled-model contract covered for makes whose whole catalog is now searchable.
+    """
+    makes = tuple(
+        replace(
+            make,
+            models=tuple(
+                replace(model, enabled=False) if model.slug == model_slug else model
+                for model in make.models
+            ),
+        )
+        if make.slug == make_slug
+        else make
+        for make in catalog.makes
+    )
+    return replace(catalog, makes=makes)

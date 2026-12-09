@@ -24,6 +24,7 @@ from evfinder.upstream.types import UpstreamRequest, UpstreamResponse
 from tests.conftest import make_test_settings, schema_validator
 from tests.integration.test_pages import _make_web_dir
 from tests.support.cassettes import CassetteTransport, read_cassette
+from tests.support.catalog_overrides import with_model_disabled
 from tests.support.ford_fixture import (
     FORD_HOST,
     enable_ford_catalog,
@@ -157,17 +158,36 @@ async def test_disabled_ford_never_reaches_upstream_at_startup_or_on_requests(
     assert transport.call_count(host=FORD_HOST) == 0
 
 
-async def test_etransit_ships_coming_soon_with_zero_upstream_calls(
-    catalog: Catalog, fixed_clock: FixedClock
+async def test_etransit_searches_recorded_inventory_with_one_vehicles_call(
+    catalog: Catalog, fixed_clock: FixedClock, api_schema: dict[str, Any]
 ) -> None:
     transport = _ford_transport()
     app = _app(catalog, fixed_clock, transport)
+    inventory = schema_validator(api_schema, "InventoryResponse")
+
+    async with _client(app) as client:
+        response = await client.get(ETRANSIT_90210)
+
+    assert response.status_code == 200
+    body = response.json()
+    inventory.validate(body)
+    assert body["meta"]["returned"] == len(body["vehicles"]) == 46
+    assert {v["modelSlug"] for v in body["vehicles"]} == {"e-transit"}
+    assert _ford_paths(transport) == ["/vehicles"]
+
+
+async def test_disabled_model_is_503_and_never_reaches_upstream(
+    catalog: Catalog, fixed_clock: FixedClock
+) -> None:
+    transport = _ford_transport()
+    app = _app(with_model_disabled(catalog, "ford", "e-transit"), fixed_clock, transport)
 
     async with _client(app) as client:
         response = await client.get(ETRANSIT_90210)
 
     assert response.status_code == 503
     assert response.json()["error"]["code"] == "MODEL_DISABLED"
+    assert response.headers["cache-control"] == "no-store"
     assert transport.call_count(host=FORD_HOST) == 0
 
 

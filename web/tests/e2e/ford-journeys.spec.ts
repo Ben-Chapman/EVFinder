@@ -66,13 +66,13 @@ test.describe('Ford Mustang Mach-E journey', () => {
 			if (/^https?:\/\/(?!127\.0\.0\.1|localhost)/i.test(url)) externalUrls.push(url);
 		});
 
-		// Landing: the picker offers Ford alphabetically; E-Transit has no showcase yet, so it is not selectable.
+		// Landing: both Ford nameplates are selectable.
 		await page.goto('/');
 		await page.locator('[data-model-picker]').first().click();
 		const catalogSearch = page.getByRole('searchbox', { name: 'Search the EV catalog' });
 		await expect(catalogSearch).toBeVisible();
 		await catalogSearch.fill('E-Transit');
-		await expect(page.getByText('No EVs match “E-Transit”.')).toBeVisible();
+		await expect(page.locator('li > button[aria-pressed]', { hasText: 'Ford E-Transit' })).toBeVisible();
 		await catalogSearch.fill('Ford');
 		// The catalog row carries aria-pressed; the selected-chip "Remove ..." button shares the same name.
 		const macheRow = page.locator('li > button[aria-pressed]', { hasText: 'Ford Mustang Mach-E' });

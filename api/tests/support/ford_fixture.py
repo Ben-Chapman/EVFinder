@@ -147,7 +147,10 @@ def register_ford_e2e_routes(transport: CassetteTransport) -> None:
 
 
 def enable_ford_catalog(catalog: Catalog) -> Catalog:
-    """Return ``catalog`` with every non-retired Ford model enabled (E-Transit ships "Coming soon")."""
+    """Return ``catalog`` with the Ford make and every non-retired model enabled.
+
+    The retired F-150 Lightning is left untouched so its CAT-006 unknown-slug path stays covered.
+    """
     makes = tuple(
         replace(
             make,

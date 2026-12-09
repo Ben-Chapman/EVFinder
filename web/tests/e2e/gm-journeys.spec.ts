@@ -8,7 +8,7 @@ interface GmMake {
 	modelSlug: string;
 	/** Hotlinked configurator render host for the brand ([UPS-010], image_policy hotlink_only). */
 	imageHost: string;
-	/** Catalog text of a model held at "Coming soon" (no showcase yet); it must not be offered. */
+	/** Catalog text of a disabled model that must not be offered. */
 	held?: string;
 }
 
