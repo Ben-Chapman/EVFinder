@@ -15,11 +15,6 @@ models:
     showcase:
       - {file: "2027-kia-ev3-1", focus: "49% 62%"}
       - {file: "2027-kia-ev3-2", focus: "56% 62%"}
-    availability:
-      enabled: false
-      notice:
-        title: Coming soon
-        body: "The Kia EV3 will be available to search soon."
     upstream:
       series: "9AE"
     capabilities: {hasDetail: true, hasWindowSticker: false, hasDealerVdp: false, needsGeo: false}

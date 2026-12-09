@@ -17,11 +17,6 @@ models:
       - {file: "2027-bmw-i3-1", focus: "44% 60%"}
     upstream:
       code: "i3"
-    availability:
-      enabled: false
-      notice:
-        title: Coming soon
-        body: "i3 inventory is coming soon."
     capabilities: {hasDetail: true, hasWindowSticker: false, hasDealerVdp: true, needsGeo: false}
   - slug: "i4"
     displayName: "i4"
@@ -83,9 +78,4 @@ models:
       - {file: "2027-bmw-ix3-2", focus: "44% 64%"}
     upstream:
       code: "iX3"
-    availability:
-      enabled: false
-      notice:
-        title: Coming soon
-        body: "iX3 inventory is coming soon."
     capabilities: {hasDetail: true, hasWindowSticker: false, hasDealerVdp: true, needsGeo: false}

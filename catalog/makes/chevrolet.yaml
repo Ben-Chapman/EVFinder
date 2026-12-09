@@ -25,11 +25,6 @@ models:
     supportedYears: [2027]
     showcase:
       - {file: "2027-chevrolet-bolt-1", focus: "58% 74%"}
-    availability:
-      enabled: false
-      notice:
-        title: Coming soon
-        body: "Chevrolet Bolt inventory search is being finalized and will be available shortly."
     upstream:
       model: "bolt"
     capabilities: {hasDetail: true, hasWindowSticker: false, hasDealerVdp: false, needsGeo: false}

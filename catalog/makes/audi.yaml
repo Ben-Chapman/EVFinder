@@ -16,11 +16,6 @@ models:
       - {file: "2025-audi-a6-sportback-etron-1", focus: "48% 64%"}
     upstream:
       code: "a6etron"
-    availability:
-      enabled: false
-      notice:
-        title: Coming soon
-        body: "A6 Sportback e-tron® inventory is coming soon."
     capabilities: {hasDetail: true, hasWindowSticker: false, hasDealerVdp: true, needsGeo: true}
   - slug: "s6-sportback-etron"
     displayName: "S6 Sportback e-tron®"
@@ -32,11 +27,6 @@ models:
       - {file: "2025-audi-s6-sportback-etron-1", focus: "46% 74%"}
     upstream:
       code: "s6etron"
-    availability:
-      enabled: false
-      notice:
-        title: Coming soon
-        body: "S6 Sportback e-tron® inventory is coming soon."
     capabilities: {hasDetail: true, hasWindowSticker: false, hasDealerVdp: true, needsGeo: true}
   - slug: "etron-gt"
     displayName: "S e-tron® GT"
@@ -96,11 +86,6 @@ models:
     upstream:
       code: "q6etron"
       carline: "q6sbetron"
-    availability:
-      enabled: false
-      notice:
-        title: Coming soon
-        body: "Q6 Sportback e-tron® inventory is coming soon."
     capabilities: {hasDetail: true, hasWindowSticker: false, hasDealerVdp: true, needsGeo: true}
   - slug: "sq6-etron"
     displayName: "SQ6 e-tron®"
@@ -125,11 +110,6 @@ models:
     upstream:
       code: "sq6etron"
       carline: "sq6sbetron"
-    availability:
-      enabled: false
-      notice:
-        title: Coming soon
-        body: "SQ6 Sportback e-tron® inventory is coming soon."
     capabilities: {hasDetail: true, hasWindowSticker: false, hasDealerVdp: true, needsGeo: true}
   - slug: "q8-etron"
     displayName: "Q8 e-tron®"

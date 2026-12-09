@@ -28,11 +28,6 @@ models:
     aliases: ["etransit", "e transit", "transit"]
     showcase:
       - {file: "2025-ford-e-transit-1", focus: "54% 72%"}
-    availability:
-      enabled: false
-      notice:
-        title: Coming soon
-        body: "Ford E-Transit inventory is coming soon."
     upstream:
       code: "e-transit"
     capabilities: {hasDetail: true, hasWindowSticker: true, hasDealerVdp: true, needsGeo: false}
