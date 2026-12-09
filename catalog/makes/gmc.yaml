@@ -4,10 +4,7 @@ name: "GMC"
 brandColor: "#cc0000"
 adapter: gmc
 availability:
-  enabled: false
-  notice:
-    title: Inventory not available
-    body: "GMC inventory is not available at this time."
+  enabled: true
 models:
   - slug: "hummer-ev-pickup"
     displayName: "HUMMER EV Pickup"

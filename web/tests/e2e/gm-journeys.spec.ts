@@ -20,6 +20,13 @@ const GM_MAKES: GmMake[] = [
 		modelSlug: 'equinox-ev',
 		imageHost: 'cgi.chevrolet.com',
 		held: 'Brightdrop'
+	},
+	{
+		make: 'GMC',
+		slug: 'gmc',
+		model: 'Sierra EV',
+		modelSlug: 'sierra-ev',
+		imageHost: 'cgi.gmc.com'
 	}
 ];
 

@@ -13,7 +13,7 @@ from typing import Any, cast
 
 from evfinder.adapters.base import Adapter, AdapterRegistry
 from evfinder.adapters.genesis import GenesisAdapter
-from evfinder.adapters.gm_aec import ChevroletAdapter
+from evfinder.adapters.gm_aec import ChevroletAdapter, GmcAdapter
 from evfinder.adapters.hyundai import HyundaiAdapter
 from evfinder.adapters.kia import KiaAdapter
 from evfinder.clock import Clock
@@ -25,6 +25,7 @@ AdapterFactory = type[Adapter] | Callable[[Settings], Adapter]
 REGISTERED_ADAPTERS: tuple[AdapterFactory, ...] = (
     ChevroletAdapter,
     GenesisAdapter,
+    GmcAdapter,
     HyundaiAdapter,
     KiaAdapter,
 )

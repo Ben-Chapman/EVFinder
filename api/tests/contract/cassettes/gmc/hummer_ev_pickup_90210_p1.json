@@ -1,0 +1,1412 @@
+{
+  "data": {
+    "count": 57,
+    "hits": [
+      {
+        "baseExteriorColor": "White",
+        "bodyStyle": "Crew Cab",
+        "boxType": "Short Box",
+        "dealer": {
+          "bac": "327134",
+          "distance": {
+            "unit": "MILES",
+            "value": 6
+          },
+          "name": "SANTA MONICA GMC",
+          "postalCode": "904041906"
+        },
+        "driveType": "4WD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GT4EBDD5TU601848",
+        "images": [
+          {
+            "url": "https://cgi.gmc.com/mmgprod-us/dynres/prove/image.gen?i=2026%2FTT35743%2FTT35743__1SC%2FGAZ_0ST_1NF_1SC_1SZ_2NF_2ST_3ST_41T_4BK_4ST_5A7_5C6_5FC_5GD_5ST_6X1_7X1_8X2_9L3_9X2_A2X_A45_A50_A7K_AGJ_AHV_AJ7_AKO_AL0_ARU_AT8_ATH_AU3_AVI_AVK_AVU_AXK_BG9_BKA_BKD_BS1_BTT_BTV_C49_C77_CE1_CF7_CGN_CJ4_CKU_CPL_CTB_CTT_DEA_DEH_DNS_DRZ_E01_E63_EBI_EF7_EN0_EN5_EPH_ETI_F45_F47_FE9_FJP_FX3_GQI_HBZ_HS1_IKP_IVE_J26_J77_JAD_JCF_JL1_JSZ_K12_K2O_K4C_KA1_KA6_KC9_KI3_KI4_KQV_KRV_KSG_KTI_KWP_LHD_LPA_MAH_MF1_N38_NAM_NCG_NF6_NP5_NYS_P80_PHY_PSC_PZ8_QK2_QMH_QT5_R9M_R9N_RSR_S80_SLM_SNR_SP9_T4L_T8Z_TDM_TQ5_TRJ_U05_U2K_U5G_U91_UBD_UBI_UE1_UEN_UET_UEU_UF2_UFB_UG1_UGN_UH5_UIT_UJN_UK3_UKK_UKL_UKT_UKW_UKZ_ULM_UMN_UOW_UQS_URC_URF_UTJ_UV2_UVN_UVX_UVZ_V8D_VBY_VK3_VRD_VRF_VRG_VRH_VRK_VRL_VRM_VRN_VRR_VSX_VV4_WLD_WMI_WNO_XFD_XL8_XRJ_Z82_Z88gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "GMC",
+        "mileage": 90.0,
+        "model": "HUMMER EV Pickup",
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "94095.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "95031.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "99095.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "95153.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "rearWheel": "Single",
+        "silhouetteImage": {
+          "url": "https://www.gmc.com/shopping/public-assets/aec-web/gmc/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "TU601848",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "474201",
+          "code": "TT35743_1SC",
+          "name": "2X"
+        },
+        "vehicleType": "Truck",
+        "wishlisted": false,
+        "year": "2026"
+      },
+      {
+        "baseExteriorColor": "Orange",
+        "bodyStyle": "Crew Cab",
+        "boxType": "Short Box",
+        "dealer": {
+          "bac": "327134",
+          "distance": {
+            "unit": "MILES",
+            "value": 6
+          },
+          "name": "SANTA MONICA GMC",
+          "postalCode": "904041906"
+        },
+        "driveType": "4WD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GT4EBDDXTU603630",
+        "images": [
+          {
+            "url": "https://cgi.gmc.com/mmgprod-us/dynres/prove/image.gen?i=2026%2FTT35743%2FTT35743__1SC%2FGAG_0ST_1NF_1SC_1SZ_2NF_2ST_3ST_41T_4BK_4ST_5A7_5C6_5FC_5GD_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A45_A50_A7K_AGJ_AHV_AJ7_AKO_AL0_ARU_AT8_ATH_AU3_AVI_AVK_AVU_AXK_BG9_BKA_BKD_BS1_BTT_BTV_C49_C77_CE1_CF7_CGN_CJ4_CKU_CPL_CTB_CTT_DEA_DEH_DNS_DRZ_E01_E63_EBI_EF7_EN0_EN5_EPH_ETI_F45_F47_FJP_FX3_GQI_HBZ_HS1_IKP_IVE_J26_J77_JAD_JCF_JL1_JSZ_K12_K2O_K4C_KA1_KA6_KC9_KI3_KI4_KQV_KRV_KSG_KTI_KWP_LHD_LPA_MAH_MF1_N38_NAM_NCG_NF6_NP5_NYS_P80_PHY_PSC_PZ8_QK2_QMH_QT5_R9M_R9N_RSR_S80_SLM_SNR_SP9_T4L_T8Z_TDM_TQ5_TRJ_U05_U2K_U5G_U91_UBD_UBI_UE1_UEN_UET_UEU_UF2_UFB_UG1_UGN_UH5_UIT_UJN_UK3_UKK_UKL_UKT_UKW_UKZ_ULM_UMN_UOW_UQS_URC_URF_UTJ_UV2_UVN_UVX_UVZ_V8D_VBY_VK3_VRD_VRF_VRG_VRH_VRK_VRL_VRM_VRN_VRR_VSX_VV4_WLD_WMI_WNO_XFD_XL8_XRJ_YF5_Z82_Z88gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "GMC",
+        "mileage": 21.0,
+        "model": "HUMMER EV Pickup",
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "94720.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "95656.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "99720.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "95778.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "rearWheel": "Single",
+        "silhouetteImage": {
+          "url": "https://www.gmc.com/shopping/public-assets/aec-web/gmc/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "TU603630",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "474201",
+          "code": "TT35743_1SC",
+          "name": "2X"
+        },
+        "vehicleType": "Truck",
+        "wishlisted": false,
+        "year": "2026"
+      },
+      {
+        "baseExteriorColor": "Gray",
+        "bodyStyle": "Crew Cab",
+        "boxType": "Short Box",
+        "dealer": {
+          "bac": "327134",
+          "distance": {
+            "unit": "MILES",
+            "value": 6
+          },
+          "name": "SANTA MONICA GMC",
+          "postalCode": "904041906"
+        },
+        "driveType": "4WD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GT4EADD5TU605537",
+        "images": [
+          {
+            "url": "https://cgi.gmc.com/mmgprod-us/dynres/prove/image.gen?i=2026%2FTT35743%2FTT35743__1SC%2FGNO_0ST_1NF_1SZ_2NF_2ST_3ST_3VL_41T_4CL_4ST_5A7_5C6_5FC_5GD_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A45_A50_A7K_AGJ_AHV_AJ7_AKO_AL0_ARU_AT8_ATH_AU3_AVI_AVK_AVU_AXK_BG9_BKA_BKD_BS1_BTT_BTV_C49_C77_CE1_CF7_CGN_CJ4_CKU_CPL_CTB_CTT_DEA_DEH_DNS_DRZ_E01_E63_EBI_EF7_EN0_EN5_EPH_ETI_F45_F47_FJP_FX3_GQH_HR5_HS1_IKP_IVE_J26_J77_JAD_JCF_JL1_JSZ_K12_K2O_K4C_KA1_KA6_KC9_KI3_KI4_KQV_KRV_KSG_KTI_KWP_LHD_LPA_MAH_MF1_N38_NAM_NCG_NF6_NP5_NYS_P80_PHY_PSC_PZ8_QK2_QMH_QT5_R9M_R9N_RSR_RYU_S80_SLM_SNR_SP9_T4L_T8Z_TDM_TQ5_TRJ_U05_U2K_U5G_U91_UBD_UBI_UE1_UEN_UET_UEU_UF2_UFB_UG1_UGN_UH5_UIT_UJN_UK3_UKK_UKL_UKT_UKW_UKZ_ULM_UMN_UOW_UQS_URC_URF_UTJ_UV2_UVN_UVX_UVZ_V8D_VBY_VK3_VRD_VRF_VRG_VRH_VRK_VRL_VRM_VRN_VRR_VSX_VV4_WLD_WMI_WNO_XFD_XL8_XRJ_YF5_YM8_Z82_Z88gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "GMC",
+        "mileage": 6.0,
+        "model": "HUMMER EV Pickup",
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "95795.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "96731.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "100795.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "96853.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "rearWheel": "Single",
+        "silhouetteImage": {
+          "url": "https://www.gmc.com/shopping/public-assets/aec-web/gmc/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "TU605537",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "476097",
+          "code": "TT35743_3VL",
+          "name": "2X"
+        },
+        "vehicleType": "Truck",
+        "wishlisted": false,
+        "year": "2026"
+      },
+      {
+        "baseExteriorColor": "Black",
+        "bodyStyle": "Crew Cab",
+        "boxType": "Short Box",
+        "dealer": {
+          "bac": "327134",
+          "distance": {
+            "unit": "MILES",
+            "value": 6
+          },
+          "name": "SANTA MONICA GMC",
+          "postalCode": "904041906"
+        },
+        "driveType": "4WD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GT4EADD0TU606126",
+        "images": [
+          {
+            "url": "https://cgi.gmc.com/mmgprod-us/dynres/prove/image.gen?i=2026%2FTT35743%2FTT35743__1SC%2FGBA_0ST_1NF_1SZ_2NF_2ST_3ST_3VL_41T_4CL_4ST_5A7_5C6_5FC_5GD_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A45_A50_A7K_AGJ_AHV_AJ7_AKO_AL0_ARU_AT8_ATH_AU3_AVI_AVK_AVU_AXK_BG9_BKA_BKD_BS1_BTT_BTV_C49_C77_CE1_CF7_CGN_CJ4_CKU_CPL_CTB_CTT_DEA_DEH_DNS_DRZ_E01_E63_EBI_EF7_EN0_EN5_EPH_ETI_F45_F47_FJP_FX3_GQH_HR5_HS1_IKP_IVE_J26_J77_JAD_JCF_JL1_JSZ_K12_K2O_K4C_KA1_KA6_KC9_KI3_KI4_KQV_KRV_KSG_KTI_KWP_LHD_LPA_MAH_MF1_N38_NAM_NCG_NF6_NP5_NYS_P80_PHY_PSC_PZ8_QK2_QMH_QT5_R9M_R9N_RSR_RYH_RYU_S80_SLM_SNR_SP9_T4L_T8Z_TDM_TQ5_TRJ_U05_U2K_U5G_U91_UBD_UBI_UE1_UEN_UET_UEU_UF2_UFB_UG1_UGN_UH5_UIT_UJN_UK3_UKK_UKL_UKT_UKW_UKZ_ULM_UMN_UOW_UQS_URC_URF_UTJ_UV2_UVN_UVX_UVZ_V8D_VBY_VK3_VRD_VRF_VRG_VRH_VRK_VRL_VRM_VRN_VRR_VSX_VV4_WLD_WMI_WNO_XFD_XL8_XRJ_YF5_YM8_Z82_Z88gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "GMC",
+        "mileage": 13.0,
+        "model": "HUMMER EV Pickup",
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "95894.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "96830.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "100894.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "96952.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "rearWheel": "Single",
+        "silhouetteImage": {
+          "url": "https://www.gmc.com/shopping/public-assets/aec-web/gmc/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "TU606126",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "476097",
+          "code": "TT35743_3VL",
+          "name": "2X"
+        },
+        "vehicleType": "Truck",
+        "wishlisted": false,
+        "year": "2026"
+      },
+      {
+        "baseExteriorColor": "Black",
+        "bodyStyle": "Crew Cab",
+        "boxType": "Short Box",
+        "dealer": {
+          "bac": "327134",
+          "distance": {
+            "unit": "MILES",
+            "value": 6
+          },
+          "name": "SANTA MONICA GMC",
+          "postalCode": "904041906"
+        },
+        "driveType": "4WD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GT4EADD8TU606214",
+        "images": [
+          {
+            "url": "https://cgi.gmc.com/mmgprod-us/dynres/prove/image.gen?i=2026%2FTT35743%2FTT35743__1SC%2FGBA_0ST_1NF_1SZ_2NF_2ST_3ST_3VL_41T_4CL_4ST_5A7_5C6_5FC_5GD_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A45_A50_A7K_AGJ_AHV_AJ7_AKO_AL0_ARU_AT8_ATH_AU3_AVI_AVK_AVU_AXK_BG9_BKA_BKD_BS1_BTT_BTV_C49_C77_CE1_CF7_CGN_CJ4_CKU_CPL_CTB_CTT_DEA_DEH_DNS_DRZ_E01_E63_EBI_EF7_EN0_EN5_EPH_ETI_F45_F47_FJP_FX3_GQH_HR5_HS1_IKP_IVE_J26_J77_JAD_JCF_JL1_JSZ_K12_K2O_K4C_KA1_KA6_KC9_KI3_KI4_KQV_KRV_KSG_KTI_KWP_LHD_LPA_MAH_MF1_N38_NAM_NCG_NF6_NP5_NYS_P80_PHY_PSC_PZ8_QK2_QMH_QT5_R9M_R9N_RSR_RYH_RYU_S80_SLM_SNR_SP9_T4L_T8Z_TDM_TQ5_TRJ_U05_U2K_U5G_U91_UBD_UBI_UE1_UEN_UET_UEU_UF2_UFB_UG1_UGN_UH5_UIT_UJN_UK3_UKK_UKL_UKT_UKW_UKZ_ULM_UMN_UOW_UQS_URC_URF_UTJ_UV2_UVN_UVX_UVZ_V8D_VBY_VK3_VRD_VRF_VRG_VRH_VRK_VRL_VRM_VRN_VRR_VSX_VV4_WLD_WMI_WNO_XFD_XL8_XRJ_YF5_YM8_Z82_Z88gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "GMC",
+        "mileage": 13.0,
+        "model": "HUMMER EV Pickup",
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "95894.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "96830.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "100894.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "96952.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "rearWheel": "Single",
+        "silhouetteImage": {
+          "url": "https://www.gmc.com/shopping/public-assets/aec-web/gmc/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "TU606214",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "476097",
+          "code": "TT35743_3VL",
+          "name": "2X"
+        },
+        "vehicleType": "Truck",
+        "wishlisted": false,
+        "year": "2026"
+      },
+      {
+        "baseExteriorColor": "White",
+        "bodyStyle": "Crew Cab",
+        "boxType": "Short Box",
+        "dealer": {
+          "bac": "327134",
+          "distance": {
+            "unit": "MILES",
+            "value": 6
+          },
+          "name": "SANTA MONICA GMC",
+          "postalCode": "904041906"
+        },
+        "driveType": "4WD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GT4EBDD9TU605188",
+        "images": [
+          {
+            "url": "https://cgi.gmc.com/mmgprod-us/dynres/prove/image.gen?i=2026%2FTT35743%2FTT35743__1SC%2FGAZ_0ST_1NF_1SC_1SZ_2NF_2ST_3ST_41T_4BK_4ST_5A7_5C6_5FC_5GD_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A45_A50_A7K_AGJ_AHV_AJ7_AKO_AL0_ARU_AT8_ATH_AU3_AVI_AVK_AVU_AXK_BG9_BKA_BKD_BS1_BTT_BTV_C49_C77_CC3_CE1_CGN_CJ4_CKU_CPL_CTB_CTT_DEA_DEH_DNS_DRZ_E01_E63_EBI_EF7_EN0_EN5_EPH_ETI_F_F45_F47_FJP_FX3_GQI_HBZ_HS1_IKP_IVE_J26_J77_JAD_JCF_JL1_JSZ_K12_K2O_K4C_KA1_KA6_KC9_KI3_KI4_KQV_KRV_KSG_KTI_KWP_LHD_LPA_MAH_MF1_N38_NAM_NCG_NF6_NP5_NYS_P80_PHY_PSC_PZ8_QK2_QMH_QT5_R9M_R9N_RSR_S80_SLM_SNR_SP9_T4L_T8Z_TDM_TQ5_TRJ_U05_U2K_U5G_U91_UBD_UBI_UE1_UEN_UET_UEU_UF2_UFB_UG1_UGN_UH5_UIT_UJN_UK3_UKK_UKL_UKT_UKW_UKZ_ULM_UMN_UOW_UQS_URC_URF_UTJ_UV2_UVN_UVX_UVZ_V8D_VBY_VK3_VRD_VRF_VRG_VRH_VRK_VRL_VRM_VRN_VRR_VSX_VV4_WLD_WMI_WNO_XFD_XL8_XRJ_YF5_Z82_Z88gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "GMC",
+        "mileage": 172.0,
+        "model": "HUMMER EV Pickup",
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "96390.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "97326.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "101390.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "97448.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "rearWheel": "Single",
+        "silhouetteImage": {
+          "url": "https://www.gmc.com/shopping/public-assets/aec-web/gmc/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "TU605188",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "474201",
+          "code": "TT35743_1SC",
+          "name": "2X"
+        },
+        "vehicleType": "Truck",
+        "wishlisted": false,
+        "year": "2026"
+      },
+      {
+        "baseExteriorColor": "Black",
+        "bodyStyle": "Crew Cab",
+        "boxType": "Short Box",
+        "dealer": {
+          "bac": "327134",
+          "distance": {
+            "unit": "MILES",
+            "value": 6
+          },
+          "name": "SANTA MONICA GMC",
+          "postalCode": "904041906"
+        },
+        "driveType": "4WD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GT4EBDDXTU605619",
+        "images": [
+          {
+            "url": "https://cgi.gmc.com/mmgprod-us/dynres/prove/image.gen?i=2026%2FTT35743%2FTT35743__1SC%2FGBA_0ST_1NF_1SC_1SZ_2NF_2ST_3ST_41T_4CL_4ST_5A7_5C6_5FC_5GD_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A45_A50_A7K_AGJ_AHV_AJ7_AKO_AL0_ARU_AT8_ATH_AU3_AVI_AVK_AVU_AXK_BG9_BKA_BKD_BS1_BTT_BTV_C49_C77_CE1_CF7_CGN_CJ4_CKU_CPL_CTB_CTT_DEA_DEH_DNS_DRZ_E01_E63_EBI_EF7_EN0_EN5_EPH_ETI_F45_F47_FJP_FX3_GQI_HR5_HS1_IKP_IVE_J26_J77_JAD_JCF_JL1_JSZ_K12_K2O_K4C_KA1_KA6_KC9_KI3_KI4_KQV_KRV_KSG_KTI_KWP_LHD_LPA_MAH_MF1_N38_NAM_NCG_NF6_NP5_NYS_P80_PCM_PHY_PSC_PZ8_QB1_QK2_QMH_QT5_R9M_R9N_RSR_RYU_S1O_S80_SC8_SLM_SNR_SP9_T4L_T8Z_TDM_TQ5_TRJ_U05_U2K_U5G_U91_UBD_UBI_UE1_UEN_UET_UEU_UF2_UFB_UG1_UGN_UH5_UIT_UJN_UK3_UKK_UKL_UKT_UKW_UKZ_ULM_UMN_UOW_UQS_URC_URF_UTJ_UV2_UVN_UVX_UVZ_V8D_VBJ_VBY_VK3_VOZ_VRD_VRF_VRG_VRH_VRK_VRL_VRM_VRN_VRR_VSX_VV4_WLD_WMI_WNO_XFD_XL8_XRJ_YF5_YM8_Z82_Z88gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "GMC",
+        "mileage": 14.0,
+        "model": "HUMMER EV Pickup",
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "98465.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "99401.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "103465.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "99523.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "rearWheel": "Single",
+        "silhouetteImage": {
+          "url": "https://www.gmc.com/shopping/public-assets/aec-web/gmc/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "TU605619",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "474201",
+          "code": "TT35743_1SC",
+          "name": "2X"
+        },
+        "vehicleType": "Truck",
+        "wishlisted": false,
+        "year": "2026"
+      },
+      {
+        "baseExteriorColor": "Black",
+        "bodyStyle": "Crew Cab",
+        "boxType": "Short Box",
+        "dealer": {
+          "bac": "327134",
+          "distance": {
+            "unit": "MILES",
+            "value": 6
+          },
+          "name": "SANTA MONICA GMC",
+          "postalCode": "904041906"
+        },
+        "driveType": "4WD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GT4EBDD8TU606039",
+        "images": [
+          {
+            "url": "https://cgi.gmc.com/mmgprod-us/dynres/prove/image.gen?i=2026%2FTT35743%2FTT35743__1SC%2FGBA_0ST_1NF_1SC_1SZ_2NF_2ST_3ST_41T_4CL_4ST_5A7_5C6_5FC_5GD_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A45_A50_A7K_AGJ_AHV_AJ7_AKO_AL0_ARU_AT8_ATH_AU3_AVI_AVK_AVU_AXK_BG9_BKA_BKD_BS1_BTT_BTV_C49_C77_CE1_CF7_CGN_CJ4_CKU_CPL_CTB_CTT_DEA_DEH_DNS_DRZ_E01_E63_EBI_EF7_EN0_EN5_EPH_ETI_F45_F47_FJP_FX3_GQI_HR5_HS1_IKP_IVE_J26_J77_JAD_JCF_JL1_JSZ_K12_K2O_K4C_KA1_KA6_KC9_KI3_KI4_KQV_KRV_KSG_KTI_KWP_LHD_LPA_MAH_MF1_N38_NAM_NCG_NF6_NP5_NYS_P80_PCM_PCP_PHY_PSC_PZ8_QB1_QK2_QMH_QT5_R9M_R9N_RIK_RSR_RYH_RYU_S1O_S80_SBZ_SC8_SLM_SNR_SP9_SPY_SPZ_T4L_T8Z_TDM_TQ5_TRJ_U05_U2K_U5G_U91_UBD_UBI_UE1_UEN_UET_UEU_UF2_UFB_UG1_UGN_UH5_UIT_UJN_UK3_UKK_UKL_UKT_UKW_UKZ_ULK_ULM_UMN_UOW_UQS_URC_URF_UTJ_UV2_UVN_UVX_UVZ_V8D_VBJ_VBY_VK3_VPB_VQK_VRD_VRF_VRG_VRH_VRK_VRL_VRM_VRN_VRR_VSX_VV4_VYW_WLD_WMI_WNO_XFD_XL8_XRJ_YF5_YM8_Z82_Z88gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "GMC",
+        "mileage": 6.0,
+        "model": "HUMMER EV Pickup",
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "100379.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "101315.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "105379.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "101437.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "rearWheel": "Single",
+        "silhouetteImage": {
+          "url": "https://www.gmc.com/shopping/public-assets/aec-web/gmc/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "TU606039",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "474201",
+          "code": "TT35743_1SC",
+          "name": "2X"
+        },
+        "vehicleType": "Truck",
+        "wishlisted": false,
+        "year": "2026"
+      },
+      {
+        "baseExteriorColor": "Silver",
+        "bodyStyle": "Crew Cab",
+        "boxType": "Short Box",
+        "dealer": {
+          "bac": "327134",
+          "distance": {
+            "unit": "MILES",
+            "value": 6
+          },
+          "name": "SANTA MONICA GMC",
+          "postalCode": "904041906"
+        },
+        "driveType": "4WD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GT4EBDD8TU605974",
+        "images": [
+          {
+            "url": "https://cgi.gmc.com/mmgprod-us/dynres/prove/image.gen?i=2026%2FTT35743%2FTT35743__1SC%2FGNO_0ST_1NF_1SC_1SZ_2NF_2ST_3ST_41T_4CL_4ST_5A7_5C6_5FC_5GD_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A45_A50_A7K_AGJ_AHV_AJ7_AKO_AL0_ARU_AT8_ATH_AU3_AVI_AVK_AVU_AXK_BG9_BKA_BKD_BS1_BTT_BTV_C49_C77_CE1_CF7_CGN_CJ4_CKU_CPL_CTB_CTT_DEA_DEH_DNS_DRZ_E01_E63_EBI_EF7_EN0_EN5_EPH_ETI_F45_F47_FJP_FX3_GQI_HR5_HS1_IKP_IVE_J26_J77_JAD_JCF_JL1_JSZ_K12_K2O_K4C_KA1_KA6_KC9_KI3_KI4_KQV_KRV_KSG_KTI_KWP_LHD_LPA_MAH_MF1_N38_NAM_NCG_NF6_NP5_NYS_P80_PCM_PCP_PHY_PSC_PZ8_QB1_QK2_QMH_QT5_R9M_R9N_RIK_RSR_RYH_RYU_S1O_S80_SBZ_SC8_SLM_SNR_SP9_SPY_SPZ_T4L_T8Z_TDM_TQ5_TRJ_U05_U2K_U5G_U91_UBD_UBI_UE1_UEN_UET_UEU_UF2_UFB_UG1_UGN_UH5_UIT_UJN_UK3_UKK_UKL_UKT_UKW_UKZ_ULK_ULM_UMN_UOW_UQS_URC_URF_UTJ_UV2_UVN_UVX_UVZ_V8D_VBJ_VBY_VK3_VPB_VQK_VRD_VRF_VRG_VRH_VRK_VRL_VRM_VRN_VRR_VSX_VV4_VYW_WLD_WMI_WNO_XFD_XL8_XRJ_YF5_YM8_Z82_Z88gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "GMC",
+        "mileage": 6.0,
+        "model": "HUMMER EV Pickup",
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "100509.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "101445.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "105509.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "101567.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "rearWheel": "Single",
+        "silhouetteImage": {
+          "url": "https://www.gmc.com/shopping/public-assets/aec-web/gmc/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "TU605974",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "474201",
+          "code": "TT35743_1SC",
+          "name": "2X"
+        },
+        "vehicleType": "Truck",
+        "wishlisted": false,
+        "year": "2026"
+      },
+      {
+        "baseExteriorColor": "Black",
+        "bodyStyle": "Crew Cab",
+        "boxType": "Short Box",
+        "dealer": {
+          "bac": "327134",
+          "distance": {
+            "unit": "MILES",
+            "value": 6
+          },
+          "name": "SANTA MONICA GMC",
+          "postalCode": "904041906"
+        },
+        "driveType": "4WD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GT4EBDD7TU605531",
+        "images": [
+          {
+            "url": "https://cgi.gmc.com/mmgprod-us/dynres/prove/image.gen?i=2026%2FTT35743%2FTT35743__1SC%2FGBA_0ST_1NF_1SC_1SZ_2NF_2ST_3ST_41T_4CL_4ST_5A7_5C6_5FC_5GD_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A45_A50_A7K_AGJ_AHV_AJ7_AKO_AL0_ARU_AT8_ATH_AU3_AVI_AVK_AVU_AXK_BG9_BKA_BKD_BS1_BTT_BTV_C49_C77_CE1_CF7_CGN_CJ4_CKU_CPL_CTB_CTT_DEA_DEH_DNS_DRZ_E01_E63_EBI_EF7_EN0_EN5_EPH_ETI_F45_F47_FJP_FX3_GQI_HR5_HS1_IKP_IVE_J26_J77_JAD_JCF_JL1_JSZ_K12_K2O_K4C_KA1_KA6_KC9_KI3_KI4_KQV_KRV_KSG_KTI_KWP_LHD_LPA_MAH_MF1_N38_NAM_NCG_NF6_NP5_NYS_P80_PCI_PCP_PHY_PSC_PZ8_QK2_QMH_QT5_R9M_R9N_RIK_RSR_RZU_S3O_S80_SBZ_SC8_SIM_SLM_SNR_SP9_T4L_T8Z_TDM_TQ5_TRJ_U05_U2K_U5G_U91_UBD_UBI_UE1_UEN_UET_UEU_UF2_UFB_UG1_UGN_UH5_UIT_UJN_UK3_UKK_UKL_UKT_UKW_UKZ_ULK_ULM_UMN_UOW_UQS_URC_URF_UTJ_UV2_UVN_UVX_UVZ_V8D_VBP_VBY_VK3_VOZ_VQK_VRD_VRF_VRG_VRH_VRK_VRL_VRM_VRN_VRR_VSX_VV4_WLD_WMI_WNO_XFD_XL8_XRJ_YF5_YM8_Z82_Z88gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "GMC",
+        "mileage": 30.0,
+        "model": "HUMMER EV Pickup",
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "101225.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "102161.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "106225.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "102283.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "rearWheel": "Single",
+        "silhouetteImage": {
+          "url": "https://www.gmc.com/shopping/public-assets/aec-web/gmc/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "TU605531",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "474201",
+          "code": "TT35743_1SC",
+          "name": "2X"
+        },
+        "vehicleType": "Truck",
+        "wishlisted": false,
+        "year": "2026"
+      },
+      {
+        "baseExteriorColor": "Black",
+        "bodyStyle": "Crew Cab",
+        "boxType": "Short Box",
+        "dealer": {
+          "bac": "327134",
+          "distance": {
+            "unit": "MILES",
+            "value": 6
+          },
+          "name": "SANTA MONICA GMC",
+          "postalCode": "904041906"
+        },
+        "driveType": "4WD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GT4EBDD9TU605482",
+        "images": [
+          {
+            "url": "https://cgi.gmc.com/mmgprod-us/dynres/prove/image.gen?i=2026%2FTT35743%2FTT35743__1SC%2FGBA_0ST_1NF_1SC_1SZ_2NF_2ST_3ST_41T_4CL_4ST_5A7_5C6_5FC_5GD_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A45_A50_A7K_AGJ_AHV_AJ7_AKO_AL0_ARU_AT8_ATH_AU3_AVI_AVK_AVU_AXK_BG9_BKA_BKD_BS1_BTT_BTV_C49_C77_CE1_CF7_CGN_CJ4_CKU_CPL_CTB_CTT_DEA_DEH_DNS_DRZ_E01_E63_EBI_EF7_EN0_EN5_EPH_ETI_F45_F47_FJP_FX3_GQI_HR5_HS1_IKP_IVE_J26_J77_JAD_JCF_JL1_JSZ_K12_K2O_K4C_KA1_KA6_KC9_KI3_KI4_KQV_KRV_KSG_KTI_KWP_LHD_LPA_MAH_MF1_N38_NAM_NCG_NF6_NP5_NYS_P80_PCI_PCP_PHY_PSC_PZ8_QK2_QMH_QT5_R9M_R9N_RIK_RSR_RZU_S3O_S80_SBZ_SC8_SIM_SLM_SNR_SP9_T4L_T8Z_TDM_TQ5_TRJ_U05_U2K_U5G_U91_UBD_UBI_UE1_UEN_UET_UEU_UF2_UFB_UG1_UGN_UH5_UIT_UJN_UK3_UKK_UKL_UKT_UKW_UKZ_ULK_ULM_UMN_UOW_UQS_URC_URF_UTJ_UV2_UVN_UVX_UVZ_V8D_VBP_VBY_VK3_VOZ_VQK_VRD_VRF_VRG_VRH_VRK_VRL_VRM_VRN_VRR_VSX_VV4_WLD_WMI_WNO_XFD_XL8_XRJ_YF5_YM8_Z82_Z88gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "GMC",
+        "mileage": 37.0,
+        "model": "HUMMER EV Pickup",
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "101225.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "102161.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "106225.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "102283.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "rearWheel": "Single",
+        "silhouetteImage": {
+          "url": "https://www.gmc.com/shopping/public-assets/aec-web/gmc/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "TU605482",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "474201",
+          "code": "TT35743_1SC",
+          "name": "2X"
+        },
+        "vehicleType": "Truck",
+        "wishlisted": false,
+        "year": "2026"
+      },
+      {
+        "baseExteriorColor": "Gray",
+        "bodyStyle": "Crew Cab",
+        "boxType": "Short Box",
+        "dealer": {
+          "bac": "327134",
+          "distance": {
+            "unit": "MILES",
+            "value": 6
+          },
+          "name": "SANTA MONICA GMC",
+          "postalCode": "904041906"
+        },
+        "driveType": "4WD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GT4EBDD7TU605481",
+        "images": [
+          {
+            "url": "https://cgi.gmc.com/mmgprod-us/dynres/prove/image.gen?i=2026%2FTT35743%2FTT35743__1SC%2FGNO_0ST_1NF_1SC_1SZ_2NF_2ST_3ST_41T_4CL_4ST_5A7_5C6_5FC_5GD_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A45_A50_A7K_AGJ_AHV_AJ7_AKO_AL0_ARU_AT8_ATH_AU3_AVI_AVK_AVU_AXK_BG9_BKA_BKD_BS1_BTT_BTV_C49_C77_CE1_CF7_CGN_CJ4_CKU_CPL_CTB_CTT_DEA_DEH_DNS_DRZ_E01_E63_EBI_EF7_EN0_EN5_EPH_ETI_F45_F47_FJP_FX3_GQI_HR5_HS1_IKP_IVE_J26_J77_JAD_JCF_JL1_JSZ_K12_K2O_K4C_KA1_KA6_KC9_KI3_KI4_KQV_KRV_KSG_KTI_KWP_LHD_LPA_MAH_MF1_N38_NAM_NCG_NF6_NP5_NYS_P80_PCI_PCP_PHY_PSC_PZ8_QK2_QMH_QT5_R9M_R9N_RIK_RSR_RZU_S3O_S80_SBZ_SC8_SIM_SLM_SNR_SP9_T4L_T8Z_TDM_TQ5_TRJ_U05_U2K_U5G_U91_UBD_UBI_UE1_UEN_UET_UEU_UF2_UFB_UG1_UGN_UH5_UIT_UJN_UK3_UKK_UKL_UKT_UKW_UKZ_ULK_ULM_UMN_UOW_UQS_URC_URF_UTJ_UV2_UVN_UVX_UVZ_V8D_VBP_VBY_VK3_VOZ_VQK_VRD_VRF_VRG_VRH_VRK_VRL_VRM_VRN_VRR_VSX_VV4_WLD_WMI_WNO_XFD_XL8_XRJ_YF5_YM8_Z82_Z88gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "GMC",
+        "mileage": 34.0,
+        "model": "HUMMER EV Pickup",
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "101355.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "102291.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "106355.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "102413.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "rearWheel": "Single",
+        "silhouetteImage": {
+          "url": "https://www.gmc.com/shopping/public-assets/aec-web/gmc/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "TU605481",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "474201",
+          "code": "TT35743_1SC",
+          "name": "2X"
+        },
+        "vehicleType": "Truck",
+        "wishlisted": false,
+        "year": "2026"
+      },
+      {
+        "baseExteriorColor": "Black",
+        "bodyStyle": "Crew Cab",
+        "boxType": "Short Box",
+        "dealer": {
+          "bac": "327134",
+          "distance": {
+            "unit": "MILES",
+            "value": 6
+          },
+          "name": "SANTA MONICA GMC",
+          "postalCode": "904041906"
+        },
+        "driveType": "4WD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GT4EDDB9TU605590",
+        "images": [
+          {
+            "url": "https://cgi.gmc.com/mmgprod-us/dynres/prove/image.gen?i=2026%2FTT35743%2FTT35743__1SD%2FGBA_0ST_1NF_1SD_1SZ_2NF_2ST_3ST_41T_4CL_4ST_5A7_5C6_5FC_5GD_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A45_A50_A7K_AGJ_AHV_AJ7_AKO_AL0_ARU_AT8_ATH_AU3_AVI_AVK_AVU_AXK_BG9_BKA_BKD_BS1_BTT_BTV_C49_C77_CE1_CF7_CGN_CJ4_CPL_CTB_CTT_DEA_DEH_DNS_DRZ_E01_E63_EBI_EF7_EN0_EN5_EPH_ETI_F45_F47_FJP_FX3_GQO_HR5_HS1_IKP_IVE_J26_J77_JAD_JCF_JFH_JL1_JSZ_K12_K2O_K4C_KA1_KA6_KC9_KI3_KI4_KQV_KRV_KSG_KTI_KWP_LHD_LPA_MAH_MF1_N38_NAM_NCG_NF6_NP5_NYS_P79_PDB_PHY_PSC_PZ8_QK2_QMH_QT5_R9M_R9N_RIK_RSR_RYU_S1O_S80_SC8_SDA_SLM_SNR_SP9_T4L_T8Z_TDM_TQ5_TRJ_U05_U2K_U5G_U91_UBD_UBI_UE1_UEN_UET_UEU_UF2_UFB_UG1_UGN_UH5_UIT_UJN_UK3_UKK_UKL_UKT_UKW_UKZ_ULM_UMN_UOW_UQS_URC_URF_UTJ_UV2_UVN_UVX_UVZ_V8D_VBJ_VBY_VK3_VRD_VRF_VRG_VRH_VRK_VRL_VRM_VRN_VRR_VSX_VV4_VYW_WLD_WMI_WNO_XFD_XL8_XRL_YF5_YM8_Z82_Z88gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "GMC",
+        "mileage": 6.0,
+        "model": "HUMMER EV Pickup",
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "111170.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "112106.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "111170.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "112228.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "rearWheel": "Single",
+        "silhouetteImage": {
+          "url": "https://www.gmc.com/shopping/public-assets/aec-web/gmc/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "TU605590",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "474202",
+          "code": "TT35743_1SD",
+          "name": "3X"
+        },
+        "vehicleType": "Truck",
+        "wishlisted": false,
+        "year": "2026"
+      },
+      {
+        "baseExteriorColor": "Gray",
+        "bodyStyle": "Crew Cab",
+        "boxType": "Short Box",
+        "dealer": {
+          "bac": "327134",
+          "distance": {
+            "unit": "MILES",
+            "value": 6
+          },
+          "name": "SANTA MONICA GMC",
+          "postalCode": "904041906"
+        },
+        "driveType": "4WD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GT4EDDBXTU605596",
+        "images": [
+          {
+            "url": "https://cgi.gmc.com/mmgprod-us/dynres/prove/image.gen?i=2026%2FTT35743%2FTT35743__1SD%2FGNO_0ST_1NF_1SD_1SZ_2NF_2ST_3ST_41T_4CL_4ST_5A7_5C6_5FC_5GD_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A45_A50_A7K_AGJ_AHV_AJ7_AKO_AL0_ARU_AT8_ATH_AU3_AVI_AVK_AVU_AXK_BG9_BKA_BKD_BS1_BTT_BTV_C49_C77_CE1_CF7_CGN_CJ4_CPL_CTB_CTT_DEA_DEH_DNS_DRZ_E01_E63_EBI_EF7_EN0_EN5_EPH_ETI_F45_F47_FJP_FX3_GQO_HR5_HS1_IKP_IVE_J26_J77_JAD_JCF_JFH_JL1_JSZ_K12_K2O_K4C_KA1_KA6_KC9_KI3_KI4_KQV_KRV_KSG_KTI_KWP_LHD_LPA_MAH_MF1_N38_NAM_NCG_NF6_NP5_NYS_P79_PDB_PHY_PSC_PZ8_QK2_QMH_QT5_R9M_R9N_RIK_RSR_RYU_S1O_S80_SC8_SDA_SLM_SNR_SP9_T4L_T8Z_TDM_TQ5_TRJ_U05_U2K_U5G_U91_UBD_UBI_UE1_UEN_UET_UEU_UF2_UFB_UG1_UGN_UH5_UIT_UJN_UK3_UKK_UKL_UKT_UKW_UKZ_ULM_UMN_UOW_UQS_URC_URF_UTJ_UV2_UVN_UVX_UVZ_V8D_VBJ_VBY_VK3_VRD_VRF_VRG_VRH_VRK_VRL_VRM_VRN_VRR_VSX_VV4_VYW_WLD_WMI_WNO_XFD_XL8_XRL_YF5_YM8_Z82_Z88gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "GMC",
+        "mileage": 29.0,
+        "model": "HUMMER EV Pickup",
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "111300.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "112236.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "111300.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "112358.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "rearWheel": "Single",
+        "silhouetteImage": {
+          "url": "https://www.gmc.com/shopping/public-assets/aec-web/gmc/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "TU605596",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "474202",
+          "code": "TT35743_1SD",
+          "name": "3X"
+        },
+        "vehicleType": "Truck",
+        "wishlisted": false,
+        "year": "2026"
+      },
+      {
+        "baseExteriorColor": "Silver",
+        "bodyStyle": "Crew Cab",
+        "boxType": "Short Box",
+        "dealer": {
+          "bac": "327134",
+          "distance": {
+            "unit": "MILES",
+            "value": 6
+          },
+          "name": "SANTA MONICA GMC",
+          "postalCode": "904041906"
+        },
+        "driveType": "4WD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GT4EDDA4TU605973",
+        "images": [
+          {
+            "url": "https://cgi.gmc.com/mmgprod-us/dynres/prove/image.gen?i=2026%2FTT35743%2FTT35743__1SD%2FGNO_0ST_1NF_1SD_1SZ_2NF_2ST_3ST_41T_4CL_4ST_5A7_5C6_5FC_5GD_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A45_A50_A7K_AGJ_AHV_AJ7_AKO_AL0_ARU_AT8_ATH_AU3_AVI_AVK_AVU_AXK_BG9_BKA_BKD_BS1_BTT_BTV_C49_C77_CE1_CF7_CGN_CJ4_CPL_CTB_CTT_DEA_DEH_DNS_DRZ_E01_E63_EBI_EF7_EN0_EN5_EPH_ETN_F45_F47_FJP_FX3_GQO_HR5_HS1_IKP_IVE_J26_J77_JAD_JCF_JFI_JL1_JSZ_K12_K2O_K4C_KA1_KA6_KC9_KI3_KI4_KQV_KRV_KSG_KTI_KWP_LHD_LPA_MAH_MF1_N38_NAM_NCG_NF6_NP5_NYS_P79_PCM_PDB_PHY_PSC_PZ8_QB1_QK2_QMH_QT5_R9M_R9N_RIK_RSR_RYH_RYU_S1O_S80_SC8_SDA_SLM_SNR_SP9_SPY_SPZ_T4L_T8Z_TDM_TQ5_TRJ_U05_U2K_U5G_U91_UBD_UBI_UE1_UEN_UET_UEU_UF2_UFB_UG1_UGN_UH5_UIT_UJN_UK3_UKK_UKL_UKT_UKW_UKZ_ULM_UMN_UOW_UQS_URC_URF_UTJ_UV2_UVN_UVX_UVZ_V8D_VBJ_VBY_VK3_VOZ_VRD_VRF_VRG_VRH_VRK_VRL_VRM_VRN_VRR_VSX_VV4_VYW_WLD_WMI_WNO_XFD_XL8_XRL_YF5_YM8_Z82_Z88gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "GMC",
+        "mileage": 6.0,
+        "model": "HUMMER EV Pickup",
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "123514.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "124450.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "123514.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "124572.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "rearWheel": "Single",
+        "silhouetteImage": {
+          "url": "https://www.gmc.com/shopping/public-assets/aec-web/gmc/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "TU605973",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "474202",
+          "code": "TT35743_1SD",
+          "name": "3X"
+        },
+        "vehicleType": "Truck",
+        "wishlisted": false,
+        "year": "2026"
+      },
+      {
+        "baseExteriorColor": "Tan",
+        "bodyStyle": "Crew Cab",
+        "boxType": "Short Box",
+        "dealer": {
+          "bac": "327134",
+          "distance": {
+            "unit": "MILES",
+            "value": 6
+          },
+          "name": "SANTA MONICA GMC",
+          "postalCode": "904041906"
+        },
+        "driveType": "4WD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GT4EDDA3TU606127",
+        "images": [
+          {
+            "url": "https://cgi.gmc.com/mmgprod-us/dynres/prove/image.gen?i=2026%2FTT35743%2FTT35743__1SD%2FG42_0ST_1NF_1SD_1SZ_2NF_2ST_3ST_41T_4CL_4ST_5A7_5C6_5FC_5GD_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A45_A50_A7K_AGJ_AHV_AJ7_AKO_AL0_ARU_AT8_ATH_AU3_AVI_AVK_AVU_AXK_BG9_BKA_BKD_BS1_BTT_BTV_C49_C77_CE1_CF7_CGN_CJ4_CPL_CTB_CTT_DEA_DEH_DNS_DRZ_E01_E63_EBI_EF7_EN0_EN5_EPH_ETN_F45_F47_FJP_FX3_GQO_HR5_HS1_IKP_IVE_J26_J77_JAD_JCF_JFI_JL1_JSZ_K12_K2O_K4C_KA1_KA6_KC9_KI3_KI4_KQV_KRV_KSG_KTI_KWP_LHD_LPA_MAH_MF1_N38_NAM_NCG_NF6_NP5_NYS_P79_PCM_PDB_PHY_PSC_PZ8_QB1_QK2_QMH_QT5_R9M_R9N_RIK_RSR_RYH_RYU_S1O_S80_SC8_SDA_SLM_SNR_SP9_SPY_SPZ_T4L_T8Z_TDM_TQ5_TRJ_U05_U2K_U5G_U91_UBD_UBI_UE1_UEN_UET_UEU_UF2_UFB_UG1_UGN_UH5_UIT_UJN_UK3_UKK_UKL_UKT_UKW_UKZ_ULM_UMN_UOW_UQS_URC_URF_UTJ_UV2_UVN_UVX_UVZ_V8D_VBJ_VBY_VK3_VOZ_VRD_VRF_VRG_VRH_VRK_VRL_VRM_VRN_VRR_VSX_VV4_VYW_WLD_WMI_WNO_XFD_XL8_XRL_YF5_YM8_Z82_Z88gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "GMC",
+        "mileage": 6.0,
+        "model": "HUMMER EV Pickup",
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "123514.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "124450.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "123514.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "124572.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "rearWheel": "Single",
+        "silhouetteImage": {
+          "url": "https://www.gmc.com/shopping/public-assets/aec-web/gmc/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "TU606127",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "474202",
+          "code": "TT35743_1SD",
+          "name": "3X"
+        },
+        "vehicleType": "Truck",
+        "wishlisted": false,
+        "year": "2026"
+      },
+      {
+        "baseExteriorColor": "Black",
+        "bodyStyle": "Crew Cab",
+        "boxType": "Short Box",
+        "dealer": {
+          "bac": "327134",
+          "distance": {
+            "unit": "MILES",
+            "value": 6
+          },
+          "name": "SANTA MONICA GMC",
+          "postalCode": "904041906"
+        },
+        "driveType": "4WD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GT4EDDA5TU606128",
+        "images": [
+          {
+            "url": "https://cgi.gmc.com/mmgprod-us/dynres/prove/image.gen?i=2026%2FTT35743%2FTT35743__1SD%2FGBA_0ST_1NF_1SD_1SZ_2NF_2ST_3ST_41T_4CL_4ST_5A7_5C6_5FC_5GD_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A45_A50_A7K_AGJ_AHV_AJ7_AKO_AL0_ARU_AT8_ATH_AU3_AVI_AVK_AVU_AXK_BG9_BKA_BKD_BS1_BTT_BTV_BVZ_C49_C77_C7G_CE1_CF7_CGN_CJ4_CPL_CTB_CTT_DEA_DEH_DNS_DRZ_E63_EBI_EF7_EN0_EN5_EPH_ETN_F45_F47_FJP_FX3_G93_G94_GQO_HR5_HS1_IKP_IVE_J26_J77_JAD_JCF_JL1_JSZ_K12_K2O_K4C_KA1_KA6_KC9_KI3_KI4_KQV_KRV_KSG_KTI_KWP_LHD_LPA_MAH_MF1_N38_NAM_NCG_NF6_NP5_NYS_NZZ_P79_PCM_PCP_PEL_PSC_PZ8_QB1_QK2_QMG_QT5_R9M_R9N_RB9_RIK_RSR_RYH_RYU_S1O_S3O_S6L_S8L_SAX_SBZ_SC8_SDA_SIM_SLM_SNR_SP9_T4L_T8Z_TDM_TQ5_TRJ_U05_U2K_U5G_U91_UBD_UBI_UE1_UEN_UET_UEU_UF2_UFB_UG1_UGN_UH5_UIT_UJN_UK3_UKK_UKL_UKT_UKW_UKZ_ULK_ULM_UMN_UOW_UQS_URC_URF_UTJ_UV2_UVN_UVX_UVZ_UXA_V8D_VBJ_VBY_VK3_VOZ_VQK_VRD_VRF_VRG_VRH_VRK_VRL_VRM_VRN_VRR_VSX_VV4_WLD_WMI_WNO_XFD_XL8_XRL_YF5_YM8_Z6X_Z82_Z88gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "GMC",
+        "mileage": 6.0,
+        "model": "HUMMER EV Pickup",
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "135069.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "136005.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "135069.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "136127.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "rearWheel": "Single",
+        "silhouetteImage": {
+          "url": "https://www.gmc.com/shopping/public-assets/aec-web/gmc/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "TU606128",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "474202",
+          "code": "TT35743_1SD",
+          "name": "3X"
+        },
+        "vehicleType": "Truck",
+        "wishlisted": false,
+        "year": "2026"
+      },
+      {
+        "baseExteriorColor": "Tan",
+        "bodyStyle": "Crew Cab",
+        "boxType": "Short Box",
+        "dealer": {
+          "bac": "118696",
+          "distance": {
+            "unit": "MILES",
+            "value": 19
+          },
+          "name": "THORSON BUICK GMC",
+          "postalCode": "911073803"
+        },
+        "driveType": "4WD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GT4EBDD3TU604831",
+        "images": [
+          {
+            "url": "https://cgi.gmc.com/mmgprod-us/dynres/prove/image.gen?i=2026%2FTT35743%2FTT35743__1SC%2FG42_0ST_1NF_1SC_1SZ_2NF_2ST_3ST_41T_4BK_4ST_5A7_5C6_5FC_5GD_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A45_A50_A7K_AGJ_AHV_AJ7_AKO_AL0_ARU_AT8_ATH_AU3_AVI_AVK_AVU_AXK_BG9_BKA_BKD_BS1_BTT_BTV_C49_C77_CC3_CE1_CGN_CJ4_CKU_CPL_CTB_CTT_DEA_DEH_DNS_DRZ_E01_E63_EBI_EF7_EN0_EN5_EPH_ETI_F45_F47_FJP_FX3_GQI_HBZ_HS1_IKP_IVE_J26_J77_JAD_JCF_JL1_JSZ_K12_K2O_K4C_KA1_KA6_KC9_KI3_KI4_KQV_KRV_KSG_KTI_KWP_LHD_LPA_MAH_MF1_N38_NAM_NCG_NF6_NP5_NYS_P80_PCP_PHY_PSC_PZ8_QK2_QMH_QT5_R9M_R9N_RIK_RSR_S80_SBZ_SLM_SNR_SP9_T4L_T8Z_TDM_TQ5_TRJ_U05_U2K_U5G_U91_UBD_UBI_UE1_UEN_UET_UEU_UF2_UFB_UG1_UGN_UH5_UIT_UJN_UK3_UKK_UKL_UKT_UKW_UKZ_ULK_ULM_UMN_UOW_UQS_URC_URF_UTJ_UV2_UVN_UVX_UVZ_V8D_VBY_VK3_VQK_VRD_VRF_VRG_VRH_VRK_VRL_VRM_VRN_VRR_VSX_VV4_WLD_WMI_WNO_XFD_XL8_XRJ_YF5_YM8_Z82_Z88gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "GMC",
+        "mileage": 0.0,
+        "model": "HUMMER EV Pickup",
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "93159.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "93159.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "103510.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "93281.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "rearWheel": "Single",
+        "silhouetteImage": {
+          "url": "https://www.gmc.com/shopping/public-assets/aec-web/gmc/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "T57320",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "474201",
+          "code": "TT35743_1SC",
+          "name": "2X"
+        },
+        "vehicleType": "Truck",
+        "wishlisted": false,
+        "year": "2026"
+      },
+      {
+        "baseExteriorColor": "Blue",
+        "bodyStyle": "Crew Cab",
+        "boxType": "Short Box",
+        "dealer": {
+          "bac": "118677",
+          "distance": {
+            "unit": "MILES",
+            "value": 24
+          },
+          "name": "BOULEVARD GMC",
+          "postalCode": "907551909"
+        },
+        "driveType": "4WD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GT4EADD3TU603639",
+        "images": [
+          {
+            "url": "https://cgi.gmc.com/mmgprod-us/dynres/prove/image.gen?i=2026%2FTT35743%2FTT35743__1SC%2FGAI_0ST_1NF_1SZ_2NF_2ST_3ST_3VL_41T_4BK_4ST_5A7_5C6_5FC_5GD_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A45_A50_A7K_AGJ_AHV_AJ7_AKO_AL0_ARU_AT8_ATH_AU3_AVI_AVK_AVU_AXK_BG9_BKA_BKD_BS1_BTT_BTV_C49_C77_CE1_CF7_CGN_CJ4_CKU_CPL_CTB_CTT_DEA_DEH_DNS_DRZ_E01_E63_EBI_EF7_EN0_EN5_EPH_ETI_F45_F47_FJP_FX3_GQH_HBZ_HS1_IKP_IVE_J26_J77_JAD_JCF_JL1_JSZ_K12_K2O_K4C_KA1_KA6_KC9_KI3_KI4_KQV_KRV_KSG_KTI_KWP_LHD_LPA_MAH_MF1_N38_NAM_NCG_NF6_NP5_NYS_P80_PHY_PSC_PZ8_QK2_QMH_QT5_R9M_R9N_RSR_S80_SLM_SNR_SP9_T4L_T8Z_TDM_TQ5_TRJ_U05_U2K_U5G_U91_UBD_UBI_UE1_UEN_UET_UEU_UF2_UFB_UG1_UGN_UH5_UIT_UJN_UK3_UKK_UKL_UKT_UKW_UKZ_ULM_UMN_UOW_UQS_URC_URF_UTJ_UV2_UVN_UVX_UVZ_V8D_VBY_VK3_VRD_VRF_VRG_VRH_VRK_VRL_VRM_VRN_VRR_VSX_VV4_WLD_WMI_WNO_XFD_XL8_XRJ_YF5_Z82_Z88gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "GMC",
+        "mileage": 30.0,
+        "model": "HUMMER EV Pickup",
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "91720.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "91720.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "99720.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "91842.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "rearWheel": "Single",
+        "silhouetteImage": {
+          "url": "https://www.gmc.com/shopping/public-assets/aec-web/gmc/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "TU603639",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "476097",
+          "code": "TT35743_3VL",
+          "name": "2X"
+        },
+        "vehicleType": "Truck",
+        "wishlisted": false,
+        "year": "2026"
+      },
+      {
+        "baseExteriorColor": "White",
+        "bodyStyle": "Crew Cab",
+        "boxType": "Short Box",
+        "dealer": {
+          "bac": "118677",
+          "distance": {
+            "unit": "MILES",
+            "value": 24
+          },
+          "name": "BOULEVARD GMC",
+          "postalCode": "907551909"
+        },
+        "driveType": "4WD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GT4EADD6TU604378",
+        "images": [
+          {
+            "url": "https://cgi.gmc.com/mmgprod-us/dynres/prove/image.gen?i=2026%2FTT35743%2FTT35743__1SC%2FGAZ_0ST_1NF_1SZ_2NF_2ST_3ST_3VL_41T_4BK_4ST_5A7_5C6_5FC_5GD_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A45_A50_A7K_AGJ_AHV_AJ7_AKO_AL0_ARU_AT8_ATH_AU3_AVI_AVK_AVU_AXK_BG9_BKA_BKD_BS1_BTT_BTV_C49_C77_CE1_CF7_CGN_CJ4_CKU_CPL_CTB_CTT_DEA_DEH_DNS_DRZ_E01_E63_EBI_EF7_EN0_EN5_EPH_ETI_F45_F47_FJP_FX3_GQH_HBZ_HS1_IKP_IVE_J26_J77_JAD_JCF_JL1_JSZ_K12_K2O_K4C_KA1_KA6_KC9_KI3_KI4_KQV_KRV_KSG_KTI_KWP_LHD_LPA_MAH_MF1_N38_NAM_NCG_NF6_NP5_NYS_P80_PHY_PSC_PZ8_QK2_QMH_QT5_R9M_R9N_RSR_S80_SLM_SNR_SP9_T4L_T8Z_TDM_TQ5_TRJ_U05_U2K_U5G_U91_UBD_UBI_UE1_UEN_UET_UEU_UF2_UFB_UG1_UGN_UH5_UIT_UJN_UK3_UKK_UKL_UKT_UKW_UKZ_ULM_UMN_UOW_UQS_URC_URF_UTJ_UV2_UVN_UVX_UVZ_V8D_VBY_VK3_VRD_VRF_VRG_VRH_VRK_VRL_VRM_VRN_VRR_VSX_VV4_WLD_WMI_WNO_XFD_XL8_XRJ_YF5_Z82_Z88gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "GMC",
+        "mileage": 30.0,
+        "model": "HUMMER EV Pickup",
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "91895.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "91895.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "99895.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "92017.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "rearWheel": "Single",
+        "silhouetteImage": {
+          "url": "https://www.gmc.com/shopping/public-assets/aec-web/gmc/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "TU604378",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "476097",
+          "code": "TT35743_3VL",
+          "name": "2X"
+        },
+        "vehicleType": "Truck",
+        "wishlisted": false,
+        "year": "2026"
+      }
+    ],
+    "pagination": {
+      "nextPageToken": "WzkuMCwyMDAsMzgwMjUuMzc1MTI1ODQ2NTksMSw5MjAxNy4wLDE3NzE0ODUwMDkwMzgsOS4wLCIxR1Q0RUFERDZUVTYwNDM3OCJd",
+      "size": 20
+    }
+  },
+  "status": "success"
+}

@@ -100,6 +100,23 @@ ADAPTER_FIXTURE_SPECS: tuple[AdapterFixtureSpec, ...] = (
         detail_cassette=CASSETTES_ROOT / "genesis" / "gv60_vin_detail.json",
     ),
     AdapterFixtureSpec(
+        adapter_id="gmc",
+        make_slug="gmc",
+        model_slug="hummer-ev-pickup",
+        search_zip="90210",
+        radius_mi=25,
+        search_cassettes=(
+            CASSETTES_ROOT / "gmc" / "hummer_ev_pickup_90210_p1.json",
+            CASSETTES_ROOT / "gmc" / "hummer_ev_pickup_90210_p2.json",
+            CASSETTES_ROOT / "gmc" / "hummer_ev_pickup_90210_p3.json",
+            CASSETTES_ROOT / "gmc" / "hummer_ev_pickup_90210_facets.json",
+        ),
+        empty_cassette=CASSETTES_ROOT / "gmc" / "sierra_ev_empty_99701.json",
+        detail_vin="1GT4EBDD5TU601848",
+        detail_ref={"model_slug": "hummer-ev-pickup", "model_year": 2026},
+        detail_cassette=CASSETTES_ROOT / "gmc" / "hummer_ev_pickup_vin_detail.json",
+    ),
+    AdapterFixtureSpec(
         adapter_id="hyundai",
         make_slug="hyundai",
         model_slug="ioniq-5",

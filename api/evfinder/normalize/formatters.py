@@ -55,8 +55,10 @@ def _format_token(token: str) -> str:
     if not token:
         return token
     low = token.lower()
-    if low in _ACRONYMS:
-        return _ACRONYMS[low]
+    # An acronym keeps its form when punctuation trails it ("GMC, Inc." -> "GMC, Inc.").
+    word = re.match(r"[a-z0-9/-]+", low)
+    if word and word.group() in _ACRONYMS:
+        return _ACRONYMS[word.group()] + token[word.end() :]
     if "-" in token:
         return "".join(
             part if part == "-" else _format_token(part) for part in _HYPHEN_SPLIT_RE.split(token)

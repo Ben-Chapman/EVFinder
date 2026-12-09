@@ -49,6 +49,7 @@ def test_formatters() -> None:
     assert title_case("SEL") == "SEL"
     assert title_case("ONTARIO HYUNDAI") == "Ontario Hyundai"
     assert title_case("McGrath e-tron") == "McGrath e-tron"
+    assert title_case("SHEEHAN BUICK GMC, INC.") == "Sheehan Buick GMC, Inc."
     assert title_case("   ") is None
 
     assert format_currency(40545.0) == "$40,545"

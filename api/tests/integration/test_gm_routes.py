@@ -10,12 +10,16 @@ from typing import Any
 
 import pytest
 
-from evfinder.adapters.gm_aec import CHEVROLET_CONFIG, GmBrandConfig
+from evfinder.adapters.gm_aec import CHEVROLET_CONFIG, GMC_CONFIG, GmBrandConfig
 from evfinder.normalize.geo import GeoResolver
 from evfinder.upstream.types import UpstreamRequest
 from tests.conftest import REPO_ROOT, schema_validator
 from tests.support.cassettes import FaultKind, read_cassette
-from tests.support.gm_cassettes import CHEVROLET_CASSETTES, GmMakeCassettes
+from tests.support.gm_cassettes import (
+    CHEVROLET_CASSETTES,
+    GMC_CASSETTES,
+    GmMakeCassettes,
+)
 from tests.support.gm_harness import (
     FIXED_NOW,
     assert_aec_request_contract,
@@ -90,7 +94,26 @@ CHEVROLET_CASE = GmCase(
     ),
 )
 
-GM_CASES: tuple[GmCase, ...] = (CHEVROLET_CASE,)
+GMC_CASE = GmCase(
+    make="gmc",
+    bundle=GMC_CASSETTES,
+    config=GMC_CONFIG,
+    program_id="GMC",
+    multi_slug="hummer-ev-pickup",
+    multi_radius=100,
+    multi_filters={"model": {"values": ["hummer ev pickup"]}},
+    multi_first_page="hummer_ev_pickup_90210_p1.json",
+    multi_count=57,
+    multi_pages=3,
+    multi_vehicle_years=frozenset({2026}),
+    multi_years=("2025", "2026", "2027"),
+    metro_slug="sierra-ev",
+    detail_vin="1GT4EBDD5TU601848",
+    detail_slug="hummer-ev-pickup",
+    detail_inventory_slug="hummer-ev-pickup",
+)
+
+GM_CASES: tuple[GmCase, ...] = (CHEVROLET_CASE, GMC_CASE)
 
 
 def _inventory_url(case: GmCase, slug: str, zip_code: str = "90210", radius: int = 25) -> str:

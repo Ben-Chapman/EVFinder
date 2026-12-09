@@ -83,6 +83,34 @@ CHEVROLET_CASSETTES = GmMakeCassettes(
 )
 
 
+GMC_CASSETTES = GmMakeCassettes(
+    make="gmc",
+    host="www.gmc.com",
+    models=(
+        GmModelCassettes(
+            "hummer ev pickup",
+            None,
+            (
+                "hummer_ev_pickup_90210_p1.json",
+                "hummer_ev_pickup_90210_p2.json",
+                "hummer_ev_pickup_90210_p3.json",
+            ),
+            "hummer_ev_pickup_90210_facets.json",
+        ),
+        GmModelCassettes(
+            "sierra ev", None, ("sierra_ev_90210_p1.json",), "sierra_ev_90210_facets.json"
+        ),
+    ),
+    metro_model="sierra ev",
+    metro_prefix="sierra_ev",
+    metro_zips=("10001", "33101", "59001", "60601", "98101"),
+    error_cassette="upstream_error_400.json",
+    empty_cassette="sierra_ev_empty_99701.json",
+    not_found_cassette="vin_not_found.json",
+    details=(("1GT4EBDD5TU601848", "hummer_ev_pickup_vin_detail.json"),),
+)
+
+
 @cache
 def _load(make: str, filename: str) -> dict[str, Any]:
     return json.loads(read_cassette(make, filename).decode("utf-8"))
@@ -242,3 +270,8 @@ def register_gm_make_routes(
 def register_chevrolet_e2e_routes(transport: CassetteTransport) -> None:
     """Playwright fixture-server registrar for Chevrolet (permissive replay)."""
     register_gm_make_routes(transport, CHEVROLET_CASSETTES, permissive=True)
+
+
+def register_gmc_e2e_routes(transport: CassetteTransport) -> None:
+    """Playwright fixture-server registrar for GMC (permissive replay)."""
+    register_gm_make_routes(transport, GMC_CASSETTES, permissive=True)
