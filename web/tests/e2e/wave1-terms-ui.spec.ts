@@ -1,0 +1,253 @@
+import { expect, test } from '@playwright/test';
+
+/**
+ * Make-agnostic Wave 1 UI contract tests (Stage 0):
+ * - meta.disclaimers rendered next to MSRP with interactive popover
+ * - meta.scopeLabel and UPSTREAM_WINDOW_CAP notices
+ * - links.windowSticker (PDF label) and links.onlineSales in Window Sticker drawer
+ * - per-make partial-failure notice with working Retry in multi-make searches
+ */
+test.describe('Wave 1 make-agnostic UI contracts', () => {
+	test('renders meta.disclaimers next to MSRP, scopeLabel, UPSTREAM_WINDOW_CAP, windowSticker & onlineSales links', async ({
+		page
+	}) => {
+		const vin = '7YAKR4DA8VY083865';
+		const disclaimerText = 'Dealer sets actual price. Excludes destination, tax, and title.';
+		const scopeText = 'Participating online sales dealers';
+		const stickerUrl = 'https://cdn.example.test/monroney/7YAKR4DA8VY083865.pdf';
+		const onlineUrl = 'https://buy.example.test/checkout/7YAKR4DA8VY083865';
+		const vdpUrl = 'https://dealer.example.test/vdp/7YAKR4DA8VY083865';
+
+		await page.route('**/api/v1/inventory/hyundai/ioniq-5*', async (route) => {
+			const res = await route.fetch();
+			const json = await res.json();
+			json.meta.disclaimers = [disclaimerText];
+			json.meta.scopeLabel = scopeText;
+			json.meta.totalsAllowed = false;
+			json.meta.totalReported = null;
+			json.meta.warnings = [
+				{
+					code: 'UPSTREAM_WINDOW_CAP',
+					message: `Showing the nearest ${json.vehicles.length} vehicles.`,
+					params: { returned: json.vehicles.length, cap: 12 }
+				}
+			];
+			// Exercise MSRP-only row with all three outbound link types, placed first by distance.
+			if (json.vehicles.length > 0) {
+				json.vehicles[0].vin = vin;
+				json.vehicles[0].distanceMiles = 0.1;
+				json.vehicles[0].pricing = { advertised: null };
+				json.vehicles[0].links = {
+					dealerVehiclePage: vdpUrl,
+					windowSticker: stickerUrl,
+					onlineSales: onlineUrl
+				};
+				json.vehicles[0].attribution = null;
+			}
+			await route.fulfill({ response: res, json });
+		});
+
+		await page.route(`**/api/v1/vin/hyundai/${vin}*`, async (route) => {
+			await route.fulfill({
+				status: 200,
+				contentType: 'application/json',
+				body: JSON.stringify({
+					vin,
+					listing: {
+						vin,
+						make: 'Hyundai',
+						makeSlug: 'hyundai',
+						model: 'IONIQ 5',
+						modelSlug: 'ioniq-5',
+						modelVariant: null,
+						modelYear: 2027,
+						trim: 'Limited',
+						exteriorColor: 'Atlas White',
+						exteriorColorFamily: 'WHITE',
+						exteriorSwatchHex: '#f2f2ef',
+						interiorColor: 'Black',
+						interiorSwatchHex: '#1c1d20',
+						drivetrain: 'AWD',
+						drivetrainLabel: 'All Wheel Drive',
+						msrp: 56000,
+						pricing: { advertised: null },
+						availability: { status: 'IN_STOCK', label: 'Dealer Stock', date: null },
+						seller: { type: 'DEALER' },
+						dealerCode: 'hyundai:CA393',
+						upstreamDaysOnLot: null,
+						media: { primary: null, hotlinkOnly: true },
+						links: {
+							dealerVehiclePage: vdpUrl,
+							windowSticker: stickerUrl,
+							onlineSales: onlineUrl
+						},
+						attribution: {
+							disclaimer: disclaimerText,
+							sourceLabel: scopeText
+						},
+						dealer: {
+							name: 'Keyes Hyundai Of Van Nuys',
+							code: 'CA393',
+							address: '5746 Van Nuys Blvd',
+							city: 'Van Nuys',
+							state: 'CA',
+							zip: '91401',
+							geo: { lat: 34.17473, lon: -118.44861, precision: 'ADDRESS' }
+						},
+						retrievedAt: '2026-12-08T12:00:00Z'
+					},
+					items: [{ section: 'Pricing', label: 'MSRP', value: '$56,000' }],
+					links: {
+						dealerVehiclePage: vdpUrl,
+						windowSticker: stickerUrl,
+						onlineSales: onlineUrl
+					}
+				})
+			});
+		});
+
+		await page.goto('/inventory/hyundai/ioniq-5?zip=90210&radius=25&view=table');
+
+		// 1. UPSTREAM_WINDOW_CAP and meta.scopeLabel notices render without make-specific branches.
+		const capNotice = page.locator('[data-warning-code="UPSTREAM_WINDOW_CAP"]');
+		await expect(capNotice).toBeVisible();
+		await expect(capNotice).toContainText('Showing the nearest');
+
+		const scopeNotice = page.locator('[data-notice="scope-label"]');
+		await expect(scopeNotice).toBeVisible();
+		await expect(scopeNotice).toContainText(scopeText);
+
+		// 2. Pricing disclaimer trigger sits next to MSRP and opens popover with full disclaimer text.
+		const disclaimerBtn = page.getByRole('button', { name: 'Pricing disclaimer' }).first();
+		await expect(disclaimerBtn).toBeVisible();
+		await disclaimerBtn.click();
+		await expect(page.getByText(disclaimerText)).toBeVisible();
+		await page.keyboard.press('Escape');
+
+		// 3. Window Sticker drawer renders distinct Dealer listing, Online purchase, and Window sticker (PDF) links.
+		const isDesktop = (page.viewportSize()?.width ?? 1280) >= 768;
+		if (isDesktop) {
+			await page.locator('tbody tr td.col-vehicle button').first().click();
+		} else {
+			await page.getByRole('button', { name: /Open details/ }).first().click();
+		}
+		const dialog = page.getByRole('dialog');
+		await expect(dialog).toBeVisible();
+		await expect(dialog.getByText(disclaimerText)).toBeVisible();
+
+		const dealerLink = dialog.getByRole('link', { name: 'Dealer listing' });
+		await expect(dealerLink).toHaveAttribute('href', vdpUrl);
+
+		const onlineLink = dialog.getByRole('link', { name: 'Online purchase' });
+		await expect(onlineLink).toHaveAttribute('href', onlineUrl);
+
+		const stickerLink = dialog.getByRole('link', { name: 'Window sticker (PDF)' });
+		await expect(stickerLink).toHaveAttribute('href', stickerUrl);
+	});
+
+	test('shows per-make partial-failure notice with working Retry in multi-make searches', async ({
+		page
+	}) => {
+		let secondModelCalls = 0;
+
+		await page.route('**/api/v1/catalog', async (route) => {
+			const res = await route.fetch();
+			const json = await res.json();
+			const kia = json.makes.find((m: { slug: string }) => m.slug === 'kia');
+			if (kia) {
+				kia.enabled = true;
+				delete kia.notice;
+				const ev6 = kia.models.find((m: { slug: string }) => m.slug === 'ev6');
+				if (ev6) {
+					ev6.enabled = true;
+					delete ev6.notice;
+				}
+			} else {
+				json.makes.push({
+					slug: 'kia',
+					name: 'Kia',
+					brandColor: '#05141F',
+					enabled: true,
+					models: [
+						{
+							slug: 'ev6',
+							displayName: 'EV6',
+							bodyStyle: 'SUV',
+							lifecycle: 'active',
+							commercial: false,
+							supportedYears: [2026],
+							aliases: [],
+							showcase: [],
+							capabilities: {
+								hasDetail: false,
+								hasWindowSticker: false,
+								hasDealerVdp: true,
+								needsGeo: false
+							},
+							enabled: true
+						}
+					]
+				});
+			}
+			await route.fulfill({ response: res, json });
+		});
+
+		await page.route('**/api/v1/inventory/kia/ev6*', async (route) => {
+			secondModelCalls += 1;
+			if (secondModelCalls === 1) {
+				await route.fulfill({
+					status: 502,
+					contentType: 'application/json',
+					body: JSON.stringify({
+						error: {
+							code: 'UPSTREAM_ERROR',
+							message: 'Kia inventory service returned an error.',
+							requestId: 'req-kia-502'
+						}
+					})
+				});
+				return;
+			}
+			await route.fulfill({
+				status: 200,
+				contentType: 'application/json',
+				body: JSON.stringify({
+					query: { make: 'kia', model: 'ev6', zip: '90210', radius: 25 },
+					vehicles: [],
+					dealers: {},
+					meta: {
+						years: [2026],
+						totalReported: 0,
+						returned: 0,
+						complete: true,
+						warnings: [],
+						unreportedFields: [],
+						totalsAllowed: true,
+						disclaimers: [],
+						fetchedAt: '2026-12-08T12:00:00Z',
+						source: 'kia',
+						origin: { zip: '90210', lat: 34.10052, lng: -118.41463 }
+					}
+				})
+			});
+		});
+
+		await page.goto('/search?models=hyundai/ioniq-5,kia/ev6&zip=90210&radius=25&view=table');
+
+		// Hyundai results load while Kia shows a per-model partial-failure alert banner with Retry.
+		const partialBanner = page.locator('[data-notice="partial-error"][data-model-key="kia/ev6"]');
+		await expect(partialBanner).toBeVisible();
+		await expect(partialBanner).toHaveAttribute('role', 'alert');
+		await expect(partialBanner).toContainText('Kia EV6');
+		await expect(partialBanner).toContainText('Kia inventory service returned an error.');
+
+		const retryBtn = partialBanner.getByRole('button', { name: /Retry loading Kia EV6/i });
+		const box = await retryBtn.boundingBox();
+		expect(box).not.toBeNull();
+		expect(box!.height).toBeGreaterThanOrEqual(44);
+
+		await retryBtn.click();
+		await expect(partialBanner).toBeHidden();
+		expect(secondModelCalls).toBe(2);
+	});
+});

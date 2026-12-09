@@ -14,10 +14,17 @@ import json
 import sys
 import time
 from collections.abc import Awaitable, Callable
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 from typing import Any
 
+from evfinder.adapters.base import AdapterQuery, AdapterRegistry
+from evfinder.adapters.registry import build_default_registry
+from evfinder.catalog.loader import load_catalog
+from evfinder.catalog.models import Catalog, CatalogMake, CatalogModel
 from evfinder.clock import Clock, SystemClock
+from evfinder.normalize.geo import GeoResolver
+from evfinder.schemas.models import Geo
+from evfinder.settings import Settings, SettingsError
 from evfinder.upstream.client import Httpx2Transport
 from evfinder.upstream.token_bucket import HostBudgetRegistry
 from evfinder.upstream.types import (
@@ -56,8 +63,76 @@ def build_ford_ua_matrix(version: str) -> tuple[tuple[str, str], ...]:
     )
 
 
-def build_legacy_make_probes() -> tuple[tuple[str, UpstreamRequest], ...]:
-    """Gate 2 minimal search probe request for each of the 10 legacy makes (UPS-006)."""
+DEFAULT_PROBE_ZIP = "90210"
+DEFAULT_PROBE_RADIUS = 25
+_FALLBACK_PROBE_GEO = Geo(lat=34.0901, lon=-118.4065, precision="ZIP")
+
+
+def _select_probe_model(
+    catalog: Catalog, make: CatalogMake
+) -> tuple[CatalogModel, tuple[int, ...]] | None:
+    """Pick the first eligible model (preferring enabled models) with years in the active window."""
+    fallback: tuple[CatalogModel, tuple[int, ...]] | None = None
+    for model in make.models:
+        if model.lifecycle == "retired":
+            continue
+        years = catalog.years_in_window(model)
+        if not years:
+            continue
+        if model.enabled:
+            return model, years
+        if fallback is None:
+            fallback = (model, years)
+    return fallback
+
+
+def build_registered_make_probes(
+    catalog: Catalog,
+    registry: AdapterRegistry,
+    *,
+    geo_resolver: GeoResolver | None = None,
+    probe_zip: str = DEFAULT_PROBE_ZIP,
+    probe_radius: int = DEFAULT_PROBE_RADIUS,
+) -> dict[str, UpstreamRequest]:
+    """Build Gate 2 probes directly from every registered adapter's ``build_requests`` (UPS-006)."""
+    probes: dict[str, UpstreamRequest] = {}
+    for make in catalog.makes:
+        adapter = registry.get(make.adapter)
+        if adapter is None:
+            continue
+        picked = _select_probe_model(catalog, make)
+        if picked is None:
+            continue
+        model, years = picked
+        geo: Geo | None = None
+        if adapter.capabilities.needs_geo:
+            geo = geo_resolver.lookup_zip(probe_zip) if geo_resolver is not None else None
+            if geo is None:
+                geo = _FALLBACK_PROBE_GEO
+        query = AdapterQuery(
+            model=model,
+            years=years,
+            zip=probe_zip,
+            radius_mi=probe_radius,
+            geo=geo,
+        )
+        requests = adapter.build_requests(query)
+        if not requests:
+            continue
+        probes[make.slug] = replace(requests[0], max_retries=0)
+    return probes
+
+
+def _default_probe_settings() -> Settings:
+    """Read real environment settings (Cloud Run), falling back to local mode when unconfigured."""
+    try:
+        return Settings()
+    except SettingsError:
+        return Settings(env="local", edge_auth_enabled=False)
+
+
+def _unregistered_legacy_probes() -> dict[str, UpstreamRequest]:
+    """Temporary Gate 2 fallbacks for unregistered legacy makes; overridden as lanes register."""
     audi_query = (
         "query StockCarSearch("
         "$stockIdentifier: StockIdentifierInput!, "
@@ -73,213 +148,200 @@ def build_legacy_make_probes() -> tuple[tuple[str, UpstreamRequest], ...]:
         'minModelYear: 2026 maxModelYear: 2026 statuses: ["0","1","2","3","4","5"] }, '
         "pagination: { pageIndex: 1, pageSize: 1 }) { numberOfFilteredVehicles } }"
     )
-    return (
-        (
-            "audi",
-            UpstreamRequest(
-                method="POST",
-                url="https://omnigraph.audi.com/graphql",
-                headers={
-                    "Accept": "application/json",
-                    "Content-Type": "application/json",
-                    "apollographql-client-name": "audiusa",
-                    "apollographql-client-version": "1.0.0",
-                },
-                json_body={
-                    "operationName": "StockCarSearch",
-                    "query": audi_query,
-                    "variables": {
-                        "stockIdentifier": {
-                            "marketIdentifier": {"brand": "A", "country": "us", "language": "en"},
-                            "stockCarsType": "NEW",
-                        },
-                        "searchParameter": {
-                            "geo": {"latitude": 34.0901, "longitude": -118.4065, "maxDistance": 25},
-                            "paging": {"limit": 1, "offset": 0},
-                            "sort": {"id": "BY_DISTANCE", "direction": "ASC"},
-                            "criteria": [
-                                {"id": "model-range", "items": ["q6etron"]},
-                                {"id": "stat-import", "items": ["AGC_USA_JDP"]},
-                                {"id": "sold-order", "items": ["no"]},
-                            ],
-                        },
+    return {
+        "audi": UpstreamRequest(
+            method="POST",
+            url="https://omnigraph.audi.com/graphql",
+            headers={
+                "Accept": "application/json",
+                "Content-Type": "application/json",
+                "apollographql-client-name": "audiusa",
+                "apollographql-client-version": "1.0.0",
+            },
+            json_body={
+                "operationName": "StockCarSearch",
+                "query": audi_query,
+                "variables": {
+                    "stockIdentifier": {
+                        "marketIdentifier": {"brand": "A", "country": "us", "language": "en"},
+                        "stockCarsType": "NEW",
+                    },
+                    "searchParameter": {
+                        "geo": {"latitude": 34.0901, "longitude": -118.4065, "maxDistance": 25},
+                        "paging": {"limit": 1, "offset": 0},
+                        "sort": {"id": "BY_DISTANCE", "direction": "ASC"},
+                        "criteria": [
+                            {"id": "model-range", "items": ["q6etron"]},
+                            {"id": "stat-import", "items": ["AGC_USA_JDP"]},
+                            {"id": "sold-order", "items": ["no"]},
+                        ],
                     },
                 },
-                max_retries=0,
-            ),
+            },
+            max_retries=0,
         ),
-        (
-            "bmw",
-            UpstreamRequest(
-                method="POST",
-                url="https://www.bmwusa.com/inventory/graphql",
-                headers={
-                    "Accept": "application/json",
-                    "Content-Type": "application/json",
-                    "Referer": "https://www.bmwusa.com/inventory.html",
-                },
-                json_body={"query": bmw_query},
-                max_retries=0,
-            ),
+        "bmw": UpstreamRequest(
+            method="POST",
+            url="https://www.bmwusa.com/inventory/graphql",
+            headers={
+                "Accept": "application/json",
+                "Content-Type": "application/json",
+                "Referer": "https://www.bmwusa.com/inventory.html",
+            },
+            json_body={"query": bmw_query},
+            max_retries=0,
         ),
-        (
-            "cadillac",
-            UpstreamRequest(
-                method="POST",
-                url="https://www.cadillac.com/cadillac/shopping/api/aec-cp-discovery-api/p/v1/vehicles/search",
-                headers={
-                    "Accept": "application/json",
-                    "Content-Type": "application/json",
-                    "Referer": "https://www.cadillac.com/shopping/inventory/search/lyriq/2026",
-                    "oemId": "GM",
-                    "programId": "CADILLAC",
-                    "dealerId": "0",
-                    "tenantId": "0",
-                    "client": "T1_VSR",
+        "cadillac": UpstreamRequest(
+            method="POST",
+            url="https://www.cadillac.com/cadillac/shopping/api/aec-cp-discovery-api/p/v1/vehicles/search",
+            headers={
+                "Accept": "application/json",
+                "Content-Type": "application/json",
+                "Referer": "https://www.cadillac.com/shopping/inventory/search/lyriq/2026",
+                "oemId": "GM",
+                "programId": "CADILLAC",
+                "dealerId": "0",
+                "tenantId": "0",
+                "client": "T1_VSR",
+            },
+            json_body={
+                "filters": {
+                    "vehicleCategory": {"values": ["EV"]},
+                    "year": {"values": ["2026"]},
+                    "model": {"values": ["lyriq"]},
+                    "geo": {"zipCode": "90210", "radius": 25},
                 },
-                json_body={
-                    "filters": {
-                        "vehicleCategory": {"values": ["EV"]},
-                        "year": {"values": ["2026"]},
-                        "model": {"values": ["lyriq"]},
-                        "geo": {"zipCode": "90210", "radius": 25},
-                    },
-                    "sort": {"name": "distance", "order": "ASC"},
-                    "paymentTypes": ["CASH"],
-                    "pagination": {"size": 1},
-                },
-                max_retries=0,
-            ),
+                "sort": {"name": "distance", "order": "ASC"},
+                "paymentTypes": ["CASH"],
+                "pagination": {"size": 1},
+            },
+            max_retries=0,
         ),
-        (
-            "chevrolet",
-            UpstreamRequest(
-                method="POST",
-                url="https://www.chevrolet.com/chevrolet/shopping/api/aec-cp-discovery-api/p/v1/vehicles/search",
-                headers={
-                    "Accept": "application/json",
-                    "Content-Type": "application/json",
-                    "Referer": "https://www.chevrolet.com/shopping/inventory/search",
-                    "oemId": "GM",
-                    "programId": "CHEVROLET",
-                    "dealerId": "0",
-                    "tenantId": "0",
-                    "client": "T1_VSR",
+        "chevrolet": UpstreamRequest(
+            method="POST",
+            url="https://www.chevrolet.com/chevrolet/shopping/api/aec-cp-discovery-api/p/v1/vehicles/search",
+            headers={
+                "Accept": "application/json",
+                "Content-Type": "application/json",
+                "Referer": "https://www.chevrolet.com/shopping/inventory/search",
+                "oemId": "GM",
+                "programId": "CHEVROLET",
+                "dealerId": "0",
+                "tenantId": "0",
+                "client": "T1_VSR",
+            },
+            json_body={
+                "filters": {
+                    "stockType": {"values": ["DealerStock"]},
+                    "year": {"values": ["2026"]},
+                    "model": {"values": ["equinox ev"]},
+                    "geo": {"zipCode": "90210", "radius": 25},
                 },
-                json_body={
-                    "filters": {
-                        "stockType": {"values": ["DealerStock"]},
-                        "year": {"values": ["2026"]},
-                        "model": {"values": ["equinox ev"]},
-                        "geo": {"zipCode": "90210", "radius": 25},
-                    },
-                    "sort": {"name": "distance", "order": "ASC"},
-                    "paymentTypes": ["CASH"],
-                    "pagination": {"size": 1},
-                },
-                max_retries=0,
-            ),
+                "sort": {"name": "distance", "order": "ASC"},
+                "paymentTypes": ["CASH"],
+                "pagination": {"size": 1},
+            },
+            max_retries=0,
         ),
-        (
-            "ford",
-            UpstreamRequest(
-                method="GET",
-                url=FORD_VEHICLES_URL,
-                params=dict(FORD_VEHICLES_PARAMS),
-                headers={"Accept": "application/json"},
-                max_retries=0,
-            ),
+        "ford": UpstreamRequest(
+            method="GET",
+            url=FORD_VEHICLES_URL,
+            params=dict(FORD_VEHICLES_PARAMS),
+            headers={"Accept": "application/json"},
+            max_retries=0,
         ),
-        (
-            "genesis",
-            UpstreamRequest(
-                method="GET",
-                url="https://www.genesis.com/bin/api/v2/inventory/search",
-                params={"model": "gv60", "zip": "90210", "radius": "25", "maxdealers": "100"},
-                headers={
-                    "Accept": "application/json",
-                    "Referer": "https://www.genesis.com/us/en/new/inventory.html",
-                },
-                max_retries=0,
-            ),
+        "genesis": UpstreamRequest(
+            method="GET",
+            url="https://www.genesis.com/bin/api/v2/inventory/search",
+            params={"model": "gv60", "zip": "90210", "radius": "25", "maxdealers": "100"},
+            headers={
+                "Accept": "application/json",
+                "Referer": "https://www.genesis.com/us/en/new/inventory.html",
+            },
+            max_retries=0,
         ),
-        (
-            "gmc",
-            UpstreamRequest(
-                method="POST",
-                url="https://www.gmc.com/gmc/shopping/api/aec-cp-discovery-api/p/v1/vehicles/search",
-                headers={
-                    "Accept": "application/json",
-                    "Content-Type": "application/json",
-                    "Referer": "https://www.gmc.com/",
-                    "oemId": "GM",
-                    "programId": "GMC",
-                    "dealerId": "0",
-                    "tenantId": "0",
-                    "client": "T1_VSR",
+        "gmc": UpstreamRequest(
+            method="POST",
+            url="https://www.gmc.com/gmc/shopping/api/aec-cp-discovery-api/p/v1/vehicles/search",
+            headers={
+                "Accept": "application/json",
+                "Content-Type": "application/json",
+                "Referer": "https://www.gmc.com/",
+                "oemId": "GM",
+                "programId": "GMC",
+                "dealerId": "0",
+                "tenantId": "0",
+                "client": "T1_VSR",
+            },
+            json_body={
+                "filters": {
+                    "geo": {"zipCode": "90210", "radius": 25},
+                    "model": {"values": ["sierra ev"]},
                 },
-                json_body={
-                    "filters": {
-                        "geo": {"zipCode": "90210", "radius": 25},
-                        "model": {"values": ["sierra ev"]},
-                    },
-                    "sort": {"name": "distance", "order": "ASC"},
-                    "paymentTypes": ["CASH"],
-                    "pagination": {"size": 1},
-                },
-                max_retries=0,
-            ),
+                "sort": {"name": "distance", "order": "ASC"},
+                "paymentTypes": ["CASH"],
+                "pagination": {"size": 1},
+            },
+            max_retries=0,
         ),
-        (
-            "hyundai",
-            UpstreamRequest(
-                method="POST",
-                url="https://papp-bsi-api.hyundaiusa.com/inventory/item/v2/search",
-                headers={"Accept": "application/json", "Content-Type": "application/json"},
-                json_body={
-                    "zipCode": "90210",
-                    "distance": 25,
-                    "page": 1,
-                    "pageSize": 1,
-                    "modelYear": [2026],
-                    "modelName": [{"code": "5004", "trims": []}],
-                    "sort": {"attributeName": "distance", "order": "asc"},
-                },
-                max_retries=0,
-            ),
+        "kia": UpstreamRequest(
+            method="POST",
+            url="https://www.kia.com/us/services/en/inventory/initial",
+            headers={
+                "Accept": "application/json",
+                "Content-Type": "application/json",
+                "Origin": "https://www.kia.com",
+                "Referer": "https://www.kia.com/us/en/inventory/result?zipCode=90210&seriesId=NAE&year=2026",
+            },
+            json_body={
+                "series": "NAE",
+                "year": 2026,
+                "zipCode": "90210",
+                "status": ["DS", "IT"],
+                "selectedRange": 25,
+                "currentRange": 25,
+            },
+            max_retries=0,
         ),
-        (
-            "kia",
-            UpstreamRequest(
-                method="POST",
-                url="https://www.kia.com/us/services/en/inventory/initial",
-                headers={
-                    "Accept": "application/json",
-                    "Content-Type": "application/json",
-                    "Origin": "https://www.kia.com",
-                    "Referer": "https://www.kia.com/us/en/inventory/result?zipCode=90210&seriesId=NAE&year=2026",
-                },
-                json_body={
-                    "series": "NAE",
-                    "year": 2026,
-                    "zipCode": "90210",
-                    "status": ["DS", "IT"],
-                    "selectedRange": 25,
-                    "currentRange": 25,
-                },
-                max_retries=0,
-            ),
+        "volkswagen": UpstreamRequest(
+            method="GET",
+            url="https://www.vw.com/en/inventory.html",
+            headers={"Accept": "text/html,application/json"},
+            max_retries=0,
         ),
-        (
-            "volkswagen",
-            UpstreamRequest(
-                method="GET",
-                url="https://www.vw.com/en/inventory.html",
-                headers={"Accept": "text/html,application/json"},
-                max_retries=0,
-            ),
-        ),
+    }
+
+
+def build_gate2_probes(
+    *,
+    catalog: Catalog | None = None,
+    registry: AdapterRegistry | None = None,
+    geo_resolver: GeoResolver | None = None,
+    settings: Settings | None = None,
+    probe_zip: str = DEFAULT_PROBE_ZIP,
+    probe_radius: int = DEFAULT_PROBE_RADIUS,
+) -> tuple[tuple[str, UpstreamRequest], ...]:
+    """Gate 2 probe requests: registered adapters via ``build_requests``, plus unregistered fallbacks."""
+    cfg = settings if settings is not None else _default_probe_settings()
+    active_catalog = catalog if catalog is not None else load_catalog(cfg.catalog_dir)
+    active_registry = registry if registry is not None else build_default_registry(cfg)
+    active_geo = geo_resolver if geo_resolver is not None else GeoResolver.from_dir(cfg.geo_dir)
+
+    merged = _unregistered_legacy_probes()
+    merged.update(
+        build_registered_make_probes(
+            active_catalog,
+            active_registry,
+            geo_resolver=active_geo,
+            probe_zip=probe_zip,
+            probe_radius=probe_radius,
+        )
     )
+    return tuple(sorted(merged.items()))
+
+
+# Backwards-compatible alias retained for pre-Wave-1 callers and tests.
+build_legacy_make_probes = build_gate2_probes
 
 
 @dataclass(frozen=True, slots=True)
@@ -344,12 +406,39 @@ async def run_probe_egress(
     delay_seconds: float = 0.0,
     read_timeout: float = 15.0,
     sleep_fn: SleepFn = asyncio.sleep,
+    catalog: Catalog | None = None,
+    registry: AdapterRegistry | None = None,
+    geo_resolver: GeoResolver | None = None,
+    settings: Settings | None = None,
 ) -> dict[str, Any]:
-    """Execute Gate 1 (Ford UA matrix) and Gate 2 (10 legacy makes) and return a JSON report."""
+    """Execute Gate 1 (Ford UA matrix) and Gate 2 (registered + legacy makes) and return a report."""
+    legacy_probes = build_gate2_probes(
+        catalog=catalog,
+        registry=registry,
+        geo_resolver=geo_resolver,
+        settings=settings,
+    )
+    ford_base_req = dict(legacy_probes).get("ford")
+
     # Gate 1: Ford Akamai UA matrix
     ford_results: dict[str, Any] = {}
     for label, ua in build_ford_ua_matrix(version):
         samples: list[ProbeSample] = []
+        ford_vehicles_req = (
+            replace(
+                ford_base_req,
+                headers={**ford_base_req.headers, "User-Agent": ua},
+                max_retries=0,
+            )
+            if ford_base_req is not None
+            else UpstreamRequest(
+                method="GET",
+                url=FORD_VEHICLES_URL,
+                params=dict(FORD_VEHICLES_PARAMS),
+                headers={"Accept": "application/json", "User-Agent": ua},
+                max_retries=0,
+            )
+        )
         endpoints: tuple[tuple[str, UpstreamRequest], ...] = (
             (
                 "nameplates",
@@ -360,16 +449,7 @@ async def run_probe_egress(
                     max_retries=0,
                 ),
             ),
-            (
-                "vehicles",
-                UpstreamRequest(
-                    method="GET",
-                    url=FORD_VEHICLES_URL,
-                    params=dict(FORD_VEHICLES_PARAMS),
-                    headers={"Accept": "application/json", "User-Agent": ua},
-                    max_retries=0,
-                ),
-            ),
+            ("vehicles", ford_vehicles_req),
         )
         for _round in range(ford_rounds):
             for ep_name, req in endpoints:
@@ -402,9 +482,9 @@ async def run_probe_egress(
             "samples": [asdict(s) for s in samples],
         }
 
-    # Gate 2: One minimal search probe per legacy make
+    # Gate 2: One minimal search probe per make (registered adapters first)
     legacy_results: list[MakeProbeResult] = []
-    for make, req in build_legacy_make_probes():
+    for make, req in legacy_probes:
         status, ok, latency_ms, size, err = await _send_probe(
             transport, req, read_timeout=read_timeout
         )

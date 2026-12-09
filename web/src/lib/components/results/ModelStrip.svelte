@@ -23,22 +23,25 @@
 		return { n, from: Number.isFinite(min) ? min : null };
 	}
 
-	function capLabel(key: string, n: number): { prefix: string; note: string } | null {
+	function capLabel(key: string, n: number): { prefix: string; note: string; scope?: string } | null {
 		const meta = results.metaFor(key);
 		if (!meta) return null;
+		const scope = meta.scopeLabel?.trim() || undefined;
 		const pageCap = meta.warnings.find((w) => w.code === 'PAGE_CAP');
 		if (pageCap) {
 			const ordered = (pageCap.params as { distanceOrdered?: boolean } | null)?.distanceOrdered !== false;
 			return {
 				prefix: ordered ? 'Nearest' : 'First',
-				note: pageCap.message
+				note: pageCap.message,
+				scope
 			};
 		}
 		const windowCap = meta.warnings.find((w) => w.code === 'UPSTREAM_WINDOW_CAP');
 		if (windowCap || !meta.totalsAllowed) {
 			return {
 				prefix: 'Nearest',
-				note: windowCap?.message ?? `Showing the nearest ${n} vehicles returned by the manufacturer.`
+				note: windowCap?.message ?? `Showing the nearest ${n} vehicles returned by the manufacturer.`,
+				scope
 			};
 		}
 		return null;
@@ -95,7 +98,7 @@
 										<Disclaimer
 											label="About {plainName(m.model)} results"
 											text={cap.note}
-											source="Source: {m.make}"
+											source={cap.scope ? `Source: ${m.make} · ${cap.scope}` : `Source: ${m.make}`}
 										/>
 									</span>
 								{:else}

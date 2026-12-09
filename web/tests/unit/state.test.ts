@@ -313,6 +313,12 @@ describe('ResultsState (SRCH-006, CAT-005, FLT-*, RES-*, MSG-001)', () => {
 		expect(state.allFailed).toBe(false);
 		expect(state.loads['hyundai/ioniq-5']?.state).toBe('ready');
 		expect(state.loads['hyundai/ioniq-6']?.state).toBe('error');
+		expect(state.partialFailedModels).toEqual([
+			expect.objectContaining({
+				key: 'hyundai/ioniq-6',
+				error: expect.objectContaining({ code: 'UPSTREAM_ERROR', message: 'Upstream 502' })
+			})
+		]);
 		expect(state.all).toHaveLength(1);
 		expect(reported).toHaveLength(1);
 
@@ -323,6 +329,7 @@ describe('ResultsState (SRCH-006, CAT-005, FLT-*, RES-*, MSG-001)', () => {
 		expect(fetcher).toHaveBeenCalledTimes(1);
 		expect(fetcher).toHaveBeenCalledWith('hyundai', 'ioniq-6', '90210', 25, expect.any(Object));
 		expect(state.all).toHaveLength(2);
+		expect(state.partialFailedModels).toEqual([]);
 	});
 
 	it('handles all-failed error state, retryAll, MAKE_DISABLED 503, and noInventory', async () => {

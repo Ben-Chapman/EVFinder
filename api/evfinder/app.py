@@ -11,7 +11,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
 
 from evfinder.adapters.base import AdapterRegistry
-from evfinder.adapters.hyundai import HyundaiAdapter
+from evfinder.adapters.registry import build_default_registry
 from evfinder.catalog.loader import load_catalog
 from evfinder.catalog.models import Catalog
 from evfinder.clock import Clock, SystemClock
@@ -127,7 +127,7 @@ def create_app(
         tolerance_miles=cfg.geo_distance_tolerance_miles,
         tolerance_ratio=cfg.geo_distance_tolerance_ratio,
     )
-    active_registry = registry or AdapterRegistry([HyundaiAdapter(page_size=cfg.hyundai_page_size)])
+    active_registry = registry or build_default_registry(cfg)
 
     breakers: dict[str, CircuitBreaker] = {}
     rate_limiter = RateLimiter(

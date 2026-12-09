@@ -189,11 +189,25 @@ def test_build_dealer_registry_csv_fixture_dedupe_determinism_diff_and_ford_gati
 
     out_dir = tmp_path / "out"
 
-    # 1. Default run builds ONLY config include=true makes (hyundai; Ford excluded).
+    # Verify committed config enables both hyundai and ford (Q39 Wave 1 Overture decision).
+    real_cfg = json.loads(_CONFIG_PATH.read_text(encoding="utf-8"))
+    by_slug = {m["slug"]: m for m in real_cfg["makes"]}
+    assert by_slug["hyundai"]["include"] is True
+    assert by_slug["ford"]["include"] is True
+
+    # Local config with hyundai enabled and ford disabled tests include gating deterministically.
+    test_cfg = {
+        **real_cfg,
+        "makes": [{**m, "include": False} if m["slug"] == "ford" else m for m in real_cfg["makes"]],
+    }
+    test_cfg_path = tmp_path / "makes.json"
+    test_cfg_path.write_text(json.dumps(test_cfg), encoding="utf-8")
+
+    # 1. Default run builds ONLY config include=true makes (hyundai; disabled make excluded).
     rc = bdr.main(
         [
             "--config",
-            str(_CONFIG_PATH),
+            str(test_cfg_path),
             "--input",
             str(csv_path),
             "--out-dir",
@@ -231,7 +245,7 @@ def test_build_dealer_registry_csv_fixture_dedupe_determinism_diff_and_ford_gati
     rc2 = bdr.main(
         [
             "--config",
-            str(_CONFIG_PATH),
+            str(test_cfg_path),
             "--input",
             str(csv_path),
             "--out-dir",
@@ -272,7 +286,7 @@ def test_build_dealer_registry_csv_fixture_dedupe_determinism_diff_and_ford_gati
     rc3 = bdr.main(
         [
             "--config",
-            str(_CONFIG_PATH),
+            str(test_cfg_path),
             "--input",
             str(json_v2),
             "--out-dir",
@@ -285,11 +299,11 @@ def test_build_dealer_registry_csv_fixture_dedupe_determinism_diff_and_ford_gati
     assert "+1 added, -1 removed, ~1 moved" in diff_out
     assert "Braman Hyundai" in diff_out
 
-    # 4. Ford cannot be built without --include-disabled, and builds cleanly when explicitly enabled.
+    # 4. A disabled make cannot be built without --include-disabled, and builds when explicitly enabled.
     rc_ford_blocked = bdr.main(
         [
             "--config",
-            str(_CONFIG_PATH),
+            str(test_cfg_path),
             "--make",
             "ford",
             "--input",
@@ -304,7 +318,7 @@ def test_build_dealer_registry_csv_fixture_dedupe_determinism_diff_and_ford_gati
     rc_ford_ok = bdr.main(
         [
             "--config",
-            str(_CONFIG_PATH),
+            str(test_cfg_path),
             "--make",
             "ford",
             "--include-disabled",

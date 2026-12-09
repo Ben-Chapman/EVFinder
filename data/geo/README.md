@@ -24,7 +24,8 @@ Zero network geocoding occurs at runtime.
   street, website domain, distance, and category tie-breakers, gated by the `UPS-011`
   distance sanity check) and emitted at `ADDRESS` precision.
   - Only makes configured with `include: true` in `scripts/geo/makes.json` are generated and
-    committed (`hyundai` in Q37; `ford` remains `include: false` while `geoRegistryAllowed=false`).
+    committed (`hyundai` in Q37; `ford` enabled in Stage 0 for the independent Overture registry
+    only per Q39, with hand-kept `dealers/*.json` overrides remaining Ford-free).
   - Optional build-time `--census-check` validates rows against the U.S. Census Geocoder batch
     API and flags coordinates disagreeing by > 1 mile for human review without auto-dropping.
 

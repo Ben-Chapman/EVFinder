@@ -19,7 +19,7 @@ from evfinder.core.gcs_cache import CacheTierStatus, TieredCache
 from evfinder.core.observability import DriftTracker, MetricsRecorder, emit_event
 from evfinder.normalize.geo import GeoResolver
 from evfinder.normalize.pipeline import normalize_dealer, normalize_vehicle_core
-from evfinder.schemas.models import Dealer, Listing, VinDetailResponse
+from evfinder.schemas.models import Dealer, Links, Listing, VinDetailResponse
 from evfinder.settings import Settings
 from evfinder.upstream.circuit_breaker import CircuitBreaker
 from evfinder.upstream.types import (
@@ -29,6 +29,15 @@ from evfinder.upstream.types import (
     UpstreamTimeoutError,
     UpstreamTransport,
 )
+
+
+def _merge_links(primary: Links, fallback: Links) -> Links:
+    """Return ``primary`` links with any missing URLs backfilled from ``fallback``."""
+    return Links(
+        dealer_vehicle_page=primary.dealer_vehicle_page or fallback.dealer_vehicle_page,
+        window_sticker=primary.window_sticker or fallback.window_sticker,
+        online_sales=primary.online_sales or fallback.online_sales,
+    )
 
 
 @dataclass(frozen=True, slots=True)
@@ -335,8 +344,9 @@ class VinDetailService:
             make=make,
             model=resolved_model,
             dealer_code=dealer_code,
+            policy=adapter.policy,
         )
-        # Preserve inventory media/swatch when the VIN detail endpoint omits them.
+        # Preserve inventory media/swatch/links when the VIN detail endpoint omits them.
         if index_entry is not None:
             updates: dict[str, Any] = {}
             if core.media.primary is None and index_entry.vehicle.media.primary is not None:
@@ -351,11 +361,9 @@ class VinDetailService:
                 and index_entry.vehicle.interior_swatch_hex is not None
             ):
                 updates["interior_swatch_hex"] = index_entry.vehicle.interior_swatch_hex
-            if (
-                core.links.dealer_vehicle_page is None
-                and index_entry.vehicle.links.dealer_vehicle_page is not None
-            ):
-                updates["links"] = index_entry.vehicle.links
+            merged_core_links = _merge_links(core.links, index_entry.vehicle.links)
+            if merged_core_links != core.links:
+                updates["links"] = merged_core_links
             if updates:
                 core = core.model_copy(update=updates)
 
@@ -364,15 +372,12 @@ class VinDetailService:
             dealer=dealer_obj,
             retrieved_at=fetched_at,
         )
+        merged_detail_links = _merge_links(parsed.links, core.links)
         detail_resp = VinDetailResponse(
             vin=vin,
             listing=listing,
             items=list(parsed.items),
-            links=parsed.links
-            if parsed.links.dealer_vehicle_page
-            or parsed.links.window_sticker
-            or parsed.links.online_sales
-            else core.links,
+            links=merged_detail_links,
             media=parsed.media,
         )
 
@@ -418,7 +423,7 @@ class VinDetailService:
                 transport=self._transport,
                 clock=self._clock,
                 model=model,
-                read_timeout=self._settings.upstream_read_timeout,
+                read_timeout=self._settings.read_timeout_for(adapter.id),
             )
         except asyncio.CancelledError:
             breaker.release_half_open()

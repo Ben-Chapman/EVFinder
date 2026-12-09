@@ -4,7 +4,14 @@ from __future__ import annotations
 
 from datetime import datetime
 
-from evfinder.adapters.base import Adapter, AdapterQuery, ParsedInventory, RawDealer, RawVehicle
+from evfinder.adapters.base import (
+    Adapter,
+    AdapterQuery,
+    ParsedInventory,
+    RawDealer,
+    RawVehicle,
+    TermsPolicy,
+)
 from evfinder.catalog.models import Catalog, CatalogMake, CatalogModel
 from evfinder.core.observability import DriftTracker
 from evfinder.normalize.color_family import classify_color_family, resolve_interior_swatch_hex
@@ -16,6 +23,7 @@ from evfinder.normalize.formatters import (
 )
 from evfinder.normalize.geo import GeoResolver, derive_dealer_code, haversine_miles
 from evfinder.schemas.models import (
+    Attribution,
     Availability,
     Dealer,
     InventoryMeta,
@@ -80,6 +88,7 @@ def normalize_vehicle_core(
     make: CatalogMake,
     model: CatalogModel,
     dealer_code: str | None,
+    policy: TermsPolicy | None = None,
 ) -> VehicleCore:
     ext_color = title_case(raw.exterior_color)
     int_color = title_case(raw.interior_color)
@@ -90,6 +99,16 @@ def normalize_vehicle_core(
         if raw.advertised_price is not None and raw.advertised_price > 0
         else None
     )
+    attribution = raw.attribution
+    if policy is not None and policy.required_disclaimers:
+        policy_disclaimer = " ".join(policy.required_disclaimers)
+        if attribution is None:
+            attribution = Attribution(disclaimer=policy_disclaimer)
+        elif not attribution.disclaimer:
+            attribution = Attribution(
+                disclaimer=policy_disclaimer,
+                source_label=attribution.source_label,
+            )
     return VehicleCore(
         vin=raw.vin.upper(),
         make=make.name,
@@ -120,7 +139,7 @@ def normalize_vehicle_core(
         upstream_days_on_lot=raw.upstream_days_on_lot,
         media=raw.media,
         links=raw.links,
-        attribution=raw.attribution,
+        attribution=attribution,
     )
 
 
@@ -241,6 +260,7 @@ def normalize_inventory(
             make=make,
             model=model,
             dealer_code=dealer_code,
+            policy=adapter.policy,
         )
         vehicles.append(
             Vehicle(
@@ -281,6 +301,8 @@ def normalize_inventory(
             warnings=synced_warnings,
             unreported_fields=list(adapter.capabilities.unreported_fields),
             totals_allowed=adapter.policy.totals_allowed,
+            disclaimers=list(adapter.policy.required_disclaimers),
+            scope_label=adapter.policy.scope_label,
             fetched_at=fetched_at,
             source=make.slug,
             origin=origin,
@@ -322,6 +344,8 @@ def filter_response_by_radius(
             warnings=synced_warnings,
             unreported_fields=list(response.meta.unreported_fields),
             totals_allowed=response.meta.totals_allowed,
+            disclaimers=list(response.meta.disclaimers),
+            scope_label=response.meta.scope_label,
             fetched_at=response.meta.fetched_at,
             source=response.meta.source,
             origin=response.meta.origin,

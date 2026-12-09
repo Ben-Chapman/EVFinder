@@ -1,0 +1,292 @@
+"""Shared parametrized adapter conformance assertions (UPS-001, UPS-002, UPS-010, TST-003).
+
+Every adapter registered in ``evfinder.adapters.registry.REGISTERED_ADAPTERS`` is verified by
+``api/tests/contract/test_adapter_conformance.py`` using the helpers below. Wave 1 lanes append an
+``AdapterFixtureSpec`` to ``ADAPTER_FIXTURE_SPECS`` so their recorded cassettes automatically run
+through schema, normalization, empty-response, detail, and challenge-rejection checks.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+from collections.abc import Sequence
+from dataclasses import dataclass
+from datetime import UTC, datetime
+from pathlib import Path
+from typing import Any
+from urllib.parse import urlsplit
+
+import jsonschema
+
+from evfinder.adapters.base import (
+    Adapter,
+    AdapterCapabilities,
+    AdapterQuery,
+    HeaderException,
+    ParsedInventory,
+    TermsPolicy,
+)
+from evfinder.catalog.models import Catalog, CatalogMake, CatalogModel
+from evfinder.clock import FixedClock
+from evfinder.core.observability import DriftTracker
+from evfinder.normalize.geo import GeoResolver
+from evfinder.normalize.pipeline import normalize_inventory
+from evfinder.schemas.models import Links, Media
+from evfinder.upstream.types import (
+    UpstreamPayloadError,
+    UpstreamRequest,
+    UpstreamResponse,
+    UpstreamStatusError,
+)
+from tests.support.cassettes import CASSETTES_ROOT, CHALLENGE_403_HTML
+
+_BROWSER_UA_TOKENS_RE = re.compile(
+    r"(Mozilla/|Chrome/|Safari/|AppleWebKit/|Firefox/|Gecko/|Edg/|Opera/)",
+    re.IGNORECASE,
+)
+_PROTECTED_ORIGIN_HEADERS = frozenset({"origin", "referer"})
+_VALID_SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9_-]*$")
+_SAMPLE_VIN = "7YAKR4DA8VY083865"
+
+
+@dataclass(frozen=True, slots=True)
+class AdapterFixtureSpec:
+    """Offline fixture bundle for one registered adapter's conformance checks."""
+
+    adapter_id: str
+    make_slug: str
+    model_slug: str
+    search_zip: str
+    radius_mi: int
+    search_cassettes: tuple[Path, ...]
+    empty_cassette: Path | None = None
+    detail_vin: str | None = None
+    detail_ref: dict[str, Any] | None = None
+    detail_cassette: Path | None = None
+
+
+# Wave 1 lanes append their AdapterFixtureSpec here when merging each make.
+ADAPTER_FIXTURE_SPECS: tuple[AdapterFixtureSpec, ...] = (
+    AdapterFixtureSpec(
+        adapter_id="hyundai",
+        make_slug="hyundai",
+        model_slug="ioniq-5",
+        search_zip="90210",
+        radius_mi=25,
+        search_cassettes=(
+            CASSETTES_ROOT / "hyundai" / "ioniq5_90210_p1.json",
+            CASSETTES_ROOT / "hyundai" / "ioniq5_90210_p2.json",
+        ),
+        empty_cassette=CASSETTES_ROOT / "hyundai" / "ioniq5_empty.json",
+        detail_vin="7YAKR4DA8VY083865",
+        detail_ref={"model_slug": "ioniq-5", "model_year": 2027},
+        detail_cassette=CASSETTES_ROOT / "hyundai" / "ioniq5_vin_detail.json",
+    ),
+)
+
+
+def sample_make_and_model(
+    catalog: Catalog, adapter: Adapter
+) -> tuple[CatalogMake, CatalogModel] | None:
+    """Return the first non-retired catalog (make, model) matching ``adapter.id``."""
+    for make in catalog.makes:
+        if make.adapter != adapter.id:
+            continue
+        for model in make.models:
+            if model.lifecycle != "retired" and catalog.years_in_window(model):
+                return make, model
+    return None
+
+
+def assert_adapter_protocol_and_metadata(adapter: Adapter) -> None:
+    """Verify UPS-001 protocol shape, version, capabilities, image_hosts, and TermsPolicy."""
+    assert isinstance(adapter, Adapter), f"{adapter!r} does not satisfy Adapter protocol"
+    assert isinstance(adapter.id, str) and _VALID_SLUG_RE.fullmatch(adapter.id), (
+        f"Invalid adapter.id: {adapter.id!r}"
+    )
+    assert isinstance(adapter.version, str) and adapter.version.strip(), (
+        f"{adapter.id}: adapter.version must be non-empty"
+    )
+    assert isinstance(adapter.capabilities, AdapterCapabilities)
+    assert isinstance(adapter.policy, TermsPolicy)
+
+    policy = adapter.policy
+    assert policy.max_cache_ttl > 0, f"{adapter.id}: max_cache_ttl must be > 0"
+    assert policy.max_requests_per_search >= 1, f"{adapter.id}: max_requests_per_search >= 1"
+    assert policy.max_retries >= 0, f"{adapter.id}: max_retries >= 0"
+    assert policy.terms_reviewed_at is not None, f"{adapter.id}: terms_reviewed_at required"
+
+    if policy.extra_headers:
+        assert policy.notes and policy.notes.strip(), (
+            f"{adapter.id}: TermsPolicy.notes must document declared extra_headers exceptions"
+        )
+        for exc in policy.extra_headers:
+            assert isinstance(exc, HeaderException)
+            assert exc.name.strip() and exc.value.strip() and exc.reason.strip()
+
+    caps = adapter.capabilities
+    assert caps.max_radius >= 1
+    assert len(caps.allowed_transports) >= 1
+    assert len(caps.image_hosts) >= 1, f"{adapter.id}: capabilities.image_hosts must be declared"
+    for origin in caps.image_hosts:
+        parsed = urlsplit(origin)
+        assert parsed.scheme == "https" and parsed.netloc and parsed.path == "", (
+            f"{adapter.id}: invalid image_host origin {origin!r} (expected https://<host>)"
+        )
+        assert "*" not in origin, f"{adapter.id}: wildcard not allowed in image_hosts: {origin!r}"
+
+
+def validate_adapter_headers(adapter: Adapter, requests: Sequence[UpstreamRequest]) -> list[str]:
+    """Return a list of UPS-002 outbound header policy violations for ``requests``."""
+    violations: list[str] = []
+    declared: dict[str, list[HeaderException]] = {}
+    for exc in adapter.policy.extra_headers:
+        declared.setdefault(exc.name.strip().lower(), []).append(exc)
+
+    def _is_declared(header_name_lower: str, val: str) -> bool:
+        return any(exc.matches(val) for exc in declared.get(header_name_lower, ()))
+
+    for req in requests:
+        if not req.url.startswith("https://"):
+            violations.append(f"{adapter.id}: non-HTTPS upstream URL {req.url!r}")
+        if req.method.upper() not in ("GET", "POST"):
+            violations.append(f"{adapter.id}: unsupported HTTP method {req.method!r}")
+
+        for raw_name, raw_val in req.headers.items():
+            if raw_val is None:  # pyright: ignore[reportUnnecessaryComparison]
+                violations.append(f"{adapter.id}: None header value for {raw_name!r}")
+                continue
+            name_l = raw_name.strip().lower()
+            val_s = raw_val.strip()
+
+            if name_l in _PROTECTED_ORIGIN_HEADERS:
+                if not _is_declared(name_l, val_s):
+                    violations.append(
+                        f"{adapter.id}: undeclared {raw_name!r} header ({val_s!r}) — "
+                        "must be declared in TermsPolicy.extra_headers with a reason"
+                    )
+            elif name_l == "user-agent":
+                if _BROWSER_UA_TOKENS_RE.search(val_s):
+                    if not _is_declared("user-agent", val_s):
+                        violations.append(
+                            f"{adapter.id}: undeclared browser-like User-Agent ({val_s!r}) — "
+                            "must use genuine python-httpx2/<ver> default or a declared HeaderException"
+                        )
+                elif not val_s.startswith("python-httpx2/") and not _is_declared(
+                    "user-agent", val_s
+                ):
+                    violations.append(
+                        f"{adapter.id}: undeclared non-httpx2 User-Agent ({val_s!r}) — "
+                        "must use genuine python-httpx2/<ver> default or a declared HeaderException"
+                    )
+
+        if req.fallback_user_agent and _BROWSER_UA_TOKENS_RE.search(req.fallback_user_agent):
+            violations.append(
+                f"{adapter.id}: fallback_user_agent must never be browser-like ({req.fallback_user_agent!r})"
+            )
+
+    return violations
+
+
+def assert_adapter_headers_compliant(adapter: Adapter, requests: Sequence[UpstreamRequest]) -> None:
+    """Assert every built request satisfies the UPS-002 / §9 Q39 outbound headers policy."""
+    violations = validate_adapter_headers(adapter, requests)
+    assert not violations, "Outbound header policy violations:\n" + "\n".join(violations)
+
+
+def assert_adapter_detail_consistency(adapter: Adapter, model: CatalogModel) -> None:
+    """Verify ``capabilities.has_detail`` agrees with ``build_detail_request``."""
+    sample_ref: dict[str, Any] = {
+        "model_slug": model.slug,
+        "model_year": model.supported_years[0],
+    }
+    req = adapter.build_detail_request(_SAMPLE_VIN, sample_ref, model=model)
+    if adapter.capabilities.has_detail:
+        assert req is not None, (
+            f"{adapter.id}: has_detail=True but build_detail_request returned None"
+        )
+        assert_adapter_headers_compliant(adapter, [req])
+    else:
+        assert req is None, (
+            f"{adapter.id}: has_detail=False but build_detail_request returned a request"
+        )
+
+
+def assert_adapter_rejects_challenge_html(adapter: Adapter, query: AdapterQuery) -> None:
+    """Assert 403 HTML anti-bot challenge responses raise UpstreamPayloadError/UpstreamStatusError."""
+    challenge = UpstreamResponse(
+        status_code=403,
+        headers={"content-type": "text/html; charset=utf-8"},
+        body=CHALLENGE_403_HTML,
+    )
+    raised = False
+    try:
+        adapter.parse([challenge], query)
+    except UpstreamPayloadError, UpstreamStatusError:
+        raised = True
+    assert raised, f"{adapter.id}: parse() did not reject 403 challenge HTML with an UpstreamError"
+
+
+def assert_parsed_inventory_conformance(
+    adapter: Adapter,
+    parsed: ParsedInventory,
+    *,
+    make: CatalogMake,
+    model: CatalogModel,
+    catalog: Catalog,
+    query: AdapterQuery,
+    geo_resolver: GeoResolver,
+    schema_path: Path,
+) -> None:
+    """Verify parsed vehicles normalize cleanly, leak no raw fields, and pass JSON Schema."""
+    assert len(parsed.vehicles) >= 1, f"{adapter.id}: fixture produced 0 vehicles"
+    for rv in parsed.vehicles:
+        assert len(rv.vin) == 17, f"{adapter.id}: invalid VIN length {rv.vin!r}"
+        assert rv.model_year >= 2000, f"{adapter.id}: invalid model_year {rv.model_year}"
+        assert isinstance(rv.media, Media)
+        if adapter.policy.image_policy == "hotlink_only":
+            assert rv.media.hotlink_only is True
+        assert isinstance(rv.links, Links)
+        if rv.seller_type == "DEALER":
+            assert rv.dealer is not None and (rv.dealer.raw_code or rv.dealer.name), (
+                f"{adapter.id}: DEALER vehicle missing dealer identity"
+            )
+
+    clock = FixedClock(datetime(2026, 12, 7, 15, 0, tzinfo=UTC))
+    drift = DriftTracker(clock=clock, version="2.0.0-test")
+    resp = normalize_inventory(
+        parsed=parsed,
+        catalog=catalog,
+        make=make,
+        model=model,
+        adapter=adapter,
+        query=query,
+        geo_resolver=geo_resolver,
+        drift=drift,
+        fetched_at=clock.now(),
+        complete=True,
+        warnings=[],
+    )
+    wire = json.loads(resp.model_dump_json(by_alias=True))
+
+    schema = json.loads(schema_path.read_text(encoding="utf-8"))
+    validator_schema = {
+        "$schema": schema["$schema"],
+        "$defs": schema["$defs"],
+        "$ref": "#/$defs/InventoryResponse",
+    }
+    jsonschema.validate(instance=wire, schema=validator_schema)
+
+    assert len(wire["vehicles"]) >= 1
+    for v in wire["vehicles"]:
+        assert isinstance(v["modelYear"], int)
+        assert v["media"] is not None
+        if v["seller"]["type"] == "DEALER":
+            assert v["dealerCode"], f"{adapter.id}: normalized DEALER vehicle missing dealerCode"
+            assert v["dealerCode"] in wire["dealers"]
+    assert wire["meta"]["disclaimers"] == list(adapter.policy.required_disclaimers)
+    if adapter.policy.scope_label is not None:
+        assert wire["meta"]["scopeLabel"] == adapter.policy.scope_label
+    else:
+        assert "scopeLabel" not in wire["meta"]

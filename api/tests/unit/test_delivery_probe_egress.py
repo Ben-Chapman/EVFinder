@@ -3,10 +3,26 @@
 from __future__ import annotations
 
 import json
-from datetime import UTC, datetime
+from dataclasses import replace
+from datetime import UTC, date, datetime
+from typing import Any
 
-from evfinder.clock import FixedClock
+import pytest
+
+from evfinder.adapters.base import (
+    AdapterCapabilities,
+    AdapterQuery,
+    AdapterRegistry,
+    ParsedDetail,
+    ParsedInventory,
+    TermsPolicy,
+)
+from evfinder.adapters.hyundai import HyundaiAdapter
+from evfinder.catalog.loader import load_catalog
+from evfinder.catalog.models import Catalog, CatalogMake, CatalogModel
+from evfinder.clock import Clock, FixedClock
 from evfinder.jobs import probe_egress
+from evfinder.settings import Settings
 from evfinder.upstream.types import (
     UpstreamRequest,
     UpstreamResponse,
@@ -66,9 +82,26 @@ async def test_probe_egress_all_pass_recommends_httpx2_default() -> None:
     by_make = dict(probe_egress.build_legacy_make_probes())
     assert len(by_make) == 10
 
-    assert by_make["hyundai"].json_body is not None
-    assert by_make["hyundai"].json_body["zipCode"] == "90210"
-    assert by_make["hyundai"].json_body["pageSize"] == 1
+    # Hyundai probe comes directly from HyundaiAdapter.build_requests (no duplicated payload).
+    cfg = Settings(env="test", edge_auth_enabled=False)
+    catalog = load_catalog(cfg.catalog_dir)
+    hyundai_make = catalog.make("hyundai")
+    assert hyundai_make is not None
+    ioniq5 = hyundai_make.model("ioniq-5")
+    assert ioniq5 is not None
+    expected_hyundai = replace(
+        HyundaiAdapter.from_settings(cfg).build_requests(
+            AdapterQuery(
+                model=ioniq5,
+                years=catalog.years_in_window(ioniq5),
+                zip="90210",
+                radius_mi=25,
+                geo=None,
+            )
+        )[0],
+        max_retries=0,
+    )
+    assert by_make["hyundai"] == expected_hyundai
 
     # GM AEC makes use /aec-cp-discovery-api/p/v1/vehicles/search + required headers.
     for gm_make, prog in (("cadillac", "CADILLAC"), ("chevrolet", "CHEVROLET"), ("gmc", "GMC")):
@@ -166,3 +199,165 @@ async def test_cli_async_main_strict_and_non_strict(monkeypatch, capsys) -> None
     rc_strict = await probe_egress._async_main(args_strict)
     assert rc_strict == 1
     assert stub2.closed is True
+
+
+class _SyntheticProbeAdapter:
+    version = "1.0"
+    policy = TermsPolicy(
+        max_cache_ttl=300,
+        history_allowed=False,
+        panel_allowed=False,
+        max_requests_per_search=5,
+        max_retries=2,
+        required_disclaimers=(),
+        link_policy="standard",
+        image_policy="hotlink_only",
+        geo_registry_allowed=True,
+        totals_allowed=True,
+        terms_url=None,
+        terms_reviewed_at=date(2026, 12, 8),
+    )
+
+    def __init__(self, adapter_id: str, url: str, *, needs_geo: bool = False) -> None:
+        self.id = adapter_id
+        self._url = url
+        self.capabilities = AdapterCapabilities(
+            needs_geo=needs_geo,
+            image_hosts=("https://cdn.example.com",),
+        )
+
+    def build_requests(self, q: AdapterQuery) -> list[UpstreamRequest]:
+        params = {"zip": q.zip, "model": q.model.slug}
+        if q.geo is not None:
+            params["lat"] = str(q.geo.lat)
+        return [
+            UpstreamRequest(
+                method="GET",
+                url=self._url,
+                params=params,
+                headers={"Accept": "application/json"},
+                max_retries=2,
+            )
+        ]
+
+    def next_requests(
+        self, first: UpstreamResponse, q: AdapterQuery, *, max_pages: int
+    ) -> list[UpstreamRequest]:
+        del first, q, max_pages
+        return []
+
+    def parse(self, responses: list[UpstreamResponse], q: AdapterQuery) -> ParsedInventory:
+        del responses, q
+        return ParsedInventory(vehicles=(), total_reported=0, total_pages=1)
+
+    def build_detail_request(
+        self, vin: str, ref: dict[str, Any] | None, *, model: CatalogModel | None = None
+    ) -> UpstreamRequest | None:
+        del vin, ref, model
+        return None
+
+    def parse_detail(
+        self,
+        vin: str,
+        response: UpstreamResponse,
+        *,
+        ref: dict[str, Any] | None = None,
+        model: CatalogModel | None = None,
+    ) -> ParsedDetail:
+        del response, ref, model
+        from evfinder.schemas.models import Links
+
+        return ParsedDetail(vin=vin, model_slug=None, vehicle=None, items=(), links=Links())
+
+    async def detail(
+        self,
+        vin: str,
+        ref: dict[str, Any] | None,
+        *,
+        transport: Any,
+        clock: Clock,
+        model: CatalogModel | None = None,
+        read_timeout: float | None = None,
+    ) -> ParsedDetail | None:
+        del vin, ref, transport, clock, model, read_timeout
+        return None
+
+
+async def test_probe_egress_reuses_newly_registered_adapters_without_duplication() -> None:
+    kia_model = CatalogModel(
+        make_slug="kia",
+        slug="ev6",
+        display_name="EV6",
+        body_style="crossover",
+        lifecycle="active",
+        commercial=False,
+        supported_years=(2026,),
+        aliases=(),
+        showcase=(),
+        enabled=True,
+        upstream={"series": "EV6"},
+    )
+    ford_model = CatalogModel(
+        make_slug="ford",
+        slug="mach-e",
+        display_name="Mustang Mach-E",
+        body_style="suv",
+        lifecycle="active",
+        commercial=False,
+        supported_years=(2026,),
+        aliases=(),
+        showcase=(),
+        enabled=True,
+        upstream={"nameplate": "mach-e"},
+    )
+    catalog = Catalog(
+        year_first=2025,
+        year_last=2027,
+        radius_buckets=(25, 50, 100),
+        max_radius=250,
+        makes=(
+            CatalogMake(
+                slug="kia",
+                name="Kia",
+                adapter="kia",
+                brand_color="#05141F",
+                enabled=True,
+                notice=None,
+                models=(kia_model,),
+            ),
+            CatalogMake(
+                slug="ford",
+                name="Ford",
+                adapter="ford",
+                brand_color="#003478",
+                enabled=True,
+                notice=None,
+                models=(ford_model,),
+            ),
+        ),
+    )
+    registry = AdapterRegistry(
+        [
+            _SyntheticProbeAdapter("kia", "https://kia.example.test/search", needs_geo=True),
+            _SyntheticProbeAdapter("ford", "https://ford.example.test/vehicles"),
+        ]
+    )
+    probes = dict(probe_egress.build_legacy_make_probes(catalog=catalog, registry=registry))
+    assert probes["kia"].url == "https://kia.example.test/search"
+    assert probes["kia"].max_retries == 0
+    assert probes["kia"].params is not None
+    assert float(probes["kia"].params["lat"]) == pytest.approx(34.10052, abs=0.01)
+    assert probes["ford"].url == "https://ford.example.test/vehicles"
+
+    # Gate 1 also picks up registered Ford adapter's build_requests automatically.
+    transport = _StubTransport(
+        lambda _req: UpstreamResponse(status_code=200, headers={}, body=b"{}")
+    )
+    await probe_egress.run_probe_egress(
+        transport=transport,
+        clock=FixedClock(datetime(2026, 12, 8, 15, 0, tzinfo=UTC)),
+        ford_rounds=1,
+        catalog=catalog,
+        registry=registry,
+    )
+    assert any(r.url == "https://ford.example.test/vehicles" for r in transport.requests)

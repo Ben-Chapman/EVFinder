@@ -8,7 +8,7 @@ from pathlib import Path
 from typing import Literal, Self
 from urllib.parse import urlsplit
 
-from pydantic import Field, SecretStr, model_validator
+from pydantic import Field, SecretStr, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 _HEADER_TOKEN = re.compile(r"^[!#$%&'*+.^_`|~0-9A-Za-z-]+$")
@@ -130,8 +130,33 @@ class Settings(BaseSettings):
     geo_distance_tolerance_miles: float = Field(default=10.0, ge=0)
     geo_distance_tolerance_ratio: float = Field(default=0.25, ge=0)
 
-    # MFR-HYU
+    # MFR-HYU & per-adapter overrides (NFR-007, UPS-002).
     hyundai_page_size: int = Field(default=24, ge=1, le=24)
+    adapter_page_sizes: dict[str, int] = Field(default_factory=dict)
+    adapter_read_timeouts: dict[str, float] = Field(default_factory=dict)
+
+    @field_validator("adapter_page_sizes", "adapter_read_timeouts", mode="before")
+    @classmethod
+    def _normalize_adapter_override_keys(cls, value: object) -> object:
+        if not isinstance(value, dict):
+            return value
+        normalized: dict[str, object] = {}
+        for raw_key, item in value.items():
+            key = str(raw_key).strip().lower()
+            if key in normalized:
+                raise SettingsError(
+                    f"Duplicate adapter override key after lowercasing: {raw_key!r}."
+                )
+            normalized[key] = item
+        return normalized
+
+    def page_size_for(self, adapter_id: str, default: int) -> int:
+        """Return the configured page size for ``adapter_id``, falling back to ``default``."""
+        return self.adapter_page_sizes.get(adapter_id.lower(), default)
+
+    def read_timeout_for(self, adapter_id: str) -> float:
+        """Return the per-adapter read timeout (seconds), falling back to ``upstream_read_timeout``."""
+        return self.adapter_read_timeouts.get(adapter_id.lower(), self.upstream_read_timeout)
 
     @model_validator(mode="after")
     def _check(self) -> Self:
@@ -148,6 +173,12 @@ class Settings(BaseSettings):
             raise SettingsError("EVF_CORS_ORIGINS cannot be set in production.")
         _validate_map_style_url("EVF_MAP_STYLE_URL_LIGHT", self.map_style_url_light)
         _validate_map_style_url("EVF_MAP_STYLE_URL_DARK", self.map_style_url_dark)
+        for aid, page_size in self.adapter_page_sizes.items():
+            if not aid.strip() or page_size < 1:
+                raise SettingsError(f"EVF_ADAPTER_PAGE_SIZES[{aid!r}] must be >= 1.")
+        for aid, timeout in self.adapter_read_timeouts.items():
+            if not aid.strip() or timeout <= 0:
+                raise SettingsError(f"EVF_ADAPTER_READ_TIMEOUTS[{aid!r}] must be > 0.")
         return self
 
 

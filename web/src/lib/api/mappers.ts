@@ -10,6 +10,7 @@ import type {
 	CatalogResponse,
 	DetailItem,
 	DetailSection,
+	InventoryMeta,
 	Listing,
 	MediaVariant,
 	SearchOrigin,
@@ -32,6 +33,45 @@ const COLOR_FAMILY_MAP: Readonly<Record<string, string>> = {
 	ORANGE_YELLOW: 'other',
 	OTHER: 'other'
 };
+
+export function safeHttpUrl(url: string | null | undefined): string | null {
+	if (!url) return null;
+	const trimmed = url.trim();
+	if (!trimmed) return null;
+	try {
+		const parsed = new URL(trimmed);
+		return parsed.protocol === 'https:' || parsed.protocol === 'http:' ? parsed.toString() : null;
+	} catch {
+		return null;
+	}
+}
+
+export function isPdfUrl(url: string | null | undefined): boolean {
+	return Boolean(url && /\.pdf(?:$|[?#])/i.test(url));
+}
+
+export function vehicleDisclaimer(
+	vehicle: Pick<UiVehicle, 'attribution'>,
+	meta?: Pick<InventoryMeta, 'disclaimers'> | null
+): string | undefined {
+	const direct = vehicle.attribution?.disclaimer?.trim();
+	if (direct) return direct;
+	const joined = meta?.disclaimers
+		?.map((entry) => entry.trim())
+		.filter(Boolean)
+		.join(' ');
+	return joined || undefined;
+}
+
+export function vehicleDisclaimerSource(
+	vehicle: Pick<UiVehicle, 'attribution'>,
+	meta?: Pick<InventoryMeta, 'scopeLabel'> | null
+): string | undefined {
+	const direct = vehicle.attribution?.sourceLabel?.trim();
+	if (direct) return `Source: ${direct}`;
+	const scope = meta?.scopeLabel?.trim();
+	return scope ? `Scope: ${scope}` : undefined;
+}
 
 export function mapColorFamily(family: ApiVehicle['exteriorColorFamily']): string | null {
 	if (!family) return null;

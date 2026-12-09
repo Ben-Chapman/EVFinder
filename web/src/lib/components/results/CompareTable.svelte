@@ -1,10 +1,12 @@
 <script lang="ts">
 	import ArrowDown from '@lucide/svelte/icons/arrow-down';
 	import ArrowUp from '@lucide/svelte/icons/arrow-up';
+	import { vehicleDisclaimer, vehicleDisclaimerSource } from '#lib/api/mappers.ts';
 	import type { SortKey } from '#lib/api/types.ts';
 	import { miles, money } from '#lib/format/format.ts';
 	import { effectivePrice, useResults } from '#lib/state/results.svelte.ts';
 	import { plainName } from '#lib/url/codec.ts';
+	import Disclaimer from '../ui/Disclaimer.svelte';
 	import PaintChip from '../ui/PaintChip.svelte';
 	import PriceDelta from '../ui/PriceDelta.svelte';
 	import Availability from './Availability.svelte';
@@ -86,6 +88,9 @@
 				</thead>
 				<tbody>
 					{#each results.sorted.slice(0, limit) as v (v.vin)}
+						{@const rowMeta = results.metaFor(v.modelKey)}
+						{@const rowDisclaimer = vehicleDisclaimer(v, rowMeta)}
+						{@const rowDisclaimerSource = vehicleDisclaimerSource(v, rowMeta)}
 						<tr class="group" onclick={() => (results.selected = v)}>
 							<td class="col-star w-11"><StarButton vehicle={v} /></td>
 							<td class="col-vehicle">
@@ -115,8 +120,13 @@
 							<td class="col-price text-left">
 								<span class="num block whitespace-nowrap text-[0.9375rem] font-bold">{money(effectivePrice(v))}</span>
 								<span class="mt-0.5 flex flex-nowrap items-center justify-start gap-x-1.5">
-									{#if v.pricing.advertised != null}<span class="num whitespace-nowrap text-ink-3">MSRP {money(v.msrp)}</span>{/if}
-									<PriceDelta vehicle={v} />
+									{#if v.pricing.advertised != null}
+										<span class="num whitespace-nowrap text-ink-3">MSRP {money(v.msrp)}</span>
+										{#if rowDisclaimer}
+											<Disclaimer text={rowDisclaimer} source={rowDisclaimerSource} />
+										{/if}
+									{/if}
+									<PriceDelta vehicle={v} showDisclaimer={v.pricing.advertised == null} />
 								</span>
 							</td>
 							<td class="col-status text-ink-2"><Availability vehicle={v} /></td>

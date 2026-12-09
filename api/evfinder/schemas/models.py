@@ -184,6 +184,8 @@ class InventoryMeta(Wire):
     warnings: list[Warning]
     unreported_fields: list[str]
     totals_allowed: bool
+    disclaimers: list[str] = Field(default_factory=list)
+    scope_label: str | None = _omit()
     fetched_at: datetime
     source: str
     origin: SearchOrigin | None = _omit()

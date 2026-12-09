@@ -3,6 +3,7 @@
 	import FileText from '@lucide/svelte/icons/file-text';
 	import Navigation from '@lucide/svelte/icons/navigation';
 	import { ApiError, cachedVinDetail, isAbortError, loadVinDetail, reportClientError } from '#lib/api/client.ts';
+	import { isPdfUrl, safeHttpUrl, vehicleDisclaimer, vehicleDisclaimerSource } from '#lib/api/mappers.ts';
 	import {
 		DET003_LEFT_SECTIONS,
 		DET003_RIGHT_SECTIONS,
@@ -137,7 +138,10 @@
 	);
 
 	const d = $derived(v ? priceDelta(v) : null);
-	const disclaimer = $derived(v?.attribution?.disclaimer ?? undefined);
+	const modelMeta = $derived(v ? results?.metaFor(v.modelKey) ?? null : null);
+	const disclaimer = $derived(v ? vehicleDisclaimer(v, modelMeta) : undefined);
+	const disclaimerSource = $derived(v ? vehicleDisclaimerSource(v, modelMeta) : undefined);
+	const scopeLabel = $derived(modelMeta?.scopeLabel?.trim() || undefined);
 
 	const rightSections = $derived.by(() => {
 		if (!info) return [] as { name: DetailSection; items: DetailItem[] }[];
@@ -173,7 +177,7 @@
 			street,
 			address,
 			phone: dInfo.phone ?? v.dealer.phone,
-			website: dInfo.websiteUrl ?? v.dealer.websiteUrl,
+			website: safeHttpUrl(dInfo.websiteUrl ?? v.dealer.websiteUrl),
 			precision: dInfo.geo?.precision ?? v.dealer.geo?.precision ?? 'NONE',
 			extraFacts
 		};
@@ -186,13 +190,16 @@
 	);
 
 	const dealerListingUrl = $derived(
-		info?.links.dealerVehiclePage ??
-			info?.links.onlineSales ??
-			v?.links.dealerVehiclePage ??
-			v?.links.onlineSales ??
-			null
+		safeHttpUrl(info?.links.dealerVehiclePage ?? v?.links.dealerVehiclePage)
 	);
-	const windowStickerUrl = $derived(info?.links.windowSticker ?? v?.links.windowSticker ?? null);
+	const rawOnlineSalesUrl = $derived(safeHttpUrl(info?.links.onlineSales ?? v?.links.onlineSales));
+	const onlineSalesUrl = $derived(
+		rawOnlineSalesUrl && rawOnlineSalesUrl !== dealerListingUrl ? rawOnlineSalesUrl : null
+	);
+	const windowStickerUrl = $derived(
+		safeHttpUrl(info?.links.windowSticker ?? v?.links.windowSticker)
+	);
+	const windowStickerIsPdf = $derived(isPdfUrl(windowStickerUrl));
 
 	// Distance is relative to the search's ZIP, so a vehicle-only link shows none (URL-008).
 	const distanceFrom = $derived(!standalone && results ? results.query.zip : null);
@@ -299,11 +306,11 @@
 						<p class="label-micro">{v.pricing.advertised != null ? 'Dealer price' : 'MSRP'}</p>
 						<p class="flex items-center gap-1.5">
 							<span class="display num text-[2rem] leading-none font-bold">{money(effectivePrice(v))}</span>
-							{#if v.pricing.advertised == null && disclaimer}<Disclaimer text={disclaimer} />{/if}
+							{#if v.pricing.advertised == null && disclaimer}<Disclaimer text={disclaimer} source={disclaimerSource} />{/if}
 						</p>
 						{#if v.pricing.advertised != null}
 							<p class="num mt-1.5 text-[0.8125rem] text-ink-2">
-								MSRP {money(v.msrp)}{#if d}<span class={d < 0 ? 'font-semibold text-savings' : 'font-semibold text-markup'}>{` · ${delta(d)} vs MSRP`}</span>{/if}
+								{#if disclaimer}<span class="inline-flex items-center gap-0.5">MSRP {money(v.msrp)}<Disclaimer text={disclaimer} source={disclaimerSource} /></span>{:else}MSRP {money(v.msrp)}{/if}{#if d}<span class={d < 0 ? 'font-semibold text-savings' : 'font-semibold text-markup'}>{` · ${delta(d)} vs MSRP`}</span>{/if}
 							</p>
 						{/if}
 					</div>
@@ -349,7 +356,7 @@
 											tone: sec.name === 'Pricing' ? rowTone(it.label, it.value) : undefined
 										})}
 									{/each}
-									{#if sec.name === 'Pricing' && v.pricing.advertised == null && disclaimer}
+									{#if sec.name === 'Pricing' && disclaimer}
 										<p class="note">{disclaimer}</p>
 									{/if}
 								</section>
@@ -404,7 +411,8 @@
 			<p class="source">
 				{`From ${v.make}'s public inventory${capturedAt ? ` on ${timestamp(capturedAt)}` : ''}. Status: ${v.availability.label} (${STATUS_LABEL[v.availability.status]}).`}
 				{#if v.attribution?.sourceLabel}{` Inventory from ${v.attribution.sourceLabel}.`}{/if}
-				{#if !standalone && results?.metaFor(v.modelKey)?.warnings.some((w) => w.code === 'UPSTREAM_WINDOW_CAP' || w.code === 'PAGE_CAP')}{' Results limited to the nearest vehicles per search.'}{/if}
+				{#if scopeLabel}{` Scope: ${scopeLabel}.`}{/if}
+				{#if !standalone && modelMeta?.warnings.some((w) => w.code === 'UPSTREAM_WINDOW_CAP' || w.code === 'PAGE_CAP')}{' Results limited to the nearest vehicles per search.'}{/if}
 			</p>
 		</article>
 	{:else if shownVin}
@@ -435,20 +443,25 @@
 	{/if}
 
 	{#snippet footer()}
-		{#if v && (dealerListingUrl || windowStickerUrl || mapsHref)}
+		{#if v && (dealerListingUrl || onlineSalesUrl || windowStickerUrl || mapsHref)}
 			<div class="flex flex-wrap gap-2">
 				{#if dealerListingUrl}
 					<a class="btn-volt h-12 min-w-0 flex-1 px-3 text-[0.9375rem] tracking-[0.04em]" href={dealerListingUrl} target="_blank" rel="noopener noreferrer">
 						Dealer listing <ExternalLink size={16} />
 					</a>
 				{/if}
+				{#if onlineSalesUrl}
+					<a class="{dealerListingUrl ? 'btn-ghost' : 'btn-volt'} h-12 min-w-0 flex-1 px-4" href={onlineSalesUrl} target="_blank" rel="noopener noreferrer">
+						Online purchase <ExternalLink size={16} />
+					</a>
+				{/if}
 				{#if windowStickerUrl}
 					<a class="btn-ghost h-12 flex-1 px-4" href={windowStickerUrl} target="_blank" rel="noopener noreferrer">
-						<FileText size={16} /> Window sticker<span class="sr-only"> (PDF)</span>
+						<FileText size={16} /> {windowStickerIsPdf ? 'Window sticker (PDF)' : 'Window sticker'}
 					</a>
 				{/if}
 				{#if mapsHref}
-					<a class="btn-ghost h-12 flex-1 px-4 {dealerListingUrl || windowStickerUrl ? '' : 'basis-full'}" href={mapsHref} target="_blank" rel="noopener noreferrer">
+					<a class="btn-ghost h-12 flex-1 px-4 {dealerListingUrl || onlineSalesUrl || windowStickerUrl ? '' : 'basis-full'}" href={mapsHref} target="_blank" rel="noopener noreferrer">
 						<Navigation size={16} /> Directions
 					</a>
 				{/if}

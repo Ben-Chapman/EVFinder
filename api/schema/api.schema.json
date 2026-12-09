@@ -635,6 +635,13 @@
           "title": "Complete",
           "type": "boolean"
         },
+        "disclaimers": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Disclaimers",
+          "type": "array"
+        },
         "fetchedAt": {
           "format": "date-time",
           "title": "Fetchedat",
@@ -654,6 +661,18 @@
         "returned": {
           "title": "Returned",
           "type": "integer"
+        },
+        "scopeLabel": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Scopelabel"
         },
         "source": {
           "title": "Source",

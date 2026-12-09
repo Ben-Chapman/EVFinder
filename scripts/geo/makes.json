@@ -31,8 +31,8 @@
     },
     {
       "slug": "ford",
-      "include": false,
-      "note": "Excluded pending geoRegistryAllowed decision (UPS-010); flip include=true or pass --include-disabled to generate.",
+      "include": true,
+      "note": "Included for independent Overture Maps Places geo registry only (UPS-010/UPS-011); never derived from Ford API.",
       "brandPatterns": ["\\bford\\b"],
       "namePatterns": ["\\bford\\b"],
       "websitePatterns": ["ford"],

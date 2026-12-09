@@ -91,8 +91,9 @@
 								{/if}
 							</p>
 						{:else}
+							{@const scope = results.metaFor(d.models[0])?.scopeLabel?.trim() || undefined}
 							<p class="rounded-md bg-surface-2 px-3 py-2 text-[0.8125rem] text-ink-2">
-								Nearest listings from this {d.vehicles[0].attribution?.sourceLabel ?? 'dealer'}. Totals aren't provided by {d.make}.
+								{scope ? `Nearest listings (${scope}).` : `Nearest listings from this ${d.vehicles[0].attribution?.sourceLabel ?? 'dealer'}.`} Totals aren't provided by {d.make}.
 							</p>
 						{/if}
 					</div>

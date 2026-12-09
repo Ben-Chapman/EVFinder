@@ -4,13 +4,14 @@ from __future__ import annotations
 
 import math
 from datetime import date
-from typing import Any
+from typing import TYPE_CHECKING, Any
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 from evfinder.adapters.base import (
     AdapterCapabilities,
     AdapterQuery,
     DriftObservation,
+    HeaderException,
     ParsedDetail,
     ParsedInventory,
     RawDealer,
@@ -46,6 +47,9 @@ from evfinder.upstream.types import (
     UpstreamStatusError,
     UpstreamTransport,
 )
+
+if TYPE_CHECKING:
+    from evfinder.settings import Settings
 
 BSI_SEARCH_URL = "https://papp-bsi-api.hyundaiusa.com/inventory/item/v2/search"
 VIN_DETAIL_URL = "https://www.hyundaiusa.com/var/hyundai/services/inventory/vehicleDetails.vin.json"
@@ -278,12 +282,33 @@ class HyundaiAdapter:
         totals_allowed=True,
         terms_url=None,
         terms_reviewed_at=date(2026, 12, 7),
+        extra_headers=(
+            HeaderException(
+                name="Referer",
+                value=f"{HYUNDAI_WEB_ORIGIN}/us/en/inventory-search/details?",
+                reason=(
+                    "Hyundai vehicleDetails.vin.json requires the hyundaiusa.com details-page "
+                    "Referer header (returns HTTP 403 without it under genuine python-httpx2 UA)."
+                ),
+                match="prefix",
+            ),
+        ),
+        notes=(
+            "BSI inventory search sends genuine python-httpx2 UA with no Origin/Referer. "
+            "VIN detail (vehicleDetails.vin.json) requires a hyundaiusa.com details-page Referer "
+            "(verified 403 without Referer vs 200 with Referer)."
+        ),
     )
 
     def __init__(self, *, page_size: int = 24) -> None:
         if not 1 <= page_size <= 24:
             raise ValueError("Hyundai BSI page_size must be between 1 and 24 (MFR-HYU).")
         self._page_size = page_size
+
+    @classmethod
+    def from_settings(cls, cfg: Settings) -> HyundaiAdapter:
+        """Build from application Settings (Stage 0 adapter registry extension point)."""
+        return cls(page_size=cfg.page_size_for(cls.id, cfg.hyundai_page_size))
 
     def _search_request(self, q: AdapterQuery, *, page: int) -> UpstreamRequest:
         code = q.model.upstream.get("code")

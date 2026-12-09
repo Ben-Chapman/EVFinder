@@ -9,7 +9,9 @@ const TARGET_URL = process.env.EVF_E2E_BASE_URL ?? 'http://127.0.0.1:18765';
 
 export default defineConfig({
 	testDir: './tests/e2e',
-	testIgnore: /(visual|mobile-iphone(?:-landscape)?|mobile-desktop-engines|ipad-picker|ipad-portrait-table|compare-table|map-layout)\.spec\.ts/,
+	// Exclude screenshot/viewport specs and synthetic page.route-mocked UI contract tests (wave1-terms-ui)
+	// so BrowserStack runs only the real-device end-to-end journeys.
+	testIgnore: /(visual|mobile-iphone(?:-landscape)?|mobile-desktop-engines|ipad-picker|ipad-portrait-table|compare-table|map-layout|wave1-terms-ui)\.spec\.ts/,
 	fullyParallel: false,
 	forbidOnly: true,
 	retries: 1,

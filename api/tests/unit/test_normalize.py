@@ -656,10 +656,9 @@ def test_committed_offline_places_and_dealer_registry_hygiene() -> None:
         assert g_city.precision == "CITY", f"Expected CITY precision for {city}, {state}"
         assert g_city.lat is not None and g_city.lon is not None
 
-    # Committed Overture offline registries validate, exclude Ford, and resolve non-LA dealers offline.
+    # Committed Overture offline registries validate and resolve non-LA dealers offline (UPS-011).
     overture_files = sorted(dealers_dir.glob("*.overture.json.gz"))
     assert any(p.name == "hyundai.overture.json.gz" for p in overture_files)
-    assert all(not p.name.lower().startswith("ford.") for p in overture_files)
     for path in overture_files:
         payload = json.loads(gzip.decompress(path.read_bytes()).decode("utf-8"))
         assert payload["schemaVersion"] == 1

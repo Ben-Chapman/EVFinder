@@ -2,6 +2,7 @@
 import { getContext, setContext } from 'svelte';
 import { ApiError, fetchInventory, isAbortError, reportClientError } from '../api/client.ts';
 import type {
+	ApiErrorInfo,
 	AvailabilityStatus,
 	CatalogLookup,
 	CatalogNotice,
@@ -234,6 +235,17 @@ export class ResultsState {
 			this.all.length === 0 &&
 			this.query.models.some((k) => this.loads[k]?.state === 'ready')
 	);
+
+	/** Multi-make partial failure: models that failed while the overall search is not all-failed. */
+	partialFailedModels = $derived.by(() => {
+		if (this.allFailed || this.allNonReadyFailed) return [] as { key: string; error: ApiErrorInfo }[];
+		const out: { key: string; error: ApiErrorInfo }[] = [];
+		for (const key of this.query.models) {
+			const load = this.loads[key];
+			if (load?.state === 'error') out.push({ key, error: load.error });
+		}
+		return out;
+	});
 
 	/** FLT-001: On lot quick chip reflects Availability containing IN_STOCK. */
 	get onLot(): boolean {

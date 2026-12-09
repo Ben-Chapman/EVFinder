@@ -5,6 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from datetime import date
 from typing import Any, Literal, Protocol, runtime_checkable
+from urllib.parse import urlsplit
 
 from evfinder.catalog.models import CatalogModel
 from evfinder.clock import Clock
@@ -19,6 +20,38 @@ from evfinder.schemas.models import (
     Media,
 )
 from evfinder.upstream.types import UpstreamRequest, UpstreamResponse, UpstreamTransport
+
+
+@dataclass(frozen=True, slots=True)
+class HeaderException:
+    """Typed per-adapter header exception required for an upstream lookup (UPS-002)."""
+
+    name: str
+    value: str
+    reason: str
+    match: Literal["exact", "prefix"] = "exact"
+
+    def __post_init__(self) -> None:
+        if not self.name.strip():
+            raise ValueError("HeaderException.name must be non-empty.")
+        if not self.value.strip():
+            raise ValueError("HeaderException.value must be non-empty.")
+        if not self.reason.strip():
+            raise ValueError(
+                "HeaderException.reason must document why the header exception is required."
+            )
+        if self.match == "prefix" and self.name.strip().lower() in ("origin", "referer"):
+            parsed = urlsplit(self.value.strip())
+            if parsed.scheme != "https" or not parsed.netloc or not parsed.path.startswith("/"):
+                raise ValueError(
+                    "Prefix HeaderException for Origin/Referer must include an https://<host>/ path."
+                )
+
+    def matches(self, candidate: str) -> bool:
+        """Return True if ``candidate`` header value is covered by this exception."""
+        val = candidate.strip()
+        target = self.value.strip()
+        return val.startswith(target) if self.match == "prefix" else val == target
 
 
 @dataclass(frozen=True, slots=True)
@@ -37,6 +70,21 @@ class TermsPolicy:
     totals_allowed: bool
     terms_url: str | None
     terms_reviewed_at: date
+    extra_headers: tuple[HeaderException, ...] = ()
+    scope_label: str | None = None
+    notes: str | None = None
+
+    def __post_init__(self) -> None:
+        seen: set[str] = set()
+        for entry in self.extra_headers:
+            key = entry.name.strip().lower()
+            if key in seen:
+                raise ValueError(f"Duplicate header exception declared for {entry.name!r}.")
+            seen.add(key)
+
+    def extra_header_map(self) -> dict[str, str]:
+        """Return exact-match declared header exceptions as a ``{name: value}`` dict."""
+        return {entry.name: entry.value for entry in self.extra_headers if entry.match == "exact"}
 
 
 @dataclass(frozen=True, slots=True)
@@ -203,6 +251,8 @@ class AdapterRegistry:
             self.register(adapter)
 
     def register(self, adapter: Adapter) -> None:
+        if adapter.id in self._by_id:
+            raise ValueError(f"Duplicate adapter id registered: {adapter.id!r}")
         self._by_id[adapter.id] = adapter
 
     def get(self, adapter_id: str | None) -> Adapter | None:

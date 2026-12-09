@@ -112,9 +112,11 @@ export interface Geo {
 
 export interface InventoryMeta {
 	complete: boolean;
+	disclaimers?: string[];
 	fetchedAt: string;
 	origin?: SearchOrigin | null;
 	returned: number;
+	scopeLabel?: string | null;
 	source: string;
 	totalReported: number | null;
 	totalsAllowed: boolean;

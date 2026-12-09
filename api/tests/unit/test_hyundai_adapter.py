@@ -633,3 +633,51 @@ def test_hyundai_scene7_media_variants_and_interior_swatch(catalog: Catalog) -> 
     assert v3.media.primary is not None
     assert v3.media.primary.url == "https://www.hyundaiusa.com/assets/ioniq5.png"
     assert v3.media.primary.variants is None
+
+
+def test_hyundai_header_exception_and_from_settings_contract(catalog: Catalog) -> None:
+    """UPS-002 / §9 Q39: BSI sends no Origin/Referer; VIN detail matches its declared Referer prefix."""
+    from evfinder.settings import Settings
+    from tests.support.adapter_contract import assert_adapter_headers_compliant
+
+    make = catalog.make("hyundai")
+    assert make is not None
+    model = make.model("ioniq-5")
+    assert model is not None
+
+    # Mixed-case adapter_page_sizes normalizes cleanly; out-of-range page sizes raise instead of clamping.
+    cfg_ok = Settings(env="test", edge_auth_enabled=False, adapter_page_sizes={"Hyundai": 12})
+    adapter = HyundaiAdapter.from_settings(cfg_ok)
+    assert adapter._page_size == 12
+
+    cfg_bad = Settings(env="test", edge_auth_enabled=False, adapter_page_sizes={"hyundai": 50})
+    with pytest.raises(ValueError, match="between 1 and 24"):
+        HyundaiAdapter.from_settings(cfg_bad)
+
+    # Policy declares the verified VIN-detail Referer prefix and never splats it into BSI search.
+    assert len(adapter.policy.extra_headers) == 1
+    exc = adapter.policy.extra_headers[0]
+    assert exc.name == "Referer"
+    assert exc.match == "prefix"
+    assert exc.value == "https://www.hyundaiusa.com/us/en/inventory-search/details?"
+    assert "403" in exc.reason
+    assert adapter.policy.notes and "Referer" in adapter.policy.notes
+    assert adapter.policy.extra_header_map() == {}
+
+    # BSI search sends zero Origin/Referer/User-Agent headers.
+    search_reqs = adapter.build_requests(
+        AdapterQuery(model=model, years=(2026,), zip="90210", radius_mi=25, geo=None)
+    )
+    for req in search_reqs:
+        lower_hdrs = {k.lower() for k in req.headers}
+        assert "origin" not in lower_hdrs
+        assert "referer" not in lower_hdrs
+        assert "user-agent" not in lower_hdrs
+
+    # VIN-detail request sets the declared Referer prefix and satisfies header compliance.
+    detail_req = adapter.build_detail_request(
+        "7YAKR4DA8VY083865", {"model_slug": "ioniq-5", "model_year": 2027}, model=model
+    )
+    assert detail_req is not None
+    assert detail_req.headers["Referer"].startswith(exc.value)
+    assert_adapter_headers_compliant(adapter, [*search_reqs, detail_req])

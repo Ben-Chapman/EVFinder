@@ -3,6 +3,7 @@
 	import { slide } from 'svelte/transition';
 	import ChevronDown from '@lucide/svelte/icons/chevron-down';
 	import ChevronRight from '@lucide/svelte/icons/chevron-right';
+	import { vehicleDisclaimer, vehicleDisclaimerSource } from '#lib/api/mappers.ts';
 	import { buildCountTier, count, delta, miles, money, plural } from '#lib/format/format.ts';
 	import { effectivePrice, priceDelta, useResults, type BuildGroup } from '#lib/state/results.svelte.ts';
 	import { writeStoredGroup } from '#lib/state/ui.svelte.ts';
@@ -40,17 +41,15 @@
 </div>
 
 {#snippet groupSummary(g: BuildGroup)}
+	{@const groupMeta = results.metaFor(g.lead.modelKey)}
+	{@const disclaimer = vehicleDisclaimer(g.lead, groupMeta)}
+	{@const disclaimerSource = vehicleDisclaimerSource(g.lead, groupMeta)}
 	{#if !g.totalsAllowed}
-		{@const disclaimer = g.lead.attribution?.disclaimer ?? undefined}
-		{@const sourceLabel = g.lead.attribution?.sourceLabel ?? undefined}
 		<p class="num flex flex-wrap items-center gap-x-1.5 text-ink-2">
 			<span class="inline-flex items-center gap-0.5">
 				<span>{g.vehicles.length > 1 ? 'From ' : ''}<b class="font-semibold text-ink">{money(g.minPrice)}</b> <span class="font-mono text-[0.6875rem] tracking-[0.06em] text-ink-3">MSRP</span></span>
 				{#if disclaimer}
-					<Disclaimer
-						text={disclaimer}
-						source={sourceLabel ? `Source: ${sourceLabel}` : undefined}
-					/>
+					<Disclaimer text={disclaimer} source={disclaimerSource} />
 				{/if}
 			</span>
 			<span class="text-ink-3">·</span>
@@ -61,7 +60,7 @@
 	{:else}
 		<p class="num flex flex-wrap gap-x-1.5 text-ink-2">
 			<span><b class="font-semibold text-ink">{g.vehicles.length}</b> matching {g.vehicles.length === 1 ? 'VIN' : 'VINs'}</span>
-			<span class="text-ink-3">·</span><span>From <b class="font-semibold text-ink">{money(g.minPrice)}</b></span>
+			<span class="text-ink-3">·</span>{#if disclaimer}<span class="inline-flex items-center gap-0.5"><span>From <b class="font-semibold text-ink">{money(g.minPrice)}</b></span><Disclaimer text={disclaimer} source={disclaimerSource} /></span>{:else}<span>From <b class="font-semibold text-ink">{money(g.minPrice)}</b></span>{/if}
 			<span class="text-ink-3">·</span><span class={g.onLot ? 'text-volt-ink font-semibold' : ''}>{g.onLot} on lot</span>
 			<span class="text-ink-3">·</span><span>Nearest {miles(g.nearest)}</span>
 		</p>

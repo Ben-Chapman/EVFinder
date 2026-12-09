@@ -155,6 +155,8 @@ class InventoryService:
                     warnings=[],
                     unreported_fields=list(adapter.capabilities.unreported_fields),
                     totals_allowed=adapter.policy.totals_allowed,
+                    disclaimers=list(adapter.policy.required_disclaimers),
+                    scope_label=adapter.policy.scope_label,
                     fetched_at=now,
                     source=make.slug,
                     origin=resolve_search_origin(self._geo_resolver, zip_code),
@@ -380,12 +382,14 @@ class InventoryService:
             )
 
         first_req = initial_requests[0]
+        per_req_timeout = self._settings.read_timeout_for(adapter.id)
         remaining_budget = max(0.05, deadline_mono - loop.time())
+        first_timeout = min(remaining_budget, per_req_timeout)
 
         try:
             first_resp = await asyncio.wait_for(
-                self._transport.send(first_req, read_timeout=remaining_budget),
-                timeout=remaining_budget,
+                self._transport.send(first_req, read_timeout=first_timeout),
+                timeout=first_timeout,
             )
         except asyncio.CancelledError:
             breaker.release_half_open()
@@ -449,6 +453,7 @@ class InventoryService:
                 extra_ok, failed_pages, unfetched_pages = await self._fetch_extra_pages(
                     extra_requests,
                     deadline_mono=deadline_mono,
+                    per_request_timeout=per_req_timeout,
                     make_slug=make.slug,
                     request_id=request_id,
                 )
@@ -496,11 +501,14 @@ class InventoryService:
         if parsed.window_capped:
             complete = False
             self._metrics.adapter_window_caps[make.slug] += 1
+            window_params: dict[str, int] = {"returned": len(parsed.vehicles)}
+            if adapter.capabilities.result_window_cap is not None:
+                window_params["cap"] = adapter.capabilities.result_window_cap
             warnings.append(
                 Warning(
                     code="UPSTREAM_WINDOW_CAP",
                     message=f"Showing the nearest {len(parsed.vehicles)} vehicles.",
-                    params={"returned": len(parsed.vehicles)},
+                    params=window_params,
                 )
             )
 
@@ -577,6 +585,7 @@ class InventoryService:
         requests: list[UpstreamRequest],
         *,
         deadline_mono: float,
+        per_request_timeout: float | None = None,
         make_slug: str,
         request_id: str,
     ) -> tuple[list[UpstreamResponse], int, int]:
@@ -592,8 +601,13 @@ class InventoryService:
                 remaining = deadline_mono - loop.time()
                 if remaining <= 0:
                     raise TimeoutError()
+                req_timeout = (
+                    min(remaining, per_request_timeout)
+                    if per_request_timeout is not None
+                    else remaining
+                )
                 try:
-                    resp = await self._transport.send(req, read_timeout=remaining)
+                    resp = await self._transport.send(req, read_timeout=req_timeout)
                 except (UpstreamError, TimeoutError) as exc:
                     failed += 1
                     emit_event(

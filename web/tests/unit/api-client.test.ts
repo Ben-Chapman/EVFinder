@@ -13,10 +13,14 @@ import {
 } from '#lib/api/client.ts';
 import {
 	computeMapFitTarget,
+	isPdfUrl,
 	mapColorFamily,
 	mapDealer,
 	pickMediaSrcset,
-	resolveVehicleImage
+	resolveVehicleImage,
+	safeHttpUrl,
+	vehicleDisclaimer,
+	vehicleDisclaimerSource
 } from '#lib/api/mappers.ts';
 import type {
 	ApiInventoryResponse,
@@ -600,5 +604,46 @@ describe('api/client & mappers', () => {
 			center: [-98.5795, 39.8283],
 			zoom: 4
 		});
+	});
+
+	it('sanitizes outbound URLs, detects PDF stickers, and resolves meta disclaimers & scopeLabel', () => {
+		expect(safeHttpUrl('https://dealer.example.com/vdp?id=1')).toBe(
+			'https://dealer.example.com/vdp?id=1'
+		);
+		expect(safeHttpUrl('http://dealer.example.com/buy')).toBe('http://dealer.example.com/buy');
+		expect(safeHttpUrl('javascript:alert(1)')).toBeNull();
+		expect(safeHttpUrl('data:text/html,hi')).toBeNull();
+		expect(safeHttpUrl('   ')).toBeNull();
+		expect(safeHttpUrl(null)).toBeNull();
+
+		expect(isPdfUrl('https://cdn.example.com/monroney/1234.pdf')).toBe(true);
+		expect(isPdfUrl('https://cdn.example.com/monroney/1234.PDF?token=1')).toBe(true);
+		expect(isPdfUrl('https://cdn.example.com/window-sticker?vin=1234')).toBe(false);
+		expect(isPdfUrl(null)).toBe(false);
+
+		expect(
+			vehicleDisclaimer(
+				{ attribution: null },
+				{ disclaimers: ['Dealer sets actual price.', 'Excludes tax.'] }
+			)
+		).toBe('Dealer sets actual price. Excludes tax.');
+		expect(
+			vehicleDisclaimer(
+				{ attribution: { disclaimer: 'Vehicle-specific note.' } },
+				{ disclaimers: ['Meta note.'] }
+			)
+		).toBe('Vehicle-specific note.');
+		expect(vehicleDisclaimer({ attribution: null }, { disclaimers: [] })).toBeUndefined();
+
+		expect(
+			vehicleDisclaimerSource({ attribution: null }, { scopeLabel: 'Participating dealers' })
+		).toBe('Scope: Participating dealers');
+		expect(
+			vehicleDisclaimerSource(
+				{ attribution: { sourceLabel: 'Online sales' } },
+				{ scopeLabel: 'Participating dealers' }
+			)
+		).toBe('Source: Online sales');
+		expect(vehicleDisclaimerSource({ attribution: null }, { scopeLabel: null })).toBeUndefined();
 	});
 });

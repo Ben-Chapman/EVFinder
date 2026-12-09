@@ -1,27 +1,43 @@
 <script lang="ts">
+	import { vehicleDisclaimer, vehicleDisclaimerSource } from '#lib/api/mappers.ts';
 	import type { UiVehicle } from '#lib/api/types.ts';
 	import { delta } from '#lib/format/format.ts';
-	import { priceDelta } from '#lib/state/results.svelte.ts';
+	import { priceDelta, useResults, type ResultsState } from '#lib/state/results.svelte.ts';
 	import Disclaimer from './Disclaimer.svelte';
 
 	// Savings (green, −) / markup (coral, +) vs MSRP; MSRP-only listings get an MSRP tag (+ disclaimer).
-	let { vehicle, class: klass = '' }: { vehicle: UiVehicle; class?: string } = $props();
+	let {
+		vehicle,
+		class: klass = '',
+		showDisclaimer = true
+	}: { vehicle: UiVehicle; class?: string; showDisclaimer?: boolean } = $props();
+	const results: ResultsState | undefined = useResults();
 	const d = $derived(priceDelta(vehicle));
+	const meta = $derived(results?.metaFor(vehicle.modelKey) ?? null);
+	const disclaimer = $derived(vehicleDisclaimer(vehicle, meta));
+	const disclaimerSource = $derived(vehicleDisclaimerSource(vehicle, meta));
+	const badge = $derived.by(() => {
+		if (d != null && d < 0) return { tone: 'save', sr: 'Below MSRP by ', label: delta(d) };
+		if (d != null && d > 0) return { tone: 'markup', sr: 'Above MSRP by ', label: delta(d) };
+		if (d === 0) return { tone: 'flat', sr: '', label: 'At MSRP' };
+		return { tone: 'flat', sr: '', label: 'MSRP' };
+	});
+	const withWrapper = $derived(d == null || (showDisclaimer && Boolean(disclaimer)));
 </script>
 
-{#if d != null && d < 0}
-	<span class="badge save {klass}"><span class="sr-only">Below MSRP by </span>{delta(d)}</span>
-{:else if d != null && d > 0}
-	<span class="badge markup {klass}"><span class="sr-only">Above MSRP by </span>{delta(d)}</span>
-{:else if d === 0}
-	<span class="badge flat {klass}">At MSRP</span>
-{:else}
+{#snippet pill(extraClass: string)}
+	<span class="badge {badge.tone} {extraClass}">{#if badge.sr}<span class="sr-only">{badge.sr}</span>{/if}{badge.label}</span>
+{/snippet}
+
+{#if withWrapper}
 	<span class="inline-flex items-center gap-0.5 {klass}">
-		<span class="badge flat">MSRP</span>
-		{#if vehicle.attribution?.disclaimer}
-			<Disclaimer text={vehicle.attribution.disclaimer} source={vehicle.attribution.sourceLabel ? `Source: ${vehicle.attribution.sourceLabel}` : undefined} />
+		{@render pill('')}
+		{#if disclaimer}
+			<Disclaimer text={disclaimer} source={disclaimerSource} />
 		{/if}
 	</span>
+{:else}
+	{@render pill(klass)}
 {/if}
 
 <style>

@@ -3,10 +3,34 @@
 from __future__ import annotations
 
 import ast
+from datetime import date
 from pathlib import Path
+from typing import Any
 
-from evfinder.adapters.base import Adapter, TermsPolicy
-from evfinder.adapters.hyundai import HyundaiAdapter
+import pytest
+
+from evfinder.adapters.base import (
+    Adapter,
+    AdapterCapabilities,
+    AdapterQuery,
+    HeaderException,
+    ParsedDetail,
+    ParsedInventory,
+    TermsPolicy,
+)
+from evfinder.adapters.registry import build_default_adapters
+from evfinder.catalog.loader import load_catalog
+from evfinder.catalog.models import CatalogModel
+from evfinder.clock import Clock
+from evfinder.schemas.models import Geo
+from evfinder.settings import Settings
+from evfinder.upstream.types import UpstreamRequest, UpstreamResponse, UpstreamTransport
+from tests.support.adapter_contract import (
+    assert_adapter_headers_compliant,
+    assert_adapter_protocol_and_metadata,
+    sample_make_and_model,
+    validate_adapter_headers,
+)
 
 EVFINDER_PKG = Path(__file__).resolve().parents[2] / "evfinder"
 
@@ -38,14 +62,209 @@ def test_adapters_never_import_httpx2_directly() -> None:
 
 
 def test_every_adapter_implements_protocol_and_complete_terms_policy() -> None:
-    adapters: list[Adapter] = [HyundaiAdapter()]
+    adapters = build_default_adapters(Settings(env="test", edge_auth_enabled=False))
+    assert len(adapters) >= 1
     for adapter in adapters:
-        assert isinstance(adapter, Adapter)
-        assert isinstance(adapter.policy, TermsPolicy)
-        assert adapter.policy.max_cache_ttl > 0
-        assert adapter.policy.max_requests_per_search >= 1
-        assert adapter.policy.max_retries >= 0
-        assert adapter.policy.terms_reviewed_at is not None
+        assert_adapter_protocol_and_metadata(adapter)
+
+
+def test_registered_adapters_outbound_headers_follow_policy() -> None:
+    """UPS-002 / §9 Q39: no adapter may forge UA/Origin/Referer without a declared exception."""
+    cfg = Settings(env="test", edge_auth_enabled=False)
+    catalog = load_catalog(cfg.catalog_dir)
+    for adapter in build_default_adapters(cfg):
+        picked = sample_make_and_model(catalog, adapter)
+        assert picked is not None, f"Adapter {adapter.id!r} has no matching catalog model"
+        _make, model = picked
+        geo = (
+            Geo(lat=34.0901, lon=-118.4065, precision="ZIP")
+            if adapter.capabilities.needs_geo
+            else None
+        )
+        query = AdapterQuery(
+            model=model,
+            years=catalog.years_in_window(model),
+            zip="90210",
+            radius_mi=25,
+            geo=geo,
+        )
+        requests = list(adapter.build_requests(query))
+        assert requests, f"Adapter {adapter.id!r} returned no inventory requests"
+        detail_req = adapter.build_detail_request(
+            "7YAKR4DA8VY083865",
+            {"model_slug": model.slug, "model_year": model.supported_years[0]},
+            model=model,
+        )
+        if detail_req is not None:
+            requests.append(detail_req)
+        assert_adapter_headers_compliant(adapter, requests)
+
+
+def test_adapters_contain_no_raw_browser_ua_strings() -> None:
+    """UPS-002: adapters must never embed browser User-Agent strings in source code."""
+    for path in (EVFINDER_PKG / "adapters").glob("*.py"):
+        text = path.read_text(encoding="utf-8")
+        assert "Mozilla/" not in text, f"Browser User-Agent literal found in {path.name}"
+
+
+class _HeaderTestAdapter:
+    id = "synthetic"
+    version = "1.0"
+    capabilities = AdapterCapabilities(image_hosts=("https://cdn.example.com",))
+
+    def __init__(self, policy: TermsPolicy) -> None:
+        self.policy = policy
+
+    def build_requests(self, q: AdapterQuery) -> list[UpstreamRequest]:
+        del q
+        return []
+
+    def next_requests(
+        self, first: UpstreamResponse, q: AdapterQuery, *, max_pages: int
+    ) -> list[UpstreamRequest]:
+        del first, q, max_pages
+        return []
+
+    def parse(self, responses: list[UpstreamResponse], q: AdapterQuery) -> ParsedInventory:
+        del responses, q
+        return ParsedInventory(vehicles=(), total_reported=0, total_pages=1)
+
+    def build_detail_request(
+        self, vin: str, ref: dict[str, Any] | None, *, model: CatalogModel | None = None
+    ) -> UpstreamRequest | None:
+        del vin, ref, model
+        return None
+
+    def parse_detail(
+        self,
+        vin: str,
+        response: UpstreamResponse,
+        *,
+        ref: dict[str, Any] | None = None,
+        model: CatalogModel | None = None,
+    ) -> ParsedDetail:
+        del response, ref, model
+        from evfinder.schemas.models import Links
+
+        return ParsedDetail(vin=vin, model_slug=None, vehicle=None, items=(), links=Links())
+
+    async def detail(
+        self,
+        vin: str,
+        ref: dict[str, Any] | None,
+        *,
+        transport: UpstreamTransport,
+        clock: Clock,
+        model: CatalogModel | None = None,
+        read_timeout: float | None = None,
+    ) -> ParsedDetail | None:
+        del vin, ref, transport, clock, model, read_timeout
+        return None
+
+
+def _base_policy(**overrides: Any) -> TermsPolicy:
+    defaults: dict[str, Any] = {
+        "max_cache_ttl": 300,
+        "history_allowed": False,
+        "panel_allowed": False,
+        "max_requests_per_search": 5,
+        "max_retries": 1,
+        "required_disclaimers": (),
+        "link_policy": "standard",
+        "image_policy": "hotlink_only",
+        "geo_registry_allowed": True,
+        "totals_allowed": True,
+        "terms_url": None,
+        "terms_reviewed_at": date(2026, 12, 8),
+    }
+    defaults.update(overrides)
+    return TermsPolicy(**defaults)
+
+
+def test_header_exception_policy_rejects_undeclared_and_accepts_declared() -> None:
+    strict_adapter = _HeaderTestAdapter(_base_policy())
+    assert isinstance(strict_adapter, Adapter)
+
+    # Undeclared Referer, Origin, browser-like UA, and non-httpx2 EVFinder/ UA must all be rejected.
+    bad_reqs = [
+        UpstreamRequest(
+            method="GET",
+            url="https://api.example.com/inv",
+            headers={"Referer": "https://www.example.com/"},
+        ),
+        UpstreamRequest(
+            method="GET",
+            url="https://api.example.com/inv",
+            headers={"Origin": "https://www.example.com"},
+        ),
+        UpstreamRequest(
+            method="GET",
+            url="https://api.example.com/inv",
+            headers={"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)"},
+        ),
+        UpstreamRequest(
+            method="GET",
+            url="https://api.example.com/inv",
+            headers={"User-Agent": "EVFinder/2.0 (+https://theevfinder.com)"},
+        ),
+        UpstreamRequest(
+            method="GET",
+            url="https://api.example.com/inv",
+            fallback_user_agent="Mozilla/5.0 AppleWebKit/537.36",
+        ),
+    ]
+    violations = validate_adapter_headers(strict_adapter, bad_reqs)
+    assert len(violations) == 5
+    assert any("Referer" in v for v in violations)
+    assert any("Origin" in v for v in violations)
+    assert any("browser-like User-Agent" in v for v in violations)
+    assert any("non-httpx2 User-Agent" in v for v in violations)
+    assert any("fallback_user_agent" in v for v in violations)
+
+    # HeaderException requires a non-empty reason, valid prefix path, and unique names.
+    with pytest.raises(ValueError, match="reason"):
+        HeaderException(name="Referer", value="https://www.example.com/", reason="  ")
+    with pytest.raises(ValueError, match="https://<host>/ path"):
+        HeaderException(
+            name="Referer",
+            value="https://www.example.com",
+            reason="Missing trailing slash would match evil lookalike host.",
+            match="prefix",
+        )
+    with pytest.raises(ValueError, match="Duplicate header exception"):
+        _base_policy(
+            extra_headers=(
+                HeaderException(name="Referer", value="https://a.example.com/", reason="r1"),
+                HeaderException(name="referer", value="https://b.example.com/", reason="r2"),
+            )
+        )
+
+    # Declared exception with notes passes protocol and request validation.
+    declared_policy = _base_policy(
+        extra_headers=(
+            HeaderException(
+                name="Referer",
+                value="https://www.example.com/",
+                reason="Endpoint returns 403 without Referer header (owner-approved).",
+            ),
+        ),
+        notes="Requires Referer: https://www.example.com/ per upstream research.",
+    )
+    declared_adapter = _HeaderTestAdapter(declared_policy)
+    assert_adapter_protocol_and_metadata(declared_adapter)
+    assert_adapter_headers_compliant(
+        declared_adapter,
+        [
+            UpstreamRequest(
+                method="POST",
+                url="https://api.example.com/inv",
+                headers={
+                    "Accept": "application/json",
+                    **declared_policy.extra_header_map(),
+                },
+            )
+        ],
+    )
 
 
 def test_no_unjustified_verify_false_in_codebase() -> None:
