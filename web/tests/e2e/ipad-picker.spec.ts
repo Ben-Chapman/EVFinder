@@ -31,6 +31,9 @@ test.describe('iPad landscape Edit search model picker dialog (WebKit touch)', (
 				await page.locator('[data-model-picker]').tap();
 				const pickerDialog = page.locator('[data-model-picker-dialog]');
 				await expect(pickerDialog).toBeVisible();
+				// The selected IONIQ 5 opens the Hyundai pane without a make selection.
+				await expect(pickerDialog.getByRole('button', { name: /^Hyundai IONIQ 5\b/i }).first()).toHaveAttribute('aria-pressed', 'true');
+				await expect(pickerDialog.getByRole('button', { name: /IONIQ 5 N/i })).toBeVisible();
 
 				// Wait for pop-in transition to settle before measuring bounding box.
 				await page.evaluate(async () => {

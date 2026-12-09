@@ -19,7 +19,11 @@
 	const selectable = $derived(catalog.selectableModels);
 	const makes = $derived([...new Set(selectable.map((m) => m.make))]);
 	let activeMake = $state<string | null>(null);
-	const currentMake = $derived(activeMake && makes.includes(activeMake) ? activeMake : (makes[0] ?? null));
+	const currentMake = $derived(
+		activeMake && makes.includes(activeMake)
+			? activeMake
+			: (selected.map((key) => catalog.get(key)?.make).find((make) => make && makes.includes(make)) ?? makes[0] ?? null)
+	);
 
 	const results = $derived(catalog.search(query));
 	const grouped = $derived.by(() => {
