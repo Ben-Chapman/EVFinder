@@ -5,9 +5,6 @@ brandColor: "#0066b1"
 adapter: bmw
 availability:
   enabled: true
-  notice:
-    title: Inventory not available
-    body: "BMW inventory is not available at this time."
 models:
   - slug: "i3"
     displayName: "i3"
@@ -16,6 +13,8 @@ models:
     commercial: false
     supportedYears: [2027]
     aliases: ["neue klasse"]
+    showcase:
+      - {file: "2027-bmw-i3-1", focus: "44% 60%"}
     upstream:
       code: "i3"
     availability:
@@ -31,8 +30,8 @@ models:
     commercial: false
     supportedYears: [2025, 2026, 2027]
     showcase:
-      - {file: "2023-bmw-i4-2", focus: "48% 62%"}
-      - {file: "2023-bmw-i4-4", focus: "50% 60%"}
+      - {file: "2026-bmw-i4-1", focus: "54% 68%"}
+      - {file: "2026-bmw-i4-2", focus: "50% 72%"}
     upstream:
       code: "i4"
     capabilities: {hasDetail: true, hasWindowSticker: false, hasDealerVdp: true, needsGeo: false}
@@ -43,7 +42,8 @@ models:
     commercial: false
     supportedYears: [2025, 2026, 2027]
     showcase:
-      - {file: "2024-bmw-i5-1", focus: "50% 60%"}
+      - {file: "2025-bmw-i5-1", focus: "58% 66%"}
+      - {file: "2025-bmw-i5-2", focus: "58% 68%"}
     upstream:
       code: "i5"
     capabilities: {hasDetail: true, hasWindowSticker: false, hasDealerVdp: true, needsGeo: false}
@@ -54,7 +54,8 @@ models:
     commercial: false
     supportedYears: [2025, 2026, 2027]
     showcase:
-      - {file: "2023-bmw-i7-3", focus: "50% 60%"}
+      - {file: "2027-bmw-i7-1", focus: "47% 68%"}
+      - {file: "2027-bmw-i7-2", focus: "47% 66%"}
     upstream:
       code: "i7"
     capabilities: {hasDetail: true, hasWindowSticker: false, hasDealerVdp: true, needsGeo: false}
@@ -65,9 +66,8 @@ models:
     commercial: false
     supportedYears: [2025, 2026, 2027]
     showcase:
-      - {file: "2023-bmw-ix-3", focus: "50% 64%"}
-      - {file: "2023-bmw-ix-5", focus: "58% 62%"}
-      - {file: "2023-bmw-ix-1", focus: "48% 58%"}
+      - {file: "2026-bmw-ix-1", focus: "54% 72%"}
+      - {file: "2026-bmw-ix-2", focus: "45% 70%"}
     upstream:
       code: "9"
     capabilities: {hasDetail: true, hasWindowSticker: false, hasDealerVdp: true, needsGeo: false}
@@ -78,6 +78,9 @@ models:
     commercial: false
     supportedYears: [2027]
     aliases: ["neue klasse"]
+    showcase:
+      - {file: "2027-bmw-ix3-1", focus: "54% 64%"}
+      - {file: "2027-bmw-ix3-2", focus: "44% 64%"}
     upstream:
       code: "iX3"
     availability:

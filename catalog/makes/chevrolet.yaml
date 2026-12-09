@@ -13,7 +13,7 @@ models:
     commercial: false
     supportedYears: [2025, 2026, 2027]
     showcase:
-      - {file: "2024-chevrolet-blazer-ev-1", focus: "50% 60%"}
+      - {file: "2027-chevrolet-blazer-ev-1", focus: "60% 66%"}
     upstream:
       model: "blazer ev"
     capabilities: {hasDetail: true, hasWindowSticker: false, hasDealerVdp: false, needsGeo: false}
@@ -23,6 +23,8 @@ models:
     lifecycle: active
     commercial: false
     supportedYears: [2027]
+    showcase:
+      - {file: "2027-chevrolet-bolt-1", focus: "58% 74%"}
     availability:
       enabled: false
       notice:
@@ -39,8 +41,8 @@ models:
     supportedYears: [2025, 2026, 2027]
     aliases: ["equinox"]
     showcase:
-      - {file: "2024-chevrolet-equinox-ev-2", focus: "46% 62%"}
-      - {file: "2024-chevrolet-equinox-ev-1", focus: "58% 62%"}
+      - {file: "2027-chevrolet-equinox-ev-1", focus: "62% 64%"}
+      - {file: "2027-chevrolet-equinox-ev-2", focus: "46% 60%"}
     upstream:
       model: "equinox ev"
     capabilities: {hasDetail: true, hasWindowSticker: false, hasDealerVdp: false, needsGeo: false}
@@ -51,7 +53,7 @@ models:
     commercial: false
     supportedYears: [2025, 2026, 2027]
     showcase:
-      - {file: "2024-chevrolet-silverado-ev-1", focus: "50% 60%"}
+      - {file: "2027-chevrolet-silverado-ev-1", focus: "44% 60%"}
     upstream:
       model: "silverado ev"
     capabilities: {hasDetail: true, hasWindowSticker: false, hasDealerVdp: false, needsGeo: false}
@@ -61,6 +63,8 @@ models:
     lifecycle: winding-down
     commercial: true
     supportedYears: [2025]
+    showcase:
+      - {file: "2025-chevrolet-brightdrop-400-1", focus: "48% 72%"}
     availability:
       enabled: false
       notice:
@@ -73,6 +77,8 @@ models:
     lifecycle: winding-down
     commercial: true
     supportedYears: [2025]
+    showcase:
+      - {file: "2025-chevrolet-brightdrop-600-1", focus: "44% 62%"}
     availability:
       enabled: false
       notice:

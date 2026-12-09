@@ -14,8 +14,7 @@ models:
     supportedYears: [2025, 2026, 2027]
     aliases: ["magma"]
     showcase:
-      - {file: "2022-gv60-1", focus: "58% 62%"}
-      - {file: "2022-gv60-2", focus: "50% 60%"}
+      - {file: "2026-genesis-gv60-1", focus: "48% 74%"}
     upstream:
       code: "gv60"
       extraCodes: "gv60-magma"
@@ -28,7 +27,7 @@ models:
     supportedYears: [2025, 2026, 2027]
     aliases: ["gv70"]
     showcase:
-      - {file: "2023-g70ev-1", focus: "50% 60%"}
+      - {file: "2025-genesis-electrified-gv70-1", focus: "46% 76%"}
     upstream:
       code: "electrified-gv70"
     capabilities: {hasDetail: true, hasWindowSticker: true, hasDealerVdp: true, needsGeo: false}

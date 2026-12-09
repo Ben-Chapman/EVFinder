@@ -13,7 +13,7 @@ models:
     commercial: false
     supportedYears: [2025, 2026, 2027]
     showcase:
-      - {file: "2025-gmc-hummer-ev-pickup-1", focus: "50% 60%"}
+      - {file: "2025-gmc-hummer-ev-pickup-1", focus: "62% 60%"}
     upstream:
       model: "hummer ev pickup"
     capabilities: {hasDetail: true, hasWindowSticker: false, hasDealerVdp: false, needsGeo: false}

@@ -5,9 +5,6 @@ brandColor: "#001e50"
 adapter: volkswagen
 availability:
   enabled: true
-  notice:
-    title: Inventory not available
-    body: "Volkswagen inventory is not available at this time."
 models:
   - slug: "id.4"
     displayName: "ID.4"
@@ -17,7 +14,7 @@ models:
     supportedYears: [2025, 2026]
     aliases: ["id4"]
     showcase:
-      - {file: "2023-id4-1", focus: "50% 60%"}
+      - {file: "2025-vw-id.4-1", focus: "48% 76%"}
     upstream:
       code: "BQIE"
     capabilities: {hasDetail: true, hasWindowSticker: false, hasDealerVdp: true, needsGeo: true}
@@ -29,8 +26,8 @@ models:
     supportedYears: [2025]
     aliases: ["buzz", "idbuzz"]
     showcase:
-      - {file: "2025-vw-id.buzz-3", focus: "50% 64%"}
-      - {file: "2025-vw-id.buzz-1", focus: "50% 60%"}
+      - {file: "2025-vw-id.buzz-5", focus: "56% 62%"}
+      - {file: "2025-vw-id.buzz-2", focus: "42% 64%"}
     upstream:
       code: "BQII"
     capabilities: {hasDetail: true, hasWindowSticker: false, hasDealerVdp: true, needsGeo: true}

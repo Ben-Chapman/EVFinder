@@ -14,9 +14,8 @@ models:
     supportedYears: [2026]
     aliases: ["mach e", "mache", "mustang"]
     showcase:
-      - {file: "2021-mustang-mache-3", focus: "55% 64%"}
-      - {file: "2021-mustang-mache-1", focus: "50% 60%"}
-      - {file: "2021-mustang-mache-2", focus: "60% 62%"}
+      - {file: "2026-ford-mustang-mach-e-1", focus: "46% 68%"}
+      - {file: "2026-ford-mustang-mach-e-2", focus: "52% 76%"}
     upstream:
       code: "mach-e"
     capabilities: {hasDetail: true, hasWindowSticker: true, hasDealerVdp: true, needsGeo: false}
@@ -27,6 +26,8 @@ models:
     commercial: true
     supportedYears: [2026, 2027]
     aliases: ["etransit", "e transit", "transit"]
+    showcase:
+      - {file: "2025-ford-e-transit-1", focus: "54% 72%"}
     availability:
       enabled: false
       notice:

@@ -5,9 +5,6 @@ brandColor: "#bb0a30"
 adapter: audi
 availability:
   enabled: true
-  notice:
-    title: Inventory not available
-    body: "Audi inventory is not available at this time."
 models:
   - slug: "a6-sportback-etron"
     displayName: "A6 Sportback e-tron®"
@@ -15,6 +12,8 @@ models:
     lifecycle: active
     commercial: false
     supportedYears: [2025, 2026, 2027]
+    showcase:
+      - {file: "2025-audi-a6-sportback-etron-1", focus: "48% 64%"}
     upstream:
       code: "a6etron"
     availability:
@@ -29,6 +28,8 @@ models:
     lifecycle: active
     commercial: false
     supportedYears: [2025, 2026, 2027]
+    showcase:
+      - {file: "2025-audi-s6-sportback-etron-1", focus: "46% 74%"}
     upstream:
       code: "s6etron"
     availability:
@@ -45,7 +46,7 @@ models:
     supportedYears: [2025, 2026, 2027]
     aliases: ["etron gt"]
     showcase:
-      - {file: "2022-audi-etron-gt-1", focus: "55% 62%"}
+      - {file: "2025-audi-s-etron-gt-1", focus: "34% 64%"}
     upstream:
       code: "etrongt"
     capabilities: {hasDetail: true, hasWindowSticker: false, hasDealerVdp: true, needsGeo: true}
@@ -56,6 +57,7 @@ models:
     commercial: false
     supportedYears: [2025, 2026, 2027]
     showcase:
+      - {file: "2025-audi-rs-etron-gt-2", focus: "50% 64%"}
       - {file: "2025-audi-rs-etron-gt-1", focus: "50% 60%"}
     upstream:
       code: "rsetrongt"
@@ -67,7 +69,7 @@ models:
     commercial: false
     supportedYears: [2025, 2026]
     showcase:
-      - {file: "2023-audi-q4-1", focus: "50% 60%"}
+      - {file: "2023-audi-q4-etron-1", focus: "40% 74%"}
     upstream:
       code: "q4"
     capabilities: {hasDetail: true, hasWindowSticker: false, hasDealerVdp: true, needsGeo: true}
@@ -78,8 +80,7 @@ models:
     commercial: false
     supportedYears: [2025, 2026, 2027]
     showcase:
-      - {file: "2025-audi-q6-etron-2", focus: "52% 62%"}
-      - {file: "2025-audi-q6-etron-1", focus: "50% 60%"}
+      - {file: "2025-audi-q6-etron-3", focus: "50% 78%"}
     upstream:
       code: "q6etron"
       carline: "q6etron"
@@ -90,6 +91,8 @@ models:
     lifecycle: active
     commercial: false
     supportedYears: [2025, 2026, 2027]
+    showcase:
+      - {file: "2027-audi-q6-sportback-etron-1", focus: "46% 58%"}
     upstream:
       code: "q6etron"
       carline: "q6sbetron"
@@ -106,7 +109,7 @@ models:
     commercial: false
     supportedYears: [2025, 2026, 2027]
     showcase:
-      - {file: "2025-audi-sq6-etron-1", focus: "50% 60%"}
+      - {file: "2025-audi-sq6-etron-2", focus: "48% 76%"}
     upstream:
       code: "sq6etron"
       carline: "sq6etron"
@@ -117,6 +120,8 @@ models:
     lifecycle: active
     commercial: false
     supportedYears: [2025, 2026, 2027]
+    showcase:
+      - {file: "2027-audi-sq6-sportback-etron-1", focus: "58% 56%"}
     upstream:
       code: "sq6etron"
       carline: "sq6sbetron"

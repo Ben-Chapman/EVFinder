@@ -35,7 +35,6 @@ models:
     commercial: false
     supportedYears: [2025, 2026, 2027]
     showcase:
-      - {file: "2025-cadillac-lyriq-1", focus: "50% 62%"}
       - {file: "2025-cadillac-lyriq-2", focus: "50% 60%"}
     upstream:
       model: "lyriq"
@@ -60,7 +59,7 @@ models:
     commercial: false
     supportedYears: [2025, 2026, 2027]
     showcase:
-      - {file: "2025-cadillac-optiq-1", focus: "50% 60%"}
+      - {file: "2025-cadillac-optiq-3", focus: "62% 62%"}
     upstream:
       model: "optiq"
       vehicleType: "SUV"
@@ -71,6 +70,8 @@ models:
     lifecycle: active
     commercial: false
     supportedYears: [2026, 2027]
+    showcase:
+      - {file: "2026-cadillac-optiq-v-1", focus: "56% 62%"}
     availability:
       enabled: false
       notice:
