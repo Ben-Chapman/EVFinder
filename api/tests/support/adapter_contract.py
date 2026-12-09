@@ -83,6 +83,21 @@ ADAPTER_FIXTURE_SPECS: tuple[AdapterFixtureSpec, ...] = (
         detail_ref={"model_slug": "ioniq-5", "model_year": 2027},
         detail_cassette=CASSETTES_ROOT / "hyundai" / "ioniq5_vin_detail.json",
     ),
+    AdapterFixtureSpec(
+        adapter_id="hyundai",
+        make_slug="hyundai",
+        model_slug="ioniq-9",
+        search_zip="90210",
+        radius_mi=50,
+        search_cassettes=(
+            CASSETTES_ROOT / "hyundai" / "ioniq9_90210_p1.json",
+            CASSETTES_ROOT / "hyundai" / "ioniq9_90210_p2.json",
+        ),
+        empty_cassette=CASSETTES_ROOT / "hyundai" / "ioniq6_90210_empty.json",
+        detail_vin="7YAMTFS35TY009911",
+        detail_ref={"model_slug": "ioniq-9", "model_year": 2026},
+        detail_cassette=CASSETTES_ROOT / "hyundai" / "ioniq9_vin_detail.json",
+    ),
 )
 
 
@@ -200,6 +215,8 @@ def assert_adapter_detail_consistency(adapter: Adapter, model: CatalogModel) -> 
     sample_ref: dict[str, Any] = {
         "model_slug": model.slug,
         "model_year": model.supported_years[0],
+        "dealer_code": "SAMPLE1",
+        "dealer_zip": "90404",
     }
     req = adapter.build_detail_request(_SAMPLE_VIN, sample_ref, model=model)
     if adapter.capabilities.has_detail:

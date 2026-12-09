@@ -68,6 +68,8 @@ _SENSITIVE_KEY_TOKENS: tuple[str, ...] = (
     "salesperson",
     "managername",
     "manager_name",
+    "generalmanager",
+    "principal",
     "firstname",
     "first_name",
     "lastname",

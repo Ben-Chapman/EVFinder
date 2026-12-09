@@ -1,0 +1,10 @@
+{
+  "data": {
+    "page": 1,
+    "pageSize": 24,
+    "total": 0,
+    "totalPages": 0,
+    "hasNext": false,
+    "items": []
+  }
+}

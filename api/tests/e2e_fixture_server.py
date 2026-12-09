@@ -52,6 +52,8 @@ def _synthesize_hyundai_detail(template: dict[str, Any], vin: str, item: dict[st
         veh["extColorDesc"] = item["exteriorColor"]
     if item.get("interiorColor"):
         veh["intColorDesc"] = item["interiorColor"]
+    if item.get("sapModelName"):
+        veh["modelNm"] = item["sapModelName"]
     if item.get("drivetrain"):
         veh["drivetrainDesc"] = item["drivetrain"]
     if item.get("dealerCode"):
@@ -79,14 +81,32 @@ def register_hyundai_e2e_routes(transport: CassetteTransport) -> None:
         read_cassette("hyundai", "ioniq5_vin_detail.json").decode("utf-8")
     )
     vin_not_found_raw = read_cassette("hyundai", "ioniq5_vin_not_found.json")
+    ioniq9_template: dict[str, Any] = json.loads(
+        read_cassette("hyundai", "ioniq9_vin_detail.json").decode("utf-8")
+    )
+    ioniq5n_raw = read_cassette("hyundai", "ioniq5n_10001_p1.json")
+    ioniq9_pages: dict[str, tuple[bytes, ...]] = {
+        "90210": (
+            read_cassette("hyundai", "ioniq9_90210_p1.json"),
+            read_cassette("hyundai", "ioniq9_90210_p2.json"),
+        ),
+        **{
+            zip_code: (read_cassette("hyundai", f"ioniq9_{zip_code}_p1.json"),)
+            for zip_code in ("10001", "60601", "33101")
+        },
+    }
 
-    by_vin: dict[str, dict[str, Any]] = {}
-    for raw in (p1_raw, p2_raw, *metro_raw.values()):
-        parsed = json.loads(raw.decode("utf-8"))
-        for item in parsed.get("data", {}).get("items", []):
-            vin = str(item.get("vin") or "").upper()
-            if vin:
-                by_vin[vin] = item
+    by_vin: dict[str, tuple[dict[str, Any], dict[str, Any]]] = {}
+    for template, raws in (
+        (vin_template, (p1_raw, p2_raw, *metro_raw.values(), ioniq5n_raw)),
+        (ioniq9_template, tuple(page for pages in ioniq9_pages.values() for page in pages)),
+    ):
+        for raw in raws:
+            parsed = json.loads(raw.decode("utf-8"))
+            for item in parsed.get("data", {}).get("items", []):
+                vin = str(item.get("vin") or "").upper()
+                if vin:
+                    by_vin[vin] = (item, template)
 
     # Deterministic E2E outage sentinels (ZIP 99950 inventory 503, VIN KM8KRDDF0SU000503 detail 503).
     transport.inject_fault(
@@ -117,11 +137,23 @@ def register_hyundai_e2e_routes(transport: CassetteTransport) -> None:
             if isinstance(models, list) and models and isinstance(models[0], dict)
             else ""
         )
-        if zip_code == "00501" or (model_code and model_code != "5004"):
+        if zip_code == "00501" or (model_code and model_code not in ("5004", "5008", "7004")):
             return UpstreamResponse(
                 status_code=200,
                 headers={"content-type": "application/json"},
                 body=empty_raw,
+            )
+        # IONIQ 5 N (5008): the single recorded MY2026 unit near New York only.
+        # IONIQ 9 (7004): recorded metros; 90210 spans two result pages.
+        if model_code in ("5008", "7004"):
+            if model_code == "5008":
+                pages: tuple[bytes, ...] = (ioniq5n_raw,) if zip_code == "10001" else ()
+            else:
+                pages = ioniq9_pages.get(zip_code, ())
+            return UpstreamResponse(
+                status_code=200,
+                headers={"content-type": "application/json"},
+                body=pages[page - 1] if 1 <= page <= len(pages) else empty_raw,
             )
         if zip_code in metro_raw:
             return UpstreamResponse(
@@ -138,19 +170,32 @@ def register_hyundai_e2e_routes(transport: CassetteTransport) -> None:
 
     def _hyundai_detail(request: UpstreamRequest) -> UpstreamResponse:
         params = request.params or {}
-        vin = str(params.get("vin") or "").upper()
-        if vin == "7YAKR4DA8VY083865":
+        if not request.headers.get("Referer", "").startswith(
+            "https://www.hyundaiusa.com/us/en/inventory-search/details?"
+        ):
+            # Upstream rejects detail lookups lacking the declared details-page Referer.
             return UpstreamResponse(
-                status_code=200,
-                headers={"content-type": "application/json"},
-                body=json.dumps(vin_template).encode("utf-8"),
+                status_code=403,
+                headers={"content-type": "text/html; charset=UTF-8"},
+                body=b"<html><head><title>Access Denied</title></head><body>403</body></html>",
             )
-        inv_item = by_vin.get(vin)
-        if inv_item is not None:
+        vin = str(params.get("vin") or "").upper()
+        recorded = {"7YAKR4DA8VY083865": vin_template, "7YAMTFS35TY009911": ioniq9_template}.get(
+            vin
+        )
+        if recorded is not None:
             return UpstreamResponse(
                 status_code=200,
                 headers={"content-type": "application/json"},
-                body=_synthesize_hyundai_detail(vin_template, vin, inv_item),
+                body=json.dumps(recorded).encode("utf-8"),
+            )
+        inv_entry = by_vin.get(vin)
+        if inv_entry is not None:
+            inv_item, inv_template = inv_entry
+            return UpstreamResponse(
+                status_code=200,
+                headers={"content-type": "application/json"},
+                body=_synthesize_hyundai_detail(inv_template, vin, inv_item),
             )
         return UpstreamResponse(
             status_code=200,

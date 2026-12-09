@@ -9,10 +9,11 @@ from pathlib import Path
 
 import pytest
 
+from evfinder.adapters.registry import build_default_adapters
 from evfinder.catalog.loader import CatalogError, load_catalog
 from evfinder.catalog.models import Catalog
 from evfinder.routes.catalog import serialize_catalog
-from tests.conftest import CATALOG_DIR
+from tests.conftest import CATALOG_DIR, make_test_settings
 
 
 def test_catalog_loads_all_wave1_makes_in_alphabetical_order(catalog: Catalog) -> None:
@@ -32,22 +33,15 @@ def test_catalog_loads_all_wave1_makes_in_alphabetical_order(catalog: Catalog) -
     ]
 
 
-def test_hyundai_enabled_other_makes_disabled_via_cat005(catalog: Catalog) -> None:
-    hyundai = catalog.make("hyundai")
-    assert hyundai is not None
-    assert hyundai.enabled is True
-    assert hyundai.adapter == "hyundai"
-
-    ioniq5 = hyundai.model("ioniq-5")
-    assert ioniq5 is not None
-    assert ioniq5.enabled is True
-    assert ioniq5.upstream["code"] == "5004"
-    assert catalog.years_in_window(ioniq5) == (2025, 2026, 2027)
-
+def test_enabled_makes_registered_disabled_makes_have_cat005_notice(catalog: Catalog) -> None:
+    registered = {adapter.id for adapter in build_default_adapters(make_test_settings())}
     for make in catalog.makes:
-        if make.slug != "hyundai":
-            assert make.enabled is False
-            assert make.notice is not None
+        if make.enabled:
+            assert make.adapter in registered, (
+                f"{make.slug} is enabled without a registered adapter"
+            )
+        else:
+            assert make.notice is not None, f"{make.slug} is disabled without a CAT-005 notice"
 
 
 def test_all_catalog_models_satisfy_cat001_and_cat003_invariants(catalog: Catalog) -> None:

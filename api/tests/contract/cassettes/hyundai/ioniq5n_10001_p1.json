@@ -1,0 +1,51 @@
+{
+  "data": {
+    "page": 1,
+    "pageSize": 24,
+    "total": 1,
+    "totalPages": 1,
+    "hasNext": false,
+    "items": [
+      {
+        "availableOnline": false,
+        "bsiExteriorImage": "//s7d1.scene7.com/is/image/hyundai/2026-ioniq5-n-atlas-white-profile",
+        "bsiSwatchImages": {
+          "exterior": [
+            "#FCFCFC"
+          ],
+          "interior": "//s7d1.scene7.com/is/image/hyundai/2026-ioniq-5-n-black-leatherette-suede-a"
+        },
+        "cityMpg": 84.0,
+        "dealerAddress": "271 Main Street",
+        "dealerCode": "MA069",
+        "dealerInternetPrice": 62588.0,
+        "dealerName": "Mcgovern Hyundai Route 93",
+        "dealerVDPURL": "https://www.mcgovernhyundairt93.com/catcher.esl?vehicleId=7ae4e2f8ac1804b19b597a95db59df14",
+        "distanceFromOrigin": "191.6",
+        "drivetrain": "ALL WHEEL DRIVE",
+        "drivetrainDescription": "",
+        "drivetrainName": "AWD",
+        "exteriorColor": "ATLAS WHITE",
+        "exteriorColorCode": "SAW",
+        "exteriorGenericColor": "white",
+        "exteriorImage": "//s7d1.scene7.com/is/image/hyundai/2026-ioniq5-n-atlas-white-hero",
+        "gerpModelCode": "I5AAAYDZW5AZ",
+        "highwayMpg": 72.0,
+        "horsepower": 641,
+        "interiorColor": "BLACK",
+        "interiorColorCode": "NNB",
+        "inventoryStatusCode": "DS",
+        "model": "IONIQ 5",
+        "modelDisplayName": "IONIQ 5 N",
+        "modelGroupCode": "5008",
+        "modelYear": 2026,
+        "msrp": 62020.0,
+        "plannedDeliveryDate": null,
+        "sapModelName": "Ioniq 5 N",
+        "trim": "N",
+        "trimDisplayName": "N",
+        "vin": "KM8KNDA80TU011126"
+      }
+    ]
+  }
+}
