@@ -58,6 +58,7 @@ def test_enabled_makes_registered_disabled_makes_have_cat005_notice(catalog: Cat
 
 
 def test_all_catalog_models_satisfy_cat001_and_cat003_invariants(catalog: Catalog) -> None:
+    models_dir = CATALOG_DIR.parent / "web" / "static" / "img" / "models"
     for make in catalog.makes:
         for model in make.models:
             if model.lifecycle == "retired":
@@ -70,6 +71,10 @@ def test_all_catalog_models_satisfy_cat001_and_cat003_invariants(catalog: Catalo
             if make.enabled and model.enabled:
                 assert len(model.showcase) >= 1, f"{make.slug}/{model.slug} missing showcase photo"
                 assert model.upstream, f"{make.slug}/{model.slug} missing upstream mapping"
+            for photo in model.showcase:
+                for width in (480, 960, 1600):
+                    rendition = models_dir / f"{photo.file}-{width}.webp"
+                    assert rendition.is_file(), f"{make.slug}/{model.slug} missing {rendition.name}"
 
     # Shifting modelYearWindow filters supportedYears in serialized /api/v1/catalog (CAT-003).
     shifted = replace(catalog, year_first=2026, year_last=2028)

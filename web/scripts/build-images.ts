@@ -26,10 +26,10 @@ for (const file of photoFiles) {
 	const curated = `${root}static/heroes/${file}.jpg`;
 	const legacy = `${root}../app/public/hero_images/${file}.jpg`;
 	const src = existsSync(curated) ? curated : legacy;
-	if (!existsSync(src)) throw new Error(`Missing source photo: ${file}`);
 	for (const w of WIDTHS) {
 		const dest = `${out}/${file}-${w}.webp`;
 		if (existsSync(dest)) continue;
+		if (!existsSync(src)) throw new Error(`Missing source photo: ${file}`);
 		await sharp(src)
 			.resize({ width: w, withoutEnlargement: true })
 			.webp({ quality: QUALITY[w], effort: 5 })
