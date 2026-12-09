@@ -152,6 +152,8 @@ export interface CatalogLookup {
 	makes: CatalogMakeOut[];
 	models: CatalogModel[];
 	selectableModels: CatalogModel[];
+	/** Landing preselection: the configured default when selectable, else the first selectable model. */
+	defaultModelKey: string | null;
 	byKey: Readonly<Record<string, CatalogModel>>;
 	makeSlugs: ReadonlySet<string>;
 	get(key: string): CatalogModel | undefined;

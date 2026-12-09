@@ -281,6 +281,18 @@
     "CatalogResponse": {
       "additionalProperties": false,
       "properties": {
+        "defaultModelKey": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Defaultmodelkey"
+        },
         "makes": {
           "items": {
             "$ref": "#/$defs/CatalogMakeOut"

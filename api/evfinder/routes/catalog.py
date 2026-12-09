@@ -72,10 +72,22 @@ def serialize_catalog(
     light = map_style_url_light.strip() or None
     dark = map_style_url_dark.strip() or None
     map_cfg = MapConfig(style_light=light, style_dark=dark) if (light or dark) else None
+    default_key: str | None = None
+    if catalog.default_model is not None:
+        make = catalog.make(catalog.default_model[0])
+        default_model = catalog.model(*catalog.default_model)
+        if (
+            make is not None
+            and make.enabled
+            and default_model is not None
+            and default_model.enabled
+        ):
+            default_key = f"{make.slug}/{default_model.slug}"
     return CatalogResponse(
         model_year_window=YearWindow(first=catalog.year_first, last=catalog.year_last),
         makes=makes_out,
         map=map_cfg,
+        default_model_key=default_key,
     )
 
 

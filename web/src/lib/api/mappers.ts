@@ -325,6 +325,11 @@ export function mapCatalogResponse(res: CatalogResponse): CatalogLookup {
 
 	const byKey: Record<string, CatalogModel> = Object.fromEntries(models.map((m) => [m.key, m]));
 	const selectableModels = models.filter((m) => m.enabled);
+	const configuredDefault = res.defaultModelKey ? byKey[res.defaultModelKey] : undefined;
+	const defaultModelKey =
+		configuredDefault?.enabled === true
+			? configuredDefault.key
+			: (selectableModels[0]?.key ?? null);
 
 	return {
 		modelYearWindow: res.modelYearWindow,
@@ -337,6 +342,7 @@ export function mapCatalogResponse(res: CatalogResponse): CatalogLookup {
 		selectableModels,
 		byKey,
 		makeSlugs,
+		defaultModelKey,
 		get: (key: string) => byKey[key],
 		has: (key: string) => key in byKey,
 		hasMake: (slug: string) => makeSlugs.has(slug)

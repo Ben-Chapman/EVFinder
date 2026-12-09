@@ -42,6 +42,12 @@ def load_catalog(directory: Path) -> Catalog:
     window = config["modelYearWindow"]
     if window["first"] > window["last"]:
         raise CatalogError("config.yaml: modelYearWindow.first is after last")
+    default_model_raw = config.get("defaultModel")
+    default_model = (
+        (default_model_raw["make"], default_model_raw["model"])
+        if default_model_raw is not None
+        else None
+    )
 
     make_validator = _validator(schema, "make")
     makes: list[CatalogMake] = []
@@ -93,10 +99,16 @@ def load_catalog(directory: Path) -> Catalog:
                 models=tuple(models),
             )
         )
-    return Catalog(
+    catalog = Catalog(
         year_first=window["first"],
         year_last=window["last"],
         radius_buckets=tuple(sorted(config["radiusBuckets"])),
         max_radius=config["maxRadius"],
         makes=tuple(makes),
+        default_model=default_model,
     )
+    if default_model is not None and catalog.model(*default_model) is None:
+        raise CatalogError(
+            "config.yaml: defaultModel must name a non-retired model of a catalog make"
+        )
+    return catalog

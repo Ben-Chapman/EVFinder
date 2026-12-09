@@ -54,6 +54,7 @@ export interface CatalogPhoto {
 }
 
 export interface CatalogResponse {
+	defaultModelKey?: string | null;
 	makes: CatalogMakeOut[];
 	map?: MapConfig | null;
 	modelYearWindow: YearWindow;

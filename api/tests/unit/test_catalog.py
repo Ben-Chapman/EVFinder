@@ -2,13 +2,16 @@
 
 from __future__ import annotations
 
+import json
 import shutil
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
 
 from evfinder.catalog.loader import CatalogError, load_catalog
 from evfinder.catalog.models import Catalog
+from evfinder.routes.catalog import serialize_catalog
 from tests.conftest import CATALOG_DIR
 
 
@@ -123,4 +126,53 @@ def test_loader_rejects_duplicate_model_slug(tmp_path: Path) -> None:
     vw = cat_dir / "makes" / "volkswagen.yaml"
     vw.write_text(vw.read_text().replace('slug: "id.buzz"', 'slug: "id.4"'))
     with pytest.raises(CatalogError, match="duplicate model slug"):
+        load_catalog(cat_dir)
+
+
+def _serialized_default_key(catalog: Catalog) -> str | None:
+    body = json.loads(serialize_catalog(catalog).model_dump_json(by_alias=True))
+    return body.get("defaultModelKey")
+
+
+def test_configured_default_model_is_exposed_only_while_selectable(catalog: Catalog) -> None:
+    assert catalog.default_model == ("hyundai", "ioniq-5")
+    assert _serialized_default_key(catalog) == "hyundai/ioniq-5"
+
+    def _disable(slug: str, *, make_enabled: bool = True) -> Catalog:
+        return replace(
+            catalog,
+            makes=tuple(
+                replace(
+                    m,
+                    enabled=make_enabled,
+                    models=tuple(
+                        replace(mod, enabled=False) if mod.slug == slug else mod for mod in m.models
+                    ),
+                )
+                if m.slug == "hyundai"
+                else m
+                for m in catalog.makes
+            ),
+        )
+
+    # CAT-005: a disabled model (or make) is never preselected; the API omits the field.
+    assert _serialized_default_key(_disable("ioniq-5")) is None
+    assert _serialized_default_key(_disable("ioniq-5", make_enabled=False)) is None
+
+
+@pytest.mark.parametrize(
+    ("make", "model"),
+    [("hyundai", "nope"), ("nope", "ioniq-5"), ("chevrolet", "bolt-ev")],
+)
+def test_loader_rejects_default_model_that_is_missing_or_retired(
+    tmp_path: Path, make: str, model: str
+) -> None:
+    shutil.copytree(CATALOG_DIR, tmp_path / "cat")
+    cat_dir = tmp_path / "cat"
+    (cat_dir / "config.yaml").write_text(
+        (cat_dir / "config.yaml")
+        .read_text()
+        .replace("{ make: hyundai, model: ioniq-5 }", f"{{ make: {make}, model: {model} }}")
+    )
+    with pytest.raises(CatalogError, match="defaultModel"):
         load_catalog(cat_dir)

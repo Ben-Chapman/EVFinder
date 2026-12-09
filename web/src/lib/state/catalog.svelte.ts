@@ -16,6 +16,7 @@ const EMPTY_CATALOG: CatalogLookup = {
 	makes: [],
 	models: [],
 	selectableModels: [],
+	defaultModelKey: null,
 	byKey: {},
 	makeSlugs: new Set<string>(),
 	get: () => undefined,
@@ -87,7 +88,7 @@ export class CatalogState implements CatalogLookup {
 		return this.status === 'ready';
 	}
 	get defaultModelKey(): string | null {
-		return this.#data.selectableModels[0]?.key ?? null;
+		return this.#data.defaultModelKey;
 	}
 
 	get = (key: string): CatalogModel | undefined => this.#data.get(key);

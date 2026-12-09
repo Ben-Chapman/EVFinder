@@ -270,6 +270,8 @@ class CatalogResponse(Wire):
     model_year_window: YearWindow
     makes: list[CatalogMakeOut]
     map: MapConfig | None = _omit()
+    # Omitted when the configured landing default is not selectable (CAT-005).
+    default_model_key: str | None = _omit()
 
 
 # API-005 -----------------------------------------------------------------------------------

@@ -17,6 +17,12 @@
           "required": ["first", "last"],
           "properties": { "first": { "$ref": "#/$defs/year" }, "last": { "$ref": "#/$defs/year" } }
         },
+        "defaultModel": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["make", "model"],
+          "properties": { "make": { "$ref": "#/$defs/slug" }, "model": { "$ref": "#/$defs/slug" } }
+        },
         "radiusBuckets": {
           "type": "array",
           "minItems": 1,

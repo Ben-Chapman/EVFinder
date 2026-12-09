@@ -4,3 +4,6 @@ modelYearWindow:
   last: 2027
 radiusBuckets: [25, 50, 100, 250]
 maxRadius: 250
+
+# Landing page preselection. Empty when this model is not selectable; falls back to first selectable.
+defaultModel: { make: hyundai, model: ioniq-5 }

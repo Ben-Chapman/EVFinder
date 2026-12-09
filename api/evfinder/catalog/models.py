@@ -69,9 +69,17 @@ class Catalog:
     radius_buckets: tuple[int, ...]
     max_radius: int
     makes: tuple[CatalogMake, ...]
+    # (make slug, model slug) preselected on the landing page; None keeps first-selectable behaviour.
+    default_model: tuple[str, str] | None = None
 
     def make(self, slug: str) -> CatalogMake | None:
         return next((m for m in self.makes if m.slug == slug), None)
+
+    def model(self, make_slug: str, model_slug: str) -> CatalogModel | None:
+        """Return the non-retired model ``model_slug`` of ``make_slug``, or ``None``."""
+        make = self.make(make_slug)
+        model = make.model(model_slug) if make else None
+        return model if model is not None and model.lifecycle != "retired" else None
 
     def years_in_window(self, model: CatalogModel) -> tuple[int, ...]:
         return tuple(y for y in model.supported_years if self.year_first <= y <= self.year_last)

@@ -1,7 +1,12 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { ApiError } from '#lib/api/client.ts';
 import { mapCatalogResponse } from '#lib/api/mappers.ts';
-import type { CatalogResponse, UiInventoryResponse, UiVehicle } from '#lib/api/types.ts';
+import type {
+	CatalogLookup,
+	CatalogResponse,
+	UiInventoryResponse,
+	UiVehicle
+} from '#lib/api/types.ts';
 import { CatalogState, photoSrc, photoSrcset, searchModels } from '#lib/state/catalog.svelte.ts';
 import {
 	ResultsState,
@@ -213,6 +218,17 @@ describe('CatalogState', () => {
 		state.reset();
 		expect(state.ready).toBe(false);
 		expect(state.defaultModelKey).toBeNull();
+	});
+
+	it('defaultModelKey prefers the configured default and falls back when it is not selectable', () => {
+		const withDefault = (defaultModelKey?: string): CatalogLookup =>
+			mapCatalogResponse({ ...CATALOG_RESPONSE, ...(defaultModelKey ? { defaultModelKey } : {}) });
+
+		expect(withDefault('hyundai/ioniq-6').defaultModelKey).toBe('hyundai/ioniq-6');
+		// CAT-005: a disabled or unknown configured default is never preselected.
+		expect(withDefault('ford/mustang-mach-e').defaultModelKey).toBe('hyundai/ioniq-5');
+		expect(withDefault('hyundai/nope').defaultModelKey).toBe('hyundai/ioniq-5');
+		expect(withDefault().defaultModelKey).toBe('hyundai/ioniq-5');
 	});
 });
 
