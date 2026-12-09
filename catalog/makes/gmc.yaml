@@ -2,6 +2,7 @@
 slug: gmc
 name: "GMC"
 brandColor: "#cc0000"
+adapter: gmc
 availability:
   enabled: false
   notice:
@@ -16,6 +17,9 @@ models:
     supportedYears: [2025, 2026, 2027]
     showcase:
       - {file: "2025-gmc-hummer-ev-pickup-1", focus: "50% 60%"}
+    upstream:
+      model: "hummer ev pickup"
+    capabilities: {hasDetail: true, hasWindowSticker: false, hasDealerVdp: false, needsGeo: false}
   - slug: "hummer-ev-suv"
     displayName: "HUMMER EV SUV"
     bodyStyle: "SUV"
@@ -24,6 +28,9 @@ models:
     supportedYears: [2025, 2026, 2027]
     showcase:
       - {file: "2025-gmc-hummer-ev-suv-1", focus: "50% 60%"}
+    upstream:
+      model: "hummer ev suv"
+    capabilities: {hasDetail: true, hasWindowSticker: false, hasDealerVdp: false, needsGeo: false}
   - slug: "sierra-ev"
     displayName: "Sierra EV"
     bodyStyle: "Pickup"
@@ -32,3 +39,6 @@ models:
     supportedYears: [2025, 2026, 2027]
     showcase:
       - {file: "2025-gmc-sierra-ev-denali-1", focus: "50% 60%"}
+    upstream:
+      model: "sierra ev"
+    capabilities: {hasDetail: true, hasWindowSticker: false, hasDealerVdp: false, needsGeo: false}

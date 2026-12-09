@@ -1,0 +1,146 @@
+{
+  "data": {
+    "count": 2,
+    "hits": [
+      {
+        "baseExteriorColor": "Black",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "113083",
+          "distance": {
+            "unit": "MILES",
+            "value": 45
+          },
+          "name": "DENNY MENHOLT CHEVROLET",
+          "postalCode": "591026436"
+        },
+        "driveType": "AWD",
+        "fuelType": "Electric Fuel System",
+        "id": "3GN7DNRR0VS119434",
+        "images": [
+          {
+            "url": "https://cgi.chevrolet.com/mmgprod-us/dynres/prove/image.gen?i=2027%2F1MB48%2F1MB48__2LT%2FGBA_0ST_1MP_1NF_1SZ_2LT_2NF_2ST_37K_3ST_4NK_4ST_5A7_5FC_5ST_6X1_7X1_8X2_9L3_9X2_A2X_A7E_ACH_AGJ_AKO_AL0_AL9_AQP_AR9_ARU_ARW_AS2_AVJ_AXP_AYD_BAG_BKG_BKL_BSN_C13_C68_C70_CB3_CPL_CTB_CTT_D06_D67_D75_DA5_DD8_DEG_DLF_DP6_EC3_EF7_EN0_EPH_FE1_FE9_FJP_H9F_HS1_I27_IKP_IVE_JBO_JCF_JSV_K12_K28_K3Z_K4C_KAG_KC8_KI3_KRV_KSG_KTI_LHD_LPA_MAH_MF1_N37_N53_NAM_NCH_NF6_P9D_PDE_PEB_PSC_PZ8_Q4B_QLU_R9N_REH_RSR_RYK_RYW_S78_SAL_SBK_SLM_SP9_T8Z_TAB_TCP_TDG_TDM_TGC_TQ5_U05_U2K_U5G_UBI_UD7_UE1_UE4_UED_UEN_UEU_UFB_UGD_UGN_UH5_UIT_UKI_UKK_UKM_UKT_UMN_UOW_UQF_UQK_URF_URW_UTJ_UUA_UV2_UV4_UVX_UVZ_V07_V8D_V8P_V92_VJQ_VJR_VK3_VRD_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_WLM_WNS_X0C_XL8_XRD_Y19_YM8_ZL3gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Chevrolet",
+        "mileage": 2.0,
+        "model": "Equinox EV",
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "47593.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "47593.0"
+            },
+            "discounts": {
+              "oem": {
+                "prefix": "$",
+                "value": "1000.0"
+              }
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "47593.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "46892.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "rearWheel": "Single",
+        "silhouetteImage": {
+          "url": "https://www.chevrolet.com/shopping/public-assets/aec-web/chevrolet/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "5278",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "485952",
+          "code": "1MB48_2LT",
+          "name": "LT"
+        },
+        "vehicleType": "SUV",
+        "wishlisted": false,
+        "year": "2027"
+      },
+      {
+        "baseExteriorColor": "Gray",
+        "bodyStyle": "SUV",
+        "driveType": "FWD",
+        "fuelType": "Electric Fuel System",
+        "id": "3GN7DSRP7TS101491",
+        "images": [
+          {
+            "url": "https://cgi.chevrolet.com/mmgprod-us/dynres/prove/image.gen?i=2026%2F1MM48%2F1MM48__2RS%2FGXD_0ST_1MP_1NF_1SZ_2NF_2RS_2ST_37K_3ST_41T_4ST_4TG_5A7_5FC_5ST_6X1_7X1_8X2_9L3_9X2_A2X_A7E_ACH_AGJ_AKO_AL0_AL9_AQP_AR9_ARU_ARW_AS2_AVJ_AXP_AYD_BAG_BKG_BKL_BSX_C13_C1H_C68_C70_CPL_CTB_CTT_D06_D67_D75_DA5_DD8_DEG_DLF_DP6_EC3_EF7_EN0_EPH_ESU_FE1_FJP_FWD_HS1_IKP_IVE_J26_JBO_JCF_JSV_K12_K28_K3Z_K4C_KAG_KC8_KI3_KRV_KSG_LHD_LPA_MAH_MF1_N37_N5C_NAM_NCH_NE1_NF6_P76_PDR_PSC_PZ8_QLT_R7T_R9N_RSR_RVV_SAL_SBK_SLM_SP9_T8Z_TAB_TCP_TDG_TDM_TGC_TQ5_U05_U2K_U5G_UBI_UD7_UE1_UE4_UEN_UEU_UFB_UGD_UGN_UH5_UIT_UKI_UKK_UKM_UKT_UMN_UOW_UQF_UQK_URF_URW_UTJ_UUA_UV2_UV4_UVX_UVZ_V07_V8D_V92_VAB_VJQ_VJR_VK3_VRD_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_WLM_WNO_X0B_XL8gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Chevrolet",
+        "mileage": 0.0,
+        "model": "Equinox EV",
+        "pricing": {
+          "cash": {
+            "discounts": {
+              "oem": {
+                "prefix": "$",
+                "value": "1000.0"
+              }
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "46395.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "45395.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "rearWheel": "Single",
+        "silhouetteImage": {
+          "url": "https://www.chevrolet.com/shopping/public-assets/aec-web/chevrolet/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Ready To Ship To Dealer"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "estimatedDeliveryDate": "December 15, 2026",
+          "type": "CentralStock"
+        },
+        "tags": [
+          {
+            "value": "READY TO SHIP TO DEALER"
+          }
+        ],
+        "variant": {
+          "chromeStyleId": "478457",
+          "code": "1MM48_2RS",
+          "name": "RS"
+        },
+        "vehicleType": "SUV",
+        "wishlisted": false,
+        "year": "2026"
+      }
+    ],
+    "pagination": {
+      "size": 2
+    }
+  },
+  "status": "success"
+}

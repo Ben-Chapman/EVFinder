@@ -2,11 +2,9 @@
 slug: chevrolet
 name: "Chevrolet"
 brandColor: "#cd9834"
+adapter: chevrolet
 availability:
-  enabled: false
-  notice:
-    title: Inventory not available
-    body: "Chevrolet inventory is not available at this time."
+  enabled: true
 models:
   - slug: "blazer-ev"
     displayName: "Blazer EV"
@@ -16,12 +14,23 @@ models:
     supportedYears: [2025, 2026, 2027]
     showcase:
       - {file: "2024-chevrolet-blazer-ev-1", focus: "50% 60%"}
+    upstream:
+      model: "blazer ev"
+    capabilities: {hasDetail: true, hasWindowSticker: false, hasDealerVdp: false, needsGeo: false}
   - slug: "bolt"
     displayName: "Bolt"
     bodyStyle: "Hatchback"
     lifecycle: active
     commercial: false
     supportedYears: [2027]
+    availability:
+      enabled: false
+      notice:
+        title: Coming soon
+        body: "Chevrolet Bolt inventory search is being finalized and will be available shortly."
+    upstream:
+      model: "bolt"
+    capabilities: {hasDetail: true, hasWindowSticker: false, hasDealerVdp: false, needsGeo: false}
   - slug: "equinox-ev"
     displayName: "Equinox EV"
     bodyStyle: "SUV"
@@ -32,6 +41,9 @@ models:
     showcase:
       - {file: "2024-chevrolet-equinox-ev-2", focus: "46% 62%"}
       - {file: "2024-chevrolet-equinox-ev-1", focus: "58% 62%"}
+    upstream:
+      model: "equinox ev"
+    capabilities: {hasDetail: true, hasWindowSticker: false, hasDealerVdp: false, needsGeo: false}
   - slug: "silverado-ev"
     displayName: "Silverado EV"
     bodyStyle: "Pickup"
@@ -40,18 +52,33 @@ models:
     supportedYears: [2025, 2026, 2027]
     showcase:
       - {file: "2024-chevrolet-silverado-ev-1", focus: "50% 60%"}
+    upstream:
+      model: "silverado ev"
+    capabilities: {hasDetail: true, hasWindowSticker: false, hasDealerVdp: false, needsGeo: false}
   - slug: "brightdrop-400"
     displayName: "BrightDrop 400"
     bodyStyle: "Step van"
     lifecycle: winding-down
     commercial: true
     supportedYears: [2025]
+    availability:
+      enabled: false
+      notice:
+        title: Commercial inventory not searchable online
+        body: "Chevrolet BrightDrop commercial vans are not listed in Chevrolet's retail inventory search. Visit Chevrolet Commercial for fleet availability."
+        url: "https://www.chevrolet.com/commercial"
   - slug: "brightdrop-600"
     displayName: "BrightDrop 600"
     bodyStyle: "Step van"
     lifecycle: winding-down
     commercial: true
     supportedYears: [2025]
+    availability:
+      enabled: false
+      notice:
+        title: Commercial inventory not searchable online
+        body: "Chevrolet BrightDrop commercial vans are not listed in Chevrolet's retail inventory search. Visit Chevrolet Commercial for fleet availability."
+        url: "https://www.chevrolet.com/commercial"
   - slug: "bolt-ev"
     displayName: "Bolt EV"
     bodyStyle: "Hatchback"

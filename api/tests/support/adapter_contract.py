@@ -69,6 +69,22 @@ class AdapterFixtureSpec:
 # Wave 1 lanes append their AdapterFixtureSpec here when merging each make.
 ADAPTER_FIXTURE_SPECS: tuple[AdapterFixtureSpec, ...] = (
     AdapterFixtureSpec(
+        adapter_id="chevrolet",
+        make_slug="chevrolet",
+        model_slug="equinox-ev",
+        search_zip="90210",
+        radius_mi=25,
+        search_cassettes=(
+            CASSETTES_ROOT / "chevrolet" / "equinox_ev_90210_p1.json",
+            CASSETTES_ROOT / "chevrolet" / "equinox_ev_90210_p2.json",
+            CASSETTES_ROOT / "chevrolet" / "equinox_ev_90210_facets.json",
+        ),
+        empty_cassette=CASSETTES_ROOT / "chevrolet" / "equinox_ev_empty_99701.json",
+        detail_vin="3GN7DMRP0TS193541",
+        detail_ref={"model_slug": "equinox-ev", "model_year": 2026},
+        detail_cassette=CASSETTES_ROOT / "chevrolet" / "equinox_ev_vin_detail.json",
+    ),
+    AdapterFixtureSpec(
         adapter_id="genesis",
         make_slug="genesis",
         model_slug="gv60",

@@ -2,6 +2,7 @@
 slug: cadillac
 name: "Cadillac"
 brandColor: "#8e1b27"
+adapter: cadillac
 availability:
   enabled: false
   notice:
@@ -16,6 +17,9 @@ models:
     supportedYears: [2025, 2026, 2027]
     showcase:
       - {file: "2025-cadillac-escalade-iq-sport-1", focus: "50% 60%"}
+    upstream:
+      model: "escalade iq"
+    capabilities: {hasDetail: true, hasWindowSticker: false, hasDealerVdp: false, needsGeo: false}
   - slug: "escalade-iql"
     displayName: "ESCALADE IQL"
     bodyStyle: "SUV"
@@ -24,6 +28,9 @@ models:
     supportedYears: [2026, 2027]
     showcase:
       - {file: "2026-cadillac-escalade-iql-1", focus: "50% 60%"}
+    upstream:
+      model: "escalade iql"
+    capabilities: {hasDetail: true, hasWindowSticker: false, hasDealerVdp: false, needsGeo: false}
   - slug: "lyriq"
     displayName: "LYRIQ"
     bodyStyle: "SUV"
@@ -33,6 +40,10 @@ models:
     showcase:
       - {file: "2025-cadillac-lyriq-1", focus: "50% 62%"}
       - {file: "2025-cadillac-lyriq-2", focus: "50% 60%"}
+    upstream:
+      model: "lyriq"
+      vehicleType: "SUV"
+    capabilities: {hasDetail: true, hasWindowSticker: false, hasDealerVdp: false, needsGeo: false}
   - slug: "lyriq-v"
     displayName: "LYRIQ-V"
     bodyStyle: "SUV"
@@ -41,6 +52,10 @@ models:
     supportedYears: [2026, 2027]
     showcase:
       - {file: "2026-cadillac-lyriq-v-1", focus: "50% 60%"}
+    upstream:
+      model: "lyriq"
+      series: "V-Series"
+    capabilities: {hasDetail: true, hasWindowSticker: false, hasDealerVdp: false, needsGeo: false}
   - slug: "optiq"
     displayName: "OPTIQ"
     bodyStyle: "SUV"
@@ -49,12 +64,20 @@ models:
     supportedYears: [2025, 2026, 2027]
     showcase:
       - {file: "2025-cadillac-optiq-1", focus: "50% 60%"}
+    upstream:
+      model: "optiq"
+      vehicleType: "SUV"
+    capabilities: {hasDetail: true, hasWindowSticker: false, hasDealerVdp: false, needsGeo: false}
   - slug: "optiq-v"
     displayName: "OPTIQ-V"
     bodyStyle: "SUV"
     lifecycle: active
     commercial: false
     supportedYears: [2026, 2027]
+    upstream:
+      model: "optiq"
+      series: "V-Series"
+    capabilities: {hasDetail: true, hasWindowSticker: false, hasDealerVdp: false, needsGeo: false}
   - slug: "vistiq"
     displayName: "VISTIQ"
     bodyStyle: "SUV"
@@ -63,3 +86,6 @@ models:
     supportedYears: [2026, 2027]
     showcase:
       - {file: "2026-cadillac-vistiq-1", focus: "50% 60%"}
+    upstream:
+      model: "vistiq"
+    capabilities: {hasDetail: true, hasWindowSticker: false, hasDealerVdp: false, needsGeo: false}

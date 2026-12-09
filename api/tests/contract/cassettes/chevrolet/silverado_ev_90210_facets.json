@@ -1,0 +1,799 @@
+{
+  "data": {
+    "baseExteriorColor": [
+      {
+        "count": 9,
+        "displayValue": "Black",
+        "id": "2066841689",
+        "values": [
+          "black"
+        ]
+      },
+      {
+        "count": 8,
+        "displayValue": "White",
+        "id": "-1630353041",
+        "values": [
+          "white"
+        ]
+      },
+      {
+        "count": 7,
+        "displayValue": "Tan",
+        "id": "87592887",
+        "values": [
+          "tan"
+        ]
+      },
+      {
+        "count": 1,
+        "displayValue": "Blue",
+        "id": "-1595876408",
+        "values": [
+          "blue"
+        ]
+      }
+    ],
+    "baseInteriorColor": [
+      {
+        "count": 20,
+        "displayValue": "Black",
+        "id": "2066841689",
+        "values": [
+          "black"
+        ]
+      },
+      {
+        "count": 5,
+        "displayValue": "Other",
+        "id": "-1848347800",
+        "values": [
+          "other"
+        ]
+      }
+    ],
+    "batteryRange": {
+      "range": {
+        "max": 493.0,
+        "min": 286.0
+      }
+    },
+    "bodyType": [
+      {
+        "count": 25,
+        "displayValue": "Crew Cab",
+        "id": "-1844236675",
+        "values": [
+          "Crew Cab"
+        ]
+      }
+    ],
+    "box": [
+      {
+        "count": 25,
+        "displayValue": "Short Box",
+        "id": "-1109004303",
+        "values": [
+          "Short Box"
+        ]
+      }
+    ],
+    "boxType": [
+      {
+        "count": 25,
+        "displayValue": "Short Box",
+        "id": "-1109004303",
+        "values": [
+          "Short Box"
+        ]
+      }
+    ],
+    "cab": [
+      {
+        "count": 25,
+        "displayValue": "Crew Cab",
+        "id": "-1844236675",
+        "values": [
+          "Crew Cab"
+        ]
+      }
+    ],
+    "cash": {
+      "range": {
+        "max": 92017.0,
+        "min": 65112.0
+      }
+    },
+    "count": 25,
+    "driveType": [
+      {
+        "count": 25,
+        "displayValue": "Four Wheel Drive",
+        "id": "85675351",
+        "values": [
+          "4WD"
+        ]
+      }
+    ],
+    "driveTypeName": [
+      {
+        "count": 25,
+        "displayValue": "Four Wheel Drive",
+        "id": "394431063",
+        "values": [
+          "Four Wheel Drive"
+        ]
+      }
+    ],
+    "engine": [
+      {
+        "count": 25,
+        "displayValue": "Engine, none",
+        "id": "21868052",
+        "values": [
+          "Engine, none"
+        ]
+      }
+    ],
+    "exteriorColor": [
+      {
+        "count": 9,
+        "displayValue": "Black",
+        "id": "86221106",
+        "values": [
+          "GBA"
+        ]
+      },
+      {
+        "count": 7,
+        "displayValue": "White Sands",
+        "id": "86207187",
+        "values": [
+          "G42"
+        ]
+      },
+      {
+        "count": 7,
+        "displayValue": "Summit White",
+        "id": "86220920",
+        "url": "https://cgi.gm.com/mmgprod-us/dynres/prove/singlelayer/pngs/optionImagery/US/chevrolet/2026/CT35843/gmds2/GAZ.jpg",
+        "values": [
+          "GAZ"
+        ]
+      },
+      {
+        "count": 1,
+        "displayValue": "Polar White Tricoat",
+        "id": "86207931",
+        "values": [
+          "G4J"
+        ]
+      },
+      {
+        "count": 1,
+        "displayValue": "Blue Smoke Metallic",
+        "id": "86220393",
+        "url": "https://cgi.gm.com/mmgprod-us/dynres/prove/singlelayer/pngs/optionImagery/US/chevrolet/2026/CT35843/gmds2/GAI.jpg",
+        "values": [
+          "GAI"
+        ]
+      }
+    ],
+    "fuelEconomy": {
+      "range": {
+        "max": 70.0,
+        "min": 64.0
+      }
+    },
+    "fuelType": [
+      {
+        "count": 25,
+        "displayValue": "Electric Fuel System",
+        "id": "679485484",
+        "values": [
+          "Electric Fuel System"
+        ]
+      }
+    ],
+    "interiorColor": [
+      {
+        "count": 11,
+        "displayValue": "Black / Artemis, Evotex seat trim",
+        "id": "86161276",
+        "values": [
+          "EB9"
+        ]
+      },
+      {
+        "count": 5,
+        "displayValue": "Black, Evotex seat trim",
+        "id": "86242403",
+        "url": "https://cgi.gm.com/mmgprod-us/dynres/prove/singlelayer/pngs/optionImagery/US/chevrolet/2026/CT35843/gmds2/H9F.jpg",
+        "values": [
+          "H9F"
+        ]
+      },
+      {
+        "count": 5,
+        "displayValue": "Black, Evotex seat trim",
+        "id": "86252261",
+        "values": [
+          "HCN"
+        ]
+      },
+      {
+        "count": 4,
+        "displayValue": "Black, Evotex seat trim",
+        "id": "86240419",
+        "url": "https://cgi.gm.com/mmgprod-us/dynres/prove/singlelayer/pngs/optionImagery/US/chevrolet/2026/CT35843/gmds2/H7D.jpg",
+        "values": [
+          "H7D"
+        ]
+      }
+    ],
+    "keyFeatures": [
+      {
+        "count": 25,
+        "displayValue": "Adaptive Cruise Control",
+        "id": "1384138588",
+        "values": [
+          "Adaptive Cruise Control"
+        ]
+      },
+      {
+        "count": 25,
+        "displayValue": "Automatic Emergency Braking",
+        "id": "866902068",
+        "values": [
+          "Automatic Emergency Braking"
+        ]
+      },
+      {
+        "count": 25,
+        "displayValue": "Forward Collision Alert",
+        "id": "793561829",
+        "values": [
+          "Forward Collision Alert"
+        ]
+      },
+      {
+        "count": 25,
+        "displayValue": "HD Surround Vision",
+        "id": "958685948",
+        "values": [
+          "HD Surround Vision"
+        ]
+      },
+      {
+        "count": 25,
+        "displayValue": "Teen Driver",
+        "id": "-179434038",
+        "values": [
+          "Teen Driver"
+        ]
+      },
+      {
+        "count": 20,
+        "displayValue": "Heated Seats",
+        "id": "-959327931",
+        "values": [
+          "Heated Seats"
+        ]
+      },
+      {
+        "count": 20,
+        "displayValue": "Heated Steering Wheel",
+        "id": "986342811",
+        "values": [
+          "Heated Steering Wheel"
+        ]
+      },
+      {
+        "count": 20,
+        "displayValue": "Wireless Charging",
+        "id": "-27933275",
+        "values": [
+          "Wireless Charging"
+        ]
+      },
+      {
+        "count": 16,
+        "displayValue": "Lane Keep Assist with Lane Departure Warning",
+        "id": "682479036",
+        "values": [
+          "Lane Keep Assist with Lane Departure Warning"
+        ]
+      },
+      {
+        "count": 9,
+        "displayValue": "Head-Up Display",
+        "id": "-1729996338",
+        "values": [
+          "Head-Up Display"
+        ]
+      },
+      {
+        "count": 9,
+        "displayValue": "Rear Camera Mirror",
+        "id": "447203364",
+        "values": [
+          "Rear Camera Mirror"
+        ]
+      },
+      {
+        "count": 9,
+        "displayValue": "Super Cruise",
+        "id": "1268083144",
+        "values": [
+          "Super Cruise"
+        ]
+      },
+      {
+        "count": 1,
+        "displayValue": "Premium Sound System",
+        "id": "-94714343",
+        "values": [
+          "Premium Sound System"
+        ]
+      }
+    ],
+    "model": [
+      {
+        "count": 181,
+        "displayValue": "Blazer",
+        "id": "-351736910",
+        "values": [
+          "blazer"
+        ]
+      },
+      {
+        "count": 160,
+        "displayValue": "Blazer EV",
+        "id": "1124199991",
+        "values": [
+          "blazer ev"
+        ]
+      },
+      {
+        "count": 502,
+        "displayValue": "Bolt",
+        "id": "-1595795219",
+        "values": [
+          "bolt"
+        ]
+      },
+      {
+        "count": 898,
+        "displayValue": "Colorado",
+        "id": "1278449945",
+        "values": [
+          "colorado"
+        ]
+      },
+      {
+        "count": 5,
+        "displayValue": "Corvette E-Ray",
+        "id": "-2042325200",
+        "values": [
+          "corvette e-ray"
+        ]
+      },
+      {
+        "count": 56,
+        "displayValue": "Corvette Grand Sport",
+        "id": "-1521875310",
+        "values": [
+          "corvette grand sport"
+        ]
+      },
+      {
+        "count": 12,
+        "displayValue": "Corvette Grand Sport X",
+        "id": "2061620218",
+        "values": [
+          "corvette grand sport x"
+        ]
+      },
+      {
+        "count": 63,
+        "displayValue": "Corvette Stingray",
+        "id": "206285151",
+        "values": [
+          "corvette stingray"
+        ]
+      },
+      {
+        "count": 31,
+        "displayValue": "Corvette Z06",
+        "id": "-68537614",
+        "values": [
+          "corvette z06"
+        ]
+      },
+      {
+        "count": 9,
+        "displayValue": "Corvette ZR1",
+        "id": "-68474343",
+        "values": [
+          "corvette zr1"
+        ]
+      },
+      {
+        "count": 3,
+        "displayValue": "Corvette ZR1X",
+        "id": "-2122703703",
+        "values": [
+          "corvette zr1x"
+        ]
+      },
+      {
+        "count": 835,
+        "displayValue": "Equinox",
+        "id": "-680745471",
+        "values": [
+          "equinox"
+        ]
+      },
+      {
+        "count": 191,
+        "displayValue": "Equinox EV",
+        "id": "745528712",
+        "values": [
+          "equinox ev"
+        ]
+      },
+      {
+        "count": 225,
+        "displayValue": "Express Cargo",
+        "id": "2006740972",
+        "values": [
+          "express cargo"
+        ]
+      },
+      {
+        "count": 12,
+        "displayValue": "Express Passenger",
+        "id": "-1388265138",
+        "values": [
+          "express passenger"
+        ]
+      },
+      {
+        "count": 2992,
+        "displayValue": "Silverado 1500",
+        "id": "-845687011",
+        "values": [
+          "silverado 1500"
+        ]
+      },
+      {
+        "count": 916,
+        "displayValue": "Silverado 2500 HD",
+        "id": "-2137457440",
+        "values": [
+          "silverado 2500 hd"
+        ]
+      },
+      {
+        "count": 65,
+        "displayValue": "Silverado 3500 HD",
+        "id": "-394647105",
+        "values": [
+          "silverado 3500 hd"
+        ]
+      },
+      {
+        "count": 25,
+        "displayValue": "Silverado EV",
+        "id": "2117605424",
+        "values": [
+          "silverado ev"
+        ]
+      },
+      {
+        "count": 480,
+        "displayValue": "Suburban",
+        "id": "-117390704",
+        "values": [
+          "suburban"
+        ]
+      },
+      {
+        "count": 626,
+        "displayValue": "Tahoe",
+        "id": "-1722739737",
+        "values": [
+          "tahoe"
+        ]
+      },
+      {
+        "count": 353,
+        "displayValue": "Trailblazer",
+        "id": "-1010031742",
+        "values": [
+          "trailblazer"
+        ]
+      },
+      {
+        "count": 44,
+        "displayValue": "Trailblazer Limited",
+        "id": "-824808376",
+        "values": [
+          "trailblazer limited"
+        ]
+      },
+      {
+        "count": 1049,
+        "displayValue": "Traverse",
+        "id": "566271792",
+        "values": [
+          "traverse"
+        ]
+      },
+      {
+        "count": 1316,
+        "displayValue": "Trax",
+        "id": "-1579092915",
+        "values": [
+          "trax"
+        ]
+      }
+    ],
+    "modelVariant": [
+      {
+        "count": 25,
+        "displayValue": "Silverado EV",
+        "id": "2117605424",
+        "values": [
+          "silverado ev"
+        ],
+        "yearVariant": [
+          {
+            "count": 7,
+            "displayValue": "Trail Boss - Extended Range",
+            "id": "1030506519",
+            "values": [
+              "2027_CT35843_Trail Boss - Extended Range"
+            ]
+          },
+          {
+            "count": 5,
+            "displayValue": "Extended Range Work Truck",
+            "id": "2125733312",
+            "values": [
+              "2026_CT35843_Extended Range Work Truck"
+            ]
+          },
+          {
+            "count": 5,
+            "displayValue": "LT - Extended Range",
+            "id": "-1937712389",
+            "values": [
+              "2027_CT35843_LT - Extended Range",
+              "2026_CT35843_LT - Extended Range"
+            ]
+          },
+          {
+            "count": 4,
+            "displayValue": "LT - Standard Range",
+            "id": "-2133343276",
+            "values": [
+              "2027_CT35843_LT - Standard Range"
+            ]
+          },
+          {
+            "count": 4,
+            "displayValue": "Trail Boss - Max Range",
+            "id": "595225260",
+            "values": [
+              "2027_CT35843_Trail Boss - Max Range"
+            ]
+          }
+        ]
+      }
+    ],
+    "packages": [
+      {
+        "count": 4,
+        "description": "<ul><li>Comfort and Convenience Package</li><li>Off-boarding Power</li><li>Multi-Flex tailgate with EZ Lift, power lock and release</li></ul>",
+        "displayValue": "Plus Package",
+        "id": "86598345",
+        "values": [
+          "SW3"
+        ]
+      },
+      {
+        "count": 5,
+        "description": "<ul><li>Super Cruise Package</li><li>Comfort and Convenience Package</li><li>Tech Package</li><li>Head-Up Display</li><li>Trailer Integration Package</li><li>Multi-Flex tailgate </li><li>Manual tailgate function with EZ Lift, power lock and release</li><li>Chevytec spray-on bedliner</li><li>Multi-Flex Midgate</li><li>Offboarding Power</li><li>Charging Module</li></ul>",
+        "displayValue": "Premium Package",
+        "id": "86598376",
+        "values": [
+          "SW4"
+        ]
+      },
+      {
+        "count": 1,
+        "description": "<ul><li>Work Truck Convenience Package</li><ul style=\"list-style-type:circle\"><li>Cruise control</li><li>Tinted glass</li><li>Rear-window defogger</li><li>Crew Cab and Double Cab models also include heated power mirrors</li></ul><li>Trailering Package<sup>1</sup></li><ul style=\"list-style-type:circle\"><li>Trailer hitch, 7-pin and 4-pin connectors</li><li>Hitch Guidance<sup>2</sup></li></ul></ul>",
+        "disclosure": "<sup>1</sup> Before you buy a vehicle or use it for trailering, carefully review the trailering section of the Owner's Manual.  The weight of passengers, cargo and options or accessories may reduce the amount you can tow.<br/><sup>2</sup> Safety or driver assistance features are no substitute for the driver's responsibility to operate the vehicle in a safe manner. Read the vehicle Owner's Manual for important feature limitations and information.",
+        "displayValue": "Work Truck Value Package",
+        "id": "86492139",
+        "values": [
+          "PEB"
+        ]
+      }
+    ],
+    "rearWheel": [
+      {
+        "count": 25,
+        "displayValue": "Single",
+        "id": "-853831622",
+        "values": [
+          "Single"
+        ]
+      }
+    ],
+    "rows": [
+      {
+        "count": 20,
+        "displayValue": "2",
+        "id": "89094",
+        "values": [
+          "2"
+        ]
+      }
+    ],
+    "seatsCount": [
+      {
+        "count": 25,
+        "displayValue": "5",
+        "id": "89187",
+        "values": [
+          "5"
+        ]
+      }
+    ],
+    "traileringCapacity": [
+      {
+        "count": 17,
+        "displayValue": "12500",
+        "id": "609087428",
+        "values": [
+          "12500"
+        ]
+      },
+      {
+        "count": 4,
+        "displayValue": "10200",
+        "id": "607151013",
+        "values": [
+          "10200"
+        ]
+      },
+      {
+        "count": 4,
+        "displayValue": "8500",
+        "id": "-1636370747",
+        "values": [
+          "8500"
+        ]
+      }
+    ],
+    "transmissionSpeed": [
+      {
+        "count": 25,
+        "displayValue": "Transmission, none",
+        "id": "-5010318",
+        "values": [
+          "Transmission, none"
+        ]
+      }
+    ],
+    "trim": [
+      {
+        "count": 7,
+        "displayValue": "Trail Boss - Extended Range",
+        "id": "556815638",
+        "values": [
+          "Trail Boss - Extended Range"
+        ]
+      },
+      {
+        "count": 5,
+        "displayValue": "Extended Range Work Truck",
+        "id": "1443141342",
+        "values": [
+          "Extended Range Work Truck"
+        ]
+      },
+      {
+        "count": 5,
+        "displayValue": "LT - Extended Range",
+        "id": "-1990201897",
+        "values": [
+          "LT - Extended Range"
+        ]
+      },
+      {
+        "count": 4,
+        "displayValue": "LT - Standard Range",
+        "id": "1461469139",
+        "values": [
+          "LT - Standard Range"
+        ]
+      },
+      {
+        "count": 4,
+        "displayValue": "Trail Boss - Max Range",
+        "id": "-1357645235",
+        "values": [
+          "Trail Boss - Max Range"
+        ]
+      }
+    ],
+    "vehicleCategory": [
+      {
+        "count": 25,
+        "displayValue": "EV",
+        "id": "2780049",
+        "values": [
+          "EV"
+        ]
+      }
+    ],
+    "vehicleType": [
+      {
+        "count": 25,
+        "displayValue": "Truck",
+        "id": "1672170521",
+        "values": [
+          "Truck"
+        ]
+      }
+    ],
+    "wheel": [
+      {
+        "count": 12,
+        "displayValue": "Wheels, 18\" X 8.5\" (45.7 cm x 21.6 cm), high gloss Black painted aluminum",
+        "id": "86555999",
+        "values": [
+          "RIP"
+        ]
+      },
+      {
+        "count": 11,
+        "displayValue": "Wheels, 18\" x 8.5\" (45.7 cm x 21.6 cm), machined face aluminum",
+        "id": "86565733",
+        "values": [
+          "RT5"
+        ]
+      },
+      {
+        "count": 2,
+        "displayValue": "Wheels, 22\" x 9\" (55.9 cm x 22.9 cm), Machined face aluminum",
+        "id": "86508786",
+        "values": [
+          "Q7L"
+        ]
+      }
+    ],
+    "year": [
+      {
+        "count": 19,
+        "displayValue": "2027",
+        "id": "-1642058689",
+        "values": [
+          "2027"
+        ]
+      },
+      {
+        "count": 6,
+        "displayValue": "2026",
+        "id": "-1642058720",
+        "values": [
+          "2026"
+        ]
+      }
+    ]
+  },
+  "status": "success"
+}

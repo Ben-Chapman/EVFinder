@@ -33,6 +33,19 @@ def test_catalog_loads_all_wave1_makes_in_alphabetical_order(catalog: Catalog) -
     ]
 
 
+def test_hyundai_ioniq5_remains_enabled_in_catalog(catalog: Catalog) -> None:
+    hyundai = catalog.make("hyundai")
+    assert hyundai is not None
+    assert hyundai.enabled is True
+    assert hyundai.adapter == "hyundai"
+
+    ioniq5 = hyundai.model("ioniq-5")
+    assert ioniq5 is not None
+    assert ioniq5.enabled is True
+    assert ioniq5.upstream["code"] == "5004"
+    assert catalog.years_in_window(ioniq5) == (2025, 2026, 2027)
+
+
 def test_enabled_makes_registered_disabled_makes_have_cat005_notice(catalog: Catalog) -> None:
     registered = {adapter.id for adapter in build_default_adapters(make_test_settings())}
     for make in catalog.makes:

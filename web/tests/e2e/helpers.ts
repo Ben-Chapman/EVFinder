@@ -6,6 +6,9 @@ const LOCAL_VEHICLE_WEBP = readFileSync(
 	resolve(import.meta.dirname, '../../static/img/models/2023-ioniq5-2-480.webp')
 );
 
+/** GM AEC hotlinked configurator renders (Chevrolet, GMC, Cadillac). */
+const GM_IMAGE_HOST_RE = /^cgi\.(?:chevrolet|gmc|gm|cadillac)\.com$/;
+
 const OFFLINE_MAP_STYLE = JSON.stringify({
 	version: 8,
 	name: 'offline-test-style',
@@ -44,7 +47,8 @@ export async function installOfflineRoutes(page: Page): Promise<string[]> {
 		if (
 			(route.request().resourceType() === 'image' && !host.endsWith('cartocdn.com')) ||
 			host.includes('scene7.com') ||
-			host.includes('hyundaiusa.com')
+			host.includes('hyundaiusa.com') ||
+			GM_IMAGE_HOST_RE.test(host)
 		) {
 			await route.fulfill({
 				status: 200,

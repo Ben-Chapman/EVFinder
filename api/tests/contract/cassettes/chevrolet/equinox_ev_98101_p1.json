@@ -1,0 +1,1539 @@
+{
+  "data": {
+    "count": 93,
+    "hits": [
+      {
+        "baseExteriorColor": "White",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "114504",
+          "distance": {
+            "unit": "MILES",
+            "value": 7
+          },
+          "name": "PIERRE CHEVROLET",
+          "postalCode": "981255305"
+        },
+        "driveType": "FWD",
+        "fuelType": "Electric Fuel System",
+        "id": "3GN7DNRP5TS129176",
+        "images": [
+          {
+            "url": "https://cgi.chevrolet.com/mmgprod-us/dynres/prove/image.gen?i=2026%2F1MB48%2F1MB48__2LT%2FGAZ_0ST_1MP_1NF_1SZ_2LT_2NF_2ST_37K_3ST_4NK_4ST_5A7_5FC_5ST_6X1_7X1_8X2_9L3_9X2_A2X_A7E_ACH_AGJ_AKO_AL0_AL9_AQP_AR9_ARU_ARW_AS2_AVJ_AXP_AYD_BAG_BKG_BKL_BSN_C13_C1H_C68_C70_CB3_CPL_CTB_CTT_D06_D67_D75_DA5_DD8_DEG_DLF_DP6_EC3_EF7_EN0_EPH_FE1_FJP_FWD_H9F_HS1_IKP_IVE_J26_JBO_JCF_JSV_K12_K28_K3Z_K4C_KAG_KC8_KI3_KRV_KSG_KTI_LHD_LPA_MAH_MF1_N37_N53_NAM_NCH_NF6_P76_PDE_PSC_PZ8_QLU_R7D_R7T_R9N_REH_RSR_SAL_SBK_SLM_SP9_T8Z_TAB_TCP_TDG_TDM_TGC_TQ5_U05_U2K_U5G_UBI_UD7_UE1_UE4_UEN_UEU_UFB_UGD_UGN_UH5_UIT_UKI_UKK_UKM_UKT_UMN_UOW_UQF_UQK_URF_URW_UTJ_UUA_UV2_UV4_UVX_UVZ_V07_V8D_V8P_V92_VGC_VJQ_VJR_VK3_VRD_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_WLM_WNO_X0B_XL8_Y19_YF5_ZL3gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Chevrolet",
+        "mileage": 316.0,
+        "model": "Equinox EV",
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "31995.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "31995.0"
+            },
+            "discounts": {
+              "oem": {
+                "prefix": "$",
+                "value": "1000.0"
+              }
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "44095.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "31195.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "rearWheel": "Single",
+        "silhouetteImage": {
+          "url": "https://www.chevrolet.com/shopping/public-assets/aec-web/chevrolet/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "C260249",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {
+            "disclosure": "<p>Courtesy Transportation and Demo vehicles may have higher mileage than standard new vehicle inventory. Contact dealership for more information.</p>",
+            "value": "COURTESY_VEHICLE"
+          }
+        ],
+        "variant": {
+          "chromeStyleId": "476420",
+          "code": "1MB48_2LT",
+          "name": "LT"
+        },
+        "vehicleType": "SUV",
+        "wishlisted": false,
+        "year": "2026"
+      },
+      {
+        "baseExteriorColor": "Gray",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "114504",
+          "distance": {
+            "unit": "MILES",
+            "value": 7
+          },
+          "name": "PIERRE CHEVROLET",
+          "postalCode": "981255305"
+        },
+        "driveType": "FWD",
+        "fuelType": "Electric Fuel System",
+        "id": "3GN7DNRP1TS128526",
+        "images": [
+          {
+            "url": "https://cgi.chevrolet.com/mmgprod-us/dynres/prove/image.gen?i=2026%2F1MB48%2F1MB48__2LT%2FGXD_0ST_1MP_1NF_1SZ_2LT_2NF_2ST_37K_3ST_41T_4NK_4ST_5A7_5FC_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A7E_ACH_AGJ_AKO_AL0_AL9_AQP_AR9_ARU_ARW_AS2_AVJ_AXP_AYD_BAG_BKG_BKL_BSN_C13_C1H_C68_C70_CB3_CPL_CTB_CTT_D06_D67_D75_DA5_DD8_DEG_DLF_DP6_EC3_EF7_EN0_EPH_FE1_FJP_FWD_H9F_HS1_IKP_IVE_J26_JBO_JCF_JSV_K12_K28_K3Z_K4C_KAG_KC8_KI3_KRV_KSG_KTI_LHD_LPA_MAH_MF1_N37_N53_NAM_NCH_NF6_P76_PDE_PSC_PZ8_QLU_R7T_R9N_REH_RSR_SAL_SBK_SLM_SP9_T8Z_TAB_TCP_TDG_TDM_TGC_TQ5_U05_U2K_U5G_UBI_UD7_UE1_UE4_UEN_UEU_UFB_UGD_UGN_UH5_UIT_UKI_UKK_UKM_UKT_UMN_UOW_UQF_UQK_URF_URW_UTJ_UUA_UV2_UV4_UVX_UVZ_V07_V8D_V8P_V92_VJQ_VJR_VK3_VRD_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_WLM_WNO_X0B_XL8_Y19_YF5_ZL3gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Chevrolet",
+        "mileage": 2054.0,
+        "model": "Equinox EV",
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "32590.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "32590.0"
+            },
+            "discounts": {
+              "oem": {
+                "prefix": "$",
+                "value": "1000.0"
+              }
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "44590.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "31790.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "rearWheel": "Single",
+        "silhouetteImage": {
+          "url": "https://www.chevrolet.com/shopping/public-assets/aec-web/chevrolet/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "C260260",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {
+            "disclosure": "<p>Courtesy Transportation and Demo vehicles may have higher mileage than standard new vehicle inventory. Contact dealership for more information.</p>",
+            "value": "COURTESY_VEHICLE"
+          }
+        ],
+        "variant": {
+          "chromeStyleId": "476420",
+          "code": "1MB48_2LT",
+          "name": "LT"
+        },
+        "vehicleType": "SUV",
+        "wishlisted": false,
+        "year": "2026"
+      },
+      {
+        "baseExteriorColor": "Gray",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "114504",
+          "distance": {
+            "unit": "MILES",
+            "value": 7
+          },
+          "name": "PIERRE CHEVROLET",
+          "postalCode": "981255305"
+        },
+        "driveType": "FWD",
+        "fuelType": "Electric Fuel System",
+        "id": "3GN7DNRP6TS129168",
+        "images": [
+          {
+            "url": "https://cgi.chevrolet.com/mmgprod-us/dynres/prove/image.gen?i=2026%2F1MB48%2F1MB48__2LT%2FGJY_0ST_1MP_1NF_1SZ_2LT_2NF_2ST_37K_3ST_4NK_4ST_5A7_5FC_5ST_6X1_7X1_8X2_9L3_9X2_A2X_A7E_ACH_AGJ_AKO_AL0_AL9_AQP_AR9_ARU_ARW_AS2_AVJ_AXP_AYD_BAG_BKG_BKL_BSN_C13_C1H_C68_C70_CB3_CPL_CTB_CTT_D06_D67_D75_DA5_DD8_DEG_DLF_DP6_EC3_EF7_EN0_EPH_FE1_FJP_FWD_H9F_HS1_IKP_IVE_J26_JBO_JCF_JSV_K12_K28_K3Z_K4C_KAG_KC8_KI3_KRV_KSG_KTI_LHD_LPA_MAH_MF1_N37_N53_NAM_NCH_NF6_P76_PDE_PSC_PZ8_QLU_R7D_R7T_R9N_REH_RSR_SAL_SBK_SLM_SP9_T8Z_TAB_TCP_TDG_TDM_TGC_TQ5_U05_U2K_U5G_UBI_UD7_UE1_UE4_UEN_UEU_UFB_UGD_UGN_UH5_UIT_UKI_UKK_UKM_UKT_UMN_UOW_UQF_UQK_URF_URW_UTJ_UUA_UV2_UV4_UVX_UVZ_V07_V8D_V8P_V92_VJQ_VJR_VK3_VRD_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_WLM_WNO_X0B_XL8_Y19_YF5_ZL3gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Chevrolet",
+        "mileage": 297.0,
+        "model": "Equinox EV",
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "32995.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "32995.0"
+            },
+            "discounts": {
+              "oem": {
+                "prefix": "$",
+                "value": "1000.0"
+              }
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "44095.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "32195.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "rearWheel": "Single",
+        "silhouetteImage": {
+          "url": "https://www.chevrolet.com/shopping/public-assets/aec-web/chevrolet/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "C260273",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {
+            "disclosure": "<p>Courtesy Transportation and Demo vehicles may have higher mileage than standard new vehicle inventory. Contact dealership for more information.</p>",
+            "value": "COURTESY_VEHICLE"
+          }
+        ],
+        "variant": {
+          "chromeStyleId": "476420",
+          "code": "1MB48_2LT",
+          "name": "LT"
+        },
+        "vehicleType": "SUV",
+        "wishlisted": false,
+        "year": "2026"
+      },
+      {
+        "baseExteriorColor": "White",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "114504",
+          "distance": {
+            "unit": "MILES",
+            "value": 7
+          },
+          "name": "PIERRE CHEVROLET",
+          "postalCode": "981255305"
+        },
+        "driveType": "AWD",
+        "fuelType": "Electric Fuel System",
+        "id": "3GN7DNRR9TS124533",
+        "images": [
+          {
+            "url": "https://cgi.chevrolet.com/mmgprod-us/dynres/prove/image.gen?i=2026%2F1MB48%2F1MB48__2LT%2FGAZ_0ST_1MP_1NF_1SZ_2LT_2NF_2ST_37K_3ST_4NK_4ST_5A7_5FC_5ST_6X1_7X1_8X2_9L3_9X2_A2X_A7E_ACH_AGJ_AKO_AL0_AL9_AQP_AR9_ARU_ARW_AS2_AVJ_AXP_AYD_BAG_BKG_BKL_BSN_C13_C68_C70_CB3_CPL_CTB_CTT_D06_D67_D75_DA5_DD8_DEG_DLF_DP6_EC3_EF7_EN0_EPH_FE1_FJP_H9F_HB6_HS1_IKP_IVE_J26_JBO_JCF_JSV_K12_K28_K3Z_K4C_KAG_KC8_KI3_KRV_KSG_KTI_LHD_LPA_MAH_MF1_N37_N53_NAM_NCH_NE1_NF6_P9D_PDE_PSC_PZ8_QLU_R7T_R9N_REH_RSR_S78_SAL_SBK_SLM_SP9_T8Z_TAB_TCP_TDG_TDM_TGC_TQ5_U05_U2K_U5G_UBI_UD7_UE1_UE4_UEN_UEU_UFB_UGD_UGN_UH5_UIT_UKI_UKK_UKM_UKT_UMN_UOW_UQF_UQK_URF_URW_UTJ_UUA_UV2_UV4_UVX_UVZ_V07_V8D_V8P_V92_VGC_VJQ_VJR_VK3_VRD_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_WLM_WNO_X0C_XL8_XRD_Y19_ZL3gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Chevrolet",
+        "mileage": 1231.0,
+        "model": "Equinox EV",
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "34400.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "34400.0"
+            },
+            "discounts": {
+              "oem": {
+                "prefix": "$",
+                "value": "1000.0"
+              }
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "47095.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "33600.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "rearWheel": "Single",
+        "silhouetteImage": {
+          "url": "https://www.chevrolet.com/shopping/public-assets/aec-web/chevrolet/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "C260095",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {
+            "disclosure": "<p>Courtesy Transportation and Demo vehicles may have higher mileage than standard new vehicle inventory. Contact dealership for more information.</p>",
+            "value": "COURTESY_VEHICLE"
+          }
+        ],
+        "variant": {
+          "chromeStyleId": "476420",
+          "code": "1MB48_2LT",
+          "name": "LT"
+        },
+        "vehicleType": "SUV",
+        "wishlisted": false,
+        "year": "2026"
+      },
+      {
+        "baseExteriorColor": "White",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "114504",
+          "distance": {
+            "unit": "MILES",
+            "value": 7
+          },
+          "name": "PIERRE CHEVROLET",
+          "postalCode": "981255305"
+        },
+        "driveType": "FWD",
+        "fuelType": "Electric Fuel System",
+        "id": "3GN7DNRP6TS128523",
+        "images": [
+          {
+            "url": "https://cgi.chevrolet.com/mmgprod-us/dynres/prove/image.gen?i=2026%2F1MB48%2F1MB48__2LT%2FGAZ_0ST_1MP_1NF_1SZ_2LT_2NF_2ST_37K_3ST_41T_4NK_4ST_5A7_5FC_5ST_6X1_7X1_8X2_9L3_9X2_A2X_A7E_ACH_AGJ_AKO_AL0_AL9_AQP_AR9_ARU_ARW_AS2_AVJ_AXP_AYD_BAG_BKG_BKL_BSN_C13_C1H_C68_C70_CB3_CPL_CTB_CTT_D06_D67_D75_DA5_DD8_DEG_DLF_DP6_EC3_EF7_EN0_EPH_FE1_FJP_FWD_H9F_HS1_IKP_IVE_J26_JBO_JCF_JSV_K12_K28_K3Z_K4C_KAG_KC8_KI3_KRV_KSG_KTI_LHD_LPA_MAH_MF1_N37_N53_NAM_NCH_NF6_P76_PDE_PSC_PZ8_QLU_R7D_R7T_R9N_REH_RSR_SAL_SBK_SLM_SP9_T8Z_TAB_TCP_TDG_TDM_TGC_TQ5_U05_U2K_U5G_UBI_UD7_UE1_UE4_UEN_UEU_UFB_UGD_UGN_UH5_UIT_UKI_UKK_UKM_UKT_UMN_UOW_UQF_UQK_URF_URW_UTJ_UUA_UV2_UV4_UVX_UVZ_V07_V8D_V8P_V92_VGC_VJQ_VJR_VK3_VRD_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_WLM_WNO_X0B_XL8_Y19_YF5_ZL3gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Chevrolet",
+        "mileage": 2664.0,
+        "model": "Equinox EV",
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "34590.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "34590.0"
+            },
+            "discounts": {
+              "oem": {
+                "prefix": "$",
+                "value": "1000.0"
+              }
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "44590.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "33790.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "rearWheel": "Single",
+        "silhouetteImage": {
+          "url": "https://www.chevrolet.com/shopping/public-assets/aec-web/chevrolet/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "C260251",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {
+            "disclosure": "<p>Courtesy Transportation and Demo vehicles may have higher mileage than standard new vehicle inventory. Contact dealership for more information.</p>",
+            "value": "COURTESY_VEHICLE"
+          }
+        ],
+        "variant": {
+          "chromeStyleId": "476420",
+          "code": "1MB48_2LT",
+          "name": "LT"
+        },
+        "vehicleType": "SUV",
+        "wishlisted": false,
+        "year": "2026"
+      },
+      {
+        "baseExteriorColor": "White",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "114504",
+          "distance": {
+            "unit": "MILES",
+            "value": 7
+          },
+          "name": "PIERRE CHEVROLET",
+          "postalCode": "981255305"
+        },
+        "driveType": "AWD",
+        "fuelType": "Electric Fuel System",
+        "id": "3GN7DNRR6TS114946",
+        "images": [
+          {
+            "url": "https://cgi.chevrolet.com/mmgprod-us/dynres/prove/image.gen?i=2026%2F1MB48%2F1MB48__2LT%2FGAZ_0ST_1MP_1NF_1SZ_2LT_2NF_2ST_37K_3ST_4CT_4ST_5A7_5FC_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A7E_ACH_AGJ_AKO_AL0_AL9_AQP_AR9_ARU_ARW_AS2_AVJ_AXP_AYD_BAG_BKG_BKL_BSN_C13_C68_C70_CB3_CPL_CTB_CTT_D06_D67_D75_DA5_DD8_DEG_DLF_DP6_EC3_EF7_EKD_EN0_EPH_FE1_FJP_HB6_HS1_IKP_IVE_J26_JBO_JCF_JSV_K12_K28_K3Z_K4C_KAG_KC8_KI3_KRV_KSG_KTI_LHD_LPA_MAH_MF1_N37_N53_NAM_NCH_NF6_P9D_PDE_PSC_PZ8_QLU_R7T_R9N_REH_RSR_S78_SAL_SBK_SLM_SP9_T8Z_TAB_TCP_TDG_TDM_TGC_TQ5_U05_U2K_U5G_UBI_UD7_UE1_UE4_UEN_UEU_UFB_UGD_UGN_UH5_UIT_UKI_UKK_UKM_UKT_UMN_UOW_UQF_UQK_URF_URW_UTJ_UUA_UV2_UV4_UVX_UVZ_V07_V8D_V8P_V92_VGC_VJQ_VJR_VK3_VRD_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_WLM_WNO_X0C_XL8_XRD_Y19_YF5_ZL3gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Chevrolet",
+        "mileage": 347.0,
+        "model": "Equinox EV",
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "35395.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "35395.0"
+            },
+            "discounts": {
+              "oem": {
+                "prefix": "$",
+                "value": "1000.0"
+              }
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "47395.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "34595.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "rearWheel": "Single",
+        "silhouetteImage": {
+          "url": "https://www.chevrolet.com/shopping/public-assets/aec-web/chevrolet/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "C260253",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {
+            "disclosure": "<p>Courtesy Transportation and Demo vehicles may have higher mileage than standard new vehicle inventory. Contact dealership for more information.</p>",
+            "value": "COURTESY_VEHICLE"
+          }
+        ],
+        "variant": {
+          "chromeStyleId": "476420",
+          "code": "1MB48_2LT",
+          "name": "LT"
+        },
+        "vehicleType": "SUV",
+        "wishlisted": false,
+        "year": "2026"
+      },
+      {
+        "baseExteriorColor": "Red",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "114504",
+          "distance": {
+            "unit": "MILES",
+            "value": 7
+          },
+          "name": "PIERRE CHEVROLET",
+          "postalCode": "981255305"
+        },
+        "driveType": "AWD",
+        "fuelType": "Electric Fuel System",
+        "id": "3GN7DNRR4TS130711",
+        "images": [
+          {
+            "url": "https://cgi.chevrolet.com/mmgprod-us/dynres/prove/image.gen?i=2026%2F1MB48%2F1MB48__2LT%2FGNT_0ST_1MP_1NF_1SZ_2LT_2NF_2ST_37K_3ST_4NK_4ST_5A7_5FC_5ST_6X1_7X1_8X2_9L3_9X2_A2X_A7E_ACH_AGJ_AKO_AL0_AL9_AQP_AR9_ARU_ARW_AS2_AVJ_AXP_AYD_BAG_BKG_BKL_BSN_C13_C68_C70_CB3_CPL_CTB_CTT_D06_D67_D75_DA5_DD8_DEG_DLF_DP6_EC3_EF7_EN0_EPH_FE1_FJP_H9F_HB6_HS1_IKP_IVE_J26_JBO_JCF_JSV_K12_K28_K3Z_K4C_KAG_KC8_KI3_KRV_KSG_KTI_LHD_LPA_MAH_MF1_N37_N53_NAM_NCH_NF6_P9D_PDE_PSC_PZ8_QLU_R7D_R7T_R9N_REH_RSR_S78_SAL_SBK_SLM_SP9_T8Z_TAB_TCP_TDG_TDM_TGC_TQ5_U05_U2K_U5G_UBI_UD7_UE1_UE4_UEN_UEU_UFB_UGD_UGN_UH5_UIT_UKI_UKK_UKM_UKT_UMN_UOW_UQF_UQK_URF_URW_UTJ_UUA_UV2_UV4_UVX_UVZ_V07_V8D_V8P_V92_VJQ_VJR_VK3_VRD_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_WLM_WNO_X0C_XL8_XRD_Y19_YF5_ZL3gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Chevrolet",
+        "mileage": 279.0,
+        "model": "Equinox EV",
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "37890.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "37890.0"
+            },
+            "discounts": {
+              "oem": {
+                "prefix": "$",
+                "value": "1000.0"
+              }
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "47890.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "37090.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "rearWheel": "Single",
+        "silhouetteImage": {
+          "url": "https://www.chevrolet.com/shopping/public-assets/aec-web/chevrolet/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "C260208",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {
+            "disclosure": "<p>Courtesy Transportation and Demo vehicles may have higher mileage than standard new vehicle inventory. Contact dealership for more information.</p>",
+            "value": "COURTESY_VEHICLE"
+          }
+        ],
+        "variant": {
+          "chromeStyleId": "476420",
+          "code": "1MB48_2LT",
+          "name": "LT"
+        },
+        "vehicleType": "SUV",
+        "wishlisted": false,
+        "year": "2026"
+      },
+      {
+        "baseExteriorColor": "Red",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "114504",
+          "distance": {
+            "unit": "MILES",
+            "value": 7
+          },
+          "name": "PIERRE CHEVROLET",
+          "postalCode": "981255305"
+        },
+        "driveType": "AWD",
+        "fuelType": "Electric Fuel System",
+        "id": "3GN7DNRR4TS130756",
+        "images": [
+          {
+            "url": "https://cgi.chevrolet.com/mmgprod-us/dynres/prove/image.gen?i=2026%2F1MB48%2F1MB48__2LT%2FGNT_0ST_1MP_1NF_1SZ_2LT_2NF_2ST_37K_3ST_4CT_4ST_5A7_5FC_5ST_6X1_7X1_8X2_9L3_9X2_A2X_A7E_ACH_AGJ_AKO_AL0_AL9_AQP_AR9_ARU_ARW_AS2_AVJ_AXP_AYD_BAG_BKG_BKL_BSN_C13_C68_C70_CB3_CPL_CTB_CTT_D06_D67_D75_DA5_DD8_DEG_DLF_DP6_EC3_EF7_EKD_EN0_EPH_FE1_FJP_HB6_HS1_IKP_IVE_J26_JBO_JCF_JSV_K12_K28_K3Z_K4C_KAG_KC8_KI3_KRV_KSG_KTI_LHD_LPA_MAH_MF1_N37_N53_NAM_NCH_NF6_P9D_PDE_PSC_PZ8_QLU_R7D_R7T_R9N_REH_RSR_S78_SAL_SBK_SLM_SP9_T8Z_TAB_TCP_TDG_TDM_TGC_TQ5_U05_U2K_U5G_UBI_UD7_UE1_UE4_UEN_UEU_UFB_UGD_UGN_UH5_UIT_UKI_UKK_UKM_UKT_UMN_UOW_UQF_UQK_URF_URW_UTJ_UUA_UV2_UV4_UVX_UVZ_V07_V8D_V8P_V92_VJQ_VJR_VK3_VRD_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_WLM_WNO_X0C_XL8_XRD_Y19_YF5_ZL3gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Chevrolet",
+        "mileage": 1055.0,
+        "model": "Equinox EV",
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "37890.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "37890.0"
+            },
+            "discounts": {
+              "oem": {
+                "prefix": "$",
+                "value": "1000.0"
+              }
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "47890.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "37090.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "rearWheel": "Single",
+        "silhouetteImage": {
+          "url": "https://www.chevrolet.com/shopping/public-assets/aec-web/chevrolet/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "C260203",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {
+            "disclosure": "<p>Courtesy Transportation and Demo vehicles may have higher mileage than standard new vehicle inventory. Contact dealership for more information.</p>",
+            "value": "COURTESY_VEHICLE"
+          }
+        ],
+        "variant": {
+          "chromeStyleId": "476420",
+          "code": "1MB48_2LT",
+          "name": "LT"
+        },
+        "vehicleType": "SUV",
+        "wishlisted": false,
+        "year": "2026"
+      },
+      {
+        "baseExteriorColor": "Black",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "114504",
+          "distance": {
+            "unit": "MILES",
+            "value": 7
+          },
+          "name": "PIERRE CHEVROLET",
+          "postalCode": "981255305"
+        },
+        "driveType": "FWD",
+        "fuelType": "Electric Fuel System",
+        "id": "3GN7DNRPXTS129190",
+        "images": [
+          {
+            "url": "https://cgi.chevrolet.com/mmgprod-us/dynres/prove/image.gen?i=2026%2F1MB48%2F1MB48__2LT%2FGBA_0ST_1MP_1NF_1SZ_2LT_2NF_2ST_37K_3ST_4NK_4ST_5A7_5FC_5ST_6X1_7X1_8X2_9L3_9X2_A2X_A7E_ACH_AGJ_AKO_AL0_AL9_AQP_AR9_ARU_ARW_AS2_AVJ_AXP_AYD_BAG_BKG_BKL_BSN_C13_C1H_C68_C70_CB3_CPL_CTB_CTT_D06_D67_D75_DA5_DD8_DEG_DLF_DP6_EC3_EF7_EN0_EPH_FE1_FJP_FWD_H9F_HS1_IKP_IVE_J26_JBO_JCF_JSV_K12_K28_K3Z_K4C_KAG_KC8_KI3_KRV_KSG_KTI_LHD_LPA_MAH_MF1_N37_N53_NAM_NCH_NF6_P76_PDE_PSC_PZ8_QLU_R7D_R7T_R9N_REH_RSR_SAL_SBK_SLM_SP9_T8Z_TAB_TCP_TDG_TDM_TGC_TQ5_U05_U2K_U5G_UBI_UD7_UE1_UE4_UEN_UEU_UFB_UGD_UGN_UH5_UIT_UKI_UKK_UKM_UKT_UMN_UOW_UQF_UQK_URF_URW_UTJ_UUA_UV2_UV4_UVX_UVZ_V07_V8D_V8P_V92_VJQ_VJR_VK3_VRD_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_WLM_WNO_X0B_XL8_Y19_YF5_ZL3gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Chevrolet",
+        "mileage": 5.0,
+        "model": "Equinox EV",
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "38200.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "38200.0"
+            },
+            "discounts": {
+              "oem": {
+                "prefix": "$",
+                "value": "1000.0"
+              }
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "44095.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "37400.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "rearWheel": "Single",
+        "silhouetteImage": {
+          "url": "https://www.chevrolet.com/shopping/public-assets/aec-web/chevrolet/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "C260268",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "476420",
+          "code": "1MB48_2LT",
+          "name": "LT"
+        },
+        "vehicleType": "SUV",
+        "wishlisted": false,
+        "year": "2026"
+      },
+      {
+        "baseExteriorColor": "Gray",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "114504",
+          "distance": {
+            "unit": "MILES",
+            "value": 7
+          },
+          "name": "PIERRE CHEVROLET",
+          "postalCode": "981255305"
+        },
+        "driveType": "FWD",
+        "fuelType": "Electric Fuel System",
+        "id": "3GN7DNRP5TS130702",
+        "images": [
+          {
+            "url": "https://cgi.chevrolet.com/mmgprod-us/dynres/prove/image.gen?i=2026%2F1MB48%2F1MB48__2LT%2FGXD_0ST_1MP_1NF_1SZ_2LT_2NF_2ST_37K_3ST_4CT_4ST_5A7_5FC_5ST_6X1_7X1_8X2_9L3_9X2_A2X_A7E_ACH_AGJ_AKO_AL0_AL9_AQP_AR9_ARU_ARW_AS2_AVJ_AXP_AYD_BAG_BKG_BKL_BSN_C13_C1H_C68_C70_CB3_CPL_CTB_CTT_D06_D67_D75_DA5_DD8_DEG_DLF_DP6_EC3_EF7_EKD_EN0_EPH_FE1_FJP_FWD_HS1_IKP_IVE_J26_JBO_JCF_JSV_K12_K28_K3Z_K4C_KAG_KC8_KI3_KRV_KSG_KTI_LHD_LPA_MAH_MF1_N37_N53_NAM_NCH_NF6_P76_PDE_PSC_PZ8_QLU_R7D_R7T_R9N_REH_RSR_SAL_SBK_SLM_SP9_T8Z_TAB_TCP_TDG_TDM_TGC_TQ5_U05_U2K_U5G_UBI_UD7_UE1_UE4_UEN_UEU_UFB_UGD_UGN_UH5_UIT_UKI_UKK_UKM_UKT_UMN_UOW_UQF_UQK_URF_URW_UTJ_UUA_UV2_UV4_UVX_UVZ_V07_V8D_V8P_V92_VJQ_VJR_VK3_VRD_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_WLM_WNO_X0B_XL8_Y19_YF5_ZL3gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Chevrolet",
+        "mileage": 5.0,
+        "model": "Equinox EV",
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "38390.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "38390.0"
+            },
+            "discounts": {
+              "oem": {
+                "prefix": "$",
+                "value": "1000.0"
+              }
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "44095.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "37590.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "rearWheel": "Single",
+        "silhouetteImage": {
+          "url": "https://www.chevrolet.com/shopping/public-assets/aec-web/chevrolet/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "C260250",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "476420",
+          "code": "1MB48_2LT",
+          "name": "LT"
+        },
+        "vehicleType": "SUV",
+        "wishlisted": false,
+        "year": "2026"
+      },
+      {
+        "baseExteriorColor": "White",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "114504",
+          "distance": {
+            "unit": "MILES",
+            "value": 7
+          },
+          "name": "PIERRE CHEVROLET",
+          "postalCode": "981255305"
+        },
+        "driveType": "AWD",
+        "fuelType": "Electric Fuel System",
+        "id": "3GN7DNRRXTS130731",
+        "images": [
+          {
+            "url": "https://cgi.chevrolet.com/mmgprod-us/dynres/prove/image.gen?i=2026%2F1MB48%2F1MB48__2LT%2FGAZ_0ST_1MP_1NF_1SZ_2LT_2NF_2ST_37K_3ST_4CT_4ST_5A7_5FC_5ST_6K5_6X1_7X1_8X2_9L3_9X2_A2X_A45_A7J_ACH_AGJ_AKO_AL0_AL9_AQP_AR9_ARU_ARW_AS2_AT9_AVJ_AXP_AYD_BAG_BKG_BKL_BSN_C13_C70_CB4_CJ2_CMO_CPL_CTB_CTT_CWA_D06_D67_D75_DA5_DEG_DLF_DP6_DRZ_EC3_EF7_EKD_EN0_EPH_FE1_FJP_HB6_HS1_IKP_IVE_J26_JBO_JCF_JSV_K12_K28_K3Z_K4C_KAG_KC8_KCB_KI3_KRV_KSG_KU9_LHD_LPA_MAH_MF1_N37_N53_NAM_NCH_NF6_P9D_PDE_PSC_PZ8_QLT_R7D_R7T_R9N_RSR_RW4_S78_SAL_SBK_SLM_SP9_T8Z_TAU_TCP_TDG_TDM_TGE_TQ5_U05_U2K_U5G_UBI_UD7_UE1_UE4_UEN_UEU_UFB_UG1_UGD_UGN_UH5_UKI_UKK_UKM_UKT_UMN_UOW_UQF_UQK_URF_URW_UTJ_UUA_UV2_UV4_UV6_UVX_UVZ_V07_V8D_V8P_V92_VGC_VJQ_VJR_VK3_VRD_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_WLM_WNO_X0C_XL8_XRD_Y19_YF5gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Chevrolet",
+        "mileage": 463.0,
+        "model": "Equinox EV",
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "38400.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "38400.0"
+            },
+            "discounts": {
+              "oem": {
+                "prefix": "$",
+                "value": "1000.0"
+              }
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "50495.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "37600.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "rearWheel": "Single",
+        "silhouetteImage": {
+          "url": "https://www.chevrolet.com/shopping/public-assets/aec-web/chevrolet/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "C260213",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {
+            "disclosure": "<p>Courtesy Transportation and Demo vehicles may have higher mileage than standard new vehicle inventory. Contact dealership for more information.</p>",
+            "value": "COURTESY_VEHICLE"
+          }
+        ],
+        "variant": {
+          "chromeStyleId": "476420",
+          "code": "1MB48_2LT",
+          "name": "LT"
+        },
+        "vehicleType": "SUV",
+        "wishlisted": false,
+        "year": "2026"
+      },
+      {
+        "baseExteriorColor": "White",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "114504",
+          "distance": {
+            "unit": "MILES",
+            "value": 7
+          },
+          "name": "PIERRE CHEVROLET",
+          "postalCode": "981255305"
+        },
+        "driveType": "FWD",
+        "fuelType": "Electric Fuel System",
+        "id": "3GN7DNRPXTS130694",
+        "images": [
+          {
+            "url": "https://cgi.chevrolet.com/mmgprod-us/dynres/prove/image.gen?i=2026%2F1MB48%2F1MB48__2LT%2FGAZ_0ST_1MP_1NF_1SZ_2LT_2NF_2ST_37K_3ST_4CT_4ST_5A7_5FC_5ST_6X1_7X1_8X2_9L3_9X2_A2X_A7E_ACH_AGJ_AKO_AL0_AL9_AQP_AR9_ARU_ARW_AS2_AVJ_AXP_AYD_BAG_BKG_BKL_BSN_C13_C1H_C68_C70_CB3_CPL_CTB_CTT_D06_D67_D75_DA5_DD8_DEG_DLF_DP6_EC3_EF7_EKD_EN0_EPH_FE1_FJP_FWD_HS1_IKP_IVE_J26_JBO_JCF_JSV_K12_K28_K3Z_K4C_KAG_KC8_KI3_KRV_KSG_KTI_LHD_LPA_MAH_MF1_N37_N53_NAM_NCH_NF6_P76_PDE_PSC_PZ8_QLU_R7D_R7T_R9N_REH_RSR_SAL_SBK_SLM_SP9_T8Z_TAB_TCP_TDG_TDM_TGC_TQ5_U05_U2K_U5G_UBI_UD7_UE1_UE4_UEN_UEU_UFB_UGD_UGN_UH5_UIT_UKI_UKK_UKM_UKT_UMN_UOW_UQF_UQK_URF_URW_UTJ_UUA_UV2_UV4_UVX_UVZ_V07_V8D_V8P_V92_VGC_VJQ_VJR_VK3_VRD_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_WLM_WNO_X0B_XL8_Y19_YF5_ZL3gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Chevrolet",
+        "mileage": 5.0,
+        "model": "Equinox EV",
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "38700.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "38700.0"
+            },
+            "discounts": {
+              "oem": {
+                "prefix": "$",
+                "value": "1000.0"
+              }
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "44095.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "37900.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "rearWheel": "Single",
+        "silhouetteImage": {
+          "url": "https://www.chevrolet.com/shopping/public-assets/aec-web/chevrolet/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "C260258",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "476420",
+          "code": "1MB48_2LT",
+          "name": "LT"
+        },
+        "vehicleType": "SUV",
+        "wishlisted": false,
+        "year": "2026"
+      },
+      {
+        "baseExteriorColor": "Black",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "114504",
+          "distance": {
+            "unit": "MILES",
+            "value": 7
+          },
+          "name": "PIERRE CHEVROLET",
+          "postalCode": "981255305"
+        },
+        "driveType": "FWD",
+        "fuelType": "Electric Fuel System",
+        "id": "3GN7DNRPXTS129187",
+        "images": [
+          {
+            "url": "https://cgi.chevrolet.com/mmgprod-us/dynres/prove/image.gen?i=2026%2F1MB48%2F1MB48__2LT%2FGBA_0ST_1MP_1NF_1SZ_2LT_2NF_2ST_37K_3ST_4NK_4ST_5A7_5FC_5ST_6X1_7X1_8X2_9L3_9X2_A2X_A7E_ACH_AGJ_AKO_AL0_AL9_AQP_AR9_ARU_ARW_AS2_AVJ_AXP_AYD_BAG_BKG_BKL_BSN_C13_C1H_C68_C70_CB3_CPL_CTB_CTT_D06_D67_D75_DA5_DD8_DEG_DLF_DP6_EC3_EF7_EN0_EPH_FE1_FJP_FWD_H9F_HS1_IKP_IVE_J26_JBO_JCF_JSV_K12_K28_K3Z_K4C_KAG_KC8_KI3_KRV_KSG_KTI_LHD_LPA_MAH_MF1_N37_N53_NAM_NCH_NF6_P76_PDE_PSC_PZ8_QLU_R7D_R7T_R9N_REH_RSR_SAL_SBK_SLM_SP9_T8Z_TAB_TCP_TDG_TDM_TGC_TQ5_U05_U2K_U5G_UBI_UD7_UE1_UE4_UEN_UEU_UFB_UGD_UGN_UH5_UIT_UKI_UKK_UKM_UKT_UMN_UOW_UQF_UQK_URF_URW_UTJ_UUA_UV2_UV4_UVX_UVZ_V07_V8D_V8P_V92_VJQ_VJR_VK3_VRD_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_WLM_WNO_X0B_XL8_Y19_YF5_ZL3gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Chevrolet",
+        "mileage": 5.0,
+        "model": "Equinox EV",
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "38790.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "38790.0"
+            },
+            "discounts": {
+              "oem": {
+                "prefix": "$",
+                "value": "1000.0"
+              }
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "44095.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "37990.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "rearWheel": "Single",
+        "silhouetteImage": {
+          "url": "https://www.chevrolet.com/shopping/public-assets/aec-web/chevrolet/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "C260257",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "476420",
+          "code": "1MB48_2LT",
+          "name": "LT"
+        },
+        "vehicleType": "SUV",
+        "wishlisted": false,
+        "year": "2026"
+      },
+      {
+        "baseExteriorColor": "Black",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "114504",
+          "distance": {
+            "unit": "MILES",
+            "value": 7
+          },
+          "name": "PIERRE CHEVROLET",
+          "postalCode": "981255305"
+        },
+        "driveType": "FWD",
+        "fuelType": "Electric Fuel System",
+        "id": "3GN7DNRP1TS101066",
+        "images": [
+          {
+            "url": "https://cgi.chevrolet.com/mmgprod-us/dynres/prove/image.gen?i=2026%2F1MB48%2F1MB48__2LT%2FGBA_0ST_1MP_1NF_1SZ_2LT_2NF_2ST_37K_3ST_4NK_4ST_5A7_5FC_5ST_6X1_7X1_8X2_9L3_9X2_A2X_A7E_ACH_AGJ_AKO_AL0_AL9_AQP_AR9_ARU_ARW_AS2_AVJ_AXP_AYD_BAG_BKG_BKL_BSN_C13_C1H_C68_C70_CB3_CPL_CTB_CTT_D06_D67_D75_DA5_DD8_DEG_DLF_DP6_EC3_EF7_EN0_EPH_FE1_FJP_FWD_H9F_HS1_IKP_IVE_J26_JBO_JCF_JSV_K12_K28_K3Z_K4C_KAG_KC8_KI3_KRV_KSG_KTI_LHD_LPA_MAH_MF1_N37_N53_NAM_NCH_NF6_P76_PDE_PSC_PZ8_QLU_R7D_R7T_R9N_REH_RSR_SAL_SBK_SLM_SP9_T8Z_TAB_TCP_TDG_TDM_TGC_TQ5_U05_U2K_U5G_UBI_UD7_UE1_UE4_UEN_UEU_UFB_UGD_UGN_UH5_UIT_UKI_UKK_UKM_UKT_UMN_UOW_UQF_UQK_URF_URW_UTJ_UUA_UV2_UV4_UVX_UVZ_V07_V8D_V8P_V92_VJQ_VJR_VK3_VRD_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_WLM_WNO_X0B_XL8_Y19_YF5_ZL3gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Chevrolet",
+        "mileage": 5.0,
+        "model": "Equinox EV",
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "39400.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "39400.0"
+            },
+            "discounts": {
+              "oem": {
+                "prefix": "$",
+                "value": "1000.0"
+              }
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "44095.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "38600.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "rearWheel": "Single",
+        "silhouetteImage": {
+          "url": "https://www.chevrolet.com/shopping/public-assets/aec-web/chevrolet/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "C260259",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "476420",
+          "code": "1MB48_2LT",
+          "name": "LT"
+        },
+        "vehicleType": "SUV",
+        "wishlisted": false,
+        "year": "2026"
+      },
+      {
+        "baseExteriorColor": "Blue",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "114504",
+          "distance": {
+            "unit": "MILES",
+            "value": 7
+          },
+          "name": "PIERRE CHEVROLET",
+          "postalCode": "981255305"
+        },
+        "driveType": "FWD",
+        "fuelType": "Electric Fuel System",
+        "id": "3GN7DSRP2TS101527",
+        "images": [
+          {
+            "url": "https://cgi.chevrolet.com/mmgprod-us/dynres/prove/image.gen?i=2026%2F1MM48%2F1MM48__2RS%2FGJV_0ST_1MP_1NF_1SZ_2NF_2RS_2ST_37K_3ST_41T_4ST_4TG_5A7_5FC_5ST_6X1_7X1_8X2_9L3_9X2_A2X_A7E_ACH_AGJ_AKO_AL0_AL9_AQP_AR9_ARU_ARW_AS2_AVJ_AXP_AYD_BAG_BKG_BKL_BSX_C13_C1H_C68_C70_CPL_CTB_CTT_D06_D67_D75_DA5_DD8_DEG_DLF_DP6_EC3_EF7_EN0_EPH_ESU_FE1_FJP_FWD_HS1_IKP_IVE_J26_JBO_JCF_JSV_K12_K28_K3Z_K4C_KAG_KC8_KI3_KRV_KSG_LHD_LPA_MAH_MF1_N37_N5C_NAM_NCH_NF6_P76_PDR_PSC_PZ8_QLT_R7D_R7T_R9N_RSR_RVV_SAL_SBK_SLM_SP9_T8Z_TAB_TCP_TDG_TDM_TGC_TQ5_U05_U2K_U5G_UBI_UD7_UE1_UE4_UEN_UEU_UFB_UGD_UGN_UH5_UIT_UKI_UKK_UKM_UKT_UMN_UOW_UQF_UQK_URF_URW_UTJ_UUA_UV2_UV4_UVX_UVZ_V07_V8D_V92_VAB_VJQ_VJR_VK3_VRD_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_WLM_WNO_X0B_XL8_YF5gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Chevrolet",
+        "mileage": 5.0,
+        "model": "Equinox EV",
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "40700.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "40700.0"
+            },
+            "discounts": {
+              "oem": {
+                "prefix": "$",
+                "value": "1000.0"
+              }
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "46395.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "39900.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "rearWheel": "Single",
+        "silhouetteImage": {
+          "url": "https://www.chevrolet.com/shopping/public-assets/aec-web/chevrolet/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "C260255",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "478457",
+          "code": "1MM48_2RS",
+          "name": "RS"
+        },
+        "vehicleType": "SUV",
+        "wishlisted": false,
+        "year": "2026"
+      },
+      {
+        "baseExteriorColor": "Gray",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "114504",
+          "distance": {
+            "unit": "MILES",
+            "value": 7
+          },
+          "name": "PIERRE CHEVROLET",
+          "postalCode": "981255305"
+        },
+        "driveType": "FWD",
+        "fuelType": "Electric Fuel System",
+        "id": "3GN7DNRP8TS129236",
+        "images": [
+          {
+            "url": "https://cgi.chevrolet.com/mmgprod-us/dynres/prove/image.gen?i=2026%2F1MB48%2F1MB48__2LT%2FGJY_0ST_1MP_1NF_1SZ_2LT_2NF_2ST_37K_3ST_4NK_4ST_5A7_5FC_5ST_6X1_7X1_8X2_9L3_9X2_A2X_A7E_ACH_AGJ_AKO_AL0_AL9_AQP_AR9_ARU_ARW_AS2_AVJ_AXP_AYD_BAG_BKG_BKL_BSN_C13_C1H_C68_C70_CAJ_CB3_CPL_CTB_CTT_D06_D67_D75_DA5_DD8_DEG_DLF_DP6_EC3_EF7_EN0_EPH_FE1_FJP_FWD_H9F_HS1_IKP_IVE_J26_JBO_JCF_JSV_K12_K28_K3Z_K4C_KAG_KC8_KI3_KRV_KSG_KTI_LHD_LPA_MAH_MF1_N37_N53_NAM_NCH_NF6_P76_PDE_PSC_PZ8_QLU_R7D_R7T_R9N_REH_RSR_SAL_SBK_SLM_SP9_T8Z_TAB_TCP_TDG_TDM_TGC_TQ5_U05_U2K_U5G_UBI_UD7_UE1_UE4_UEN_UEU_UFB_UGD_UGN_UH5_UIT_UKI_UKK_UKM_UKT_UMN_UOW_UQF_UQK_URF_URW_UTJ_UUA_UV2_UV4_UVX_UVZ_V07_V8D_V8P_V92_VJQ_VJR_VK3_VRD_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_WLM_WNO_X0B_XL8_Y19_YF5_ZL3gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Chevrolet",
+        "mileage": 5.0,
+        "model": "Equinox EV",
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "40700.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "40700.0"
+            },
+            "discounts": {
+              "oem": {
+                "prefix": "$",
+                "value": "1000.0"
+              }
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "45595.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "39900.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "rearWheel": "Single",
+        "silhouetteImage": {
+          "url": "https://www.chevrolet.com/shopping/public-assets/aec-web/chevrolet/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "C260263",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "476420",
+          "code": "1MB48_2LT",
+          "name": "LT"
+        },
+        "vehicleType": "SUV",
+        "wishlisted": false,
+        "year": "2026"
+      },
+      {
+        "baseExteriorColor": "Gray",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "114504",
+          "distance": {
+            "unit": "MILES",
+            "value": 7
+          },
+          "name": "PIERRE CHEVROLET",
+          "postalCode": "981255305"
+        },
+        "driveType": "FWD",
+        "fuelType": "Electric Fuel System",
+        "id": "3GN7DNRP2TS101061",
+        "images": [
+          {
+            "url": "https://cgi.chevrolet.com/mmgprod-us/dynres/prove/image.gen?i=2026%2F1MB48%2F1MB48__2LT%2FGJY_0ST_1MP_1NF_1SZ_2LT_2NF_2ST_37K_3ST_4CT_4ST_5A7_5FC_5ST_6X1_7X1_8X2_9L3_9X2_A2X_A7E_ACH_AGJ_AKO_AL0_AL9_AQP_AR9_ARU_ARW_AS2_AVJ_AXP_AYD_BAG_BKG_BKL_BSN_C13_C1H_C68_C70_CB3_CPL_CTB_CTT_D06_D67_D75_DA5_DD8_DEG_DLF_DP6_EC3_EF7_EKD_EN0_EPH_FE1_FJP_FWD_HS1_IKP_IVE_J26_JBO_JCF_JSV_K12_K28_K3Z_K4C_KAG_KC8_KI3_KRV_KSG_KTI_LHD_LPA_MAH_MF1_N37_N53_NAM_NCH_NF6_P76_PDE_PSC_PZ8_QLU_R7D_R7T_R9N_REH_RSR_SAL_SBK_SLM_SP9_T8Z_TAB_TCP_TDG_TDM_TGC_TQ5_U05_U2K_U5G_UBI_UD7_UE1_UE4_UEN_UEU_UFB_UGD_UGN_UH5_UIT_UKI_UKK_UKM_UKT_UMN_UOW_UQF_UQK_URF_URW_UTJ_UUA_UV2_UV4_UVX_UVZ_V07_V8D_V8P_V92_VJQ_VJR_VK3_VRD_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_WLM_WNO_X0B_XL8_Y19_YF5_ZL3gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Chevrolet",
+        "mileage": 5.0,
+        "model": "Equinox EV",
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "40790.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "40790.0"
+            },
+            "discounts": {
+              "oem": {
+                "prefix": "$",
+                "value": "1000.0"
+              }
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "44095.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "39990.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "rearWheel": "Single",
+        "silhouetteImage": {
+          "url": "https://www.chevrolet.com/shopping/public-assets/aec-web/chevrolet/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "C260261",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "476420",
+          "code": "1MB48_2LT",
+          "name": "LT"
+        },
+        "vehicleType": "SUV",
+        "wishlisted": false,
+        "year": "2026"
+      },
+      {
+        "baseExteriorColor": "White",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "114504",
+          "distance": {
+            "unit": "MILES",
+            "value": 7
+          },
+          "name": "PIERRE CHEVROLET",
+          "postalCode": "981255305"
+        },
+        "driveType": "AWD",
+        "fuelType": "Electric Fuel System",
+        "id": "3GN7DNRR2TS130769",
+        "images": [
+          {
+            "url": "https://cgi.chevrolet.com/mmgprod-us/dynres/prove/image.gen?i=2026%2F1MB48%2F1MB48__2LT%2FGAZ_0ST_1MP_1NF_1SZ_2LT_2NF_2ST_37K_3ST_4NK_4ST_5A7_5FC_5ST_6X1_7X1_8X2_9L3_9X2_A2X_A7E_ACH_AGJ_AKO_AL0_AL9_AQP_AR9_ARU_ARW_AS2_AVJ_AXP_AYD_BAG_BKG_BKL_BSN_C13_C68_C70_CB3_CPL_CTB_CTT_D06_D67_D75_DA5_DD8_DEG_DLF_DP6_EC3_EF7_EN0_EPH_FE1_FJP_H9F_HB6_HS1_IKP_IVE_J26_JBO_JCF_JSV_K12_K28_K3Z_K4C_KAG_KC8_KI3_KRV_KSG_KTI_LHD_LPA_MAH_MF1_N37_N53_NAM_NCH_NF6_P9D_PDE_PSC_PZ8_QLU_R7D_R7T_R9N_REH_RSR_S78_SAL_SBK_SLM_SP9_T8Z_TAB_TCP_TDG_TDM_TGC_TQ5_U05_U2K_U5G_UBI_UD7_UE1_UE4_UEN_UEU_UFB_UGD_UGN_UH5_UIT_UKI_UKK_UKM_UKT_UMN_UOW_UQF_UQK_URF_URW_UTJ_UUA_UV2_UV4_UVX_UVZ_V07_V8D_V8P_V92_VGC_VJQ_VJR_VK3_VRD_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_WLM_WNO_X0C_XL8_XRD_Y19_YF5_ZL3gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Chevrolet",
+        "mileage": 5.0,
+        "model": "Equinox EV",
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "41790.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "41790.0"
+            },
+            "discounts": {
+              "oem": {
+                "prefix": "$",
+                "value": "1000.0"
+              }
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "47395.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "40990.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "rearWheel": "Single",
+        "silhouetteImage": {
+          "url": "https://www.chevrolet.com/shopping/public-assets/aec-web/chevrolet/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "C260275",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "476420",
+          "code": "1MB48_2LT",
+          "name": "LT"
+        },
+        "vehicleType": "SUV",
+        "wishlisted": false,
+        "year": "2026"
+      },
+      {
+        "baseExteriorColor": "Gray",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "114504",
+          "distance": {
+            "unit": "MILES",
+            "value": 7
+          },
+          "name": "PIERRE CHEVROLET",
+          "postalCode": "981255305"
+        },
+        "driveType": "FWD",
+        "fuelType": "Electric Fuel System",
+        "id": "3GN7DSRP5TS102672",
+        "images": [
+          {
+            "url": "https://cgi.chevrolet.com/mmgprod-us/dynres/prove/image.gen?i=2026%2F1MM48%2F1MM48__2RS%2FGXD_0ST_1MP_1NF_1SZ_2NF_2RS_2ST_37K_3ST_41T_4ST_4TG_5A7_5FC_5ST_6X1_7X1_8X2_9L3_9X2_A2X_A7E_ACH_AGJ_AKO_AL0_AL9_AQP_AR9_ARU_ARW_AS2_AVJ_AXP_AYD_BAG_BKG_BKL_BSX_C13_C1H_C68_C70_CAJ_CPL_CTB_CTT_D06_D67_D75_DA5_DD8_DEG_DLF_DP6_EC3_EF7_EN0_EPH_ESU_FE1_FJP_FWD_HS1_IKP_IVE_J26_JBO_JCF_JSV_K12_K28_K3Z_K4C_KAG_KC8_KI3_KRV_KSG_LHD_LPA_MAH_MF1_N37_N5C_NAM_NCH_NF6_P76_PDR_PSC_PZ8_QLT_R7D_R7T_R9N_RSR_RVV_SAL_SBK_SLM_SP9_T8Z_TAB_TCP_TDG_TDM_TGC_TQ5_U05_U2K_U5G_UBI_UD7_UE1_UE4_UEN_UEU_UFB_UGD_UGN_UH5_UIT_UKI_UKK_UKM_UKT_UMN_UOW_UQF_UQK_URF_URW_UTJ_UUA_UV2_UV4_UVX_UVZ_V07_V8D_V92_VAB_VJQ_VJR_VK3_VRD_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_WLM_WNO_X0B_XL8_YF5gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Chevrolet",
+        "mileage": 5.0,
+        "model": "Equinox EV",
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "41800.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "41800.0"
+            },
+            "discounts": {
+              "oem": {
+                "prefix": "$",
+                "value": "1000.0"
+              }
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "47895.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "41000.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "rearWheel": "Single",
+        "silhouetteImage": {
+          "url": "https://www.chevrolet.com/shopping/public-assets/aec-web/chevrolet/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "C260248",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "478457",
+          "code": "1MM48_2RS",
+          "name": "RS"
+        },
+        "vehicleType": "SUV",
+        "wishlisted": false,
+        "year": "2026"
+      },
+      {
+        "baseExteriorColor": "White",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "114504",
+          "distance": {
+            "unit": "MILES",
+            "value": 7
+          },
+          "name": "PIERRE CHEVROLET",
+          "postalCode": "981255305"
+        },
+        "driveType": "AWD",
+        "fuelType": "Electric Fuel System",
+        "id": "3GN7DNRR1TS114935",
+        "images": [
+          {
+            "url": "https://cgi.chevrolet.com/mmgprod-us/dynres/prove/image.gen?i=2026%2F1MB48%2F1MB48__2LT%2FGAZ_0ST_1MP_1NF_1SZ_2LT_2NF_2ST_37K_3ST_4NK_4ST_5A7_5FC_5ST_6X1_7X1_8X2_9L3_9X2_A2X_A7E_ACH_AGJ_AKO_AL0_AL9_AQP_AR9_ARU_ARW_AS2_AVJ_AXP_AYD_BAG_BKG_BKL_BSN_C13_C68_C70_CB3_CPL_CTB_CTT_D06_D67_D75_DA5_DD8_DEG_DLF_DP6_EC3_EF7_EN0_EPH_FE1_FJP_H9F_HB6_HS1_IKP_IVE_J26_JBO_JCF_JSV_K12_K28_K3Z_K4C_KAG_KC8_KI3_KRV_KSG_KTI_LHD_LPA_MAH_MF1_N37_N53_NAM_NCH_NF6_P9D_PDE_PSC_PZ8_QLU_R7D_R7T_R9N_REH_RSR_S78_SAL_SBK_SLM_SP9_T8Z_TAB_TCP_TDG_TDM_TGC_TQ5_U05_U2K_U5G_UBI_UD7_UE1_UE4_UEN_UEU_UFB_UGD_UGN_UH5_UIT_UKI_UKK_UKM_UKT_UMN_UOW_UQF_UQK_URF_URW_UTJ_UUA_UV2_UV4_UVX_UVZ_V07_V8D_V8P_V92_VGC_VJQ_VJR_VK3_VRD_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_WLM_WNO_X0C_XL8_XRD_Y19_YF5_ZL3gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Chevrolet",
+        "mileage": 5.0,
+        "model": "Equinox EV",
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "42895.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "42895.0"
+            },
+            "discounts": {
+              "oem": {
+                "prefix": "$",
+                "value": "1000.0"
+              }
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "47395.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "42095.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "rearWheel": "Single",
+        "silhouetteImage": {
+          "url": "https://www.chevrolet.com/shopping/public-assets/aec-web/chevrolet/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "C260265",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "476420",
+          "code": "1MB48_2LT",
+          "name": "LT"
+        },
+        "vehicleType": "SUV",
+        "wishlisted": false,
+        "year": "2026"
+      }
+    ],
+    "pagination": {
+      "nextPageToken": "WzkuMCwyMDAsMTExOTkuMjQ4OTY2NzM0NjUzLDEsNDIwOTUuMCwxNzU4NzYwMTQ1MjExLDkuMCwiM0dON0ROUlIxVFMxMTQ5MzUiXQ==",
+      "size": 20
+    }
+  },
+  "status": "success"
+}

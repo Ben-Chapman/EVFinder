@@ -88,6 +88,9 @@ _SENSITIVE_KEY_TOKENS: tuple[str, ...] = (
     "signature",
 )
 _EXACT_SENSITIVE_KEYS: frozenset[str] = frozenset({"tel", "auth", "jwt", "csrf", "xsrf"})
+# Opaque pagination cursors (GM AEC `pagination.nextPageToken`) are not credentials and are needed to
+# replay multi-page sequences; exact-key allowlist so the broad "token" substring still scrubs secrets.
+_NON_SENSITIVE_EXACT_KEYS: frozenset[str] = frozenset({"nextpagetoken"})
 _TRACKING_QUERY_KEYS: frozenset[str] = frozenset(
     {
         "fbclid",
@@ -156,6 +159,8 @@ def is_challenge_html(status_code: int, headers: dict[str, str], body: bytes) ->
 
 def _is_sensitive_key(key: str) -> bool:
     norm = key.strip().lower()
+    if norm in _NON_SENSITIVE_EXACT_KEYS:
+        return False
     if norm in _EXACT_SENSITIVE_KEYS:
         return True
     if norm.startswith("utm_"):

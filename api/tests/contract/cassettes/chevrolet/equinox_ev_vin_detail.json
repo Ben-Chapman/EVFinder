@@ -1,0 +1,1336 @@
+{
+  "data": {
+    "category": {
+      "bodyStyle": "SUV",
+      "vehicleType": "SUV"
+    },
+    "dealer": {
+      "bac": "259910",
+      "businessManagementDivision": "CHEVROLET",
+      "name": "CHEVROLET VAN NUYS",
+      "postalCode": "914013319",
+      "sellSource": {
+        "buick": false,
+        "cadillac": false,
+        "chevrolet": true,
+        "gmc": false
+      }
+    },
+    "doors": 4,
+    "driveType": "FWD",
+    "extColor": {
+      "imageUrl": "https://cgi.gm.com/mmgprod-us/dynres/prove/singlelayer/pngs/optionImagery/US/chevrolet/2026/1MB48/gmds2/GXD.jpg",
+      "name": "Sterling Gray Metallic",
+      "optionCode": "GXD"
+    },
+    "exteriorColorBase": {
+      "name": "Gray"
+    },
+    "features": [
+      {
+        "category": "Entertainment",
+        "subcategories": [
+          {
+            "name": "SiriusXM with 360L Trial Subscription",
+            "type": "Standard",
+            "values": [
+              {
+                "details": "<ul><li>With your trial subscription, new GM vehicles equipped with SiriusXM with 360L advance in-car technology will bring you closer to your favorite stars, artists, creators, hosts and athletes<sup>1</sup></li><li>SiriusXM with 360L transforms your ride with our most extensive and personalized radio experience on the road that lets you enjoy ad-free music, talk and news, live sports, comedy, podcasts and more</li><li>Experience SiriusXM wherever you go in your vehicle and on the SiriusXM app with personalization features to make discovering your perfect entertainment easier than ever before</li></ul>",
+                "disclosure": "<sup>1</sup> SiriusXM with 360L Trial Subscription: Service will automatically stop at the end of your trial subscription period unless you decide to continue service. Trial is non-transferable. If you do not wish to enjoy your trial, you can cancel by calling the number below. All SiriusXM services require a subscription, each sold separately by SiriusXM after the trial period. Service subject to the SiriusXM Customer Agreement and Privacy Policy, visit <a href=\"http://www.siriusxm.com\" target=\"_blank\">siriusxm.com</a> for complete terms and how to cancel which includes online methods or calling [REDACTED_PHONE]. Some services and features are subject to device capabilities and location availability. Satellite service not available in AK & HI. Certain features and/or content may not be available in vehicles with SiriusXM with 360L unless an active data connection is enabled in the vehicle. All fees, content and features are subject to change. SiriusXM and related logos are trademarks of Sirius XM Radio Inc. and its respective subsidiaries."
+              }
+            ]
+          },
+          {
+            "name": "17.7\" diagonal color touchscreen display with Google built-in compatibility",
+            "type": "Standard",
+            "values": [
+              {
+                "details": "<ul><li>Includes navigation capability<sup>1</sup></li><li>Connected apps and personalized profiles for each driver's setting </li><li>Natural Voice Recognition</li></ul>",
+                "disclosure": "<sup>1</sup> Google built-in services are subject to limitations and availability may vary by vehicle, infotainment system and location. Select service plan required. Certain Google actions and functionality may require account linking. User terms and privacy statements apply. Google, Google Play, and Google Maps are trademarks of Google LLC."
+              }
+            ]
+          },
+          {
+            "name": "5G Wi-Fi<sup>&reg;</sup> hotspot capable",
+            "type": "Standard",
+            "values": [
+              {
+                "details": "<ul><li>Service varies with conditions and location. Requires active service plan and paid AT&T<sup>&reg;</sup> data plan. See <a href=\"http://www.onstar.com\" target=\"_blank\">onstar.com</a> for details and limitations.</li></ul>"
+              }
+            ]
+          },
+          {
+            "name": "6-speaker audio system",
+            "type": "Standard",
+            "values": [
+              {
+                "details": "<ul><li>Speakers are positioned throughout the cabin for an enjoyable listening experience</li></ul>"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "category": "Mechanical",
+        "subcategories": [
+          {
+            "name": "Ride and Handling suspension",
+            "type": "Standard",
+            "values": [
+              {
+                "details": "<ul><li>Ride and handling</li></ul>"
+              }
+            ]
+          },
+          {
+            "name": "Propulsion battery",
+            "type": "Standard"
+          },
+          {
+            "name": "11.5 kW capable onboard charging module",
+            "type": "Standard",
+            "values": [
+              {
+                "details": "<ul><li>Level 2 240V (AC) charge rates up to 11.5 kW<sup>1</sup></li></ul>",
+                "disclosure": "<sup>1</sup> Requires professionally installed 11.5 kW AC / 60A dedicated charge station, sold separately. Actual times will vary based on battery condition, output of charger, vehicle settings and outside temperature."
+              }
+            ]
+          },
+          {
+            "name": "Non-asbestos, organic brake lining",
+            "type": "Standard"
+          },
+          {
+            "name": "Electric propulsion system (FWD)",
+            "type": "Standard",
+            "values": [
+              {
+                "details": "<ul><li>EPA-estimated 319 miles<sup>1</sup> of range on a full charge</li></ul>",
+                "disclosure": "<sup>1</sup> On a full charge. Actual range may vary based on several factors, including ambient temperature, terrain, battery age and condition, loading and how you use and maintain your vehicle."
+              }
+            ]
+          },
+          {
+            "name": "Non-FNC brake rotors",
+            "type": "Standard",
+            "values": [
+              {
+                "details": "<ul><li>Provide performance stopping power</li></ul>"
+              }
+            ]
+          },
+          {
+            "name": "4-wheel antilock disc brakes",
+            "type": "Standard",
+            "values": [
+              {
+                "details": "<ul><li>Help reduce wheel lockup and maintain steering control during hard braking on most slippery surfaces</li><li>Duralife brake rotors have better resistance to corrosion to increase rotor life, minimize brake pulsation, and improve aesthetic appearance</li></ul>"
+              }
+            ]
+          },
+          {
+            "name": "Transmission, none (electric drive unit)",
+            "type": "Factory"
+          },
+          {
+            "name": "Vehicle-to-home (V2H)",
+            "type": "Standard",
+            "values": [
+              {
+                "details": "<ul><li>Can provide power to your properly equipped home in a blackout<sup>1</sup></li></ul>",
+                "disclosure": "<sup>1</sup> The GM Energy PowerShift Charger and GM Energy V2H Enablement Kit requires an adequately charged and properly equipped GM EV having bidirectional charging capabilities, a properly equipped home, and proper grid interconnection. Some eligible 24MY EVs will require a dealership or over-the-air update to enable bidirectional charging. Weather conditions, life of the battery, vehicle variation and usage, and other external factors may impact the duration of power supply. Power supply may be interrupted. It is not recommended that the following devices be powered with the GM Energy PowerShift Charger and V2H Enablement Kit: Medical Devices."
+              }
+            ]
+          },
+          {
+            "name": "Integral drive unit with electric motor",
+            "type": "Standard"
+          },
+          {
+            "name": "Emissions, California state requirements",
+            "type": "Factory"
+          }
+        ]
+      },
+      {
+        "category": "Interior",
+        "subcategories": [
+          {
+            "name": "All-weather integrated cargo liner",
+            "type": "Factory",
+            "values": [
+              {
+                "details": "<ul><li>Protects rear seatbacks and cargo area floor</li><li>Provides full coverage when second row seats are folded</li></ul>"
+              }
+            ]
+          },
+          {
+            "name": "Adaptive Cruise Control",
+            "type": "Standard",
+            "values": [
+              {
+                "details": "<ul><li>Automatically follows a detected vehicle ahead at a driver-selected following gap<sup>1</sup></li><li>If no vehicle is detected in your path, works like regular cruise control </li><li>You can always override the feature and take control</li></ul>",
+                "disclosure": "<sup>1</sup> Safety or driver assistance features are no substitute for the driver's responsibility to operate the vehicle in a safe manner. The driver should remain attentive to traffic, surroundings and road conditions at all times. Visibility, weather, and road conditions may affect feature performance. Read the vehicle Owner's Manual for more important feature limitations and information."
+              }
+            ]
+          },
+          {
+            "name": "Fold-flat rear seat with 60/40 split",
+            "type": "Standard",
+            "values": [
+              {
+                "details": "<ul><li>Convenient levers in the rear seat allow for the seat to be folded flat </li><li>Allows for a variety of passenger and cargo-carrying configurations</li></ul>"
+              }
+            ]
+          },
+          {
+            "name": "USB data ports",
+            "type": "Standard",
+            "values": [
+              {
+                "details": "<ul><li>Includes 2 USB ports, 2 type-C<sup>1</sup>, located in the front center stack storage area</li></ul>",
+                "disclosure": "<sup>1</sup> Not compatible with all devices."
+              }
+            ]
+          },
+          {
+            "name": "Theft-deterrent unauthorized entry system",
+            "type": "Standard",
+            "values": [
+              {
+                "details": "<ul><li>Sounds the horn and flashes the turn signals when someone attempts to open the vehicle without the proper key fob</li><li>Helps deter unauthorized entry, helping to protect your vehicle</li></ul>"
+              }
+            ]
+          },
+          {
+            "name": "Rear carpeted floor mats",
+            "type": "Standard",
+            "values": [
+              {
+                "details": "<ul><li>Helps protect your interior from road debris and the elements</li><li>Engineered to fit your vehicle</li></ul>"
+              }
+            ]
+          },
+          {
+            "name": "Inside rearview manual day/night mirror",
+            "type": "Standard",
+            "values": [
+              {
+                "details": "<ul><li>Manually adjust the tilt of the mirror to help reduce glare during nighttime driving</li></ul>"
+              }
+            ]
+          },
+          {
+            "name": "Front bucket seats",
+            "type": "Standard"
+          },
+          {
+            "name": "All-weather floor mats",
+            "type": "Factory",
+            "values": [
+              {
+                "details": "<ul><li>Provides coverage for first and second-row seating</li><li>Protect your vehicle from road debris and the elements</li></ul>"
+              }
+            ]
+          },
+          {
+            "name": "4-way manual front passenger seat",
+            "type": "Standard",
+            "values": [
+              {
+                "details": "<ul><li>Forward and back</li><li>Recline seatback up and down</li></ul>"
+              }
+            ]
+          },
+          {
+            "name": "11\" diagonal color Driver Information Center",
+            "type": "Standard",
+            "values": [
+              {
+                "details": "<ul><li>Includes driver personalization, warning messages and vehicle information </li><li>View Battery status and a selection of driver information screens</li><li>Choose from 5 visual themes: Single Gauge, Dual Gauge, Driver Assistance, Map, and Clean</li></ul>"
+              }
+            ]
+          },
+          {
+            "name": "Heated driver and front passenger seats",
+            "type": "Factory",
+            "values": [
+              {
+                "details": "<ul><li>Separate buttons on the climate control panel allow you to choose from 3 levels of warmth</li><li>At the touch of a button you can warm the seat cushion and seatback</li></ul>"
+              }
+            ]
+          },
+          {
+            "name": "Cabin Air Filter",
+            "type": "Standard",
+            "values": [
+              {
+                "details": "<ul><li>Helps keep your cabin air fresh from pollutants</li></ul>"
+              }
+            ]
+          },
+          {
+            "name": "Remote Express-Down for all windows",
+            "type": "Standard",
+            "values": [
+              {
+                "details": "<ul><li>Quickly lowers all windows with the touch of a button </li></ul>"
+              }
+            ]
+          },
+          {
+            "name": "Front carpeted floor mats",
+            "type": "Standard",
+            "values": [
+              {
+                "details": "<ul><li>Helps protect your interior from road debris and the elements</li><li>Engineered to fit your vehicle</li></ul>"
+              }
+            ]
+          },
+          {
+            "name": "Rear center armrest",
+            "type": "Standard",
+            "values": [
+              {
+                "details": "<ul><li>Folds down and features 2 integrated cupholders</li><li>Folds up to create room for an additional passenger</li></ul>"
+              }
+            ]
+          },
+          {
+            "name": "Single-zone automatic climate control",
+            "type": "Standard",
+            "values": [
+              {
+                "details": "<ul><li>Automatically controls temperature, fan speed and sources of airflow to maintain a selected temperature </li></ul>"
+              }
+            ]
+          },
+          {
+            "name": "Front center console with armrest",
+            "type": "Standard",
+            "values": [
+              {
+                "details": "<ul><li>Dual cupholders and storage</li></ul>"
+              }
+            ]
+          },
+          {
+            "name": "Power driver seat lumbar control",
+            "type": "Factory",
+            "values": [
+              {
+                "details": "<ul><li>Lumbar area expands and retracts to provide lower back support</li></ul>"
+              }
+            ]
+          },
+          {
+            "name": "Speedometer, miles/kilometers",
+            "type": "Standard"
+          },
+          {
+            "name": "Charging-only USB ports",
+            "type": "Standard",
+            "values": [
+              {
+                "details": "<ul><li>2 Type C<sup>1</sup>, located on the back of the center console</li></ul>",
+                "disclosure": "<sup>1</sup> Not compatible with all devices."
+              }
+            ]
+          },
+          {
+            "name": "Driver and front passenger visors",
+            "type": "Standard",
+            "values": [
+              {
+                "details": "<ul><li>Includes vanity mirrors, non-illuminated</li></ul>"
+              }
+            ]
+          },
+          {
+            "name": "Tilt and telescopic steering column",
+            "type": "Standard",
+            "values": [
+              {
+                "details": "<ul><li>Allows the driver to adjust the steering column up or down and forward or back</li></ul>"
+              }
+            ]
+          },
+          {
+            "name": "Remote Start via smartphone app",
+            "type": "Standard",
+            "values": [
+              {
+                "details": "<ul><li>Using the available myChevrolet Mobile App,<sup>1</sup> start your vehicle remotely and step into a comfortably warmed or cooled vehicle</li><li>Locks doors and turns on parking lamps while the vehicle is preconditioning</li><li>Activates the climate control system, heated seats and automatic heated steering wheel (if equipped)</li><li>With the vehicle plugged in, can draw available energy from the charger to conserve battery charge</li></ul>",
+                "disclosure": "<sup>1</sup> Available on select Apple and Android devices. Service availability, features and functionality vary by vehicle, device and the plan you are enrolled in. User terms apply. Device data connection required. See <a href=\"http://www.onstar.com\" target=\"_blank\">onstar.com</a> for details and limitations."
+              }
+            ]
+          },
+          {
+            "name": "Wrapped steering wheel",
+            "type": "Factory"
+          },
+          {
+            "name": "8-way power driver seat",
+            "type": "Factory",
+            "values": [
+              {
+                "details": "<ul><li>Forward and back</li><li>Up and down</li><li>Tilt seat cushion back and upright</li><li>Recline seatback up and down</li></ul>"
+              }
+            ]
+          },
+          {
+            "name": "Heated steering wheel",
+            "type": "Factory",
+            "values": [
+              {
+                "details": "<ul><li>Can turn on/off manually by pressing the button on the steering wheel</li></ul>"
+              }
+            ]
+          },
+          {
+            "name": "Power outlets",
+            "type": "Standard",
+            "values": [
+              {
+                "details": "<ul><li>2 auxiliary, 12-volt outlets</li><li>1 located in the lower instrument panel</li><li>1 located in the rear cargo area</li></ul>"
+              }
+            ]
+          },
+          {
+            "name": "Black, Cloth seat trim",
+            "type": "Factory"
+          }
+        ]
+      },
+      {
+        "category": "Safety",
+        "subcategories": [
+          {
+            "name": "Enhanced Automatic Emergency Braking",
+            "type": "Standard",
+            "values": [
+              {
+                "details": "<ul><li>Can help you avoid or reduce the severity of collisions with a detected vehicle you're following<sup>1</sup></li><li>Radar and camera technology are used to automatically provide hard emergency braking or enhance the driver's hard braking</li><li>Works at speeds above 2 mph</li><li>Replaces Automatic Emergency Braking within the Chevy Safety Assist Package</li></ul>",
+                "disclosure": "<sup>1</sup> Safety or driver assistance features are no substitute for the driver's responsibility to operate the vehicle in a safe manner. The driver should remain attentive to traffic, surroundings and road conditions at all times. Visibility, weather, and road conditions may affect feature performance. Read the vehicle Owner's Manual for more important feature limitations and information."
+              }
+            ]
+          },
+          {
+            "name": "Rear Park Assist",
+            "type": "Standard",
+            "values": [
+              {
+                "details": "<ul><li>When in Reverse, provides alerts of nearby detected vehicles and objects behind your vehicle<sup>1</sup></li><li>Alerts can help you park and avoid collisions</li></ul>",
+                "disclosure": "<sup>1</sup> Safety or driver assistance features are no substitute for the driver's responsibility to operate the vehicle in a safe manner. The driver should remain attentive to traffic, surroundings and road conditions at all times. Visibility, weather, and road conditions may affect feature performance. Read the vehicle Owner's Manual for more important feature limitations and information."
+              }
+            ]
+          },
+          {
+            "name": "Child rear seat restraint and provisions",
+            "type": "Standard",
+            "values": [
+              {
+                "details": "<ul><li>Helps make it easy to install and secure a compatible child restraint seat</li><li>Isofix 2 point only, point/latch, includes 2 top tether points</li></ul>"
+              }
+            ]
+          },
+          {
+            "name": "HD Surround Vision",
+            "type": "Factory",
+            "values": [
+              {
+                "details": "<ul><li>Provides selectable digital camera views of the area around your vehicle<sup>1</sup></li><li>Can help you park or avoid vehicles and objects</li><li>You can also display a guideline to show where your vehicle is heading</li></ul>",
+                "disclosure": "<sup>1</sup> Safety or driver assistance features are no substitute for the driver's responsibility to operate the vehicle in a safe manner. The driver should remain attentive to traffic, surroundings and road conditions at all times. Visibility, weather, and road conditions may affect feature performance. Read the vehicle Owner's Manual for more important feature limitations and information."
+              }
+            ]
+          },
+          {
+            "name": "Reverse Automatic Braking",
+            "type": "Standard",
+            "values": [
+              {
+                "details": "<ul><li>Alerts you and/or automatically provides hard emergency braking when in Reverse<sup>1</sup></li><li>Can help avoid collisions with detected vehicles and objects directly behind you</li></ul>",
+                "disclosure": "<sup>1</sup> Safety or driver assistance features are no substitute for the driver's responsibility to operate the vehicle in a safe manner. The driver should remain attentive to traffic, surroundings and road conditions at all times. Visibility, weather, and road conditions may affect feature performance. Read the vehicle Owner's Manual for more important feature limitations and information."
+              }
+            ]
+          },
+          {
+            "name": "Buckle to Drive",
+            "type": "Standard",
+            "values": [
+              {
+                "details": "<ul><li>Helps remind the driver to buckle their seat belt before driving by preventing the vehicle from being shifted out of PARK temporarily when the driver's seat belt is not buckled</li><li>The feature also reminds the front passenger to buckle up, if equipped</li></ul>"
+              }
+            ]
+          },
+          {
+            "name": "Safety Alert Seat",
+            "type": "Standard",
+            "values": [
+              {
+                "details": "<ul><li>Uses left-, right- or both-side driver seat vibration pulses to help you detect and identify the direction of potential crashes<sup>1</sup></li><li>You can also switch to beeping crash avoidance alerts</li></ul>",
+                "disclosure": "<sup>1</sup> Safety or driver assistance features are no substitute for the driver's responsibility to operate the vehicle in a safe manner. The driver should remain attentive to traffic, surroundings and road conditions at all times. Visibility, weather, and road conditions may affect feature performance. Read the vehicle Owner's Manual for more important feature limitations and information."
+              }
+            ]
+          },
+          {
+            "name": "Following Distance Indicator",
+            "type": "Standard",
+            "values": [
+              {
+                "details": "<ul><li>Displays the following time in seconds between your vehicle and a detected vehicle in front of you<sup>1</sup></li><li>Designed to help you maintain a safe following distance</li></ul>",
+                "disclosure": "<sup>1</sup> Safety or driver assistance features are no substitute for the driver's responsibility to operate the vehicle in a safe manner. The driver should remain attentive to traffic, surroundings and road conditions at all times. Visibility, weather, and road conditions may affect feature performance. Read the vehicle Owner's Manual for more important feature limitations and information."
+              }
+            ]
+          },
+          {
+            "name": "Front Pedestrian and Bicyclist Braking",
+            "type": "Standard",
+            "values": [
+              {
+                "details": "<ul><li>At speeds between 5 and 50 mph, can help you avoid or reduce the severity of a collision with a pedestrian or bicyclist it detects directly in front of you<sup>1</sup></li><li>Provides alerts and can automatically provide hard emergency braking or enhance driver's hard braking</li><li>Limited nighttime and low visibility performance</li><li>Replaces Front Pedestrian Braking within the Chevy Safety Assist Package</li></ul>",
+                "disclosure": "<sup>1</sup> Safety or driver assistance features are no substitute for the driver's responsibility to operate the vehicle in a safe manner. The driver should remain attentive to traffic, surroundings and road conditions at all times. Visibility, weather, and road conditions may affect feature performance. Read the vehicle Owner's Manual for more important feature limitations and information."
+              }
+            ]
+          },
+          {
+            "name": "Rear child security door locks",
+            "type": "Standard",
+            "values": [
+              {
+                "details": "<ul><li>When activated, prevents passengers from opening the rear doors from inside the vehicle</li><li>Allow rear doors to open from outside of the vehicle only</li></ul>"
+              }
+            ]
+          },
+          {
+            "name": "Traffic Sign Recognition",
+            "type": "Factory",
+            "values": [
+              {
+                "details": "<ul><li>Can display detected speed limit signs in your instrument cluster<sup>1</sup></li><li>Can also chime when you may be speeding, or a new speed limit sign is detected </li></ul>",
+                "disclosure": "<sup>1</sup> Safety or driver assistance features are no substitute for the driver's responsibility to operate the vehicle in a safe manner. The driver should remain attentive to traffic, surroundings and road conditions at all times. Visibility, weather, and road conditions may affect feature performance. Read the vehicle Owner's Manual for more important feature limitations and information."
+              }
+            ]
+          },
+          {
+            "name": "Rear Seat Reminder",
+            "type": "Standard",
+            "values": [
+              {
+                "details": "<ul><li>Helps to remind the driver to check the back seat(s) before leaving the vehicle<sup>1</sup></li><li>Activates when rear doors are opened and closed up to 10 minutes before or anytime while your vehicle is on</li><li>Under certain conditions, once the vehicle is switched off, designed to sound audible chimes and display a visual message within the driver display</li><li>Activates only once each time the vehicle is turned on and off, and would require re-activation on a second trip</li></ul>",
+                "disclosure": "<sup>1</sup> Does not detect people or items. Always check rear seat before exiting."
+              }
+            ]
+          },
+          {
+            "name": "Teen Driver",
+            "type": "Standard",
+            "values": [
+              {
+                "details": "<ul><li>Helps encourage safe driving habits for teens by providing an in-vehicle report card<sup>1</sup></li><li>Activates certain safety systems, if equipped, when a Teen Driver-designated key fob is used</li><li>Mutes the radio until the front-seat occupants fasten their seat belts</li></ul>",
+                "disclosure": "<sup>1</sup> Safety or driver assistance features are no substitute for the driver's responsibility to operate the vehicle in a safe manner. The driver should remain attentive to traffic, surroundings and road conditions at all times. Visibility, weather, and road conditions may affect feature performance. Read the vehicle Owner's Manual for more important feature limitations and information."
+              }
+            ]
+          },
+          {
+            "name": "OnStar<sup>&reg;</sup> services capable",
+            "type": "Standard",
+            "values": [
+              {
+                "details": "<ul><li>See <a href=\"http://onstar.com\" target=\"_blank\">onstar.com</a> for details and limitations. Services vary by model. Service plan required.</li></ul>"
+              }
+            ]
+          },
+          {
+            "name": "Intersection Automatic Emergency Braking",
+            "type": "Standard",
+            "values": [
+              {
+                "details": "<ul><li>Can help you avoid or reduce the severity of an intersection collision with a detected cross-traffic vehicle<sup>1</sup></li><li>Can automatically provide hard emergency braking or enhance your hard braking</li></ul>",
+                "disclosure": "<sup>1</sup> Safety or driver assistance features are no substitute for the driver's responsibility to operate the vehicle in a safe manner. The driver should remain attentive to traffic, surroundings and road conditions at all times. Visibility, weather, and road conditions may affect feature performance. Read the vehicle Owner's Manual for more important feature limitations and information."
+              }
+            ]
+          },
+          {
+            "name": "Blind Zone Steering Assist",
+            "type": "Standard",
+            "values": [
+              {
+                "details": "<ul><li>Can alert you and provide a brief, firm turn of the steering wheel when a potential crash is detected with a moving vehicle in the lane you're entering<sup>1</sup></li></ul>",
+                "disclosure": "<sup>1</sup> Safety or driver assistance features are no substitute for the driver's responsibility to operate the vehicle in a safe manner. The driver should remain attentive to traffic, surroundings and road conditions at all times. Visibility, weather, and road conditions may affect feature performance. Read the vehicle Owner's Manual for more important feature limitations and information."
+              }
+            ]
+          },
+          {
+            "name": "Passenger Sensing System",
+            "type": "Standard",
+            "values": [
+              {
+                "details": "<ul><li>Automatically switches the front passenger seat frontal airbag on or off and illuminates a status light that indicates whether the airbag is on or off<sup>1</sup></li><li>Sensor indicator inflatable restraint, front passenger/child presence detector<sup>1</sup></li></ul>",
+                "disclosure": "<sup>1</sup> Always use seat belts and child restraints. Children are safer when properly secured in a rear seat in the appropriate child restraint. See the Owner's Manual for more information."
+              }
+            ]
+          },
+          {
+            "name": "Deleted Mobile Service Plus.",
+            "type": "Factory"
+          },
+          {
+            "name": "Side Bicyclist Alert",
+            "type": "Standard",
+            "values": [
+              {
+                "details": "<ul><li>Alerts you to a detected bicyclist that is approaching a side blind zone<sup>1</sup></li><li>During a brief time after parking, the feature can alert you when a detected bicyclist is approaching so you don't open your door</li></ul>",
+                "disclosure": "<sup>1</sup> Safety or driver assistance features are no substitute for the driver's responsibility to operate the vehicle in a safe manner. The driver should remain attentive to traffic, surroundings and road conditions at all times. Visibility, weather, and road conditions may affect feature performance. Read the vehicle Owner's Manual for more important feature limitations and information."
+              }
+            ]
+          },
+          {
+            "name": "OnStar Basics",
+            "type": "Standard",
+            "values": [
+              {
+                "details": "<ul><li>Drive with confidence and convenience using core OnStar services, featuring<sup>1</sup></li><ul style=\"list-style-type:circle\"><li>Built-in voice assistance</li><li>Real-time navigation</li><li>Access to audio streaming apps</li></ul><li>With your vehicle mobile app, you can seamlessly manage your vehicle by sending commands and enjoy peace of mind knowing Automatic Crash Response can connect you to help if you're in need</li></ul>",
+                "disclosure": "<sup>1</sup> OnStar Basics is standard for 8 years; working electrical system, cell reception and GPS signal required. OnStar links to emergency services. Service coverage varies with conditions and location. Service availability, features and functionality vary by device and software version. Subject to user terms. See <a href=\"http://www.onstar.com\" target=\"_blank\">onstar.com</a> for details and limitations."
+              }
+            ]
+          },
+          {
+            "name": "Forward Collision Alert",
+            "type": "Standard",
+            "values": [
+              {
+                "details": "<ul><li>Warns you if it detects a potential collision with a detected vehicle you're following so you can take action<sup>1</sup></li><li>Can also provide a tailgating alert if you're following a vehicle much too closely</li></ul>",
+                "disclosure": "<sup>1</sup> Safety or driver assistance features are no substitute for the driver's responsibility to operate the vehicle in a safe manner. The driver should remain attentive to traffic, surroundings and road conditions at all times. Visibility, weather, and road conditions may affect feature performance. Read the vehicle Owner's Manual for more important feature limitations and information."
+              }
+            ]
+          },
+          {
+            "name": "Airbag system",
+            "type": "Standard",
+            "values": [
+              {
+                "details": "<ul><li>Frontal airbags for driver and front passenger<sup>1</sup></li><li>Frontal and seat-mounted side-impact for driver and front passenger<sup>1</sup></li><li>Knee airbags for driver and front passenger<sup>1</sup></li><li>Roof-rail mounted head-curtain for outboard seating positions<sup>1</sup></li><li>Includes front outboard Passenger Sensing System for frontal passenger airbag and illuminates a status light that indicates whether the airbag is on or off<sup>1</sup><u5:p></u5:p><u5:p></u5:p></li></ul>",
+                "disclosure": "<sup>1</sup> Always use seat belts and child restraints. Children are safer when properly secured in a rear seat in the appropriate child restraint. See the Owner's Manual for more information."
+              }
+            ]
+          },
+          {
+            "name": "HD Rear Vision Camera",
+            "type": "Standard",
+            "values": [
+              {
+                "details": "<ul><li>Shows high-resolution digital image of area directly behind your vehicle while in Reverse<sup>1</sup></li><li>Can help you park or avoid vehicles and objects</li><li>You can also display an overlay of where your vehicle is heading</li></ul>",
+                "disclosure": "<sup>1</sup> Safety or driver assistance features are no substitute for the driver's responsibility to operate the vehicle in a safe manner. The driver should remain attentive to traffic, surroundings and road conditions at all times. Visibility, weather, and road conditions may affect feature performance. Read the vehicle Owner's Manual for more important feature limitations and information."
+              }
+            ]
+          },
+          {
+            "name": "Keyless Open",
+            "type": "Standard",
+            "values": [
+              {
+                "details": "<ul><li>With the key fob in your possession, locks and unlocks your vehicle's doors without having to use the key fob, increasing convenience</li><li>Driver's door or all doors unlock at the touch of a button</li></ul>"
+              }
+            ]
+          },
+          {
+            "name": "Lane Keep Assist with Lane Departure Warning",
+            "type": "Standard",
+            "values": [
+              {
+                "details": "<ul><li>Uses a brief steering wheel turn to alert you when it detects you are unintentionally drifting out of your lane lines<sup>1</sup></li><li>System alerts do not occur if you're using your turn signal, or it detects you may be intentionally leaving your lane</li><li>You may receive additional Lane Departure Warning alerts if needed</li></ul>",
+                "disclosure": "<sup>1</sup> Safety or driver assistance features are no substitute for the driver's responsibility to operate the vehicle in a safe manner. The driver should remain attentive to traffic, surroundings and road conditions at all times. Visibility, weather, and road conditions may affect feature performance. Read the vehicle Owner's Manual for more important feature limitations and information."
+              }
+            ]
+          },
+          {
+            "name": "Rear Pedestrian Alert",
+            "type": "Factory",
+            "values": [
+              {
+                "details": "<ul><li>When you're in Reverse, alerts you to detected pedestrians directly behind your vehicle<sup>1</sup></li><li>Limited nighttime and low visibility performance</li></ul>",
+                "disclosure": "<sup>1</sup> Safety or driver assistance features are no substitute for the driver's responsibility to operate the vehicle in a safe manner. The driver should remain attentive to traffic, surroundings and road conditions at all times. Visibility, weather, and road conditions may affect feature performance. Read the vehicle Owner's Manual for more important feature limitations and information."
+              }
+            ]
+          },
+          {
+            "name": "Rear Cross Traffic Braking",
+            "type": "Standard",
+            "values": [
+              {
+                "details": "<ul><li>When in Reverse, alerts you or automatically provides hard emergency braking to prevent a collision with detected vehicles crossing behind you<sup>1</sup></li></ul>",
+                "disclosure": "<sup>1</sup> Safety or driver assistance features are no substitute for the driver's responsibility to operate the vehicle in a safe manner. The driver should remain attentive to traffic, surroundings and road conditions at all times. Visibility, weather, and road conditions may affect feature performance. Read the vehicle Owner's Manual for more important feature limitations and information."
+              }
+            ]
+          },
+          {
+            "name": "LED Reflective Windshield Collision Alert",
+            "type": "Standard",
+            "values": [
+              {
+                "details": "<ul><li>Can provide a flashing red windshield collision alert drawing your eyes to the road when certain front collision threats are detected<sup>1</sup></li></ul>",
+                "disclosure": "<sup>1</sup> Safety or driver assistance features are no substitute for the driver's responsibility to operate the vehicle in a safe manner. The driver should remain attentive to traffic, surroundings and road conditions at all times. Visibility, weather, and road conditions may affect feature performance. Read the vehicle Owner's Manual for more important feature limitations and information."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "category": "Exterior",
+        "subcategories": [
+          {
+            "name": "Front intermittent wipers",
+            "type": "Standard"
+          },
+          {
+            "name": "Painted mirror caps",
+            "type": "Standard"
+          },
+          {
+            "name": "Deep-tinted rear glass",
+            "type": "Standard",
+            "values": [
+              {
+                "details": "<ul><li>Provides added protection from sun and glare</li><li>Increases privacy for you and your passengers </li><li>Tint on rear side windows and rear liftgate glass</li></ul>"
+              }
+            ]
+          },
+          {
+            "name": "IntelliBeam",
+            "type": "Standard",
+            "values": [
+              {
+                "details": "<ul><li>At speeds above 25 mph, can automatically turn vehicle's high beams on and off according to surrounding traffic conditions<sup>1</sup></li></ul>",
+                "disclosure": "<sup>1</sup> Safety or driver assistance features are no substitute for the driver's responsibility to operate the vehicle in a safe manner. The driver should remain attentive to traffic, surroundings and road conditions at all times. Visibility, weather, and road conditions may affect feature performance. Read the vehicle Owner's Manual for more important feature limitations and information."
+              }
+            ]
+          },
+          {
+            "name": "Mirrors, outside power-adjustable, manual folding",
+            "type": "Standard"
+          },
+          {
+            "name": "Front side marker, LED",
+            "type": "Standard"
+          },
+          {
+            "name": "Sterling Gray Metallic",
+            "type": "Factory"
+          },
+          {
+            "name": "Manual liftgate",
+            "type": "Standard"
+          },
+          {
+            "name": "Front license plate bracket",
+            "type": "Factory"
+          },
+          {
+            "name": "Solar glazing glass",
+            "type": "Standard",
+            "values": [
+              {
+                "details": "<ul><li>On front side windows</li></ul>"
+              }
+            ]
+          },
+          {
+            "name": "19\" all-season blackwall tires",
+            "type": "Standard",
+            "values": [
+              {
+                "details": "<ul><li>245/55R19</li></ul>"
+              }
+            ]
+          },
+          {
+            "name": "Tire inflator kit",
+            "type": "Standard",
+            "values": [
+              {
+                "details": "<ul><li>Includes sealant and a compressor</li></ul>"
+              }
+            ]
+          },
+          {
+            "name": "Body-color flush door handles",
+            "type": "Standard",
+            "values": [
+              {
+                "details": "<ul><li>Includes Keyless Open access from driver and passenger side front doors</li></ul>"
+              }
+            ]
+          },
+          {
+            "name": "19\" Black painted aluminum wheels",
+            "type": "Factory",
+            "values": [
+              {
+                "details": "<ul><li>Paired with all-season blackwall tires</li><li>Only available with Midnight Edition</li></ul>"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "id": "3GN7DMRP0TS193541",
+    "installedOptions": [
+      {
+        "description": "<ul><li>2-way power lumbar driver seat controls</li><li>Heated driver and front passenger seats</li><li>Heated, wrapped, round-bottom steering wheel</li></ul>",
+        "displayName": "Comfort Package",
+        "pricing": {
+          "value": "1455.0"
+        }
+      },
+      {
+        "description": "<ul><li>Includes Black emblems, bowtie, badging and wheel caps</li><li>AWD where applicable</li><li>OSRVM painted black</li><li>Black mid fascia</li><li>19\" Black painted aluminum wheels</li></ul>",
+        "displayName": "Midnight Package",
+        "pricing": {
+          "value": "595.0"
+        }
+      },
+      {
+        "description": "<ul><li>HD Surround Vision<sup>1</sup></li><li>Rear Pedestrian Alert<sup>1</sup></li><li>Traffic Sign Recognition<sup>1</sup> </li></ul>",
+        "disclosure": "<sup>1</sup> Safety or driver assistance features are no substitute for the driver's responsibility to operate the vehicle in a safe manner. Read the vehicle Owner's Manual for important feature limitations and information.",
+        "displayName": "Active Safety Package 2",
+        "pricing": {
+          "value": "545.0"
+        }
+      },
+      {
+        "displayName": "Emissions, California state requirements",
+        "pricing": {
+          "value": "500.0"
+        }
+      },
+      {
+        "description": "<ul><li>All-weather cargo area liner</li><li>All-weather floor mats</li></ul>",
+        "displayName": "All-Weather Mat Package",
+        "pricing": {
+          "value": "295.0"
+        }
+      },
+      {
+        "displayName": "Front license plate bracket",
+        "pricing": {
+          "value": "40.0"
+        }
+      }
+    ],
+    "intColor": {
+      "imageUrl": "https://cgi.gm.com/mmgprod-us/dynres/prove/singlelayer/pngs/optionImagery/US/chevrolet/2026/1MB48/gmds2/EKV.jpg",
+      "name": "Black, Cloth seat trim",
+      "optionCode": "EKV"
+    },
+    "interiorColorBase": {
+      "name": "Black"
+    },
+    "keyFeatures": [
+      {
+        "iconKey": "ENGINE",
+        "label": "Engine",
+        "name": "ENGINE",
+        "source": "INVENTORY",
+        "value": "Integral drive unit with electric motor"
+      },
+      {
+        "iconKey": "BATTERY_RANGE",
+        "label": "Est. Battery Range",
+        "name": "BATTERY_RANGE",
+        "source": "INVENTORY",
+        "value": "319 mi"
+      },
+      {
+        "iconKey": "TRANSMISSION",
+        "label": "Transmission",
+        "name": "TRANSMISSION",
+        "source": "INVENTORY",
+        "value": "Transmission, none (electric drive unit)"
+      },
+      {
+        "iconKey": "SEATING_CAPACITY",
+        "label": "Seats",
+        "name": "SEATING_CAPACITY",
+        "source": "INVENTORY",
+        "value": "5 Seater"
+      }
+    ],
+    "make": "Chevrolet",
+    "media": {
+      "images": {
+        "additional": [
+          {
+            "angle": "deg01",
+            "size": "gmds3",
+            "url": "https://cgi.chevrolet.com/mmgprod-us/dynres/prove/image.gen?i=2026%2F1MB48%2F1MB48__2LT%2FGXD_0ST_1MP_1NF_1SZ_2LT_2NF_2ST_37K_3ST_4NK_4ST_5A7_5FC_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A7E_ACH_AGJ_AKO_AL0_AL9_AQP_AR9_ARU_ARW_AS2_AVJ_AXP_AYD_BAG_BSL_C13_C1H_C68_CAV_CPL_CTB_D06_D31_D67_D75_DA5_DAG_DP6_DWV_EC3_EF7_EKV_EN0_EPH_FE1_FJP_FWD_HS1_IKP_IVE_J26_JBO_JCF_JSV_K12_K28_K3Z_KAG_KC8_KI3_KRV_KSG_KTI_LHD_LPA_MAH_MF1_N37_N53_NAM_NCH_NF6_P76_PCR_PCY_PSC_Q84_QLU_R7T_R9N_R9W_RSR_SAL_SBK_SLM_SP9_T8Z_TAB_TB4_TDM_TGC_TQ5_U05_U2K_U5G_UBI_UD7_UE1_UE4_UEN_UEU_UFB_UGD_UGN_UH5_UIT_UKI_UKK_UKM_UKT_UMN_UOW_UQF_UQK_URF_URW_UTJ_UUA_UV2_UV4_UVX_UVZ_V07_V8D_VAV_VJQ_VJR_VK3_VRD_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_WBL_WLD_WNO_X0B_XL8_Y19_YF5_YM8gmds3.jpg&v=deg01&std=true&country=US"
+          },
+          {
+            "angle": "deg42",
+            "size": "gmds3",
+            "url": "https://cgi.chevrolet.com/mmgprod-us/dynres/prove/image.gen?i=2026%2F1MB48%2F1MB48__2LT%2FGXD_0ST_1MP_1NF_1SZ_2LT_2NF_2ST_37K_3ST_4NK_4ST_5A7_5FC_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A7E_ACH_AGJ_AKO_AL0_AL9_AQP_AR9_ARU_ARW_AS2_AVJ_AXP_AYD_BAG_BSL_C13_C1H_C68_CAV_CPL_CTB_D06_D31_D67_D75_DA5_DAG_DP6_DWV_EC3_EF7_EKV_EN0_EPH_FE1_FJP_FWD_HS1_IKP_IVE_J26_JBO_JCF_JSV_K12_K28_K3Z_KAG_KC8_KI3_KRV_KSG_KTI_LHD_LPA_MAH_MF1_N37_N53_NAM_NCH_NF6_P76_PCR_PCY_PSC_Q84_QLU_R7T_R9N_R9W_RSR_SAL_SBK_SLM_SP9_T8Z_TAB_TB4_TDM_TGC_TQ5_U05_U2K_U5G_UBI_UD7_UE1_UE4_UEN_UEU_UFB_UGD_UGN_UH5_UIT_UKI_UKK_UKM_UKT_UMN_UOW_UQF_UQK_URF_URW_UTJ_UUA_UV2_UV4_UVX_UVZ_V07_V8D_VAV_VJQ_VJR_VK3_VRD_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_WBL_WLD_WNO_X0B_XL8_Y19_YF5_YM8gmds3.jpg&v=deg42&std=true&country=US"
+          },
+          {
+            "angle": "deg43",
+            "size": "gmds3",
+            "url": "https://cgi.chevrolet.com/mmgprod-us/dynres/prove/image.gen?i=2026%2F1MB48%2F1MB48__2LT%2FGXD_0ST_1MP_1NF_1SZ_2LT_2NF_2ST_37K_3ST_4NK_4ST_5A7_5FC_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A7E_ACH_AGJ_AKO_AL0_AL9_AQP_AR9_ARU_ARW_AS2_AVJ_AXP_AYD_BAG_BSL_C13_C1H_C68_CAV_CPL_CTB_D06_D31_D67_D75_DA5_DAG_DP6_DWV_EC3_EF7_EKV_EN0_EPH_FE1_FJP_FWD_HS1_IKP_IVE_J26_JBO_JCF_JSV_K12_K28_K3Z_KAG_KC8_KI3_KRV_KSG_KTI_LHD_LPA_MAH_MF1_N37_N53_NAM_NCH_NF6_P76_PCR_PCY_PSC_Q84_QLU_R7T_R9N_R9W_RSR_SAL_SBK_SLM_SP9_T8Z_TAB_TB4_TDM_TGC_TQ5_U05_U2K_U5G_UBI_UD7_UE1_UE4_UEN_UEU_UFB_UGD_UGN_UH5_UIT_UKI_UKK_UKM_UKT_UMN_UOW_UQF_UQK_URF_URW_UTJ_UUA_UV2_UV4_UVX_UVZ_V07_V8D_VAV_VJQ_VJR_VK3_VRD_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_WBL_WLD_WNO_X0B_XL8_Y19_YF5_YM8gmds3.jpg&v=deg43&std=true&country=US"
+          },
+          {
+            "angle": "deg02",
+            "size": "gmds3",
+            "url": "https://cgi.chevrolet.com/mmgprod-us/dynres/prove/image.gen?i=2026%2F1MB48%2F1MB48__2LT%2FGXD_0ST_1MP_1NF_1SZ_2LT_2NF_2ST_37K_3ST_4NK_4ST_5A7_5FC_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A7E_ACH_AGJ_AKO_AL0_AL9_AQP_AR9_ARU_ARW_AS2_AVJ_AXP_AYD_BAG_BSL_C13_C1H_C68_CAV_CPL_CTB_D06_D31_D67_D75_DA5_DAG_DP6_DWV_EC3_EF7_EKV_EN0_EPH_FE1_FJP_FWD_HS1_IKP_IVE_J26_JBO_JCF_JSV_K12_K28_K3Z_KAG_KC8_KI3_KRV_KSG_KTI_LHD_LPA_MAH_MF1_N37_N53_NAM_NCH_NF6_P76_PCR_PCY_PSC_Q84_QLU_R7T_R9N_R9W_RSR_SAL_SBK_SLM_SP9_T8Z_TAB_TB4_TDM_TGC_TQ5_U05_U2K_U5G_UBI_UD7_UE1_UE4_UEN_UEU_UFB_UGD_UGN_UH5_UIT_UKI_UKK_UKM_UKT_UMN_UOW_UQF_UQK_URF_URW_UTJ_UUA_UV2_UV4_UVX_UVZ_V07_V8D_VAV_VJQ_VJR_VK3_VRD_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_WBL_WLD_WNO_X0B_XL8_Y19_YF5_YM8gmds3.jpg&v=deg02&std=true&country=US"
+          },
+          {
+            "angle": "deg03",
+            "size": "gmds3",
+            "url": "https://cgi.chevrolet.com/mmgprod-us/dynres/prove/image.gen?i=2026%2F1MB48%2F1MB48__2LT%2FGXD_0ST_1MP_1NF_1SZ_2LT_2NF_2ST_37K_3ST_4NK_4ST_5A7_5FC_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A7E_ACH_AGJ_AKO_AL0_AL9_AQP_AR9_ARU_ARW_AS2_AVJ_AXP_AYD_BAG_BSL_C13_C1H_C68_CAV_CPL_CTB_D06_D31_D67_D75_DA5_DAG_DP6_DWV_EC3_EF7_EKV_EN0_EPH_FE1_FJP_FWD_HS1_IKP_IVE_J26_JBO_JCF_JSV_K12_K28_K3Z_KAG_KC8_KI3_KRV_KSG_KTI_LHD_LPA_MAH_MF1_N37_N53_NAM_NCH_NF6_P76_PCR_PCY_PSC_Q84_QLU_R7T_R9N_R9W_RSR_SAL_SBK_SLM_SP9_T8Z_TAB_TB4_TDM_TGC_TQ5_U05_U2K_U5G_UBI_UD7_UE1_UE4_UEN_UEU_UFB_UGD_UGN_UH5_UIT_UKI_UKK_UKM_UKT_UMN_UOW_UQF_UQK_URF_URW_UTJ_UUA_UV2_UV4_UVX_UVZ_V07_V8D_VAV_VJQ_VJR_VK3_VRD_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_WBL_WLD_WNO_X0B_XL8_Y19_YF5_YM8gmds3.jpg&v=deg03&std=true&country=US"
+          },
+          {
+            "angle": "deg04",
+            "size": "gmds3",
+            "url": "https://cgi.chevrolet.com/mmgprod-us/dynres/prove/image.gen?i=2026%2F1MB48%2F1MB48__2LT%2FGXD_0ST_1MP_1NF_1SZ_2LT_2NF_2ST_37K_3ST_4NK_4ST_5A7_5FC_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A7E_ACH_AGJ_AKO_AL0_AL9_AQP_AR9_ARU_ARW_AS2_AVJ_AXP_AYD_BAG_BSL_C13_C1H_C68_CAV_CPL_CTB_D06_D31_D67_D75_DA5_DAG_DP6_DWV_EC3_EF7_EKV_EN0_EPH_FE1_FJP_FWD_HS1_IKP_IVE_J26_JBO_JCF_JSV_K12_K28_K3Z_KAG_KC8_KI3_KRV_KSG_KTI_LHD_LPA_MAH_MF1_N37_N53_NAM_NCH_NF6_P76_PCR_PCY_PSC_Q84_QLU_R7T_R9N_R9W_RSR_SAL_SBK_SLM_SP9_T8Z_TAB_TB4_TDM_TGC_TQ5_U05_U2K_U5G_UBI_UD7_UE1_UE4_UEN_UEU_UFB_UGD_UGN_UH5_UIT_UKI_UKK_UKM_UKT_UMN_UOW_UQF_UQK_URF_URW_UTJ_UUA_UV2_UV4_UVX_UVZ_V07_V8D_VAV_VJQ_VJR_VK3_VRD_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_WBL_WLD_WNO_X0B_XL8_Y19_YF5_YM8gmds3.jpg&v=deg04&std=true&country=US"
+          },
+          {
+            "angle": "deg05",
+            "size": "gmds3",
+            "url": "https://cgi.chevrolet.com/mmgprod-us/dynres/prove/image.gen?i=2026%2F1MB48%2F1MB48__2LT%2FGXD_0ST_1MP_1NF_1SZ_2LT_2NF_2ST_37K_3ST_4NK_4ST_5A7_5FC_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A7E_ACH_AGJ_AKO_AL0_AL9_AQP_AR9_ARU_ARW_AS2_AVJ_AXP_AYD_BAG_BSL_C13_C1H_C68_CAV_CPL_CTB_D06_D31_D67_D75_DA5_DAG_DP6_DWV_EC3_EF7_EKV_EN0_EPH_FE1_FJP_FWD_HS1_IKP_IVE_J26_JBO_JCF_JSV_K12_K28_K3Z_KAG_KC8_KI3_KRV_KSG_KTI_LHD_LPA_MAH_MF1_N37_N53_NAM_NCH_NF6_P76_PCR_PCY_PSC_Q84_QLU_R7T_R9N_R9W_RSR_SAL_SBK_SLM_SP9_T8Z_TAB_TB4_TDM_TGC_TQ5_U05_U2K_U5G_UBI_UD7_UE1_UE4_UEN_UEU_UFB_UGD_UGN_UH5_UIT_UKI_UKK_UKM_UKT_UMN_UOW_UQF_UQK_URF_URW_UTJ_UUA_UV2_UV4_UVX_UVZ_V07_V8D_VAV_VJQ_VJR_VK3_VRD_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_WBL_WLD_WNO_X0B_XL8_Y19_YF5_YM8gmds3.jpg&v=deg05&std=true&country=US"
+          },
+          {
+            "angle": "deg01",
+            "size": "gmds4",
+            "url": "https://cgi.chevrolet.com/mmgprod-us/dynres/prove/image.gen?i=2026%2F1MB48%2F1MB48__2LT%2FGXD_0ST_1MP_1NF_1SZ_2LT_2NF_2ST_37K_3ST_4NK_4ST_5A7_5FC_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A7E_ACH_AGJ_AKO_AL0_AL9_AQP_AR9_ARU_ARW_AS2_AVJ_AXP_AYD_BAG_BSL_C13_C1H_C68_CAV_CPL_CTB_D06_D31_D67_D75_DA5_DAG_DP6_DWV_EC3_EF7_EKV_EN0_EPH_FE1_FJP_FWD_HS1_IKP_IVE_J26_JBO_JCF_JSV_K12_K28_K3Z_KAG_KC8_KI3_KRV_KSG_KTI_LHD_LPA_MAH_MF1_N37_N53_NAM_NCH_NF6_P76_PCR_PCY_PSC_Q84_QLU_R7T_R9N_R9W_RSR_SAL_SBK_SLM_SP9_T8Z_TAB_TB4_TDM_TGC_TQ5_U05_U2K_U5G_UBI_UD7_UE1_UE4_UEN_UEU_UFB_UGD_UGN_UH5_UIT_UKI_UKK_UKM_UKT_UMN_UOW_UQF_UQK_URF_URW_UTJ_UUA_UV2_UV4_UVX_UVZ_V07_V8D_VAV_VJQ_VJR_VK3_VRD_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_WBL_WLD_WNO_X0B_XL8_Y19_YF5_YM8gmds4.jpg&v=deg01&std=true&country=US"
+          },
+          {
+            "angle": "deg42",
+            "size": "gmds4",
+            "url": "https://cgi.chevrolet.com/mmgprod-us/dynres/prove/image.gen?i=2026%2F1MB48%2F1MB48__2LT%2FGXD_0ST_1MP_1NF_1SZ_2LT_2NF_2ST_37K_3ST_4NK_4ST_5A7_5FC_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A7E_ACH_AGJ_AKO_AL0_AL9_AQP_AR9_ARU_ARW_AS2_AVJ_AXP_AYD_BAG_BSL_C13_C1H_C68_CAV_CPL_CTB_D06_D31_D67_D75_DA5_DAG_DP6_DWV_EC3_EF7_EKV_EN0_EPH_FE1_FJP_FWD_HS1_IKP_IVE_J26_JBO_JCF_JSV_K12_K28_K3Z_KAG_KC8_KI3_KRV_KSG_KTI_LHD_LPA_MAH_MF1_N37_N53_NAM_NCH_NF6_P76_PCR_PCY_PSC_Q84_QLU_R7T_R9N_R9W_RSR_SAL_SBK_SLM_SP9_T8Z_TAB_TB4_TDM_TGC_TQ5_U05_U2K_U5G_UBI_UD7_UE1_UE4_UEN_UEU_UFB_UGD_UGN_UH5_UIT_UKI_UKK_UKM_UKT_UMN_UOW_UQF_UQK_URF_URW_UTJ_UUA_UV2_UV4_UVX_UVZ_V07_V8D_VAV_VJQ_VJR_VK3_VRD_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_WBL_WLD_WNO_X0B_XL8_Y19_YF5_YM8gmds4.jpg&v=deg42&std=true&country=US"
+          },
+          {
+            "angle": "deg43",
+            "size": "gmds4",
+            "url": "https://cgi.chevrolet.com/mmgprod-us/dynres/prove/image.gen?i=2026%2F1MB48%2F1MB48__2LT%2FGXD_0ST_1MP_1NF_1SZ_2LT_2NF_2ST_37K_3ST_4NK_4ST_5A7_5FC_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A7E_ACH_AGJ_AKO_AL0_AL9_AQP_AR9_ARU_ARW_AS2_AVJ_AXP_AYD_BAG_BSL_C13_C1H_C68_CAV_CPL_CTB_D06_D31_D67_D75_DA5_DAG_DP6_DWV_EC3_EF7_EKV_EN0_EPH_FE1_FJP_FWD_HS1_IKP_IVE_J26_JBO_JCF_JSV_K12_K28_K3Z_KAG_KC8_KI3_KRV_KSG_KTI_LHD_LPA_MAH_MF1_N37_N53_NAM_NCH_NF6_P76_PCR_PCY_PSC_Q84_QLU_R7T_R9N_R9W_RSR_SAL_SBK_SLM_SP9_T8Z_TAB_TB4_TDM_TGC_TQ5_U05_U2K_U5G_UBI_UD7_UE1_UE4_UEN_UEU_UFB_UGD_UGN_UH5_UIT_UKI_UKK_UKM_UKT_UMN_UOW_UQF_UQK_URF_URW_UTJ_UUA_UV2_UV4_UVX_UVZ_V07_V8D_VAV_VJQ_VJR_VK3_VRD_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_WBL_WLD_WNO_X0B_XL8_Y19_YF5_YM8gmds4.jpg&v=deg43&std=true&country=US"
+          },
+          {
+            "angle": "deg02",
+            "size": "gmds4",
+            "url": "https://cgi.chevrolet.com/mmgprod-us/dynres/prove/image.gen?i=2026%2F1MB48%2F1MB48__2LT%2FGXD_0ST_1MP_1NF_1SZ_2LT_2NF_2ST_37K_3ST_4NK_4ST_5A7_5FC_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A7E_ACH_AGJ_AKO_AL0_AL9_AQP_AR9_ARU_ARW_AS2_AVJ_AXP_AYD_BAG_BSL_C13_C1H_C68_CAV_CPL_CTB_D06_D31_D67_D75_DA5_DAG_DP6_DWV_EC3_EF7_EKV_EN0_EPH_FE1_FJP_FWD_HS1_IKP_IVE_J26_JBO_JCF_JSV_K12_K28_K3Z_KAG_KC8_KI3_KRV_KSG_KTI_LHD_LPA_MAH_MF1_N37_N53_NAM_NCH_NF6_P76_PCR_PCY_PSC_Q84_QLU_R7T_R9N_R9W_RSR_SAL_SBK_SLM_SP9_T8Z_TAB_TB4_TDM_TGC_TQ5_U05_U2K_U5G_UBI_UD7_UE1_UE4_UEN_UEU_UFB_UGD_UGN_UH5_UIT_UKI_UKK_UKM_UKT_UMN_UOW_UQF_UQK_URF_URW_UTJ_UUA_UV2_UV4_UVX_UVZ_V07_V8D_VAV_VJQ_VJR_VK3_VRD_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_WBL_WLD_WNO_X0B_XL8_Y19_YF5_YM8gmds4.jpg&v=deg02&std=true&country=US"
+          },
+          {
+            "angle": "deg03",
+            "size": "gmds4",
+            "url": "https://cgi.chevrolet.com/mmgprod-us/dynres/prove/image.gen?i=2026%2F1MB48%2F1MB48__2LT%2FGXD_0ST_1MP_1NF_1SZ_2LT_2NF_2ST_37K_3ST_4NK_4ST_5A7_5FC_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A7E_ACH_AGJ_AKO_AL0_AL9_AQP_AR9_ARU_ARW_AS2_AVJ_AXP_AYD_BAG_BSL_C13_C1H_C68_CAV_CPL_CTB_D06_D31_D67_D75_DA5_DAG_DP6_DWV_EC3_EF7_EKV_EN0_EPH_FE1_FJP_FWD_HS1_IKP_IVE_J26_JBO_JCF_JSV_K12_K28_K3Z_KAG_KC8_KI3_KRV_KSG_KTI_LHD_LPA_MAH_MF1_N37_N53_NAM_NCH_NF6_P76_PCR_PCY_PSC_Q84_QLU_R7T_R9N_R9W_RSR_SAL_SBK_SLM_SP9_T8Z_TAB_TB4_TDM_TGC_TQ5_U05_U2K_U5G_UBI_UD7_UE1_UE4_UEN_UEU_UFB_UGD_UGN_UH5_UIT_UKI_UKK_UKM_UKT_UMN_UOW_UQF_UQK_URF_URW_UTJ_UUA_UV2_UV4_UVX_UVZ_V07_V8D_VAV_VJQ_VJR_VK3_VRD_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_WBL_WLD_WNO_X0B_XL8_Y19_YF5_YM8gmds4.jpg&v=deg03&std=true&country=US"
+          },
+          {
+            "angle": "deg04",
+            "size": "gmds4",
+            "url": "https://cgi.chevrolet.com/mmgprod-us/dynres/prove/image.gen?i=2026%2F1MB48%2F1MB48__2LT%2FGXD_0ST_1MP_1NF_1SZ_2LT_2NF_2ST_37K_3ST_4NK_4ST_5A7_5FC_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A7E_ACH_AGJ_AKO_AL0_AL9_AQP_AR9_ARU_ARW_AS2_AVJ_AXP_AYD_BAG_BSL_C13_C1H_C68_CAV_CPL_CTB_D06_D31_D67_D75_DA5_DAG_DP6_DWV_EC3_EF7_EKV_EN0_EPH_FE1_FJP_FWD_HS1_IKP_IVE_J26_JBO_JCF_JSV_K12_K28_K3Z_KAG_KC8_KI3_KRV_KSG_KTI_LHD_LPA_MAH_MF1_N37_N53_NAM_NCH_NF6_P76_PCR_PCY_PSC_Q84_QLU_R7T_R9N_R9W_RSR_SAL_SBK_SLM_SP9_T8Z_TAB_TB4_TDM_TGC_TQ5_U05_U2K_U5G_UBI_UD7_UE1_UE4_UEN_UEU_UFB_UGD_UGN_UH5_UIT_UKI_UKK_UKM_UKT_UMN_UOW_UQF_UQK_URF_URW_UTJ_UUA_UV2_UV4_UVX_UVZ_V07_V8D_VAV_VJQ_VJR_VK3_VRD_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_WBL_WLD_WNO_X0B_XL8_Y19_YF5_YM8gmds4.jpg&v=deg04&std=true&country=US"
+          },
+          {
+            "angle": "deg05",
+            "size": "gmds4",
+            "url": "https://cgi.chevrolet.com/mmgprod-us/dynres/prove/image.gen?i=2026%2F1MB48%2F1MB48__2LT%2FGXD_0ST_1MP_1NF_1SZ_2LT_2NF_2ST_37K_3ST_4NK_4ST_5A7_5FC_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A7E_ACH_AGJ_AKO_AL0_AL9_AQP_AR9_ARU_ARW_AS2_AVJ_AXP_AYD_BAG_BSL_C13_C1H_C68_CAV_CPL_CTB_D06_D31_D67_D75_DA5_DAG_DP6_DWV_EC3_EF7_EKV_EN0_EPH_FE1_FJP_FWD_HS1_IKP_IVE_J26_JBO_JCF_JSV_K12_K28_K3Z_KAG_KC8_KI3_KRV_KSG_KTI_LHD_LPA_MAH_MF1_N37_N53_NAM_NCH_NF6_P76_PCR_PCY_PSC_Q84_QLU_R7T_R9N_R9W_RSR_SAL_SBK_SLM_SP9_T8Z_TAB_TB4_TDM_TGC_TQ5_U05_U2K_U5G_UBI_UD7_UE1_UE4_UEN_UEU_UFB_UGD_UGN_UH5_UIT_UKI_UKK_UKM_UKT_UMN_UOW_UQF_UQK_URF_URW_UTJ_UUA_UV2_UV4_UVX_UVZ_V07_V8D_VAV_VJQ_VJR_VK3_VRD_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_WBL_WLD_WNO_X0B_XL8_Y19_YF5_YM8gmds4.jpg&v=deg05&std=true&country=US"
+          },
+          {
+            "angle": "deg01",
+            "size": "gmds1",
+            "url": "https://cgi.chevrolet.com/mmgprod-us/dynres/prove/image.gen?i=2026%2F1MB48%2F1MB48__2LT%2FGXD_0ST_1MP_1NF_1SZ_2LT_2NF_2ST_37K_3ST_4NK_4ST_5A7_5FC_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A7E_ACH_AGJ_AKO_AL0_AL9_AQP_AR9_ARU_ARW_AS2_AVJ_AXP_AYD_BAG_BSL_C13_C1H_C68_CAV_CPL_CTB_D06_D31_D67_D75_DA5_DAG_DP6_DWV_EC3_EF7_EKV_EN0_EPH_FE1_FJP_FWD_HS1_IKP_IVE_J26_JBO_JCF_JSV_K12_K28_K3Z_KAG_KC8_KI3_KRV_KSG_KTI_LHD_LPA_MAH_MF1_N37_N53_NAM_NCH_NF6_P76_PCR_PCY_PSC_Q84_QLU_R7T_R9N_R9W_RSR_SAL_SBK_SLM_SP9_T8Z_TAB_TB4_TDM_TGC_TQ5_U05_U2K_U5G_UBI_UD7_UE1_UE4_UEN_UEU_UFB_UGD_UGN_UH5_UIT_UKI_UKK_UKM_UKT_UMN_UOW_UQF_UQK_URF_URW_UTJ_UUA_UV2_UV4_UVX_UVZ_V07_V8D_VAV_VJQ_VJR_VK3_VRD_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_WBL_WLD_WNO_X0B_XL8_Y19_YF5_YM8gmds1.jpg&v=deg01&std=true&country=US"
+          },
+          {
+            "angle": "deg42",
+            "size": "gmds1",
+            "url": "https://cgi.chevrolet.com/mmgprod-us/dynres/prove/image.gen?i=2026%2F1MB48%2F1MB48__2LT%2FGXD_0ST_1MP_1NF_1SZ_2LT_2NF_2ST_37K_3ST_4NK_4ST_5A7_5FC_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A7E_ACH_AGJ_AKO_AL0_AL9_AQP_AR9_ARU_ARW_AS2_AVJ_AXP_AYD_BAG_BSL_C13_C1H_C68_CAV_CPL_CTB_D06_D31_D67_D75_DA5_DAG_DP6_DWV_EC3_EF7_EKV_EN0_EPH_FE1_FJP_FWD_HS1_IKP_IVE_J26_JBO_JCF_JSV_K12_K28_K3Z_KAG_KC8_KI3_KRV_KSG_KTI_LHD_LPA_MAH_MF1_N37_N53_NAM_NCH_NF6_P76_PCR_PCY_PSC_Q84_QLU_R7T_R9N_R9W_RSR_SAL_SBK_SLM_SP9_T8Z_TAB_TB4_TDM_TGC_TQ5_U05_U2K_U5G_UBI_UD7_UE1_UE4_UEN_UEU_UFB_UGD_UGN_UH5_UIT_UKI_UKK_UKM_UKT_UMN_UOW_UQF_UQK_URF_URW_UTJ_UUA_UV2_UV4_UVX_UVZ_V07_V8D_VAV_VJQ_VJR_VK3_VRD_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_WBL_WLD_WNO_X0B_XL8_Y19_YF5_YM8gmds1.jpg&v=deg42&std=true&country=US"
+          },
+          {
+            "angle": "deg43",
+            "size": "gmds1",
+            "url": "https://cgi.chevrolet.com/mmgprod-us/dynres/prove/image.gen?i=2026%2F1MB48%2F1MB48__2LT%2FGXD_0ST_1MP_1NF_1SZ_2LT_2NF_2ST_37K_3ST_4NK_4ST_5A7_5FC_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A7E_ACH_AGJ_AKO_AL0_AL9_AQP_AR9_ARU_ARW_AS2_AVJ_AXP_AYD_BAG_BSL_C13_C1H_C68_CAV_CPL_CTB_D06_D31_D67_D75_DA5_DAG_DP6_DWV_EC3_EF7_EKV_EN0_EPH_FE1_FJP_FWD_HS1_IKP_IVE_J26_JBO_JCF_JSV_K12_K28_K3Z_KAG_KC8_KI3_KRV_KSG_KTI_LHD_LPA_MAH_MF1_N37_N53_NAM_NCH_NF6_P76_PCR_PCY_PSC_Q84_QLU_R7T_R9N_R9W_RSR_SAL_SBK_SLM_SP9_T8Z_TAB_TB4_TDM_TGC_TQ5_U05_U2K_U5G_UBI_UD7_UE1_UE4_UEN_UEU_UFB_UGD_UGN_UH5_UIT_UKI_UKK_UKM_UKT_UMN_UOW_UQF_UQK_URF_URW_UTJ_UUA_UV2_UV4_UVX_UVZ_V07_V8D_VAV_VJQ_VJR_VK3_VRD_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_WBL_WLD_WNO_X0B_XL8_Y19_YF5_YM8gmds1.jpg&v=deg43&std=true&country=US"
+          },
+          {
+            "angle": "deg02",
+            "size": "gmds1",
+            "url": "https://cgi.chevrolet.com/mmgprod-us/dynres/prove/image.gen?i=2026%2F1MB48%2F1MB48__2LT%2FGXD_0ST_1MP_1NF_1SZ_2LT_2NF_2ST_37K_3ST_4NK_4ST_5A7_5FC_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A7E_ACH_AGJ_AKO_AL0_AL9_AQP_AR9_ARU_ARW_AS2_AVJ_AXP_AYD_BAG_BSL_C13_C1H_C68_CAV_CPL_CTB_D06_D31_D67_D75_DA5_DAG_DP6_DWV_EC3_EF7_EKV_EN0_EPH_FE1_FJP_FWD_HS1_IKP_IVE_J26_JBO_JCF_JSV_K12_K28_K3Z_KAG_KC8_KI3_KRV_KSG_KTI_LHD_LPA_MAH_MF1_N37_N53_NAM_NCH_NF6_P76_PCR_PCY_PSC_Q84_QLU_R7T_R9N_R9W_RSR_SAL_SBK_SLM_SP9_T8Z_TAB_TB4_TDM_TGC_TQ5_U05_U2K_U5G_UBI_UD7_UE1_UE4_UEN_UEU_UFB_UGD_UGN_UH5_UIT_UKI_UKK_UKM_UKT_UMN_UOW_UQF_UQK_URF_URW_UTJ_UUA_UV2_UV4_UVX_UVZ_V07_V8D_VAV_VJQ_VJR_VK3_VRD_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_WBL_WLD_WNO_X0B_XL8_Y19_YF5_YM8gmds1.jpg&v=deg02&std=true&country=US"
+          },
+          {
+            "angle": "deg03",
+            "size": "gmds1",
+            "url": "https://cgi.chevrolet.com/mmgprod-us/dynres/prove/image.gen?i=2026%2F1MB48%2F1MB48__2LT%2FGXD_0ST_1MP_1NF_1SZ_2LT_2NF_2ST_37K_3ST_4NK_4ST_5A7_5FC_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A7E_ACH_AGJ_AKO_AL0_AL9_AQP_AR9_ARU_ARW_AS2_AVJ_AXP_AYD_BAG_BSL_C13_C1H_C68_CAV_CPL_CTB_D06_D31_D67_D75_DA5_DAG_DP6_DWV_EC3_EF7_EKV_EN0_EPH_FE1_FJP_FWD_HS1_IKP_IVE_J26_JBO_JCF_JSV_K12_K28_K3Z_KAG_KC8_KI3_KRV_KSG_KTI_LHD_LPA_MAH_MF1_N37_N53_NAM_NCH_NF6_P76_PCR_PCY_PSC_Q84_QLU_R7T_R9N_R9W_RSR_SAL_SBK_SLM_SP9_T8Z_TAB_TB4_TDM_TGC_TQ5_U05_U2K_U5G_UBI_UD7_UE1_UE4_UEN_UEU_UFB_UGD_UGN_UH5_UIT_UKI_UKK_UKM_UKT_UMN_UOW_UQF_UQK_URF_URW_UTJ_UUA_UV2_UV4_UVX_UVZ_V07_V8D_VAV_VJQ_VJR_VK3_VRD_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_WBL_WLD_WNO_X0B_XL8_Y19_YF5_YM8gmds1.jpg&v=deg03&std=true&country=US"
+          },
+          {
+            "angle": "deg04",
+            "size": "gmds1",
+            "url": "https://cgi.chevrolet.com/mmgprod-us/dynres/prove/image.gen?i=2026%2F1MB48%2F1MB48__2LT%2FGXD_0ST_1MP_1NF_1SZ_2LT_2NF_2ST_37K_3ST_4NK_4ST_5A7_5FC_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A7E_ACH_AGJ_AKO_AL0_AL9_AQP_AR9_ARU_ARW_AS2_AVJ_AXP_AYD_BAG_BSL_C13_C1H_C68_CAV_CPL_CTB_D06_D31_D67_D75_DA5_DAG_DP6_DWV_EC3_EF7_EKV_EN0_EPH_FE1_FJP_FWD_HS1_IKP_IVE_J26_JBO_JCF_JSV_K12_K28_K3Z_KAG_KC8_KI3_KRV_KSG_KTI_LHD_LPA_MAH_MF1_N37_N53_NAM_NCH_NF6_P76_PCR_PCY_PSC_Q84_QLU_R7T_R9N_R9W_RSR_SAL_SBK_SLM_SP9_T8Z_TAB_TB4_TDM_TGC_TQ5_U05_U2K_U5G_UBI_UD7_UE1_UE4_UEN_UEU_UFB_UGD_UGN_UH5_UIT_UKI_UKK_UKM_UKT_UMN_UOW_UQF_UQK_URF_URW_UTJ_UUA_UV2_UV4_UVX_UVZ_V07_V8D_VAV_VJQ_VJR_VK3_VRD_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_WBL_WLD_WNO_X0B_XL8_Y19_YF5_YM8gmds1.jpg&v=deg04&std=true&country=US"
+          },
+          {
+            "angle": "deg05",
+            "size": "gmds1",
+            "url": "https://cgi.chevrolet.com/mmgprod-us/dynres/prove/image.gen?i=2026%2F1MB48%2F1MB48__2LT%2FGXD_0ST_1MP_1NF_1SZ_2LT_2NF_2ST_37K_3ST_4NK_4ST_5A7_5FC_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A7E_ACH_AGJ_AKO_AL0_AL9_AQP_AR9_ARU_ARW_AS2_AVJ_AXP_AYD_BAG_BSL_C13_C1H_C68_CAV_CPL_CTB_D06_D31_D67_D75_DA5_DAG_DP6_DWV_EC3_EF7_EKV_EN0_EPH_FE1_FJP_FWD_HS1_IKP_IVE_J26_JBO_JCF_JSV_K12_K28_K3Z_KAG_KC8_KI3_KRV_KSG_KTI_LHD_LPA_MAH_MF1_N37_N53_NAM_NCH_NF6_P76_PCR_PCY_PSC_Q84_QLU_R7T_R9N_R9W_RSR_SAL_SBK_SLM_SP9_T8Z_TAB_TB4_TDM_TGC_TQ5_U05_U2K_U5G_UBI_UD7_UE1_UE4_UEN_UEU_UFB_UGD_UGN_UH5_UIT_UKI_UKK_UKM_UKT_UMN_UOW_UQF_UQK_URF_URW_UTJ_UUA_UV2_UV4_UVX_UVZ_V07_V8D_VAV_VJQ_VJR_VK3_VRD_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_WBL_WLD_WNO_X0B_XL8_Y19_YF5_YM8gmds1.jpg&v=deg05&std=true&country=US"
+          },
+          {
+            "angle": "deg01",
+            "size": "gmds2",
+            "url": "https://cgi.chevrolet.com/mmgprod-us/dynres/prove/image.gen?i=2026%2F1MB48%2F1MB48__2LT%2FGXD_0ST_1MP_1NF_1SZ_2LT_2NF_2ST_37K_3ST_4NK_4ST_5A7_5FC_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A7E_ACH_AGJ_AKO_AL0_AL9_AQP_AR9_ARU_ARW_AS2_AVJ_AXP_AYD_BAG_BSL_C13_C1H_C68_CAV_CPL_CTB_D06_D31_D67_D75_DA5_DAG_DP6_DWV_EC3_EF7_EKV_EN0_EPH_FE1_FJP_FWD_HS1_IKP_IVE_J26_JBO_JCF_JSV_K12_K28_K3Z_KAG_KC8_KI3_KRV_KSG_KTI_LHD_LPA_MAH_MF1_N37_N53_NAM_NCH_NF6_P76_PCR_PCY_PSC_Q84_QLU_R7T_R9N_R9W_RSR_SAL_SBK_SLM_SP9_T8Z_TAB_TB4_TDM_TGC_TQ5_U05_U2K_U5G_UBI_UD7_UE1_UE4_UEN_UEU_UFB_UGD_UGN_UH5_UIT_UKI_UKK_UKM_UKT_UMN_UOW_UQF_UQK_URF_URW_UTJ_UUA_UV2_UV4_UVX_UVZ_V07_V8D_VAV_VJQ_VJR_VK3_VRD_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_WBL_WLD_WNO_X0B_XL8_Y19_YF5_YM8gmds2.jpg&v=deg01&std=true&country=US"
+          },
+          {
+            "angle": "deg42",
+            "size": "gmds2",
+            "url": "https://cgi.chevrolet.com/mmgprod-us/dynres/prove/image.gen?i=2026%2F1MB48%2F1MB48__2LT%2FGXD_0ST_1MP_1NF_1SZ_2LT_2NF_2ST_37K_3ST_4NK_4ST_5A7_5FC_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A7E_ACH_AGJ_AKO_AL0_AL9_AQP_AR9_ARU_ARW_AS2_AVJ_AXP_AYD_BAG_BSL_C13_C1H_C68_CAV_CPL_CTB_D06_D31_D67_D75_DA5_DAG_DP6_DWV_EC3_EF7_EKV_EN0_EPH_FE1_FJP_FWD_HS1_IKP_IVE_J26_JBO_JCF_JSV_K12_K28_K3Z_KAG_KC8_KI3_KRV_KSG_KTI_LHD_LPA_MAH_MF1_N37_N53_NAM_NCH_NF6_P76_PCR_PCY_PSC_Q84_QLU_R7T_R9N_R9W_RSR_SAL_SBK_SLM_SP9_T8Z_TAB_TB4_TDM_TGC_TQ5_U05_U2K_U5G_UBI_UD7_UE1_UE4_UEN_UEU_UFB_UGD_UGN_UH5_UIT_UKI_UKK_UKM_UKT_UMN_UOW_UQF_UQK_URF_URW_UTJ_UUA_UV2_UV4_UVX_UVZ_V07_V8D_VAV_VJQ_VJR_VK3_VRD_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_WBL_WLD_WNO_X0B_XL8_Y19_YF5_YM8gmds2.jpg&v=deg42&std=true&country=US"
+          },
+          {
+            "angle": "deg43",
+            "size": "gmds2",
+            "url": "https://cgi.chevrolet.com/mmgprod-us/dynres/prove/image.gen?i=2026%2F1MB48%2F1MB48__2LT%2FGXD_0ST_1MP_1NF_1SZ_2LT_2NF_2ST_37K_3ST_4NK_4ST_5A7_5FC_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A7E_ACH_AGJ_AKO_AL0_AL9_AQP_AR9_ARU_ARW_AS2_AVJ_AXP_AYD_BAG_BSL_C13_C1H_C68_CAV_CPL_CTB_D06_D31_D67_D75_DA5_DAG_DP6_DWV_EC3_EF7_EKV_EN0_EPH_FE1_FJP_FWD_HS1_IKP_IVE_J26_JBO_JCF_JSV_K12_K28_K3Z_KAG_KC8_KI3_KRV_KSG_KTI_LHD_LPA_MAH_MF1_N37_N53_NAM_NCH_NF6_P76_PCR_PCY_PSC_Q84_QLU_R7T_R9N_R9W_RSR_SAL_SBK_SLM_SP9_T8Z_TAB_TB4_TDM_TGC_TQ5_U05_U2K_U5G_UBI_UD7_UE1_UE4_UEN_UEU_UFB_UGD_UGN_UH5_UIT_UKI_UKK_UKM_UKT_UMN_UOW_UQF_UQK_URF_URW_UTJ_UUA_UV2_UV4_UVX_UVZ_V07_V8D_VAV_VJQ_VJR_VK3_VRD_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_WBL_WLD_WNO_X0B_XL8_Y19_YF5_YM8gmds2.jpg&v=deg43&std=true&country=US"
+          },
+          {
+            "angle": "deg02",
+            "size": "gmds2",
+            "url": "https://cgi.chevrolet.com/mmgprod-us/dynres/prove/image.gen?i=2026%2F1MB48%2F1MB48__2LT%2FGXD_0ST_1MP_1NF_1SZ_2LT_2NF_2ST_37K_3ST_4NK_4ST_5A7_5FC_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A7E_ACH_AGJ_AKO_AL0_AL9_AQP_AR9_ARU_ARW_AS2_AVJ_AXP_AYD_BAG_BSL_C13_C1H_C68_CAV_CPL_CTB_D06_D31_D67_D75_DA5_DAG_DP6_DWV_EC3_EF7_EKV_EN0_EPH_FE1_FJP_FWD_HS1_IKP_IVE_J26_JBO_JCF_JSV_K12_K28_K3Z_KAG_KC8_KI3_KRV_KSG_KTI_LHD_LPA_MAH_MF1_N37_N53_NAM_NCH_NF6_P76_PCR_PCY_PSC_Q84_QLU_R7T_R9N_R9W_RSR_SAL_SBK_SLM_SP9_T8Z_TAB_TB4_TDM_TGC_TQ5_U05_U2K_U5G_UBI_UD7_UE1_UE4_UEN_UEU_UFB_UGD_UGN_UH5_UIT_UKI_UKK_UKM_UKT_UMN_UOW_UQF_UQK_URF_URW_UTJ_UUA_UV2_UV4_UVX_UVZ_V07_V8D_VAV_VJQ_VJR_VK3_VRD_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_WBL_WLD_WNO_X0B_XL8_Y19_YF5_YM8gmds2.jpg&v=deg02&std=true&country=US"
+          },
+          {
+            "angle": "deg03",
+            "size": "gmds2",
+            "url": "https://cgi.chevrolet.com/mmgprod-us/dynres/prove/image.gen?i=2026%2F1MB48%2F1MB48__2LT%2FGXD_0ST_1MP_1NF_1SZ_2LT_2NF_2ST_37K_3ST_4NK_4ST_5A7_5FC_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A7E_ACH_AGJ_AKO_AL0_AL9_AQP_AR9_ARU_ARW_AS2_AVJ_AXP_AYD_BAG_BSL_C13_C1H_C68_CAV_CPL_CTB_D06_D31_D67_D75_DA5_DAG_DP6_DWV_EC3_EF7_EKV_EN0_EPH_FE1_FJP_FWD_HS1_IKP_IVE_J26_JBO_JCF_JSV_K12_K28_K3Z_KAG_KC8_KI3_KRV_KSG_KTI_LHD_LPA_MAH_MF1_N37_N53_NAM_NCH_NF6_P76_PCR_PCY_PSC_Q84_QLU_R7T_R9N_R9W_RSR_SAL_SBK_SLM_SP9_T8Z_TAB_TB4_TDM_TGC_TQ5_U05_U2K_U5G_UBI_UD7_UE1_UE4_UEN_UEU_UFB_UGD_UGN_UH5_UIT_UKI_UKK_UKM_UKT_UMN_UOW_UQF_UQK_URF_URW_UTJ_UUA_UV2_UV4_UVX_UVZ_V07_V8D_VAV_VJQ_VJR_VK3_VRD_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_WBL_WLD_WNO_X0B_XL8_Y19_YF5_YM8gmds2.jpg&v=deg03&std=true&country=US"
+          },
+          {
+            "angle": "deg04",
+            "size": "gmds2",
+            "url": "https://cgi.chevrolet.com/mmgprod-us/dynres/prove/image.gen?i=2026%2F1MB48%2F1MB48__2LT%2FGXD_0ST_1MP_1NF_1SZ_2LT_2NF_2ST_37K_3ST_4NK_4ST_5A7_5FC_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A7E_ACH_AGJ_AKO_AL0_AL9_AQP_AR9_ARU_ARW_AS2_AVJ_AXP_AYD_BAG_BSL_C13_C1H_C68_CAV_CPL_CTB_D06_D31_D67_D75_DA5_DAG_DP6_DWV_EC3_EF7_EKV_EN0_EPH_FE1_FJP_FWD_HS1_IKP_IVE_J26_JBO_JCF_JSV_K12_K28_K3Z_KAG_KC8_KI3_KRV_KSG_KTI_LHD_LPA_MAH_MF1_N37_N53_NAM_NCH_NF6_P76_PCR_PCY_PSC_Q84_QLU_R7T_R9N_R9W_RSR_SAL_SBK_SLM_SP9_T8Z_TAB_TB4_TDM_TGC_TQ5_U05_U2K_U5G_UBI_UD7_UE1_UE4_UEN_UEU_UFB_UGD_UGN_UH5_UIT_UKI_UKK_UKM_UKT_UMN_UOW_UQF_UQK_URF_URW_UTJ_UUA_UV2_UV4_UVX_UVZ_V07_V8D_VAV_VJQ_VJR_VK3_VRD_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_WBL_WLD_WNO_X0B_XL8_Y19_YF5_YM8gmds2.jpg&v=deg04&std=true&country=US"
+          },
+          {
+            "angle": "deg05",
+            "size": "gmds2",
+            "url": "https://cgi.chevrolet.com/mmgprod-us/dynres/prove/image.gen?i=2026%2F1MB48%2F1MB48__2LT%2FGXD_0ST_1MP_1NF_1SZ_2LT_2NF_2ST_37K_3ST_4NK_4ST_5A7_5FC_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A7E_ACH_AGJ_AKO_AL0_AL9_AQP_AR9_ARU_ARW_AS2_AVJ_AXP_AYD_BAG_BSL_C13_C1H_C68_CAV_CPL_CTB_D06_D31_D67_D75_DA5_DAG_DP6_DWV_EC3_EF7_EKV_EN0_EPH_FE1_FJP_FWD_HS1_IKP_IVE_J26_JBO_JCF_JSV_K12_K28_K3Z_KAG_KC8_KI3_KRV_KSG_KTI_LHD_LPA_MAH_MF1_N37_N53_NAM_NCH_NF6_P76_PCR_PCY_PSC_Q84_QLU_R7T_R9N_R9W_RSR_SAL_SBK_SLM_SP9_T8Z_TAB_TB4_TDM_TGC_TQ5_U05_U2K_U5G_UBI_UD7_UE1_UE4_UEN_UEU_UFB_UGD_UGN_UH5_UIT_UKI_UKK_UKM_UKT_UMN_UOW_UQF_UQK_URF_URW_UTJ_UUA_UV2_UV4_UVX_UVZ_V07_V8D_VAV_VJQ_VJR_VK3_VRD_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_WBL_WLD_WNO_X0B_XL8_Y19_YF5_YM8gmds2.jpg&v=deg05&std=true&country=US"
+          },
+          {
+            "angle": "deg01",
+            "size": "gmds5",
+            "url": "https://cgi.chevrolet.com/mmgprod-us/dynres/prove/image.gen?i=2026%2F1MB48%2F1MB48__2LT%2FGXD_0ST_1MP_1NF_1SZ_2LT_2NF_2ST_37K_3ST_4NK_4ST_5A7_5FC_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A7E_ACH_AGJ_AKO_AL0_AL9_AQP_AR9_ARU_ARW_AS2_AVJ_AXP_AYD_BAG_BSL_C13_C1H_C68_CAV_CPL_CTB_D06_D31_D67_D75_DA5_DAG_DP6_DWV_EC3_EF7_EKV_EN0_EPH_FE1_FJP_FWD_HS1_IKP_IVE_J26_JBO_JCF_JSV_K12_K28_K3Z_KAG_KC8_KI3_KRV_KSG_KTI_LHD_LPA_MAH_MF1_N37_N53_NAM_NCH_NF6_P76_PCR_PCY_PSC_Q84_QLU_R7T_R9N_R9W_RSR_SAL_SBK_SLM_SP9_T8Z_TAB_TB4_TDM_TGC_TQ5_U05_U2K_U5G_UBI_UD7_UE1_UE4_UEN_UEU_UFB_UGD_UGN_UH5_UIT_UKI_UKK_UKM_UKT_UMN_UOW_UQF_UQK_URF_URW_UTJ_UUA_UV2_UV4_UVX_UVZ_V07_V8D_VAV_VJQ_VJR_VK3_VRD_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_WBL_WLD_WNO_X0B_XL8_Y19_YF5_YM8gmds5.jpg&v=deg01&std=true&country=US"
+          },
+          {
+            "angle": "deg42",
+            "size": "gmds5",
+            "url": "https://cgi.chevrolet.com/mmgprod-us/dynres/prove/image.gen?i=2026%2F1MB48%2F1MB48__2LT%2FGXD_0ST_1MP_1NF_1SZ_2LT_2NF_2ST_37K_3ST_4NK_4ST_5A7_5FC_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A7E_ACH_AGJ_AKO_AL0_AL9_AQP_AR9_ARU_ARW_AS2_AVJ_AXP_AYD_BAG_BSL_C13_C1H_C68_CAV_CPL_CTB_D06_D31_D67_D75_DA5_DAG_DP6_DWV_EC3_EF7_EKV_EN0_EPH_FE1_FJP_FWD_HS1_IKP_IVE_J26_JBO_JCF_JSV_K12_K28_K3Z_KAG_KC8_KI3_KRV_KSG_KTI_LHD_LPA_MAH_MF1_N37_N53_NAM_NCH_NF6_P76_PCR_PCY_PSC_Q84_QLU_R7T_R9N_R9W_RSR_SAL_SBK_SLM_SP9_T8Z_TAB_TB4_TDM_TGC_TQ5_U05_U2K_U5G_UBI_UD7_UE1_UE4_UEN_UEU_UFB_UGD_UGN_UH5_UIT_UKI_UKK_UKM_UKT_UMN_UOW_UQF_UQK_URF_URW_UTJ_UUA_UV2_UV4_UVX_UVZ_V07_V8D_VAV_VJQ_VJR_VK3_VRD_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_WBL_WLD_WNO_X0B_XL8_Y19_YF5_YM8gmds5.jpg&v=deg42&std=true&country=US"
+          },
+          {
+            "angle": "deg43",
+            "size": "gmds5",
+            "url": "https://cgi.chevrolet.com/mmgprod-us/dynres/prove/image.gen?i=2026%2F1MB48%2F1MB48__2LT%2FGXD_0ST_1MP_1NF_1SZ_2LT_2NF_2ST_37K_3ST_4NK_4ST_5A7_5FC_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A7E_ACH_AGJ_AKO_AL0_AL9_AQP_AR9_ARU_ARW_AS2_AVJ_AXP_AYD_BAG_BSL_C13_C1H_C68_CAV_CPL_CTB_D06_D31_D67_D75_DA5_DAG_DP6_DWV_EC3_EF7_EKV_EN0_EPH_FE1_FJP_FWD_HS1_IKP_IVE_J26_JBO_JCF_JSV_K12_K28_K3Z_KAG_KC8_KI3_KRV_KSG_KTI_LHD_LPA_MAH_MF1_N37_N53_NAM_NCH_NF6_P76_PCR_PCY_PSC_Q84_QLU_R7T_R9N_R9W_RSR_SAL_SBK_SLM_SP9_T8Z_TAB_TB4_TDM_TGC_TQ5_U05_U2K_U5G_UBI_UD7_UE1_UE4_UEN_UEU_UFB_UGD_UGN_UH5_UIT_UKI_UKK_UKM_UKT_UMN_UOW_UQF_UQK_URF_URW_UTJ_UUA_UV2_UV4_UVX_UVZ_V07_V8D_VAV_VJQ_VJR_VK3_VRD_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_WBL_WLD_WNO_X0B_XL8_Y19_YF5_YM8gmds5.jpg&v=deg43&std=true&country=US"
+          },
+          {
+            "angle": "deg02",
+            "size": "gmds5",
+            "url": "https://cgi.chevrolet.com/mmgprod-us/dynres/prove/image.gen?i=2026%2F1MB48%2F1MB48__2LT%2FGXD_0ST_1MP_1NF_1SZ_2LT_2NF_2ST_37K_3ST_4NK_4ST_5A7_5FC_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A7E_ACH_AGJ_AKO_AL0_AL9_AQP_AR9_ARU_ARW_AS2_AVJ_AXP_AYD_BAG_BSL_C13_C1H_C68_CAV_CPL_CTB_D06_D31_D67_D75_DA5_DAG_DP6_DWV_EC3_EF7_EKV_EN0_EPH_FE1_FJP_FWD_HS1_IKP_IVE_J26_JBO_JCF_JSV_K12_K28_K3Z_KAG_KC8_KI3_KRV_KSG_KTI_LHD_LPA_MAH_MF1_N37_N53_NAM_NCH_NF6_P76_PCR_PCY_PSC_Q84_QLU_R7T_R9N_R9W_RSR_SAL_SBK_SLM_SP9_T8Z_TAB_TB4_TDM_TGC_TQ5_U05_U2K_U5G_UBI_UD7_UE1_UE4_UEN_UEU_UFB_UGD_UGN_UH5_UIT_UKI_UKK_UKM_UKT_UMN_UOW_UQF_UQK_URF_URW_UTJ_UUA_UV2_UV4_UVX_UVZ_V07_V8D_VAV_VJQ_VJR_VK3_VRD_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_WBL_WLD_WNO_X0B_XL8_Y19_YF5_YM8gmds5.jpg&v=deg02&std=true&country=US"
+          },
+          {
+            "angle": "deg03",
+            "size": "gmds5",
+            "url": "https://cgi.chevrolet.com/mmgprod-us/dynres/prove/image.gen?i=2026%2F1MB48%2F1MB48__2LT%2FGXD_0ST_1MP_1NF_1SZ_2LT_2NF_2ST_37K_3ST_4NK_4ST_5A7_5FC_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A7E_ACH_AGJ_AKO_AL0_AL9_AQP_AR9_ARU_ARW_AS2_AVJ_AXP_AYD_BAG_BSL_C13_C1H_C68_CAV_CPL_CTB_D06_D31_D67_D75_DA5_DAG_DP6_DWV_EC3_EF7_EKV_EN0_EPH_FE1_FJP_FWD_HS1_IKP_IVE_J26_JBO_JCF_JSV_K12_K28_K3Z_KAG_KC8_KI3_KRV_KSG_KTI_LHD_LPA_MAH_MF1_N37_N53_NAM_NCH_NF6_P76_PCR_PCY_PSC_Q84_QLU_R7T_R9N_R9W_RSR_SAL_SBK_SLM_SP9_T8Z_TAB_TB4_TDM_TGC_TQ5_U05_U2K_U5G_UBI_UD7_UE1_UE4_UEN_UEU_UFB_UGD_UGN_UH5_UIT_UKI_UKK_UKM_UKT_UMN_UOW_UQF_UQK_URF_URW_UTJ_UUA_UV2_UV4_UVX_UVZ_V07_V8D_VAV_VJQ_VJR_VK3_VRD_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_WBL_WLD_WNO_X0B_XL8_Y19_YF5_YM8gmds5.jpg&v=deg03&std=true&country=US"
+          },
+          {
+            "angle": "deg04",
+            "size": "gmds5",
+            "url": "https://cgi.chevrolet.com/mmgprod-us/dynres/prove/image.gen?i=2026%2F1MB48%2F1MB48__2LT%2FGXD_0ST_1MP_1NF_1SZ_2LT_2NF_2ST_37K_3ST_4NK_4ST_5A7_5FC_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A7E_ACH_AGJ_AKO_AL0_AL9_AQP_AR9_ARU_ARW_AS2_AVJ_AXP_AYD_BAG_BSL_C13_C1H_C68_CAV_CPL_CTB_D06_D31_D67_D75_DA5_DAG_DP6_DWV_EC3_EF7_EKV_EN0_EPH_FE1_FJP_FWD_HS1_IKP_IVE_J26_JBO_JCF_JSV_K12_K28_K3Z_KAG_KC8_KI3_KRV_KSG_KTI_LHD_LPA_MAH_MF1_N37_N53_NAM_NCH_NF6_P76_PCR_PCY_PSC_Q84_QLU_R7T_R9N_R9W_RSR_SAL_SBK_SLM_SP9_T8Z_TAB_TB4_TDM_TGC_TQ5_U05_U2K_U5G_UBI_UD7_UE1_UE4_UEN_UEU_UFB_UGD_UGN_UH5_UIT_UKI_UKK_UKM_UKT_UMN_UOW_UQF_UQK_URF_URW_UTJ_UUA_UV2_UV4_UVX_UVZ_V07_V8D_VAV_VJQ_VJR_VK3_VRD_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_WBL_WLD_WNO_X0B_XL8_Y19_YF5_YM8gmds5.jpg&v=deg04&std=true&country=US"
+          },
+          {
+            "angle": "deg05",
+            "size": "gmds5",
+            "url": "https://cgi.chevrolet.com/mmgprod-us/dynres/prove/image.gen?i=2026%2F1MB48%2F1MB48__2LT%2FGXD_0ST_1MP_1NF_1SZ_2LT_2NF_2ST_37K_3ST_4NK_4ST_5A7_5FC_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A7E_ACH_AGJ_AKO_AL0_AL9_AQP_AR9_ARU_ARW_AS2_AVJ_AXP_AYD_BAG_BSL_C13_C1H_C68_CAV_CPL_CTB_D06_D31_D67_D75_DA5_DAG_DP6_DWV_EC3_EF7_EKV_EN0_EPH_FE1_FJP_FWD_HS1_IKP_IVE_J26_JBO_JCF_JSV_K12_K28_K3Z_KAG_KC8_KI3_KRV_KSG_KTI_LHD_LPA_MAH_MF1_N37_N53_NAM_NCH_NF6_P76_PCR_PCY_PSC_Q84_QLU_R7T_R9N_R9W_RSR_SAL_SBK_SLM_SP9_T8Z_TAB_TB4_TDM_TGC_TQ5_U05_U2K_U5G_UBI_UD7_UE1_UE4_UEN_UEU_UFB_UGD_UGN_UH5_UIT_UKI_UKK_UKM_UKT_UMN_UOW_UQF_UQK_URF_URW_UTJ_UUA_UV2_UV4_UVX_UVZ_V07_V8D_VAV_VJQ_VJR_VK3_VRD_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_WBL_WLD_WNO_X0B_XL8_Y19_YF5_YM8gmds5.jpg&v=deg05&std=true&country=US"
+          },
+          {
+            "angle": "deg01",
+            "size": "gmds3",
+            "url": "https://cgi.chevrolet.com/mmgprod-us/dynres/prove/imageinterior.gen?i=2026%2F1MB48%2F1MB48__2LT%2FEKV_GXD_0ST_1MP_1NF_1SZ_2LT_2NF_2ST_37K_3ST_4NK_4ST_5A7_5FC_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A7E_ACH_AGJ_AKO_AL0_AL9_AQP_AR9_ARU_ARW_AS2_AVJ_AXP_AYD_BAG_BSL_C13_C1H_C68_CAV_CPL_CTB_D06_D31_D67_D75_DA5_DAG_DP6_DWV_EC3_EF7_EN0_EPH_FE1_FJP_FWD_HS1_IKP_IVE_J26_JBO_JCF_JSV_K12_K28_K3Z_KAG_KC8_KI3_KRV_KSG_KTI_LHD_LPA_MAH_MF1_N37_N53_NAM_NCH_NF6_P76_PCR_PCY_PSC_Q84_QLU_R7T_R9N_R9W_RSR_SAL_SBK_SLM_SP9_T8Z_TAB_TB4_TDM_TGC_TQ5_U05_U2K_U5G_UBI_UD7_UE1_UE4_UEN_UEU_UFB_UGD_UGN_UH5_UIT_UKI_UKK_UKM_UKT_UMN_UOW_UQF_UQK_URF_URW_UTJ_UUA_UV2_UV4_UVX_UVZ_V07_V8D_VAV_VJQ_VJR_VK3_VRD_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_WBL_WLD_WNO_X0B_XL8_Y19_YF5_YM8gmds3.jpg&v=deg01&std=true&country=US"
+          },
+          {
+            "angle": "deg02",
+            "size": "gmds3",
+            "url": "https://cgi.chevrolet.com/mmgprod-us/dynres/prove/imageinterior.gen?i=2026%2F1MB48%2F1MB48__2LT%2FEKV_GXD_0ST_1MP_1NF_1SZ_2LT_2NF_2ST_37K_3ST_4NK_4ST_5A7_5FC_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A7E_ACH_AGJ_AKO_AL0_AL9_AQP_AR9_ARU_ARW_AS2_AVJ_AXP_AYD_BAG_BSL_C13_C1H_C68_CAV_CPL_CTB_D06_D31_D67_D75_DA5_DAG_DP6_DWV_EC3_EF7_EN0_EPH_FE1_FJP_FWD_HS1_IKP_IVE_J26_JBO_JCF_JSV_K12_K28_K3Z_KAG_KC8_KI3_KRV_KSG_KTI_LHD_LPA_MAH_MF1_N37_N53_NAM_NCH_NF6_P76_PCR_PCY_PSC_Q84_QLU_R7T_R9N_R9W_RSR_SAL_SBK_SLM_SP9_T8Z_TAB_TB4_TDM_TGC_TQ5_U05_U2K_U5G_UBI_UD7_UE1_UE4_UEN_UEU_UFB_UGD_UGN_UH5_UIT_UKI_UKK_UKM_UKT_UMN_UOW_UQF_UQK_URF_URW_UTJ_UUA_UV2_UV4_UVX_UVZ_V07_V8D_VAV_VJQ_VJR_VK3_VRD_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_WBL_WLD_WNO_X0B_XL8_Y19_YF5_YM8gmds3.jpg&v=deg02&std=true&country=US"
+          },
+          {
+            "angle": "deg01",
+            "size": "gmds4",
+            "url": "https://cgi.chevrolet.com/mmgprod-us/dynres/prove/imageinterior.gen?i=2026%2F1MB48%2F1MB48__2LT%2FEKV_GXD_0ST_1MP_1NF_1SZ_2LT_2NF_2ST_37K_3ST_4NK_4ST_5A7_5FC_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A7E_ACH_AGJ_AKO_AL0_AL9_AQP_AR9_ARU_ARW_AS2_AVJ_AXP_AYD_BAG_BSL_C13_C1H_C68_CAV_CPL_CTB_D06_D31_D67_D75_DA5_DAG_DP6_DWV_EC3_EF7_EN0_EPH_FE1_FJP_FWD_HS1_IKP_IVE_J26_JBO_JCF_JSV_K12_K28_K3Z_KAG_KC8_KI3_KRV_KSG_KTI_LHD_LPA_MAH_MF1_N37_N53_NAM_NCH_NF6_P76_PCR_PCY_PSC_Q84_QLU_R7T_R9N_R9W_RSR_SAL_SBK_SLM_SP9_T8Z_TAB_TB4_TDM_TGC_TQ5_U05_U2K_U5G_UBI_UD7_UE1_UE4_UEN_UEU_UFB_UGD_UGN_UH5_UIT_UKI_UKK_UKM_UKT_UMN_UOW_UQF_UQK_URF_URW_UTJ_UUA_UV2_UV4_UVX_UVZ_V07_V8D_VAV_VJQ_VJR_VK3_VRD_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_WBL_WLD_WNO_X0B_XL8_Y19_YF5_YM8gmds4.jpg&v=deg01&std=true&country=US"
+          },
+          {
+            "angle": "deg02",
+            "size": "gmds4",
+            "url": "https://cgi.chevrolet.com/mmgprod-us/dynres/prove/imageinterior.gen?i=2026%2F1MB48%2F1MB48__2LT%2FEKV_GXD_0ST_1MP_1NF_1SZ_2LT_2NF_2ST_37K_3ST_4NK_4ST_5A7_5FC_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A7E_ACH_AGJ_AKO_AL0_AL9_AQP_AR9_ARU_ARW_AS2_AVJ_AXP_AYD_BAG_BSL_C13_C1H_C68_CAV_CPL_CTB_D06_D31_D67_D75_DA5_DAG_DP6_DWV_EC3_EF7_EN0_EPH_FE1_FJP_FWD_HS1_IKP_IVE_J26_JBO_JCF_JSV_K12_K28_K3Z_KAG_KC8_KI3_KRV_KSG_KTI_LHD_LPA_MAH_MF1_N37_N53_NAM_NCH_NF6_P76_PCR_PCY_PSC_Q84_QLU_R7T_R9N_R9W_RSR_SAL_SBK_SLM_SP9_T8Z_TAB_TB4_TDM_TGC_TQ5_U05_U2K_U5G_UBI_UD7_UE1_UE4_UEN_UEU_UFB_UGD_UGN_UH5_UIT_UKI_UKK_UKM_UKT_UMN_UOW_UQF_UQK_URF_URW_UTJ_UUA_UV2_UV4_UVX_UVZ_V07_V8D_VAV_VJQ_VJR_VK3_VRD_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_WBL_WLD_WNO_X0B_XL8_Y19_YF5_YM8gmds4.jpg&v=deg02&std=true&country=US"
+          },
+          {
+            "angle": "deg01",
+            "size": "gmds1",
+            "url": "https://cgi.chevrolet.com/mmgprod-us/dynres/prove/imageinterior.gen?i=2026%2F1MB48%2F1MB48__2LT%2FEKV_GXD_0ST_1MP_1NF_1SZ_2LT_2NF_2ST_37K_3ST_4NK_4ST_5A7_5FC_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A7E_ACH_AGJ_AKO_AL0_AL9_AQP_AR9_ARU_ARW_AS2_AVJ_AXP_AYD_BAG_BSL_C13_C1H_C68_CAV_CPL_CTB_D06_D31_D67_D75_DA5_DAG_DP6_DWV_EC3_EF7_EN0_EPH_FE1_FJP_FWD_HS1_IKP_IVE_J26_JBO_JCF_JSV_K12_K28_K3Z_KAG_KC8_KI3_KRV_KSG_KTI_LHD_LPA_MAH_MF1_N37_N53_NAM_NCH_NF6_P76_PCR_PCY_PSC_Q84_QLU_R7T_R9N_R9W_RSR_SAL_SBK_SLM_SP9_T8Z_TAB_TB4_TDM_TGC_TQ5_U05_U2K_U5G_UBI_UD7_UE1_UE4_UEN_UEU_UFB_UGD_UGN_UH5_UIT_UKI_UKK_UKM_UKT_UMN_UOW_UQF_UQK_URF_URW_UTJ_UUA_UV2_UV4_UVX_UVZ_V07_V8D_VAV_VJQ_VJR_VK3_VRD_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_WBL_WLD_WNO_X0B_XL8_Y19_YF5_YM8gmds1.jpg&v=deg01&std=true&country=US"
+          },
+          {
+            "angle": "deg02",
+            "size": "gmds1",
+            "url": "https://cgi.chevrolet.com/mmgprod-us/dynres/prove/imageinterior.gen?i=2026%2F1MB48%2F1MB48__2LT%2FEKV_GXD_0ST_1MP_1NF_1SZ_2LT_2NF_2ST_37K_3ST_4NK_4ST_5A7_5FC_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A7E_ACH_AGJ_AKO_AL0_AL9_AQP_AR9_ARU_ARW_AS2_AVJ_AXP_AYD_BAG_BSL_C13_C1H_C68_CAV_CPL_CTB_D06_D31_D67_D75_DA5_DAG_DP6_DWV_EC3_EF7_EN0_EPH_FE1_FJP_FWD_HS1_IKP_IVE_J26_JBO_JCF_JSV_K12_K28_K3Z_KAG_KC8_KI3_KRV_KSG_KTI_LHD_LPA_MAH_MF1_N37_N53_NAM_NCH_NF6_P76_PCR_PCY_PSC_Q84_QLU_R7T_R9N_R9W_RSR_SAL_SBK_SLM_SP9_T8Z_TAB_TB4_TDM_TGC_TQ5_U05_U2K_U5G_UBI_UD7_UE1_UE4_UEN_UEU_UFB_UGD_UGN_UH5_UIT_UKI_UKK_UKM_UKT_UMN_UOW_UQF_UQK_URF_URW_UTJ_UUA_UV2_UV4_UVX_UVZ_V07_V8D_VAV_VJQ_VJR_VK3_VRD_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_WBL_WLD_WNO_X0B_XL8_Y19_YF5_YM8gmds1.jpg&v=deg02&std=true&country=US"
+          },
+          {
+            "angle": "deg01",
+            "size": "gmds2",
+            "url": "https://cgi.chevrolet.com/mmgprod-us/dynres/prove/imageinterior.gen?i=2026%2F1MB48%2F1MB48__2LT%2FEKV_GXD_0ST_1MP_1NF_1SZ_2LT_2NF_2ST_37K_3ST_4NK_4ST_5A7_5FC_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A7E_ACH_AGJ_AKO_AL0_AL9_AQP_AR9_ARU_ARW_AS2_AVJ_AXP_AYD_BAG_BSL_C13_C1H_C68_CAV_CPL_CTB_D06_D31_D67_D75_DA5_DAG_DP6_DWV_EC3_EF7_EN0_EPH_FE1_FJP_FWD_HS1_IKP_IVE_J26_JBO_JCF_JSV_K12_K28_K3Z_KAG_KC8_KI3_KRV_KSG_KTI_LHD_LPA_MAH_MF1_N37_N53_NAM_NCH_NF6_P76_PCR_PCY_PSC_Q84_QLU_R7T_R9N_R9W_RSR_SAL_SBK_SLM_SP9_T8Z_TAB_TB4_TDM_TGC_TQ5_U05_U2K_U5G_UBI_UD7_UE1_UE4_UEN_UEU_UFB_UGD_UGN_UH5_UIT_UKI_UKK_UKM_UKT_UMN_UOW_UQF_UQK_URF_URW_UTJ_UUA_UV2_UV4_UVX_UVZ_V07_V8D_VAV_VJQ_VJR_VK3_VRD_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_WBL_WLD_WNO_X0B_XL8_Y19_YF5_YM8gmds2.jpg&v=deg01&std=true&country=US"
+          },
+          {
+            "angle": "deg02",
+            "size": "gmds2",
+            "url": "https://cgi.chevrolet.com/mmgprod-us/dynres/prove/imageinterior.gen?i=2026%2F1MB48%2F1MB48__2LT%2FEKV_GXD_0ST_1MP_1NF_1SZ_2LT_2NF_2ST_37K_3ST_4NK_4ST_5A7_5FC_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A7E_ACH_AGJ_AKO_AL0_AL9_AQP_AR9_ARU_ARW_AS2_AVJ_AXP_AYD_BAG_BSL_C13_C1H_C68_CAV_CPL_CTB_D06_D31_D67_D75_DA5_DAG_DP6_DWV_EC3_EF7_EN0_EPH_FE1_FJP_FWD_HS1_IKP_IVE_J26_JBO_JCF_JSV_K12_K28_K3Z_KAG_KC8_KI3_KRV_KSG_KTI_LHD_LPA_MAH_MF1_N37_N53_NAM_NCH_NF6_P76_PCR_PCY_PSC_Q84_QLU_R7T_R9N_R9W_RSR_SAL_SBK_SLM_SP9_T8Z_TAB_TB4_TDM_TGC_TQ5_U05_U2K_U5G_UBI_UD7_UE1_UE4_UEN_UEU_UFB_UGD_UGN_UH5_UIT_UKI_UKK_UKM_UKT_UMN_UOW_UQF_UQK_URF_URW_UTJ_UUA_UV2_UV4_UVX_UVZ_V07_V8D_VAV_VJQ_VJR_VK3_VRD_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_WBL_WLD_WNO_X0B_XL8_Y19_YF5_YM8gmds2.jpg&v=deg02&std=true&country=US"
+          },
+          {
+            "angle": "deg01",
+            "size": "gmds5",
+            "url": "https://cgi.chevrolet.com/mmgprod-us/dynres/prove/imageinterior.gen?i=2026%2F1MB48%2F1MB48__2LT%2FEKV_GXD_0ST_1MP_1NF_1SZ_2LT_2NF_2ST_37K_3ST_4NK_4ST_5A7_5FC_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A7E_ACH_AGJ_AKO_AL0_AL9_AQP_AR9_ARU_ARW_AS2_AVJ_AXP_AYD_BAG_BSL_C13_C1H_C68_CAV_CPL_CTB_D06_D31_D67_D75_DA5_DAG_DP6_DWV_EC3_EF7_EN0_EPH_FE1_FJP_FWD_HS1_IKP_IVE_J26_JBO_JCF_JSV_K12_K28_K3Z_KAG_KC8_KI3_KRV_KSG_KTI_LHD_LPA_MAH_MF1_N37_N53_NAM_NCH_NF6_P76_PCR_PCY_PSC_Q84_QLU_R7T_R9N_R9W_RSR_SAL_SBK_SLM_SP9_T8Z_TAB_TB4_TDM_TGC_TQ5_U05_U2K_U5G_UBI_UD7_UE1_UE4_UEN_UEU_UFB_UGD_UGN_UH5_UIT_UKI_UKK_UKM_UKT_UMN_UOW_UQF_UQK_URF_URW_UTJ_UUA_UV2_UV4_UVX_UVZ_V07_V8D_VAV_VJQ_VJR_VK3_VRD_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_WBL_WLD_WNO_X0B_XL8_Y19_YF5_YM8gmds5.jpg&v=deg01&std=true&country=US"
+          },
+          {
+            "angle": "deg02",
+            "size": "gmds5",
+            "url": "https://cgi.chevrolet.com/mmgprod-us/dynres/prove/imageinterior.gen?i=2026%2F1MB48%2F1MB48__2LT%2FEKV_GXD_0ST_1MP_1NF_1SZ_2LT_2NF_2ST_37K_3ST_4NK_4ST_5A7_5FC_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A7E_ACH_AGJ_AKO_AL0_AL9_AQP_AR9_ARU_ARW_AS2_AVJ_AXP_AYD_BAG_BSL_C13_C1H_C68_CAV_CPL_CTB_D06_D31_D67_D75_DA5_DAG_DP6_DWV_EC3_EF7_EN0_EPH_FE1_FJP_FWD_HS1_IKP_IVE_J26_JBO_JCF_JSV_K12_K28_K3Z_KAG_KC8_KI3_KRV_KSG_KTI_LHD_LPA_MAH_MF1_N37_N53_NAM_NCH_NF6_P76_PCR_PCY_PSC_Q84_QLU_R7T_R9N_R9W_RSR_SAL_SBK_SLM_SP9_T8Z_TAB_TB4_TDM_TGC_TQ5_U05_U2K_U5G_UBI_UD7_UE1_UE4_UEN_UEU_UFB_UGD_UGN_UH5_UIT_UKI_UKK_UKM_UKT_UMN_UOW_UQF_UQK_URF_URW_UTJ_UUA_UV2_UV4_UVX_UVZ_V07_V8D_VAV_VJQ_VJR_VK3_VRD_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_WBL_WLD_WNO_X0B_XL8_Y19_YF5_YM8gmds5.jpg&v=deg02&std=true&country=US"
+          }
+        ],
+        "dealer": [
+          {
+            "url": "https://content.homenetiol.com/5b72be16840745f3be56d4e63a0f4072.jpg"
+          },
+          {
+            "url": "https://content.homenetiol.com/c4b048b116184bfb8008ddd709d70793.jpg"
+          },
+          {
+            "url": "https://content.homenetiol.com/4d7b4e8a05db4e7fb9f7c7ba2f7896c1.jpg"
+          },
+          {
+            "url": "https://content.homenetiol.com/ec84995fa2ca43a588bb3173f4adc480.jpg"
+          },
+          {
+            "url": "https://content.homenetiol.com/95f0c3c0e7a2430d878288ed47f5fd22.jpg"
+          },
+          {
+            "url": "https://content.homenetiol.com/5f2ba6b53da944028a68b3f0ceefa64d.jpg"
+          },
+          {
+            "url": "https://content.homenetiol.com/c604c90465b640459e1210acf7499052.jpg"
+          },
+          {
+            "url": "https://content.homenetiol.com/ddb302abfa0b40b3a8474f01ccd97e92.jpg"
+          },
+          {
+            "url": "https://content.homenetiol.com/7e2770e812d84a0ab9502a399a01d240.jpg"
+          },
+          {
+            "url": "https://content.homenetiol.com/ad9ea7dfed064ab5ac0c414d58079799.jpg"
+          },
+          {
+            "url": "https://content.homenetiol.com/d562b5893f744376a8d0433b36968160.jpg"
+          },
+          {
+            "url": "https://content.homenetiol.com/62a1a36ffbc0461d97506cd709d1452b.jpg"
+          },
+          {
+            "url": "https://content.homenetiol.com/f0e92d59343a401fa4f850bd662e779f.jpg"
+          },
+          {
+            "url": "https://content.homenetiol.com/0be42ae21a84409daed30d8038285b77.jpg"
+          },
+          {
+            "url": "https://content.homenetiol.com/f6c6a84461c840cbba68637a17fd0102.jpg"
+          }
+        ],
+        "exterior": [
+          {
+            "angle": "deg01",
+            "size": "gmds10",
+            "url": "https://cgi.chevrolet.com/mmgprod-us/dynres/prove/image.gen?i=2026%2F1MB48%2F1MB48__2LT%2FGXD_0ST_1MP_1NF_1SZ_2LT_2NF_2ST_37K_3ST_4NK_4ST_5A7_5FC_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A7E_ACH_AGJ_AKO_AL0_AL9_AQP_AR9_ARU_ARW_AS2_AVJ_AXP_AYD_BAG_BSL_C13_C1H_C68_CAV_CPL_CTB_D06_D31_D67_D75_DA5_DAG_DP6_DWV_EC3_EF7_EKV_EN0_EPH_FE1_FJP_FWD_HS1_IKP_IVE_J26_JBO_JCF_JSV_K12_K28_K3Z_KAG_KC8_KI3_KRV_KSG_KTI_LHD_LPA_MAH_MF1_N37_N53_NAM_NCH_NF6_P76_PCR_PCY_PSC_Q84_QLU_R7T_R9N_R9W_RSR_SAL_SBK_SLM_SP9_T8Z_TAB_TB4_TDM_TGC_TQ5_U05_U2K_U5G_UBI_UD7_UE1_UE4_UEN_UEU_UFB_UGD_UGN_UH5_UIT_UKI_UKK_UKM_UKT_UMN_UOW_UQF_UQK_URF_URW_UTJ_UUA_UV2_UV4_UVX_UVZ_V07_V8D_VAV_VJQ_VJR_VK3_VRD_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_WBL_WLD_WNO_X0B_XL8_Y19_YF5_YM8gmds10.jpg&v=deg01&std=true&country=US"
+          },
+          {
+            "angle": "deg42",
+            "size": "gmds10",
+            "url": "https://cgi.chevrolet.com/mmgprod-us/dynres/prove/image.gen?i=2026%2F1MB48%2F1MB48__2LT%2FGXD_0ST_1MP_1NF_1SZ_2LT_2NF_2ST_37K_3ST_4NK_4ST_5A7_5FC_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A7E_ACH_AGJ_AKO_AL0_AL9_AQP_AR9_ARU_ARW_AS2_AVJ_AXP_AYD_BAG_BSL_C13_C1H_C68_CAV_CPL_CTB_D06_D31_D67_D75_DA5_DAG_DP6_DWV_EC3_EF7_EKV_EN0_EPH_FE1_FJP_FWD_HS1_IKP_IVE_J26_JBO_JCF_JSV_K12_K28_K3Z_KAG_KC8_KI3_KRV_KSG_KTI_LHD_LPA_MAH_MF1_N37_N53_NAM_NCH_NF6_P76_PCR_PCY_PSC_Q84_QLU_R7T_R9N_R9W_RSR_SAL_SBK_SLM_SP9_T8Z_TAB_TB4_TDM_TGC_TQ5_U05_U2K_U5G_UBI_UD7_UE1_UE4_UEN_UEU_UFB_UGD_UGN_UH5_UIT_UKI_UKK_UKM_UKT_UMN_UOW_UQF_UQK_URF_URW_UTJ_UUA_UV2_UV4_UVX_UVZ_V07_V8D_VAV_VJQ_VJR_VK3_VRD_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_WBL_WLD_WNO_X0B_XL8_Y19_YF5_YM8gmds10.jpg&v=deg42&std=true&country=US"
+          },
+          {
+            "angle": "deg43",
+            "size": "gmds10",
+            "url": "https://cgi.chevrolet.com/mmgprod-us/dynres/prove/image.gen?i=2026%2F1MB48%2F1MB48__2LT%2FGXD_0ST_1MP_1NF_1SZ_2LT_2NF_2ST_37K_3ST_4NK_4ST_5A7_5FC_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A7E_ACH_AGJ_AKO_AL0_AL9_AQP_AR9_ARU_ARW_AS2_AVJ_AXP_AYD_BAG_BSL_C13_C1H_C68_CAV_CPL_CTB_D06_D31_D67_D75_DA5_DAG_DP6_DWV_EC3_EF7_EKV_EN0_EPH_FE1_FJP_FWD_HS1_IKP_IVE_J26_JBO_JCF_JSV_K12_K28_K3Z_KAG_KC8_KI3_KRV_KSG_KTI_LHD_LPA_MAH_MF1_N37_N53_NAM_NCH_NF6_P76_PCR_PCY_PSC_Q84_QLU_R7T_R9N_R9W_RSR_SAL_SBK_SLM_SP9_T8Z_TAB_TB4_TDM_TGC_TQ5_U05_U2K_U5G_UBI_UD7_UE1_UE4_UEN_UEU_UFB_UGD_UGN_UH5_UIT_UKI_UKK_UKM_UKT_UMN_UOW_UQF_UQK_URF_URW_UTJ_UUA_UV2_UV4_UVX_UVZ_V07_V8D_VAV_VJQ_VJR_VK3_VRD_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_WBL_WLD_WNO_X0B_XL8_Y19_YF5_YM8gmds10.jpg&v=deg43&std=true&country=US"
+          },
+          {
+            "angle": "deg02",
+            "size": "gmds10",
+            "url": "https://cgi.chevrolet.com/mmgprod-us/dynres/prove/image.gen?i=2026%2F1MB48%2F1MB48__2LT%2FGXD_0ST_1MP_1NF_1SZ_2LT_2NF_2ST_37K_3ST_4NK_4ST_5A7_5FC_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A7E_ACH_AGJ_AKO_AL0_AL9_AQP_AR9_ARU_ARW_AS2_AVJ_AXP_AYD_BAG_BSL_C13_C1H_C68_CAV_CPL_CTB_D06_D31_D67_D75_DA5_DAG_DP6_DWV_EC3_EF7_EKV_EN0_EPH_FE1_FJP_FWD_HS1_IKP_IVE_J26_JBO_JCF_JSV_K12_K28_K3Z_KAG_KC8_KI3_KRV_KSG_KTI_LHD_LPA_MAH_MF1_N37_N53_NAM_NCH_NF6_P76_PCR_PCY_PSC_Q84_QLU_R7T_R9N_R9W_RSR_SAL_SBK_SLM_SP9_T8Z_TAB_TB4_TDM_TGC_TQ5_U05_U2K_U5G_UBI_UD7_UE1_UE4_UEN_UEU_UFB_UGD_UGN_UH5_UIT_UKI_UKK_UKM_UKT_UMN_UOW_UQF_UQK_URF_URW_UTJ_UUA_UV2_UV4_UVX_UVZ_V07_V8D_VAV_VJQ_VJR_VK3_VRD_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_WBL_WLD_WNO_X0B_XL8_Y19_YF5_YM8gmds10.jpg&v=deg02&std=true&country=US"
+          },
+          {
+            "angle": "deg03",
+            "size": "gmds10",
+            "url": "https://cgi.chevrolet.com/mmgprod-us/dynres/prove/image.gen?i=2026%2F1MB48%2F1MB48__2LT%2FGXD_0ST_1MP_1NF_1SZ_2LT_2NF_2ST_37K_3ST_4NK_4ST_5A7_5FC_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A7E_ACH_AGJ_AKO_AL0_AL9_AQP_AR9_ARU_ARW_AS2_AVJ_AXP_AYD_BAG_BSL_C13_C1H_C68_CAV_CPL_CTB_D06_D31_D67_D75_DA5_DAG_DP6_DWV_EC3_EF7_EKV_EN0_EPH_FE1_FJP_FWD_HS1_IKP_IVE_J26_JBO_JCF_JSV_K12_K28_K3Z_KAG_KC8_KI3_KRV_KSG_KTI_LHD_LPA_MAH_MF1_N37_N53_NAM_NCH_NF6_P76_PCR_PCY_PSC_Q84_QLU_R7T_R9N_R9W_RSR_SAL_SBK_SLM_SP9_T8Z_TAB_TB4_TDM_TGC_TQ5_U05_U2K_U5G_UBI_UD7_UE1_UE4_UEN_UEU_UFB_UGD_UGN_UH5_UIT_UKI_UKK_UKM_UKT_UMN_UOW_UQF_UQK_URF_URW_UTJ_UUA_UV2_UV4_UVX_UVZ_V07_V8D_VAV_VJQ_VJR_VK3_VRD_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_WBL_WLD_WNO_X0B_XL8_Y19_YF5_YM8gmds10.jpg&v=deg03&std=true&country=US"
+          },
+          {
+            "angle": "deg04",
+            "size": "gmds10",
+            "url": "https://cgi.chevrolet.com/mmgprod-us/dynres/prove/image.gen?i=2026%2F1MB48%2F1MB48__2LT%2FGXD_0ST_1MP_1NF_1SZ_2LT_2NF_2ST_37K_3ST_4NK_4ST_5A7_5FC_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A7E_ACH_AGJ_AKO_AL0_AL9_AQP_AR9_ARU_ARW_AS2_AVJ_AXP_AYD_BAG_BSL_C13_C1H_C68_CAV_CPL_CTB_D06_D31_D67_D75_DA5_DAG_DP6_DWV_EC3_EF7_EKV_EN0_EPH_FE1_FJP_FWD_HS1_IKP_IVE_J26_JBO_JCF_JSV_K12_K28_K3Z_KAG_KC8_KI3_KRV_KSG_KTI_LHD_LPA_MAH_MF1_N37_N53_NAM_NCH_NF6_P76_PCR_PCY_PSC_Q84_QLU_R7T_R9N_R9W_RSR_SAL_SBK_SLM_SP9_T8Z_TAB_TB4_TDM_TGC_TQ5_U05_U2K_U5G_UBI_UD7_UE1_UE4_UEN_UEU_UFB_UGD_UGN_UH5_UIT_UKI_UKK_UKM_UKT_UMN_UOW_UQF_UQK_URF_URW_UTJ_UUA_UV2_UV4_UVX_UVZ_V07_V8D_VAV_VJQ_VJR_VK3_VRD_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_WBL_WLD_WNO_X0B_XL8_Y19_YF5_YM8gmds10.jpg&v=deg04&std=true&country=US"
+          },
+          {
+            "angle": "deg05",
+            "size": "gmds10",
+            "url": "https://cgi.chevrolet.com/mmgprod-us/dynres/prove/image.gen?i=2026%2F1MB48%2F1MB48__2LT%2FGXD_0ST_1MP_1NF_1SZ_2LT_2NF_2ST_37K_3ST_4NK_4ST_5A7_5FC_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A7E_ACH_AGJ_AKO_AL0_AL9_AQP_AR9_ARU_ARW_AS2_AVJ_AXP_AYD_BAG_BSL_C13_C1H_C68_CAV_CPL_CTB_D06_D31_D67_D75_DA5_DAG_DP6_DWV_EC3_EF7_EKV_EN0_EPH_FE1_FJP_FWD_HS1_IKP_IVE_J26_JBO_JCF_JSV_K12_K28_K3Z_KAG_KC8_KI3_KRV_KSG_KTI_LHD_LPA_MAH_MF1_N37_N53_NAM_NCH_NF6_P76_PCR_PCY_PSC_Q84_QLU_R7T_R9N_R9W_RSR_SAL_SBK_SLM_SP9_T8Z_TAB_TB4_TDM_TGC_TQ5_U05_U2K_U5G_UBI_UD7_UE1_UE4_UEN_UEU_UFB_UGD_UGN_UH5_UIT_UKI_UKK_UKM_UKT_UMN_UOW_UQF_UQK_URF_URW_UTJ_UUA_UV2_UV4_UVX_UVZ_V07_V8D_VAV_VJQ_VJR_VK3_VRD_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_WBL_WLD_WNO_X0B_XL8_Y19_YF5_YM8gmds10.jpg&v=deg05&std=true&country=US"
+          }
+        ],
+        "interior": [
+          {
+            "angle": "deg01",
+            "size": "gmds10",
+            "url": "https://cgi.chevrolet.com/mmgprod-us/dynres/prove/imageinterior.gen?i=2026%2F1MB48%2F1MB48__2LT%2FEKV_GXD_0ST_1MP_1NF_1SZ_2LT_2NF_2ST_37K_3ST_4NK_4ST_5A7_5FC_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A7E_ACH_AGJ_AKO_AL0_AL9_AQP_AR9_ARU_ARW_AS2_AVJ_AXP_AYD_BAG_BSL_C13_C1H_C68_CAV_CPL_CTB_D06_D31_D67_D75_DA5_DAG_DP6_DWV_EC3_EF7_EN0_EPH_FE1_FJP_FWD_HS1_IKP_IVE_J26_JBO_JCF_JSV_K12_K28_K3Z_KAG_KC8_KI3_KRV_KSG_KTI_LHD_LPA_MAH_MF1_N37_N53_NAM_NCH_NF6_P76_PCR_PCY_PSC_Q84_QLU_R7T_R9N_R9W_RSR_SAL_SBK_SLM_SP9_T8Z_TAB_TB4_TDM_TGC_TQ5_U05_U2K_U5G_UBI_UD7_UE1_UE4_UEN_UEU_UFB_UGD_UGN_UH5_UIT_UKI_UKK_UKM_UKT_UMN_UOW_UQF_UQK_URF_URW_UTJ_UUA_UV2_UV4_UVX_UVZ_V07_V8D_VAV_VJQ_VJR_VK3_VRD_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_WBL_WLD_WNO_X0B_XL8_Y19_YF5_YM8gmds10.jpg&v=deg01&std=true&country=US"
+          },
+          {
+            "angle": "deg02",
+            "size": "gmds10",
+            "url": "https://cgi.chevrolet.com/mmgprod-us/dynres/prove/imageinterior.gen?i=2026%2F1MB48%2F1MB48__2LT%2FEKV_GXD_0ST_1MP_1NF_1SZ_2LT_2NF_2ST_37K_3ST_4NK_4ST_5A7_5FC_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A7E_ACH_AGJ_AKO_AL0_AL9_AQP_AR9_ARU_ARW_AS2_AVJ_AXP_AYD_BAG_BSL_C13_C1H_C68_CAV_CPL_CTB_D06_D31_D67_D75_DA5_DAG_DP6_DWV_EC3_EF7_EN0_EPH_FE1_FJP_FWD_HS1_IKP_IVE_J26_JBO_JCF_JSV_K12_K28_K3Z_KAG_KC8_KI3_KRV_KSG_KTI_LHD_LPA_MAH_MF1_N37_N53_NAM_NCH_NF6_P76_PCR_PCY_PSC_Q84_QLU_R7T_R9N_R9W_RSR_SAL_SBK_SLM_SP9_T8Z_TAB_TB4_TDM_TGC_TQ5_U05_U2K_U5G_UBI_UD7_UE1_UE4_UEN_UEU_UFB_UGD_UGN_UH5_UIT_UKI_UKK_UKM_UKT_UMN_UOW_UQF_UQK_URF_URW_UTJ_UUA_UV2_UV4_UVX_UVZ_V07_V8D_VAV_VJQ_VJR_VK3_VRD_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_WBL_WLD_WNO_X0B_XL8_Y19_YF5_YM8gmds10.jpg&v=deg02&std=true&country=US"
+          }
+        ]
+      }
+    },
+    "mileage": "0.0",
+    "model": "Equinox EV",
+    "packageOemCodes": [
+      "WBL",
+      "PCY",
+      "2LT",
+      "Y19",
+      "AS2",
+      "PCR"
+    ],
+    "preQualSuppressed": false,
+    "pricing": {
+      "cash": {
+        "msrp": {
+          "displayName": "MSRP - Total Vehicle Price",
+          "suffix": "$",
+          "type": "total_vehicle_price",
+          "value": "40185.0"
+        },
+        "netPrice": {
+          "displayName": "Net Price",
+          "suffix": "$",
+          "type": "net_price",
+          "value": "40185.0"
+        }
+      },
+      "incentive": {}
+    },
+    "seatingCapacity": 5,
+    "silhouetteImage": {
+      "url": "https://www.chevrolet.com/shopping/public-assets/aec-web/chevrolet/images/common/vehicle-fallback.png"
+    },
+    "status": {
+      "deleted": false,
+      "isAvailable": true,
+      "key": "AVAILABLE_NOW",
+      "value": "Available Now"
+    },
+    "stockDetails": {
+      "condition": "NEW",
+      "number": "861254",
+      "type": "DealerStock"
+    },
+    "techSpecs": {
+      "engine": {
+        "horsePower": {
+          "unit": "hp",
+          "value": 220
+        }
+      },
+      "fuel": {
+        "fuelType": {
+          "description": "Electric",
+          "type": "Electric Fuel System"
+        },
+        "performance": {
+          "batteryRange": {
+            "max": 319,
+            "min": 319,
+            "unit": "mi"
+          },
+          "economy": {
+            "city": {
+              "high": 10,
+              "low": 10,
+              "unit": "MPG"
+            },
+            "combined": {
+              "high": 10,
+              "low": 10,
+              "unit": "MPG"
+            },
+            "highway": {
+              "high": 10,
+              "low": 10,
+              "unit": "MPG"
+            }
+          }
+        }
+      }
+    },
+    "variant": {
+      "code": "1MB48_2LT",
+      "merchandisingModelCode": "1MB48",
+      "name": "LT"
+    },
+    "warranty": [
+      {
+        "disclosures": [
+          {
+            "text": "<p>Whichever comes first. See dealer for details.</p>"
+          }
+        ],
+        "label": "Corrosion",
+        "values": [
+          "3 Years/36,000 Miles",
+          "Rust-Through",
+          "6 Years/100,000 Miles"
+        ]
+      },
+      {
+        "disclosures": [
+          {
+            "text": "<p>Whichever comes first. See dealer for details.</p>"
+          }
+        ],
+        "label": "Roadside Assistance",
+        "values": [
+          "5 Years/60,000 Miles",
+          "Towing: 8 Years/100,000 Miles"
+        ]
+      },
+      {
+        "disclosures": [
+          {
+            "text": "<p>Whichever comes first. See dealer for details.</p>"
+          }
+        ],
+        "label": "Hybrid/Electric Components",
+        "values": [
+          "8 Years/100,000 Miles"
+        ]
+      },
+      {
+        "disclosures": [
+          {
+            "text": "<p>Whichever comes first. See dealer for details.</p>"
+          }
+        ],
+        "label": "Basic",
+        "values": [
+          "3 Years/36,000 Miles"
+        ]
+      },
+      {
+        "disclosures": [
+          {
+            "text": "<p>Whichever comes first. See dealer for details.</p>"
+          }
+        ],
+        "label": "Maintenance",
+        "values": [
+          "First Visit: 12 Months/12,000 Miles"
+        ]
+      }
+    ],
+    "year": "2026"
+  },
+  "status": "success"
+}

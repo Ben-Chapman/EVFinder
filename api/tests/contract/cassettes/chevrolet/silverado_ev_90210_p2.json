@@ -1,0 +1,381 @@
+{
+  "data": {
+    "count": 25,
+    "hits": [
+      {
+        "baseExteriorColor": "Tan",
+        "bodyStyle": "Crew Cab",
+        "boxType": "Short Box",
+        "dealer": {
+          "bac": "321040",
+          "distance": {
+            "unit": "MILES",
+            "value": 9
+          },
+          "name": "FELIX CHEVROLET",
+          "postalCode": "900073794"
+        },
+        "driveType": "4WD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GC405EL3VU400670",
+        "images": [
+          {
+            "url": "https://cgi.chevrolet.com/mmgprod-us/dynres/prove/image.gen?i=2027%2FCT35843%2FCT35843__3TR%2FG42_0ST_1NF_1SZ_2NF_2ST_3ST_3TR_4PE_4ST_5A7_5FC_5ST_65C_6X1_7X1_8X2_9H8_9L3_9X2_A2X_A45_A7K_AAC_AGJ_AHV_AKO_AL0_AR9_ARU_AS2_AS3_ASV_AT8_ATH_AU3_AVI_AVK_AVU_AXK_AYH_B30_B8T_BKG_BKL_BOY_BTT_BTV_BVE_C49_C59_C7G_CA3_CE1_CFF_CGN_CJ2_CPL_CTB_CTT_D53_D75_DEH_DNS_DP6_DRZ_DV0_DX6_E63_EB9_EBI_EF7_EMI_EN0_EN5_EPH_ESG_ETN_F46_F89_FJP_G3G_HS1_I27_IKP_IVE_JBV_JCF_JL1_JSV_K12_K2O_K7A_KAM_KCB_KD4_KI3_KI6_KPB_KRV_KSG_KTI_KU9_KV7_KWP_LHD_LPA_MAH_MF1_N38_N53_NAM_NCH_NF6_NKD_NYS_P8N_PSC_PZ8_PZG_QK2_QT5_QTZ_R6F_R7V_R9M_R9N_R9Z_RFD_RSR_RT5_S80_SLM_SP9_SW4_T3V_T4L_T8Z_TAM_TDM_TGE_TQ5_TRG_TSQ_U05_U2K_U5G_UBI_UBJ_UBK_UCV_UE1_UE4_UED_UEN_UET_UEU_UF2_UFB_UG1_UGN_UH5_UJN_UK3_UKK_UKL_UKT_UKW_UKZ_ULM_UMN_UOW_UQA_URC_URF_URW_UTJ_UUQ_UV2_UV6_UVN_UVX_UVZ_V8D_VBY_VJQ_VK3_VRD_VRF_VRG_VRH_VRK_VRL_VRM_VRN_VRQ_VRR_VSX_VV4_WD9_WLN_WMI_WNS_X88_XL8_XRJ_Y5T_YF5_Z7X_ZL6_ZM9gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Chevrolet",
+        "mileage": 0.0,
+        "model": "Silverado EV",
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "0.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "0.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "90895.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "0.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "rearWheel": "Single",
+        "silhouetteImage": {
+          "url": "https://www.chevrolet.com/shopping/public-assets/aec-web/chevrolet/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Ready To Ship To Dealer"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "FC00670",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {
+            "value": "READY TO SHIP TO DEALER"
+          }
+        ],
+        "variant": {
+          "chromeStyleId": "488598",
+          "code": "CT35843_3TR",
+          "name": "Trail Boss - Max Range"
+        },
+        "vehicleType": "Truck",
+        "wishlisted": false,
+        "year": "2027"
+      },
+      {
+        "baseExteriorColor": "Black",
+        "bodyStyle": "Crew Cab",
+        "boxType": "Short Box",
+        "dealer": {
+          "bac": "330138",
+          "distance": {
+            "unit": "MILES",
+            "value": 7
+          },
+          "name": "CHEVROLET OF CULVER CITY",
+          "postalCode": "902306419"
+        },
+        "driveType": "4WD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GC405EL5VU400671",
+        "images": [
+          {
+            "url": "https://cgi.chevrolet.com/mmgprod-us/dynres/prove/image.gen?i=2027%2FCT35843%2FCT35843__3TR%2FGBA_0ST_1NF_1SZ_2NF_2ST_3ST_3TR_4PE_4ST_5A7_5FC_5ST_65C_6X1_7X1_8X2_9H8_9L3_9X2_A2X_A45_A7K_AAC_AGJ_AHV_AKO_AL0_AR9_ARU_AS2_AS3_ASV_AT8_ATH_AU3_AVI_AVK_AVU_AXK_AYH_B30_B8T_BKG_BKL_BOY_BTT_BTV_BVE_C49_C59_C7G_CA3_CE1_CFF_CGN_CJ2_CPL_CTB_CTT_D53_D75_DEH_DNS_DP6_DRZ_DV0_DX6_E63_EB9_EBI_EF7_EMI_EN0_EN5_EPH_ESG_ETN_F46_F89_FJP_G3G_HS1_I27_IKP_IVE_JBV_JCF_JL1_JSV_K12_K2O_K7A_KAM_KCB_KD4_KI3_KI6_KPB_KRV_KSG_KTI_KU9_KV7_KWP_LHD_LPA_MAH_MF1_N38_N53_NAM_NCH_NF6_NKD_NYS_P8N_PSC_PZ8_PZG_QK2_QT5_QTZ_R6F_R7V_R9M_R9N_R9Z_RFD_RSR_RT5_S80_SLM_SP9_SW4_T3V_T4L_T8Z_TAM_TDM_TGE_TQ5_TRG_TSQ_U05_U2K_U5G_UBI_UBJ_UBK_UCV_UE1_UE4_UED_UEN_UET_UEU_UF2_UFB_UG1_UGN_UH5_UJN_UK3_UKK_UKL_UKT_UKW_UKZ_ULM_UMN_UOW_UQA_URC_URF_URW_UTJ_UUQ_UV2_UV6_UVN_UVX_UVZ_V8D_VBY_VJQ_VK3_VRD_VRF_VRG_VRH_VRK_VRL_VRM_VRN_VRQ_VRR_VSX_VV4_WD9_WLN_WMI_WNS_X88_XL8_XRJ_Y5T_YF5_Z7X_ZL6_ZM9gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Chevrolet",
+        "mileage": 0.0,
+        "model": "Silverado EV",
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "91895.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "91895.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "91895.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "92017.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "rearWheel": "Single",
+        "silhouetteImage": {
+          "url": "https://www.chevrolet.com/shopping/public-assets/aec-web/chevrolet/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "In Transit"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "estimatedDeliveryDate": "December 26, 2026",
+          "stockNumber": "C70280",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {
+            "value": "IN TRANSIT"
+          }
+        ],
+        "variant": {
+          "chromeStyleId": "488598",
+          "code": "CT35843_3TR",
+          "name": "Trail Boss - Max Range"
+        },
+        "vehicleType": "Truck",
+        "wishlisted": false,
+        "year": "2027"
+      },
+      {
+        "baseExteriorColor": "Black",
+        "bodyStyle": "Crew Cab",
+        "boxType": "Short Box",
+        "dealer": {
+          "bac": "318460",
+          "distance": {
+            "unit": "MILES",
+            "value": 24
+          },
+          "name": "SIERRA CHEVROLET OF MONROVIA",
+          "postalCode": "910164267"
+        },
+        "driveType": "4WD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GC403ED4VU401064",
+        "images": [
+          {
+            "url": "https://cgi.chevrolet.com/mmgprod-us/dynres/prove/image.gen?i=2027%2FCT35843%2FCT35843__2TR%2FGBA_0ST_1NF_1SZ_2NF_2ST_2TR_3ST_4PE_4ST_5A7_5FC_5ST_65C_6X1_7X1_8X2_9H8_9L3_9X2_A2X_A68_A7E_AAC_AGJ_AHV_AKO_AL0_AL9_AR9_ARU_AS2_ASV_AT8_ATH_AU3_AVI_AXK_AYH_B30_BKG_BKL_BOY_BTT_BTV_BVE_C49_C59_CA3_CE1_CGN_CJ2_CKU_CPL_CTB_CTT_D53_D75_DD8_DEH_DNS_DP6_DV0_DX6_E63_EB9_EBI_EF7_EMI_EN0_EN5_EPH_ETI_F46_F89_FJP_G3B_HS1_I27_IKP_IVE_JBV_JCF_JL1_JSV_K12_K28_K7A_KAM_KC9_KD4_KI3_KI6_KPB_KRV_KSG_KTI_KV9_KWP_LHD_LPA_MAH_MF1_N37_N53_NAM_NCH_NF6_NKD_NYS_P8N_PSC_PZ8_PZG_QK1_QT3_QTZ_R9N_R9W_RFD_RSR_RT5_S80_SLM_SP9_T4L_T8Z_TAM_TDM_TGE_TQ5_TSQ_U05_U2K_U5G_UBI_UBJ_UBK_UCV_UD5_UE1_UE4_UED_UEN_UEU_UF2_UFB_UG1_UGN_UH5_UIT_UJN_UK3_UKI_UKK_UKM_UKT_UMN_UOW_UQF_URC_URF_URW_UTJ_UUQ_UV2_UVX_UVZ_V8D_VBY_VJQ_VK3_VRD_VRF_VRG_VRH_VRK_VRL_VRM_VRN_VRQ_VRR_VSX_VV4_W0H_WLN_WMI_WNS_X88_XL8_XRJ_YF5_YM8_Z7Xgmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Chevrolet",
+        "mileage": 0.0,
+        "model": "Silverado EV",
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "74140.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "74140.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "74140.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "74262.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "rearWheel": "Single",
+        "silhouetteImage": {
+          "url": "https://www.chevrolet.com/shopping/public-assets/aec-web/chevrolet/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "In Transit"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "estimatedDeliveryDate": "December 22, 2026",
+          "stockNumber": "D701064",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {
+            "value": "IN TRANSIT"
+          }
+        ],
+        "variant": {
+          "chromeStyleId": "488597",
+          "code": "CT35843_2TR",
+          "name": "Trail Boss - Extended Range"
+        },
+        "vehicleType": "Truck",
+        "wishlisted": false,
+        "year": "2027"
+      },
+      {
+        "baseExteriorColor": "White",
+        "bodyStyle": "Crew Cab",
+        "boxType": "Short Box",
+        "dealer": {
+          "bac": "114691",
+          "distance": {
+            "unit": "MILES",
+            "value": 83
+          },
+          "name": "PARADISE CHEVROLET CADILLAC",
+          "postalCode": "925914602"
+        },
+        "driveType": "4WD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GC403ED2VU400429",
+        "images": [
+          {
+            "url": "https://cgi.chevrolet.com/mmgprod-us/dynres/prove/image.gen?i=2027%2FCT35843%2FCT35843__2TR%2FG4J_0ST_1NF_1SZ_2NF_2ST_2TR_3ST_4PE_4ST_5A7_5FC_5ST_65C_6X1_7X1_8X2_9H8_9L3_9X2_A2X_A45_A7K_AAC_AGJ_AHV_AKO_AL0_AR9_ARU_AS2_AS3_ASV_AT8_ATH_AU3_AVI_AVK_AVU_AXK_AYH_B30_BOY_BTT_BTV_BVE_C49_C59_C7G_CA3_CE1_CFF_CGN_CJ2_CPL_CTB_CTT_D53_D75_DEH_DNS_DP6_DRZ_DV0_DX6_E63_EB9_EBI_EF7_EMI_EN0_EN5_EPH_ESG_ETI_F46_F89_FJP_G3B_HS1_I27_IKP_IVE_JBV_JCF_JL1_JSV_K12_K2O_K7A_KAM_KCB_KD4_KI3_KI6_KPB_KRV_KSG_KTI_KU9_KV7_KWP_LHD_LPA_MAH_MF1_N38_N53_NAM_NCH_NF6_NKD_NYS_P8N_PSC_PZ8_PZG_QK2_QT5_QTZ_R9M_R9N_RFD_RIA_RSR_RT5_RYC_RYO_S80_SLM_SP9_SW4_T3V_T4L_T8Z_TAM_TDM_TGE_TQ5_TRG_TSQ_U05_U2K_U5G_UBI_UBJ_UBK_UCV_UE1_UE4_UED_UEN_UET_UEU_UF2_UFB_UG1_UGN_UH5_UJN_UK3_UKK_UKL_UKT_UKW_UKZ_ULM_UMN_UOW_UQA_URC_URF_URW_UTJ_UUQ_UV2_UV6_UVN_UVX_UVZ_V8D_VBY_VJQ_VK3_VRD_VRF_VRG_VRH_VRK_VRL_VRM_VRN_VRQ_VRR_VSX_VV4_W0H_WD9_WLN_WMI_WNS_X88_XL8_XRJ_Y5T_YF5_YM8_Z7X_ZL6_ZM9gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Chevrolet",
+        "mileage": 0.0,
+        "model": "Silverado EV",
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "87405.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "87405.0"
+            },
+            "discounts": {
+              "oem": {
+                "prefix": "$",
+                "value": "2205.0"
+              }
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "87405.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "87527.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "rearWheel": "Single",
+        "silhouetteImage": {
+          "url": "https://www.chevrolet.com/shopping/public-assets/aec-web/chevrolet/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "In Transit"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "estimatedDeliveryDate": "December 08, 2026",
+          "stockNumber": "T27240",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {
+            "value": "IN TRANSIT"
+          }
+        ],
+        "variant": {
+          "chromeStyleId": "488597",
+          "code": "CT35843_2TR",
+          "name": "Trail Boss - Extended Range"
+        },
+        "vehicleType": "Truck",
+        "wishlisted": false,
+        "year": "2027"
+      },
+      {
+        "baseExteriorColor": "Tan",
+        "bodyStyle": "Crew Cab",
+        "boxType": "Short Box",
+        "dealer": {
+          "bac": "114691",
+          "distance": {
+            "unit": "MILES",
+            "value": 83
+          },
+          "name": "PARADISE CHEVROLET CADILLAC",
+          "postalCode": "925914602"
+        },
+        "driveType": "4WD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GC405EL7VU400946",
+        "images": [
+          {
+            "url": "https://cgi.chevrolet.com/mmgprod-us/dynres/prove/image.gen?i=2027%2FCT35843%2FCT35843__3TR%2FG42_0ST_1NF_1SZ_2NF_2ST_3ST_3TR_4PE_4ST_5A7_5FC_5ST_65C_6X1_7X1_8X2_9H8_9L3_9X2_A2X_A45_A7K_AAC_AGJ_AHV_AKO_AL0_AR9_ARU_AS2_AS3_ASV_AT8_ATH_AU3_AVI_AVK_AVU_AXK_AYH_B30_BKG_BKL_BOY_BTT_BTV_BVE_C49_C59_C7G_CA3_CE1_CGN_CJ2_CPL_CTB_CTT_D53_D75_DEH_DNS_DP6_DRZ_DV0_DX6_E63_EB9_EBI_EF7_EMI_EN0_EN5_EPH_ESG_ETN_F46_F89_FJP_G3G_HS1_I27_IKP_IVE_JBV_JCF_JL1_JSV_K12_K2O_K7A_KAM_KCB_KD4_KI3_KI6_KPB_KRV_KSG_KTI_KU9_KV7_KWP_LHD_LPA_MAH_MF1_N38_N53_NAM_NCH_NF6_NKD_NYS_P8N_PSC_PZ8_PZG_QK2_QT5_QTZ_R9M_R9N_RFD_RSR_RT5_S80_SLM_SP9_SW4_T3V_T4L_T8Z_TAM_TDM_TGE_TQ5_TRG_TSQ_U05_U2K_U5G_UBI_UBJ_UBK_UCV_UE1_UE4_UED_UEN_UET_UEU_UF2_UFB_UG1_UGN_UH5_UJN_UK3_UKK_UKL_UKT_UKW_UKZ_ULM_UMN_UOW_UQA_URC_URF_URW_UTJ_UUQ_UV2_UV6_UVN_UVX_UVZ_V8D_VBY_VJQ_VK3_VRD_VRF_VRG_VRH_VRK_VRL_VRM_VRN_VRQ_VRR_VSX_VV4_W0H_WD9_WLN_WMI_WNS_X88_XL8_XRJ_Y5T_YF5_YM8_Z7X_ZL6_ZM9gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Chevrolet",
+        "mileage": 0.0,
+        "model": "Silverado EV",
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "0.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "0.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "90395.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "0.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "rearWheel": "Single",
+        "silhouetteImage": {
+          "url": "https://www.chevrolet.com/shopping/public-assets/aec-web/chevrolet/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "In Transit"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "estimatedDeliveryDate": "December 17, 2026",
+          "stockNumber": "GHVF82*O",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {
+            "value": "IN TRANSIT"
+          }
+        ],
+        "variant": {
+          "chromeStyleId": "488598",
+          "code": "CT35843_3TR",
+          "name": "Trail Boss - Max Range"
+        },
+        "vehicleType": "Truck",
+        "wishlisted": false,
+        "year": "2027"
+      }
+    ],
+    "pagination": {
+      "size": 5
+    }
+  },
+  "status": "success"
+}
