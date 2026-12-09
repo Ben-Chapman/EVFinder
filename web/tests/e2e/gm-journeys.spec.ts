@@ -1,5 +1,5 @@
-import { expect, test, type Page } from '@playwright/test';
-import { installOfflineRoutes } from './helpers.ts';
+import { expect, test } from '@playwright/test';
+import { installOfflineRoutes, openFirstVehicle, resultRows } from './helpers.ts';
 
 interface GmMake {
 	make: string;
@@ -40,15 +40,11 @@ const GM_MAKES: GmMake[] = [
 // GM dealers carry only a ZIP+4, so pins come from the offline ZCTA registry (UPS-011).
 const GM_PRECISION = 'ZIP';
 
-async function resultRows(page: Page) {
-	const wide = await page.evaluate(() => window.innerWidth >= 1024);
-	return wide ? page.locator('tbody tr') : page.getByRole('list', { name: 'Vehicles' }).locator('li');
-}
-
 for (const gm of GM_MAKES) {
 	test.describe(`${gm.make} journey (GM AEC, offline cassettes)`, () => {
 		test('picker -> search -> Builds · Map · Compare -> Window Sticker -> outbound links', async ({
-			page
+			page,
+			browserName
 		}) => {
 			const externalHosts = await installOfflineRoutes(page);
 			const consoleErrors: string[] = [];
@@ -74,7 +70,7 @@ for (const gm of GM_MAKES) {
 			await page.locator('[data-model-picker]').click();
 			await pickerSearch.fill(gm.model);
 			await page
-				.getByRole('button', { pressed: false, name: new RegExp(`${gm.make} ${gm.model}`) })
+				.getByRole('button', { pressed: false, name: new RegExp(`^${gm.make} ${gm.model}(?!-)\\b`) })
 				.first()
 				.click();
 			// Drop every preselected vehicle except the one under test (the default model may share the make).
@@ -99,9 +95,9 @@ for (const gm of GM_MAKES) {
 			await expect(page).toHaveURL(
 				new RegExp(`/inventory/${gm.slug}/${gm.modelSlug}\\?zip=90210&radius=25(&|$)`)
 			);
-			let rows = resultRows(page);
-			await expect((await rows).first()).toBeVisible();
-			expect(await (await rows).count()).toBeGreaterThan(0);
+			const rows = await resultRows(page);
+			await expect(rows.first()).toBeVisible();
+			expect(await rows.count()).toBeGreaterThan(0);
 			expect(inventoryRequests).toHaveLength(1);
 
 			// Builds view renders the brand's hotlinked configurator image.
@@ -113,19 +109,29 @@ for (const gm of GM_MAKES) {
 			// Map view: origin marker and ZIP-precision dealer pins (UPS-011).
 			await page.getByRole('tab', { name: 'Map' }).click();
 			await expect(page).toHaveURL(/view=map/);
-			await expect(page.locator('[data-origin-zip="90210"]')).toBeVisible();
-			const pins = page.locator('button.evf-pin');
-			await expect(pins.first()).toBeVisible();
-			await expect(pins.first()).toHaveAttribute('data-precision', GM_PRECISION);
+			await expect(page.getByRole('region', { name: 'Dealer map' })).toBeVisible();
+			const mapCanvas = page.locator('.maplibregl-canvas');
+			if (browserName !== 'firefox') {
+				await expect(mapCanvas).toBeVisible();
+			} else {
+				await expect(
+					mapCanvas.or(page.getByText('Map unavailable. Use the Dealers view instead.'))
+				).toBeVisible();
+			}
+			if (await mapCanvas.isVisible()) {
+				await expect(page.locator('[data-origin-zip="90210"]')).toBeVisible();
+				const pins = page.locator('button.evf-pin');
+				await expect(pins.first()).toBeVisible();
+				await expect(pins.first()).toHaveAttribute('data-precision', GM_PRECISION);
+			}
 
 			await page.getByRole('tab', { name: 'Compare' }).click();
 			await expect(page).toHaveURL(/view=table/);
-			rows = resultRows(page);
-			await expect((await rows).first()).toBeVisible();
+			await expect((await resultRows(page)).first()).toBeVisible();
 			expect(inventoryRequests).toHaveLength(1);
 
 			// Window Sticker: GM AEC detail (EPA range, dealer) plus outbound links that leave the app safely.
-			await (await rows).first().click();
+			await openFirstVehicle(page);
 			const dialog = page.getByRole('dialog');
 			await expect(dialog).toBeVisible();
 			const vin = new URL(page.url()).searchParams.get('vin') ?? '';

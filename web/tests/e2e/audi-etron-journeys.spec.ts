@@ -26,7 +26,8 @@ const LONG_NAME_MODELS = [
 
 test.describe('Audi e-tron core E2E journeys', () => {
 	test('landing picker -> Audi Q6 e-tron search -> Builds, Map, Compare -> Window Sticker -> dealer listing', async ({
-		page
+		page,
+		browserName
 	}) => {
 		const externalHosts = await installOfflineRoutes(page);
 
@@ -79,6 +80,13 @@ test.describe('Audi e-tron core E2E journeys', () => {
 		const mapRegion = page.getByRole('region', { name: 'Dealer map' });
 		await expect(mapRegion).toBeVisible();
 		const mapCanvas = page.locator('.maplibregl-canvas');
+		if (browserName !== 'firefox') {
+			await expect(mapCanvas).toBeVisible();
+		} else {
+			await expect(
+				mapCanvas.or(page.getByText('Map unavailable. Use the Dealers view instead.'))
+			).toBeVisible();
+		}
 		if (await mapCanvas.isVisible()) {
 			await expect(page.locator('[data-origin-zip="90210"]')).toContainText('90210');
 			const dealerPins = page.locator('button.evf-pin');

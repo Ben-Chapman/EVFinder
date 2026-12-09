@@ -239,6 +239,7 @@ test.describe('Hyundai Motor Group journeys', () => {
 		await installOfflineRoutes(page);
 		await page.goto('/');
 		await page.locator('[data-model-picker]').click();
+		await expect(page.getByRole('searchbox', { name: 'Search the EV catalog' })).toBeVisible();
 		// Two-pane picker groups under a "Makes" list; the phone sheet uses per-make headings.
 		const makeNames = page.locator('[aria-label="Makes"] button span:first-child');
 		const sheetHeadings = page.getByRole('dialog').locator('h3');
@@ -260,10 +261,10 @@ test.describe('Hyundai Motor Group journeys', () => {
 
 		await page.goto('/');
 		await page.locator('[data-model-picker]').click();
+		await expect(page.getByRole('searchbox', { name: 'Search the EV catalog' })).toBeVisible();
 		// The two-pane picker lists one make at a time; the phone sheet lists every make.
 		const kiaMake = page.locator('[aria-label="Makes"] button', { hasText: 'Kia' });
 		if ((await kiaMake.count()) > 0) await kiaMake.click();
-		await expect(page.getByRole('searchbox', { name: 'Search the EV catalog' })).toBeVisible();
 		await expect(page.getByRole('button', { name: /^Kia EV3/ })).toBeVisible();
 		await expect(page.getByRole('button', { name: /^Kia EV6/ })).toBeVisible();
 

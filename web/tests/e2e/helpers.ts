@@ -266,4 +266,6 @@ export async function chooseModelOnLanding(
 	await expect(defaultRow).toHaveAttribute('aria-pressed', 'false');
 	await expect(picker).not.toHaveAttribute('aria-label', /Hyundai IONIQ 5/);
 	await page.getByRole('button', { name: /^Done/ }).click();
+	await expect(pickerSearch).toBeHidden();
+	await expect(picker).not.toContainText('IONIQ 5');
 }

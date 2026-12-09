@@ -21,7 +21,8 @@ const PHONE_WIDTHS = [320, 390] as const;
 
 test.describe('BMW core E2E journeys', () => {
 	test('landing picker -> BMW i5 search -> Builds, Map, Compare -> Window Sticker -> dealer listing', async ({
-		page
+		page,
+		browserName
 	}) => {
 		const externalHosts = await installOfflineRoutes(page);
 
@@ -69,7 +70,15 @@ test.describe('BMW core E2E journeys', () => {
 		await page.getByRole('tab', { name: 'Map' }).click();
 		await expect(page).toHaveURL(/view=map/);
 		await expect(page.getByRole('region', { name: 'Dealer map' })).toBeVisible();
-		if (await page.locator('.maplibregl-canvas').isVisible()) {
+		const mapCanvas = page.locator('.maplibregl-canvas');
+		if (browserName !== 'firefox') {
+			await expect(mapCanvas).toBeVisible();
+		} else {
+			await expect(
+				mapCanvas.or(page.getByText('Map unavailable. Use the Dealers view instead.'))
+			).toBeVisible();
+		}
+		if (await mapCanvas.isVisible()) {
 			await expect(page.locator('[data-origin-zip="90210"]')).toContainText('90210');
 			const dealerPins = page.locator('button.evf-pin');
 			await expect(dealerPins.first()).toBeVisible();
