@@ -69,6 +69,21 @@ class AdapterFixtureSpec:
 # Wave 1 lanes append their AdapterFixtureSpec here when merging each make.
 ADAPTER_FIXTURE_SPECS: tuple[AdapterFixtureSpec, ...] = (
     AdapterFixtureSpec(
+        adapter_id="cadillac",
+        make_slug="cadillac",
+        model_slug="lyriq",
+        search_zip="90210",
+        radius_mi=25,
+        search_cassettes=(
+            CASSETTES_ROOT / "cadillac" / "lyriq_90210_p1.json",
+            CASSETTES_ROOT / "cadillac" / "lyriq_90210_facets.json",
+        ),
+        empty_cassette=CASSETTES_ROOT / "cadillac" / "lyriq_empty_99701.json",
+        detail_vin="1GYKPURK5VZ305779",
+        detail_ref={"model_slug": "lyriq", "model_year": 2027},
+        detail_cassette=CASSETTES_ROOT / "cadillac" / "lyriq_vin_detail.json",
+    ),
+    AdapterFixtureSpec(
         adapter_id="chevrolet",
         make_slug="chevrolet",
         model_slug="equinox-ev",

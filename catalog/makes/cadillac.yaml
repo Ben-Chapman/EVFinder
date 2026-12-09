@@ -4,10 +4,7 @@ name: "Cadillac"
 brandColor: "#8e1b27"
 adapter: cadillac
 availability:
-  enabled: false
-  notice:
-    title: Inventory not available
-    body: "Cadillac inventory is not available at this time."
+  enabled: true
 models:
   - slug: "escalade-iq"
     displayName: "ESCALADE IQ"
@@ -74,6 +71,11 @@ models:
     lifecycle: active
     commercial: false
     supportedYears: [2026, 2027]
+    availability:
+      enabled: false
+      notice:
+        title: Coming soon
+        body: "Cadillac OPTIQ-V inventory search is being finalized and will be available shortly."
     upstream:
       model: "optiq"
       series: "V-Series"

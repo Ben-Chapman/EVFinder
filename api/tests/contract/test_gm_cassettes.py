@@ -15,6 +15,7 @@ import pytest
 from evfinder.catalog.models import Catalog
 from tests.conftest import schema_validator
 from tests.support.gm_cassettes import (
+    CADILLAC_CASSETTES,
     CHEVROLET_CASSETTES,
     GMC_CASSETTES,
     GmMakeCassettes,
@@ -24,7 +25,7 @@ from tests.support.gm_cassettes import (
 from tests.support.gm_harness import gm_harness
 
 UNLISTED_VIN = "1G000000000000000"
-GM_BUNDLES = (CHEVROLET_CASSETTES, GMC_CASSETTES)
+GM_BUNDLES = (CHEVROLET_CASSETTES, GMC_CASSETTES, CADILLAC_CASSETTES)
 
 pytestmark = pytest.mark.parametrize("bundle", GM_BUNDLES, ids=lambda b: b.make)
 

@@ -442,9 +442,7 @@ class GmAecAdapter:
         radius = min(max(1, q.radius_mi), MAX_GM_RADIUS_MILES)
         filters: dict[str, Any] = {}
         if self._config.include_ev_category_filter and include_years:
-            series_val = q.model.upstream.get("series")
-            if not series_val:
-                filters["vehicleCategory"] = {"values": ["EV"]}
+            filters["vehicleCategory"] = {"values": ["EV"]}
         if include_years and q.years:
             filters["year"] = {"values": [str(y) for y in q.years]}
         filters["model"] = {"values": [model_code]}

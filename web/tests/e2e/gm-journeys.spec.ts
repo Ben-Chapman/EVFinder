@@ -27,6 +27,13 @@ const GM_MAKES: GmMake[] = [
 		model: 'Sierra EV',
 		modelSlug: 'sierra-ev',
 		imageHost: 'cgi.gmc.com'
+	},
+	{
+		make: 'Cadillac',
+		slug: 'cadillac',
+		model: 'LYRIQ',
+		modelSlug: 'lyriq',
+		imageHost: 'cgi.cadillac.com'
 	}
 ];
 

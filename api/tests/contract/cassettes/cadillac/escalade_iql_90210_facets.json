@@ -1,0 +1,666 @@
+{
+  "data": {
+    "baseExteriorColor": [
+      {
+        "count": 38,
+        "displayValue": "Black",
+        "id": "2066841689",
+        "values": [
+          "black"
+        ]
+      },
+      {
+        "count": 18,
+        "displayValue": "White",
+        "id": "-1630353041",
+        "values": [
+          "white"
+        ]
+      },
+      {
+        "count": 7,
+        "displayValue": "Tan",
+        "id": "87592887",
+        "values": [
+          "tan"
+        ]
+      },
+      {
+        "count": 3,
+        "displayValue": "Red",
+        "id": "87536839",
+        "values": [
+          "red"
+        ]
+      },
+      {
+        "count": 2,
+        "displayValue": "Blue",
+        "id": "-1595876408",
+        "values": [
+          "blue"
+        ]
+      },
+      {
+        "count": 2,
+        "displayValue": "Gray",
+        "id": "-1591098657",
+        "values": [
+          "gray"
+        ]
+      }
+    ],
+    "baseInteriorColor": [
+      {
+        "count": 54,
+        "displayValue": "Black",
+        "id": "2066841689",
+        "values": [
+          "black"
+        ]
+      },
+      {
+        "count": 7,
+        "displayValue": "Brown",
+        "id": "2072819202",
+        "values": [
+          "brown"
+        ]
+      },
+      {
+        "count": 5,
+        "displayValue": "Gray",
+        "id": "-1591098657",
+        "values": [
+          "gray"
+        ]
+      },
+      {
+        "count": 2,
+        "displayValue": "Blue",
+        "id": "-1595876408",
+        "values": [
+          "blue"
+        ]
+      },
+      {
+        "count": 2,
+        "displayValue": "Other",
+        "id": "-1848347800",
+        "values": [
+          "other"
+        ]
+      }
+    ],
+    "bodyType": [
+      {
+        "count": 70,
+        "displayValue": "SUV",
+        "id": "86597508",
+        "values": [
+          "SUV"
+        ]
+      }
+    ],
+    "cab": [
+      {
+        "count": 70,
+        "displayValue": "SUV",
+        "id": "86597508",
+        "values": [
+          "SUV"
+        ]
+      }
+    ],
+    "cash": {
+      "range": {
+        "max": 166663.0,
+        "min": 123137.0
+      }
+    },
+    "count": 70,
+    "driveType": [
+      {
+        "count": 70,
+        "displayValue": "All Wheel Drive",
+        "id": "86062634",
+        "values": [
+          "AWD"
+        ]
+      }
+    ],
+    "driveTypeName": [
+      {
+        "count": 70,
+        "displayValue": "All Wheel Drive",
+        "id": "-646509742",
+        "values": [
+          "All Wheel Drive"
+        ]
+      }
+    ],
+    "exteriorColor": [
+      {
+        "count": 38,
+        "displayValue": "Black Raven",
+        "id": "86221106",
+        "url": "https://cgi.gm.com/mmgprod-us/dynres/prove/singlelayer/pngs/optionImagery/US/cadillac/2026/6T35756/gmds2/GBA.jpg",
+        "values": [
+          "GBA"
+        ]
+      },
+      {
+        "count": 18,
+        "displayValue": "Vibrant White Tricoat",
+        "id": "86207931",
+        "url": "https://cgi.gm.com/mmgprod-us/dynres/prove/singlelayer/pngs/optionImagery/US/cadillac/2026/6T35756/gmds2/G4J.jpg",
+        "values": [
+          "G4J"
+        ]
+      },
+      {
+        "count": 7,
+        "displayValue": "Sandstone",
+        "id": "86207187",
+        "url": "https://cgi.gm.com/mmgprod-us/dynres/prove/singlelayer/pngs/optionImagery/US/cadillac/2026/6T35756/gmds2/G42.jpg",
+        "values": [
+          "G42"
+        ]
+      },
+      {
+        "count": 3,
+        "displayValue": "Black Cherry Tintcoat",
+        "id": "86220176",
+        "url": "https://cgi.gm.com/mmgprod-us/dynres/prove/singlelayer/pngs/optionImagery/US/cadillac/2026/6T35756/gmds2/GAB.jpg",
+        "values": [
+          "GAB"
+        ]
+      },
+      {
+        "count": 2,
+        "displayValue": "Deep Space Metallic (no Longer Available To Order)",
+        "id": "86220393",
+        "url": "https://cgi.gm.com/mmgprod-us/dynres/prove/singlelayer/pngs/optionImagery/US/cadillac/2026/6T35756/gmds2/GAI.jpg",
+        "values": [
+          "GAI"
+        ]
+      },
+      {
+        "count": 1,
+        "displayValue": "Magnus Metal Frost (no Longer Available To Order)",
+        "id": "86221447",
+        "url": "https://cgi.gm.com/mmgprod-us/dynres/prove/singlelayer/pngs/optionImagery/US/cadillac/2026/6T35756/gmds2/GBL.jpg",
+        "values": [
+          "GBL"
+        ]
+      },
+      {
+        "count": 1,
+        "displayValue": "Luna Metallic (no Longer Available To Order)",
+        "id": "86233072",
+        "url": "https://cgi.gm.com/mmgprod-us/dynres/prove/singlelayer/pngs/optionImagery/US/cadillac/2026/6T35756/gmds2/GNO.jpg",
+        "values": [
+          "GNO"
+        ]
+      }
+    ],
+    "fuelType": [
+      {
+        "count": 66,
+        "displayValue": "Electric Fuel System",
+        "id": "679485484",
+        "values": [
+          "Electric Fuel System"
+        ]
+      }
+    ],
+    "interiorColor": [
+      {
+        "count": 53,
+        "displayValue": "Backen Black with Santorini Accents, Inteluxe Seats with Fjord (chevron) quilting pattern",
+        "id": "86240419",
+        "url": "https://cgi.gm.com/mmgprod-us/dynres/prove/singlelayer/pngs/optionImagery/US/cadillac/2026/6T35756/gmds2/H7D.jpg",
+        "values": [
+          "H7D"
+        ]
+      },
+      {
+        "count": 7,
+        "displayValue": "Camelia with Backen Black accents, Nouveauluxe seats with Evren (back inserts) and Cygnus (seat cushion) perforated pattern",
+        "id": "86172839",
+        "url": "https://cgi.gm.com/mmgprod-us/dynres/prove/singlelayer/pngs/optionImagery/US/cadillac/2026/6T35756/gmds2/EMY.jpg",
+        "values": [
+          "EMY"
+        ]
+      },
+      {
+        "count": 5,
+        "displayValue": "Sheer Gray with Dark Medium Cinder accents, Inteluxe seats with Fjord (chevron) quilting pattern",
+        "id": "86173087",
+        "url": "https://cgi.gm.com/mmgprod-us/dynres/prove/singlelayer/pngs/optionImagery/US/cadillac/2026/6T35756/gmds2/ENB.jpg",
+        "values": [
+          "ENB"
+        ]
+      },
+      {
+        "count": 3,
+        "displayValue": "Black with Medium Dark Cinder Grey, Nouveauluxe seats with Carrington Falls perforated pattern",
+        "id": "86172808",
+        "url": "https://cgi.gm.com/mmgprod-us/dynres/prove/singlelayer/pngs/optionImagery/US/cadillac/2026/6T35756/gmds2/EMX.jpg",
+        "values": [
+          "EMX"
+        ]
+      },
+      {
+        "count": 2,
+        "displayValue": "Harbor Blue with Backen Black accents, Nouveauluxe seats with Carrington Falls perforated pattern",
+        "id": "86173366",
+        "url": "https://cgi.gm.com/mmgprod-us/dynres/prove/singlelayer/pngs/optionImagery/US/cadillac/2026/6T35756/gmds2/ENK.jpg",
+        "values": [
+          "ENK"
+        ]
+      }
+    ],
+    "keyFeatures": [
+      {
+        "count": 70,
+        "displayValue": "Adaptive Cruise Control",
+        "id": "1384138588",
+        "values": [
+          "Adaptive Cruise Control"
+        ]
+      },
+      {
+        "count": 70,
+        "displayValue": "Automatic Emergency Braking",
+        "id": "866902068",
+        "values": [
+          "Automatic Emergency Braking"
+        ]
+      },
+      {
+        "count": 70,
+        "displayValue": "Forward Collision Alert",
+        "id": "793561829",
+        "values": [
+          "Forward Collision Alert"
+        ]
+      },
+      {
+        "count": 70,
+        "displayValue": "HD Surround Vision",
+        "id": "958685948",
+        "values": [
+          "HD Surround Vision"
+        ]
+      },
+      {
+        "count": 70,
+        "displayValue": "Head-Up Display",
+        "id": "-1729996338",
+        "values": [
+          "Head-Up Display"
+        ]
+      },
+      {
+        "count": 70,
+        "displayValue": "Heated Steering Wheel",
+        "id": "986342811",
+        "values": [
+          "Heated Steering Wheel"
+        ]
+      },
+      {
+        "count": 70,
+        "displayValue": "Rear Camera Mirror",
+        "id": "447203364",
+        "values": [
+          "Rear Camera Mirror"
+        ]
+      },
+      {
+        "count": 70,
+        "displayValue": "Sunroof",
+        "id": "1371391160",
+        "values": [
+          "Sunroof"
+        ]
+      },
+      {
+        "count": 70,
+        "displayValue": "Super Cruise",
+        "id": "1268083144",
+        "values": [
+          "Super Cruise"
+        ]
+      },
+      {
+        "count": 70,
+        "displayValue": "Teen Driver",
+        "id": "-179434038",
+        "values": [
+          "Teen Driver"
+        ]
+      },
+      {
+        "count": 70,
+        "displayValue": "Wireless Charging",
+        "id": "-27933275",
+        "values": [
+          "Wireless Charging"
+        ]
+      }
+    ],
+    "model": [
+      {
+        "count": 231,
+        "displayValue": "LYRIQ",
+        "id": "-1929315925",
+        "values": [
+          "lyriq"
+        ]
+      },
+      {
+        "count": 72,
+        "displayValue": "ESCALADE",
+        "id": "535866976",
+        "values": [
+          "escalade"
+        ]
+      },
+      {
+        "count": 112,
+        "displayValue": "ESCALADE ESV",
+        "id": "1040616568",
+        "values": [
+          "escalade esv"
+        ]
+      },
+      {
+        "count": 110,
+        "displayValue": "ESCALADE IQ",
+        "id": "-382069966",
+        "values": [
+          "escalade iq"
+        ]
+      },
+      {
+        "count": 70,
+        "displayValue": "ESCALADE IQL",
+        "id": "1040733500",
+        "values": [
+          "escalade iql"
+        ]
+      },
+      {
+        "count": 58,
+        "displayValue": "VISTIQ",
+        "id": "149028518",
+        "values": [
+          "vistiq"
+        ]
+      },
+      {
+        "count": 173,
+        "displayValue": "OPTIQ",
+        "id": "-1851680579",
+        "values": [
+          "optiq"
+        ]
+      },
+      {
+        "count": 1,
+        "displayValue": "XT6",
+        "id": "87728574",
+        "values": [
+          "xt6"
+        ]
+      },
+      {
+        "count": 72,
+        "displayValue": "XT5",
+        "id": "87728543",
+        "values": [
+          "xt5"
+        ]
+      },
+      {
+        "count": 104,
+        "displayValue": "CT5",
+        "id": "87102932",
+        "values": [
+          "ct5"
+        ]
+      },
+      {
+        "count": 6,
+        "displayValue": "CT5-V",
+        "id": "2101496651",
+        "values": [
+          "ct5-v"
+        ]
+      },
+      {
+        "count": 8,
+        "displayValue": "CT4",
+        "id": "87102901",
+        "values": [
+          "ct4"
+        ]
+      }
+    ],
+    "modelVariant": [
+      {
+        "count": 70,
+        "displayValue": "ESCALADE IQL",
+        "id": "1040733500",
+        "values": [
+          "escalade iql"
+        ],
+        "yearVariant": [
+          {
+            "count": 36,
+            "displayValue": "Sport",
+            "id": "-1678944526",
+            "values": [
+              "2026_6T35756_Sport"
+            ]
+          },
+          {
+            "count": 22,
+            "displayValue": "Luxury",
+            "id": "2021281927",
+            "values": [
+              "2026_6T35756_Luxury"
+            ]
+          },
+          {
+            "count": 9,
+            "displayValue": "Premium Sport",
+            "id": "1507312635",
+            "values": [
+              "2026_6T35756_Premium Sport"
+            ]
+          },
+          {
+            "count": 3,
+            "displayValue": "Premium Luxury",
+            "id": "2011006110",
+            "values": [
+              "2026_6T35756_Premium Luxury"
+            ]
+          }
+        ]
+      }
+    ],
+    "packages": [
+      {
+        "count": 1,
+        "description": "<ul><li>8-inch Rear Command Center</li><li>Second row executive seating</li><li>Second row ventilated seats</li><li>Heated second row seat cushion and back with dual mode switches</li><li>14-way power second row seating, including 6-way power adjustment, 4-way lumbar adjustment, 2-way shoulder adjustment and 2-way back bolster adjustment</li><li>10-point power massage second row seat adjuster</li><li>Second row dual Wireless Charging<sup>1</sup></li><li>Second row floor console with stowable tray tables</li><li>42-Speaker AKG<sup>&reg;</sup> audio system</li></ul>",
+        "disclosure": "<sup>1</sup> The system wirelessly charges one compatible mobile device. Some phones have built-in wireless charging technology and others require a special adaptor/back cover. To check for phone or other device compatibility, see <a href=\"https://my.cadillac.com/learnAbout/wireless-charging\" target=\"_blank\">my.cadillac.com/learnAbout/wireless-charging</a> or consult your carrier.",
+        "displayValue": "Executive Second Row Seating Package",
+        "id": "86043011",
+        "values": [
+          "ABV"
+        ]
+      },
+      {
+        "count": 12,
+        "description": "<ul><li>Integrated cargo liner</li><li>Contoured integrated floor liners for all rows, as well as cargo</li></ul>",
+        "displayValue": "Floor Liner Package",
+        "id": "86491302",
+        "values": [
+          "PDF"
+        ]
+      },
+      {
+        "count": 3,
+        "description": "<ul><li>22\" Polished wheels with Dark Android Pockets</li><li>Perimeter Illumination</li></ul>",
+        "displayValue": "Radiant Package",
+        "id": "86491798",
+        "values": [
+          "PDV"
+        ]
+      },
+      {
+        "count": 8,
+        "description": "<ul><li>SLT Convenience Package</li><ul style=\"list-style-type:circle\"><li>Bucket seats</li><li>Center console</li><li>Heated and ventilated front seats</li><li>Rear power sliding window</li><li>Universal Home Remote</li><li>2 USB ports with auxiliary input<sup>1</sup></li><li>Rear heated outboard seats on Crew Cab models</li></ul><li>20\" Polished aluminum wheels</li><li>6\" Chrome tubular rectangular assist steps </li></ul>",
+        "disclosure": "<sup>1</sup> Not compatible with all devices.",
+        "displayValue": "SLT Premium Package",
+        "id": "86491178",
+        "values": [
+          "PDB"
+        ]
+      }
+    ],
+    "rows": [
+      {
+        "count": 70,
+        "displayValue": "3",
+        "id": "89125",
+        "values": [
+          "3"
+        ]
+      }
+    ],
+    "seatsCount": [
+      {
+        "count": 70,
+        "displayValue": "7",
+        "id": "89249",
+        "values": [
+          "7"
+        ]
+      }
+    ],
+    "transmissionType": [
+      {
+        "count": 70,
+        "displayValue": "Electric",
+        "id": "770262213",
+        "values": [
+          "Electric"
+        ]
+      }
+    ],
+    "trim": [
+      {
+        "count": 36,
+        "displayValue": "Sport",
+        "id": "1641530276",
+        "values": [
+          "Sport"
+        ]
+      },
+      {
+        "count": 22,
+        "displayValue": "Luxury",
+        "id": "1876785685",
+        "values": [
+          "Luxury"
+        ]
+      },
+      {
+        "count": 9,
+        "displayValue": "Premium Sport",
+        "id": "-1943314771",
+        "values": [
+          "Premium Sport"
+        ]
+      },
+      {
+        "count": 3,
+        "displayValue": "Premium Luxury",
+        "id": "-1879228372",
+        "values": [
+          "Premium Luxury"
+        ]
+      }
+    ],
+    "vehicleCategory": [
+      {
+        "count": 70,
+        "displayValue": "EV",
+        "id": "2780049",
+        "values": [
+          "EV"
+        ]
+      }
+    ],
+    "vehicleType": [
+      {
+        "count": 70,
+        "displayValue": "SUV",
+        "id": "86597508",
+        "values": [
+          "SUV"
+        ]
+      }
+    ],
+    "wheel": [
+      {
+        "count": 43,
+        "displayValue": "Wheels, 22\" (55.9 cm) 10-spoke alloy with mask and polish",
+        "id": "86508817",
+        "values": [
+          "Q7M"
+        ]
+      },
+      {
+        "count": 11,
+        "displayValue": "Wheels, 24\" Aluminum",
+        "id": "86556774",
+        "values": [
+          "RJJ"
+        ]
+      },
+      {
+        "count": 10,
+        "displayValue": "Wheels, 24\" (61 cm) 7-spoke alloy with diamond cut face",
+        "id": "86551380",
+        "values": [
+          "RDV"
+        ]
+      },
+      {
+        "count": 6,
+        "displayValue": "Wheels, 24\" (61 cm) 7-spoke alloy with mask and polish",
+        "id": "86551194",
+        "values": [
+          "RDP"
+        ]
+      }
+    ],
+    "year": [
+      {
+        "count": 70,
+        "displayValue": "2026",
+        "id": "-1642058720",
+        "values": [
+          "2026"
+        ]
+      }
+    ]
+  },
+  "status": "success"
+}

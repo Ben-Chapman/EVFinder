@@ -1,0 +1,524 @@
+{
+  "data": {
+    "count": 27,
+    "hits": [
+      {
+        "baseExteriorColor": "Blue",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "319544",
+          "distance": {
+            "unit": "MILES",
+            "value": 204
+          },
+          "name": "BLACKSTONE CADILLAC",
+          "postalCode": "937105005"
+        },
+        "driveType": "AWD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GYXPZRLXVZ600095",
+        "images": [
+          {
+            "url": "https://cgi.cadillac.com/mmgprod-us/dynres/prove/image.gen?i=2027%2F6MD26%2F6MD26__1SV%2FGXC_0ST_1NF_1SV_1SZ_2NF_2ST_3ST_41T_4NK_4ST_5A7_5FC_5JR_5ST_65C_6X1_7X1_8X2_9L3_9T9_9X2_A2X_A44_A7K_A9U_AAB_ACH_AF6_AGG_AHE_AHH_AII_AKE_AKO_AL0_AQP_AR9_ARU_ASV_AT8_ATH_AVK_AVU_AXP_AYG_AZ7_B54_B71_B7G_B88_BOY_C6E_C70_C77_CAV_CE1_CFD_CFZ_CJ4_CMO_CPL_CTB_CTT_CWA_CWM_D06_D67_D75_DA5_DEG_DRZ_DXR_EC6_EF7_EN0_EPH_F45_FE5_FJP_GGC_H7D_HD7_HS1_I27_IKP_IVE_J6B_JBO_JCF_JF5_JFW_K28_K3Z_K4C_K6J_KA1_KA6_KI3_KI6_KRV_KSG_KU9_LHD_MAH_MDB_MF1_N38_N5L_NAM_NF6_NKR_NVS_P9C_PAN_PAP_PB4_PCP_PDF_PHY_PPW_PSC_PZ8_QSA_R6P_R9M_R9N_RIA_RIK_RSR_RYJ_RYK_RYW_S76_SBK_SLM_SSH_SUZ_T4Y_T8Z_TAU_TC2_TDM_TGE_TQ5_TR7_U05_U2K_U5G_UAS_UBD_UBI_UBK_UCV_UE1_UED_UEN_UEU_UFB_UG1_UGD_UGN_UH5_UKI_UKK_UKL_UKT_UKZ_ULM_UMN_UOW_UQP_URB_USK_UTJ_UTR_UTU_UTV_UUA_UV2_UVX_UVZ_V03_V4A_V8D_V92_VFF_VGC_VK3_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_VV4_WNS_X0E_XFD_XL8_Y40_Y66_Y7C_YF5_YM8gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Cadillac",
+        "mileage": 0.0,
+        "model": "LYRIQ",
+        "packageOemCodes": [
+          "1SV",
+          "CFZ",
+          "PDF",
+          "PCP"
+        ],
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "89715.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "90713.0"
+            },
+            "discounts": {
+              "oem": {
+                "prefix": "$",
+                "value": "1750.0"
+              }
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "89715.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "89085.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "silhouetteImage": {
+          "url": "https://www.cadillac.com/shopping/public-assets/aec-web/cadillac/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "11283",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "485169",
+          "code": "6MD26_1SV",
+          "name": "V-Series"
+        },
+        "vehicleType": "Performance",
+        "wishlisted": false,
+        "year": "2027"
+      },
+      {
+        "baseExteriorColor": "Black",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "319544",
+          "distance": {
+            "unit": "MILES",
+            "value": 204
+          },
+          "name": "BLACKSTONE CADILLAC",
+          "postalCode": "937105005"
+        },
+        "driveType": "AWD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GYXP3RL0VZ600166",
+        "images": [
+          {
+            "url": "https://cgi.cadillac.com/mmgprod-us/dynres/prove/image.gen?i=2027%2F6MD26%2F6MD26__1SM%2FGNW_02P_0ST_1NF_1SM_1SZ_2NF_2ST_3ST_41T_4NK_4ST_5A7_5FC_5JR_5ST_65C_6X1_7X1_8X2_9L3_9T9_9X2_A2X_A44_A7K_A9U_AAB_ACH_AF6_AGG_AHE_AHH_AII_AKE_AKO_AL0_AQP_AR9_ARU_ASV_AT8_ATH_AVK_AVU_AXP_AYG_AZ7_B54_B71_B7G_B88_BOY_C6E_C70_C77_CAJ_CAV_CE1_CFZ_CJ4_CMO_CPL_CTB_CTT_CWA_CWM_D06_D67_D75_DA5_DEG_DRZ_DXR_EC6_EF7_ELK_EN0_EPH_F45_FE5_FJP_GGC_HD7_HS1_I27_IKP_IVE_J6N_JBO_JCF_JF5_JFW_K2O_K3Z_K4C_K6J_KA1_KA6_KI3_KI6_KRV_KSG_KU9_LHD_MAH_MDB_MF1_N38_N5L_NAM_NF6_NKR_NVS_P9C_PAN_PAP_PB4_PCH_PCP_PDF_PHY_PPW_PSC_PZ8_QSA_R6P_R9M_R9N_RIA_RIK_RSR_RYJ_RYK_RYW_S76_SBK_SLM_SSH_SUZ_T4Y_T8Z_TAU_TC2_TDM_TGE_TQ5_TR7_U05_U2K_U5G_UAS_UBD_UBI_UBK_UCV_UE1_UED_UEN_UEU_UFB_UG1_UGD_UGN_UH5_UKI_UKK_UKL_UKT_UKZ_ULM_UMN_UOW_UQP_URB_USK_UTJ_UTR_UTU_UTV_UUA_UV2_UVX_UVZ_V03_V4A_V8D_V92_VFF_VGC_VK3_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_VV4_WNS_X0E_XFD_XL8_Y40_Y66_Y7C_YF5_YM8gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Cadillac",
+        "mileage": 0.0,
+        "model": "LYRIQ",
+        "packageOemCodes": [
+          "PCH",
+          "1SM",
+          "CFZ",
+          "PDF",
+          "PCP"
+        ],
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "97585.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "98583.0"
+            },
+            "discounts": {
+              "oem": {
+                "prefix": "$",
+                "value": "1750.0"
+              }
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "97585.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "96955.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "silhouetteImage": {
+          "url": "https://www.cadillac.com/shopping/public-assets/aec-web/cadillac/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "11282",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "485170",
+          "code": "6MD26_1SM",
+          "name": "V-Series Premium"
+        },
+        "vehicleType": "Performance",
+        "wishlisted": false,
+        "year": "2027"
+      },
+      {
+        "baseExteriorColor": "White",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "172791",
+          "distance": {
+            "unit": "MILES",
+            "value": 230
+          },
+          "name": "CADILLAC OF LAS VEGAS",
+          "postalCode": "891463403"
+        },
+        "driveType": "AWD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GYXPZRL7TZ602058",
+        "images": [
+          {
+            "url": "https://cgi.cadillac.com/mmgprod-us/dynres/prove/image.gen?i=2026%2F6MD26%2F6MD26__1SV%2FG4J_0ST_1NF_1SV_1SZ_2NF_2ST_3ST_41T_4NK_4ST_5A7_5FC_5ST_6X1_7X1_8X2_9L3_9T9_9X2_A2X_A44_A7K_A9U_AAB_ACH_AF6_AGG_AHE_AHH_AII_AKE_AKO_AL0_AQP_AR9_ARU_ASV_AT8_ATH_AVK_AVU_AXP_AYG_AZ7_B54_B71_B7G_B88_BOY_C6E_C70_C77_CE1_CFD_CJ4_CMO_CPL_CTB_CTT_CWA_CWM_D06_D67_D75_DA5_DEG_DRZ_DXR_EC6_EF7_EN0_EPH_F45_FE5_FE9_FJP_GF0_GGC_H7D_HD7_HS1_IKP_IVE_J26_J6A_JBO_JCF_JF5_JFW_K28_K3Z_K4C_K6J_KA1_KA6_KI3_KI6_KRV_KSG_KU9_LHD_MAH_MDB_MF1_N38_N5L_NAM_NF6_NKR_NVS_P9C_PAN_PAP_PB4_PHY_PPW_PSC_PZ8_QSA_R7T_R9M_R9N_RSR_RYJ_S76_SBK_SLM_SSH_SUZ_T4Y_T8Z_TAU_TC2_TDM_TGE_TQ5_TR7_U05_U2K_U5G_UAS_UBD_UBI_UBK_UCV_UE1_UEN_UEU_UFB_UG1_UGD_UGN_UH5_UKI_UKK_UKL_UKT_UKZ_ULM_UMN_UOW_UQP_URB_USK_UTJ_UTR_UTU_UTV_UUA_UV2_UVZ_V03_V4A_V8D_V92_VFF_VGC_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_VV4_WNO_X0E_XFD_XL8_Y40_Y66_Y7C_YM8gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Cadillac",
+        "mileage": 1.0,
+        "model": "LYRIQ",
+        "packageOemCodes": [
+          "1SV"
+        ],
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "81312.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "81312.0"
+            },
+            "discounts": {
+              "oem": {
+                "prefix": "$",
+                "value": "1750.0"
+              }
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "81315.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "80262.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "silhouetteImage": {
+          "url": "https://www.cadillac.com/shopping/public-assets/aec-web/cadillac/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "TZ602058",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "468080",
+          "code": "6MD26_1SV",
+          "name": "V-Series"
+        },
+        "vehicleType": "Performance",
+        "wishlisted": false,
+        "year": "2026"
+      },
+      {
+        "baseExteriorColor": "Black",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "172791",
+          "distance": {
+            "unit": "MILES",
+            "value": 230
+          },
+          "name": "CADILLAC OF LAS VEGAS",
+          "postalCode": "891463403"
+        },
+        "driveType": "AWD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GYXPZRL4VZ600240",
+        "images": [
+          {
+            "url": "https://cgi.cadillac.com/mmgprod-us/dynres/prove/image.gen?i=2027%2F6MD26%2F6MD26__1SV%2FGNW_02P_0ST_1NF_1SV_1SZ_2NF_2ST_3ST_41T_4NK_4ST_5A7_5FC_5ST_6X1_7X1_8X2_9L3_9T9_9X2_A2X_A44_A7K_A9U_AAB_ACH_AF6_AGG_AHE_AHH_AII_AKE_AKO_AL0_AQH_AQP_AR9_ARU_ASV_AT8_ATH_AVK_AVU_AXP_AYG_AZ7_B54_B71_B7G_B88_BOY_C6E_C70_C77_CAV_CE1_CFD_CJ4_CMO_CPL_CTB_CTT_CWA_CWM_D06_D67_D75_DA5_DEG_DRZ_DXR_EC6_EF7_EN0_EPH_F45_FE5_FJP_GF0_GGC_H7D_HD7_HS1_I27_IKP_IVE_J6N_JBO_JCF_JF5_JFW_K28_K3Z_K4C_K6J_KA1_KA6_KI3_KI6_KRV_KSG_KU9_LHD_MAH_MDB_MF1_N38_N5L_NAM_NB9_NF6_NKR_NVS_P9C_PAN_PAP_PB4_PDF_PHY_PPW_PSC_PZ8_QSA_R6P_R9M_R9N_R9Y_RIA_RSR_RYJ_RYK_RYW_S76_SBK_SLM_SSH_SUZ_T4Y_T8Z_TAU_TC2_TDM_TGE_TQ5_TR7_U05_U2K_U5G_UAS_UBD_UBI_UBK_UCV_UE1_UED_UEN_UEU_UFB_UG1_UGD_UGN_UH5_UKI_UKK_UKL_UKT_UKZ_ULM_UMN_UOW_UQP_URB_USK_UTJ_UTR_UTU_UTV_UUA_UV2_UVX_UVZ_V03_V4A_V8D_V92_VFF_VGC_VK3_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_VV4_WNS_X0E_XFD_XL8_Y40_Y66_Y7C_YF5_YM8gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Cadillac",
+        "mileage": 2.0,
+        "model": "LYRIQ",
+        "packageOemCodes": [
+          "GF0",
+          "1SV",
+          "PDF"
+        ],
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "86431.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "86431.0"
+            },
+            "discounts": {
+              "oem": {
+                "prefix": "$",
+                "value": "1750.0"
+              }
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "86289.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "85381.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "silhouetteImage": {
+          "url": "https://www.cadillac.com/shopping/public-assets/aec-web/cadillac/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "VZ600240",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "485169",
+          "code": "6MD26_1SV",
+          "name": "V-Series"
+        },
+        "vehicleType": "Performance",
+        "wishlisted": false,
+        "year": "2027"
+      },
+      {
+        "baseExteriorColor": "Silver",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "202691",
+          "distance": {
+            "unit": "MILES",
+            "value": 16
+          },
+          "name": "PENSKE CADILLAC OF SOUTH BAY",
+          "postalCode": "905045504"
+        },
+        "driveType": "AWD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GYXPZRL3VZ600388",
+        "images": [
+          {
+            "url": "https://cgi.cadillac.com/mmgprod-us/dynres/prove/image.gen?i=2027%2F6MD26%2F6MD26__1SV%2FGXD_02P_0ST_1NF_1SV_1SZ_2NF_2ST_3ST_41T_4NK_4ST_5A7_5FC_5ST_65C_6X1_7X1_8X2_9L3_9T9_9X2_A2X_A44_A7K_A9U_AAB_ACH_AF6_AGG_AHE_AHH_AII_AKE_AKO_AL0_AQH_AQP_AR9_ARU_ASV_AT8_ATH_AVK_AVU_AXP_AYG_AZ7_B54_B71_B7G_B88_BOY_C6E_C70_C77_CE1_CFD_CJ4_CMO_CPL_CTB_CTT_CWA_CWM_D06_D67_D75_DA5_DEG_DRZ_DXR_EC6_EF7_EN0_EPH_F45_FE5_FJP_GF0_GGC_H7D_HD7_HS1_I27_IKP_IVE_J6A_JBO_JCF_JF5_JFW_K28_K3Z_K4C_K6J_KA1_KA6_KI3_KI6_KRV_KSG_KU9_LHD_MAH_MDB_MF1_N38_N5L_NAM_NF6_NKR_NVS_P9C_PAN_PAP_PB4_PHY_PPW_PSC_PZ8_QSA_R9M_R9N_RSR_RYJ_RYK_RYW_S76_SBK_SLM_SSH_SUZ_T4Y_T8Z_TAU_TC2_TDM_TGE_TQ5_TR7_U05_U2K_U5G_UAS_UBD_UBI_UBK_UCV_UE1_UED_UEN_UEU_UFB_UG1_UGD_UGN_UH5_UKI_UKK_UKL_UKT_UKZ_ULM_UMN_UOW_UQP_URB_USK_UTJ_UTR_UTU_UTV_UUA_UV2_UVX_UVZ_V03_V4A_V8D_V92_VFF_VGC_VK3_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_VV4_WNS_X0E_XFD_XL8_Y40_Y66_Y7C_YF5_YM8gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Cadillac",
+        "mileage": 0.0,
+        "model": "LYRIQ",
+        "packageOemCodes": [
+          "GF0",
+          "1SV"
+        ],
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "81693.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "81693.0"
+            },
+            "discounts": {
+              "oem": {
+                "prefix": "$",
+                "value": "1750.0"
+              }
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "81693.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "80065.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "silhouetteImage": {
+          "url": "https://www.cadillac.com/shopping/public-assets/aec-web/cadillac/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "In Transit"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "estimatedDeliveryDate": "December 11, 2026",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {
+            "value": "IN TRANSIT"
+          }
+        ],
+        "variant": {
+          "chromeStyleId": "485169",
+          "code": "6MD26_1SV",
+          "name": "V-Series"
+        },
+        "vehicleType": "Performance",
+        "wishlisted": false,
+        "year": "2027"
+      },
+      {
+        "baseExteriorColor": "Black",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "114691",
+          "distance": {
+            "unit": "MILES",
+            "value": 83
+          },
+          "name": "PARADISE CADILLAC",
+          "postalCode": "925914602"
+        },
+        "driveType": "AWD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GYXPZRL4TZ601255",
+        "images": [
+          {
+            "url": "https://cgi.cadillac.com/mmgprod-us/dynres/prove/image.gen?i=2026%2F6MD26%2F6MD26__1SV%2FGB8_0ST_1NF_1SV_1SZ_2NF_2ST_3ST_4NK_4ST_5A7_5FC_5ST_65C_6X1_7X1_8X2_9L3_9T9_9X2_A2X_A44_A7K_A9U_AAB_ACH_AF6_AGG_AHE_AHH_AII_AKE_AKO_AL0_AQP_AR9_ARU_ASV_AT8_ATH_AVK_AVU_AXP_AYG_AZ7_B54_B71_B7G_B88_BOY_C6E_C70_C77_CE1_CFD_CJ4_CMO_CPL_CTB_CTT_CWA_CWM_D06_D67_D75_DA5_DEG_DRZ_DXR_EC6_EF7_EN0_EPH_F45_FE5_FJP_GF0_GGC_H7D_HD7_HS1_IKP_IVE_J26_J6N_JBO_JCF_JF5_JFW_K28_K3Z_K4C_K6J_KA1_KA6_KI3_KI6_KRV_KSG_KU9_LHD_MAH_MDB_MF1_N38_N5L_NAM_NF6_NKR_NVS_P9C_PAN_PAP_PB4_PHY_PPW_PSC_PZ8_QSA_R7T_R9M_R9N_RSR_RYJ_S76_SBK_SLM_SSH_SUZ_T4Y_T8Z_TAU_TC2_TDM_TGE_TQ5_TR7_U05_U2K_U5G_UAS_UBD_UBI_UBK_UCV_UE1_UEN_UEU_UFB_UG1_UGD_UGN_UH5_UKI_UKK_UKL_UKT_UKZ_ULM_UMN_UOW_UQP_URB_USK_UTJ_UTR_UTU_UTV_UUA_UV2_UVZ_V03_V4A_V8D_V92_VFF_VGC_VK3_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_VV4_WNO_X0E_XFD_XL8_Y40_Y66_Y7C_YF5_YM8gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Cadillac",
+        "mileage": 3514.0,
+        "model": "LYRIQ",
+        "packageOemCodes": [
+          "1SV"
+        ],
+        "pricing": {
+          "cash": {},
+          "specialIncentive": {}
+        },
+        "recall": {
+          "description": "This vehicle is temporarily unavailable. <br>Please contact dealer for details.",
+          "isRecalled": true,
+          "value": "Temporarily Unavailable"
+        },
+        "silhouetteImage": {
+          "url": "https://www.cadillac.com/shopping/public-assets/aec-web/cadillac/images/common/vehicle-fallback.png"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "B26079",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {
+            "disclosure": "<p>Courtesy Transportation and Demo vehicles may have higher mileage than standard new vehicle inventory. Contact dealership for more information.</p>",
+            "value": "COURTESY_VEHICLE"
+          }
+        ],
+        "variant": {
+          "chromeStyleId": "468080",
+          "code": "6MD26_1SV",
+          "name": "V-Series"
+        },
+        "vehicleType": "Performance",
+        "wishlisted": false,
+        "year": "2026"
+      },
+      {
+        "baseExteriorColor": "Black",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "317900",
+          "distance": {
+            "unit": "MILES",
+            "value": 91
+          },
+          "name": "PREMIER CADILLAC OF CARLSBAD",
+          "postalCode": "920084338"
+        },
+        "driveType": "AWD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GYXPZRL8TZ600853",
+        "images": [
+          {
+            "url": "https://cgi.cadillac.com/mmgprod-us/dynres/prove/image.gen?i=2026%2F6MD26%2F6MD26__1SV%2FGB8_0ST_1NF_1SV_1SZ_2NF_2ST_3ST_4NK_4ST_5A7_5FC_5ST_65C_6X1_7X1_8X2_9L3_9T9_9X2_A2X_A44_A7K_A9U_AAB_ACH_AF6_AGG_AHE_AHH_AII_AKE_AKO_AL0_AQP_AR9_ARU_ASV_AT8_ATH_AVK_AVU_AXP_AYG_AZ7_B54_B71_B7G_B88_BOY_C6E_C70_C77_CE1_CFD_CJ4_CMO_CPL_CTB_CTT_CWA_CWM_D06_D67_D75_DA5_DEG_DRZ_DXR_EC6_EF7_EN0_EPH_F45_FE5_FJP_GF0_GGC_H7D_HD7_HS1_IKP_IVE_J26_J6N_JBO_JCF_JF5_JFW_K28_K3Z_K4C_K6J_KA1_KA6_KI3_KI6_KRV_KSG_KU9_LHD_MAH_MDB_MF1_N38_N5L_NAM_NF6_NKR_NVS_P9C_PAN_PAP_PB4_PHY_PPW_PSC_PZ8_QSA_R6L_R7T_R9M_R9N_RSR_RYJ_S76_SBK_SLM_SSH_SUZ_T4Y_T8Z_TAU_TC2_TDM_TGE_TQ5_TR7_U05_U2K_U5G_UAS_UBD_UBI_UBK_UCV_UE1_UEN_UEU_UFB_UG1_UGD_UGN_UH5_UKI_UKK_UKL_UKT_UKZ_ULM_UMN_UOW_UQP_URB_USK_UTJ_UTR_UTU_UTV_UUA_UV2_UVZ_V03_V4A_V8D_V92_VFF_VGC_VK3_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_VV4_WNO_X0E_XFD_XL8_Y40_Y66_Y7C_YF5_YM8gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Cadillac",
+        "mileage": 4384.0,
+        "model": "LYRIQ",
+        "packageOemCodes": [
+          "1SV"
+        ],
+        "pricing": {
+          "cash": {},
+          "specialIncentive": {}
+        },
+        "recall": {
+          "description": "This vehicle is temporarily unavailable. <br>Please contact dealer for details.",
+          "isRecalled": true,
+          "value": "Temporarily Unavailable"
+        },
+        "silhouetteImage": {
+          "url": "https://www.cadillac.com/shopping/public-assets/aec-web/cadillac/images/common/vehicle-fallback.png"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "TZ600853",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {
+            "disclosure": "<p>Courtesy Transportation and Demo vehicles may have higher mileage than standard new vehicle inventory. Contact dealership for more information.</p>",
+            "value": "COURTESY_VEHICLE"
+          }
+        ],
+        "variant": {
+          "chromeStyleId": "468080",
+          "code": "6MD26_1SV",
+          "name": "V-Series"
+        },
+        "vehicleType": "Performance",
+        "wishlisted": false,
+        "year": "2026"
+      }
+    ],
+    "pagination": {
+      "size": 7
+    }
+  },
+  "status": "success"
+}

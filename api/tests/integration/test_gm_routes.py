@@ -10,12 +10,13 @@ from typing import Any
 
 import pytest
 
-from evfinder.adapters.gm_aec import CHEVROLET_CONFIG, GMC_CONFIG, GmBrandConfig
+from evfinder.adapters.gm_aec import CADILLAC_CONFIG, CHEVROLET_CONFIG, GMC_CONFIG, GmBrandConfig
 from evfinder.normalize.geo import GeoResolver
 from evfinder.upstream.types import UpstreamRequest
 from tests.conftest import REPO_ROOT, schema_validator
 from tests.support.cassettes import FaultKind, read_cassette
 from tests.support.gm_cassettes import (
+    CADILLAC_CASSETTES,
     CHEVROLET_CASSETTES,
     GMC_CASSETTES,
     GmMakeCassettes,
@@ -113,7 +114,32 @@ GMC_CASE = GmCase(
     detail_inventory_slug="hummer-ev-pickup",
 )
 
-GM_CASES: tuple[GmCase, ...] = (CHEVROLET_CASE, GMC_CASE)
+CADILLAC_CASE = GmCase(
+    make="cadillac",
+    bundle=CADILLAC_CASSETTES,
+    config=CADILLAC_CONFIG,
+    program_id="CADILLAC",
+    multi_slug="lyriq-v",
+    multi_radius=250,
+    multi_filters={
+        "model": {"values": ["lyriq"]},
+        "series": {"values": ["V-Series"]},
+        "vehicleCategory": {"values": ["EV"]},
+    },
+    multi_first_page="lyriq_v_90210_p1.json",
+    multi_count=27,
+    multi_pages=2,
+    multi_vehicle_years=frozenset({2026, 2027}),
+    multi_years=("2026", "2027"),
+    metro_slug="lyriq",
+    detail_vin="1GYKPURK5VZ305779",
+    detail_slug="lyriq",
+    detail_inventory_slug="lyriq",
+    # OPTIQ-V has no showcase on v2 yet, so the catalog holds it at "Coming soon".
+    no_call_models=(("optiq-v", 503, "MODEL_DISABLED"),),
+)
+
+GM_CASES: tuple[GmCase, ...] = (CHEVROLET_CASE, GMC_CASE, CADILLAC_CASE)
 
 
 def _inventory_url(case: GmCase, slug: str, zip_code: str = "90210", radius: int = 25) -> str:

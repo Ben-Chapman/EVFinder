@@ -1,0 +1,1435 @@
+{
+  "data": {
+    "count": 70,
+    "hits": [
+      {
+        "baseExteriorColor": "Blue",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "327118",
+          "distance": {
+            "unit": "MILES",
+            "value": 2
+          },
+          "name": "CADILLAC OF BEVERLY HILLS",
+          "postalCode": "902112714"
+        },
+        "driveType": "AWD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GYLEJKL3TU107806",
+        "images": [
+          {
+            "url": "https://cgi.cadillac.com/mmgprod-us/dynres/prove/image.gen?i=2026%2F6T35756%2F6T35756__1SC%2FGAI_0ST_1NF_1SC_1SZ_2NF_2ST_3ST_4NK_4ST_5A7_5FC_5RC_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A45_A7K_AGG_AHV_AKO_AL0_AQ9_ARU_AS1_AS2_AS8_ASD_ATH_ATN_AU3_AVI_AVK_AVU_AXP_AZA_B30_B7K_BKL_BOY_BTT_BTV_C24_C25_C49_C69_CE1_CMO_CPL_CTB_CTT_CWA_D07_D7A_DEA_DEH_DRZ_EF7_EMI_EN0_EPH_ETN_F47_FJP_FX3_GQD_H7D_HD7_HS1_IKP_IVE_J26_J77_JAD_JCF_JFJ_JL1_JSZ_K28_K6J_K7B_KAM_KCD_KD4_KEJ_KI3_KI4_KPB_KRV_KSG_KTI_KU9_KV9_KWP_LHD_LPA_MAH_MF1_N06_N38_N50_NAM_NCG_NDC_NF6_NKF_NKR_NWM_NYS_NYU_P8N_PSC_PZ8_Q6L_Q7M_R6Y_R9M_R9N_R9W_RSR_RYO_S80_SFE_SLM_SP9_T7Z_T87_T95_TAU_TCP_TDM_TGC_TLG_TQ5_TR7_U2K_U5G_UBC_UCB_UCV_UE1_UEN_UEU_UFB_UG1_UGN_UH5_UH6_UJN_UK3_UKI_UKK_UKL_UKT_UKZ_ULM_UMN_UOW_UQP_URB_URX_USK_UTJ_UTR_UTU_UTV_UTW_UUQ_UV2_UV6_UVX_UVZ_V64_V8D_VK3_VRD_VRF_VRG_VRH_VRK_VRL_VRM_VRN_VRR_VSX_VV4_WLE_WMI_WNO_XFD_XL8_XRJ_YF5_YM8_Z75_Z82_Z95gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Cadillac",
+        "mileage": 4.0,
+        "model": "ESCALADE IQL",
+        "packageOemCodes": [
+          "1SC"
+        ],
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "134025.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "134025.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "134025.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "134147.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "silhouetteImage": {
+          "url": "https://www.cadillac.com/shopping/public-assets/aec-web/cadillac/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "TU107806",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "470463",
+          "code": "6T35756_1SC",
+          "name": "Luxury"
+        },
+        "vehicleType": "SUV",
+        "wishlisted": false,
+        "year": "2026"
+      },
+      {
+        "baseExteriorColor": "Black",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "327118",
+          "distance": {
+            "unit": "MILES",
+            "value": 2
+          },
+          "name": "CADILLAC OF BEVERLY HILLS",
+          "postalCode": "902112714"
+        },
+        "driveType": "AWD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GYLELKL8TU109675",
+        "images": [
+          {
+            "url": "https://cgi.cadillac.com/mmgprod-us/dynres/prove/image.gen?i=2026%2F6T35756%2F6T35756__1SF%2FGBA_0ST_1NF_1SF_1SZ_2NF_2ST_3ST_4NK_4ST_5A7_5FC_5RC_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A45_A7K_AGG_AHV_AKO_AL0_AQ9_ARU_AS1_AS2_AS8_ASD_ATH_ATN_AU3_AVI_AVK_AVU_AXP_AZA_B30_B7K_BKL_BOY_BTT_BTV_C24_C25_C49_C69_CE1_CMO_CPL_CTB_CTT_CWA_D07_D75_DEA_DEH_DRZ_EF7_EMI_EN0_EPH_ETN_F47_FJP_FX3_GIC_H7D_HD7_HS1_IKP_IVE_J26_J77_JAD_JCF_JFJ_JL1_JSZ_K28_K6J_K7B_KAM_KCD_KD4_KEJ_KI3_KI4_KPB_KRV_KSG_KTI_KU9_KV9_KWP_LHD_LPA_MAH_MF1_N06_N38_N50_NAM_NCG_NDC_NF6_NKF_NKR_NWM_NYS_NYU_P8N_PCH_PSC_PZ8_Q6L_Q7M_R6Y_R9M_R9N_R9W_RSR_RYO_S80_SFE_SLM_SP9_T7Z_T87_T95_TAU_TCP_TDM_TGC_TLG_TQ5_TR7_U2K_U5G_UBC_UCB_UCV_UE1_UEN_UEU_UFB_UG1_UGN_UH5_UH6_UJN_UK3_UKI_UKK_UKL_UKT_UKZ_ULM_UMN_UOW_UQP_URB_URX_USK_UTJ_UTR_UTU_UTV_UTW_UUQ_UV2_UV6_UVX_UVZ_UW9_V59_V8D_VK3_VRD_VRF_VRG_VRH_VRK_VRL_VRM_VRN_VRR_VSX_VV4_WLE_WMI_WNO_XFD_XL8_XRJ_YF5_YM8_Z75_Z82_Z95gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Cadillac",
+        "mileage": 10.0,
+        "model": "ESCALADE IQL",
+        "packageOemCodes": [
+          "1SF"
+        ],
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "136195.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "136195.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "136195.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "136317.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "silhouetteImage": {
+          "url": "https://www.cadillac.com/shopping/public-assets/aec-web/cadillac/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "TU109675",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "470464",
+          "code": "6T35756_1SF",
+          "name": "Sport"
+        },
+        "vehicleType": "SUV",
+        "wishlisted": false,
+        "year": "2026"
+      },
+      {
+        "baseExteriorColor": "Black",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "327118",
+          "distance": {
+            "unit": "MILES",
+            "value": 2
+          },
+          "name": "CADILLAC OF BEVERLY HILLS",
+          "postalCode": "902112714"
+        },
+        "driveType": "AWD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GYLELKL9TU109796",
+        "images": [
+          {
+            "url": "https://cgi.cadillac.com/mmgprod-us/dynres/prove/image.gen?i=2026%2F6T35756%2F6T35756__1SF%2FGBA_0ST_1NF_1SF_1SZ_2NF_2ST_3ST_4NK_4ST_5A7_5FC_5RC_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A45_A7K_AGG_AHV_AKO_AL0_AQ9_ARU_AS1_AS2_AS8_ASD_ATH_ATN_AU3_AVI_AVK_AVU_AXP_AZA_B30_B7K_BKL_BOY_BTT_BTV_C24_C25_C49_C69_CE1_CMO_CPL_CTB_CTT_CWA_D07_D75_DEA_DEH_DRZ_EF7_EMI_EN0_EPH_ETN_F47_FJP_FX3_GIC_H7D_HD7_HS1_IKP_IVE_J26_J77_JAD_JCF_JFJ_JL1_JSZ_K28_K6J_K7B_KAM_KCD_KD4_KEJ_KI3_KI4_KPB_KRV_KSG_KTI_KU9_KV9_KWP_LHD_LPA_MAH_MF1_N06_N38_N50_NAM_NCG_NDC_NF6_NKF_NKR_NWM_NYS_NYU_P8N_PCH_PSC_PZ8_Q6L_Q7M_R6Y_R9M_R9N_R9Y_RSR_RYO_S80_SFE_SLM_SP9_T7Z_T87_T95_TAU_TCP_TDM_TGC_TLG_TQ5_TR7_U2K_U5G_UBC_UCB_UCV_UE1_UEN_UEU_UFB_UG1_UGN_UH5_UH6_UJN_UK3_UKI_UKK_UKL_UKT_UKZ_ULM_UMN_UOW_UQP_URB_URX_USK_UTJ_UTR_UTU_UTV_UTW_UUQ_UV2_UV6_UVX_UVZ_UW9_V59_V8D_VK3_VRD_VRF_VRG_VRH_VRK_VRL_VRM_VRN_VRR_VSX_VV4_WLE_WMI_WNO_XFD_XL8_XRJ_YF5_YM8_Z75_Z82_Z95gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Cadillac",
+        "mileage": 5.0,
+        "model": "ESCALADE IQL",
+        "packageOemCodes": [
+          "1SF"
+        ],
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "136394.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "136394.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "136394.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "136516.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "silhouetteImage": {
+          "url": "https://www.cadillac.com/shopping/public-assets/aec-web/cadillac/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "TU109796",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "470464",
+          "code": "6T35756_1SF",
+          "name": "Sport"
+        },
+        "vehicleType": "SUV",
+        "wishlisted": false,
+        "year": "2026"
+      },
+      {
+        "baseExteriorColor": "Black",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "327118",
+          "distance": {
+            "unit": "MILES",
+            "value": 2
+          },
+          "name": "CADILLAC OF BEVERLY HILLS",
+          "postalCode": "902112714"
+        },
+        "driveType": "AWD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GYLEJKLXTU110167",
+        "images": [
+          {
+            "url": "https://cgi.cadillac.com/mmgprod-us/dynres/prove/image.gen?i=2026%2F6T35756%2F6T35756__1SC%2FGBA_0ST_1NF_1SC_1SZ_2NF_2ST_3ST_4NK_4ST_5A7_5FC_5RC_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A45_A7K_AGG_AHV_AKO_AL0_AQ9_ARU_AS1_AS2_AS8_ASD_ATH_ATN_AU3_AVI_AVK_AVU_AXP_AZA_B30_B7K_BKL_BOY_BTT_BTV_C24_C25_C49_C69_CE1_CMO_CPL_CTB_CTT_CWA_D07_D7A_DEA_DEH_DRZ_EF7_EMI_EN0_EPH_ETN_F47_FJP_FX3_GQD_H7D_HD7_HS1_IKP_IVE_J26_J77_JAD_JCF_JFJ_JL1_JSZ_K28_K6J_K7B_KAM_KCD_KD4_KEJ_KI3_KI4_KPB_KRV_KSG_KTI_KU9_KV9_KWP_LHD_LPA_MAH_MF1_N06_N38_N50_NAM_NCG_NDC_NF6_NKF_NKR_NWM_NYS_NYU_P8N_PCH_PSC_PZ8_QMP_R6Y_R9M_R9N_R9W_RDP_RSR_RYO_S80_SFE_SLM_SP9_T7Z_T87_T95_TAU_TCP_TDM_TGC_TLG_TQ5_TR7_U2K_U5G_UBC_UCB_UCV_UE1_UEN_UEU_UFB_UG1_UGN_UH5_UH6_UJN_UK3_UKI_UKK_UKL_UKT_UKZ_ULM_UMN_UOW_UQP_URB_URX_USK_UTJ_UTR_UTU_UTV_UTW_UUQ_UV2_UV6_UVX_UVZ_UW9_V64_V8D_VK3_VRD_VRF_VRG_VRH_VRK_VRL_VRM_VRN_VRR_VSX_VV4_WLE_WMI_WNO_XFD_XL8_XRJ_YF5_YM8_Z75_Z82_Z95gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Cadillac",
+        "mileage": 5.0,
+        "model": "ESCALADE IQL",
+        "packageOemCodes": [
+          "1SC"
+        ],
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "137195.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "137195.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "137195.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "137317.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "silhouetteImage": {
+          "url": "https://www.cadillac.com/shopping/public-assets/aec-web/cadillac/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "TU110167",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "470463",
+          "code": "6T35756_1SC",
+          "name": "Luxury"
+        },
+        "vehicleType": "SUV",
+        "wishlisted": false,
+        "year": "2026"
+      },
+      {
+        "baseExteriorColor": "White",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "327118",
+          "distance": {
+            "unit": "MILES",
+            "value": 2
+          },
+          "name": "CADILLAC OF BEVERLY HILLS",
+          "postalCode": "902112714"
+        },
+        "driveType": "AWD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GYLELKL7TU109702",
+        "images": [
+          {
+            "url": "https://cgi.cadillac.com/mmgprod-us/dynres/prove/image.gen?i=2026%2F6T35756%2F6T35756__1SF%2FG4J_0ST_1NF_1SF_1SZ_2NF_2ST_3ST_4NK_4ST_5A7_5FC_5RC_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A45_A7K_AGG_AHV_AKO_AL0_AQ9_ARU_AS1_AS2_AS8_ASD_ATH_ATN_AU3_AVI_AVK_AVU_AXP_AZA_B30_B7K_BKL_BOY_BTT_BTV_C24_C25_C49_C69_CE1_CMO_CPL_CTB_CTT_CWA_D07_D75_DEA_DEH_DRZ_EF7_EMI_EN0_EPH_ETN_F47_FJP_FX3_GIC_H7D_HD7_HS1_IKP_IVE_J26_J77_JAD_JCF_JFJ_JL1_JSZ_K28_K6J_K7B_KAM_KCD_KD4_KEJ_KI3_KI4_KPB_KRV_KSG_KTI_KU9_KV9_KWP_LHD_LPA_MAH_MF1_N06_N38_N50_NAM_NCG_NDC_NF6_NKF_NKR_NWM_NYS_NYU_P8N_PCH_PSC_PZ8_Q6L_Q7M_R6Y_R9M_R9N_R9W_RSR_RYO_S80_SFE_SLM_SP9_T7Z_T87_T95_TAU_TCP_TDM_TGC_TLG_TQ5_TR7_U2K_U5G_UBC_UCB_UCV_UE1_UEN_UEU_UFB_UG1_UGN_UH5_UH6_UJN_UK3_UKI_UKK_UKL_UKT_UKZ_ULM_UMN_UOW_UQP_URB_URX_USK_UTJ_UTR_UTU_UTV_UTW_UUQ_UV2_UV6_UVX_UVZ_UW9_V59_V8D_VK3_VRD_VRF_VRG_VRH_VRK_VRL_VRM_VRN_VRR_VSX_VV4_WLE_WMI_WNO_XFD_XL8_XRJ_YF5_YM8_Z75_Z82_Z95gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Cadillac",
+        "mileage": 10.0,
+        "model": "ESCALADE IQL",
+        "packageOemCodes": [
+          "1SF"
+        ],
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "137520.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "137520.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "137520.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "137642.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "silhouetteImage": {
+          "url": "https://www.cadillac.com/shopping/public-assets/aec-web/cadillac/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "TU109702",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "470464",
+          "code": "6T35756_1SF",
+          "name": "Sport"
+        },
+        "vehicleType": "SUV",
+        "wishlisted": false,
+        "year": "2026"
+      },
+      {
+        "baseExteriorColor": "Tan",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "327118",
+          "distance": {
+            "unit": "MILES",
+            "value": 2
+          },
+          "name": "CADILLAC OF BEVERLY HILLS",
+          "postalCode": "902112714"
+        },
+        "driveType": "AWD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GYLEJKL6TU110182",
+        "images": [
+          {
+            "url": "https://cgi.cadillac.com/mmgprod-us/dynres/prove/image.gen?i=2026%2F6T35756%2F6T35756__1SC%2FG42_0ST_1NF_1SC_1SZ_2NF_2ST_3ST_4NK_4ST_5A7_5FC_5RC_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A45_A7K_AGG_AHV_AKO_AL0_AQ9_ARU_AS1_AS2_AS8_ASD_ATH_ATN_AU3_AVI_AVK_AVU_AXP_AZA_B30_B7K_BKL_BOY_BTT_BTV_C24_C25_C49_C69_CE1_CMO_CPL_CTB_CTT_CWA_D07_D7A_DEA_DEH_DRZ_EF7_EMI_EN0_EPH_ETN_F47_FJP_FX3_GQD_H7D_HD7_HS1_IKP_IVE_J26_J77_JAD_JCF_JFJ_JL1_JSZ_K28_K6J_K7B_KAM_KCD_KD4_KEJ_KI3_KI4_KPB_KRV_KSG_KTI_KU9_KV9_KWP_LHD_LPA_MAH_MF1_N06_N38_N50_NAM_NCG_NDC_NF6_NKF_NKR_NWM_NYS_NYU_P8N_PCH_PSC_PZ8_QMP_R6Y_R9M_R9N_R9W_RDP_RSR_RYO_S80_SFE_SLM_SP9_T7Z_T87_T95_TAU_TCP_TDM_TGC_TLG_TQ5_TR7_U2K_U5G_UBC_UCB_UCV_UE1_UEN_UEU_UFB_UG1_UGN_UH5_UH6_UJN_UK3_UKI_UKK_UKL_UKT_UKZ_ULM_UMN_UOW_UQP_URB_URX_USK_UTJ_UTR_UTU_UTV_UTW_UUQ_UV2_UV6_UVX_UVZ_UW9_V64_V8D_VK3_VRD_VRF_VRG_VRH_VRK_VRL_VRM_VRN_VRR_VSX_VV4_WLE_WMI_WNO_XFD_XL8_XRJ_YF5_YM8_Z75_Z82_Z95gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Cadillac",
+        "mileage": 5.0,
+        "model": "ESCALADE IQL",
+        "packageOemCodes": [
+          "1SC"
+        ],
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "137920.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "137920.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "137920.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "138042.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "silhouetteImage": {
+          "url": "https://www.cadillac.com/shopping/public-assets/aec-web/cadillac/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "TU110182",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "470463",
+          "code": "6T35756_1SC",
+          "name": "Luxury"
+        },
+        "vehicleType": "SUV",
+        "wishlisted": false,
+        "year": "2026"
+      },
+      {
+        "baseExteriorColor": "White",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "327118",
+          "distance": {
+            "unit": "MILES",
+            "value": 2
+          },
+          "name": "CADILLAC OF BEVERLY HILLS",
+          "postalCode": "902112714"
+        },
+        "driveType": "AWD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GYLEJKL9TU110175",
+        "images": [
+          {
+            "url": "https://cgi.cadillac.com/mmgprod-us/dynres/prove/image.gen?i=2026%2F6T35756%2F6T35756__1SC%2FG4J_0ST_1NF_1SC_1SZ_2NF_2ST_3ST_4PR_4ST_5A7_5FC_5RC_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A45_A7K_AGG_AHV_AKO_AL0_AQ9_ARU_AS1_AS2_AS8_ASD_ATH_ATN_AU3_AVI_AVK_AVU_AXP_AZA_B30_B7K_BKL_BOY_BTT_BTV_C24_C25_C49_C69_CE1_CMO_CPL_CTB_CTT_CWA_D07_D7A_DEA_DEH_DRZ_EF7_EMI_EN0_ENB_EPH_ETN_F47_FJP_FX3_GQD_HD7_HS1_IKP_IVE_J26_J77_JAD_JCF_JFJ_JL1_JSZ_K28_K6J_K7B_KAM_KCD_KD4_KEJ_KI3_KI4_KPB_KRV_KSG_KTI_KU9_KV9_KWP_LHD_LPA_MAH_MF1_N06_N38_N50_NAM_NCG_NDC_NF6_NKF_NKR_NWM_NYS_NYU_P8N_PCH_PSC_PZ8_QMP_R6Y_R9M_R9N_R9W_RDP_RSR_RYO_S80_SFE_SLM_SP9_T7Z_T87_T95_TAU_TCP_TDM_TGC_TLG_TQ5_TR7_U2K_U5G_UBC_UCB_UCV_UE1_UEN_UEU_UFB_UG1_UGN_UH5_UH6_UJN_UK3_UKI_UKK_UKL_UKT_UKZ_ULM_UMN_UOW_UQP_URB_URX_USK_UTJ_UTR_UTU_UTV_UTW_UUQ_UV2_UV6_UVX_UVZ_UW9_V64_V8D_VK3_VRD_VRF_VRG_VRH_VRK_VRL_VRM_VRN_VRR_VSX_VV4_WLE_WMI_WNO_XFD_XL8_XRJ_YF5_YM8_Z75_Z82_Z95gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Cadillac",
+        "mileage": 4.0,
+        "model": "ESCALADE IQL",
+        "packageOemCodes": [
+          "1SC"
+        ],
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "138520.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "138520.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "138520.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "138642.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "silhouetteImage": {
+          "url": "https://www.cadillac.com/shopping/public-assets/aec-web/cadillac/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "TU110175",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "470463",
+          "code": "6T35756_1SC",
+          "name": "Luxury"
+        },
+        "vehicleType": "SUV",
+        "wishlisted": false,
+        "year": "2026"
+      },
+      {
+        "baseExteriorColor": "Tan",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "327118",
+          "distance": {
+            "unit": "MILES",
+            "value": 2
+          },
+          "name": "CADILLAC OF BEVERLY HILLS",
+          "postalCode": "902112714"
+        },
+        "driveType": "AWD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GYLELKL8TU110146",
+        "images": [
+          {
+            "url": "https://cgi.cadillac.com/mmgprod-us/dynres/prove/image.gen?i=2026%2F6T35756%2F6T35756__1SF%2FG42_0ST_1NF_1SF_1SZ_2NF_2ST_3ST_41T_4NK_4ST_5A7_5FC_5RC_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A45_A7K_AGG_AHV_AKO_AL0_AQ9_ARU_AS1_AS2_AS8_ASD_ATH_ATN_AU3_AVI_AVK_AVU_AXP_AZA_B30_B7K_BKL_BOY_BTT_BTV_C24_C25_C49_C69_CE1_CMO_CPL_CTB_CTT_CWA_D07_D75_DEA_DEH_DRZ_EF7_EMI_EN0_EPH_ETN_F47_FJP_FX3_GIC_H7D_HD7_HS1_IKP_IVE_J26_J77_JAD_JCF_JFJ_JL1_JSZ_K28_K6J_K7B_KAM_KCD_KD4_KEJ_KI3_KI4_KPB_KRV_KSG_KTI_KU9_KV9_KWP_LHD_LPA_MAH_MF1_N06_N38_N50_NAM_NCG_NDC_NF6_NKF_NKR_NWM_NYS_NYU_P8N_PCH_PSC_PZ8_QMP_R6Y_R9M_R9N_R9W_RDV_RSR_RYO_S80_SFE_SLM_SP9_T7Z_T87_T95_TAU_TCP_TDM_TGC_TLG_TQ5_TR7_U2K_U5G_UBC_UCB_UCV_UE1_UEN_UEU_UFB_UG1_UGN_UH5_UH6_UJN_UK3_UKI_UKK_UKL_UKT_UKZ_ULM_UMN_UOW_UQP_URB_URX_USK_UTJ_UTR_UTU_UTV_UTW_UUQ_UV2_UV6_UVX_UVZ_UW9_V59_V8D_VK3_VRD_VRF_VRG_VRH_VRK_VRL_VRM_VRN_VRR_VSX_VV4_WLE_WMI_WNO_XFD_XL8_XRJ_YF5_YM8_Z75_Z82_Z95gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Cadillac",
+        "mileage": 5.0,
+        "model": "ESCALADE IQL",
+        "packageOemCodes": [
+          "1SF"
+        ],
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "139520.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "139520.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "139520.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "139642.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "silhouetteImage": {
+          "url": "https://www.cadillac.com/shopping/public-assets/aec-web/cadillac/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "TU110146",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "470464",
+          "code": "6T35756_1SF",
+          "name": "Sport"
+        },
+        "vehicleType": "SUV",
+        "wishlisted": false,
+        "year": "2026"
+      },
+      {
+        "baseExteriorColor": "Black",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "327118",
+          "distance": {
+            "unit": "MILES",
+            "value": 2
+          },
+          "name": "CADILLAC OF BEVERLY HILLS",
+          "postalCode": "902112714"
+        },
+        "driveType": "AWD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GYLEMKL3TU109783",
+        "images": [
+          {
+            "url": "https://cgi.cadillac.com/mmgprod-us/dynres/prove/image.gen?i=2026%2F6T35756%2F6T35756__1SG%2FGBA_0ST_1NF_1SG_1SZ_2NF_2ST_3ST_4PS_4ST_5A7_5FC_5RC_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A44_A7K_AF6_AF7_AGG_AHE_AHH_AHV_AKE_AKO_AL0_APD_AQ9_ARU_AS1_AS2_AS8_ASD_ATH_ATN_AU3_AVI_AVK_AVU_AXP_AZA_B30_B7K_BKL_BOY_BTT_BTV_C24_C25_C49_C69_CE1_CMO_CPL_CTB_CTT_CWA_D07_D75_DEA_DEH_DRZ_EF7_EMI_EMY_EN0_EPH_ETN_F47_FJP_FX3_GID_HD7_HS1_IKP_IVE_J26_J77_JAD_JCF_JFK_JL1_JSZ_K2O_K6J_K7B_KAM_KCD_KD4_KEJ_KI3_KI4_KPB_KRV_KSG_KTI_KU9_KV9_KWP_LHD_LPA_MAH_MF1_N06_N38_N50_NAM_NCG_NDC_NF6_NKF_NKR_NVS_NWM_NYS_NYU_P8N_PCH_PSC_PZ8_QMP_R6Y_R9M_R9N_R9W_RDV_RSR_RYO_S80_SD5_SFE_SLM_SP9_T7Z_T87_T95_TAU_TCP_TDM_TGC_TLG_TQ5_TR7_TRG_TRO_U2K_U5G_UBC_UCB_UCV_UE1_UEN_UET_UEU_UFB_UG1_UGN_UH5_UH6_UJN_UK3_UKK_UKL_UKT_UKW_UKZ_ULM_UMN_UOW_UQH_URB_URX_USK_UTJ_UTR_UTU_UTV_UTW_UUQ_UV2_UV3_UV6_UVX_UVZ_UW9_V59_V8D_VK3_VRD_VRF_VRG_VRH_VRK_VRL_VRM_VRN_VRR_VSX_VV4_W2D_WLE_WMI_WNO_XFD_XL8_XRJ_YF5_YM8_Z75_Z82_Z95_ZL6gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Cadillac",
+        "mileage": 10.0,
+        "model": "ESCALADE IQL",
+        "packageOemCodes": [
+          "1SG"
+        ],
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "156570.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "156570.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "156570.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "156692.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "silhouetteImage": {
+          "url": "https://www.cadillac.com/shopping/public-assets/aec-web/cadillac/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "TU109783",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "470466",
+          "code": "6T35756_1SG",
+          "name": "Premium Sport"
+        },
+        "vehicleType": "SUV",
+        "wishlisted": false,
+        "year": "2026"
+      },
+      {
+        "baseExteriorColor": "Black",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "327118",
+          "distance": {
+            "unit": "MILES",
+            "value": 2
+          },
+          "name": "CADILLAC OF BEVERLY HILLS",
+          "postalCode": "902112714"
+        },
+        "driveType": "AWD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GYLEMKL5TU110370",
+        "images": [
+          {
+            "url": "https://cgi.cadillac.com/mmgprod-us/dynres/prove/image.gen?i=2026%2F6T35756%2F6T35756__1SG%2FGBA_0ST_1NF_1SG_1SZ_2NF_2ST_3ST_4PS_4ST_5A7_5FC_5RC_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A44_A7K_AF6_AF7_AGG_AHE_AHH_AHV_AKE_AKO_AL0_APD_AQ9_ARU_AS1_AS2_AS8_ASD_ATH_ATN_AU3_AVI_AVK_AVU_AXP_AZA_B30_B7K_BKL_BOY_BTT_BTV_C24_C25_C49_C69_CE1_CLR_CMO_CPL_CTB_CTT_CWA_D07_D75_DEA_DEH_DRZ_EF7_EMI_EMY_EN0_EPH_ETN_F47_FJP_FX3_GID_HD7_HS1_IKP_IVE_J26_J77_JAD_JCF_JFK_JL1_JSZ_K2O_K6J_K7B_KAM_KCD_KD4_KEJ_KI3_KI4_KPB_KRV_KSG_KTI_KU9_KV9_KWP_LHD_LPA_MAH_MF1_N06_N38_N50_NAM_NCG_NDC_NF6_NKF_NKR_NVS_NWM_NYS_NYU_P8N_PCH_PSC_PZ8_QMP_R6Y_R9M_R9N_R9W_RDV_RSR_RYO_S80_SD5_SFE_SLM_SP9_T7Z_T87_T95_TAU_TCP_TDM_TGC_TLG_TQ5_TR7_TRG_TRO_U2K_U5G_UBC_UCB_UCV_UE1_UEN_UET_UEU_UFB_UG1_UGN_UH5_UH6_UJN_UK3_UKK_UKL_UKT_UKW_UKZ_ULM_UMN_UOW_UQH_URB_URX_USK_UTJ_UTR_UTU_UTV_UTW_UUQ_UV2_UV3_UV6_UVX_UVZ_UW9_V59_V8D_VK3_VRD_VRF_VRG_VRH_VRK_VRL_VRM_VRN_VRR_VSX_VV4_WLE_WMI_WNO_XFD_XL8_XRJ_YF5_YM8_Z75_Z82_Z95_ZL6gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Cadillac",
+        "mileage": 5.0,
+        "model": "ESCALADE IQL",
+        "packageOemCodes": [
+          "1SG"
+        ],
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "158245.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "158245.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "158245.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "158367.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "silhouetteImage": {
+          "url": "https://www.cadillac.com/shopping/public-assets/aec-web/cadillac/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "TU110370",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "470466",
+          "code": "6T35756_1SG",
+          "name": "Premium Sport"
+        },
+        "vehicleType": "SUV",
+        "wishlisted": false,
+        "year": "2026"
+      },
+      {
+        "baseExteriorColor": "White",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "327118",
+          "distance": {
+            "unit": "MILES",
+            "value": 2
+          },
+          "name": "CADILLAC OF BEVERLY HILLS",
+          "postalCode": "902112714"
+        },
+        "driveType": "AWD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GYLEKKL0TU110295",
+        "images": [
+          {
+            "url": "https://cgi.cadillac.com/mmgprod-us/dynres/prove/image.gen?i=2026%2F6T35756%2F6T35756__1SD%2FG4J_0ST_1NF_1SD_1SZ_2NF_2ST_3ST_41T_4PS_4ST_5A7_5FC_5RC_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A44_A7K_AF6_AF7_AGG_AHE_AHH_AHV_AKE_AKO_AL0_APD_AQ9_ARU_AS1_AS2_AS8_ASD_ATH_ATN_AU3_AVI_AVK_AVU_AXP_AZA_B30_B7K_BKL_BOY_BTT_BTV_C24_C25_C49_C69_CE1_CLR_CMO_CPL_CTB_CTT_CWA_D07_D7A_DEA_DEH_DRZ_EF7_EMI_EMY_EN0_EPH_ETN_F47_FJP_FX3_GIK_HD7_HS1_IKP_IVE_J26_J77_JAD_JCF_JFK_JL1_JSZ_K2O_K6J_K7B_KAM_KCD_KD4_KEJ_KI3_KI4_KPB_KRV_KSG_KTI_KU9_KV9_KWP_LHD_LPA_MAH_MF1_N06_N38_N50_NAM_NCG_NDC_NF6_NKF_NKR_NVS_NWM_NYS_NYU_P8N_PCH_PSC_PZ8_QMP_R6Y_R9M_R9N_R9W_RDP_RSR_RYO_S80_SD5_SFE_SLM_SP9_T7Z_T87_T95_TAU_TCP_TDM_TGC_TLG_TQ5_TR7_TRG_TRO_U2K_U5G_UBC_UCB_UCV_UE1_UEN_UET_UEU_UFB_UG1_UGN_UH5_UH6_UJN_UK3_UKK_UKL_UKT_UKW_UKZ_ULM_UMN_UOW_UQH_URB_URX_USK_UTJ_UTR_UTU_UTV_UTW_UUQ_UV2_UV3_UV6_UVX_UVZ_UW9_V59_V8D_VK3_VRD_VRF_VRG_VRH_VRK_VRL_VRM_VRN_VRR_VSX_VV4_WLE_WMI_WNO_XFD_XL8_XRJ_YF5_YM8_Z75_Z82_Z95_ZL6gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Cadillac",
+        "mileage": 5.0,
+        "model": "ESCALADE IQL",
+        "packageOemCodes": [
+          "1SD"
+        ],
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "160170.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "160170.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "160170.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "160292.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "silhouetteImage": {
+          "url": "https://www.cadillac.com/shopping/public-assets/aec-web/cadillac/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "TU110295",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "470465",
+          "code": "6T35756_1SD",
+          "name": "Premium Luxury"
+        },
+        "vehicleType": "SUV",
+        "wishlisted": false,
+        "year": "2026"
+      },
+      {
+        "baseExteriorColor": "Red",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "119157",
+          "distance": {
+            "unit": "MILES",
+            "value": 5
+          },
+          "name": "CASA DE CADILLAC",
+          "postalCode": "914232606"
+        },
+        "driveType": "AWD",
+        "fuelType": "Other",
+        "id": "1GYLEJKL8TU103069",
+        "images": [
+          {
+            "url": "https://cgi.cadillac.com/mmgprod-us/dynres/prove/image.gen?i=2026%2F6T35756%2F6T35756__1SC%2FGAB_0ST_1NF_1SC_1SZ_2NF_2ST_3ST_4NK_4ST_5A7_5FC_5RC_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A45_A7K_AGG_AHV_AKO_AL0_AQ9_ARU_AS1_AS2_AS8_ASD_ATH_ATN_AU3_AVI_AVK_AVU_AXP_AZA_B30_B7K_BKL_BOY_BTT_BTV_C24_C25_C49_C69_CE1_CMO_CPL_CTB_CTT_CWA_D07_D7A_DEA_DEH_DRZ_EF7_EMI_EN0_EPH_ETN_F47_FJP_FX3_GQD_H7D_HD7_HS1_IKP_IVE_J26_J77_JAD_JCF_JFJ_JL1_JSZ_K28_K6J_K7B_KAM_KCD_KD4_KEJ_KI3_KI4_KPB_KRV_KSG_KTI_KU9_KV9_KWP_LHD_LPA_MAH_MF1_N06_N38_N50_NAM_NCG_NDC_NF6_NKF_NKR_NWM_NYS_NYU_P8N_PSC_PZ8_Q6L_Q7M_R6Y_R9M_R9N_RSR_RYO_S80_SFE_SLM_SP9_T7Z_T87_T95_TAU_TCP_TDM_TGC_TLG_TQ5_TR7_U2K_U5G_UBC_UCB_UCV_UE1_UEN_UEU_UFB_UG1_UGN_UH5_UH6_UJN_UK3_UKI_UKK_UKL_UKT_UKZ_ULM_UMN_UOW_UQP_URB_URX_USK_UTJ_UTR_UTU_UTV_UTW_UUQ_UV2_UV6_UVX_UVZ_UW9_V64_V8D_VGC_VK3_VRD_VRF_VRG_VRH_VRK_VRL_VRM_VRN_VRR_VSX_VV4_WLE_WMI_WNO_XFD_XL8_XRJ_YF5_YM8_Z75_Z82_Z95gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Cadillac",
+        "mileage": 4957.0,
+        "model": "ESCALADE IQL",
+        "packageOemCodes": [
+          "1SC"
+        ],
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "123015.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "123015.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "136015.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "123137.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "silhouetteImage": {
+          "url": "https://www.cadillac.com/shopping/public-assets/aec-web/cadillac/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "IL600128L",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {
+            "disclosure": "<p>Courtesy Transportation and Demo vehicles may have higher mileage than standard new vehicle inventory. Contact dealership for more information.</p>",
+            "value": "COURTESY_VEHICLE"
+          }
+        ],
+        "variant": {
+          "chromeStyleId": "470463",
+          "code": "6T35756_1SC",
+          "name": "Luxury"
+        },
+        "vehicleType": "SUV",
+        "wishlisted": false,
+        "year": "2026"
+      },
+      {
+        "baseExteriorColor": "Black",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "119157",
+          "distance": {
+            "unit": "MILES",
+            "value": 5
+          },
+          "name": "CASA DE CADILLAC",
+          "postalCode": "914232606"
+        },
+        "driveType": "AWD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GYLELKL2TU109588",
+        "images": [
+          {
+            "url": "https://cgi.cadillac.com/mmgprod-us/dynres/prove/image.gen?i=2026%2F6T35756%2F6T35756__1SF%2FGBA_0ST_1NF_1SF_1SZ_2NF_2ST_3ST_4NK_4ST_5A7_5FC_5RC_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A45_A7K_AGG_AHV_AKO_AL0_AQ9_ARU_AS1_AS2_AS8_ASD_ATH_ATN_AU3_AVI_AVK_AVU_AXP_AZA_B30_B7K_BKL_BOY_BTT_BTV_C24_C25_C49_C69_CE1_CMO_CPL_CTB_CTT_CWA_D07_D75_DEA_DEH_DRZ_EF7_EMI_EN0_EPH_ETN_F47_FJP_FX3_GIC_H7D_HD7_HS1_IKP_IVE_J26_J77_JAD_JCF_JFJ_JL1_JSZ_K28_K6J_K7B_KAM_KCD_KD4_KEJ_KI3_KI4_KPB_KRV_KSG_KTI_KU9_KV9_KWP_LHD_LPA_MAH_MF1_N06_N38_N50_NAM_NCG_NDC_NF6_NKF_NKR_NWM_NYS_NYU_P8N_PCH_PSC_PZ8_QMP_R6Y_R9M_R9N_RDV_RSR_RYO_S80_SFE_SLM_SP9_T7Z_T87_T95_TAU_TCP_TDM_TGC_TLG_TQ5_TR7_U2K_U5G_UBC_UCB_UCV_UE1_UEN_UEU_UFB_UG1_UGN_UH5_UH6_UJN_UK3_UKI_UKK_UKL_UKT_UKZ_ULM_UMN_UOW_UQP_URB_URX_USK_UTJ_UTR_UTU_UTV_UTW_UUQ_UV2_UV6_UVX_UVZ_UW9_V59_V8D_VK3_VRD_VRF_VRG_VRH_VRK_VRL_VRM_VRN_VRR_VSX_VV4_WLE_WMI_WNO_XFD_XL8_XRJ_YF5_YM8_Z75_Z82_Z95gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Cadillac",
+        "mileage": 5.0,
+        "model": "ESCALADE IQL",
+        "packageOemCodes": [
+          "1SF"
+        ],
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "137695.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "137695.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "137695.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "137817.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "silhouetteImage": {
+          "url": "https://www.cadillac.com/shopping/public-assets/aec-web/cadillac/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "IL603550",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "470464",
+          "code": "6T35756_1SF",
+          "name": "Sport"
+        },
+        "vehicleType": "SUV",
+        "wishlisted": false,
+        "year": "2026"
+      },
+      {
+        "baseExteriorColor": "White",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "119157",
+          "distance": {
+            "unit": "MILES",
+            "value": 5
+          },
+          "name": "CASA DE CADILLAC",
+          "postalCode": "914232606"
+        },
+        "driveType": "AWD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GYLELKL0TU109024",
+        "images": [
+          {
+            "url": "https://cgi.cadillac.com/mmgprod-us/dynres/prove/image.gen?i=2026%2F6T35756%2F6T35756__1SF%2FG4J_0ST_1NF_1SF_1SZ_2NF_2ST_3ST_41T_4NK_4ST_5A7_5FC_5RC_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A45_A7K_AGG_AHV_AKO_AL0_AQ9_ARU_AS1_AS2_AS8_ASD_ATH_ATN_AU3_AVI_AVK_AVU_AXP_AZA_B30_B7K_BKL_BOY_BTT_BTV_C24_C25_C49_C69_CE1_CMO_CPL_CTB_CTT_CWA_D07_D75_DEA_DEH_DRZ_EF7_EMI_EN0_EPH_ETN_F47_FJP_FX3_GIC_H7D_HD7_HS1_IKP_IVE_J26_J77_JAD_JCF_JFJ_JL1_JSZ_K28_K6J_K7B_KAM_KCD_KD4_KEJ_KI3_KI4_KPB_KRV_KSG_KTI_KU9_KV9_KWP_LHD_LPA_MAH_MF1_N06_N38_N50_NAM_NCG_NDC_NF6_NKF_NKR_NWM_NYS_NYU_P8N_PCH_PSC_PZ8_QMP_R6P_R6Y_R9M_R9N_RDV_RSR_RYO_S80_SFE_SLM_SP9_T7Z_T87_T95_TAU_TCP_TDM_TGC_TLG_TQ5_TR7_U2K_U5G_UBC_UCB_UCV_UE1_UEN_UEU_UFB_UG1_UGN_UH5_UH6_UJN_UK3_UKI_UKK_UKL_UKT_UKZ_ULM_UMN_UOW_UQP_URB_URX_USK_UTJ_UTR_UTU_UTV_UTW_UUQ_UV2_UV6_UVX_UVZ_UW9_V59_V8D_VK3_VRD_VRF_VRG_VRH_VRK_VRL_VRM_VRN_VRR_VSX_VV4_WLE_WMI_WNO_XFD_XL8_XRJ_YF5_YM8_Z75_Z82_Z95gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Cadillac",
+        "mileage": 5.0,
+        "model": "ESCALADE IQL",
+        "packageOemCodes": [
+          "1SF"
+        ],
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "140419.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "140419.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "140419.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "140541.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "silhouetteImage": {
+          "url": "https://www.cadillac.com/shopping/public-assets/aec-web/cadillac/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "IL603363",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "470464",
+          "code": "6T35756_1SF",
+          "name": "Sport"
+        },
+        "vehicleType": "SUV",
+        "wishlisted": false,
+        "year": "2026"
+      },
+      {
+        "baseExteriorColor": "Tan",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "319156",
+          "distance": {
+            "unit": "MILES",
+            "value": 15
+          },
+          "name": "CADILLAC OF CALABASAS",
+          "postalCode": "913021517"
+        },
+        "driveType": "AWD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GYLEJKL5TU105524",
+        "images": [
+          {
+            "url": "https://cgi.cadillac.com/mmgprod-us/dynres/prove/image.gen?i=2026%2F6T35756%2F6T35756__1SC%2FG42_0ST_1NF_1SC_1SZ_2NF_2ST_3ST_4NK_4ST_5A7_5FC_5RC_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A45_A7K_AGG_AHV_AKO_AL0_AQ9_ARU_AS1_AS2_AS8_ASD_ATH_ATN_AU3_AVI_AVK_AVU_AXP_AZA_B30_B7K_BKL_BOY_BTT_BTV_C24_C25_C49_C69_CE1_CMO_CPL_CTB_CTT_CWA_D07_D7A_DEA_DEH_DRZ_EF7_EMI_EN0_EPH_ETN_F47_FJP_FX3_GQD_H7D_HD7_HS1_IKP_IVE_J26_J77_JAD_JCF_JFJ_JL1_JSZ_K28_K6J_K7B_KAM_KCD_KD4_KEJ_KI3_KI4_KPB_KRV_KSG_KTI_KU9_KV9_KWP_LHD_LPA_MAH_MF1_N06_N38_N50_NAM_NCG_NDC_NF6_NKF_NKR_NWM_NYS_NYU_P8N_PSC_PZ8_QMP_R6Y_R9M_R9N_RDP_RSR_RYO_S80_SFE_SLM_SP9_T7Z_T87_T95_TAU_TCP_TDM_TGC_TLG_TQ5_TR7_U2K_U5G_UBC_UCB_UCV_UE1_UEN_UEU_UFB_UG1_UGN_UH5_UH6_UJN_UK3_UKI_UKK_UKL_UKT_UKZ_ULM_UMN_UOW_UQP_URB_URX_USK_UTJ_UTR_UTU_UTV_UTW_UUQ_UV2_UV6_UVX_UVZ_UW9_V64_V8D_VK3_VRD_VRF_VRG_VRH_VRK_VRL_VRM_VRN_VRR_VSX_VV4_WLE_WMI_WNO_XFD_XL8_XRJ_YF5_YM8_Z75_Z82_Z95gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Cadillac",
+        "mileage": 4.0,
+        "model": "ESCALADE IQL",
+        "packageOemCodes": [
+          "1SC"
+        ],
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "137642.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "137642.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "137520.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "137764.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "silhouetteImage": {
+          "url": "https://www.cadillac.com/shopping/public-assets/aec-web/cadillac/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "TU105524",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "470463",
+          "code": "6T35756_1SC",
+          "name": "Luxury"
+        },
+        "vehicleType": "SUV",
+        "wishlisted": false,
+        "year": "2026"
+      },
+      {
+        "baseExteriorColor": "Black",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "319156",
+          "distance": {
+            "unit": "MILES",
+            "value": 15
+          },
+          "name": "CADILLAC OF CALABASAS",
+          "postalCode": "913021517"
+        },
+        "driveType": "AWD",
+        "fuelType": "electric",
+        "id": "1GYLEJKL1TU101101",
+        "images": [
+          {
+            "url": "https://cgi.cadillac.com/mmgprod-us/dynres/prove/image.gen?i=2026%2F6T35756%2F6T35756__1SC%2FGBA_0ST_1NF_1SC_1SZ_2NF_2ST_3ST_4NK_4ST_5A7_5FC_5RC_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A45_A7K_AGG_AHV_AKO_AL0_AQ9_ARU_AS1_AS2_AS8_ASD_ATH_ATN_AU3_AVI_AVK_AVU_AXP_AZA_B30_B7K_BKL_BOY_BTT_BTV_C24_C25_C49_C69_CE1_CMO_CPL_CTB_CTT_CWA_D07_D7A_DEA_DEH_DRZ_EF7_EMI_EN0_EPH_ETN_F47_FJP_FX3_GQD_H7D_HD7_HS1_IKP_IVE_J26_J77_JAD_JCF_JFJ_JL1_JSZ_K28_K6J_K7B_KAM_KCD_KD4_KEJ_KI3_KI4_KPB_KRV_KSG_KTI_KU9_KV9_KWP_LHD_LPA_MAH_MF1_N06_N38_N50_NAM_NCG_NDC_NF6_NKF_NKR_NWM_NYS_NYU_P8N_PSC_PZ8_Q6L_Q7M_R6Y_R9M_R9N_RSR_RYO_S80_SFE_SLM_SP9_T7Z_T87_T95_TAU_TCP_TDM_TGC_TLG_TQ5_TR7_U2K_U5G_UBC_UCB_UCV_UE1_UEN_UEU_UFB_UG1_UGN_UH5_UH6_UJN_UK3_UKI_UKK_UKL_UKT_UKZ_ULM_UMN_UOW_UQP_URB_URX_USK_UTJ_UTR_UTU_UTV_UTW_UUQ_UV2_UV6_UVX_UVZ_V64_V8D_VGC_VK3_VRD_VRF_VRG_VRH_VRK_VRL_VRM_VRN_VRR_VSX_VV4_WLE_WMI_WNO_XFD_XL8_XRJ_YF5_YM8_Z75_Z82_Z95gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Cadillac",
+        "mileage": 233.0,
+        "model": "ESCALADE IQL",
+        "packageOemCodes": [
+          "1SC"
+        ],
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "0.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "0.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "132795.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "0.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "silhouetteImage": {
+          "url": "https://www.cadillac.com/shopping/public-assets/aec-web/cadillac/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "TU101101",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "470463",
+          "code": "6T35756_1SC",
+          "name": "Luxury"
+        },
+        "vehicleType": "SUV",
+        "wishlisted": false,
+        "year": "2026"
+      },
+      {
+        "baseExteriorColor": "Black",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "319156",
+          "distance": {
+            "unit": "MILES",
+            "value": 15
+          },
+          "name": "CADILLAC OF CALABASAS",
+          "postalCode": "913021517"
+        },
+        "driveType": "AWD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GYLEJKL6TU104642",
+        "images": [
+          {
+            "url": "https://cgi.cadillac.com/mmgprod-us/dynres/prove/image.gen?i=2026%2F6T35756%2F6T35756__1SC%2FGBA_0ST_1NF_1SC_1SZ_2NF_2ST_3ST_4NK_4ST_5A7_5FC_5RC_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A45_A7K_AGG_AHV_AKO_AL0_AQ9_ARU_AS1_AS2_AS8_ASD_ATH_ATN_AU3_AVI_AVK_AVU_AXP_AZA_B30_B7K_BKL_BOY_BTT_BTV_C24_C25_C49_C69_CE1_CMO_CPL_CTB_CTT_CWA_D07_D7A_DEA_DEH_DRZ_EF7_EMI_EN0_EPH_ETN_F47_FJP_FX3_GQD_H7D_HD7_HS1_IKP_IVE_J26_J77_JAD_JCF_JFJ_JL1_JSZ_K28_K6J_K7B_KAM_KCD_KD4_KEJ_KI3_KI4_KPB_KRV_KSG_KTI_KU9_KV9_KWP_LHD_LPA_MAH_MF1_N06_N38_N50_NAM_NCG_NDC_NF6_NKF_NKR_NWM_NYS_NYU_P8N_PSC_PZ8_Q6L_Q7M_R6Y_R9M_R9N_RSR_RYO_S80_SFE_SLM_SP9_T7Z_T87_T95_TAU_TCP_TDM_TGC_TLG_TQ5_TR7_U2K_U5G_UBC_UCB_UCV_UE1_UEN_UEU_UFB_UG1_UGN_UH5_UH6_UJN_UK3_UKI_UKK_UKL_UKT_UKZ_ULM_UMN_UOW_UQP_URB_URX_USK_UTJ_UTR_UTU_UTV_UTW_UUQ_UV2_UV6_UVX_UVZ_UW9_V64_V8D_VK3_VRD_VRF_VRG_VRH_VRK_VRL_VRM_VRN_VRR_VSX_VV4_WLE_WMI_WNO_XFD_XL8_XRJ_YF5_YM8_Z75_Z82_Z95gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Cadillac",
+        "mileage": 7.0,
+        "model": "ESCALADE IQL",
+        "packageOemCodes": [
+          "1SC"
+        ],
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "0.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "0.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "134790.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "0.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "silhouetteImage": {
+          "url": "https://www.cadillac.com/shopping/public-assets/aec-web/cadillac/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "TU104642",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "470463",
+          "code": "6T35756_1SC",
+          "name": "Luxury"
+        },
+        "vehicleType": "SUV",
+        "wishlisted": false,
+        "year": "2026"
+      },
+      {
+        "baseExteriorColor": "Black",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "319156",
+          "distance": {
+            "unit": "MILES",
+            "value": 15
+          },
+          "name": "CADILLAC OF CALABASAS",
+          "postalCode": "913021517"
+        },
+        "driveType": "AWD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GYLEJKL4TU110634",
+        "images": [
+          {
+            "url": "https://cgi.cadillac.com/mmgprod-us/dynres/prove/image.gen?i=2026%2F6T35756%2F6T35756__1SC%2FGBA_0ST_1NF_1SC_1SZ_2NF_2ST_3ST_4NK_4ST_5A7_5FC_5RC_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A45_A7K_AGG_AHV_AKO_AL0_AQ9_ARU_AS1_AS2_AS8_ASD_ATH_ATN_AU3_AVI_AVK_AVU_AXP_AZA_B30_B7K_BKL_BOY_BTT_BTV_C24_C25_C49_C69_CE1_CMO_CPL_CTB_CTT_CWA_D07_D7A_DEA_DEH_DRZ_EF7_EMI_EN0_EPH_ETN_F47_FJP_FX3_GQD_H7D_HD7_HS1_IKP_IVE_J26_J77_JAD_JCF_JFJ_JL1_JSZ_K28_K6J_K7B_KAM_KCD_KD4_KEJ_KI3_KI4_KPB_KRV_KSG_KTI_KU9_KV9_KWP_LHD_LPA_MAH_MF1_N06_N38_N50_NAM_NCG_NDC_NF6_NKF_NKR_NWM_NYS_NYU_P8N_PCH_PSC_PZ8_Q6L_Q7M_R6Y_R9M_R9N_RSR_RYO_S80_SFE_SLM_SP9_T7Z_T87_T95_TAU_TCP_TDM_TGC_TLG_TQ5_TR7_U2K_U5G_UBC_UCB_UCV_UE1_UEN_UEU_UFB_UG1_UGN_UH5_UH6_UJN_UK3_UKI_UKK_UKL_UKT_UKZ_ULM_UMN_UOW_UQP_URB_URX_USK_UTJ_UTR_UTU_UTV_UTW_UUQ_UV2_UV6_UVX_UVZ_UW9_V64_V8D_VK3_VRD_VRF_VRG_VRH_VRK_VRL_VRM_VRN_VRR_VSX_VV4_WLE_WMI_WNO_XFD_XL8_XRJ_YF5_YM8_Z75_Z82_Z95gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Cadillac",
+        "mileage": 4.0,
+        "model": "ESCALADE IQL",
+        "packageOemCodes": [
+          "1SC"
+        ],
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "0.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "0.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "135695.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "0.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "silhouetteImage": {
+          "url": "https://www.cadillac.com/shopping/public-assets/aec-web/cadillac/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "TU110634",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "470463",
+          "code": "6T35756_1SC",
+          "name": "Luxury"
+        },
+        "vehicleType": "SUV",
+        "wishlisted": false,
+        "year": "2026"
+      },
+      {
+        "baseExteriorColor": "Black",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "319156",
+          "distance": {
+            "unit": "MILES",
+            "value": 15
+          },
+          "name": "CADILLAC OF CALABASAS",
+          "postalCode": "913021517"
+        },
+        "driveType": "AWD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GYLELKL2TU110658",
+        "images": [
+          {
+            "url": "https://cgi.cadillac.com/mmgprod-us/dynres/prove/image.gen?i=2026%2F6T35756%2F6T35756__1SF%2FGBA_0ST_1NF_1SF_1SZ_2NF_2ST_3ST_4NK_4ST_5A7_5FC_5RC_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A45_A7K_AGG_AHV_AKO_AL0_AQ9_ARU_AS1_AS2_AS8_ASD_ATH_ATN_AU3_AVI_AVK_AVU_AXP_AZA_B30_B7K_BKL_BOY_BTT_BTV_C24_C25_C49_C69_CE1_CMO_CPL_CTB_CTT_CWA_D07_D75_DEA_DEH_DRZ_EF7_EMI_EN0_EPH_ETN_F47_FJP_FX3_GIC_H7D_HD7_HS1_IKP_IVE_J26_J77_JAD_JCF_JFJ_JL1_JSZ_K28_K6J_K7B_KAM_KCD_KD4_KEJ_KI3_KI4_KPB_KRV_KSG_KTI_KU9_KV9_KWP_LHD_LPA_MAH_MF1_N06_N38_N50_NAM_NCG_NDC_NF6_NKF_NKR_NWM_NYS_NYU_P8N_PCH_PSC_PZ8_Q6L_Q7M_R6Y_R9M_R9N_RSR_RYO_S80_SFE_SLM_SP9_T7Z_T87_T95_TAU_TCP_TDM_TGC_TLG_TQ5_TR7_U2K_U5G_UBC_UCB_UCV_UE1_UEN_UEU_UFB_UG1_UGN_UH5_UH6_UJN_UK3_UKI_UKK_UKL_UKT_UKZ_ULM_UMN_UOW_UQP_URB_URX_USK_UTJ_UTR_UTU_UTV_UTW_UUQ_UV2_UV6_UVX_UVZ_UW9_V59_V8D_VK3_VRD_VRF_VRG_VRH_VRK_VRL_VRM_VRN_VRR_VSX_VV4_WLE_WMI_WNO_XFD_XL8_XRJ_YF5_YM8_Z75_Z82_Z95gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Cadillac",
+        "mileage": 4.0,
+        "model": "ESCALADE IQL",
+        "packageOemCodes": [
+          "1SF"
+        ],
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "0.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "0.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "136195.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "0.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "silhouetteImage": {
+          "url": "https://www.cadillac.com/shopping/public-assets/aec-web/cadillac/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "TU110658",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "470464",
+          "code": "6T35756_1SF",
+          "name": "Sport"
+        },
+        "vehicleType": "SUV",
+        "wishlisted": false,
+        "year": "2026"
+      },
+      {
+        "baseExteriorColor": "Black",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "319156",
+          "distance": {
+            "unit": "MILES",
+            "value": 15
+          },
+          "name": "CADILLAC OF CALABASAS",
+          "postalCode": "913021517"
+        },
+        "driveType": "AWD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GYLELKL8TU110664",
+        "images": [
+          {
+            "url": "https://cgi.cadillac.com/mmgprod-us/dynres/prove/image.gen?i=2026%2F6T35756%2F6T35756__1SF%2FGBA_0ST_1NF_1SF_1SZ_2NF_2ST_3ST_4NK_4ST_5A7_5FC_5RC_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A45_A7K_AGG_AHV_AKO_AL0_AQ9_ARU_AS1_AS2_AS8_ASD_ATH_ATN_AU3_AVI_AVK_AVU_AXP_AZA_B30_B7K_BKL_BOY_BTT_BTV_C24_C25_C49_C69_CE1_CMO_CPL_CTB_CTT_CWA_D07_D75_DEA_DEH_DRZ_EF7_EMI_EN0_EPH_ETN_F47_FJP_FX3_GIC_H7D_HD7_HS1_IKP_IVE_J26_J77_JAD_JCF_JFJ_JL1_JSZ_K28_K6J_K7B_KAM_KCD_KD4_KEJ_KI3_KI4_KPB_KRV_KSG_KTI_KU9_KV9_KWP_LHD_LPA_MAH_MF1_N06_N38_N50_NAM_NCG_NDC_NF6_NKF_NKR_NWM_NYS_NYU_P8N_PCH_PSC_PZ8_Q6L_Q7M_R6Y_R9M_R9N_RSR_RYO_S80_SFE_SLM_SP9_T7Z_T87_T95_TAU_TCP_TDM_TGC_TLG_TQ5_TR7_U2K_U5G_UBC_UCB_UCV_UE1_UEN_UEU_UFB_UG1_UGN_UH5_UH6_UJN_UK3_UKI_UKK_UKL_UKT_UKZ_ULM_UMN_UOW_UQP_URB_URX_USK_UTJ_UTR_UTU_UTV_UTW_UUQ_UV2_UV6_UVX_UVZ_UW9_V59_V8D_VK3_VRD_VRF_VRG_VRH_VRK_VRL_VRM_VRN_VRR_VSX_VV4_WLE_WMI_WNO_XFD_XL8_XRJ_YF5_YM8_Z75_Z82_Z95gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Cadillac",
+        "mileage": 4.0,
+        "model": "ESCALADE IQL",
+        "packageOemCodes": [
+          "1SF"
+        ],
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "0.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "0.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "136195.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "0.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "silhouetteImage": {
+          "url": "https://www.cadillac.com/shopping/public-assets/aec-web/cadillac/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "TU110664",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "470464",
+          "code": "6T35756_1SF",
+          "name": "Sport"
+        },
+        "vehicleType": "SUV",
+        "wishlisted": false,
+        "year": "2026"
+      }
+    ],
+    "pagination": {
+      "nextPageToken": "WzkuMCwyMDAsMjQyNjcuNzIyNzUwMjgzNjIsLTkyMjMzNzIwMzY4NTQ3NzU4MDgsMTM2MTk1LjAsMTc5NDQ3MTI0MzI2Miw5LjAsIjFHWUxFTEtMOFRVMTEwNjY0Il0=",
+      "size": 20
+    }
+  },
+  "status": "success"
+}

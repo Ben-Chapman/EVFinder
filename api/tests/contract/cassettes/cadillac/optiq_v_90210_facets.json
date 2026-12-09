@@ -1,0 +1,539 @@
+{
+  "data": {
+    "baseExteriorColor": [
+      {
+        "count": 10,
+        "displayValue": "Blue",
+        "id": "-1595876408",
+        "values": [
+          "blue"
+        ]
+      },
+      {
+        "count": 4,
+        "displayValue": "Black",
+        "id": "2066841689",
+        "values": [
+          "black"
+        ]
+      },
+      {
+        "count": 2,
+        "displayValue": "Gray",
+        "id": "-1591098657",
+        "values": [
+          "gray"
+        ]
+      },
+      {
+        "count": 2,
+        "displayValue": "Silver",
+        "id": "1775075893",
+        "values": [
+          "silver"
+        ]
+      },
+      {
+        "count": 2,
+        "displayValue": "White",
+        "id": "-1630353041",
+        "values": [
+          "white"
+        ]
+      }
+    ],
+    "baseInteriorColor": [
+      {
+        "count": 13,
+        "displayValue": "Black",
+        "id": "2066841689",
+        "values": [
+          "black"
+        ]
+      },
+      {
+        "count": 7,
+        "displayValue": "Gray",
+        "id": "-1591098657",
+        "values": [
+          "gray"
+        ]
+      }
+    ],
+    "bodyType": [
+      {
+        "count": 20,
+        "displayValue": "SUV",
+        "id": "86597508",
+        "values": [
+          "SUV"
+        ]
+      }
+    ],
+    "cab": [
+      {
+        "count": 20,
+        "displayValue": "SUV",
+        "id": "86597508",
+        "values": [
+          "SUV"
+        ]
+      }
+    ],
+    "cash": {
+      "range": {
+        "max": 81867.0,
+        "min": 65714.0
+      }
+    },
+    "count": 20,
+    "driveType": [
+      {
+        "count": 20,
+        "displayValue": "All Wheel Drive",
+        "id": "86062634",
+        "values": [
+          "AWD"
+        ]
+      }
+    ],
+    "driveTypeName": [
+      {
+        "count": 20,
+        "displayValue": "All Wheel Drive",
+        "id": "-646509742",
+        "values": [
+          "All Wheel Drive"
+        ]
+      }
+    ],
+    "exteriorColor": [
+      {
+        "count": 10,
+        "displayValue": "Deep Ocean Tintcoat (late And Extremely Limited Availability)",
+        "id": "86207435",
+        "url": "https://cgi.gm.com/mmgprod-us/dynres/prove/singlelayer/pngs/optionImagery/US/cadillac/2027/6MR26/gmds2/G3Y.jpg",
+        "values": [
+          "G3Y"
+        ]
+      },
+      {
+        "count": 4,
+        "displayValue": "Black Raven",
+        "id": "86221106",
+        "url": "https://cgi.gm.com/mmgprod-us/dynres/prove/singlelayer/pngs/optionImagery/US/cadillac/2027/6MR26/gmds2/GBA.jpg",
+        "values": [
+          "GBA"
+        ]
+      },
+      {
+        "count": 2,
+        "displayValue": "Vibrant White Tricoat",
+        "id": "86207931",
+        "url": "https://cgi.gm.com/mmgprod-us/dynres/prove/singlelayer/pngs/optionImagery/US/cadillac/2027/6MR26/gmds2/G4J.jpg",
+        "values": [
+          "G4J"
+        ]
+      },
+      {
+        "count": 2,
+        "displayValue": "Magnus Metal Frost (extremely Limited Availability)",
+        "id": "86221447",
+        "url": "https://cgi.gm.com/mmgprod-us/dynres/prove/singlelayer/pngs/optionImagery/US/cadillac/2026/6MR26/gmds2/GBL.jpg",
+        "values": [
+          "GBL"
+        ]
+      },
+      {
+        "count": 2,
+        "displayValue": "Argent Silver Metallic",
+        "id": "86242341",
+        "url": "https://cgi.gm.com/mmgprod-us/dynres/prove/singlelayer/pngs/optionImagery/US/cadillac/2026/6MR26/gmds2/GXD.jpg",
+        "values": [
+          "GXD"
+        ]
+      }
+    ],
+    "fuelEconomy": {
+      "range": {
+        "max": 99.0,
+        "min": 92.0
+      }
+    },
+    "fuelType": [
+      {
+        "count": 5,
+        "displayValue": "Electric Fuel System",
+        "id": "679485484",
+        "values": [
+          "Electric Fuel System"
+        ]
+      }
+    ],
+    "interiorColor": [
+      {
+        "count": 13,
+        "displayValue": "Black, Inteluxe Seats with Perforated inserts seat trim",
+        "id": "86170390",
+        "url": "https://cgi.gm.com/mmgprod-us/dynres/prove/singlelayer/pngs/optionImagery/US/cadillac/2027/6MR26/gmds2/EKH.jpg",
+        "values": [
+          "EKH"
+        ]
+      },
+      {
+        "count": 7,
+        "displayValue": "Sky Cool Gray with Santorini Blue accents, Inteluxe Seats with Perforated inserts seat trim",
+        "id": "86266304",
+        "url": "https://cgi.gm.com/mmgprod-us/dynres/prove/singlelayer/pngs/optionImagery/US/cadillac/2027/6MR26/gmds2/HRB.jpg",
+        "values": [
+          "HRB"
+        ]
+      }
+    ],
+    "keyFeatures": [
+      {
+        "count": 20,
+        "displayValue": "Adaptive Cruise Control",
+        "id": "1384138588",
+        "values": [
+          "Adaptive Cruise Control"
+        ]
+      },
+      {
+        "count": 20,
+        "displayValue": "Automatic Emergency Braking",
+        "id": "866902068",
+        "values": [
+          "Automatic Emergency Braking"
+        ]
+      },
+      {
+        "count": 20,
+        "displayValue": "Forward Collision Alert",
+        "id": "793561829",
+        "values": [
+          "Forward Collision Alert"
+        ]
+      },
+      {
+        "count": 20,
+        "displayValue": "HD Surround Vision",
+        "id": "958685948",
+        "values": [
+          "HD Surround Vision"
+        ]
+      },
+      {
+        "count": 20,
+        "displayValue": "Head-Up Display",
+        "id": "-1729996338",
+        "values": [
+          "Head-Up Display"
+        ]
+      },
+      {
+        "count": 20,
+        "displayValue": "Heated Seats",
+        "id": "-959327931",
+        "values": [
+          "Heated Seats"
+        ]
+      },
+      {
+        "count": 20,
+        "displayValue": "Heated Steering Wheel",
+        "id": "986342811",
+        "values": [
+          "Heated Steering Wheel"
+        ]
+      },
+      {
+        "count": 20,
+        "displayValue": "Rear Camera Mirror",
+        "id": "447203364",
+        "values": [
+          "Rear Camera Mirror"
+        ]
+      },
+      {
+        "count": 20,
+        "displayValue": "Super Cruise",
+        "id": "1268083144",
+        "values": [
+          "Super Cruise"
+        ]
+      },
+      {
+        "count": 20,
+        "displayValue": "Teen Driver",
+        "id": "-179434038",
+        "values": [
+          "Teen Driver"
+        ]
+      },
+      {
+        "count": 20,
+        "displayValue": "Wireless Charging",
+        "id": "-27933275",
+        "values": [
+          "Wireless Charging"
+        ]
+      }
+    ],
+    "model": [
+      {
+        "count": 27,
+        "displayValue": "LYRIQ",
+        "id": "-1929315925",
+        "values": [
+          "lyriq"
+        ]
+      },
+      {
+        "count": 8,
+        "displayValue": "ESCALADE",
+        "id": "535866976",
+        "values": [
+          "escalade"
+        ]
+      },
+      {
+        "count": 10,
+        "displayValue": "ESCALADE ESV",
+        "id": "1040616568",
+        "values": [
+          "escalade esv"
+        ]
+      },
+      {
+        "count": 20,
+        "displayValue": "OPTIQ",
+        "id": "-1851680579",
+        "values": [
+          "optiq"
+        ]
+      },
+      {
+        "count": 10,
+        "displayValue": "CT5-V",
+        "id": "2101496651",
+        "values": [
+          "ct5-v"
+        ]
+      }
+    ],
+    "modelVariant": [
+      {
+        "count": 20,
+        "displayValue": "OPTIQ",
+        "id": "-1851680579",
+        "values": [
+          "optiq"
+        ],
+        "yearVariant": [
+          {
+            "count": 20,
+            "displayValue": "V-Series",
+            "id": "1215014647",
+            "values": [
+              "2026_6MR26_V-Series",
+              "2027_6MR26_V-Series"
+            ]
+          }
+        ]
+      }
+    ],
+    "packages": [
+      {
+        "count": 2,
+        "description": "<ul><li>AT4 Preferred Package</li><li>Off-Road High Clearance steps</li></ul>",
+        "displayValue": "AT4 Premium Package",
+        "id": "86491333",
+        "values": [
+          "PDG"
+        ]
+      },
+      {
+        "count": 1,
+        "description": "<ul><li>GM PowerUp 2: NACS Charger</li><ul style=\"list-style-type:circle\"><li>Conveniently charge your NACS-native GM EV at home</li></ul><li>Level 2 and Fast Charging Adapter Package</li><ul style=\"list-style-type:circle\"><li>GM J1772 AC Adapter & GM CCS1 DC Adapter</li></ul></ul>",
+        "displayValue": "Charging Essentials Package",
+        "id": "86492170",
+        "values": [
+          "PEC"
+        ]
+      },
+      {
+        "count": 3,
+        "description": "<ul><li>Cargo shade</li><li>Charging Module</li></ul>",
+        "displayValue": "Charging and Convenience Package 1",
+        "id": "86743425",
+        "values": [
+          "Y42"
+        ]
+      },
+      {
+        "count": 2,
+        "description": "<ul><li>21\" Summer-Only tires</li><li>Cargo shade</li><li>Charging Module</li></ul>",
+        "displayValue": "Charging and Convenience Package 2",
+        "id": "86743456",
+        "values": [
+          "Y43"
+        ]
+      },
+      {
+        "count": 10,
+        "description": "<ul><li>Extremely limited availability</li><li>Exclusive Deep Ocean Tintcoat exterior </li><li>Carbon Fiber Package</li><li>Santorini Blue Interior Package</li><li>Blue brake calipers</li><li>21\" 6-Spoke Reverse alloy wheels</li></ul>",
+        "displayValue": "Deep Ocean Edition",
+        "id": "86491395",
+        "values": [
+          "PDI"
+        ]
+      },
+      {
+        "count": 1,
+        "description": "<ul><li>Integrated cargo liner</li><li>Contoured integrated floor liners for all rows, as well as cargo</li></ul>",
+        "displayValue": "Floor Liner Package",
+        "id": "86491302",
+        "values": [
+          "PDF"
+        ]
+      },
+      {
+        "count": 3,
+        "description": "<ul><li>HD Surround Vision with Two Trailer View Camera Provisions<sup>1</sup></li><li>Adaptive Cruise Control<sup>1</sup></li><li>Power rear sliding window</li><li>Universal Home Remote</li><li>Heated rear outboard seats</li><li>May require additional optional equipment</li></ul>",
+        "disclosure": "<sup>1</sup> Safety or driver assistance features are no substitute for the driver's responsibility to operate the vehicle in a safe manner. Read the vehicle Owner's Manual for important feature limitations and information.",
+        "displayValue": "SLT Preferred Package",
+        "id": "86491891",
+        "values": [
+          "PDY"
+        ]
+      },
+      {
+        "count": 4,
+        "description": "<ul><li>SLT Convenience Package</li><ul style=\"list-style-type:circle\"><li>Bucket seats</li><li>Center console</li><li>Heated and ventilated front seats</li><li>Rear power sliding window</li><li>Universal Home Remote</li><li>2 USB ports with auxiliary input<sup>1</sup></li><li>Rear heated outboard seats on Crew Cab models</li></ul><li>20\" Polished aluminum wheels</li><li>6\" Chrome tubular rectangular assist steps </li></ul>",
+        "disclosure": "<sup>1</sup> Not compatible with all devices.",
+        "displayValue": "SLT Premium Package",
+        "id": "86491178",
+        "values": [
+          "PDB"
+        ]
+      },
+      {
+        "count": 1,
+        "description": "<ul><li>Santorini Blue seat belts</li><li>Santorini Blue seat backs</li></ul>",
+        "displayValue": "Santorini Blue Interior Package",
+        "id": "86032037",
+        "values": [
+          "A7I"
+        ]
+      }
+    ],
+    "rows": [
+      {
+        "count": 20,
+        "displayValue": "2",
+        "id": "89094",
+        "values": [
+          "2"
+        ]
+      }
+    ],
+    "seatsCount": [
+      {
+        "count": 20,
+        "displayValue": "5",
+        "id": "89187",
+        "values": [
+          "5"
+        ]
+      }
+    ],
+    "series": [
+      {
+        "count": 20,
+        "displayValue": "V-Series",
+        "id": "-1054618572",
+        "values": [
+          "V-Series"
+        ]
+      }
+    ],
+    "transmissionType": [
+      {
+        "count": 20,
+        "displayValue": "N/A",
+        "id": "86411384",
+        "values": [
+          "N/A"
+        ]
+      }
+    ],
+    "trim": [
+      {
+        "count": 20,
+        "displayValue": "V-Series",
+        "id": "-1054618572",
+        "values": [
+          "V-Series"
+        ]
+      }
+    ],
+    "vehicleCategory": [
+      {
+        "count": 20,
+        "displayValue": "EV",
+        "id": "2780049",
+        "values": [
+          "EV"
+        ]
+      }
+    ],
+    "vehicleType": [
+      {
+        "count": 20,
+        "displayValue": "Performance",
+        "id": "587045416",
+        "values": [
+          "Performance"
+        ]
+      }
+    ],
+    "wheel": [
+      {
+        "count": 16,
+        "displayValue": "Wheels, 21\" 6-Spoke Reverse Rim alloy",
+        "id": "86570693",
+        "values": [
+          "RXY"
+        ]
+      },
+      {
+        "count": 4,
+        "displayValue": "Wheels, 21\" Transit",
+        "id": "86568709",
+        "values": [
+          "RW8"
+        ]
+      }
+    ],
+    "year": [
+      {
+        "count": 15,
+        "displayValue": "2027",
+        "id": "-1642058689",
+        "values": [
+          "2027"
+        ]
+      },
+      {
+        "count": 5,
+        "displayValue": "2026",
+        "id": "-1642058720",
+        "values": [
+          "2026"
+        ]
+      }
+    ]
+  },
+  "status": "success"
+}

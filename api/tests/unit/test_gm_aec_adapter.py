@@ -200,7 +200,18 @@ def test_gm_request_builder_handles_cadillac_v_series_bolt_and_missing_upstream(
     assert lyriq_v_body is not None
     assert lyriq_v_body["filters"]["model"] == {"values": ["lyriq"]}
     assert lyriq_v_body["filters"]["series"] == {"values": ["V-Series"]}
+    assert lyriq_v_body["filters"]["vehicleCategory"] == {"values": ["EV"]}
     assert "vehicleType" not in lyriq_v_body["filters"]
+
+    optiq_v = cad.model("optiq-v")
+    assert optiq_v is not None
+    optiq_v_body = cad_adapter.build_requests(
+        AdapterQuery(model=optiq_v, years=(2026, 2027), zip="90210", radius_mi=100)
+    )[0].json_body
+    assert optiq_v_body is not None
+    assert optiq_v_body["filters"]["model"] == {"values": ["optiq"]}
+    assert optiq_v_body["filters"]["series"] == {"values": ["V-Series"]}
+    assert optiq_v_body["filters"]["vehicleCategory"] == {"values": ["EV"]}
 
 
 def test_gm_pagination_facets_scheduling_and_cursor_termination(catalog: Catalog) -> None:

@@ -1,0 +1,1438 @@
+{
+  "data": {
+    "count": 106,
+    "hits": [
+      {
+        "baseExteriorColor": "Silver",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "234225",
+          "distance": {
+            "unit": "MILES",
+            "value": 8
+          },
+          "name": "CADILLAC OF BELLEVUE",
+          "postalCode": "98005"
+        },
+        "driveType": "AWD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GYKPURL1VZ300829",
+        "images": [
+          {
+            "url": "https://cgi.cadillac.com/mmgprod-us/dynres/prove/image.gen?i=2027%2F6MC26%2F6MC26__1SF%2FGXD_0ST_1NF_1SF_1SZ_2NF_2ST_3ST_4NK_4ST_5A7_5FC_5ST_6X1_7X1_8X2_9L3_9X2_A2X_A44_A7J_AAB_ACH_AGG_AII_AKO_AL0_AQP_AR9_ARU_ASV_AT8_ATH_AVK_AVU_AXP_AYG_AZ7_B37_B71_B7T_B88_BOY_C5W_C70_CE1_CFD_CJ2_CMO_CPL_CTB_CTT_D06_D67_D75_DA5_DD8_DEG_DXR_EC6_EF7_EN0_EPH_FE2_FJP_GGC_H7D_HD7_HS1_I27_IKP_IVE_JBO_JCF_JF5_JSW_K28_K3Z_K4C_K6J_KA1_KI3_KRV_KSG_LHD_MAH_MDB_MF1_N38_N53_NAM_NE1_NF6_P9C_PAN_PAP_PPW_PSC_PZ8_QHU_R9M_R9N_RD4_RSR_RYK_RYW_S76_SBK_SLM_SSH_T4Y_T8Z_TAU_TB5_TDM_TGE_TQ5_TR7_U05_U2K_U5G_UBD_UBI_UBK_UCV_UE1_UED_UEN_UEU_UFB_UG1_UGD_UGN_UH5_UIT_UKI_UKK_UKL_UKT_UKZ_ULM_UMN_UOW_UQG_URB_UTJ_UUA_UV2_UVX_UVZ_V07_V8D_V92_VFF_VGC_VK3_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_VV4_WNS_X0E_XFD_XL8_Y66_Y7C_YM8gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Cadillac",
+        "mileage": 6.0,
+        "model": "LYRIQ",
+        "packageOemCodes": [
+          "1SF"
+        ],
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "0.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "200.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "65451.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "0.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "silhouetteImage": {
+          "url": "https://www.cadillac.com/shopping/public-assets/aec-web/cadillac/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "D19016",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "485162",
+          "code": "6MC26_1SF",
+          "name": "Sport"
+        },
+        "vehicleType": "SUV",
+        "wishlisted": false,
+        "year": "2027"
+      },
+      {
+        "baseExteriorColor": "Silver",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "234225",
+          "distance": {
+            "unit": "MILES",
+            "value": 8
+          },
+          "name": "CADILLAC OF BELLEVUE",
+          "postalCode": "98005"
+        },
+        "driveType": "AWD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GYKPURL7VZ303007",
+        "images": [
+          {
+            "url": "https://cgi.cadillac.com/mmgprod-us/dynres/prove/image.gen?i=2027%2F6MC26%2F6MC26__1SF%2FGXD_0ST_1NF_1SF_1SZ_2NF_2ST_3ST_4NK_4ST_5A7_5FC_5ST_6X1_7X1_8X2_9L3_9X2_A2X_A44_A7J_AAB_ACH_AGG_AII_AKO_AL0_AQP_AR9_ARU_ASV_AT8_ATH_AVK_AVU_AXP_AYG_AZ7_B37_B71_B7T_B88_BOY_C5W_C70_CE1_CFD_CJ2_CMO_CPL_CTB_CTT_D06_D67_D75_DA5_DD8_DEG_DXR_EC6_EF7_EN0_EPH_FE2_FJP_GGC_H7D_HD7_HS1_I27_IKP_IVE_JBO_JCF_JF5_JSW_K28_K3Z_K4C_K6J_KA1_KI3_KRV_KSG_LHD_MAH_MDB_MF1_N38_N53_NAM_NE1_NF6_P9C_PAN_PAP_PPW_PSC_PZ8_QHU_R9M_R9N_RD4_RSR_RYK_RYW_S76_SBK_SLM_SSH_T4Y_T8Z_TAU_TB5_TDM_TGE_TQ5_TR7_U05_U2K_U5G_UBD_UBI_UBK_UCV_UE1_UED_UEN_UEU_UFB_UG1_UGD_UGN_UH5_UIT_UKI_UKK_UKL_UKT_UKZ_ULM_UMN_UOW_UQG_URB_UTJ_UUA_UV2_UVX_UVZ_V07_V8D_V92_VFF_VGC_VK3_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_VV4_WNS_X0E_XFD_XL8_Y66_Y7C_YM8gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Cadillac",
+        "mileage": 8.0,
+        "model": "LYRIQ",
+        "packageOemCodes": [
+          "1SF"
+        ],
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "0.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "200.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "65451.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "0.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "silhouetteImage": {
+          "url": "https://www.cadillac.com/shopping/public-assets/aec-web/cadillac/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "D19150",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "485162",
+          "code": "6MC26_1SF",
+          "name": "Sport"
+        },
+        "vehicleType": "SUV",
+        "wishlisted": false,
+        "year": "2027"
+      },
+      {
+        "baseExteriorColor": "Silver",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "234225",
+          "distance": {
+            "unit": "MILES",
+            "value": 8
+          },
+          "name": "CADILLAC OF BELLEVUE",
+          "postalCode": "98005"
+        },
+        "driveType": "AWD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GYKPURL5VZ304107",
+        "images": [
+          {
+            "url": "https://cgi.cadillac.com/mmgprod-us/dynres/prove/image.gen?i=2027%2F6MC26%2F6MC26__1SF%2FGXD_0ST_1NF_1SF_1SZ_2NF_2ST_3ST_4NK_4ST_5A7_5FC_5ST_6X1_7X1_8X2_9L3_9X2_A2X_A44_A7J_AAB_ACH_AGG_AII_AKO_AL0_AQP_AR9_ARU_ASV_AT8_ATH_AVK_AVU_AXP_AYG_AZ7_B37_B71_B7T_B88_BOY_C5W_C70_CE1_CFD_CJ2_CMO_CPL_CTB_CTT_D06_D67_D75_DA5_DD8_DEG_DXR_EC6_EF7_EN0_EPH_FE2_FJP_GGC_H7D_HD7_HS1_I27_IKP_IVE_JBO_JCF_JF5_JSW_K28_K3Z_K4C_K6J_KA1_KI3_KRV_KSG_LHD_MAH_MDB_MF1_N38_N53_NAM_NE1_NF6_P9C_PAN_PAP_PPW_PSC_PZ8_QHU_R9M_R9N_RD4_RSR_RYK_RYW_S76_SBK_SLM_SSH_T4Y_T8Z_TAU_TB5_TDM_TGE_TQ5_TR7_U05_U2K_U5G_UBD_UBI_UBK_UCV_UE1_UED_UEN_UEU_UFB_UG1_UGD_UGN_UH5_UIT_UKI_UKK_UKL_UKT_UKZ_ULM_UMN_UOW_UQG_URB_UTJ_UUA_UV2_UVX_UVZ_V07_V8D_V92_VFF_VGC_VK3_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_VV4_WNS_X0E_XFD_XL8_Y66_Y7C_YM8gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Cadillac",
+        "mileage": 5.0,
+        "model": "LYRIQ",
+        "packageOemCodes": [
+          "1SF"
+        ],
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "0.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "200.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "65451.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "0.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "silhouetteImage": {
+          "url": "https://www.cadillac.com/shopping/public-assets/aec-web/cadillac/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "D19245",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "485162",
+          "code": "6MC26_1SF",
+          "name": "Sport"
+        },
+        "vehicleType": "SUV",
+        "wishlisted": false,
+        "year": "2027"
+      },
+      {
+        "baseExteriorColor": "Silver",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "234225",
+          "distance": {
+            "unit": "MILES",
+            "value": 8
+          },
+          "name": "CADILLAC OF BELLEVUE",
+          "postalCode": "98005"
+        },
+        "driveType": "AWD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GYKPURL0VZ306606",
+        "images": [
+          {
+            "url": "https://cgi.cadillac.com/mmgprod-us/dynres/prove/image.gen?i=2027%2F6MC26%2F6MC26__1SF%2FGXD_02P_0ST_1NF_1SF_1SZ_2NF_2ST_3ST_4CT_4ST_5A7_5FC_5ST_6X1_7X1_8X2_9L3_9X2_A2X_A44_A7J_AAB_ACH_AGG_AII_AKO_AL0_AQH_AQP_AR9_ARU_ASV_AT8_ATH_AVK_AVU_AXP_AYG_AZ7_B37_B71_B7T_B88_BOY_C5W_C70_CE1_CFD_CJ2_CMO_CPL_CTB_CTT_D06_D67_D75_DA5_DD8_DEG_DXR_EC6_EF7_EN0_EPH_FE2_FJP_GGC_H7E_HD7_HS1_I27_IKP_IVE_JBO_JCF_JF5_JSW_K28_K3Z_K4C_K6J_KA1_KI3_KRV_KSG_LHD_MAH_MDB_MF1_N38_N53_NAM_NE1_NF6_P9C_PAN_PAP_PPW_PSC_PZ8_QHU_R7X_R9M_R9N_RD4_RSR_RYK_RYW_S76_SBK_SLM_SSH_T4Y_T8Z_TAU_TB5_TDM_TGE_TQ5_TR7_U05_U2K_U5G_UBD_UBI_UBK_UCV_UE1_UED_UEN_UEU_UFB_UG1_UGD_UGN_UH5_UIT_UKI_UKK_UKL_UKT_UKZ_ULM_UMN_UOW_UQG_URB_UTJ_UUA_UV2_UVX_UVZ_V07_V8D_V92_VFF_VGC_VK3_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_VV4_WNS_X0E_XFD_XL8_Y66_Y7C_YM8gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Cadillac",
+        "mileage": 6.0,
+        "model": "LYRIQ",
+        "packageOemCodes": [
+          "1SF"
+        ],
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "0.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "200.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "65593.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "0.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "silhouetteImage": {
+          "url": "https://www.cadillac.com/shopping/public-assets/aec-web/cadillac/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "D19380",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "485162",
+          "code": "6MC26_1SF",
+          "name": "Sport"
+        },
+        "vehicleType": "SUV",
+        "wishlisted": false,
+        "year": "2027"
+      },
+      {
+        "baseExteriorColor": "Silver",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "234225",
+          "distance": {
+            "unit": "MILES",
+            "value": 8
+          },
+          "name": "CADILLAC OF BELLEVUE",
+          "postalCode": "98005"
+        },
+        "driveType": "AWD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GYKPURL3VZ307121",
+        "images": [
+          {
+            "url": "https://cgi.cadillac.com/mmgprod-us/dynres/prove/image.gen?i=2027%2F6MC26%2F6MC26__1SF%2FGXD_02P_0ST_1NF_1SF_1SZ_2NF_2ST_3ST_4NK_4ST_5A7_5FC_5ST_6X1_7X1_8X2_9L3_9X2_A2X_A44_A7J_AAB_ACH_AGG_AII_AKO_AL0_AQH_AQP_AR9_ARU_ASV_AT8_ATH_AVK_AVU_AXP_AYG_AZ7_B37_B71_B7T_B88_BOY_C5W_C70_CE1_CFD_CJ2_CMO_CPL_CTB_CTT_D06_D67_D75_DA5_DD8_DEG_DXR_EC6_EF7_EN0_EPH_FE2_FJP_GGC_H7D_HD7_HS1_I27_IKP_IVE_JBO_JCF_JF5_JSW_K28_K3Z_K4C_K6J_KA1_KI3_KRV_KSG_LHD_MAH_MDB_MF1_N38_N53_NAM_NE1_NF6_P9C_PAN_PAP_PPW_PSC_PZ8_QHU_R9M_R9N_RD4_RSR_RYK_RYW_S76_SBK_SLM_SSH_T4Y_T8Z_TAU_TB5_TDM_TGE_TQ5_TR7_U05_U2K_U5G_UBD_UBI_UBK_UCV_UE1_UED_UEN_UEU_UFB_UG1_UGD_UGN_UH5_UIT_UKI_UKK_UKL_UKT_UKZ_ULM_UMN_UOW_UQG_URB_UTJ_UUA_UV2_UVX_UVZ_V07_V8D_V92_VFF_VGC_VK3_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_VV4_WNS_X0E_XFD_XL8_Y66_Y7C_YM8gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Cadillac",
+        "mileage": 6.0,
+        "model": "LYRIQ",
+        "packageOemCodes": [
+          "1SF"
+        ],
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "0.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "200.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "65593.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "0.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "silhouetteImage": {
+          "url": "https://www.cadillac.com/shopping/public-assets/aec-web/cadillac/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "D19414",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "485162",
+          "code": "6MC26_1SF",
+          "name": "Sport"
+        },
+        "vehicleType": "SUV",
+        "wishlisted": false,
+        "year": "2027"
+      },
+      {
+        "baseExteriorColor": "Silver",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "234225",
+          "distance": {
+            "unit": "MILES",
+            "value": 8
+          },
+          "name": "CADILLAC OF BELLEVUE",
+          "postalCode": "98005"
+        },
+        "driveType": "AWD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GYKPURL3VZ307197",
+        "images": [
+          {
+            "url": "https://cgi.cadillac.com/mmgprod-us/dynres/prove/image.gen?i=2027%2F6MC26%2F6MC26__1SF%2FGXD_02P_0ST_1NF_1SF_1SZ_2NF_2ST_3ST_4NK_4ST_5A7_5FC_5ST_6X1_7X1_8X2_9L3_9X2_A2X_A44_A7J_AAB_ACH_AGG_AII_AKO_AL0_AQH_AQP_AR9_ARU_ASV_AT8_ATH_AVK_AVU_AXP_AYG_AZ7_B37_B71_B7T_B88_BOY_C5W_C70_CE1_CFD_CJ2_CMO_CPL_CTB_CTT_D06_D67_D75_DA5_DD8_DEG_DXR_EC6_EF7_EN0_EPH_FE2_FJP_GGC_H7D_HD7_HS1_I27_IKP_IVE_JBO_JCF_JF5_JSW_K28_K3Z_K4C_K6J_KA1_KI3_KRV_KSG_LHD_MAH_MDB_MF1_N38_N53_NAM_NE1_NF6_P9C_PAN_PAP_PPW_PSC_PZ8_QHU_R9M_R9N_RD4_RSR_RYK_RYW_S76_SBK_SLM_SSH_T4Y_T8Z_TAU_TB5_TDM_TGE_TQ5_TR7_U05_U2K_U5G_UBD_UBI_UBK_UCV_UE1_UED_UEN_UEU_UFB_UG1_UGD_UGN_UH5_UIT_UKI_UKK_UKL_UKT_UKZ_ULM_UMN_UOW_UQG_URB_UTJ_UUA_UV2_UVX_UVZ_V07_V8D_V92_VFF_VGC_VK3_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_VV4_WNS_X0E_XFD_XL8_Y66_Y7C_YM8gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Cadillac",
+        "mileage": 5.0,
+        "model": "LYRIQ",
+        "packageOemCodes": [
+          "1SF"
+        ],
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "0.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "200.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "65593.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "0.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "silhouetteImage": {
+          "url": "https://www.cadillac.com/shopping/public-assets/aec-web/cadillac/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "D19428",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "485162",
+          "code": "6MC26_1SF",
+          "name": "Sport"
+        },
+        "vehicleType": "SUV",
+        "wishlisted": false,
+        "year": "2027"
+      },
+      {
+        "baseExteriorColor": "Black",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "234225",
+          "distance": {
+            "unit": "MILES",
+            "value": 8
+          },
+          "name": "CADILLAC OF BELLEVUE",
+          "postalCode": "98005"
+        },
+        "driveType": "AWD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GYKPURL4VZ300467",
+        "images": [
+          {
+            "url": "https://cgi.cadillac.com/mmgprod-us/dynres/prove/image.gen?i=2027%2F6MC26%2F6MC26__1SF%2FGB8_0ST_1NF_1SF_1SZ_2NF_2ST_3ST_4NK_4ST_5A7_5FC_5ST_6X1_7X1_8X2_9L3_9X2_A2X_A44_A7J_AAB_ACH_AGG_AII_AKO_AL0_AQP_AR9_ARU_ASV_AT8_ATH_AVK_AVU_AXP_AYG_AZ7_B37_B71_B7T_B88_BOY_C5W_C70_CE1_CFD_CJ2_CMO_CPL_CTB_CTT_D06_D67_D75_DA5_DD8_DEG_DXR_EC6_EF7_EN0_EPH_FE2_FJP_GGC_H7D_HD7_HS1_I27_IKP_IVE_JBO_JCF_JF5_JSW_K28_K3Z_K4C_K6J_KA1_KI3_KRV_KSG_LHD_MAH_MDB_MF1_N38_N53_NAM_NE1_NF6_P9C_PAN_PAP_PPW_PSC_PZ8_QHU_R9M_R9N_RD4_RSR_RYK_RYW_S76_SBK_SLM_SSH_T4Y_T8Z_TAU_TB5_TDM_TGE_TQ5_TR7_U05_U2K_U5G_UBD_UBI_UBK_UCV_UE1_UED_UEN_UEU_UFB_UG1_UGD_UGN_UH5_UIT_UKI_UKK_UKL_UKT_UKZ_ULM_UMN_UOW_UQG_URB_UTJ_UUA_UV2_UVX_UVZ_V07_V8D_V92_VFF_VGC_VK3_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_VV4_WNS_X0E_XFD_XL8_Y66_Y7C_YM8gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Cadillac",
+        "mileage": 4.0,
+        "model": "LYRIQ",
+        "packageOemCodes": [
+          "1SF"
+        ],
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "0.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "200.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "66176.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "0.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "silhouetteImage": {
+          "url": "https://www.cadillac.com/shopping/public-assets/aec-web/cadillac/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "D18988",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "485162",
+          "code": "6MC26_1SF",
+          "name": "Sport"
+        },
+        "vehicleType": "SUV",
+        "wishlisted": false,
+        "year": "2027"
+      },
+      {
+        "baseExteriorColor": "Blue",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "234225",
+          "distance": {
+            "unit": "MILES",
+            "value": 8
+          },
+          "name": "CADILLAC OF BELLEVUE",
+          "postalCode": "98005"
+        },
+        "driveType": "AWD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GYKPURL4VZ300677",
+        "images": [
+          {
+            "url": "https://cgi.cadillac.com/mmgprod-us/dynres/prove/image.gen?i=2027%2F6MC26%2F6MC26__1SF%2FGTR_0ST_1NF_1SF_1SZ_2NF_2ST_3ST_4NK_4ST_5A7_5FC_5ST_6X1_7X1_8X2_9L3_9X2_A2X_A44_A7J_AAB_ACH_AGG_AII_AKO_AL0_AQP_AR9_ARU_ASV_AT8_ATH_AVK_AVU_AXP_AYG_AZ7_B37_B71_B7T_B88_BOY_C5W_C70_CE1_CFD_CJ2_CMO_CPL_CTB_CTT_D06_D67_D75_DA5_DD8_DEG_DXR_EC6_EF7_EN0_EPH_FE2_FJP_GGC_H7D_HD7_HS1_I27_IKP_IVE_JBO_JCF_JF5_JSW_K28_K3Z_K4C_K6J_KA1_KI3_KRV_KSG_LHD_MAH_MDB_MF1_N38_N53_NAM_NE1_NF6_P9C_PAN_PAP_PPW_PSC_PZ8_QHU_R9M_R9N_RD4_RSR_RYK_RYW_S76_SBK_SLM_SSH_T4Y_T8Z_TAU_TB5_TDM_TGE_TQ5_TR7_U05_U2K_U5G_UBD_UBI_UBK_UCV_UE1_UED_UEN_UEU_UFB_UG1_UGD_UGN_UH5_UIT_UKI_UKK_UKL_UKT_UKZ_ULM_UMN_UOW_UQG_URB_UTJ_UUA_UV2_UVX_UVZ_V07_V8D_V92_VFF_VGC_VK3_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_VV4_WNS_X0E_XFD_XL8_Y66_Y7C_YM8gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Cadillac",
+        "mileage": 4.0,
+        "model": "LYRIQ",
+        "packageOemCodes": [
+          "1SF"
+        ],
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "0.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "200.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "66176.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "0.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "silhouetteImage": {
+          "url": "https://www.cadillac.com/shopping/public-assets/aec-web/cadillac/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "D18990",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "485162",
+          "code": "6MC26_1SF",
+          "name": "Sport"
+        },
+        "vehicleType": "SUV",
+        "wishlisted": false,
+        "year": "2027"
+      },
+      {
+        "baseExteriorColor": "Black",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "234225",
+          "distance": {
+            "unit": "MILES",
+            "value": 8
+          },
+          "name": "CADILLAC OF BELLEVUE",
+          "postalCode": "98005"
+        },
+        "driveType": "AWD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GYKPURL5VZ300462",
+        "images": [
+          {
+            "url": "https://cgi.cadillac.com/mmgprod-us/dynres/prove/image.gen?i=2027%2F6MC26%2F6MC26__1SF%2FGB8_0ST_1NF_1SF_1SZ_2NF_2ST_3ST_4NK_4ST_5A7_5FC_5ST_6X1_7X1_8X2_9L3_9X2_A2X_A44_A7J_AAB_ACH_AGG_AII_AKO_AL0_AQP_AR9_ARU_ASV_AT8_ATH_AVK_AVU_AXP_AYG_AZ7_B37_B71_B7T_B88_BOY_C5W_C70_CE1_CFD_CJ2_CMO_CPL_CTB_CTT_D06_D67_D75_DA5_DD8_DEG_DXR_EC6_EF7_EN0_EPH_FE2_FJP_GGC_H7D_HD7_HS1_I27_IKP_IVE_JBO_JCF_JF5_JSW_K28_K3Z_K4C_K6J_KA1_KI3_KRV_KSG_LHD_MAH_MDB_MF1_N38_N53_NAM_NE1_NF6_P9C_PAN_PAP_PPW_PSC_PZ8_QHU_R9M_R9N_RD4_RSR_RYK_RYW_S76_SBK_SLM_SSH_T4Y_T8Z_TAU_TB5_TDM_TGE_TQ5_TR7_U05_U2K_U5G_UBD_UBI_UBK_UCV_UE1_UED_UEN_UEU_UFB_UG1_UGD_UGN_UH5_UIT_UKI_UKK_UKL_UKT_UKZ_ULM_UMN_UOW_UQG_URB_UTJ_UUA_UV2_UVX_UVZ_V07_V8D_V92_VFF_VGC_VK3_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_VV4_WNS_X0E_XFD_XL8_Y66_Y7C_YM8gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Cadillac",
+        "mileage": 4.0,
+        "model": "LYRIQ",
+        "packageOemCodes": [
+          "1SF"
+        ],
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "0.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "200.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "66176.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "0.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "silhouetteImage": {
+          "url": "https://www.cadillac.com/shopping/public-assets/aec-web/cadillac/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "D18991",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "485162",
+          "code": "6MC26_1SF",
+          "name": "Sport"
+        },
+        "vehicleType": "SUV",
+        "wishlisted": false,
+        "year": "2027"
+      },
+      {
+        "baseExteriorColor": "Black",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "234225",
+          "distance": {
+            "unit": "MILES",
+            "value": 8
+          },
+          "name": "CADILLAC OF BELLEVUE",
+          "postalCode": "98005"
+        },
+        "driveType": "AWD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GYKPURLXVZ301350",
+        "images": [
+          {
+            "url": "https://cgi.cadillac.com/mmgprod-us/dynres/prove/image.gen?i=2027%2F6MC26%2F6MC26__1SF%2FGB8_0ST_1NF_1SF_1SZ_2NF_2ST_3ST_4NK_4ST_5A7_5FC_5ST_6X1_7X1_8X2_9L3_9X2_A2X_A44_A7J_AAB_ACH_AGG_AII_AKO_AL0_AQP_AR9_ARU_ASV_AT8_ATH_AVK_AVU_AXP_AYG_AZ7_B37_B71_B7T_B88_BOY_C5W_C70_CE1_CFD_CJ2_CMO_CPL_CTB_CTT_D06_D67_D75_DA5_DD8_DEG_DXR_EC6_EF7_EN0_EPH_FE2_FJP_GGC_H7D_HD7_HS1_I27_IKP_IVE_JBO_JCF_JF5_JSW_K28_K3Z_K4C_K6J_KA1_KI3_KRV_KSG_LHD_MAH_MDB_MF1_N38_N53_NAM_NE1_NF6_P9C_PAN_PAP_PPW_PSC_PZ8_QHU_R9M_R9N_RD4_RSR_RYK_RYW_S76_SBK_SLM_SSH_T4Y_T8Z_TAU_TB5_TDM_TGE_TQ5_TR7_U05_U2K_U5G_UBD_UBI_UBK_UCV_UE1_UED_UEN_UEU_UFB_UG1_UGD_UGN_UH5_UIT_UKI_UKK_UKL_UKT_UKZ_ULM_UMN_UOW_UQG_URB_UTJ_UUA_UV2_UVX_UVZ_V07_V8D_V92_VFF_VGC_VK3_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_VV4_WNS_X0E_XFD_XL8_Y66_Y7C_YM8gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Cadillac",
+        "mileage": 6.0,
+        "model": "LYRIQ",
+        "packageOemCodes": [
+          "1SF"
+        ],
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "0.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "200.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "66176.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "0.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "silhouetteImage": {
+          "url": "https://www.cadillac.com/shopping/public-assets/aec-web/cadillac/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "D19036",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "485162",
+          "code": "6MC26_1SF",
+          "name": "Sport"
+        },
+        "vehicleType": "SUV",
+        "wishlisted": false,
+        "year": "2027"
+      },
+      {
+        "baseExteriorColor": "Black",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "234225",
+          "distance": {
+            "unit": "MILES",
+            "value": 8
+          },
+          "name": "CADILLAC OF BELLEVUE",
+          "postalCode": "98005"
+        },
+        "driveType": "AWD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GYKPURL2VZ301536",
+        "images": [
+          {
+            "url": "https://cgi.cadillac.com/mmgprod-us/dynres/prove/image.gen?i=2027%2F6MC26%2F6MC26__1SF%2FGB8_0ST_1NF_1SF_1SZ_2NF_2ST_3ST_4NK_4ST_5A7_5FC_5ST_6X1_7X1_8X2_9L3_9X2_A2X_A44_A7J_AAB_ACH_AGG_AII_AKO_AL0_AQP_AR9_ARU_ASV_AT8_ATH_AVK_AVU_AXP_AYG_AZ7_B37_B71_B7T_B88_BOY_C5W_C70_CE1_CFD_CJ2_CMO_CPL_CTB_CTT_D06_D67_D75_DA5_DD8_DEG_DXR_EC6_EF7_EN0_EPH_FE2_FJP_GGC_H7D_HD7_HS1_I27_IKP_IVE_JBO_JCF_JF5_JSW_K28_K3Z_K4C_K6J_KA1_KI3_KRV_KSG_LHD_MAH_MDB_MF1_N38_N53_NAM_NE1_NF6_P9C_PAN_PAP_PPW_PSC_PZ8_QHU_R9M_R9N_RD4_RSR_RYK_RYW_S76_SBK_SLM_SSH_T4Y_T8Z_TAU_TB5_TDM_TGE_TQ5_TR7_U05_U2K_U5G_UBD_UBI_UBK_UCV_UE1_UED_UEN_UEU_UFB_UG1_UGD_UGN_UH5_UIT_UKI_UKK_UKL_UKT_UKZ_ULM_UMN_UOW_UQG_URB_UTJ_UUA_UV2_UVX_UVZ_V07_V8D_V92_VFF_VGC_VK3_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_VV4_WNS_X0E_XFD_XL8_Y66_Y7C_YM8gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Cadillac",
+        "mileage": 4.0,
+        "model": "LYRIQ",
+        "packageOemCodes": [
+          "1SF"
+        ],
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "0.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "200.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "66176.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "0.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "silhouetteImage": {
+          "url": "https://www.cadillac.com/shopping/public-assets/aec-web/cadillac/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "D19044",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "485162",
+          "code": "6MC26_1SF",
+          "name": "Sport"
+        },
+        "vehicleType": "SUV",
+        "wishlisted": false,
+        "year": "2027"
+      },
+      {
+        "baseExteriorColor": "Black",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "234225",
+          "distance": {
+            "unit": "MILES",
+            "value": 8
+          },
+          "name": "CADILLAC OF BELLEVUE",
+          "postalCode": "98005"
+        },
+        "driveType": "AWD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GYKPURL7VZ301533",
+        "images": [
+          {
+            "url": "https://cgi.cadillac.com/mmgprod-us/dynres/prove/image.gen?i=2027%2F6MC26%2F6MC26__1SF%2FGB8_0ST_1NF_1SF_1SZ_2NF_2ST_3ST_4NK_4ST_5A7_5FC_5ST_6X1_7X1_8X2_9L3_9X2_A2X_A44_A7J_AAB_ACH_AGG_AII_AKO_AL0_AQP_AR9_ARU_ASV_AT8_ATH_AVK_AVU_AXP_AYG_AZ7_B37_B71_B7T_B88_BOY_C5W_C70_CE1_CFD_CJ2_CMO_CPL_CTB_CTT_D06_D67_D75_DA5_DD8_DEG_DXR_EC6_EF7_EN0_EPH_FE2_FJP_GGC_H7D_HD7_HS1_I27_IKP_IVE_JBO_JCF_JF5_JSW_K28_K3Z_K4C_K6J_KA1_KI3_KRV_KSG_LHD_MAH_MDB_MF1_N38_N53_NAM_NE1_NF6_P9C_PAN_PAP_PPW_PSC_PZ8_QHU_R9M_R9N_RD4_RSR_RYK_RYW_S76_SBK_SLM_SSH_T4Y_T8Z_TAU_TB5_TDM_TGE_TQ5_TR7_U05_U2K_U5G_UBD_UBI_UBK_UCV_UE1_UED_UEN_UEU_UFB_UG1_UGD_UGN_UH5_UIT_UKI_UKK_UKL_UKT_UKZ_ULM_UMN_UOW_UQG_URB_UTJ_UUA_UV2_UVX_UVZ_V07_V8D_V92_VFF_VGC_VK3_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_VV4_WNS_X0E_XFD_XL8_Y66_Y7C_YM8gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Cadillac",
+        "mileage": 6.0,
+        "model": "LYRIQ",
+        "packageOemCodes": [
+          "1SF"
+        ],
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "0.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "200.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "66176.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "0.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "silhouetteImage": {
+          "url": "https://www.cadillac.com/shopping/public-assets/aec-web/cadillac/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "D19046",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "485162",
+          "code": "6MC26_1SF",
+          "name": "Sport"
+        },
+        "vehicleType": "SUV",
+        "wishlisted": false,
+        "year": "2027"
+      },
+      {
+        "baseExteriorColor": "Black",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "234225",
+          "distance": {
+            "unit": "MILES",
+            "value": 8
+          },
+          "name": "CADILLAC OF BELLEVUE",
+          "postalCode": "98005"
+        },
+        "driveType": "AWD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GYKPURL9VZ301467",
+        "images": [
+          {
+            "url": "https://cgi.cadillac.com/mmgprod-us/dynres/prove/image.gen?i=2027%2F6MC26%2F6MC26__1SF%2FGB8_0ST_1NF_1SF_1SZ_2NF_2ST_3ST_4NK_4ST_5A7_5FC_5ST_6X1_7X1_8X2_9L3_9X2_A2X_A44_A7J_AAB_ACH_AGG_AII_AKO_AL0_AQP_AR9_ARU_ASV_AT8_ATH_AVK_AVU_AXP_AYG_AZ7_B37_B71_B7T_B88_BOY_C5W_C70_CE1_CFD_CJ2_CMO_CPL_CTB_CTT_D06_D67_D75_DA5_DD8_DEG_DXR_EC6_EF7_EN0_EPH_FE2_FJP_GGC_H7D_HD7_HS1_I27_IKP_IVE_JBO_JCF_JF5_JSW_K28_K3Z_K4C_K6J_KA1_KI3_KRV_KSG_LHD_MAH_MDB_MF1_N38_N53_NAM_NE1_NF6_P9C_PAN_PAP_PPW_PSC_PZ8_QHU_R9M_R9N_RD4_RSR_RYK_RYW_S76_SBK_SLM_SSH_T4Y_T8Z_TAU_TB5_TDM_TGE_TQ5_TR7_U05_U2K_U5G_UBD_UBI_UBK_UCV_UE1_UED_UEN_UEU_UFB_UG1_UGD_UGN_UH5_UIT_UKI_UKK_UKL_UKT_UKZ_ULM_UMN_UOW_UQG_URB_UTJ_UUA_UV2_UVX_UVZ_V07_V8D_V92_VFF_VGC_VK3_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_VV4_WNS_X0E_XFD_XL8_Y66_Y7C_YM8gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Cadillac",
+        "mileage": 6.0,
+        "model": "LYRIQ",
+        "packageOemCodes": [
+          "1SF"
+        ],
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "0.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "200.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "66176.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "0.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "silhouetteImage": {
+          "url": "https://www.cadillac.com/shopping/public-assets/aec-web/cadillac/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "D19047",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "485162",
+          "code": "6MC26_1SF",
+          "name": "Sport"
+        },
+        "vehicleType": "SUV",
+        "wishlisted": false,
+        "year": "2027"
+      },
+      {
+        "baseExteriorColor": "Black",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "234225",
+          "distance": {
+            "unit": "MILES",
+            "value": 8
+          },
+          "name": "CADILLAC OF BELLEVUE",
+          "postalCode": "98005"
+        },
+        "driveType": "AWD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GYKPURL3VZ301481",
+        "images": [
+          {
+            "url": "https://cgi.cadillac.com/mmgprod-us/dynres/prove/image.gen?i=2027%2F6MC26%2F6MC26__1SF%2FGB8_0ST_1NF_1SF_1SZ_2NF_2ST_3ST_4NK_4ST_5A7_5FC_5ST_6X1_7X1_8X2_9L3_9X2_A2X_A44_A7J_AAB_ACH_AGG_AII_AKO_AL0_AQP_AR9_ARU_ASV_AT8_ATH_AVK_AVU_AXP_AYG_AZ7_B37_B71_B7T_B88_BOY_C5W_C70_CE1_CFD_CJ2_CMO_CPL_CTB_CTT_D06_D67_D75_DA5_DD8_DEG_DXR_EC6_EF7_EN0_EPH_FE2_FJP_GGC_H7D_HD7_HS1_I27_IKP_IVE_JBO_JCF_JF5_JSW_K28_K3Z_K4C_K6J_KA1_KI3_KRV_KSG_LHD_MAH_MDB_MF1_N38_N53_NAM_NE1_NF6_P9C_PAN_PAP_PPW_PSC_PZ8_QHU_R9M_R9N_RD4_RSR_RYK_RYW_S76_SBK_SLM_SSH_T4Y_T8Z_TAU_TB5_TDM_TGE_TQ5_TR7_U05_U2K_U5G_UBD_UBI_UBK_UCV_UE1_UED_UEN_UEU_UFB_UG1_UGD_UGN_UH5_UIT_UKI_UKK_UKL_UKT_UKZ_ULM_UMN_UOW_UQG_URB_UTJ_UUA_UV2_UVX_UVZ_V07_V8D_V92_VFF_VGC_VK3_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_VV4_WNS_X0E_XFD_XL8_Y66_Y7C_YM8gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Cadillac",
+        "mileage": 4.0,
+        "model": "LYRIQ",
+        "packageOemCodes": [
+          "1SF"
+        ],
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "0.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "200.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "66176.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "0.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "silhouetteImage": {
+          "url": "https://www.cadillac.com/shopping/public-assets/aec-web/cadillac/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "D19045",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "485162",
+          "code": "6MC26_1SF",
+          "name": "Sport"
+        },
+        "vehicleType": "SUV",
+        "wishlisted": false,
+        "year": "2027"
+      },
+      {
+        "baseExteriorColor": "Black",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "234225",
+          "distance": {
+            "unit": "MILES",
+            "value": 8
+          },
+          "name": "CADILLAC OF BELLEVUE",
+          "postalCode": "98005"
+        },
+        "driveType": "AWD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GYKPURL3VZ302145",
+        "images": [
+          {
+            "url": "https://cgi.cadillac.com/mmgprod-us/dynres/prove/image.gen?i=2027%2F6MC26%2F6MC26__1SF%2FGB8_0ST_1NF_1SF_1SZ_2NF_2ST_3ST_4NK_4ST_5A7_5FC_5ST_6X1_7X1_8X2_9L3_9X2_A2X_A44_A7J_AAB_ACH_AGG_AII_AKO_AL0_AQP_AR9_ARU_ASV_AT8_ATH_AVK_AVU_AXP_AYG_AZ7_B37_B71_B7T_B88_BOY_C5W_C70_CE1_CFD_CJ2_CMO_CPL_CTB_CTT_D06_D67_D75_DA5_DD8_DEG_DXR_EC6_EF7_EN0_EPH_FE2_FJP_GGC_H7D_HD7_HS1_I27_IKP_IVE_JBO_JCF_JF5_JSW_K28_K3Z_K4C_K6J_KA1_KI3_KRV_KSG_LHD_MAH_MDB_MF1_N38_N53_NAM_NE1_NF6_P9C_PAN_PAP_PPW_PSC_PZ8_QHU_R9M_R9N_RD4_RSR_RYK_RYW_S76_SBK_SLM_SSH_T4Y_T8Z_TAU_TB5_TDM_TGE_TQ5_TR7_U05_U2K_U5G_UBD_UBI_UBK_UCV_UE1_UED_UEN_UEU_UFB_UG1_UGD_UGN_UH5_UIT_UKI_UKK_UKL_UKT_UKZ_ULM_UMN_UOW_UQG_URB_UTJ_UUA_UV2_UVX_UVZ_V07_V8D_V92_VFF_VGC_VK3_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_VV4_WNS_X0E_XFD_XL8_Y66_Y7C_YM8gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Cadillac",
+        "mileage": 6.0,
+        "model": "LYRIQ",
+        "packageOemCodes": [
+          "1SF"
+        ],
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "0.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "200.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "66176.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "0.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "silhouetteImage": {
+          "url": "https://www.cadillac.com/shopping/public-assets/aec-web/cadillac/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "D19083",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "485162",
+          "code": "6MC26_1SF",
+          "name": "Sport"
+        },
+        "vehicleType": "SUV",
+        "wishlisted": false,
+        "year": "2027"
+      },
+      {
+        "baseExteriorColor": "Black",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "234225",
+          "distance": {
+            "unit": "MILES",
+            "value": 8
+          },
+          "name": "CADILLAC OF BELLEVUE",
+          "postalCode": "98005"
+        },
+        "driveType": "AWD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GYKPURL6VZ302169",
+        "images": [
+          {
+            "url": "https://cgi.cadillac.com/mmgprod-us/dynres/prove/image.gen?i=2027%2F6MC26%2F6MC26__1SF%2FGB8_0ST_1NF_1SF_1SZ_2NF_2ST_3ST_4NK_4ST_5A7_5FC_5ST_6X1_7X1_8X2_9L3_9X2_A2X_A44_A7J_AAB_ACH_AGG_AII_AKO_AL0_AQP_AR9_ARU_ASV_AT8_ATH_AVK_AVU_AXP_AYG_AZ7_B37_B71_B7T_B88_BOY_C5W_C70_CE1_CFD_CJ2_CMO_CPL_CTB_CTT_D06_D67_D75_DA5_DD8_DEG_DXR_EC6_EF7_EN0_EPH_FE2_FJP_GGC_H7D_HD7_HS1_I27_IKP_IVE_JBO_JCF_JF5_JSW_K28_K3Z_K4C_K6J_KA1_KI3_KRV_KSG_LHD_MAH_MDB_MF1_N38_N53_NAM_NE1_NF6_P9C_PAN_PAP_PPW_PSC_PZ8_QHU_R9M_R9N_RD4_RSR_RYK_RYW_S76_SBK_SLM_SSH_T4Y_T8Z_TAU_TB5_TDM_TGE_TQ5_TR7_U05_U2K_U5G_UBD_UBI_UBK_UCV_UE1_UED_UEN_UEU_UFB_UG1_UGD_UGN_UH5_UIT_UKI_UKK_UKL_UKT_UKZ_ULM_UMN_UOW_UQG_URB_UTJ_UUA_UV2_UVX_UVZ_V07_V8D_V92_VFF_VGC_VK3_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_VV4_WNS_X0E_XFD_XL8_Y66_Y7C_YM8gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Cadillac",
+        "mileage": 5.0,
+        "model": "LYRIQ",
+        "packageOemCodes": [
+          "1SF"
+        ],
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "0.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "200.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "66176.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "0.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "silhouetteImage": {
+          "url": "https://www.cadillac.com/shopping/public-assets/aec-web/cadillac/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "D19087",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "485162",
+          "code": "6MC26_1SF",
+          "name": "Sport"
+        },
+        "vehicleType": "SUV",
+        "wishlisted": false,
+        "year": "2027"
+      },
+      {
+        "baseExteriorColor": "Black",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "234225",
+          "distance": {
+            "unit": "MILES",
+            "value": 8
+          },
+          "name": "CADILLAC OF BELLEVUE",
+          "postalCode": "98005"
+        },
+        "driveType": "AWD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GYKPURL0VZ302264",
+        "images": [
+          {
+            "url": "https://cgi.cadillac.com/mmgprod-us/dynres/prove/image.gen?i=2027%2F6MC26%2F6MC26__1SF%2FGB8_0ST_1NF_1SF_1SZ_2NF_2ST_3ST_4NK_4ST_5A7_5FC_5ST_6X1_7X1_8X2_9L3_9X2_A2X_A44_A7J_AAB_ACH_AGG_AII_AKO_AL0_AQP_AR9_ARU_ASV_AT8_ATH_AVK_AVU_AXP_AYG_AZ7_B37_B71_B7T_B88_BOY_C5W_C70_CE1_CFD_CJ2_CMO_CPL_CTB_CTT_D06_D67_D75_DA5_DD8_DEG_DXR_EC6_EF7_EN0_EPH_FE2_FJP_GGC_H7D_HD7_HS1_I27_IKP_IVE_JBO_JCF_JF5_JSW_K28_K3Z_K4C_K6J_KA1_KI3_KRV_KSG_LHD_MAH_MDB_MF1_N38_N53_NAM_NE1_NF6_P9C_PAN_PAP_PPW_PSC_PZ8_QHU_R9M_R9N_RD4_RSR_RYK_RYW_S76_SBK_SLM_SSH_T4Y_T8Z_TAU_TB5_TDM_TGE_TQ5_TR7_U05_U2K_U5G_UBD_UBI_UBK_UCV_UE1_UED_UEN_UEU_UFB_UG1_UGD_UGN_UH5_UIT_UKI_UKK_UKL_UKT_UKZ_ULM_UMN_UOW_UQG_URB_UTJ_UUA_UV2_UVX_UVZ_V07_V8D_V92_VFF_VGC_VK3_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_VV4_WNS_X0E_XFD_XL8_Y66_Y7C_YM8gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Cadillac",
+        "mileage": 5.0,
+        "model": "LYRIQ",
+        "packageOemCodes": [
+          "1SF"
+        ],
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "0.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "200.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "66176.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "0.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "silhouetteImage": {
+          "url": "https://www.cadillac.com/shopping/public-assets/aec-web/cadillac/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "D19091",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "485162",
+          "code": "6MC26_1SF",
+          "name": "Sport"
+        },
+        "vehicleType": "SUV",
+        "wishlisted": false,
+        "year": "2027"
+      },
+      {
+        "baseExteriorColor": "Black",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "234225",
+          "distance": {
+            "unit": "MILES",
+            "value": 8
+          },
+          "name": "CADILLAC OF BELLEVUE",
+          "postalCode": "98005"
+        },
+        "driveType": "AWD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GYKPURL1VZ305092",
+        "images": [
+          {
+            "url": "https://cgi.cadillac.com/mmgprod-us/dynres/prove/image.gen?i=2027%2F6MC26%2F6MC26__1SF%2FGB8_02P_0ST_1NF_1SF_1SZ_2NF_2ST_3ST_4NK_4ST_5A7_5FC_5ST_6X1_7X1_8X2_9L3_9X2_A2X_A44_A7J_AAB_ACH_AGG_AII_AKO_AL0_AQH_AQP_AR9_ARU_ASV_AT8_ATH_AVK_AVU_AXP_AYG_AZ7_B37_B71_B7T_B88_BOY_C5W_C70_CE1_CFD_CJ2_CMO_CPL_CTB_CTT_D06_D67_D75_DA5_DD8_DEG_DXR_EC6_EF7_EN0_EPH_FE2_FJP_GGC_H7D_HD7_HS1_I27_IKP_IVE_JBO_JCF_JF5_JSW_K28_K3Z_K4C_K6J_KA1_KI3_KRV_KSG_LHD_MAH_MDB_MF1_N38_N53_NAM_NE1_NF6_P9C_PAN_PAP_PPW_PSC_PZ8_QHU_R9M_R9N_RD4_RSR_RYK_RYW_S76_SBK_SLM_SSH_T4Y_T8Z_TAU_TB5_TDM_TGE_TQ5_TR7_U05_U2K_U5G_UBD_UBI_UBK_UCV_UE1_UED_UEN_UEU_UFB_UG1_UGD_UGN_UH5_UIT_UKI_UKK_UKL_UKT_UKZ_ULM_UMN_UOW_UQG_URB_UTJ_UUA_UV2_UVX_UVZ_V07_V8D_V92_VFF_VGC_VK3_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_VV4_WNS_X0E_XFD_XL8_Y66_Y7C_YM8gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Cadillac",
+        "mileage": 8.0,
+        "model": "LYRIQ",
+        "packageOemCodes": [
+          "1SF"
+        ],
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "0.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "200.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "66176.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "0.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "silhouetteImage": {
+          "url": "https://www.cadillac.com/shopping/public-assets/aec-web/cadillac/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "D19294",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "485162",
+          "code": "6MC26_1SF",
+          "name": "Sport"
+        },
+        "vehicleType": "SUV",
+        "wishlisted": false,
+        "year": "2027"
+      },
+      {
+        "baseExteriorColor": "Black",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "234225",
+          "distance": {
+            "unit": "MILES",
+            "value": 8
+          },
+          "name": "CADILLAC OF BELLEVUE",
+          "postalCode": "98005"
+        },
+        "driveType": "AWD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GYKPURL7TZ306857",
+        "images": [
+          {
+            "url": "https://cgi.cadillac.com/mmgprod-us/dynres/prove/image.gen?i=2026%2F6MC26%2F6MC26__1SF%2FGB8_0ST_1NF_1SF_1SZ_2NF_2ST_3ST_4NK_4ST_5A7_5FC_5ST_6X1_7X1_8X2_9L3_9X2_A2X_A44_A7J_AAB_ACH_AGG_AII_AKO_AL0_AQP_AR9_ARU_ASV_AT8_ATH_AVK_AVU_AXP_AYG_AZ7_B37_B71_B7T_B88_BOY_C5W_C70_CE1_CFD_CJ2_CMO_CPL_CTB_CTT_D06_D67_D75_DA5_DD8_DEG_DXR_EC6_EF7_EN0_EPH_FE2_FJP_GGC_H7D_HD7_HS1_IKP_IVE_J26_JBO_JCF_JSW_K28_K3Z_K4C_K6J_KA1_KI3_KRV_KSG_LHD_MAH_MDB_MF1_N38_N53_NAM_NE1_NF6_P9C_PAN_PAP_PPW_PSC_PZ8_QHM_R7T_R9M_R9N_RD4_RSR_S76_SBK_SLM_SSH_T4Y_T8Z_TAU_TB5_TDM_TGE_TQ5_TR7_U05_U2K_U5G_UBD_UBI_UBK_UCV_UE1_UEN_UEU_UFB_UG1_UGD_UGN_UH5_UIT_UKI_UKK_UKL_UKT_UKZ_ULM_UMN_UOW_UQG_URB_UTJ_UUA_UV2_UVZ_V07_V8D_V92_VFF_VGC_VK3_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_VV4_WNO_X0E_XFD_XL8_Y66_Y7C_YM8gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Cadillac",
+        "mileage": 4345.0,
+        "model": "LYRIQ",
+        "packageOemCodes": [
+          "1SF"
+        ],
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "0.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "200.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "66220.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "0.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "silhouetteImage": {
+          "url": "https://www.cadillac.com/shopping/public-assets/aec-web/cadillac/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "DS18438X",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {
+            "disclosure": "<p>Courtesy Transportation and Demo vehicles may have higher mileage than standard new vehicle inventory. Contact dealership for more information.</p>",
+            "value": "COURTESY_VEHICLE"
+          }
+        ],
+        "variant": {
+          "chromeStyleId": "468072",
+          "code": "6MC26_1SF",
+          "name": "Sport"
+        },
+        "vehicleType": "SUV",
+        "wishlisted": false,
+        "year": "2026"
+      },
+      {
+        "baseExteriorColor": "Black",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "234225",
+          "distance": {
+            "unit": "MILES",
+            "value": 8
+          },
+          "name": "CADILLAC OF BELLEVUE",
+          "postalCode": "98005"
+        },
+        "driveType": "AWD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GYKPURL0TZ306960",
+        "images": [
+          {
+            "url": "https://cgi.cadillac.com/mmgprod-us/dynres/prove/image.gen?i=2026%2F6MC26%2F6MC26__1SF%2FGB8_0ST_1NF_1SF_1SZ_2NF_2ST_3ST_4NK_4ST_5A7_5FC_5ST_6X1_7X1_8X2_9L3_9X2_A2X_A44_A7J_AAB_ACH_AGG_AII_AKO_AL0_AQP_AR9_ARU_ASV_AT8_ATH_AVK_AVU_AXP_AYG_AZ7_B37_B71_B7T_B88_BOY_C5W_C70_CE1_CFD_CJ2_CMO_CPL_CTB_CTT_D06_D67_D75_DA5_DD8_DEG_DXR_EC6_EF7_EN0_EPH_FE2_FJP_GGC_H7D_HD7_HS1_IKP_IVE_J26_JBO_JCF_JSW_K28_K3Z_K4C_K6J_KA1_KI3_KRV_KSG_LHD_MAH_MDB_MF1_N38_N53_NAM_NE1_NF6_P9C_PAN_PAP_PPW_PSC_PZ8_QHM_R7T_R9M_R9N_RD4_RSR_S76_SBK_SLM_SSH_T4Y_T8Z_TAU_TB5_TDM_TGE_TQ5_TR7_U05_U2K_U5G_UBD_UBI_UBK_UCV_UE1_UEN_UEU_UFB_UG1_UGD_UGN_UH5_UIT_UKI_UKK_UKL_UKT_UKZ_ULM_UMN_UOW_UQG_URB_UTJ_UUA_UV2_UVZ_V07_V8D_V92_VFF_VGC_VK3_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_VV4_WNO_X0E_XFD_XL8_Y66_Y7C_YM8gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Cadillac",
+        "mileage": 5671.0,
+        "model": "LYRIQ",
+        "packageOemCodes": [
+          "1SF"
+        ],
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "0.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "200.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "66220.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "0.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "silhouetteImage": {
+          "url": "https://www.cadillac.com/shopping/public-assets/aec-web/cadillac/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "DS18448X",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {
+            "disclosure": "<p>Courtesy Transportation and Demo vehicles may have higher mileage than standard new vehicle inventory. Contact dealership for more information.</p>",
+            "value": "COURTESY_VEHICLE"
+          }
+        ],
+        "variant": {
+          "chromeStyleId": "468072",
+          "code": "6MC26_1SF",
+          "name": "Sport"
+        },
+        "vehicleType": "SUV",
+        "wishlisted": false,
+        "year": "2026"
+      }
+    ],
+    "pagination": {
+      "nextPageToken": "WzExLjAsMjAwLDEyOTQ1LjE1NzIwMDgzMDYxMiwtOTIyMzM3MjAzNjg1NDc3NTgwOCw2NjIyMC4wLDE3NzAyODQyMjIzODUsMTEuMCwiMUdZS1BVUkwwVFozMDY5NjAiXQ==",
+      "size": 20
+    }
+  },
+  "status": "success"
+}

@@ -110,6 +110,39 @@ GMC_CASSETTES = GmMakeCassettes(
     details=(("1GT4EBDD5TU601848", "hummer_ev_pickup_vin_detail.json"),),
 )
 
+CADILLAC_CASSETTES = GmMakeCassettes(
+    make="cadillac",
+    host="www.cadillac.com",
+    models=(
+        GmModelCassettes(
+            "escalade iql",
+            None,
+            ("escalade_iql_90210_p1.json",),
+            "escalade_iql_90210_facets.json",
+        ),
+        GmModelCassettes("lyriq", None, ("lyriq_90210_p1.json",), "lyriq_90210_facets.json"),
+        GmModelCassettes(
+            "lyriq",
+            "V-Series",
+            ("lyriq_v_90210_p1.json", "lyriq_v_90210_p2.json"),
+            "lyriq_v_90210_facets.json",
+        ),
+        GmModelCassettes(
+            "optiq", "V-Series", ("optiq_v_90210_p1.json",), "optiq_v_90210_facets.json"
+        ),
+    ),
+    metro_model="lyriq",
+    metro_prefix="lyriq",
+    metro_zips=("10001", "33101", "59001", "60601", "98101"),
+    error_cassette="upstream_error_400.json",
+    empty_cassette="lyriq_empty_99701.json",
+    not_found_cassette="vin_not_found.json",
+    details=(
+        ("1GYKPURK5VZ305779", "lyriq_vin_detail.json"),
+        ("1GYXPZRL0VZ600297", "lyriq_v_vin_detail.json"),
+    ),
+)
+
 
 @cache
 def _load(make: str, filename: str) -> dict[str, Any]:
@@ -265,6 +298,11 @@ def register_gm_make_routes(
     transport.register_handler(
         bundle.host, _GmRoutes(bundle, permissive=permissive), make=bundle.make
     )
+
+
+def register_cadillac_e2e_routes(transport: CassetteTransport) -> None:
+    """Playwright fixture-server registrar for Cadillac (permissive replay)."""
+    register_gm_make_routes(transport, CADILLAC_CASSETTES, permissive=True)
 
 
 def register_chevrolet_e2e_routes(transport: CassetteTransport) -> None:
