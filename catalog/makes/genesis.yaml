@@ -2,11 +2,9 @@
 slug: genesis
 name: "Genesis"
 brandColor: "#6d4a35"
+adapter: genesis
 availability:
-  enabled: false
-  notice:
-    title: Inventory not available
-    body: "Genesis inventory is not available at this time."
+  enabled: true
 models:
   - slug: "gv60"
     displayName: "GV60"
@@ -18,6 +16,10 @@ models:
     showcase:
       - {file: "2022-gv60-1", focus: "58% 62%"}
       - {file: "2022-gv60-2", focus: "50% 60%"}
+    upstream:
+      code: "gv60"
+      extraCodes: "gv60-magma"
+    capabilities: {hasDetail: true, hasWindowSticker: true, hasDealerVdp: true, needsGeo: false}
   - slug: "electrified-gv70"
     displayName: "Electrified GV70"
     bodyStyle: "SUV"
@@ -27,6 +29,9 @@ models:
     aliases: ["gv70"]
     showcase:
       - {file: "2023-g70ev-1", focus: "50% 60%"}
+    upstream:
+      code: "electrified-gv70"
+    capabilities: {hasDetail: true, hasWindowSticker: true, hasDealerVdp: true, needsGeo: false}
   - slug: "electrified-g80"
     displayName: "Electrified G80"
     bodyStyle: "Sedan"

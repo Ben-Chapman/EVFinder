@@ -250,16 +250,6 @@ def _unregistered_legacy_probes() -> dict[str, UpstreamRequest]:
             headers={"Accept": "application/json"},
             max_retries=0,
         ),
-        "genesis": UpstreamRequest(
-            method="GET",
-            url="https://www.genesis.com/bin/api/v2/inventory/search",
-            params={"model": "gv60", "zip": "90210", "radius": "25", "maxdealers": "100"},
-            headers={
-                "Accept": "application/json",
-                "Referer": "https://www.genesis.com/us/en/new/inventory.html",
-            },
-            max_retries=0,
-        ),
         "gmc": UpstreamRequest(
             method="POST",
             url="https://www.gmc.com/gmc/shopping/api/aec-cp-discovery-api/p/v1/vehicles/search",

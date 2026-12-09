@@ -149,6 +149,7 @@ test.describe('Wave 1 make-agnostic UI contracts', () => {
 		page
 	}) => {
 		let secondModelCalls = 0;
+		let recovered = false;
 
 		await page.route('**/api/v1/catalog', async (route) => {
 			const res = await route.fetch();
@@ -194,7 +195,9 @@ test.describe('Wave 1 make-agnostic UI contracts', () => {
 
 		await page.route('**/api/v1/inventory/kia/ev6*', async (route) => {
 			secondModelCalls += 1;
-			if (secondModelCalls === 1) {
+			// Fail every call until Retry is pressed: the server's Link preload hint (WebKit sends it as
+			// a separate request) and the app's own fetch both see the outage.
+			if (!recovered) {
 				await route.fulfill({
 					status: 502,
 					contentType: 'application/json',
@@ -246,8 +249,10 @@ test.describe('Wave 1 make-agnostic UI contracts', () => {
 		expect(box).not.toBeNull();
 		expect(box!.height).toBeGreaterThanOrEqual(44);
 
+		const callsBeforeRetry = secondModelCalls;
+		recovered = true;
 		await retryBtn.click();
 		await expect(partialBanner).toBeHidden();
-		expect(secondModelCalls).toBe(2);
+		expect(secondModelCalls).toBe(callsBeforeRetry + 1);
 	});
 });

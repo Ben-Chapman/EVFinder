@@ -69,6 +69,21 @@ class AdapterFixtureSpec:
 # Wave 1 lanes append their AdapterFixtureSpec here when merging each make.
 ADAPTER_FIXTURE_SPECS: tuple[AdapterFixtureSpec, ...] = (
     AdapterFixtureSpec(
+        adapter_id="genesis",
+        make_slug="genesis",
+        model_slug="gv60",
+        search_zip="90210",
+        radius_mi=100,
+        search_cassettes=(
+            CASSETTES_ROOT / "genesis" / "gv60_90210.json",
+            CASSETTES_ROOT / "genesis" / "gv60_magma_90210.json",
+        ),
+        empty_cassette=CASSETTES_ROOT / "genesis" / "gv60_empty.json",
+        detail_vin="KMUKB4SA8VU034801",
+        detail_ref={"model_slug": "gv60", "model_year": 2027, "dealer_zip": "90404"},
+        detail_cassette=CASSETTES_ROOT / "genesis" / "gv60_vin_detail.json",
+    ),
+    AdapterFixtureSpec(
         adapter_id="hyundai",
         make_slug="hyundai",
         model_slug="ioniq-5",

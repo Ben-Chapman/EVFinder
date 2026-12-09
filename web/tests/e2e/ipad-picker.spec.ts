@@ -72,6 +72,8 @@ test.describe('iPad landscape Edit search model picker dialog (WebKit touch)', (
 				await assertZeroHorizontalOverflow(page, `ipad-picker@${vp.width}x${vp.height}`);
 
 				// Selecting a second model and pressing Done closes only the picker dialog, returning to Edit search.
+				// The picker lists one make at a time; IONIQ 5 N lives in the Hyundai pane.
+				await pickerDialog.getByRole('list', { name: 'Makes' }).getByRole('button', { name: /^Hyundai/ }).tap();
 				await pickerDialog.getByRole('button', { name: /IONIQ 5 N/i }).tap();
 				await pickerDialog.getByRole('button', { name: 'Done', exact: true }).tap();
 				await expect(pickerDialog).toBeHidden();

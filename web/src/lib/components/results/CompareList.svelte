@@ -41,7 +41,8 @@
 					</p>
 					<p class="flex items-center gap-1.5 text-[0.8125rem] text-ink-2">
 						<PaintChip swatch={v.exteriorSwatch} size={13} />
-						<span class="min-w-0 truncate">{v.exteriorColor ?? 'Color N/A'}{#if v.interiorColor}<span class="text-ink-3">{` · ${v.interiorColor}`}</span>{/if}</span>
+						<span class="min-w-0 truncate">{v.exteriorColor ?? 'Color N/A'}</span>
+						{#if v.interiorColor}<span class="min-w-0 truncate text-ink-3">{`· ${v.interiorColor}`}</span>{/if}
 						<span class="pointer-events-auto relative z-[1] ml-auto shrink-0"><PriceDelta vehicle={v} /></span>
 					</p>
 					<p class="flex items-center gap-1.5 text-[0.8125rem] text-ink-2">

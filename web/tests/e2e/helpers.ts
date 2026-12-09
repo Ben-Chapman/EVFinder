@@ -39,7 +39,13 @@ export async function installOfflineRoutes(page: Page): Promise<string[]> {
 			await route.fulfill({ status: 200, contentType: 'application/javascript', body: '' });
 			return;
 		}
-		if (host.includes('scene7.com') || host.includes('hyundaiusa.com')) {
+		// Browser CSP has already filtered image requests, so any manufacturer render reaching this
+		// route is an allowed img-src host.
+		if (
+			(route.request().resourceType() === 'image' && !host.endsWith('cartocdn.com')) ||
+			host.includes('scene7.com') ||
+			host.includes('hyundaiusa.com')
+		) {
 			await route.fulfill({
 				status: 200,
 				contentType: 'image/webp',

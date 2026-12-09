@@ -112,12 +112,10 @@ async def test_probe_egress_all_pass_recommends_httpx2_default() -> None:
         assert req.headers["client"] == "T1_VSR"
         assert req.json_body is not None and "filters" in req.json_body
 
-    # Genesis v2 inventory search endpoint + Referer.
+    # Genesis and Kia probes come from their adapters' build_requests: genuine identity only
+    # (Kia's declared Referer exception applies to vinInfo detail, never to search).
     assert by_make["genesis"].url == "https://www.genesis.com/bin/api/v2/inventory/search"
-    assert "genesis.com" in by_make["genesis"].headers["Referer"]
-
-    # Kia's probe comes from its adapter's build_requests: genuine identity only (the declared
-    # Referer exception applies to vinInfo detail, never to search).
+    assert by_make["genesis"].headers == {"Accept": "application/json"}
     assert by_make["kia"].url == "https://www.kia.com/us/services/en/inventory/initial"
     assert by_make["kia"].headers == {
         "Accept": "application/json",

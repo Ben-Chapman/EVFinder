@@ -1,0 +1,10 @@
+{
+  "status": {
+    "code": 200,
+    "tmstmp": "1796781074745",
+    "tt": 37
+  },
+  "result": {
+    "status": "No records found for given parameters. Please try again with different parameters."
+  }
+}

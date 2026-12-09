@@ -127,7 +127,7 @@ def create_app(
         tolerance_miles=cfg.geo_distance_tolerance_miles,
         tolerance_ratio=cfg.geo_distance_tolerance_ratio,
     )
-    active_registry = registry or build_default_registry(cfg)
+    active_registry = registry or build_default_registry(cfg, clock=clk)
 
     breakers: dict[str, CircuitBreaker] = {}
     rate_limiter = RateLimiter(

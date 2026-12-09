@@ -1,0 +1,109 @@
+{
+  "status": "SUCCESS",
+  "data": [
+    {
+      "Vehicle": [
+        {
+          "VIN": "KMUKB4SA8VU034801",
+          "MAPPrice": 47795.0,
+          "Model": "Gv60",
+          "ModelYear": "2027",
+          "ModelGroupCd": "6S60",
+          "StockNumber": "KMUKB4SA8VU034801",
+          "SAPModelCd": "6S0ARZHZW5AZ",
+          "GERPModelCd": null,
+          "msrp": 46780.0,
+          "totalExtColorPrice": 650.0,
+          "totalIntColorPrice": 0.0,
+          "DealerVDPUrl": "https://www.genesissantamonica.com/catcher.esl?vehicleId=a3724a06ac1817dfac417dcdd6137631",
+          "Freight": "$1,545",
+          "FormattedPrice": "$48,975",
+          "ModelTitle": "2027 GENESIS GV60 STANDARD RWD",
+          "TrimDesc": "STANDARD",
+          "ColorDesc": "Blue",
+          "ExtColorDesc": "Ceres Blue",
+          "ExtColorCd": "Asa",
+          "IntColor": "Ash Gray/glacier White",
+          "IntColorCd": "G2W",
+          "ClassDesc": null,
+          "EpaClassDesc": "TBD",
+          "Cylinders": 0,
+          "DoorCd": "W5",
+          "EngineDesc": "",
+          "Displacement": null,
+          "Seating": "NA",
+          "Drivetrain": "RWD",
+          "DrivetrainDesc": "REAR WHEEL DRIVE",
+          "Trans": "AUTO",
+          "HorsePower": 225,
+          "CityMPGRating": 119,
+          "EPAEstAvgMPGRating": 110,
+          "HighwayMPGRating": 101,
+          "FuelDesc": null,
+          "Mileage": "New",
+          "SortableMileage": 0,
+          "TotalAccessoryPrice": 0.0,
+          "Package": "",
+          "totalPackagePrice": 0.0,
+          "ExtColorSwatch": {
+            "URL": "/content/dam/genesis/us/com/2027/gv60/standard/exterior/base/ceres-blue/swatch.png"
+          },
+          "IntColorSwatch": {
+            "URL": "/content/dam/genesis/us/com/2027/gv60/standard/interior/base/ash-gray/glacier-white/swatch.png"
+          },
+          "MainImage": {
+            "URL": "/content/dam/genesis/us/com/2027/gv60/standard/exterior/360/base/ceres-blue/inventory-001.png"
+          },
+          "AllImage": [
+            {
+              "URL": "/content/dam/genesis/us/com/2027/gv60/standard/exterior/360/base/ceres-blue/inventory-001.png"
+            },
+            {
+              "URL": "/content/dam/genesis/us/com/2027/gv60/standard/exterior/360/base/ceres-blue/inventory-002.png"
+            },
+            {
+              "URL": "/content/dam/genesis/us/com/2027/gv60/standard/exterior/360/base/ceres-blue/inventory-003.png"
+            },
+            {
+              "URL": "/content/dam/genesis/us/com/2027/gv60/standard/exterior/360/base/ceres-blue/inventory-004.png"
+            }
+          ],
+          "Packages": null,
+          "Accessories": null,
+          "inventoryStatus": "DS",
+          "PlannedDeliveryDate": "2026-12-10T08:00:00",
+          "IsEV": 0,
+          "DDCSpecialProgam": null,
+          "Finance": null,
+          "Lease": null,
+          "Saving": [
+            {
+              "EndDate": "12/12/2022",
+              "SavingBonusCash": "0"
+            }
+          ],
+          "EVRange": null,
+          "EVMotor": null,
+          "DealerPrice": 49097.0,
+          "PackageDesc": "STANDARD",
+          "MaterialDesc": "GV60 RWD"
+        }
+      ],
+      "dealer": [
+        {
+          "DealerCd": "CA739",
+          "DlrName": "GENESIS SANTA MONICA",
+          "Address1": "2450 SANTA MONICA BLVD",
+          "Address2": "",
+          "City": "SANTA MONICA",
+          "State": "CA",
+          "DlrZipCode": "90404",
+          "DealerUrl": "www.genesissantamonica.com",
+          "Latitude": 34.03226852416992,
+          "Longitude": -118.4751281738281,
+          "distance": 0.38992968
+        }
+      ]
+    }
+  ]
+}

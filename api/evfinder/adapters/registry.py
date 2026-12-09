@@ -7,38 +7,65 @@ parametrized adapter conformance suite all discover adapters exclusively from th
 
 from __future__ import annotations
 
+import inspect
 from collections.abc import Callable
-from typing import cast
+from typing import Any, cast
 
 from evfinder.adapters.base import Adapter, AdapterRegistry
+from evfinder.adapters.genesis import GenesisAdapter
 from evfinder.adapters.hyundai import HyundaiAdapter
 from evfinder.adapters.kia import KiaAdapter
+from evfinder.clock import Clock
 from evfinder.settings import Settings
 
 AdapterFactory = type[Adapter] | Callable[[Settings], Adapter]
 
 # Wave 1 lanes append their adapter class (or Settings -> Adapter factory) here in one line.
 REGISTERED_ADAPTERS: tuple[AdapterFactory, ...] = (
+    GenesisAdapter,
     HyundaiAdapter,
     KiaAdapter,
 )
 
 
-def build_adapter(factory: AdapterFactory, cfg: Settings) -> Adapter:
-    """Instantiate one registered adapter using ``from_settings(cfg)`` when available."""
+def _accepts_clock(target: Callable[..., Any]) -> bool:
+    """True when ``target`` declares a ``clock`` keyword (or forwards ``**kwargs``)."""
+    try:
+        params = inspect.signature(target).parameters
+    except TypeError, ValueError:
+        return False
+    return any(
+        param.kind is inspect.Parameter.VAR_KEYWORD or name == "clock"
+        for name, param in params.items()
+    )
+
+
+def _construct(target: Callable[..., Any], *args: Any, clock: Clock | None) -> Any:
+    """Call ``target`` with ``clock`` only when it declares the keyword, preserving signatures."""
+    if clock is not None and _accepts_clock(target):
+        return target(*args, clock=clock)
+    return target(*args)
+
+
+def build_adapter(factory: AdapterFactory, cfg: Settings, *, clock: Clock | None = None) -> Adapter:
+    """Instantiate one registered adapter using ``from_settings(cfg)`` when available.
+
+    ``clock`` is injected only into factories that declare it, so time-dependent adapters share
+    the application clock while other factories keep their existing signatures and behavior.
+    """
     from_settings = getattr(factory, "from_settings", None)
     if callable(from_settings):
-        return cast(Adapter, from_settings(cfg))
+        return cast(Adapter, _construct(from_settings, cfg, clock=clock))
     if isinstance(factory, type):
-        return cast(Adapter, factory())
-    return factory(cfg)
+        return cast(Adapter, _construct(factory, clock=clock))
+    return cast(Adapter, _construct(factory, cfg, clock=clock))
 
 
-def build_default_adapters(cfg: Settings) -> list[Adapter]:
+def build_default_adapters(cfg: Settings, *, clock: Clock | None = None) -> list[Adapter]:
     """Instantiate every registered adapter in ``REGISTERED_ADAPTERS`` order."""
-    return [build_adapter(factory, cfg) for factory in REGISTERED_ADAPTERS]
+    return [build_adapter(factory, cfg, clock=clock) for factory in REGISTERED_ADAPTERS]
 
 
-def build_default_registry(cfg: Settings) -> AdapterRegistry:
+def build_default_registry(cfg: Settings, *, clock: Clock | None = None) -> AdapterRegistry:
     """Build the default ``AdapterRegistry`` from ``REGISTERED_ADAPTERS`` and ``Settings``."""
-    return AdapterRegistry(build_default_adapters(cfg))
+    return AdapterRegistry(build_default_adapters(cfg, clock=clock))

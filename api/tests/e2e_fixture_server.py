@@ -29,6 +29,7 @@ from evfinder.clock import FixedClock
 from evfinder.settings import Settings
 from evfinder.upstream.types import UpstreamRequest, UpstreamResponse
 from tests.support.cassettes import CassetteTransport, read_cassette
+from tests.support.e2e_genesis import register_genesis_e2e_routes
 from tests.support.e2e_kia import register_kia_e2e_routes
 
 _REPO_ROOT = _API_DIR.parent
@@ -214,6 +215,7 @@ def register_hyundai_e2e_routes(transport: CassetteTransport) -> None:
 
 # Wave 1 lanes append their `register_<make>_e2e_routes` function here in one line.
 E2E_ROUTE_REGISTRARS: tuple[Callable[[CassetteTransport], None], ...] = (
+    register_genesis_e2e_routes,
     register_hyundai_e2e_routes,
     register_kia_e2e_routes,
 )
