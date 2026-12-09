@@ -15,6 +15,7 @@ from evfinder.adapters.registry import build_default_registry
 from evfinder.catalog.loader import load_catalog
 from evfinder.catalog.models import Catalog
 from evfinder.clock import Clock, SystemClock
+from evfinder.core.background_refresh import BackgroundRefresher
 from evfinder.core.cache import Cache, MemoryCache, SingleFlight, VinIndex
 from evfinder.core.errors import register_exception_handlers
 from evfinder.core.gcs_cache import GcsCache, TieredCache
@@ -84,6 +85,7 @@ def create_app(
         max_response_bytes=cfg.upstream_max_response_bytes,
         budgets=HostBudgetRegistry(
             default_rate_per_minute=cfg.upstream_requests_per_minute,
+            per_host_rates=cfg.host_rates_per_instance(),
             clock=clk,
         ),
     )
@@ -165,11 +167,21 @@ def create_app(
         breakers=breakers,
     )
 
+    # Only adapters of enabled makes warm their caches, so a disabled make never reaches upstream.
+    enabled_adapter_ids = {m.adapter for m in cat.makes if m.enabled and m.adapter}
+    background_refresher = BackgroundRefresher(
+        adapters=[a for a in active_registry.all() if a.id in enabled_adapter_ids],
+        transport=active_transport,
+        settings=cfg,
+    )
+
     @asynccontextmanager
     async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
+        await background_refresher.start()
         try:
             yield
         finally:
+            await background_refresher.stop()
             if owns_transport:
                 await active_transport.close()
             if owns_cache:

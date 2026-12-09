@@ -35,7 +35,14 @@
       "note": "Included for independent Overture Maps Places geo registry only (UPS-010/UPS-011); never derived from Ford API.",
       "brandPatterns": ["\\bford\\b"],
       "namePatterns": ["\\bford\\b"],
-      "websitePatterns": ["ford"],
+      "websitePatterns": [
+        "^(?:https?://)?(?:[a-z0-9-]+\\.)*ford\\.com(?:[:/]|$)",
+        "^(?:https?://)?(?:[a-z0-9-]+\\.)*ford(?:of|lincoln|mercury|inc|sales|direct|trucks?|cars?|dealer|fleet|parts|service|motors?|auto|stores?)[a-z0-9-]*\\.[a-z]{2,}(?:[:/]|$)",
+        "^(?:https?://)?(?:[a-z0-9-]+\\.)*ford-[a-z0-9-]*\\.[a-z]{2,}(?:[:/]|$)",
+        "^(?:https?://)?(?:[a-z0-9-]+\\.)*[a-z0-9]+-ford(?:-[a-z0-9-]*)?\\.[a-z]{2,}(?:[:/]|$)",
+        "^(?:https?://)?(?:[a-z0-9-]+\\.)*[a-z0-9-]*(?:auto|autos|automall|mall|motors?|cars?|trucks?|sales|group|center)ford\\.[a-z]{2,}(?:[:/]|$)",
+        "^(?:https?://)?(?:[a-z0-9-]+\\.)*(?:dealerconnection|fordestores)\\.com(?:[:/]|$)"
+      ],
       "excludeNamePatterns": [
         "\\bford\\s+(?:credit|foundation|hospital|museum|theatre|theater|tractor|park)\\b"
       ],

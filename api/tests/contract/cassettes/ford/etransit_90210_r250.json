@@ -1,0 +1,1486 @@
+{
+  "pagination": {
+    "nextCursor": null,
+    "pageSize": 50,
+    "totalResults": 46
+  },
+  "searchContext": {
+    "generatedAt": "2026-12-09T01:47:07.358Z",
+    "postalCode": "90210",
+    "radius": 250
+  },
+  "vehicles": [
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:47:07.358Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "truck",
+      "dealer": {
+        "city": "Whittier",
+        "distanceMiles": 21.1,
+        "name": "Rush Truck Center, Whittier",
+        "state": "CA"
+      },
+      "displayName": "2026 Ford E-Transit Chassis Cab",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/E-Transit/2026/HD-TILE[INTBCK]/Image%5B%7CFord%7CE-Transit%7C2026%7C1%7C1.%7C701A...PYZ..88V.89K.LRL.16C.90B.21M.21P.96K.CS4.64H.99M.91C.17A.54X.CLE.%5D/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "e-transit",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 51385,
+        "netPriceAfterIncentives": 50885
+      },
+      "trim": "Chassis Cab",
+      "vdpUrl": "https://www.ford.com/inventory/details/e-transit/vin/1FDBW5ZM7TKB24748/05162/90601",
+      "vin": "1FDBW5ZM7TKB24748",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:47:07.358Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "truck",
+      "dealer": {
+        "city": "Whittier",
+        "distanceMiles": 21.1,
+        "name": "Rush Truck Center, Whittier",
+        "state": "CA"
+      },
+      "displayName": "2026 Ford E-Transit Chassis Cab",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/E-Transit/2026/HD-TILE[INTBCK]/Image%5B%7CFord%7CE-Transit%7C2026%7C1%7C1.%7C701A...PYZ..88V.89K.LRL.16C.90B.21M.21P.96K.CS4.64H.99M.91C.17A.54X.CLE.%5D/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "e-transit",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 51385,
+        "netPriceAfterIncentives": 50885
+      },
+      "trim": "Chassis Cab",
+      "vdpUrl": "https://www.ford.com/inventory/details/e-transit/vin/1FDBW5ZMXTKB24808/05162/90601",
+      "vin": "1FDBW5ZMXTKB24808",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:47:07.358Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "truck",
+      "dealer": {
+        "city": "Whittier",
+        "distanceMiles": 21.1,
+        "name": "Rush Truck Center, Whittier",
+        "state": "CA"
+      },
+      "displayName": "2027 Ford E-Transit E-Transit Cargo Van",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/E-Transit/2027/HD-TILE[INTBCK]/Image%5B%7CFord%7CE-Transit%7C2027%7C1%7C1.%7C101A...PYZ..88V.89K.MRL.66C.17P.92E.16C.60B.68H.21M.21P.96K.64H.61M.99M.IEVAQ.91C.55D.BS5.541.VLO.%5D/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "e-transit",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 63555,
+        "netPriceAfterIncentives": 63055
+      },
+      "trim": "E-Transit Cargo Van",
+      "vdpUrl": "https://www.ford.com/inventory/details/e-transit/vin/1FTBW9CM0VKA07679/05162/90601",
+      "vin": "1FTBW9CM0VKA07679",
+      "year": 2027
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:47:07.358Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "truck",
+      "dealer": {
+        "city": "Whittier",
+        "distanceMiles": 21.1,
+        "name": "Rush Truck Center, Whittier",
+        "state": "CA"
+      },
+      "displayName": "2026 Ford E-Transit Cargo Van",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/E-Transit/2026/HD-TILE[INTBCK]/Image%5B%7CFord%7CE-Transit%7C2026%7C1%7C1.%7C101A...PYZ..88V.89K.HRL.47T.17P.96E.16C.60B.68H.21M.21P.CS1.64H.61M.99M.91C.55D.BS5.544.VLO.%5D/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "e-transit",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 65045,
+        "netPriceAfterIncentives": 64545
+      },
+      "trim": "Cargo Van",
+      "vdpUrl": "https://www.ford.com/inventory/details/e-transit/vin/1FTBW1XM2TKA71005/05162/90601",
+      "vin": "1FTBW1XM2TKA71005",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:47:07.358Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "truck",
+      "dealer": {
+        "city": "Whittier",
+        "distanceMiles": 21.1,
+        "name": "Rush Truck Center, Whittier",
+        "state": "CA"
+      },
+      "displayName": "2026 Ford E-Transit Cargo Van",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/E-Transit/2026/HD-TILE[INTBCK]/Image%5B%7CFord%7CE-Transit%7C2026%7C1%7C1.%7C101A...PYZ..88V.89K.HRL.47T.17P.96E.16C.60B.68H.21M.21P.CS1.64H.61M.99M.91C.55D.BS5.544.VLO.%5D/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "e-transit",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 65045,
+        "netPriceAfterIncentives": 64545
+      },
+      "trim": "Cargo Van",
+      "vdpUrl": "https://www.ford.com/inventory/details/e-transit/vin/1FTBW1XM5TKA74979/05162/90601",
+      "vin": "1FTBW1XM5TKA74979",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:47:07.358Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "truck",
+      "dealer": {
+        "city": "Cerritos",
+        "distanceMiles": 22.71,
+        "name": "Norm Reeves Ford Lincoln",
+        "state": "CA"
+      },
+      "displayName": "2026 Ford E-Transit Cargo Van",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/E-Transit/2026/HD-TILE[INTBCK]/Image%5B%7CFord%7CE-Transit%7C2026%7C1%7C1.%7C101A...PYZ..88V.89K.HRL.16C.90B.21M.21P.96K.CS1.64H.99M.91C.BS5.17F.541.VLO.%5D/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "e-transit",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 60725,
+        "netPriceAfterIncentives": 60225
+      },
+      "trim": "Cargo Van",
+      "vdpUrl": "https://www.ford.com/inventory/details/e-transit/vin/1FTBW1XM2TKA04999/05401/90703",
+      "vin": "1FTBW1XM2TKA04999",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:47:07.358Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "truck",
+      "dealer": {
+        "city": "Santa Fe Springs",
+        "distanceMiles": 23.88,
+        "name": "Tom's Truck Center",
+        "state": "CA"
+      },
+      "displayName": "2027 Ford E-Transit E-Transit Cargo Van",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/E-Transit/2027/HD-TILE[INTBCK]/Image%5B%7CFord%7CE-Transit%7C2027%7C1%7C1.%7C101A...PYZ..88V.89K.HRL.92E.16C.21M.21P.96K.64H.99M.IEVAQ.91C.BS7.541.VEL.%5D/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "e-transit",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 60980,
+        "netPriceAfterIncentives": 60480
+      },
+      "trim": "E-Transit Cargo Van",
+      "vdpUrl": "https://www.ford.com/inventory/details/e-transit/vin/1FTBW3XM5VKA15218/08203/90670",
+      "vin": "1FTBW3XM5VKA15218",
+      "year": 2027
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:47:07.358Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "truck",
+      "dealer": {
+        "city": "Fontana",
+        "distanceMiles": 52.17,
+        "name": "Transwest Truck Center",
+        "state": "CA"
+      },
+      "displayName": "2026 Ford E-Transit Cargo Van",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/E-Transit/2026/HD-TILE[INTBCK]/Image%5B%7CFord%7CE-Transit%7C2026%7C1%7C1.%7C101A...PYZ..88V.89K.LRL.96D.92E.15C.16E.68H.90B.21M.21P.CS1.64H.61M.99M.91C.55D.BS5.17B.541.VLO.%5D/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "e-transit",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 60610,
+        "netPriceAfterIncentives": 60110
+      },
+      "trim": "Cargo Van",
+      "vdpUrl": "https://www.ford.com/inventory/details/e-transit/vin/1FTBW1YM0TKB40935/05474/92335",
+      "vin": "1FTBW1YM0TKB40935",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:47:07.358Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "truck",
+      "dealer": {
+        "city": "Fontana",
+        "distanceMiles": 52.17,
+        "name": "Transwest Truck Center",
+        "state": "CA"
+      },
+      "displayName": "2026 Ford E-Transit Cargo Van",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/E-Transit/2026/HD-TILE[INTBCK]/Image%5B%7CFord%7CE-Transit%7C2026%7C1%7C1.%7C101A...PYZ..88V.89K.LRL.96D.92E.15C.16E.68H.90B.21M.21P.CS1.64H.61M.99M.91C.55D.BS5.17B.541.VLO.%5D/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "e-transit",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 60610,
+        "netPriceAfterIncentives": 60110
+      },
+      "trim": "Cargo Van",
+      "vdpUrl": "https://www.ford.com/inventory/details/e-transit/vin/1FTBW1YM0TKB41129/05474/92335",
+      "vin": "1FTBW1YM0TKB41129",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:47:07.358Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "truck",
+      "dealer": {
+        "city": "Fontana",
+        "distanceMiles": 52.17,
+        "name": "Transwest Truck Center",
+        "state": "CA"
+      },
+      "displayName": "2026 Ford E-Transit Cargo Van",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/E-Transit/2026/HD-TILE[INTBCK]/Image%5B%7CFord%7CE-Transit%7C2026%7C1%7C1.%7C101A...PYZ..88V.89K.LRL.96D.92E.15C.16E.68H.90B.21M.21P.CS1.64H.61M.99M.91C.55D.BS5.17B.541.VLO.%5D/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "e-transit",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 60610,
+        "netPriceAfterIncentives": 60110
+      },
+      "trim": "Cargo Van",
+      "vdpUrl": "https://www.ford.com/inventory/details/e-transit/vin/1FTBW1YM0TKB41227/05474/92335",
+      "vin": "1FTBW1YM0TKB41227",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:47:07.358Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "truck",
+      "dealer": {
+        "city": "Fontana",
+        "distanceMiles": 52.17,
+        "name": "Transwest Truck Center",
+        "state": "CA"
+      },
+      "displayName": "2026 Ford E-Transit Cargo Van",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/E-Transit/2026/HD-TILE[INTBCK]/Image%5B%7CFord%7CE-Transit%7C2026%7C1%7C1.%7C101A...PYZ..88V.89K.LRL.96D.92E.15C.16E.68H.90B.21M.21P.CS1.64H.61M.99M.91C.55D.BS5.17B.541.VLO.%5D/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "e-transit",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 60610,
+        "netPriceAfterIncentives": 60110
+      },
+      "trim": "Cargo Van",
+      "vdpUrl": "https://www.ford.com/inventory/details/e-transit/vin/1FTBW1YM1TKB40989/05474/92335",
+      "vin": "1FTBW1YM1TKB40989",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:47:07.358Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "truck",
+      "dealer": {
+        "city": "Fontana",
+        "distanceMiles": 52.17,
+        "name": "Transwest Truck Center",
+        "state": "CA"
+      },
+      "displayName": "2026 Ford E-Transit Cargo Van",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/E-Transit/2026/HD-TILE[INTBCK]/Image%5B%7CFord%7CE-Transit%7C2026%7C1%7C1.%7C101A...PYZ..88V.89K.LRL.96D.92E.15C.16E.68H.90B.21M.21P.CS1.64H.61M.99M.91C.55D.BS5.17B.541.VLO.%5D/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "e-transit",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 60610,
+        "netPriceAfterIncentives": 60110
+      },
+      "trim": "Cargo Van",
+      "vdpUrl": "https://www.ford.com/inventory/details/e-transit/vin/1FTBW1YM1TKB41186/05474/92335",
+      "vin": "1FTBW1YM1TKB41186",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:47:07.358Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "truck",
+      "dealer": {
+        "city": "Fontana",
+        "distanceMiles": 52.17,
+        "name": "Transwest Truck Center",
+        "state": "CA"
+      },
+      "displayName": "2026 Ford E-Transit Cargo Van",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/E-Transit/2026/HD-TILE[INTBCK]/Image%5B%7CFord%7CE-Transit%7C2026%7C1%7C1.%7C101A...PYZ..88V.89K.LRL.96D.92E.15C.16E.68H.90B.21M.21P.CS1.64H.61M.99M.91C.55D.BS5.17B.541.VLO.%5D/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "e-transit",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 60610,
+        "netPriceAfterIncentives": 60110
+      },
+      "trim": "Cargo Van",
+      "vdpUrl": "https://www.ford.com/inventory/details/e-transit/vin/1FTBW1YM2TKB41178/05474/92335",
+      "vin": "1FTBW1YM2TKB41178",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:47:07.358Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "truck",
+      "dealer": {
+        "city": "Fontana",
+        "distanceMiles": 52.17,
+        "name": "Transwest Truck Center",
+        "state": "CA"
+      },
+      "displayName": "2026 Ford E-Transit Cargo Van",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/E-Transit/2026/HD-TILE[INTBCK]/Image%5B%7CFord%7CE-Transit%7C2026%7C1%7C1.%7C101A...PYZ..88V.89K.LRL.96D.92E.15C.16E.68H.90B.21M.21P.CS1.64H.61M.99M.91C.55D.BS5.17B.541.VLO.%5D/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "e-transit",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 60610,
+        "netPriceAfterIncentives": 60110
+      },
+      "trim": "Cargo Van",
+      "vdpUrl": "https://www.ford.com/inventory/details/e-transit/vin/1FTBW1YM2TKB41181/05474/92335",
+      "vin": "1FTBW1YM2TKB41181",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:47:07.358Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "truck",
+      "dealer": {
+        "city": "Fontana",
+        "distanceMiles": 52.17,
+        "name": "Transwest Truck Center",
+        "state": "CA"
+      },
+      "displayName": "2026 Ford E-Transit Cargo Van",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/E-Transit/2026/HD-TILE[INTBCK]/Image%5B%7CFord%7CE-Transit%7C2026%7C1%7C1.%7C101A...PYZ..88V.89K.LRL.96D.92E.15C.16E.68H.90B.21M.21P.CS1.64H.61M.99M.91C.55D.BS5.17B.541.VLO.%5D/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "e-transit",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 60610,
+        "netPriceAfterIncentives": 60110
+      },
+      "trim": "Cargo Van",
+      "vdpUrl": "https://www.ford.com/inventory/details/e-transit/vin/1FTBW1YM3TKB40945/05474/92335",
+      "vin": "1FTBW1YM3TKB40945",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:47:07.358Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "truck",
+      "dealer": {
+        "city": "Fontana",
+        "distanceMiles": 52.17,
+        "name": "Transwest Truck Center",
+        "state": "CA"
+      },
+      "displayName": "2026 Ford E-Transit Cargo Van",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/E-Transit/2026/HD-TILE[INTBCK]/Image%5B%7CFord%7CE-Transit%7C2026%7C1%7C1.%7C101A...PYZ..88V.89K.LRL.96D.92E.15C.16E.68H.90B.21M.21P.CS1.64H.61M.99M.91C.55D.BS5.17B.541.VLO.%5D/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "e-transit",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 60610,
+        "netPriceAfterIncentives": 60110
+      },
+      "trim": "Cargo Van",
+      "vdpUrl": "https://www.ford.com/inventory/details/e-transit/vin/1FTBW1YM3TKB41464/05474/92335",
+      "vin": "1FTBW1YM3TKB41464",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:47:07.358Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "truck",
+      "dealer": {
+        "city": "Fontana",
+        "distanceMiles": 52.17,
+        "name": "Transwest Truck Center",
+        "state": "CA"
+      },
+      "displayName": "2026 Ford E-Transit Cargo Van",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/E-Transit/2026/HD-TILE[INTBCK]/Image%5B%7CFord%7CE-Transit%7C2026%7C1%7C1.%7C101A...PYZ..88V.89K.LRL.96D.92E.15C.16E.68H.90B.21M.21P.CS1.64H.61M.99M.91C.55D.BS5.17B.541.VLO.%5D/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "e-transit",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 60610,
+        "netPriceAfterIncentives": 60110
+      },
+      "trim": "Cargo Van",
+      "vdpUrl": "https://www.ford.com/inventory/details/e-transit/vin/1FTBW1YM4TKB40937/05474/92335",
+      "vin": "1FTBW1YM4TKB40937",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:47:07.358Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "truck",
+      "dealer": {
+        "city": "Fontana",
+        "distanceMiles": 52.17,
+        "name": "Transwest Truck Center",
+        "state": "CA"
+      },
+      "displayName": "2026 Ford E-Transit Cargo Van",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/E-Transit/2026/HD-TILE[INTBCK]/Image%5B%7CFord%7CE-Transit%7C2026%7C1%7C1.%7C101A...PYZ..88V.89K.LRL.96D.92E.15C.16E.68H.90B.21M.21P.CS1.64H.61M.99M.91C.55D.BS5.17B.541.VLO.%5D/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "e-transit",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 60610,
+        "netPriceAfterIncentives": 60110
+      },
+      "trim": "Cargo Van",
+      "vdpUrl": "https://www.ford.com/inventory/details/e-transit/vin/1FTBW1YM4TKB40954/05474/92335",
+      "vin": "1FTBW1YM4TKB40954",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:47:07.358Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "truck",
+      "dealer": {
+        "city": "Fontana",
+        "distanceMiles": 52.17,
+        "name": "Transwest Truck Center",
+        "state": "CA"
+      },
+      "displayName": "2026 Ford E-Transit Cargo Van",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/E-Transit/2026/HD-TILE[INTBCK]/Image%5B%7CFord%7CE-Transit%7C2026%7C1%7C1.%7C101A...PYZ..88V.89K.LRL.96D.92E.15C.16E.68H.90B.21M.21P.CS1.64H.61M.99M.91C.55D.BS5.17B.541.VLO.%5D/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "e-transit",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 60610,
+        "netPriceAfterIncentives": 60110
+      },
+      "trim": "Cargo Van",
+      "vdpUrl": "https://www.ford.com/inventory/details/e-transit/vin/1FTBW1YM4TKB40999/05474/92335",
+      "vin": "1FTBW1YM4TKB40999",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:47:07.358Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "truck",
+      "dealer": {
+        "city": "Fontana",
+        "distanceMiles": 52.17,
+        "name": "Transwest Truck Center",
+        "state": "CA"
+      },
+      "displayName": "2026 Ford E-Transit Cargo Van",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/E-Transit/2026/HD-TILE[INTBCK]/Image%5B%7CFord%7CE-Transit%7C2026%7C1%7C1.%7C101A...PYZ..88V.89K.LRL.96D.92E.15C.16E.68H.90B.21M.21P.CS1.64H.61M.99M.91C.55D.BS5.17B.541.VLO.%5D/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "e-transit",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 60610,
+        "netPriceAfterIncentives": 60110
+      },
+      "trim": "Cargo Van",
+      "vdpUrl": "https://www.ford.com/inventory/details/e-transit/vin/1FTBW1YM5TKB40896/05474/92335",
+      "vin": "1FTBW1YM5TKB40896",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:47:07.358Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "truck",
+      "dealer": {
+        "city": "Fontana",
+        "distanceMiles": 52.17,
+        "name": "Transwest Truck Center",
+        "state": "CA"
+      },
+      "displayName": "2026 Ford E-Transit Cargo Van",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/E-Transit/2026/HD-TILE[INTBCK]/Image%5B%7CFord%7CE-Transit%7C2026%7C1%7C1.%7C101A...PYZ..88V.89K.LRL.96D.92E.15C.16E.68H.90B.21M.21P.CS1.64H.61M.99M.91C.55D.BS5.17B.541.VLO.%5D/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "e-transit",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 60610,
+        "netPriceAfterIncentives": 60110
+      },
+      "trim": "Cargo Van",
+      "vdpUrl": "https://www.ford.com/inventory/details/e-transit/vin/1FTBW1YM5TKB40929/05474/92335",
+      "vin": "1FTBW1YM5TKB40929",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:47:07.358Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "truck",
+      "dealer": {
+        "city": "Fontana",
+        "distanceMiles": 52.17,
+        "name": "Transwest Truck Center",
+        "state": "CA"
+      },
+      "displayName": "2026 Ford E-Transit Cargo Van",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/E-Transit/2026/HD-TILE[INTBCK]/Image%5B%7CFord%7CE-Transit%7C2026%7C1%7C1.%7C101A...PYZ..88V.89K.LRL.96D.92E.15C.16E.68H.90B.21M.21P.CS1.64H.61M.99M.91C.55D.BS5.17B.541.VLO.%5D/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "e-transit",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 60610,
+        "netPriceAfterIncentives": 60110
+      },
+      "trim": "Cargo Van",
+      "vdpUrl": "https://www.ford.com/inventory/details/e-transit/vin/1FTBW1YM5TKB40932/05474/92335",
+      "vin": "1FTBW1YM5TKB40932",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:47:07.358Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "truck",
+      "dealer": {
+        "city": "Fontana",
+        "distanceMiles": 52.17,
+        "name": "Transwest Truck Center",
+        "state": "CA"
+      },
+      "displayName": "2026 Ford E-Transit Cargo Van",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/E-Transit/2026/HD-TILE[INTBCK]/Image%5B%7CFord%7CE-Transit%7C2026%7C1%7C1.%7C101A...PYZ..88V.89K.LRL.96D.92E.15C.16E.68H.90B.21M.21P.CS1.64H.61M.99M.91C.55D.BS5.17B.541.VLO.%5D/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "e-transit",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 60610,
+        "netPriceAfterIncentives": 60110
+      },
+      "trim": "Cargo Van",
+      "vdpUrl": "https://www.ford.com/inventory/details/e-transit/vin/1FTBW1YM5TKB41174/05474/92335",
+      "vin": "1FTBW1YM5TKB41174",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:47:07.358Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "truck",
+      "dealer": {
+        "city": "Fontana",
+        "distanceMiles": 52.17,
+        "name": "Transwest Truck Center",
+        "state": "CA"
+      },
+      "displayName": "2026 Ford E-Transit Cargo Van",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/E-Transit/2026/HD-TILE[INTBCK]/Image%5B%7CFord%7CE-Transit%7C2026%7C1%7C1.%7C101A...PYZ..88V.89K.LRL.96D.92E.15C.16E.68H.90B.21M.21P.CS1.64H.61M.99M.91C.55D.BS5.17B.541.VLO.%5D/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "e-transit",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 60610,
+        "netPriceAfterIncentives": 60110
+      },
+      "trim": "Cargo Van",
+      "vdpUrl": "https://www.ford.com/inventory/details/e-transit/vin/1FTBW1YM5TKB41305/05474/92335",
+      "vin": "1FTBW1YM5TKB41305",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:47:07.358Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "truck",
+      "dealer": {
+        "city": "Fontana",
+        "distanceMiles": 52.17,
+        "name": "Transwest Truck Center",
+        "state": "CA"
+      },
+      "displayName": "2026 Ford E-Transit Cargo Van",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/E-Transit/2026/HD-TILE[INTBCK]/Image%5B%7CFord%7CE-Transit%7C2026%7C1%7C1.%7C101A...PYZ..88V.89K.LRL.96D.92E.15C.16E.68H.90B.21M.21P.CS1.64H.61M.99M.91C.55D.BS5.17B.541.VLO.%5D/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "e-transit",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 60610,
+        "netPriceAfterIncentives": 60110
+      },
+      "trim": "Cargo Van",
+      "vdpUrl": "https://www.ford.com/inventory/details/e-transit/vin/1FTBW1YM6TKB40888/05474/92335",
+      "vin": "1FTBW1YM6TKB40888",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:47:07.358Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "truck",
+      "dealer": {
+        "city": "Fontana",
+        "distanceMiles": 52.17,
+        "name": "Transwest Truck Center",
+        "state": "CA"
+      },
+      "displayName": "2026 Ford E-Transit Cargo Van",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/E-Transit/2026/HD-TILE[INTBCK]/Image%5B%7CFord%7CE-Transit%7C2026%7C1%7C1.%7C101A...PYZ..88V.89K.LRL.96D.92E.15C.16E.68H.90B.21M.21P.CS1.64H.61M.99M.91C.55D.BS5.17B.541.VLO.%5D/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "e-transit",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 60610,
+        "netPriceAfterIncentives": 60110
+      },
+      "trim": "Cargo Van",
+      "vdpUrl": "https://www.ford.com/inventory/details/e-transit/vin/1FTBW1YM6TKB41037/05474/92335",
+      "vin": "1FTBW1YM6TKB41037",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:47:07.358Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "truck",
+      "dealer": {
+        "city": "Fontana",
+        "distanceMiles": 52.17,
+        "name": "Transwest Truck Center",
+        "state": "CA"
+      },
+      "displayName": "2026 Ford E-Transit Cargo Van",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/E-Transit/2026/HD-TILE[INTBCK]/Image%5B%7CFord%7CE-Transit%7C2026%7C1%7C1.%7C101A...PYZ..88V.89K.LRL.96D.92E.15C.16E.68H.90B.21M.21P.CS1.64H.61M.99M.91C.55D.BS5.17B.541.VLO.%5D/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "e-transit",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 60610,
+        "netPriceAfterIncentives": 60110
+      },
+      "trim": "Cargo Van",
+      "vdpUrl": "https://www.ford.com/inventory/details/e-transit/vin/1FTBW1YM8TKB40908/05474/92335",
+      "vin": "1FTBW1YM8TKB40908",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:47:07.358Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "truck",
+      "dealer": {
+        "city": "Fontana",
+        "distanceMiles": 52.17,
+        "name": "Transwest Truck Center",
+        "state": "CA"
+      },
+      "displayName": "2026 Ford E-Transit Cargo Van",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/E-Transit/2026/HD-TILE[INTBCK]/Image%5B%7CFord%7CE-Transit%7C2026%7C1%7C1.%7C101A...PYZ..88V.89K.LRL.96D.92E.15C.16E.68H.90B.21M.21P.CS1.64H.61M.99M.91C.55D.BS5.17B.541.VLO.%5D/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "e-transit",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 60610,
+        "netPriceAfterIncentives": 60110
+      },
+      "trim": "Cargo Van",
+      "vdpUrl": "https://www.ford.com/inventory/details/e-transit/vin/1FTBW1YM8TKB40942/05474/92335",
+      "vin": "1FTBW1YM8TKB40942",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:47:07.358Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "truck",
+      "dealer": {
+        "city": "Fontana",
+        "distanceMiles": 52.17,
+        "name": "Transwest Truck Center",
+        "state": "CA"
+      },
+      "displayName": "2026 Ford E-Transit Cargo Van",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/E-Transit/2026/HD-TILE[INTBCK]/Image%5B%7CFord%7CE-Transit%7C2026%7C1%7C1.%7C101A...PYZ..88V.89K.LRL.96D.92E.15C.16E.68H.90B.21M.21P.CS1.64H.61M.99M.91C.55D.BS5.17B.541.VLO.%5D/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "e-transit",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 60610,
+        "netPriceAfterIncentives": 60110
+      },
+      "trim": "Cargo Van",
+      "vdpUrl": "https://www.ford.com/inventory/details/e-transit/vin/1FTBW1YM8TKB41203/05474/92335",
+      "vin": "1FTBW1YM8TKB41203",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:47:07.358Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "truck",
+      "dealer": {
+        "city": "Fontana",
+        "distanceMiles": 52.17,
+        "name": "Transwest Truck Center",
+        "state": "CA"
+      },
+      "displayName": "2026 Ford E-Transit Cargo Van",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/E-Transit/2026/HD-TILE[INTBCK]/Image%5B%7CFord%7CE-Transit%7C2026%7C1%7C1.%7C101A...PYZ..88V.89K.LRL.96D.92E.15C.16E.68H.90B.21M.21P.CS1.64H.61M.99M.91C.55D.BS5.17B.541.VLO.%5D/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "e-transit",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 60610,
+        "netPriceAfterIncentives": 60110
+      },
+      "trim": "Cargo Van",
+      "vdpUrl": "https://www.ford.com/inventory/details/e-transit/vin/1FTBW1YM9TKB41131/05474/92335",
+      "vin": "1FTBW1YM9TKB41131",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:47:07.358Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "truck",
+      "dealer": {
+        "city": "Fontana",
+        "distanceMiles": 52.17,
+        "name": "Transwest Truck Center",
+        "state": "CA"
+      },
+      "displayName": "2026 Ford E-Transit Cargo Van",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/E-Transit/2026/HD-TILE[INTBCK]/Image%5B%7CFord%7CE-Transit%7C2026%7C1%7C1.%7C101A...PYZ..88V.89K.LRL.96D.92E.15C.16E.68H.90B.21M.21P.CS1.64H.61M.99M.91C.55D.BS5.17B.541.VLO.%5D/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "e-transit",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 60610,
+        "netPriceAfterIncentives": 60110
+      },
+      "trim": "Cargo Van",
+      "vdpUrl": "https://www.ford.com/inventory/details/e-transit/vin/1FTBW1YMXTKB40926/05474/92335",
+      "vin": "1FTBW1YMXTKB40926",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:47:07.358Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "truck",
+      "dealer": {
+        "city": "Fontana",
+        "distanceMiles": 52.17,
+        "name": "Transwest Truck Center",
+        "state": "CA"
+      },
+      "displayName": "2026 Ford E-Transit Cargo Van",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/E-Transit/2026/HD-TILE[INTBCK]/Image%5B%7CFord%7CE-Transit%7C2026%7C1%7C1.%7C101A...PYZ..88V.89K.LRL.96D.92E.15C.16E.68H.90B.21M.21P.CS1.64H.61M.99M.91C.55D.BS5.17B.541.VLO.%5D/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "e-transit",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 60610,
+        "netPriceAfterIncentives": 60110
+      },
+      "trim": "Cargo Van",
+      "vdpUrl": "https://www.ford.com/inventory/details/e-transit/vin/1FTBW1YMXTKB40991/05474/92335",
+      "vin": "1FTBW1YMXTKB40991",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:47:07.358Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "truck",
+      "dealer": {
+        "city": "Fontana",
+        "distanceMiles": 52.17,
+        "name": "Transwest Truck Center",
+        "state": "CA"
+      },
+      "displayName": "2026 Ford E-Transit Cargo Van",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/E-Transit/2026/HD-TILE[INTBCK]/Image%5B%7CFord%7CE-Transit%7C2026%7C1%7C1.%7C101A...PYZ..88V.89K.LRL.96D.92E.15C.16E.68H.90B.21M.21P.CS1.64H.61M.99M.91C.55D.BS5.17B.541.VLO.%5D/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "e-transit",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 60610,
+        "netPriceAfterIncentives": 60110
+      },
+      "trim": "Cargo Van",
+      "vdpUrl": "https://www.ford.com/inventory/details/e-transit/vin/1FTBW1YMXTKB41042/05474/92335",
+      "vin": "1FTBW1YMXTKB41042",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:47:07.358Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "truck",
+      "dealer": {
+        "city": "Fontana",
+        "distanceMiles": 52.17,
+        "name": "Transwest Truck Center",
+        "state": "CA"
+      },
+      "displayName": "2026 Ford E-Transit Cargo Van",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/E-Transit/2026/HD-TILE[INTBCK]/Image%5B%7CFord%7CE-Transit%7C2026%7C1%7C1.%7C101A...PYZ..88V.89K.LRL.96D.92E.15C.16E.68H.90B.21M.21P.CS1.64H.61M.99M.91C.55D.BS5.17B.541.VLO.%5D/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "e-transit",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 60610,
+        "netPriceAfterIncentives": 60110
+      },
+      "trim": "Cargo Van",
+      "vdpUrl": "https://www.ford.com/inventory/details/e-transit/vin/1FTBW1YMXTKB41137/05474/92335",
+      "vin": "1FTBW1YMXTKB41137",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:47:07.358Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "truck",
+      "dealer": {
+        "city": "Fontana",
+        "distanceMiles": 52.17,
+        "name": "Transwest Truck Center",
+        "state": "CA"
+      },
+      "displayName": "2026 Ford E-Transit Cargo Van",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/E-Transit/2026/HD-TILE[INTBCK]/Image%5B%7CFord%7CE-Transit%7C2026%7C1%7C1.%7C101A...PYZ..88V.89K.LRL.96D.92E.15C.16E.68H.90B.21M.21P.CS1.64H.61M.99M.91C.55D.BS5.17B.541.VLO.%5D/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "e-transit",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 60610,
+        "netPriceAfterIncentives": 60110
+      },
+      "trim": "Cargo Van",
+      "vdpUrl": "https://www.ford.com/inventory/details/e-transit/vin/1FTBW1YMXTKB41302/05474/92335",
+      "vin": "1FTBW1YMXTKB41302",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:47:07.358Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "truck",
+      "dealer": {
+        "city": "Fontana",
+        "distanceMiles": 52.17,
+        "name": "Transwest Truck Center",
+        "state": "CA"
+      },
+      "displayName": "2026 Ford E-Transit Cargo Van",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/E-Transit/2026/HD-TILE[INTBCK]/Image%5B%7CFord%7CE-Transit%7C2026%7C1%7C1.%7C101A...PYZ..88V.89K.LRL.96D.92E.15C.16E.68H.90B.21M.21P.CS1.64H.61M.99M.91C.55D.BS5.17B.541.VLO.%5D/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "e-transit",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 60610,
+        "netPriceAfterIncentives": 60110
+      },
+      "trim": "Cargo Van",
+      "vdpUrl": "https://www.ford.com/inventory/details/e-transit/vin/1FTBW1YMXTKB41400/05474/92335",
+      "vin": "1FTBW1YMXTKB41400",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:47:07.358Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "truck",
+      "dealer": {
+        "city": "Fontana",
+        "distanceMiles": 52.17,
+        "name": "Transwest Truck Center",
+        "state": "CA"
+      },
+      "displayName": "2026 Ford E-Transit Cargo Van",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/E-Transit/2026/HD-TILE[INTBCK]/Image%5B%7CFord%7CE-Transit%7C2026%7C1%7C1.%7C101A...PYZ..88V.89K.MRL.66C.16E.68H.21M.21P.CS1.64H.61M.99M.91L.91C.55D.BS5.17F.544.VLO.%5D/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "e-transit",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 63100,
+        "netPriceAfterIncentives": 62600
+      },
+      "trim": "Cargo Van",
+      "vdpUrl": "https://www.ford.com/inventory/details/e-transit/vin/1FTBW9CM6TKB10537/05474/92335",
+      "vin": "1FTBW9CM6TKB10537",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:47:07.358Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "truck",
+      "dealer": {
+        "city": "Fontana",
+        "distanceMiles": 52.17,
+        "name": "Transwest Truck Center",
+        "state": "CA"
+      },
+      "displayName": "2026 Ford E-Transit Cargo Van",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/E-Transit/2026/HD-TILE[INTBCK]/Image%5B%7CFord%7CE-Transit%7C2026%7C1%7C1.%7C101A...PYZ..88V.89K.MRL.66C.16E.68H.21M.21P.CS1.64H.61M.99M.91L.91C.55D.BS5.17F.544.VLO.%5D/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "e-transit",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 63100,
+        "netPriceAfterIncentives": 62600
+      },
+      "trim": "Cargo Van",
+      "vdpUrl": "https://www.ford.com/inventory/details/e-transit/vin/1FTBW9CMXTKB09973/05474/92335",
+      "vin": "1FTBW9CMXTKB09973",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:47:07.358Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "truck",
+      "dealer": {
+        "city": "Fontana",
+        "distanceMiles": 52.17,
+        "name": "Transwest Truck Center",
+        "state": "CA"
+      },
+      "displayName": "2027 Ford E-Transit E-Transit Cargo Van",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/E-Transit/2027/HD-TILE[INTBCK]/Image%5B%7CFord%7CE-Transit%7C2027%7C1%7C1.%7C101A...PYZ..88V.89K.MRL.17P.92E.16E.68H.90C.21M.21P.96K.64H.61M.99M.IEVAQ.91C.55D.BS5.17B.541.VLO.%5D/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "e-transit",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 63895,
+        "netPriceAfterIncentives": 63395
+      },
+      "trim": "E-Transit Cargo Van",
+      "vdpUrl": "https://www.ford.com/inventory/details/e-transit/vin/1FTBW9CM5VKA00114/05474/92335",
+      "vin": "1FTBW9CM5VKA00114",
+      "year": 2027
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:47:07.358Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "truck",
+      "dealer": {
+        "city": "Riverside",
+        "distanceMiles": 57.4,
+        "name": "Fritts Ford",
+        "state": "CA"
+      },
+      "displayName": "2026 Ford E-Transit Cargo Van",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/E-Transit/2026/HD-TILE[INTBCK]/Image%5B%7CFord%7CE-Transit%7C2026%7C1%7C1.%7C101A...PYZ..88C.89K.HRL.92E.16C.68H.21M.96K.CS1.64H.99M.91C.BS7.541.VEL.%5D/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "e-transit",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 60625,
+        "netPriceAfterIncentives": 60125
+      },
+      "trim": "Cargo Van",
+      "vdpUrl": "https://www.ford.com/inventory/details/e-transit/vin/1FTBW3XM5TKB49949/05557/92504",
+      "vin": "1FTBW3XM5TKB49949",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:47:07.358Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "truck",
+      "dealer": {
+        "city": "Riverside",
+        "distanceMiles": 57.4,
+        "name": "Fritts Ford",
+        "state": "CA"
+      },
+      "displayName": "2027 Ford E-Transit E-Transit Cargo Van",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/E-Transit/2027/HD-TILE[INTBCK]/Image%5B%7CFord%7CE-Transit%7C2027%7C1%7C1.%7C101A...PYZ..88V.89K.MRL.16C.68H.21M.21P.96K.64H.99M.IEVAQ.91C.BS5.17F.541.VLO.%5D/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "e-transit",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 61495,
+        "netPriceAfterIncentives": 60995
+      },
+      "trim": "E-Transit Cargo Van",
+      "vdpUrl": "https://www.ford.com/inventory/details/e-transit/vin/1FTBW9CM0VKA08556/05557/92504",
+      "vin": "1FTBW9CM0VKA08556",
+      "year": 2027
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:47:07.358Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "truck",
+      "dealer": {
+        "city": "Riverside",
+        "distanceMiles": 57.4,
+        "name": "Fritts Ford",
+        "state": "CA"
+      },
+      "displayName": "2027 Ford E-Transit E-Transit Cargo Van",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/E-Transit/2027/HD-TILE[INTBCK]/Image%5B%7CFord%7CE-Transit%7C2027%7C1%7C1.%7C101A...PYZ..88V.89K.MRL.16C.68H.21M.21P.96K.64H.99M.IEVAQ.91C.BS5.17F.541.VLO.%5D/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "e-transit",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 61495,
+        "netPriceAfterIncentives": 60995
+      },
+      "trim": "E-Transit Cargo Van",
+      "vdpUrl": "https://www.ford.com/inventory/details/e-transit/vin/1FTBW9CM1VKA08680/05557/92504",
+      "vin": "1FTBW9CM1VKA08680",
+      "year": 2027
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:47:07.358Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "truck",
+      "dealer": {
+        "city": "Riverside",
+        "distanceMiles": 57.4,
+        "name": "Fritts Ford",
+        "state": "CA"
+      },
+      "displayName": "2027 Ford E-Transit E-Transit Cargo Van",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/E-Transit/2027/HD-TILE[INTBCK]/Image%5B%7CFord%7CE-Transit%7C2027%7C1%7C1.%7C101A...PYZ..88V.89K.MRL.16C.68H.21M.21P.96K.64H.99M.IEVAQ.91C.BS5.17F.541.VLO.%5D/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "e-transit",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 61495,
+        "netPriceAfterIncentives": 60995
+      },
+      "trim": "E-Transit Cargo Van",
+      "vdpUrl": "https://www.ford.com/inventory/details/e-transit/vin/1FTBW9CM1VKA12079/05557/92504",
+      "vin": "1FTBW9CM1VKA12079",
+      "year": 2027
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:47:07.358Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "truck",
+      "dealer": {
+        "city": "Riverside",
+        "distanceMiles": 57.4,
+        "name": "Fritts Ford",
+        "state": "CA"
+      },
+      "displayName": "2027 Ford E-Transit E-Transit Cargo Van",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/E-Transit/2027/HD-TILE[INTBCK]/Image%5B%7CFord%7CE-Transit%7C2027%7C1%7C1.%7C101A...PYZ..88V.89K.MRL.16C.68H.21M.21P.96K.64H.99M.IEVAQ.91C.BS5.17F.541.VLO.%5D/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "e-transit",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 61495,
+        "netPriceAfterIncentives": 56084
+      },
+      "trim": "E-Transit Cargo Van",
+      "vdpUrl": "https://www.ford.com/inventory/details/e-transit/vin/1FTBW9CM8VKA01001/05557/92504",
+      "vin": "1FTBW9CM8VKA01001",
+      "year": 2027
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:47:07.358Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "truck",
+      "dealer": {
+        "city": "Riverside",
+        "distanceMiles": 57.4,
+        "name": "Fritts Ford",
+        "state": "CA"
+      },
+      "displayName": "2027 Ford E-Transit E-Transit Cargo Van",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/E-Transit/2027/HD-TILE[INTBCK]/Image%5B%7CFord%7CE-Transit%7C2027%7C1%7C1.%7C101A...PYZ..88V.89K.MRL.16C.68H.21M.21P.96K.64H.99M.IEVAQ.91C.BS5.17F.541.VLO.%5D/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "e-transit",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 61495,
+        "netPriceAfterIncentives": 60995
+      },
+      "trim": "E-Transit Cargo Van",
+      "vdpUrl": "https://www.ford.com/inventory/details/e-transit/vin/1FTBW9CM9VKA08572/05557/92504",
+      "vin": "1FTBW9CM9VKA08572",
+      "year": 2027
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:47:07.358Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "truck",
+      "dealer": {
+        "city": "Riverside",
+        "distanceMiles": 57.4,
+        "name": "Fritts Ford",
+        "state": "CA"
+      },
+      "displayName": "2027 Ford E-Transit E-Transit Cargo Van",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/E-Transit/2027/HD-TILE[INTBCK]/Image%5B%7CFord%7CE-Transit%7C2027%7C1%7C1.%7C101A...PYZ..88V.89K.MRL.16C.68H.21M.21P.96K.64H.99M.IEVAQ.91C.BS5.17F.541.VLO.%5D/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "e-transit",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 61495,
+        "netPriceAfterIncentives": 60995
+      },
+      "trim": "E-Transit Cargo Van",
+      "vdpUrl": "https://www.ford.com/inventory/details/e-transit/vin/1FTBW9CMXVKA08595/05557/92504",
+      "vin": "1FTBW9CMXVKA08595",
+      "year": 2027
+    }
+  ]
+}

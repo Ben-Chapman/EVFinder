@@ -1,0 +1,480 @@
+{
+  "nameplates": [
+    {
+      "aliases": [
+        "mustang®"
+      ],
+      "bodyStyle": "car",
+      "displayName": "Mustang®",
+      "slug": "mustang",
+      "trims": [
+        "EcoBoost® Fastback",
+        "EcoBoost® Convertible",
+        "EcoBoost® Premium Fastback",
+        "EcoBoost® Premium Convertible",
+        "GT Fastback",
+        "GT Premium Fastback",
+        "GT Premium Convertible",
+        "Dark Horse™",
+        "Dark Horse™ Premium"
+      ],
+      "years": [
+        2025,
+        2026
+      ]
+    },
+    {
+      "aliases": [],
+      "bodyStyle": "truck",
+      "displayName": "",
+      "slug": "transitconnect",
+      "trims": [
+        "XL Cargo Van",
+        "XLT Cargo Van",
+        "XL Passenger Wagon",
+        "XLT Passenger Wagon",
+        "Titanium Passenger Wagon"
+      ],
+      "years": [
+        2022
+      ]
+    },
+    {
+      "aliases": [
+        "explorer®"
+      ],
+      "bodyStyle": "suv",
+      "displayName": "Explorer®",
+      "slug": "explorer",
+      "trims": [
+        "Active",
+        "ST-Line",
+        "Tremor®",
+        "ST",
+        "Platinum™",
+        "Active 100A"
+      ],
+      "years": [
+        2026,
+        2027
+      ]
+    },
+    {
+      "aliases": [
+        "expedition®"
+      ],
+      "bodyStyle": "suv",
+      "displayName": "Expedition®",
+      "slug": "expedition",
+      "trims": [
+        "Active",
+        "MAX Active",
+        "Tremor®",
+        "Platinum®",
+        "MAX Platinum®",
+        "King Ranch®",
+        "MAX King Ranch®"
+      ],
+      "years": [
+        2026,
+        2027
+      ]
+    },
+    {
+      "aliases": [
+        "transit® cc-ca",
+        "transit® ccca",
+        "transit® cc ca",
+        "transitchassis",
+        "transit chassis"
+      ],
+      "bodyStyle": "truck",
+      "displayName": "Transit® CC-CA",
+      "slug": "transit-chassis",
+      "trims": [
+        "Cutaway",
+        "Chassis Cab"
+      ],
+      "years": [
+        2024,
+        2026,
+        2027
+      ]
+    },
+    {
+      "aliases": [
+        "e-series cutaway",
+        "eseries cutaway",
+        "e series cutaway",
+        "eseriescutaway"
+      ],
+      "bodyStyle": "truck",
+      "displayName": "E-Series Cutaway",
+      "slug": "eseries-cutaway",
+      "trims": [
+        "E-350 SRW",
+        "E-350 DRW",
+        "E-450 DRW"
+      ],
+      "years": [
+        2026,
+        2027
+      ]
+    },
+    {
+      "aliases": [
+        "f-650 - f-750",
+        "f650  f750",
+        "f 650   f 750",
+        "f650f750",
+        "f650 f750"
+      ],
+      "bodyStyle": "truck",
+      "displayName": "F-650 - F-750",
+      "slug": "f650-f750",
+      "trims": [
+        "F-650 Gas Straight Frame",
+        "F-650 Diesel Straight Frame",
+        "F-750 Gas Straight Frame",
+        "F-750 Diesel Straight Frame"
+      ],
+      "years": [
+        2026,
+        2027
+      ]
+    },
+    {
+      "aliases": [
+        "super duty®"
+      ],
+      "bodyStyle": "truck",
+      "displayName": "Super Duty®",
+      "slug": "superduty",
+      "trims": [
+        "F-250® XL",
+        "F-350® XL",
+        "F-450® XL",
+        "F-250® XLT",
+        "F-350® XLT",
+        "F-450® XLT",
+        "F-250® Lariat®",
+        "F-350® Lariat®",
+        "F-450® Lariat®",
+        "F-250® King Ranch®",
+        "F-350® King Ranch®",
+        "F-250® Platinum®",
+        "F-350® Platinum®",
+        "F-250® Limited",
+        "F-350® Limited",
+        "F-450® King Ranch®",
+        "F-450® Platinum®",
+        "F-450® Limited"
+      ],
+      "years": [
+        2024,
+        2026,
+        2027
+      ]
+    },
+    {
+      "aliases": [
+        "chassis cab",
+        "chassiscab"
+      ],
+      "bodyStyle": "truck",
+      "displayName": "Chassis Cab",
+      "slug": "chassis-cab",
+      "trims": [
+        "F-350® XL",
+        "F-350® XLT",
+        "F-350® LARIAT®",
+        "F-450® XL",
+        "F-450® XLT",
+        "F-450® LARIAT®",
+        "F-550® XL",
+        "F-550® XLT",
+        "F-550® LARIAT®",
+        "F-600® XL",
+        "F-600® XLT"
+      ],
+      "years": [
+        2024,
+        2026,
+        2027
+      ]
+    },
+    {
+      "aliases": [
+        "super duty®",
+        "superdutycommercial",
+        "superduty commercial"
+      ],
+      "bodyStyle": "truck",
+      "displayName": "Super Duty®",
+      "slug": "superduty-commercial",
+      "trims": [
+        "F-250® XL",
+        "F-350® XL",
+        "F-450® XL",
+        "F-250® XLT",
+        "F-350® XLT",
+        "F-450® XLT",
+        "F-250® LARIAT",
+        "F-350® LARIAT",
+        "F-450® LARIAT",
+        "F-250® King Ranch®",
+        "F-350® King Ranch®",
+        "F-250® Platinum",
+        "F-350® Platinum",
+        "F-250® Limited",
+        "F-350® Limited",
+        "F-450® King Ranch®",
+        "F-450® Platinum",
+        "F-450® Limited"
+      ],
+      "years": [
+        2024,
+        2026,
+        2027
+      ]
+    },
+    {
+      "aliases": [
+        "escape®"
+      ],
+      "bodyStyle": "suv",
+      "displayName": "Escape®",
+      "slug": "escape",
+      "trims": [
+        "Active®",
+        "ST-Line",
+        "ST-Line Select",
+        "ST-Line Elite",
+        "Platinum™",
+        "Plug-in Hybrid"
+      ],
+      "years": [
+        2026
+      ]
+    },
+    {
+      "aliases": [
+        "transit®",
+        "transitvanwagon",
+        "transit van wagon"
+      ],
+      "bodyStyle": "truck",
+      "displayName": "Transit®",
+      "slug": "transit-van-wagon",
+      "trims": [
+        "Passenger Van XL",
+        "Passenger Van XLT"
+      ],
+      "years": [
+        2026,
+        2027
+      ]
+    },
+    {
+      "aliases": [
+        "transit®"
+      ],
+      "bodyStyle": "truck",
+      "displayName": "Transit®",
+      "slug": "transitcommercial",
+      "trims": [
+        "Cargo Van",
+        "Passenger Van XL",
+        "Passenger Van XLT"
+      ],
+      "years": [
+        2024,
+        2026,
+        2027
+      ]
+    },
+    {
+      "aliases": [
+        "ranger®"
+      ],
+      "bodyStyle": "truck",
+      "displayName": "Ranger®",
+      "slug": "ranger",
+      "trims": [
+        "XL",
+        "XLT",
+        "LARIAT®",
+        "Raptor®"
+      ],
+      "years": [
+        2025,
+        2026
+      ]
+    },
+    {
+      "aliases": [
+        "mustang mach-e®",
+        "mustang mache®",
+        "mustang mach e®",
+        "mache",
+        "mach e"
+      ],
+      "bodyStyle": "suv",
+      "displayName": "Mustang Mach-E®",
+      "slug": "mach-e",
+      "trims": [
+        "Select",
+        "Premium",
+        "GT",
+        "Rally"
+      ],
+      "years": [
+        2026
+      ]
+    },
+    {
+      "aliases": [
+        "bronco®"
+      ],
+      "bodyStyle": "suv",
+      "displayName": "Bronco®",
+      "slug": "bronco",
+      "trims": [
+        "Base",
+        "Big Bend®",
+        "Outer Banks®",
+        "Badlands®",
+        "Stroppe Edition",
+        "Everglades®",
+        "Raptor®",
+        "Heritage Edition"
+      ],
+      "years": [
+        2025,
+        2026
+      ]
+    },
+    {
+      "aliases": [
+        "bronco sport®",
+        "broncosport",
+        "bronco sport"
+      ],
+      "bodyStyle": "suv",
+      "displayName": "Bronco Sport®",
+      "slug": "bronco-sport",
+      "trims": [
+        "Big Bend®",
+        "Heritage",
+        "Bronco Sport® Free Wheeling™",
+        "Outer Banks®",
+        "Badlands®"
+      ],
+      "years": [
+        2025,
+        2026
+      ]
+    },
+    {
+      "aliases": [
+        "f-stripped chassis",
+        "fstripped chassis",
+        "f stripped chassis",
+        "fseriesstrippedchassis",
+        "f series stripped chassis"
+      ],
+      "bodyStyle": "truck",
+      "displayName": "F-Stripped Chassis",
+      "slug": "f-series-stripped-chassis",
+      "trims": [
+        "F-59 Commercial"
+      ],
+      "years": [
+        2025,
+        2026
+      ]
+    },
+    {
+      "aliases": [
+        "e-series stripped chassis",
+        "eseries stripped chassis",
+        "e series stripped chassis",
+        "eseriesstrippedchassis"
+      ],
+      "bodyStyle": "truck",
+      "displayName": "E-Series Stripped Chassis",
+      "slug": "e-series-stripped-chassis",
+      "trims": [
+        "E-350 DRW",
+        "E-450 DRW"
+      ],
+      "years": [
+        2026,
+        2027
+      ]
+    },
+    {
+      "aliases": [
+        "maverick®"
+      ],
+      "bodyStyle": "truck",
+      "displayName": "Maverick®",
+      "slug": "maverick",
+      "trims": [
+        "XL",
+        "XLT",
+        "Lobo™",
+        "Lariat®",
+        "Tremor®"
+      ],
+      "years": [
+        2025,
+        2026
+      ]
+    },
+    {
+      "aliases": [
+        "e-transit™",
+        "etransit™",
+        "e transit™",
+        "etransit",
+        "e transit"
+      ],
+      "bodyStyle": "truck",
+      "displayName": "E-Transit™",
+      "slug": "e-transit",
+      "trims": [
+        "Cargo Van",
+        "Cutaway",
+        "Chassis Cab"
+      ],
+      "years": [
+        2026,
+        2027
+      ]
+    },
+    {
+      "aliases": [
+        "f-150®",
+        "f150®",
+        "f 150®"
+      ],
+      "bodyStyle": "truck",
+      "displayName": "F-150®",
+      "slug": "f150",
+      "trims": [
+        "XL",
+        "STX®",
+        "XLT",
+        "Lariat®",
+        "King Ranch®",
+        "Platinum®",
+        "Tremor®",
+        "Raptor®"
+      ],
+      "years": [
+        2026
+      ]
+    }
+  ]
+}

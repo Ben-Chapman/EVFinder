@@ -1,0 +1,1665 @@
+{
+  "pagination": {
+    "nextCursor": null,
+    "pageSize": 50,
+    "totalResults": 50
+  },
+  "searchContext": {
+    "generatedAt": "2026-12-09T01:46:48.798Z",
+    "postalCode": "10001",
+    "radius": 50
+  },
+  "vehicles": [
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:48.798Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Woodside",
+        "distanceMiles": 5.12,
+        "name": "Starks Ford of Queens",
+        "state": "New York"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~ABFBR.~ADQAB.~CHABB.~D2VCN.~DR--F.~EN-EJ.~PN4BZ.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 57650,
+        "netPriceAfterIncentives": 53150
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU0TMA01882/USA%7C05173%7CF13033%7CF/11377",
+      "vin": "3FMTK3SU0TMA01882",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:48.798Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Woodside",
+        "distanceMiles": 5.12,
+        "name": "Starks Ford of Queens",
+        "state": "New York"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~CHABB.~D2VCM.~DBCAM.~DR--F.~EN-EJ.~PN4JZ.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 55650,
+        "netPriceAfterIncentives": 51150
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU4TMA28860/USA%7C05173%7CF13033%7CF/11377",
+      "vin": "3FMTK3SU4TMA28860",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:48.798Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Woodside",
+        "distanceMiles": 5.12,
+        "name": "Starks Ford of Queens",
+        "state": "New York"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~CHABB.~D2VCM.~DR--F.~EN-EJ.~PNZAT.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 53660,
+        "netPriceAfterIncentives": 49160
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU2TMA29473/USA%7C05173%7CF13033%7CF/11377",
+      "vin": "3FMTK3SU2TMA29473",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:48.798Z",
+        "status": "in_transit"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Jersey City",
+        "distanceMiles": 5.19,
+        "name": "Steven's Jersey City Ford",
+        "state": "New Jersey"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Select",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~ADQAB.~BY1AL.~CJDAS.~D2VCN.~DR--F.~EN-EN.~J5XAF.~PN4HR.~YZBAB]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 48080,
+        "netPriceAfterIncentives": 43580
+      },
+      "trim": "Select",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK1S55TMA29464/USA%7C09019%7CF13060%7CF/07304",
+      "vin": "3FMTK1S55TMA29464",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:48.798Z",
+        "status": "in_transit"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Jersey City",
+        "distanceMiles": 5.19,
+        "name": "Steven's Jersey City Ford",
+        "state": "New Jersey"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Select",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~ADQAB.~BY1AL.~CJDAS.~D2VCN.~DR--F.~EN-EN.~J5XAF.~PN4LH.~YZBAB]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 48080,
+        "netPriceAfterIncentives": 43580
+      },
+      "trim": "Select",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK1S57TMA28736/USA%7C09019%7CF13060%7CF/07304",
+      "vin": "3FMTK1S57TMA28736",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:48.798Z",
+        "status": "in_transit"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Jersey City",
+        "distanceMiles": 5.19,
+        "name": "Steven's Jersey City Ford",
+        "state": "New Jersey"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000Y0.~CHABB.~D2VCM.~DBCAM.~DR--F.~EN-EJ.~PN4HR.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 56150,
+        "netPriceAfterIncentives": 51650
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU2TMA29599/USA%7C09019%7CF13060%7CF/07304",
+      "vin": "3FMTK3SU2TMA29599",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:48.798Z",
+        "status": "in_transit"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Jersey City",
+        "distanceMiles": 5.19,
+        "name": "Steven's Jersey City Ford",
+        "state": "New Jersey"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~ABFBR.~D2VCN.~DR--F.~EN-EJ.~PN4BZ.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 54630,
+        "netPriceAfterIncentives": 50130
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU8TMA27727/USA%7C09019%7CF13060%7CF/07304",
+      "vin": "3FMTK3SU8TMA27727",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:48.798Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Rutherford",
+        "distanceMiles": 7.13,
+        "name": "Quality Auto Mall",
+        "state": "New Jersey"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~ABFBR.~D2VCN.~DR--F.~EN-EJ.~PN4F2.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 54875,
+        "netPriceAfterIncentives": 50375
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU7TMA24009/USA%7C06995%7CF13145%7CF/07070",
+      "vin": "3FMTK3SU7TMA24009",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:48.798Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Rutherford",
+        "distanceMiles": 7.13,
+        "name": "Quality Auto Mall",
+        "state": "New Jersey"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~ABFBR.~D2VCN.~DR--F.~EN-EJ.~PN4LH.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 54875,
+        "netPriceAfterIncentives": 50375
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU6TMA24079/USA%7C06995%7CF13145%7CF/07070",
+      "vin": "3FMTK3SU6TMA24079",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:48.798Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Rutherford",
+        "distanceMiles": 7.13,
+        "name": "Quality Auto Mall",
+        "state": "New Jersey"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~ABFBR.~D2VCN.~DR--F.~EN-EJ.~PNZAT.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 54525,
+        "netPriceAfterIncentives": 50025
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU9TMA26473/USA%7C06995%7CF13145%7CF/07070",
+      "vin": "3FMTK3SU9TMA26473",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:48.798Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Rutherford",
+        "distanceMiles": 7.13,
+        "name": "Quality Auto Mall",
+        "state": "New Jersey"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Select",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~BY1AL.~D2VA4.~DR--F.~EN-EJ.~J5XAF.~PNZAT.~YZBAB]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 49735,
+        "netPriceAfterIncentives": 45235
+      },
+      "trim": "Select",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK1SU4TMA29396/USA%7C06995%7CF13145%7CF/07070",
+      "vin": "3FMTK1SU4TMA29396",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:48.798Z",
+        "status": "in_transit"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Rutherford",
+        "distanceMiles": 7.13,
+        "name": "Quality Auto Mall",
+        "state": "New Jersey"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~D2VCM.~DR--F.~EN-EJ.~PNZAT.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 50735,
+        "netPriceAfterIncentives": 46235
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU3TMA26470/USA%7C06995%7CF13145%7CF/07070",
+      "vin": "3FMTK3SU3TMA26470",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:48.798Z",
+        "status": "in_transit"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Rutherford",
+        "distanceMiles": 7.13,
+        "name": "Quality Auto Mall",
+        "state": "New Jersey"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~CHABB.~D2VCM.~DR--F.~EN-EJ.~PN4HR.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 54055,
+        "netPriceAfterIncentives": 49555
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU9TMA27722/USA%7C06995%7CF13145%7CF/07070",
+      "vin": "3FMTK3SU9TMA27722",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:48.798Z",
+        "status": "in_transit"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Rutherford",
+        "distanceMiles": 7.13,
+        "name": "Quality Auto Mall",
+        "state": "New Jersey"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~ABFBR.~CHABB.~D2VCN.~DR--F.~EN-EJ.~PN4LH.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 57050,
+        "netPriceAfterIncentives": 52550
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU8TMA29378/USA%7C06995%7CF13145%7CF/07070",
+      "vin": "3FMTK3SU8TMA29378",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:48.798Z",
+        "status": "in_transit"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Rutherford",
+        "distanceMiles": 7.13,
+        "name": "Quality Auto Mall",
+        "state": "New Jersey"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Select",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~BY1AL.~D2VA4.~DR--F.~EN-EJ.~J5XAF.~PN4HR.~YZBAB]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 51230,
+        "netPriceAfterIncentives": 46730
+      },
+      "trim": "Select",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK1SU2TMA30840/USA%7C06995%7CF13145%7CF/07070",
+      "vin": "3FMTK1SU2TMA30840",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:48.798Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Brooklyn",
+        "distanceMiles": 8.84,
+        "name": "Premier Ford",
+        "state": "New York"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~ADQAB.~CHABB.~D2VCM.~DBCAM.~DR--F.~EN-EJ.~PNZAT.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 56680,
+        "netPriceAfterIncentives": 52180
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU4TMA15073/USA%7C03635%7CF13011%7CF/11234",
+      "vin": "3FMTK3SU4TMA15073",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:48.798Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Brooklyn",
+        "distanceMiles": 8.84,
+        "name": "Premier Ford",
+        "state": "New York"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Select",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~ADQAB.~D2VA4.~DBCAM.~DR--F.~EN-EN.~PNZAT.~YZBAB]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 46115,
+        "netPriceAfterIncentives": 41615
+      },
+      "trim": "Select",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK1S52TMA15022/USA%7C03635%7CF13011%7CF/11234",
+      "vin": "3FMTK1S52TMA15022",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:48.798Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Brooklyn",
+        "distanceMiles": 8.84,
+        "name": "Premier Ford",
+        "state": "New York"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~CHABB.~D2VCM.~DBCAM.~DR--F.~EN-EJ.~PN4BZ.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 56035,
+        "netPriceAfterIncentives": 51535
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU5TMA19696/USA%7C03635%7CF13011%7CF/11234",
+      "vin": "3FMTK3SU5TMA19696",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:48.798Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Brooklyn",
+        "distanceMiles": 9.15,
+        "name": "Premier Ford of Bay Ridge",
+        "state": "New York"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~ADQAB.~CHABB.~D2VCM.~DBCAM.~DR--F.~EN-EJ.~PNZAT.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 56495,
+        "netPriceAfterIncentives": 51995
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU0TMA14986/USA%7C06742%7CF13021%7CF/11228",
+      "vin": "3FMTK3SU0TMA14986",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:48.798Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Brooklyn",
+        "distanceMiles": 9.15,
+        "name": "Premier Ford of Bay Ridge",
+        "state": "New York"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000Y0.~CHABB.~D2VCM.~DBCAM.~DR--F.~EN-EJ.~PN4F2.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 56790,
+        "netPriceAfterIncentives": 52290
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU1TMA21378/USA%7C06742%7CF13021%7CF/11228",
+      "vin": "3FMTK3SU1TMA21378",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:48.798Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Brooklyn",
+        "distanceMiles": 9.15,
+        "name": "Premier Ford of Bay Ridge",
+        "state": "New York"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Select",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~D2VA4.~DBCAM.~DR--F.~EN-EN.~PNZAT.~YZBAB]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 45920,
+        "netPriceAfterIncentives": 41420
+      },
+      "trim": "Select",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK1S52TMA20074/USA%7C06742%7CF13021%7CF/11228",
+      "vin": "3FMTK1S52TMA20074",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:48.798Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Brooklyn",
+        "distanceMiles": 9.15,
+        "name": "Premier Ford of Bay Ridge",
+        "state": "New York"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~CHABB.~D2VCM.~DBCAM.~DR--F.~EN-EJ.~PN4BZ.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 56295,
+        "netPriceAfterIncentives": 51795
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU3TMA19776/USA%7C06742%7CF13021%7CF/11228",
+      "vin": "3FMTK3SU3TMA19776",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:48.798Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Hackensack",
+        "distanceMiles": 10.17,
+        "name": "All American Ford, Inc.",
+        "state": "New Jersey"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~ADQAB.~D2VCM.~DBCAM.~DR--F.~EN-EJ.~PN4LH.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 55375,
+        "netPriceAfterIncentives": 50875
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SUXTMA27373/USA%7C02724%7CF13147%7CF/07601",
+      "vin": "3FMTK3SUXTMA27373",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:48.798Z",
+        "status": "in_transit"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Hackensack",
+        "distanceMiles": 10.17,
+        "name": "All American Ford, Inc.",
+        "state": "New Jersey"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~CJDAS.~D2VCM.~DR--F.~EN-EJ.~PN4A7.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 53380,
+        "netPriceAfterIncentives": 48880
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU6TMA25670/USA%7C02724%7CF13147%7CF/07601",
+      "vin": "3FMTK3SU6TMA25670",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:48.798Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Bronx",
+        "distanceMiles": 11.51,
+        "name": "City World Ford",
+        "state": "New York"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~CHABB.~D2VCM.~DBCAM.~DR--F.~EN-EJ.~PNZAT.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 55155,
+        "netPriceAfterIncentives": 50655
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU6TMA30030/USA%7C11192%7CF13003%7CF/10469",
+      "vin": "3FMTK3SU6TMA30030",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:48.798Z",
+        "status": "in_transit"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Bronx",
+        "distanceMiles": 11.51,
+        "name": "City World Ford",
+        "state": "New York"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~D2VCM.~DR--F.~EN-EJ.~PNZAT.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 52275,
+        "netPriceAfterIncentives": 47775
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU6TMA29511/USA%7C11192%7CF13003%7CF/10469",
+      "vin": "3FMTK3SU6TMA29511",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:48.798Z",
+        "status": "in_transit"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Bronx",
+        "distanceMiles": 11.51,
+        "name": "City World Ford",
+        "state": "New York"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~ABFBR.~CHABB.~D2VCN.~DR--F.~EN-EJ.~PN4HR.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 58290,
+        "netPriceAfterIncentives": 53790
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU2TMA29098/USA%7C11192%7CF13003%7CF/10469",
+      "vin": "3FMTK3SU2TMA29098",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:48.798Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Clifton",
+        "distanceMiles": 12.62,
+        "name": "Fette Ford",
+        "state": "New Jersey"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~D2VCM.~DR--F.~EN-EJ.~PN4LH.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 52525,
+        "netPriceAfterIncentives": 48025
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU5TMA27832/USA%7C20546%7CF13154%7CF/07013",
+      "vin": "3FMTK3SU5TMA27832",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:48.798Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Clifton",
+        "distanceMiles": 12.62,
+        "name": "Fette Ford",
+        "state": "New Jersey"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Select",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~BY1AL.~D2VA4.~DR--F.~EN-EN.~J5XAF.~PNZAT.~YZBAB]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 44985,
+        "netPriceAfterIncentives": 40485
+      },
+      "trim": "Select",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK1S59TMA25594/USA%7C20546%7CF13154%7CF/07013",
+      "vin": "3FMTK1S59TMA25594",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:48.798Z",
+        "status": "in_transit"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Clifton",
+        "distanceMiles": 12.62,
+        "name": "Fette Ford",
+        "state": "New Jersey"
+      },
+      "displayName": "2026 Ford Mustang Mach-E GT",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000M5.~BY1AL.~CHABB.~D2FDB.~DBCAM.~DR--E.~EN-EL.~PN4LH.~YZCBA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 62950,
+        "netPriceAfterIncentives": 58450
+      },
+      "trim": "GT",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK4SX7TMA23779/USA%7C20546%7CF13154%7CF/07013",
+      "vin": "3FMTK4SX7TMA23779",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:48.798Z",
+        "status": "in_transit"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Clifton",
+        "distanceMiles": 12.62,
+        "name": "Fette Ford",
+        "state": "New Jersey"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~ADQAB.~D2VCM.~DBCAM.~DR--F.~EN-EJ.~PNZAT.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 53775,
+        "netPriceAfterIncentives": 49275
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU1TMA31991/USA%7C20546%7CF13154%7CF/07013",
+      "vin": "3FMTK3SU1TMA31991",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:48.798Z",
+        "status": "in_transit"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Clifton",
+        "distanceMiles": 12.62,
+        "name": "Fette Ford",
+        "state": "New Jersey"
+      },
+      "displayName": "2026 Ford Mustang Mach-E GT",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000M5.~BY1AL.~CHABB.~D2FCC.~DBCAM.~DR--E.~EN-EL.~PNZAT.~YZCBA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 59900,
+        "netPriceAfterIncentives": 55400
+      },
+      "trim": "GT",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK4SX4TMA32164/USA%7C20546%7CF13154%7CF/07013",
+      "vin": "3FMTK4SX4TMA32164",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:48.798Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Paramus",
+        "distanceMiles": 14.03,
+        "name": "All American Ford of Paramus",
+        "state": "New Jersey"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~ADQAB.~CHABB.~D2VCM.~DBCAM.~DR--F.~EN-EJ.~PN4LH.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 56750,
+        "netPriceAfterIncentives": 52250
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU3TMA26226/USA%7C08190%7CF13143%7CF/07652",
+      "vin": "3FMTK3SU3TMA26226",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:48.798Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Paramus",
+        "distanceMiles": 14.03,
+        "name": "All American Ford of Paramus",
+        "state": "New Jersey"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~ABFBR.~ADQAB.~CHABB.~D2VCN.~DBCAM.~DR--F.~EN-EJ.~PNZAT.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 58750,
+        "netPriceAfterIncentives": 54250
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU3TMA29336/USA%7C08190%7CF13143%7CF/07652",
+      "vin": "3FMTK3SU3TMA29336",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:48.798Z",
+        "status": "in_transit"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Paramus",
+        "distanceMiles": 14.03,
+        "name": "All American Ford of Paramus",
+        "state": "New Jersey"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~ADQAB.~CHABB.~D2VCM.~DBCAM.~DR--F.~EN-EJ.~PNZAT.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 55755,
+        "netPriceAfterIncentives": 51255
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU7TMA26102/USA%7C08190%7CF13143%7CF/07652",
+      "vin": "3FMTK3SU7TMA26102",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:48.798Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Yonkers",
+        "distanceMiles": 14.73,
+        "name": "Tasca Ford Yonkers",
+        "state": "New York"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~ABFBR.~CHABB.~D2VCN.~DBCAM.~DR--F.~EN-EJ.~PNZAT.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 57895,
+        "netPriceAfterIncentives": 53395
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU9TMA05896/USA%7C05480%7CF13071%7CF/10704",
+      "vin": "3FMTK3SU9TMA05896",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:48.798Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Yonkers",
+        "distanceMiles": 14.73,
+        "name": "Tasca Ford Yonkers",
+        "state": "New York"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~ADQAB.~CHABB.~D2VCM.~DBCAM.~DR--F.~EN-EJ.~PN4LH.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 57540,
+        "netPriceAfterIncentives": 53040
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU6TMA23174/USA%7C05480%7CF13071%7CF/10704",
+      "vin": "3FMTK3SU6TMA23174",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:48.798Z",
+        "status": "in_transit"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Yonkers",
+        "distanceMiles": 14.73,
+        "name": "Tasca Ford Yonkers",
+        "state": "New York"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~CHABB.~D2VCM.~DR--F.~EN-EJ.~PN4BZ.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 53555,
+        "netPriceAfterIncentives": 49055
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU1TMA32929/USA%7C05480%7CF13071%7CF/10704",
+      "vin": "3FMTK3SU1TMA32929",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:48.798Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Staten Island",
+        "distanceMiles": 15.11,
+        "name": "Dana Ford",
+        "state": "New York"
+      },
+      "displayName": "2026 Ford Mustang Mach-E GT",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000M5.~ADQAB.~BY1AL.~CHABB.~D2FDB.~DBCAM.~DR--E.~EN-EL.~GAMAF.~PN4A7.~YZCBA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 64590,
+        "netPriceAfterIncentives": 60090
+      },
+      "trim": "GT",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK4SX2TMA05058/USA%7C11261%7CF13301%7CF/10314",
+      "vin": "3FMTK4SX2TMA05058",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:48.798Z",
+        "status": "in_transit"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Staten Island",
+        "distanceMiles": 15.11,
+        "name": "Dana Ford",
+        "state": "New York"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~ADQAB.~D2VCM.~DBCAM.~DR--F.~EN-EJ.~PN4HR.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 54970,
+        "netPriceAfterIncentives": 50470
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU3TMA34830/USA%7C11261%7CF13301%7CF/10314",
+      "vin": "3FMTK3SU3TMA34830",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:48.798Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Great Neck",
+        "distanceMiles": 15.18,
+        "name": "Biener Ford",
+        "state": "New York"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~D2VCM.~DBCAM.~DR--F.~EN-EJ.~PNZAT.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 53025,
+        "netPriceAfterIncentives": 48525
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU4TMA15316/USA%7C05112%7CF13083%7CF/11021",
+      "vin": "3FMTK3SU4TMA15316",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:48.798Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Great Neck",
+        "distanceMiles": 15.18,
+        "name": "Biener Ford",
+        "state": "New York"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~ABFBR.~D2VCN.~DBCAM.~DR--F.~EN-EJ.~PN4LH.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 57015,
+        "netPriceAfterIncentives": 52515
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU5TMA23215/USA%7C05112%7CF13083%7CF/11021",
+      "vin": "3FMTK3SU5TMA23215",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:48.798Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Great Neck",
+        "distanceMiles": 15.18,
+        "name": "Biener Ford",
+        "state": "New York"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~CHABB.~D2VCM.~DBCAM.~DR--F.~EN-EJ.~PN4BZ.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 55050,
+        "netPriceAfterIncentives": 50550
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU8TMA30014/USA%7C05112%7CF13083%7CF/11021",
+      "vin": "3FMTK3SU8TMA30014",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:48.798Z",
+        "status": "in_transit"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Great Neck",
+        "distanceMiles": 15.18,
+        "name": "Biener Ford",
+        "state": "New York"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~CHABB.~D2VCM.~DBCAM.~DR--F.~EN-EJ.~PN4A7.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 55545,
+        "netPriceAfterIncentives": 51045
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU0TMA26216/USA%7C05112%7CF13083%7CF/11021",
+      "vin": "3FMTK3SU0TMA26216",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:48.798Z",
+        "status": "in_transit"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Great Neck",
+        "distanceMiles": 15.18,
+        "name": "Biener Ford",
+        "state": "New York"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~CHABB.~D2VCM.~DBCAM.~DR--F.~EN-EJ.~PNZAT.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 54410,
+        "netPriceAfterIncentives": 49910
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU1TMA29545/USA%7C05112%7CF13083%7CF/11021",
+      "vin": "3FMTK3SU1TMA29545",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:48.798Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Vauxhall",
+        "distanceMiles": 15.54,
+        "name": "Maplecrest Ford of Union",
+        "state": "New Jersey"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~CHABB.~D2VCM.~DR--F.~EN-EJ.~PN4HR.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 54705,
+        "netPriceAfterIncentives": 50205
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU3TMA23147/USA%7C11232%7CF13044%7CF/07088",
+      "vin": "3FMTK3SU3TMA23147",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:48.798Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Wayne",
+        "distanceMiles": 16.14,
+        "name": "Wayne Ford",
+        "state": "New Jersey"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Select",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~BY1AL.~CJDAS.~D2VCN.~DR--F.~EN-EN.~J5XAF.~PN4GL.~YZBAB]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 48665,
+        "netPriceAfterIncentives": 44165
+      },
+      "trim": "Select",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK1S5XTMA03698/USA%7C20685%7CF13156%7CF/07470",
+      "vin": "3FMTK1S5XTMA03698",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:48.798Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Wayne",
+        "distanceMiles": 16.14,
+        "name": "Wayne Ford",
+        "state": "New Jersey"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Select",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~BY1AL.~D2VA4.~DR--F.~EN-EN.~J5XAF.~PN4HR.~YZBAB]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 47420,
+        "netPriceAfterIncentives": 42920
+      },
+      "trim": "Select",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK1S5XTMA02583/USA%7C20685%7CF13156%7CF/07470",
+      "vin": "3FMTK1S5XTMA02583",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:48.798Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Wayne",
+        "distanceMiles": 16.14,
+        "name": "Wayne Ford",
+        "state": "New Jersey"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~CHABB.~D2VCM.~DR--F.~EN-EJ.~PN4HR.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 55345,
+        "netPriceAfterIncentives": 50845
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU6TMA01014/USA%7C20685%7CF13156%7CF/07470",
+      "vin": "3FMTK3SU6TMA01014",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:48.798Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Wayne",
+        "distanceMiles": 16.14,
+        "name": "Wayne Ford",
+        "state": "New Jersey"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Select",
+      "drivetrain": "rwd",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~ADQAB.~BY1AL.~D2VCN.~DR--B.~EN-EM.~J5XAF.~PN4LH.~YZBAB]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 45320,
+        "netPriceAfterIncentives": 40820
+      },
+      "trim": "Select",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK1R43TMA11980/USA%7C20685%7CF13156%7CF/07470",
+      "vin": "3FMTK1R43TMA11980",
+      "year": 2026
+    }
+  ]
+}

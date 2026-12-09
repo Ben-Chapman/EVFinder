@@ -125,6 +125,10 @@ class Settings(BaseSettings):
     max_pages_per_search: int = Field(default=50, ge=1)
     upstream_max_response_bytes: int = Field(default=20 * 1024 * 1024, ge=1024)
     upstream_requests_per_minute: int = Field(default=120, ge=1)
+    # UPS-009: published per-egress request budgets by upstream hostname (Ford: 40/min). Token buckets
+    # are per instance, so each instance gets budget // max_instances (mirrors Cloud Run --max-instances).
+    upstream_host_budgets: dict[str, int] = Field(default_factory=lambda: {"www.ford.com": 40})
+    max_instances: int = Field(default=10, ge=1)
 
     # UPS-011
     geo_distance_tolerance_miles: float = Field(default=10.0, ge=0)
@@ -160,6 +164,13 @@ class Settings(BaseSettings):
         """Return the configured page size for ``adapter_id``, falling back to ``default``."""
         return self.adapter_page_sizes.get(adapter_id.lower(), default)
 
+    def host_rates_per_instance(self) -> dict[str, int]:
+        """Per-instance requests/minute for hosts with a published budget (UPS-009)."""
+        return {
+            host.strip().lower(): budget // self.max_instances
+            for host, budget in self.upstream_host_budgets.items()
+        }
+
     def read_timeout_for(self, adapter_id: str) -> float:
         """Return the per-adapter read timeout (seconds), falling back to ``upstream_read_timeout``."""
         return self.adapter_read_timeouts.get(adapter_id.lower(), self.upstream_read_timeout)
@@ -182,6 +193,14 @@ class Settings(BaseSettings):
         for aid, page_size in self.adapter_page_sizes.items():
             if not aid.strip() or page_size < 1:
                 raise SettingsError(f"EVF_ADAPTER_PAGE_SIZES[{aid!r}] must be >= 1.")
+        for host, budget in self.upstream_host_budgets.items():
+            if not host.strip() or budget < 1:
+                raise SettingsError(f"EVF_UPSTREAM_HOST_BUDGETS[{host!r}] must be >= 1.")
+            if budget < self.max_instances:
+                raise SettingsError(
+                    f"EVF_MAX_INSTANCES cannot exceed EVF_UPSTREAM_HOST_BUDGETS[{host!r}] "
+                    "because each instance needs at least one request per minute."
+                )
         for aid, timeout in self.adapter_read_timeouts.items():
             if not aid.strip() or timeout <= 0:
                 raise SettingsError(f"EVF_ADAPTER_READ_TIMEOUTS[{aid!r}] must be > 0.")

@@ -58,10 +58,6 @@ def test_enabled_makes_registered_disabled_makes_have_cat005_notice(catalog: Cat
 
 
 def test_all_catalog_models_satisfy_cat001_and_cat003_invariants(catalog: Catalog) -> None:
-    from dataclasses import replace
-
-    from evfinder.routes.catalog import serialize_catalog
-
     for make in catalog.makes:
         for model in make.models:
             if model.lifecycle == "retired":

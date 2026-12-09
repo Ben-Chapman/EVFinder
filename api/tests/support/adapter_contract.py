@@ -130,6 +130,18 @@ ADAPTER_FIXTURE_SPECS: tuple[AdapterFixtureSpec, ...] = (
         detail_cassette=CASSETTES_ROOT / "chevrolet" / "equinox_ev_vin_detail.json",
     ),
     AdapterFixtureSpec(
+        adapter_id="ford",
+        make_slug="ford",
+        model_slug="mustang-mach-e",
+        search_zip="90210",
+        radius_mi=50,
+        search_cassettes=(CASSETTES_ROOT / "ford" / "mache_90210_r50.json",),
+        empty_cassette=CASSETTES_ROOT / "ford" / "mache_empty.json",
+        detail_vin="3FMTK3R77TMA11633",
+        detail_ref={"model_slug": "mustang-mach-e", "model_year": 2026},
+        detail_cassette=CASSETTES_ROOT / "ford" / "mache_vin_detail.json",
+    ),
+    AdapterFixtureSpec(
         adapter_id="genesis",
         make_slug="genesis",
         model_slug="gv60",

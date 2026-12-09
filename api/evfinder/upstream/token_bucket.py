@@ -48,6 +48,7 @@ class HostTokenBucket:
     ) -> None:
         if rate_per_minute < 1:
             raise ValueError("rate_per_minute must be >= 1")
+        self.rate_per_minute = rate_per_minute
         self._rate_per_sec = rate_per_minute / 60.0
         self._capacity = float(burst if burst is not None else max(1, min(rate_per_minute, 10)))
         self._tokens = self._capacity
@@ -134,6 +135,9 @@ class HostBudgetRegistry:
             rate = self._per_host_rates.get(key, self._default_rate)
             bucket = HostTokenBucket(
                 rate_per_minute=rate,
+                # Published per-host budgets are rolling limits, not permission for an initial
+                # burst in addition to a full minute of refill.
+                burst=1 if key in self._per_host_rates else None,
                 clock=self._clock,
                 sleep=self._sleep,
             )

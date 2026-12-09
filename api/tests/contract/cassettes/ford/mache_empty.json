@@ -1,0 +1,13 @@
+{
+  "pagination": {
+    "nextCursor": null,
+    "pageSize": 50,
+    "totalResults": 0
+  },
+  "searchContext": {
+    "generatedAt": "2026-12-09T01:47:04.329Z",
+    "postalCode": "99701",
+    "radius": 50
+  },
+  "vehicles": []
+}

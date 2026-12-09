@@ -110,6 +110,10 @@ class AdapterCapabilities:
     unreported_fields: tuple[str, ...] = ()
     allowed_transports: tuple[Literal["server", "client-direct"], ...] = ("server",)
     image_hosts: tuple[str, ...] = ()
+    # Model slugs whose VIN-detail endpoint is known to 404 for vehicles the inventory search still
+    # lists (Ford E-Transit). For those models only, a detail 404 is answered from the fresh
+    # search-row snapshot instead of "no longer listed" (API-004 step 3, within max_cache_ttl).
+    detail_404_snapshot_models: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True, slots=True)
@@ -263,6 +267,17 @@ class RequestPreparer(Protocol):
         clock: Clock,
         drift: DriftTracker,
         read_timeout: float | None = None,
+    ) -> None: ...
+
+
+@runtime_checkable
+class BackgroundRefreshable(Protocol):
+    """Optional adapter hook: warm adapter-owned caches outside any user request (MFR-FRD /colors)."""
+
+    refresh_interval_seconds: float
+
+    async def refresh_background(
+        self, *, transport: UpstreamTransport, read_timeout: float | None = None
     ) -> None: ...
 
 

@@ -1,0 +1,7 @@
+{
+  "error": {
+    "code": "VEHICLE_NOT_FOUND",
+    "docs": "https://www.ford.com/inventory/docs/agents.md",
+    "message": "This vehicle is no longer in dealer inventory."
+  }
+}

@@ -2,11 +2,9 @@
 slug: ford
 name: "Ford"
 brandColor: "#003478"
+adapter: ford
 availability:
-  enabled: false
-  notice:
-    title: Inventory not available
-    body: "Ford inventory is not available at this time."
+  enabled: true
 models:
   - slug: "mustang-mach-e"
     displayName: "Mustang Mach-E®"
@@ -19,13 +17,24 @@ models:
       - {file: "2021-mustang-mache-3", focus: "55% 64%"}
       - {file: "2021-mustang-mache-1", focus: "50% 60%"}
       - {file: "2021-mustang-mache-2", focus: "60% 62%"}
+    upstream:
+      code: "mach-e"
+    capabilities: {hasDetail: true, hasWindowSticker: true, hasDealerVdp: true, needsGeo: false}
   - slug: "e-transit"
     displayName: "E-Transit™"
     bodyStyle: "Van"
     lifecycle: active
     commercial: true
     supportedYears: [2026, 2027]
-    aliases: ["transit"]
+    aliases: ["etransit", "e transit", "transit"]
+    availability:
+      enabled: false
+      notice:
+        title: Coming soon
+        body: "Ford E-Transit inventory is coming soon."
+    upstream:
+      code: "e-transit"
+    capabilities: {hasDetail: true, hasWindowSticker: true, hasDealerVdp: true, needsGeo: false}
   - slug: "f-150-lightning"
     displayName: "F-150® Lightning®"
     bodyStyle: "Pickup"

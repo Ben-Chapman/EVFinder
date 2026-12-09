@@ -17,12 +17,26 @@ from evfinder.app import create_app
 from evfinder.clock import FixedClock
 from evfinder.upstream.types import UpstreamRequest, UpstreamResponse, UpstreamTimeoutError
 from tests.conftest import (
+    CATALOG_DIR,
     RecordingTransport,
     json_upstream_response,
     load_cassette_bytes,
+    load_catalog,
     make_test_settings,
     schema_validator,
 )
+
+
+def _disabled_make() -> tuple[str, str]:
+    """The first make disabled by CAT-005 and one of its non-retired model slugs.
+
+    Lane-neutral: which makes are enabled changes per Wave 1 lane, so the disabled-make cases
+    resolve a make from the catalog instead of naming one.
+    """
+    make = next(m for m in load_catalog(CATALOG_DIR).makes if not m.enabled)
+    model = next(m for m in make.models if m.lifecycle != "retired")
+    return make.slug, model.slug
+
 
 TEST_AUTH_HEADER = "X-Test-Gate"
 TEST_AUTH_TOKEN = "unit-test-token-value"
@@ -358,10 +372,13 @@ async def test_validation_disabled_retired_and_fault_injection(
             assert r.status_code == 404
             err_validator.validate(r.json())
 
-        # Disabled make (Ford via CAT-005) -> 503, zero upstream calls.
-        r_ford = await client.get("/api/v1/inventory/ford/mustang-mach-e?zip=10001&radius=50")
-        assert r_ford.status_code == 503
-        assert r_ford.json()["error"]["code"] == "MAKE_DISABLED"
+        # Disabled make (CAT-005) -> 503, zero upstream calls.
+        disabled_make, disabled_model = _disabled_make()
+        r_disabled = await client.get(
+            f"/api/v1/inventory/{disabled_make}/{disabled_model}?zip=10001&radius=50"
+        )
+        assert r_disabled.status_code == 503
+        assert r_disabled.json()["error"]["code"] == "MAKE_DISABLED"
         assert len(transport.calls) == 0
 
     # Fault injection matrix: upstream 404, 500, timeout, invalid JSON, schema mismatch -> 502/502/504/502/502.
@@ -480,7 +497,7 @@ async def test_vin_detail_resolution_codes_counters_and_validation(fixed_clock: 
         assert r_304.status_code == 304
 
         # Disabled make on VIN detail -> 503.
-        r_dis = await client.get("/api/v1/vin/ford/3FMTK3R77TMA11633")
+        r_dis = await client.get(f"/api/v1/vin/{_disabled_make()[0]}/3FMTK3R77TMA11633")
         assert r_dis.status_code == 503
 
     # Upstream 500 and timeout on VIN detail -> 502 and 504 with API-005 envelope.

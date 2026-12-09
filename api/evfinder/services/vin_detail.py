@@ -303,6 +303,25 @@ class VinDetailService:
         for obs in parsed.drift:
             self._drift.record(make=make.slug, kind=obs.kind, value=obs.value, detail=obs.detail)
 
+        # Ford's /vehicles/{vin} 404s for in-stock E-Transit vans. For models the adapter declares, a
+        # fresh search-row snapshot (within the adapter's cache TTL) proves the VIN is listed; every
+        # other model keeps the upstream's "not listed" answer (API-004).
+        if parsed.not_listed or parsed.vehicle is None:
+            snapshot = self._vin_index.get(make.slug, vin)
+            if (
+                snapshot is not None
+                and snapshot.vehicle.model_slug in adapter.capabilities.detail_404_snapshot_models
+            ):
+                entry = await self._cache_index_only_snapshot(
+                    cache_key=cache_key,
+                    make=make,
+                    adapter=adapter,
+                    index_entry=snapshot,
+                    request_id=request_id,
+                    step="snapshot",
+                )
+                return entry, "MISS"
+
         if parsed.not_listed or parsed.vehicle is None:
             self._metrics.record_vin_outcome(make=make.slug, outcome="not_listed", step=step)
             emit_event(
@@ -455,6 +474,7 @@ class VinDetailService:
         adapter: Adapter,
         index_entry: VinIndexEntry,
         request_id: str,
+        step: str = "index",
     ) -> CacheEntry:
         del adapter
         listing = Listing(
@@ -476,13 +496,13 @@ class VinDetailService:
             expires_at=index_entry.expires_at,
         )
         await self._cache.set(cache_key, entry)
-        self._metrics.record_vin_outcome(make=make.slug, outcome="listed", step="index")
+        self._metrics.record_vin_outcome(make=make.slug, outcome="listed", step=step)
         emit_event(
             "vin_detail",
             version=self._settings.version,
             requestId=request_id,
             make=make.slug,
             outcome="listed",
-            step="index",
+            step=step,
         )
         return entry

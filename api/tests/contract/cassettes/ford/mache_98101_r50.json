@@ -1,0 +1,1664 @@
+{
+  "pagination": {
+    "nextCursor": null,
+    "pageSize": 50,
+    "totalResults": 50
+  },
+  "searchContext": {
+    "generatedAt": "2026-12-09T01:46:58.068Z",
+    "postalCode": "98101",
+    "radius": 50
+  },
+  "vehicles": [
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:58.068Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Bellevue",
+        "distanceMiles": 6.95,
+        "name": "AutoNation Ford Bellevue",
+        "state": "Washington"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~ABFBR.~ADQAB.~CHABB.~D2VCN.~DBCAM.~DR--F.~EN-EJ.~PN4JZ.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 59985,
+        "netPriceAfterIncentives": 55485
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU9TMA00651/USA%7C08556%7CF74008%7CF/98004",
+      "vin": "3FMTK3SU9TMA00651",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:58.068Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Bellevue",
+        "distanceMiles": 6.95,
+        "name": "AutoNation Ford Bellevue",
+        "state": "Washington"
+      },
+      "displayName": "2026 Ford Mustang Mach-E GT",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000M5.~ADQAB.~BY1AL.~CHABB.~D2FDB.~DBCAM.~DR--E.~EN-EL.~PN4HR.~YZCBA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 64540,
+        "netPriceAfterIncentives": 60040
+      },
+      "trim": "GT",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK4SX5TMA01716/USA%7C08556%7CF74008%7CF/98004",
+      "vin": "3FMTK4SX5TMA01716",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:58.068Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Bellevue",
+        "distanceMiles": 6.95,
+        "name": "AutoNation Ford Bellevue",
+        "state": "Washington"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~CHABB.~D2VCM.~DBCAM.~DR--F.~EN-EJ.~PN4GL.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 55395,
+        "netPriceAfterIncentives": 50895
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU8TMA03265/USA%7C08556%7CF74008%7CF/98004",
+      "vin": "3FMTK3SU8TMA03265",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:58.068Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Bellevue",
+        "distanceMiles": 6.95,
+        "name": "AutoNation Ford Bellevue",
+        "state": "Washington"
+      },
+      "displayName": "2026 Ford Mustang Mach-E GT",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000M5.~ADQAB.~BY1AL.~CHABB.~D2FDB.~DBCAM.~DR--E.~EN-EL.~PNZAT.~YZCBA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 63795,
+        "netPriceAfterIncentives": 59295
+      },
+      "trim": "GT",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK4SX7TMA16976/USA%7C08556%7CF74008%7CF/98004",
+      "vin": "3FMTK4SX7TMA16976",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:58.068Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Bellevue",
+        "distanceMiles": 6.95,
+        "name": "AutoNation Ford Bellevue",
+        "state": "Washington"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~CHABB.~D2VCM.~DBCAM.~DR--F.~EN-EJ.~PN4LH.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 57240,
+        "netPriceAfterIncentives": 52740
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU8TMA28893/USA%7C08556%7CF74008%7CF/98004",
+      "vin": "3FMTK3SU8TMA28893",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:58.068Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Bellevue",
+        "distanceMiles": 6.95,
+        "name": "AutoNation Ford Bellevue",
+        "state": "Washington"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~CHABB.~D2VCM.~DBCAM.~DR--F.~EN-EJ.~PN4HR.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 57240,
+        "netPriceAfterIncentives": 52740
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU2TMA29893/USA%7C08556%7CF74008%7CF/98004",
+      "vin": "3FMTK3SU2TMA29893",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:58.068Z",
+        "status": "in_transit"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Bellevue",
+        "distanceMiles": 6.95,
+        "name": "AutoNation Ford Bellevue",
+        "state": "Washington"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~CHABB.~D2VCM.~DBCAM.~DR--F.~EN-EJ.~PN4LH.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 57240,
+        "netPriceAfterIncentives": 52740
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU3TMA28803/USA%7C08556%7CF74008%7CF/98004",
+      "vin": "3FMTK3SU3TMA28803",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:58.068Z",
+        "status": "in_transit"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Bellevue",
+        "distanceMiles": 6.95,
+        "name": "AutoNation Ford Bellevue",
+        "state": "Washington"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~CHABB.~D2VCM.~DBCAM.~DR--F.~EN-EJ.~PN4F2.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 56740,
+        "netPriceAfterIncentives": 52240
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU6TMA30321/USA%7C08556%7CF74008%7CF/98004",
+      "vin": "3FMTK3SU6TMA30321",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:58.068Z",
+        "status": "in_transit"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Bellevue",
+        "distanceMiles": 6.95,
+        "name": "AutoNation Ford Bellevue",
+        "state": "Washington"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~CHABB.~D2VCM.~DBCAM.~DR--F.~EN-EJ.~PN4BZ.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 56245,
+        "netPriceAfterIncentives": 51745
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU7TMA30747/USA%7C08556%7CF74008%7CF/98004",
+      "vin": "3FMTK3SU7TMA30747",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:58.068Z",
+        "status": "in_transit"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Bellevue",
+        "distanceMiles": 6.95,
+        "name": "AutoNation Ford Bellevue",
+        "state": "Washington"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~CHABB.~D2VCM.~DBCAM.~DR--F.~EN-EJ.~PN4JZ.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 56740,
+        "netPriceAfterIncentives": 52240
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU4TMA31645/USA%7C08556%7CF74008%7CF/98004",
+      "vin": "3FMTK3SU4TMA31645",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:58.068Z",
+        "status": "in_transit"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Bellevue",
+        "distanceMiles": 6.95,
+        "name": "AutoNation Ford Bellevue",
+        "state": "Washington"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~CHABB.~D2VCM.~DBCAM.~DR--F.~EN-EJ.~PN4JZ.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 56740,
+        "netPriceAfterIncentives": 52240
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU3TMA31751/USA%7C08556%7CF74008%7CF/98004",
+      "vin": "3FMTK3SU3TMA31751",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:58.068Z",
+        "status": "in_transit"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Bellevue",
+        "distanceMiles": 6.95,
+        "name": "AutoNation Ford Bellevue",
+        "state": "Washington"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~CHABB.~D2VCM.~DBCAM.~DR--F.~EN-EJ.~PN4F2.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 56740,
+        "netPriceAfterIncentives": 52240
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU1TMA32493/USA%7C08556%7CF74008%7CF/98004",
+      "vin": "3FMTK3SU1TMA32493",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:58.068Z",
+        "status": "in_transit"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Bellevue",
+        "distanceMiles": 6.95,
+        "name": "AutoNation Ford Bellevue",
+        "state": "Washington"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~CHABB.~D2VCM.~DBCAM.~DR--F.~EN-EJ.~PNZAT.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 56245,
+        "netPriceAfterIncentives": 51745
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU8TMA32894/USA%7C08556%7CF74008%7CF/98004",
+      "vin": "3FMTK3SU8TMA32894",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:58.068Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Seattle",
+        "distanceMiles": 7.24,
+        "name": "Pierre Ford of Seattle",
+        "state": "Washington"
+      },
+      "displayName": "2026 Ford Mustang Mach-E GT",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000M5.~ADQAB.~BY1AL.~CHABB.~D2FDB.~DBCAM.~DR--E.~EN-EL.~PN4HR.~YZCBA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 63405,
+        "netPriceAfterIncentives": 58905
+      },
+      "trim": "GT",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK4SXXTMA17197/USA%7C08596%7CF74003%7CF/98125",
+      "vin": "3FMTK4SXXTMA17197",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:58.068Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Seattle",
+        "distanceMiles": 7.24,
+        "name": "Pierre Ford of Seattle",
+        "state": "Washington"
+      },
+      "displayName": "2026 Ford Mustang Mach-E GT",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000M5.~ADQAB.~BY1AL.~CHABB.~D2FDB.~DBCAM.~DR--E.~EN-EL.~PNZAT.~YZCBA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 62410,
+        "netPriceAfterIncentives": 57910
+      },
+      "trim": "GT",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK4SX8TMA18543/USA%7C08596%7CF74003%7CF/98125",
+      "vin": "3FMTK4SX8TMA18543",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:58.068Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Seattle",
+        "distanceMiles": 7.24,
+        "name": "Pierre Ford of Seattle",
+        "state": "Washington"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Select",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~ADQAB.~BY1AL.~D2VA4.~DBCAM.~DR--F.~EN-EN.~J5XAF.~PNZAT.~YZBAB]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 47675,
+        "netPriceAfterIncentives": 43175
+      },
+      "trim": "Select",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK1S55TMA19713/USA%7C08596%7CF74003%7CF/98125",
+      "vin": "3FMTK1S55TMA19713",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:58.068Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Seattle",
+        "distanceMiles": 7.24,
+        "name": "Pierre Ford of Seattle",
+        "state": "Washington"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~CHABB.~D2VCM.~DR--F.~EN-EJ.~PN4F2.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 53410,
+        "netPriceAfterIncentives": 48910
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU8TMA30482/USA%7C08596%7CF74003%7CF/98125",
+      "vin": "3FMTK3SU8TMA30482",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:58.068Z",
+        "status": "in_transit"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Seattle",
+        "distanceMiles": 7.24,
+        "name": "Pierre Ford of Seattle",
+        "state": "Washington"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~CHABB.~D2VCM.~DR--F.~EN-EJ.~PN4LH.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 53910,
+        "netPriceAfterIncentives": 49410
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU6TMA29363/USA%7C08596%7CF74003%7CF/98125",
+      "vin": "3FMTK3SU6TMA29363",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:58.068Z",
+        "status": "in_transit"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Seattle",
+        "distanceMiles": 7.24,
+        "name": "Pierre Ford of Seattle",
+        "state": "Washington"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~CHABB.~D2VCM.~DR--F.~EN-EJ.~PN4JZ.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 53410,
+        "netPriceAfterIncentives": 48910
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SUXTMA29074/USA%7C08596%7CF74003%7CF/98125",
+      "vin": "3FMTK3SUXTMA29074",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:58.068Z",
+        "status": "in_transit"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Seattle",
+        "distanceMiles": 7.24,
+        "name": "Pierre Ford of Seattle",
+        "state": "Washington"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~D2VCM.~DBCAM.~DR--F.~EN-EJ.~PN4JZ.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 53625,
+        "netPriceAfterIncentives": 49125
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU9TMA28742/USA%7C08596%7CF74003%7CF/98125",
+      "vin": "3FMTK3SU9TMA28742",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:58.068Z",
+        "status": "in_transit"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Seattle",
+        "distanceMiles": 7.24,
+        "name": "Pierre Ford of Seattle",
+        "state": "Washington"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~CHABB.~D2VCM.~DR--F.~EN-EJ.~PN4A7.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 53410,
+        "netPriceAfterIncentives": 48910
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU2TMA29246/USA%7C08596%7CF74003%7CF/98125",
+      "vin": "3FMTK3SU2TMA29246",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:58.068Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Kirkland",
+        "distanceMiles": 9.95,
+        "name": "Ford of Kirkland",
+        "state": "Washington"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000Y0.~CHABB.~D2VCM.~DBCAM.~DR--F.~EN-EJ.~PN4JZ.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 55395,
+        "netPriceAfterIncentives": 50895
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU7TMA14645/USA%7C08410%7CF74009%7CF/98034",
+      "vin": "3FMTK3SU7TMA14645",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:58.068Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Kirkland",
+        "distanceMiles": 9.95,
+        "name": "Ford of Kirkland",
+        "state": "Washington"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~CHABB.~D2VCM.~DBCAM.~DR--F.~EN-EJ.~PN4JZ.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 55050,
+        "netPriceAfterIncentives": 50550
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU2TMA19431/USA%7C08410%7CF74009%7CF/98034",
+      "vin": "3FMTK3SU2TMA19431",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:58.068Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Kirkland",
+        "distanceMiles": 9.95,
+        "name": "Ford of Kirkland",
+        "state": "Washington"
+      },
+      "displayName": "2026 Ford Mustang Mach-E GT",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000M5.~BY1AL.~CHABB.~D2FDB.~DBCAM.~DR--E.~EN-EL.~PNZAT.~YZCBA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 61605,
+        "netPriceAfterIncentives": 57105
+      },
+      "trim": "GT",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK4SX2TMA18845/USA%7C08410%7CF74009%7CF/98034",
+      "vin": "3FMTK4SX2TMA18845",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:58.068Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Kirkland",
+        "distanceMiles": 9.95,
+        "name": "Ford of Kirkland",
+        "state": "Washington"
+      },
+      "displayName": "2026 Ford Mustang Mach-E GT",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000M5.~BY1AL.~CHABB.~D2FCC.~DBCAM.~DR--E.~EN-EL.~PN4JZ.~YZCBA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 60395,
+        "netPriceAfterIncentives": 55895
+      },
+      "trim": "GT",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK4SXXTMA17359/USA%7C08410%7CF74009%7CF/98034",
+      "vin": "3FMTK4SXXTMA17359",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:58.068Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Kirkland",
+        "distanceMiles": 9.95,
+        "name": "Ford of Kirkland",
+        "state": "Washington"
+      },
+      "displayName": "2026 Ford Mustang Mach-E GT",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000M5.~BY1AL.~CHABB.~D2FDB.~DBCAM.~DR--E.~EN-EL.~PN4HR.~YZCBA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 62600,
+        "netPriceAfterIncentives": 58100
+      },
+      "trim": "GT",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK4SX9TMA17112/USA%7C08410%7CF74009%7CF/98034",
+      "vin": "3FMTK4SX9TMA17112",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:58.068Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Kirkland",
+        "distanceMiles": 9.95,
+        "name": "Ford of Kirkland",
+        "state": "Washington"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Select",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~BY1AL.~D2VA4.~DR--F.~EN-EN.~J5XAF.~PNZAT.~YZBAB]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 45680,
+        "netPriceAfterIncentives": 41180
+      },
+      "trim": "Select",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK1S53TMA21427/USA%7C08410%7CF74009%7CF/98034",
+      "vin": "3FMTK1S53TMA21427",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:58.068Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Renton",
+        "distanceMiles": 11.11,
+        "name": "Sound Ford, Inc.",
+        "state": "Washington"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000Y0.~CHABB.~D2VCH.~DBCAM.~DR--F.~EN-EJ.~PN4LH.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 56995,
+        "netPriceAfterIncentives": 52495
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU1TMA05391/USA%7C08511%7CF74011%7CF/98057",
+      "vin": "3FMTK3SU1TMA05391",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:58.068Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Renton",
+        "distanceMiles": 11.11,
+        "name": "Sound Ford, Inc.",
+        "state": "Washington"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000Y0.~ADQAB.~CHABB.~D2VCM.~DBCAM.~DR--F.~EN-EJ.~PNZAT.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 55550,
+        "netPriceAfterIncentives": 51050
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SUXTMA02229/USA%7C08511%7CF74011%7CF/98057",
+      "vin": "3FMTK3SUXTMA02229",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:58.068Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Renton",
+        "distanceMiles": 11.11,
+        "name": "Sound Ford, Inc.",
+        "state": "Washington"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~ABFBR.~D2VCN.~DBCAM.~DR--F.~EN-EJ.~PN4HR.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 57095,
+        "netPriceAfterIncentives": 52595
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU9TMA02545/USA%7C08511%7CF74011%7CF/98057",
+      "vin": "3FMTK3SU9TMA02545",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:58.068Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Renton",
+        "distanceMiles": 11.11,
+        "name": "Sound Ford, Inc.",
+        "state": "Washington"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000Y0.~CHABB.~D2VCM.~DBCAM.~DR--F.~EN-EJ.~PN4BZ.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 55155,
+        "netPriceAfterIncentives": 50655
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU5TMA23053/USA%7C08511%7CF74011%7CF/98057",
+      "vin": "3FMTK3SU5TMA23053",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:58.068Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Renton",
+        "distanceMiles": 11.11,
+        "name": "Sound Ford, Inc.",
+        "state": "Washington"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Select",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~ADQAB.~BY1AL.~D2VA4.~DR--F.~EN-EN.~J5XAF.~PN4BZ.~YZBAB]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 46830,
+        "netPriceAfterIncentives": 42330
+      },
+      "trim": "Select",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK1S5XTMA21862/USA%7C08511%7CF74011%7CF/98057",
+      "vin": "3FMTK1S5XTMA21862",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:58.068Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Renton",
+        "distanceMiles": 11.11,
+        "name": "Sound Ford, Inc.",
+        "state": "Washington"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~CHABB.~D2VCM.~DBCAM.~DR--F.~EN-EJ.~PN4BZ.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 55155,
+        "netPriceAfterIncentives": 50655
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU8TMA25881/USA%7C08511%7CF74011%7CF/98057",
+      "vin": "3FMTK3SU8TMA25881",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:58.068Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Renton",
+        "distanceMiles": 11.11,
+        "name": "Sound Ford, Inc.",
+        "state": "Washington"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~ABFBR.~CHABB.~D2VCN.~DBCAM.~DR--F.~EN-EJ.~PN4JZ.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 58645,
+        "netPriceAfterIncentives": 54145
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU0TMA25891/USA%7C08511%7CF74011%7CF/98057",
+      "vin": "3FMTK3SU0TMA25891",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:58.068Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Renton",
+        "distanceMiles": 11.11,
+        "name": "Sound Ford, Inc.",
+        "state": "Washington"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000Y0.~D2VCM.~DBCAM.~DR--F.~EN-EJ.~PNZAT.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 53130,
+        "netPriceAfterIncentives": 48630
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU4TMA26218/USA%7C08511%7CF74011%7CF/98057",
+      "vin": "3FMTK3SU4TMA26218",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:58.068Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Renton",
+        "distanceMiles": 11.11,
+        "name": "Sound Ford, Inc.",
+        "state": "Washington"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~CHABB.~D2VCM.~DBCAM.~DR--F.~EN-EJ.~PN4BZ.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 54555,
+        "netPriceAfterIncentives": 50055
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU7TMA25970/USA%7C08511%7CF74011%7CF/98057",
+      "vin": "3FMTK3SU7TMA25970",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:58.068Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Renton",
+        "distanceMiles": 11.11,
+        "name": "Sound Ford, Inc.",
+        "state": "Washington"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~CHABB.~D2VCM.~DR--F.~EN-EJ.~PN4GL.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 53905,
+        "netPriceAfterIncentives": 49405
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU6TMA26964/USA%7C08511%7CF74011%7CF/98057",
+      "vin": "3FMTK3SU6TMA26964",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:58.068Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Renton",
+        "distanceMiles": 11.11,
+        "name": "Sound Ford, Inc.",
+        "state": "Washington"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~CHABB.~D2VCM.~DR--F.~EN-EJ.~PN4F2.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 54795,
+        "netPriceAfterIncentives": 50295
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU9TMA26117/USA%7C08511%7CF74011%7CF/98057",
+      "vin": "3FMTK3SU9TMA26117",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:58.068Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Renton",
+        "distanceMiles": 11.11,
+        "name": "Sound Ford, Inc.",
+        "state": "Washington"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~CHABB.~D2VCM.~DBCAM.~DR--F.~EN-EJ.~PN4HR.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 55405,
+        "netPriceAfterIncentives": 50905
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU6TMA27757/USA%7C08511%7CF74011%7CF/98057",
+      "vin": "3FMTK3SU6TMA27757",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:58.068Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Renton",
+        "distanceMiles": 11.11,
+        "name": "Sound Ford, Inc.",
+        "state": "Washington"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Select",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~D2VA4.~DR--F.~EN-EJ.~PNZAT.~YZBAB]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 48590,
+        "netPriceAfterIncentives": 44090
+      },
+      "trim": "Select",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK1SUXTMA29998/USA%7C08511%7CF74011%7CF/98057",
+      "vin": "3FMTK1SUXTMA29998",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:58.068Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Renton",
+        "distanceMiles": 11.11,
+        "name": "Sound Ford, Inc.",
+        "state": "Washington"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Select",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~D2VA4.~DR--F.~EN-EJ.~PN4LH.~YZBAB]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 49585,
+        "netPriceAfterIncentives": 45085
+      },
+      "trim": "Select",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK1SU8TMA29904/USA%7C08511%7CF74011%7CF/98057",
+      "vin": "3FMTK1SU8TMA29904",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:58.068Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Renton",
+        "distanceMiles": 11.11,
+        "name": "Sound Ford, Inc.",
+        "state": "Washington"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Select",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~D2VA4.~DR--F.~EN-EJ.~PN4HR.~YZBAB]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 49585,
+        "netPriceAfterIncentives": 45085
+      },
+      "trim": "Select",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK1SU6TMA29920/USA%7C08511%7CF74011%7CF/98057",
+      "vin": "3FMTK1SU6TMA29920",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:58.068Z",
+        "status": "in_transit"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Renton",
+        "distanceMiles": 11.11,
+        "name": "Sound Ford, Inc.",
+        "state": "Washington"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~D2VCM.~DR--F.~EN-EJ.~PNZAT.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 50890,
+        "netPriceAfterIncentives": 46390
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU0TMA29469/USA%7C08511%7CF74011%7CF/98057",
+      "vin": "3FMTK3SU0TMA29469",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:58.068Z",
+        "status": "in_transit"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Renton",
+        "distanceMiles": 11.11,
+        "name": "Sound Ford, Inc.",
+        "state": "Washington"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~D2VCM.~DR--F.~EN-EJ.~PN4F2.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 51385,
+        "netPriceAfterIncentives": 46885
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU8TMA29476/USA%7C08511%7CF74011%7CF/98057",
+      "vin": "3FMTK3SU8TMA29476",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:58.068Z",
+        "status": "in_transit"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Renton",
+        "distanceMiles": 11.11,
+        "name": "Sound Ford, Inc.",
+        "state": "Washington"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~ABFBR.~CHABB.~D2VCN.~DR--F.~EN-EJ.~PN4F2.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 57150,
+        "netPriceAfterIncentives": 52650
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU6TMA27421/USA%7C08511%7CF74011%7CF/98057",
+      "vin": "3FMTK3SU6TMA27421",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:58.068Z",
+        "status": "in_transit"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Renton",
+        "distanceMiles": 11.11,
+        "name": "Sound Ford, Inc.",
+        "state": "Washington"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~CHABB.~D2VCM.~DBCAM.~DR--F.~EN-EJ.~PN4F2.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 55050,
+        "netPriceAfterIncentives": 50550
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU5TMA26325/USA%7C08511%7CF74011%7CF/98057",
+      "vin": "3FMTK3SU5TMA26325",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:58.068Z",
+        "status": "in_transit"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Renton",
+        "distanceMiles": 11.11,
+        "name": "Sound Ford, Inc.",
+        "state": "Washington"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~ABFBR.~CHABB.~D2VCN.~DBCAM.~DR--F.~EN-EJ.~PN4HR.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 59145,
+        "netPriceAfterIncentives": 54645
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU1TMA26015/USA%7C08511%7CF74011%7CF/98057",
+      "vin": "3FMTK3SU1TMA26015",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:58.068Z",
+        "status": "in_transit"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Renton",
+        "distanceMiles": 11.11,
+        "name": "Sound Ford, Inc.",
+        "state": "Washington"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~CHABB.~D2VCM.~DBCAM.~DR--F.~EN-EJ.~PN4HR.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 55550,
+        "netPriceAfterIncentives": 51050
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU9TMA27526/USA%7C08511%7CF74011%7CF/98057",
+      "vin": "3FMTK3SU9TMA27526",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:58.068Z",
+        "status": "in_transit"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Renton",
+        "distanceMiles": 11.11,
+        "name": "Sound Ford, Inc.",
+        "state": "Washington"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Select",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~ADQAB.~D2VA4.~DR--F.~EN-EJ.~PNZAT.~YZBAB]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 50085,
+        "netPriceAfterIncentives": 45585
+      },
+      "trim": "Select",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK1SU9TMA25795/USA%7C08511%7CF74011%7CF/98057",
+      "vin": "3FMTK1SU9TMA25795",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:58.068Z",
+        "status": "in_transit"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Renton",
+        "distanceMiles": 11.11,
+        "name": "Sound Ford, Inc.",
+        "state": "Washington"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~ABFBR.~CHABB.~D2VCN.~DBCAM.~DR--F.~EN-EJ.~PN4BZ.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 58150,
+        "netPriceAfterIncentives": 53650
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU7TMA26701/USA%7C08511%7CF74011%7CF/98057",
+      "vin": "3FMTK3SU7TMA26701",
+      "year": 2026
+    }
+  ]
+}

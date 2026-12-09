@@ -14,6 +14,7 @@ from typing import Any, cast
 from evfinder.adapters.audi import AudiAdapter
 from evfinder.adapters.base import Adapter, AdapterRegistry
 from evfinder.adapters.bmw import BmwAdapter
+from evfinder.adapters.ford import FordAdapter
 from evfinder.adapters.genesis import GenesisAdapter
 from evfinder.adapters.gm_aec import CadillacAdapter, ChevroletAdapter, GmcAdapter
 from evfinder.adapters.hyundai import HyundaiAdapter
@@ -30,6 +31,7 @@ REGISTERED_ADAPTERS: tuple[AdapterFactory, ...] = (
     BmwAdapter,
     CadillacAdapter,
     ChevroletAdapter,
+    FordAdapter,
     GenesisAdapter,
     GmcAdapter,
     HyundaiAdapter,
