@@ -148,3 +148,125 @@ def register_audi_routes(transport: CassetteTransport, *, synthesize_detail: boo
 def register_audi_e2e_routes(transport: CassetteTransport) -> None:
     """E2E fixture-server registrar for Audi (see ``E2E_ROUTE_REGISTRARS``)."""
     register_audi_routes(transport, synthesize_detail=True)
+
+
+# --------------------------------------------------------------------------------------------------
+# BMW (www.bmwusa.com GraphQL: GetInventory / GetInventoryByIdentifier)
+# --------------------------------------------------------------------------------------------------
+
+BMW_HOST = "www.bmwusa.com"
+BMW_DETAIL_VIN = "WBY63HG07VCY49603"
+_BMW_METRO_ZIPS = ("90210", "10001", "60601", "33101", "98101")
+# Cassette sources per upstream series code; the 90210 i5 stock was recorded as three 24-row pages.
+_BMW_SERIES_CASSETTES: dict[str, tuple[str, ...]] = {
+    "i3": ("i3_90210_p1.json",),
+    "iX3": ("ix3_90210_p1.json",),
+}
+
+
+def _bmw_series_sources(series: str, zip_code: str) -> tuple[str, ...]:
+    if series in _BMW_SERIES_CASSETTES:
+        return _BMW_SERIES_CASSETTES[series]
+    if series != "i5":
+        return ()
+    if zip_code == "90210":
+        return ("i5_90210_p1.json", "i5_90210_p2.json", "i5_90210_p3.json")
+    if zip_code in _BMW_METRO_ZIPS:
+        return (f"i5_{zip_code}_p1.json",)
+    return ()
+
+
+def _bmw_inventory(name: str) -> dict[str, Any]:
+    doc = json.loads(read_cassette("bmw", name))
+    return doc["data"]["getInventory"]
+
+
+def _bmw_full_inventory(
+    series: str, zip_code: str
+) -> tuple[list[dict[str, Any]], dict[str, dict[str, Any]]]:
+    """Return every recorded vehicle row for ``series``/``zip`` plus dealerInfo keyed by centerID."""
+    rows: list[dict[str, Any]] = []
+    dealers: dict[str, dict[str, Any]] = {}
+    for name in _bmw_series_sources(series, zip_code):
+        inventory = _bmw_inventory(name)
+        rows.extend(inventory["result"])
+        for dealer in inventory["dealerInfo"]:
+            dealers[str(dealer["centerID"])] = dealer
+    return rows, dealers
+
+
+def _bmw_search_response(variables: dict[str, Any]) -> bytes:
+    """Serve one GetInventory page, re-paginating the recorded stock to the requested page size."""
+    filt = variables.get("filter") or {}
+    paging = variables.get("pagination") or {}
+    page_size = max(1, int(paging.get("pageSize", 24)))
+    page_index = max(1, int(paging.get("pageIndex", 1)))
+    rows, dealers = _bmw_full_inventory(str(filt.get("series", "")), str(variables.get("zip", "")))
+    if not rows:
+        return read_cassette("bmw", "i5_99701_empty.json")
+
+    total_pages = math.ceil(len(rows) / page_size)
+    window = rows[(page_index - 1) * page_size : page_index * page_size]
+    used = {str(row["dealerId"]) for row in window}
+    inventory = {
+        "dealerInfo": [d for code, d in dealers.items() if code in used],
+        "numberOfFilteredVehicles": len(rows),
+        "pageNumber": page_index,
+        "result": window,
+        "totalPages": total_pages,
+    }
+    return json.dumps({"data": {"getInventory": inventory}}).encode("utf-8")
+
+
+@lru_cache(maxsize=1)
+def _bmw_stock_rows_by_vin() -> dict[str, tuple[dict[str, Any], dict[str, Any] | None]]:
+    out: dict[str, tuple[dict[str, Any], dict[str, Any] | None]] = {}
+    sources = {n for names in _BMW_SERIES_CASSETTES.values() for n in names}
+    sources |= {f"i5_{z}_p1.json" for z in _BMW_METRO_ZIPS}
+    sources |= {f"i5_90210_p{n}.json" for n in (1, 2, 3)}
+    for name in sorted(sources):
+        inventory = _bmw_inventory(name)
+        dealers = {str(d["centerID"]): d for d in inventory["dealerInfo"]}
+        for row in inventory["result"]:
+            out[row["vin"]] = (row, dealers.get(str(row["dealerId"])))
+    return out
+
+
+def _synthesize_bmw_detail(vin: str) -> bytes | None:
+    """Overlay one searched vehicle (and its dealer) onto the scrubbed detail template (E2E only)."""
+    found = _bmw_stock_rows_by_vin().get(vin)
+    if found is None:
+        return None
+    row, dealer = found
+    doc = json.loads(read_cassette("bmw", "vin_detail.json"))
+    inventory = doc["data"]["getInventoryByIdentifier"]
+    _deep_merge(inventory["result"][0], {k: v for k, v in row.items() if v is not None})
+    if dealer is not None:
+        inventory["dealerInfo"] = [dealer]
+    return json.dumps(doc).encode("utf-8")
+
+
+def register_bmw_routes(transport: CassetteTransport, *, synthesize_detail: bool = False) -> None:
+    """Route ``www.bmwusa.com`` GraphQL search and VIN detail to the scrubbed BMW cassettes.
+
+    ``synthesize_detail`` (E2E only) answers VIN detail for any searched vehicle, not just the one
+    recorded detail cassette.
+    """
+
+    def handler(req: UpstreamRequest) -> UpstreamResponse:
+        body = req.json_body or {}
+        variables = body.get("variables") or {}
+        if body.get("operationName") == "GetInventoryByIdentifier":
+            vin = str(variables.get("identifier", ""))
+            if vin == BMW_DETAIL_VIN:
+                return json_response(read_cassette("bmw", "vin_detail.json"))
+            synthesized = _synthesize_bmw_detail(vin) if synthesize_detail else None
+            return json_response(synthesized or read_cassette("bmw", "vin_not_found.json"))
+        return json_response(_bmw_search_response(variables))
+
+    transport.register_handler(BMW_HOST, handler, make="bmw")
+
+
+def register_bmw_e2e_routes(transport: CassetteTransport) -> None:
+    """E2E fixture-server registrar for BMW (see ``E2E_ROUTE_REGISTRARS``)."""
+    register_bmw_routes(transport, synthesize_detail=True)

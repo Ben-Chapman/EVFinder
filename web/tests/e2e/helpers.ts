@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { expect, type Page } from '@playwright/test';
+import { expect, type Locator, type Page } from '@playwright/test';
 
 const LOCAL_VEHICLE_WEBP = readFileSync(
 	resolve(import.meta.dirname, '../../static/img/models/2023-ioniq5-2-480.webp')
@@ -217,4 +217,53 @@ export async function assertNoFocusZoomAndMinFontSize(page: Page, context: strin
 		expect(vp.scrollX, `${context}: scrollX stays 0 after focusing control #${i}`).toBe(0);
 		await assertZeroHorizontalOverflow(page, `${context}:focused-control#${i}`);
 	}
+}
+
+/** Desktop (>= 1024px) renders results as a table; narrower layouts render the Vehicles list. */
+export async function isWideLayout(page: Page): Promise<boolean> {
+	return page.evaluate(() => window.innerWidth >= 1024);
+}
+
+export async function resultRows(page: Page): Promise<Locator> {
+	return (await isWideLayout(page))
+		? page.locator('tbody tr')
+		: page.getByRole('list', { name: 'Vehicles' }).locator('li');
+}
+
+export async function openFirstVehicle(page: Page): Promise<void> {
+	if (await isWideLayout(page)) {
+		await page.locator('tbody tr').first().click();
+	} else {
+		await page
+			.getByRole('button', { name: /Open details/ })
+			.first()
+			.click();
+	}
+}
+
+/**
+ * Landing picker (desktop two-pane and phone sheet alike): replace the preselected default model
+ * (Hyundai IONIQ 5, `catalog/config.yaml` `defaultModel`) with the model matching `rowName`, found
+ * through the picker search box, then close the picker.
+ */
+export async function chooseModelOnLanding(
+	page: Page,
+	search: string,
+	rowName: RegExp
+): Promise<void> {
+	const picker = page.locator('[data-model-picker]');
+	await picker.click();
+	const pickerSearch = page.getByPlaceholder(/Search \d+ EVs by make or model/);
+	await pickerSearch.fill(search);
+	const row = page.getByRole('button', { name: rowName }).first();
+	await expect(row).toHaveAttribute('aria-pressed', 'false');
+	await row.click();
+	await expect(row).toHaveAttribute('aria-pressed', 'true');
+	await pickerSearch.fill('IONIQ 5');
+	const defaultRow = page.getByRole('button', { name: /^Hyundai IONIQ 5(?! N)/ }).first();
+	await expect(defaultRow).toHaveAttribute('aria-pressed', 'true');
+	await defaultRow.click();
+	await expect(defaultRow).toHaveAttribute('aria-pressed', 'false');
+	await expect(picker).not.toHaveAttribute('aria-label', /Hyundai IONIQ 5/);
+	await page.getByRole('button', { name: /^Done/ }).click();
 }

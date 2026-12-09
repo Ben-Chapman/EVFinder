@@ -13,6 +13,7 @@ from typing import Any, cast
 
 from evfinder.adapters.audi import AudiAdapter
 from evfinder.adapters.base import Adapter, AdapterRegistry
+from evfinder.adapters.bmw import BmwAdapter
 from evfinder.adapters.genesis import GenesisAdapter
 from evfinder.adapters.gm_aec import CadillacAdapter, ChevroletAdapter, GmcAdapter
 from evfinder.adapters.hyundai import HyundaiAdapter
@@ -25,6 +26,7 @@ AdapterFactory = type[Adapter] | Callable[[Settings], Adapter]
 # Wave 1 lanes append their adapter class (or Settings -> Adapter factory) here in one line.
 REGISTERED_ADAPTERS: tuple[AdapterFactory, ...] = (
     AudiAdapter,
+    BmwAdapter,
     CadillacAdapter,
     ChevroletAdapter,
     GenesisAdapter,

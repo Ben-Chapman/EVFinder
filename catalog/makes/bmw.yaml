@@ -2,8 +2,9 @@
 slug: bmw
 name: "BMW"
 brandColor: "#0066b1"
+adapter: bmw
 availability:
-  enabled: false
+  enabled: true
   notice:
     title: Inventory not available
     body: "BMW inventory is not available at this time."
@@ -15,6 +16,14 @@ models:
     commercial: false
     supportedYears: [2027]
     aliases: ["neue klasse"]
+    upstream:
+      code: "i3"
+    availability:
+      enabled: false
+      notice:
+        title: Coming soon
+        body: "i3 inventory is coming soon."
+    capabilities: {hasDetail: true, hasWindowSticker: false, hasDealerVdp: true, needsGeo: false}
   - slug: "i4"
     displayName: "i4"
     bodyStyle: "Sedan"
@@ -24,6 +33,9 @@ models:
     showcase:
       - {file: "2023-bmw-i4-2", focus: "48% 62%"}
       - {file: "2023-bmw-i4-4", focus: "50% 60%"}
+    upstream:
+      code: "i4"
+    capabilities: {hasDetail: true, hasWindowSticker: false, hasDealerVdp: true, needsGeo: false}
   - slug: "i5"
     displayName: "i5"
     bodyStyle: "Sedan"
@@ -32,6 +44,9 @@ models:
     supportedYears: [2025, 2026, 2027]
     showcase:
       - {file: "2024-bmw-i5-1", focus: "50% 60%"}
+    upstream:
+      code: "i5"
+    capabilities: {hasDetail: true, hasWindowSticker: false, hasDealerVdp: true, needsGeo: false}
   - slug: "i7"
     displayName: "i7"
     bodyStyle: "Sedan"
@@ -40,6 +55,9 @@ models:
     supportedYears: [2025, 2026, 2027]
     showcase:
       - {file: "2023-bmw-i7-3", focus: "50% 60%"}
+    upstream:
+      code: "i7"
+    capabilities: {hasDetail: true, hasWindowSticker: false, hasDealerVdp: true, needsGeo: false}
   - slug: "ix"
     displayName: "iX"
     bodyStyle: "SUV"
@@ -50,6 +68,9 @@ models:
       - {file: "2023-bmw-ix-3", focus: "50% 64%"}
       - {file: "2023-bmw-ix-5", focus: "58% 62%"}
       - {file: "2023-bmw-ix-1", focus: "48% 58%"}
+    upstream:
+      code: "9"
+    capabilities: {hasDetail: true, hasWindowSticker: false, hasDealerVdp: true, needsGeo: false}
   - slug: "ix3"
     displayName: "iX3"
     bodyStyle: "SUV"
@@ -57,3 +78,11 @@ models:
     commercial: false
     supportedYears: [2027]
     aliases: ["neue klasse"]
+    upstream:
+      code: "iX3"
+    availability:
+      enabled: false
+      notice:
+        title: Coming soon
+        body: "iX3 inventory is coming soon."
+    capabilities: {hasDetail: true, hasWindowSticker: false, hasDealerVdp: true, needsGeo: false}

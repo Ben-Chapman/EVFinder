@@ -515,6 +515,10 @@ class InventoryService:
                 f"{make.name} inventory service returned unreadable data.",
             ) from exc
 
+        # An unreadable HTTP-200 page is still a partial failure, not a complete result.
+        malformed_pages = sum(obs.kind == "MALFORMED_PAGE" for obs in parsed.drift)
+        failed_pages += malformed_pages
+
         breaker.record_success()
         fetched_at = self._clock.now()
         warnings: list[Warning] = []
@@ -613,7 +617,7 @@ class InventoryService:
             model=model.slug,
             zip3=zip3(zip_code),
             radius=bucket,
-            upstreamCalls=len(responses) + failed_pages,
+            upstreamCalls=len(responses) + failed_pages - malformed_pages,
             upstreamDurationMs=elapsed_ms,
             cacheStatus="MISS",
             returned=len(normalized.vehicles),

@@ -1,8 +1,12 @@
-import { expect, test, type Locator, type Page } from '@playwright/test';
+import { expect, test } from '@playwright/test';
 import {
 	assertNoFocusZoomAndMinFontSize,
 	assertZeroHorizontalOverflow,
-	installOfflineRoutes
+	chooseModelOnLanding,
+	installOfflineRoutes,
+	isWideLayout,
+	openFirstVehicle,
+	resultRows
 } from './helpers.ts';
 
 /**
@@ -20,27 +24,6 @@ const LONG_NAME_COMING_SOON = [
 	{ slug: 'sq6-sportback-etron', name: 'SQ6 Sportback e-tron' },
 	{ slug: 'q6-sportback-etron', name: 'Q6 Sportback e-tron' }
 ] as const;
-
-async function isWideLayout(page: Page): Promise<boolean> {
-	return page.evaluate(() => window.innerWidth >= 1024);
-}
-
-async function resultRows(page: Page): Promise<Locator> {
-	return (await isWideLayout(page))
-		? page.locator('tbody tr')
-		: page.getByRole('list', { name: 'Vehicles' }).locator('li');
-}
-
-async function openFirstVehicle(page: Page): Promise<void> {
-	if (await isWideLayout(page)) {
-		await page.locator('tbody tr').first().click();
-	} else {
-		await page
-			.getByRole('button', { name: /Open details/ })
-			.first()
-			.click();
-	}
-}
 
 test.describe('Audi e-tron core E2E journeys', () => {
 	test('landing picker -> Audi Q6 e-tron search -> Builds, Map, Compare -> Window Sticker -> dealer listing', async ({
@@ -68,27 +51,10 @@ test.describe('Audi e-tron core E2E journeys', () => {
 			if (/^https?:\/\/(?!127\.0\.0\.1|localhost)/i.test(url)) externalUrls.push(url);
 		});
 
-		// Landing picker: makes are A-Z, so Audi is listed ahead of the default Hyundai IONIQ 5 (SRCH-001).
+		// Landing picker: swap the preselected default model for Audi Q6 e-tron (SRCH-001).
 		await page.goto('/');
 		await expect(page).toHaveTitle('The EV Finder | Find Your New Electric Vehicle');
-		await page.locator('[data-model-picker]').click();
-		// The picker search works in the desktop two-pane and the phone sheet layouts alike.
-		const pickerSearch = page.getByPlaceholder(/Search \d+ EVs by make or model/);
-		await pickerSearch.fill('Q6 e-tron');
-		const q6Row = page.getByRole('button', { name: /^Audi Q6 e-tron/ }).first();
-		await expect(q6Row).toHaveAttribute('aria-pressed', 'false');
-		await q6Row.click();
-		await expect(q6Row).toHaveAttribute('aria-pressed', 'true');
-		await pickerSearch.fill('IONIQ 5');
-		const ioniqRow = page.getByRole('button', { name: /^Hyundai IONIQ 5(?! N)/ }).first();
-		await expect(ioniqRow).toHaveAttribute('aria-pressed', 'true');
-		await ioniqRow.click();
-		await expect(ioniqRow).toHaveAttribute('aria-pressed', 'false');
-		await expect(page.locator('[data-model-picker]')).not.toHaveAttribute(
-			'aria-label',
-			/Hyundai IONIQ 5/
-		);
-		await page.getByRole('button', { name: /^Done/ }).click();
+		await chooseModelOnLanding(page, 'Q6 e-tron', /^Audi Q6 e-tron/);
 
 		// Submit the search (default radius 25).
 		await page.getByLabel('ZIP code').fill('90210');

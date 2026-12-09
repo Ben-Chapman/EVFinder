@@ -13,6 +13,8 @@ test.describe('iPad landscape Edit search model picker dialog (WebKit touch)', (
 		browserName
 	}) => {
 		test.skip(browserName !== 'webkit', 'Runs specifically on WebKit with touch emulation');
+		// Four browser contexts and viewport checks share this test's timeout budget.
+		test.setTimeout(90_000);
 
 		for (const vp of IPAD_LANDSCAPE_VIEWPORTS) {
 			const context = await browser.newContext({ viewport: vp, hasTouch: true });
@@ -75,7 +77,7 @@ test.describe('iPad landscape Edit search model picker dialog (WebKit touch)', (
 				// The picker lists one make at a time; IONIQ 5 N lives in the Hyundai pane.
 				await pickerDialog
 					.getByRole('list', { name: 'Makes' })
-					.getByRole('button', { name: /^Hyundai/ })
+					.getByRole('button', { name: /^Hyundai\b/ })
 					.tap();
 				await pickerDialog.getByRole('button', { name: /IONIQ 5 N/i }).tap();
 				await pickerDialog.getByRole('button', { name: 'Done', exact: true }).tap();

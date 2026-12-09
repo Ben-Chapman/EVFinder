@@ -134,8 +134,10 @@ async def test_probe_egress_all_pass_recommends_httpx2_default() -> None:
         assert f"${var_name}" in audi_body["query"]
     assert "stockCarSearch(" in audi_body["query"]
 
-    # BMW inventory GraphQL with Referer.
-    assert "bmwusa.com" in by_make["bmw"].headers["Referer"]
+    # BMW uses the registered adapter and does not forge browser origin headers.
+    assert by_make["bmw"].url == "https://www.bmwusa.com/inventory/graphql"
+    assert "Referer" not in by_make["bmw"].headers
+    assert "Origin" not in by_make["bmw"].headers
 
 
 async def test_probe_egress_fallback_ua_recommendation_and_legacy_failure() -> None:

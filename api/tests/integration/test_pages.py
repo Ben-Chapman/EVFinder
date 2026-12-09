@@ -310,8 +310,10 @@ async def test_legacy_year_paths_and_normalization(tmp_path: Path) -> None:
             '<link rel="canonical" href="https://theevfinder.com/inventory/bmw/ix" />'
             in res_ok.text
         )
-        # BMW is disabled in M1-M3 catalog, so no inventory preload header is emitted.
-        assert res_ok.headers.get_list("link") == []
+        # BMW iX is enabled, so its valid legacy search can preload inventory.
+        assert res_ok.headers.get_list("link") == [
+            "</api/v1/inventory/bmw/ix?zip=90210&radius=10>; rel=preload; as=fetch; crossorigin"
+        ]
 
         # Out-of-window legacy year returns 301 preserving query string.
         res_old = await client.get(

@@ -84,6 +84,21 @@ ADAPTER_FIXTURE_SPECS: tuple[AdapterFixtureSpec, ...] = (
         detail_cassette=CASSETTES_ROOT / "audi" / "vin_detail.json",
     ),
     AdapterFixtureSpec(
+        adapter_id="bmw",
+        make_slug="bmw",
+        model_slug="i5",
+        search_zip="90210",
+        radius_mi=25,
+        search_cassettes=(
+            CASSETTES_ROOT / "bmw" / "i5_90210_p1.json",
+            CASSETTES_ROOT / "bmw" / "i5_90210_p2.json",
+            CASSETTES_ROOT / "bmw" / "i5_90210_p3.json",
+        ),
+        empty_cassette=CASSETTES_ROOT / "bmw" / "i5_99701_empty.json",
+        detail_vin="WBY63HG07VCY49603",
+        detail_cassette=CASSETTES_ROOT / "bmw" / "vin_detail.json",
+    ),
+    AdapterFixtureSpec(
         adapter_id="cadillac",
         make_slug="cadillac",
         model_slug="lyriq",

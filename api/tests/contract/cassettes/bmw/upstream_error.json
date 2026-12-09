@@ -1,0 +1,22 @@
+{
+  "errors": [
+    {
+      "message": "INTERNAL_ERROR for 00000000-0000-0000-0000-000000000000",
+      "locations": [
+        {
+          "line": 2,
+          "column": 3
+        }
+      ],
+      "path": [
+        "getInventory"
+      ],
+      "extensions": {
+        "classification": "INTERNAL_ERROR"
+      }
+    }
+  ],
+  "data": {
+    "getInventory": null
+  }
+}
