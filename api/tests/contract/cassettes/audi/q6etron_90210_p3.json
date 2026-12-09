@@ -1,0 +1,1873 @@
+{
+  "data": {
+    "stockCarSearch": {
+      "resultNumber": 107,
+      "results": {
+        "sort": {
+          "id": "BY_DISTANCE",
+          "direction": "ASC"
+        },
+        "paging": {
+          "limit": 48,
+          "offset": 96
+        },
+        "cars": [
+          {
+            "geoDistance": {
+              "unitText": "mile",
+              "value": {
+                "formatted": "24.02",
+                "number": 24.017038921914978
+              }
+            },
+            "stockCar": {
+              "id": "VVNBMjJBNjM1MTY5MDcxMTQ=",
+              "vin": "WA154BGF9VA001773",
+              "weblink": "https://www.audiwestlake.com/en/inventory/vehicle/?isdealer&market=us&vehicleId=WA154BGF9VA001773",
+              "titleText": "2027 Audi Q6 e-tron",
+              "subtitleText": "Premium Plus quattro®",
+              "cartypeText": "N",
+              "driveText": "All-wheel drive",
+              "gearText": null,
+              "commissionNumber": "516907114",
+              "model": {
+                "name": "Audi Q6 e-tron Premium Plus quattro®",
+                "salesModelyear": 2027,
+                "id": {
+                  "code": "GFBA48"
+                }
+              },
+              "modelInfo": {
+                "modelyear": 2026,
+                "genericModel": {
+                  "code": "AAFU",
+                  "text": "Q6 e-tron"
+                }
+              },
+              "carline": {
+                "id": "q6etron",
+                "name": "Q6 e-tron®"
+              },
+              "dealer": {
+                "id": "USA22A63",
+                "name": "Rusnak/Westlake Audi",
+                "region": null
+              },
+              "carPrices": [
+                {
+                  "label": null,
+                  "type": "dealerDiscount",
+                  "price": {
+                    "value": -6034,
+                    "valueAsText": "-6,034.00",
+                    "formattedValue": "$-6,034.00"
+                  }
+                },
+                {
+                  "label": null,
+                  "type": "dealerMarkup",
+                  "price": {
+                    "value": 37,
+                    "valueAsText": "37.00",
+                    "formattedValue": "$37.00"
+                  }
+                },
+                {
+                  "label": null,
+                  "type": "dealerPrice",
+                  "price": {
+                    "value": 69513,
+                    "valueAsText": "69,513.00",
+                    "formattedValue": "$69,513.00"
+                  }
+                },
+                {
+                  "label": null,
+                  "type": "dealerDocFees",
+                  "price": {
+                    "value": 85,
+                    "valueAsText": "85.00",
+                    "formattedValue": "$85.00"
+                  }
+                },
+                {
+                  "label": null,
+                  "type": "final",
+                  "price": {
+                    "value": 69513,
+                    "valueAsText": "69,513.00",
+                    "formattedValue": "$69,513.00"
+                  }
+                },
+                {
+                  "label": null,
+                  "type": "list",
+                  "price": {
+                    "value": 75425,
+                    "valueAsText": "75,425.00",
+                    "formattedValue": "$75,425.00"
+                  }
+                },
+                {
+                  "label": null,
+                  "type": "sale",
+                  "price": {
+                    "value": 69391,
+                    "valueAsText": "69,391.00",
+                    "formattedValue": "$69,391.00"
+                  }
+                }
+              ],
+              "salesInfo": {
+                "availableFromDateInfo": {
+                  "type": "text",
+                  "value": "Immediately"
+                },
+                "orderStatusText": "Dealer Stock",
+                "saleOrderTypeText": "SHIP - Deliverable Inventory Order"
+              },
+              "colorInfo": {
+                "exteriorColor": {
+                  "colorInfo": {
+                    "text": "Magnet Gray"
+                  },
+                  "baseColorInfo": {
+                    "code": "08",
+                    "text": "Gray"
+                  }
+                },
+                "interiorColor": {
+                  "colorInfo": {
+                    "text": "Black-Black-Steel Gray/Black-Black/Black/Rock Gray"
+                  },
+                  "baseColorInfo": {
+                    "code": "05",
+                    "text": "Black"
+                  }
+                }
+              },
+              "engineInfo": {
+                "fuel": {
+                  "code": "E",
+                  "text": "Electric"
+                }
+              },
+              "images": [
+                {
+                  "url": "https://mediaservice.audi.com/media/fast/v3_x2TW2hbdRzH__1k7VxykuxkNs3JjsmWc07cCrFJmqatErF7cFODFFKrMDCcpKdp2tw8OWkL1svLEBRBFHxRlElBkekUfZCpaK0XJgpafNAhOGQDLxveYBPE4YkvH36374_fw-976rIY7NmC40dO_TXy99B1c-cRYr0jhGdLDDo9u9IeEELM4q03zZo1ttyxaiNJM5-y1p2UudoZy6az-dQDbu7Y7VZq5p5cZj21ONFNmY1GUOx2pWKwv2DNxcC8i6GLLnY1_o9Ev2P0keq3c8Lj8n43_bivE4FAz250TNts3lS1252WfKi6ODU5natUJhfyE4vpbK46nk1XsuOL-Up1vDqZzY2nJ9LT-cnJkKveFh6zbYqhbnWims6IodpixcxNiV39gzlY5IYqw08RLhF-C8WHco3D54g-QfQ1ou-gPk98jPirxN8lvkPiexJX0AbQrkdbRvuN5EGSRcQdeD14_XhPINlILxI8QORBIqfZfxa1hVpBfRTVIX4L-jPoX2Ecw_gDkUX-gJDM8BnCGcK3Ea2hKqgqugd9FP0cxr0Yb-LdjXcT6UakPNKtBHKEOoQ-Y_gTlBWUL1D-RA-iJ9DL6Jvon2Pk8B3DdwX5V0IRQkcJv4z_NP6POOwWC8hl5AXkbeSvCZUIraG8j3o36gajAWI_ELtK7B9i14jvIb6XxFkSl9EUtGfRHLT30OfRr2LswxjFuBNjFuM80ib-k_jfxv8zwTZ7H0KbJtIl8hzKK0TvI3oG1SK2RWyb2EW0DxkcRgoR_JZRCD9OeIuRIpFlIicwjmN8ifAhNthzAe9deEt4l_Hu4Kvg28D3KZKENIX0On4J_5P4vyHgJxAn8AjBGYIlgo8RKhK-HeVpoj-yX0N9A3WH-M0k_kU7hHyUUBBlDuVhVAntJ8QviN-RhpAOELhE8BLyAPILyC8hXyD8nftbJ63Wat3996bVcgqlaq_RcZ1izZr2SnnO7DbNVt0sHzGrK52G6Vjd5Fp9wVkqZKaz6eSSVa8tOYVMLpdOmo3Okllw7J6VrJpNyzYLJae3UG-XZ8rZcjrtDrRc0zn1dqtbmG136_2o2Jcnu45l2fVWzWzVGlYhk042LcdcMB1z1bK77lQhu88zMz_7HwYWSRDcAwAA.png",
+                  "type": "render",
+                  "mimeType": "image/png",
+                  "id": {
+                    "group": "renderImagesPNG",
+                    "image": "sc5c01"
+                  }
+                },
+                {
+                  "url": "https://mediaservice.audi.com/media/fast/v3_x2TbWhbdRTGb39ZO5fcJLuZTXOza7Ll3hu3QmxyF9NUidgJrmqRQuYU9iH8m9ymafPmzU1XsL4gDEERRMEvii-joMh0iiIylW0WlYmCFj_oEBwywZcN32ATxOGNXx7OeXiec86H5xy_JA33HYnD-4__Nfb3yDUHzyNJq11J8p2Wht2-M98ZkiRpDn-jJer2xFLXro-lRSFjr7oZsdKdsLJWIXO_17tOp52ZviefW80s3NjLiGYzLG31rNKwN2DotgHkPRixPNhySvofB-TqYP67g55HfZ561Vs9M_BJoVDfaXaFI1o3VJ1Ot63sKUxaUwVrckoUC1axtmDvs_NZe8ouZkVhPlucnLQs26rmpmoRz70h-URHSCO9ar6a3SeN1BfmRb4obRkczO5Zrqsy-hTRMtG3UQOoV9l7jvgTxF8n_h7a8yQnSL5G8n2Sm6S-I3UZfQj9WvQl9N9I7yY9i3QHfh_-IP6jyA7yi4R3EXuA2Al2nkVro82jPYLmkrwZ4xmMLzFnMP9AslBOEVEYPUk0R_RW4nU0FU3D8GGMY5zDvBfzLfxb8a8jX49cQL6FUJ5Il8injH6Muoz6OeqfGGGMFEYFYx3jM8w8gRkCl1F-JRIjcoDoKwRPEPyIvR5ZQqmg1FA2UL4iUiZyBPVDtLvR1hgPkfiexBUS_5C4SnIbye2kzpK6hK6iP4vuon-AcQjjCuYOzHHMOzHnMM8jrxN8meA7BH8m3GH7g-hTxHrEnkN9lfh9xE-i2STOkNgg8SP6aYZHkSOEv2Ecoo8TPcPYLLElYkcxD2N-gRRAWmPbBfx34S_jX8K_SWCewBqBT5Bl5CLyGwRlgk8S_JpQkFCS0MOEpwmXCT9GZJbo7ahPE_-BnTram2ibJG8i9S_6HpQDRMKoB1EfQpPRf0L6Bel35BHkXYQuEr6IMoTyAsoxlAtEv_Wy9ZLdXml4eW_ZbbdUrvabXe9T7DnhLFcOil5LtBuisl9Ul7tN4dq99JFGzV0s5aasbHrRbtQX3VIun8-mRbO7KEqu07fTVdGyHVEqu_1ao1OZruQq2awnaHtP5zY67V5prtNrDKrZgT3dc23babTrol1v2qVsumW7oiZcsWI7PU9Usnb4pg_N_QeX4PnT2wMAAA.png",
+                  "type": "render",
+                  "mimeType": "image/png",
+                  "id": {
+                    "group": "renderImagesPNG",
+                    "image": "sc4c03"
+                  }
+                },
+                {
+                  "url": "https://mediaservice.audi.com/media/fast/v3_x2TXWhbdRjG__1l7VxykuxkNs3JjsmWc07cCrFJmmaNErG7cFOLFFI3YRfhn_S0TZsvk5OuYP24GaIiDBVvFEUpTGS6iSIyFZ1FZaKgxQsdgkMm6NzwCzZBHJ548_C-D-_zvu_F85y8IgZ7HcGR_Sf_Gvl76IbZCwix2hbCc1oMOr1OpTUghJjBW2vIBXtsqW0vjCRlPmWvOim50h7LprP51ANu73RazdTUfbnMamp-opuS9XpQbHWlYtBdMHC4D7oLQ-MubLkk_sc--Wx__zv9nsc97vSqe_pgXycCgV6n3pYd2bil2mm1m-qe8cnxamWikLcr-_JZKWWhMp8tyMLE-L58ZnxeZuVkJp-eqMqQq94QHtmSYqhbzVUzGTG0MF-RuUmxpf8wu6e5qcrwccIlwm-h-dCus_c80SeJvk70XfQXiI8Rf434e8Q3SXxP4irGAMaNGEsYv5HcTXIacRdeD14_3mMoHZSXCO4i8iCRU-w8h95Er6A_iu4Qvw3zGcyvsA5i_YHIon5ISGX4DOEM4TuILqBr6DqmB3MU8zzWYaw38W7Fu45yM0oe5XYCOUJtQp8x_AnaMtoXaH9iBjETmGXMdczPsXL4DuK7ivoroQihA4RP4D-F_2P2umQRtYw6h7qB-jWhEqGjaB-g34u-xmiA2A_ErhH7h9h14tuIbydxjsQVDA3jOQwH433MQ5jXsHZgjWLdjTWDdQFlHf_L-N_G_wvBFtsfwigQ6RJ5Hu1VovcTPYNuEztLbIPYTxgfMTiMEiL4LaMQfoLwWUamiSwROYZ1BOtLhA-xxraLeO_BW8K7hHcTXwXfGr5PURSUSZQ38Cv4n8L_DQE_gTiBRwhOESwRfIzQNOE70Z4m-iM7DfTT6JvEbyXxL8Ye1AOEgmizaA-jKxg_Iy4hfkcZQtlF4DLBy6gDqC-ivoJ6kfB3rreO282Vmuv3ht10iqVqr952k2LPyM5yeVZ2G7JZk-X9srrcrkvH7iaP1uacxWKmkE0nF-3awqJTzORy6aSstxdl0en07GRVNuyOLJac3lytVZ4qT5TTaXeg6YbOqbWa3eJMq1vrV9N9ebJhO3JOOnLF7nRdspjd4Zk6NPMfWIk5k8sDAAA.png",
+                  "type": "render",
+                  "mimeType": "image/png",
+                  "id": {
+                    "group": "renderImagesPNG",
+                    "image": "sc4c11"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "geoDistance": {
+              "unitText": "mile",
+              "value": {
+                "formatted": "24.02",
+                "number": 24.017038921914978
+              }
+            },
+            "stockCar": {
+              "id": "VVNBMjJBNjM1MjIxNTI2MTc=",
+              "vin": "WA114BGF6VA000661",
+              "weblink": "https://www.audiwestlake.com/en/inventory/vehicle/?isdealer&market=us&vehicleId=WA114BGF6VA000661",
+              "titleText": "2027 Audi Q6 e-tron",
+              "subtitleText": "Premium quattro®",
+              "cartypeText": "N",
+              "driveText": "All-wheel drive",
+              "gearText": null,
+              "commissionNumber": "522152617",
+              "model": {
+                "name": "Audi Q6 e-tron Premium quattro®",
+                "salesModelyear": 2027,
+                "id": {
+                  "code": "GFBA48"
+                }
+              },
+              "modelInfo": {
+                "modelyear": 2026,
+                "genericModel": {
+                  "code": "AAFU",
+                  "text": "Q6 e-tron"
+                }
+              },
+              "carline": {
+                "id": "q6etron",
+                "name": "Q6 e-tron®"
+              },
+              "dealer": {
+                "id": "USA22A63",
+                "name": "Rusnak/Westlake Audi",
+                "region": null
+              },
+              "carPrices": [
+                {
+                  "label": null,
+                  "type": "dealerDiscount",
+                  "price": {
+                    "value": -5604,
+                    "valueAsText": "-5,604.00",
+                    "formattedValue": "$-5,604.00"
+                  }
+                },
+                {
+                  "label": null,
+                  "type": "dealerMarkup",
+                  "price": {
+                    "value": 37,
+                    "valueAsText": "37.00",
+                    "formattedValue": "$37.00"
+                  }
+                },
+                {
+                  "label": null,
+                  "type": "dealerPrice",
+                  "price": {
+                    "value": 64573,
+                    "valueAsText": "64,573.00",
+                    "formattedValue": "$64,573.00"
+                  }
+                },
+                {
+                  "label": null,
+                  "type": "dealerDocFees",
+                  "price": {
+                    "value": 85,
+                    "valueAsText": "85.00",
+                    "formattedValue": "$85.00"
+                  }
+                },
+                {
+                  "label": null,
+                  "type": "final",
+                  "price": {
+                    "value": 64573,
+                    "valueAsText": "64,573.00",
+                    "formattedValue": "$64,573.00"
+                  }
+                },
+                {
+                  "label": null,
+                  "type": "list",
+                  "price": {
+                    "value": 70055,
+                    "valueAsText": "70,055.00",
+                    "formattedValue": "$70,055.00"
+                  }
+                },
+                {
+                  "label": null,
+                  "type": "sale",
+                  "price": {
+                    "value": 64451,
+                    "valueAsText": "64,451.00",
+                    "formattedValue": "$64,451.00"
+                  }
+                }
+              ],
+              "salesInfo": {
+                "availableFromDateInfo": {
+                  "type": "text",
+                  "value": "Immediately"
+                },
+                "orderStatusText": "Dealer Stock",
+                "saleOrderTypeText": "SHIP - Deliverable Inventory Order"
+              },
+              "colorInfo": {
+                "exteriorColor": {
+                  "colorInfo": {
+                    "text": "Manhattan Gray metallic"
+                  },
+                  "baseColorInfo": {
+                    "code": "08",
+                    "text": "Gray"
+                  }
+                },
+                "interiorColor": {
+                  "colorInfo": {
+                    "text": "Black-Black-Steel Gray/Black-Black/Black/Rock Gray"
+                  },
+                  "baseColorInfo": {
+                    "code": "05",
+                    "text": "Black"
+                  }
+                }
+              },
+              "engineInfo": {
+                "fuel": {
+                  "code": "E",
+                  "text": "Electric"
+                }
+              },
+              "images": [
+                {
+                  "url": "https://mediaservice.audi.com/media/fast/v3_x2TW2hbdRzHTz9puy05SXZSm-Vkx2Tm5MSuEHuSpV2iRNY9WJEihdQqDAz_JKdp2tw8Ob2IFfYyBoogCj6IeFtBkOkUfZB53eaFyhAZPmgRHLKBsomosAni8MSXD7_b98fv4fc9_Zs0tGpLHDt6-q99fw_vnr-MJG10JcnziTTkrNqVzoAkSXN4Gy1RtyaWu1Z9X0pMpa0NJy3WuhNZMzuVfszNHbvTTk8_lMtspBcne2nRbAalXa5UGuovWHcxsOBi-KqLweb_kdTvGH2k--2c5HH5qJt-3tdJgcCq3ewKW7TuqtqdblsZy1vZTD5n5gvmocVK9XC2kJ_MicnM4ULtUKWQE5kpczFfMwv5kKs-L3lER0jDvepk1cxIw_XFisjlpcH-wSROcnuV0WcJlwi_h-pDvcXBHaJPE32L6AdoLxGfIP4m8Q-JXyLxI4kb6APot6Evo_9O6g5Ss0hH8Hrw-vGeQLaRXyF4gMgTRM6wfxutjVZBO47mEL-H5PMkv8W4H-MPpCzKp4QURs8SzhA-QrSOpqKNkfSQHCe5g_Ewxrt4d-HdQr4TeQr5XgI5Qh1CXzH6BeoK6kXUP0kGSSZIlklukfwaI4fvKL4bKNcIRQjNEH4D_xn85znoFosoZRSBcgHlG0IlQuuoH6M9iLbJeIDYDrGbxP4hdov4HuJ7SWyTuIauor-A7qB_RHKB5E2MEQwV4wGMOYzLyFv4X8X_Pv5fCXbY-yR6gUiPyIuop4g-QvQsWo3YOWIXiF1F_wxZIfg9I6cIP0X4HOO7iSwTOYFxDGMbyYe0yZ4reGfwlvAu472Ir4JvE9-XyDJyHvlt_DJ-E_8z-L8j4CegEThOcJpgieBJQrOE70N9jujP7NfR3kG7RPxuEv-ij6HMEAqizqM-jiaj_4L0E_Iw8gEC1wleRxlEeRnldZQrhH9wH-s1q73WcJ-9ZbWdYqm62uy6NrHmhL1Snhe9lmg3RPmoqK50m8Kxeqn1Rs1ZKmYKWTO1ZDXqS04xk8uZKdHsLomiY69aqapoWbYolpzVWqNTni5ny6bpDrRdxzmNTrtXnOv0Gv1oti9P9RzLshvtumjXm1YxY6ZaliNqwhFrlt1zp4rZEc_0wtx_itLvQdkDAAA.png",
+                  "type": "render",
+                  "mimeType": "image/png",
+                  "id": {
+                    "group": "renderImagesPNG",
+                    "image": "sc5c01"
+                  }
+                },
+                {
+                  "url": "https://mediaservice.audi.com/media/fast/v3_x2Tb2gbdRjHr5-03ZZckl1qs1x2JjN3F7tCbZJlWatE1gl2SJFC6hT2IvxyuaZp88_LpatYYQhjoAii4AsRHa4gyHSKIjIdcxsqlSEyfKFFcMgEZRNRYRPE4cU3X57ny_f7PM-L73PmN2mo50gcPXTmr11_D29fuIYkrXUkyXdeGnJ7TqU9IEnSPP56U9TsyeWOXduVFoUJe82dEKudyVwmV5h40utdp92amHksn12bWNzfnRCNRlja5lmlIW_AwEN9yHswnPNg8IL0P_bJtf78j_o9z_o89Zq3-nDfJ4VCPafREY5o3mc57U5LGasWsgUhFvO5RduyqtZ0_sC-qXylUBAH7PyUqFqVglXZPzVdjXjuS5JPtIU03LXyVmafNFxbrIj8lDTYP5jUSe62GH2RaInoB6gB1Dvs3SL-PPF3iH-M9hrJSZJvk_yE5FVSP5C6hT6Afhf6MvrvpO8hPYd0EL8PfxD_CWQH-Q3Ce4g9TewsuzfRWmgVtONoLskHMF7G-AbzMOYfSDmUC0QURs8RzRI9SLyGpqKNYfgwxjG2MB_HfB__NvwbyPciF5AfJJQn0ibyJaOfo66gXkH9EyOMkcIoY2xgfIWZJ3CIwC2UG0RiRGaJvkXwLMFL7PXIIkoZRaBcRvmaSInIMdTzaI-irTMeIrFF4jaJf0jcIbmD5E5Sm6RuoKvor6C76J9iHMG4jTmCqWI-gjmPeQ15g-Apgh8S_JVwm53PoE8T6xJ7FfU08SeIn0OrkrhI4jKJn9E_Q1YIf8fIaaLPEb3I-HZiy8ROYB7F3EQKIK2z4zr-Wfwl_Mv4rxCoEFgn8AWyjDyF_C5BmWCG4AsEvyUUJKQROk54hnCJ8Ekic0QfRn2J-E_s1tHeQ7tK8n5S_6KPocwSCaMuoD6FJqP_gvQj8jDyHkI3Cd9EGUR5HeVNlOtEv_eCdcpurda9sDftllssWb1Gx3sTe144K-UF0W2KVl2UDwlrpdMQrt1NH6tX3aVidjqXSS_Z9dqSW8zm85m0aHSWRNF1enbaEk3bEcWS26vW2-WZcracyXiClvdxbr3d6hbn2916v5rr29Nd17adeqsmWrWGXcykm7YrqsIVq7bT9UTF3Ihv5sj8f0fPGWDYAwAA.png",
+                  "type": "render",
+                  "mimeType": "image/png",
+                  "id": {
+                    "group": "renderImagesPNG",
+                    "image": "sc4c03"
+                  }
+                },
+                {
+                  "url": "https://mediaservice.audi.com/media/fast/v3_x2TX2hbdRTHbz9puy25N9lNbZabXZOZe2_sCrFJmv6JEln3YIcUKaRuwh7CL8ltmzb_TG66ihX2MoaKMFR8EFFxBWFsTlFEpqLbUKkMkeGDFsEhE9RNRIVNEIc3vnw558v5nnMevt-zv0kD3bbE0YNn_9rz9-DOhWtI0npLkjznpAGn2y41-yRJmsdbrYsle2ylZS_tSYjJpL3uJMVaayyTykwmH3d7p91sJGcezabXk4sTnaSo1QLSDlcqDbgL-o70QHdhcNyF_l-l_7FHvtjb_36v52mPO73unj7U00l-f7dda4m2qN9XbjdbDXWkPJHK2VO5yUomla6UJ6Zz6VRFTE1lx9OVyVIpbS-Ol3OLUxk76KovSR7RFNJgp5wtp9PS4NJiSWSnpf7ew8RPcneZ4VOECoTeRfOh3WH_NpFniZwj8gH6K8TGiJ0h9iGxq8S_J34Low_jLowVjN9J3ENiDukAXg9eBe8J5DbyawT2EX6S8Hn2bqE30Evox9EdYg9gvoD5NdYhrD-QMqifEFQZvkAoTegAkSV0DX0E04M5irmNdQTrHbw78G4i34s8ifwg_izBJsEvGP4MbRXtCtqfmAHMOGYRcxPzS6wsvoP4bqHeIBgmOEvoTZTzKJfY75J51CKqQL2M-hXBAsFjaB-jP4K-waif6DbR20T_IXqH2C5iu4lvEb-BoWG8hOFgfIR5GPM21hCWhvUw1jzWNeRNlNdR3kP5hUCT3U9h5Ah3CL-MdprIY0QuoFeIXiR6mehPGJ8iqwS-Zeg0oWcIXWR0J-EVwiewjmJtIfmQNth1He8s3gLeFbxX8JXwbeD7HFlGnkZ-C0VGSaE8h_INfgW_jv84gRkCBQInCc4RegjteSI_stdAfxv9KrH7if-LMYI6SzCAtoD2BLqM8TPSD8iDyPvw3yRwE7Uf9VXUN1CvE_rONdYpu7FWdc1etxtOvlDu1lpuTOx50V4tLohOXTSqonhQlFdbNeHYncSxasVZzqdzmVRi2a4uLTv5dDabSohaa1nknXbXTpRF3W6LfMHpVqrN4kxxophKuQMNN3FOtdno5OebnWqvmuvJE3XbERXhiDW73XHJfGbIM3N4_j94npSAyAMAAA.png",
+                  "type": "render",
+                  "mimeType": "image/png",
+                  "id": {
+                    "group": "renderImagesPNG",
+                    "image": "sc4c11"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "geoDistance": {
+              "unitText": "mile",
+              "value": {
+                "formatted": "24.02",
+                "number": 24.017038921914978
+              }
+            },
+            "stockCar": {
+              "id": "VVNBMjJBNjM1MjIxNTI2MTE=",
+              "vin": "WA154BGF4VA000739",
+              "weblink": "https://www.audiwestlake.com/en/inventory/vehicle/?isdealer&market=us&vehicleId=WA154BGF4VA000739",
+              "titleText": "2027 Audi Q6 e-tron",
+              "subtitleText": "Premium Plus quattro®",
+              "cartypeText": "N",
+              "driveText": "All-wheel drive",
+              "gearText": null,
+              "commissionNumber": "522152611",
+              "model": {
+                "name": "Audi Q6 e-tron Premium Plus quattro®",
+                "salesModelyear": 2027,
+                "id": {
+                  "code": "GFBA48"
+                }
+              },
+              "modelInfo": {
+                "modelyear": 2026,
+                "genericModel": {
+                  "code": "AAFU",
+                  "text": "Q6 e-tron"
+                }
+              },
+              "carline": {
+                "id": "q6etron",
+                "name": "Q6 e-tron®"
+              },
+              "dealer": {
+                "id": "USA22A63",
+                "name": "Rusnak/Westlake Audi",
+                "region": null
+              },
+              "carPrices": [
+                {
+                  "label": null,
+                  "type": "dealerDiscount",
+                  "price": {
+                    "value": -6025,
+                    "valueAsText": "-6,025.00",
+                    "formattedValue": "$-6,025.00"
+                  }
+                },
+                {
+                  "label": null,
+                  "type": "dealerMarkup",
+                  "price": {
+                    "value": 37,
+                    "valueAsText": "37.00",
+                    "formattedValue": "$37.00"
+                  }
+                },
+                {
+                  "label": null,
+                  "type": "dealerPrice",
+                  "price": {
+                    "value": 69412,
+                    "valueAsText": "69,412.00",
+                    "formattedValue": "$69,412.00"
+                  }
+                },
+                {
+                  "label": null,
+                  "type": "dealerDocFees",
+                  "price": {
+                    "value": 85,
+                    "valueAsText": "85.00",
+                    "formattedValue": "$85.00"
+                  }
+                },
+                {
+                  "label": null,
+                  "type": "final",
+                  "price": {
+                    "value": 69412,
+                    "valueAsText": "69,412.00",
+                    "formattedValue": "$69,412.00"
+                  }
+                },
+                {
+                  "label": null,
+                  "type": "list",
+                  "price": {
+                    "value": 75315,
+                    "valueAsText": "75,315.00",
+                    "formattedValue": "$75,315.00"
+                  }
+                },
+                {
+                  "label": null,
+                  "type": "sale",
+                  "price": {
+                    "value": 69290,
+                    "valueAsText": "69,290.00",
+                    "formattedValue": "$69,290.00"
+                  }
+                }
+              ],
+              "salesInfo": {
+                "availableFromDateInfo": {
+                  "type": "text",
+                  "value": "Immediately"
+                },
+                "orderStatusText": "Dealer Stock",
+                "saleOrderTypeText": "SHIP - Deliverable Inventory Order"
+              },
+              "colorInfo": {
+                "exteriorColor": {
+                  "colorInfo": {
+                    "text": "Mythos Black metallic"
+                  },
+                  "baseColorInfo": {
+                    "code": "05",
+                    "text": "Black"
+                  }
+                },
+                "interiorColor": {
+                  "colorInfo": {
+                    "text": "Black-Black-Steel Gray/Black-Black/Black/Rock Gray"
+                  },
+                  "baseColorInfo": {
+                    "code": "05",
+                    "text": "Black"
+                  }
+                }
+              },
+              "engineInfo": {
+                "fuel": {
+                  "code": "E",
+                  "text": "Electric"
+                }
+              },
+              "images": [
+                {
+                  "url": "https://mediaservice.audi.com/media/fast/v3_x2TXWhbZRjH3_6ydi45SXYym-Zkx2Tm5GRbIfYkTWuqROwu3NQihdQqDAxv0tM0bb5MTtqKFb0ZgiKIgjeKMi0IMp2iFzIVrfWDyRQZXugQHLKBHxt-wSaIwxNvfjxf_4fn4vmfuCwGex3B0UMn_hr5e-i6ufMIsd4WwrMlBp1ep9waEELM4q01ZNUeW27b1ZGUnEzb605arrbHslZ2Mv2gmzudVjM9fW8us55enOimZb0eFDtdqRjsL1hzMTDvYuiiix31_yPR75h9pPvtnPC4fMBNP-nrRCDQ69TbsiMbN1U6rXZTPVCeylmV8Uz55rxljVfyuWw2W5nKluW4ZS9WcnmZn8gt5C1phVz1tvDIlhRD3cpExcqIoepiWebyYkf_YBKCGyoMP024SPhtNB_aNQ6eI_ok0deJvov-AvEx4q8Rf4_4WRLfk7iCMYBxPcYyxm-kbiQ1g7gTrwevH-8xlA7KSwT3EXmYyEn2nkZvopfRH0N3iN9K8lmSX2MewfwDkUX9kJDK8CnCGcK3E62ia-g6SQ_JUZLnMO_DfAvvTrybKPtRJlFuI5Aj1CL0OcOfoq2gnUH7k2SQZIJkieQmyS8wc_iO4LuC-iuhCKHDhF_FfxL_xxx0iwXUEqpE3Ub9ilCR0BraB-j3oG8wGiD2A7GrxP4hdo34LuK7SZwmcRlDw3gOw8F4n-Q8yauYezD3Y96FOYt5HmUT_3H87-D_mWCL3Y9gTBHpEnke7RWi9xM9hW4T2yK2TewixkcoIYLfMgrhJwhvMTJDZJnIMcyjmF8ifIgNdl3AezfeIt5lvGfwlfFt4PsMRUHJo7yBX8Fv4X8K_zcE_AR0Ao8SnCZYJPg4oRnCd6A9Q_RH9hrob6KfJX4LiX8xDqAeJhREm0N7CF3B-AnxC-J3lCGUfQQuEbyEOoD6IurLqBcIf-f-1nG7uVpz_71hN51CsdKrt12n2LOys1Kak92GbNZk6ZCsrLTr0rG7qbXagrNUyExlrdSSXasuOYVMLmelZL29JAtOp2enKrJhd2Sh6PQWaq3SdClbsix3oOmazqm1mt3CbKtb60czfXmq69h2p9asyma1bhcyVqphO3JBOnLV7nTdqUJ2j2d6fvY_RIx_pNwDAAA.png",
+                  "type": "render",
+                  "mimeType": "image/png",
+                  "id": {
+                    "group": "renderImagesPNG",
+                    "image": "sc5c01"
+                  }
+                },
+                {
+                  "url": "https://mediaservice.audi.com/media/fast/v3_x2TbWhbdRTG__1l7Vxyk-xmNs3NrsnMvcm2QmySJrFRInaCq1qkkDmFfQj_pDdp2ryZ3HQVK4owBEUQBb8ovhYEmU5RRKayzaIymSLDDzoEh0zwZcM32ARxeOOXh3Menuec8-E5Ry-J0UFPcGjf0b8m_h675sB5hFjrCuE6KUbtQa_SGRFCLOButGTdmlruWvWJhMwnrTU7KVe7U5lUJp-83-ntXqednL0nm15L1nL9pGw2_WKrYxWjzoCR24aQdWAs48CWE-J_HJJrw_nvDXsedTnqNWf13NAnfL5Br9mVPdm6odrrdNvqnsx0KpXP56zCYq5w43RmpjZdqGRStVwhNZOr1LIz2dx0IV9Ly4Dj3hQu2ZFirF_NVlPTYqxeq8jsjNgyPJiY4Loq408RLBF8B82DdpW95wg_QfgNwu-jP090iujrRD8gepbYd8QuY4xgXIuxjPEbietJzCPuwO3C7cV9BKWH8iL-XYQeJHSMnafR2-gV9EfQbaI3Yz6D-RXxOeJ_IDKoJwiojB8nmCZ4K-E6uoauY7owJzHPEb-X-Nu4t-LeQNmNkke5BV-WQIfAZ4x_graCdgbtT0w_ZgyzjLmB-TnxLJ45PJdRfyUQIrCf4Gt4j-H9mL0OWUQto0rUTdQvCZQIHEb7CP1u9HUmfUS-J3KFyD9ErhLdRnQ7sdPELmFoGM9i2BgfYh7EvEJ8B_HdxO8kvkD8PMoG3pfxvov3Z_wdtj-EUSDUJ_Qc2quE7yN8HN0icorIJpEfMU6iBPB_wyQEHyd4iol5QsuEjhA_RPwLhAexzrYLuO_CXcK9jPsMngqedTyfoigoMyhv4lXwpvA-ifdrfF58Or6H8c_iL-F_jMA8wdvRnib8AzsN9LfQzxK9idi_GHtQ9xPwox1AewBdwfgJ8Qvid5QxlF34LuK_iDqC-gLqK6gXCH7rZOslq73acPLestp2sVQdNLvOp1gLsrdSPiD7LdluyPI-WV3pNqVt9ROHG4v2UjFdyKQSS1ajvmQX09lsKiGb3SVZtHsDK1GVLasniyV7sNjolGfL6XIq5QjaztPZjU67X1zo9BvDan5oT_Rty-o12nXZrjetYirRsmy5KG25avX6jqiY2eGaPbjwH9CdxpvbAwAA.png",
+                  "type": "render",
+                  "mimeType": "image/png",
+                  "id": {
+                    "group": "renderImagesPNG",
+                    "image": "sc4c03"
+                  }
+                },
+                {
+                  "url": "https://mediaservice.audi.com/media/fast/v3_x2TX2hbdRTHf_1k7Vxyk-xmNs3NrsnMvTfbCrFJmsZUidg9uKpFCqmbsIfwS3Lbpk2TmNx0FSv6MkRFGCq-KIquIMh0E0VkKjqLymSKDB90CA6ZoHPDf7AJ4vDGly_nfDnfc87D93v8ihjsdQSH9h3_a-TvoRvmLiDEWlsIz0kx6PQ6ldaAEGIWb31FLthjS217YSQp8yl7zUnJ1fZYNp3Npx50e6fTaqam7s9l1lLzE92UbDSCYqsrFYPugoGDfdBdGBp3Ycsl8T_2yef6-9_t9zzhcafX3NPTfZ0IBHqdRlt25Mot1U6r3VT3ZNPjE5VsoWDnJ26dL6Qn8rlapVDLT6ZrUsrJarpSkdXxyvh4yFVvCo9sSTHUreaqmYwYWpivyFxBbOk_TEJwU5Xho4RLhN9G86FdZ-95ok8RfYPoe-gvEh8j_jrx94mfI_E9iasYAxg3Yixh_EbyZpIziLvxevD68R5B6aC8THAXkYeJnGDnGfQmegX9MXSH-O2Yz2J-jTWN9Qcii_oRIZXhU4QzhO8kuoCuoeuYHsxRzPNYB7HewrsV7wbKbpQ8yh0EcoRahD5n-FO0ZbSzaH9iBjETmGXMDcwvsHL4pvFdRf2VUITQfsKv4T-B_xP2umQRtYwqUTdRvyJUInQY7UP0-9DXGQ0Q-4HYNWL_ELtOfBvx7STOkLiCoWE8j-FgfIB5APMa1g6s3Vj3YM1iXUDZwP8K_nfw_0KwxfZHMCaJdIm8gHaM6ANET6HbxE4T2yT2E8bHKCGC3zIK4ScJn2ZkhsgSkSNYh7C-RPgQ62y7iPdevCW8S3jP4qvgW8f3GYqCUkB5E7-CP43_afzfEPAT0Ak8SnCKYIng44RmCN-F9gzRH9lpoJ9EP0f8NhL_YuxB3U8oiDaH9hC6gvEz4hLid5QhlF0ELhO8jDqA-hLqq6gXCX_neuuo3Vytu35fsZtOsVTtNdpuUuxZ2Vkuz8nuimzWZXmfrC63G9Kxu8nD9ZqzWMxMZtPJRbu-sOgUM7lcOikb7UVZdDo9O1mVK3ZHFktOr1ZvlafKE-V02h1ouqFz6q1mtzjb6tb71UxfnlyxHVmTjly1O12XLGZ3eKYOzP4H2OYbS8sDAAA.png",
+                  "type": "render",
+                  "mimeType": "image/png",
+                  "id": {
+                    "group": "renderImagesPNG",
+                    "image": "sc4c11"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "geoDistance": {
+              "unitText": "mile",
+              "value": {
+                "formatted": "24.02",
+                "number": 24.017038921914978
+              }
+            },
+            "stockCar": {
+              "id": "VVNBMjJBNjM1MjIxNTI2MDc=",
+              "vin": "WA154BGF8VA000601",
+              "weblink": "https://www.audiwestlake.com/en/inventory/vehicle/?isdealer&market=us&vehicleId=WA154BGF8VA000601",
+              "titleText": "2027 Audi Q6 e-tron",
+              "subtitleText": "Premium Plus quattro®",
+              "cartypeText": "N",
+              "driveText": "All-wheel drive",
+              "gearText": null,
+              "commissionNumber": "522152607",
+              "model": {
+                "name": "Audi Q6 e-tron Premium Plus quattro®",
+                "salesModelyear": 2027,
+                "id": {
+                  "code": "GFBA48"
+                }
+              },
+              "modelInfo": {
+                "modelyear": 2026,
+                "genericModel": {
+                  "code": "AAFU",
+                  "text": "Q6 e-tron"
+                }
+              },
+              "carline": {
+                "id": "q6etron",
+                "name": "Q6 e-tron®"
+              },
+              "dealer": {
+                "id": "USA22A63",
+                "name": "Rusnak/Westlake Audi",
+                "region": null
+              },
+              "carPrices": [
+                {
+                  "label": null,
+                  "type": "dealerDiscount",
+                  "price": {
+                    "value": -5892,
+                    "valueAsText": "-5,892.00",
+                    "formattedValue": "$-5,892.00"
+                  }
+                },
+                {
+                  "label": null,
+                  "type": "dealerMarkup",
+                  "price": {
+                    "value": 37,
+                    "valueAsText": "37.00",
+                    "formattedValue": "$37.00"
+                  }
+                },
+                {
+                  "label": null,
+                  "type": "dealerPrice",
+                  "price": {
+                    "value": 67885,
+                    "valueAsText": "67,885.00",
+                    "formattedValue": "$67,885.00"
+                  }
+                },
+                {
+                  "label": null,
+                  "type": "dealerDocFees",
+                  "price": {
+                    "value": 85,
+                    "valueAsText": "85.00",
+                    "formattedValue": "$85.00"
+                  }
+                },
+                {
+                  "label": null,
+                  "type": "final",
+                  "price": {
+                    "value": 67885,
+                    "valueAsText": "67,885.00",
+                    "formattedValue": "$67,885.00"
+                  }
+                },
+                {
+                  "label": null,
+                  "type": "list",
+                  "price": {
+                    "value": 73655,
+                    "valueAsText": "73,655.00",
+                    "formattedValue": "$73,655.00"
+                  }
+                },
+                {
+                  "label": null,
+                  "type": "sale",
+                  "price": {
+                    "value": 67763,
+                    "valueAsText": "67,763.00",
+                    "formattedValue": "$67,763.00"
+                  }
+                }
+              ],
+              "salesInfo": {
+                "availableFromDateInfo": {
+                  "type": "text",
+                  "value": "Immediately"
+                },
+                "orderStatusText": "Dealer Stock",
+                "saleOrderTypeText": "SHIP - Deliverable Inventory Order"
+              },
+              "colorInfo": {
+                "exteriorColor": {
+                  "colorInfo": {
+                    "text": "Magnet Gray"
+                  },
+                  "baseColorInfo": {
+                    "code": "08",
+                    "text": "Gray"
+                  }
+                },
+                "interiorColor": {
+                  "colorInfo": {
+                    "text": "Black-Black-Steel Gray/Black-Black/Black/Rock Gray"
+                  },
+                  "baseColorInfo": {
+                    "code": "05",
+                    "text": "Black"
+                  }
+                }
+              },
+              "engineInfo": {
+                "fuel": {
+                  "code": "E",
+                  "text": "Electric"
+                }
+              },
+              "images": [
+                {
+                  "url": "https://mediaservice.audi.com/media/fast/v3_x2TXWhbZRjH3_6ydi45SXYymybZMdlyzsm2Qmy-GlolYnfhphYppFZhYHiTnKZp82Vy0las6M0QFEEUvFGUaUGQ6RS9kKlorR9MpsjwQofgkA382PALNkEcnnjz4_n6PzwXz__kFTHc7wqOHT7519jfIzfMX0CI9Y4Qri0xbPe75faQEGIOd70pa9bEcseqjSVkPmmt20m52pnIpDL55INObnfbreTMvbn0enJxspeUjYZf7HSkYniwYM3B0IKDkUsOdjT-j8SgYw6QHLRzwuXwASf9ZKATPl-_2-jIrmzeXOm2Oy31YDpbtXL5qWwuV5WVdCVrpaetqcVyerKSL-cq1al8NpvJZFOTAUe9LVyyLcVIrzJZSaXFSG2xLHNTYsfgYPbPclOF0acJFgm-TdhD-DqHzhN5ksjrRN5Fe4HYBLHXiL1H7Bzx74lfRR9CvxF9Gf03EvtJzCLuxO3C7cV9HKWL8hL-fYQeJnSKvWfQWmhltMfQbGK3YjyL8TXmUcw_EBnUDwmojJ4mmCZ4O5EaWhhNw3BhjGOcx7wP8y3cO3FvohxAyaPchi9HoE3gc0Y_JbxC-CzhPzH8GHGMEsYmxheYOTxH8VxF_ZVAiMARgq_iPYX3Yw45xQJqCVWibqN-RaBIYI3wB2j3oG0w7iP6A9FrRP8hep3YLmK7iZ8hfgU9jP4cuo3-PsYCxjXMPZgHMO_CnMO8gLKJ9wTed_D-jL_N7kfQpwn1CD1P-BUi9xM5jWYR3SK6TfQS-kcoAfzfMg7BJwhuMTZLaJnQccxjmF8iPIgNdl3EfTfuIu5l3GfxlPFs4PkMRUGZQnkDr4I3hfcpvN_g8-LT8D2KfwZ_Ef_jBGYJ3kH4GSI_sldHexPtHLFbiP-LfhD1CAE_4XnCD6Ep6D8hfkH8jjKCsg_fZfyXUYdQX0R9GfUiwe-c3zphtVbrzr83rZZdKFb6jY7jFGtOdldK87LXlK26LB2WlZVOQ9pWL7FWr9pLhfR0JpVYsuq1JbuQzuVSCdnoLMmC3e1biYpsWl1ZKNr9ar1dmillSqmUM9ByTGfX261eYa7dqw-i2YE80bMtq1tv1WSr1rAK6VSiadmyKm25anV7zlQhs8c1szD3H89T1GHcAwAA.png",
+                  "type": "render",
+                  "mimeType": "image/png",
+                  "id": {
+                    "group": "renderImagesPNG",
+                    "image": "sc5c01"
+                  }
+                },
+                {
+                  "url": "https://mediaservice.audi.com/media/fast/v3_x2TbWhbdRTG__1l7Vxyk-xmNs3NrsmWe5NthdibLH1TInaCq1qkkDqFfQj_pLdp2rx5c9tVrCjCEBRBFPyi-FoQZDpFEZnKNovKZIoMP-gQHDLBlw3fYBPE4Y1fHs55eJ5zzofnHLss-lccweEDx_4a-nvgurkLCLHWEcJ3SvS7K06l3SeEmMVfb8qaPbLUsWtDGTmWtdfcrFztjOSt_Fj2fq93nXYrO3VPIbeWXRjtZmWjERZbPavo9wb03daDggcDeQ-2nBT_Y49c681_r9fzqM9Tr3mrp3s-EQqtOI2OdGTzxqrT7rTUvZP785XCQs62KnJ8dHwiZ0-MWRVLLuQK9uT8ZG5i3rZy43J0POK5N4VPtqUY6FYLVWu_GKgtVGRhQmzpHczuGW6oMvgU0RLRd9ACaNfYd574E8TfIP4--vMkR0i-TvIDkudIfUfqCkYfxvUYSxi_kdlNZgZxB34f_iD-oygOyouEdxF7kNhxdp5Bb6FX0B9Bd0nejPkM5lekp0n_gcijniSiMniCaI7orcRr6Bq6junDHMY8T_pe0m_j34p_A2UPyhjKLYQKRNpEPmPwE7RltLNof2KGMVOYZcwNzM9JFwhME7iC-iuRGJGDRF8jeJzgx-zzyCJqGVWibqJ-SaRE5AjaR-h3o68zHCLxPYmrJP4hcY3kNpLbSZ0hdRlDw3gWw8X4EPMQ5lXSO0jvIX0n6VnSF1A2CL5M8F2CPxNus_0hjEliXWLPob1K_D7iJ9BtEqdJbJL4EeMUSoTwNwxD9HGipxmaIbZE7Cjpw6S_QAQQ62y7iP8u_CX8S_jPEqgQWCfwKYqCMoHyJkGFoEXwSYJfEwoS0gk9THiKcInwY0RmiN6O9jTxH9hpoL-Ffo7kTaT-xdiLepBIGG0O7QF0BeMnxC-I31EGUHYRukT4Emof6guor6BeJPqtl62X7NZq3ct70265xVJ1pdHxPsWelc5yeU52m7JVl-UDsrrcaUjX7maO1OfdxWJuMm9lFu16bdEt5goFKyMbnUVZdJ0VO1OVTduRxZK7Ml9vl6fKubJleYKW93Ruvd3qFmfb3XqvmunZM13Xtp16qyZbtYZdtDJN25Xz0pWrttP1RMX8Dt_Uodn_AAuBTWfbAwAA.png",
+                  "type": "render",
+                  "mimeType": "image/png",
+                  "id": {
+                    "group": "renderImagesPNG",
+                    "image": "sc4c03"
+                  }
+                },
+                {
+                  "url": "https://mediaservice.audi.com/media/fast/v3_x2TX2hbdRTHf_1k7Vxyk-xmNs3NrsmWe2-2FWKTNE07JWL34KoWKaRuwh7CL8ltmy7_TG66ihV9GaIiDBVfFEVXEGS6iSIyFZ1FZTJFhg86BIdM0LnhP9gEcXjjy5dzvpzvOefh-z1xVQz2OoJD-078NfL30E3zFxFitS2E55QYdHqdcmtACDGHt9aQi_bYctteHEnKfMpedVJypT2WTWfzqQfd3um0mqnp-3OZ1dTCRDcl6_Wg2OxKxaC7YOBgH3QXhsZd2HRZ_I998rn-_nf7PU943OlV9_RMXycCgV6n3pYd2bi10mm1m-puu1qtynI-K7ML4xNT-Uoum8vnJ6uTlQW7MjmxUBmfyo9XJ7PlkKveEB7ZkmKoW8lVMhkxtLhQlrkpsan_MDtnuaXC8DHCRcJvo_nQbrDnAtGniL5B9D30F4mPEX-d-PvEz5P4nsQ1jAGMmzGWMX4juZPkLOJuvB68frxHUTooLxPcQeRhIifZfha9iV5GfwzdIX475rOYX2PNYP2ByKJ-REhl-DThDOE7iS6ia-g6pgdzFPMC1kGst_BuxruOsgslj3IHgRyhFqHPGf4U7TDaObQ_MYOYCcwS5jrmF1g5fDP4rqH-SihCaD_h1_CfxP8Je1yygFpClagbqF8RKhI6gvYh-n3oa4wGiP1A7Dqxf4jdIL6F-FYSZ0lcxdAwnsdwMD7APIB5HWsb1i6se7DmsC6irON_Bf87-H8h2GLrIxh7iXSJvIB2nOgDRE-j28TOENsg9hPGxyghgt8yCuEnCZ9hZJbIMpGjWIewvkT4EGtsuYT3XrxFvMt4z-Er41vD9xmKgjKF8iZ-BX8a_9P4vyHgJ6ATeJTgNMEiwccJzRK-C-0Zoj-y3UA_hX6e-G0k_sXYjbqfUBBtHu0hdAXjZ8RlxO8oQyg7CFwheAV1APUl1FdRLxH-zvXWMbu5UnP93rCbTqFY6dXbblLsOdk5XJqX3YZs1mRpn6wcbtelY3eTR2pVZ6mQ2ZtNJ5fs2uKSU8jkcumkrLeXZMHp9OxkRTbsjiwUnV611ipNlyZK6bQ70HRD59RazW5hrtWt9avZvjzZsB1ZlY5csTtdlyxkt3mmD8z9B05dCHfLAwAA.png",
+                  "type": "render",
+                  "mimeType": "image/png",
+                  "id": {
+                    "group": "renderImagesPNG",
+                    "image": "sc4c11"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "geoDistance": {
+              "unitText": "mile",
+              "value": {
+                "formatted": "24.02",
+                "number": 24.017038921914978
+              }
+            },
+            "stockCar": {
+              "id": "VVNBMjJBNjM1MjIxNTI2MTA=",
+              "vin": "WA154BGF4VA000725",
+              "weblink": "https://www.audiwestlake.com/en/inventory/vehicle/?isdealer&market=us&vehicleId=WA154BGF4VA000725",
+              "titleText": "2027 Audi Q6 e-tron",
+              "subtitleText": "Premium Plus quattro®",
+              "cartypeText": "N",
+              "driveText": "All-wheel drive",
+              "gearText": null,
+              "commissionNumber": "522152610",
+              "model": {
+                "name": "Audi Q6 e-tron Premium Plus quattro®",
+                "salesModelyear": 2027,
+                "id": {
+                  "code": "GFBA48"
+                }
+              },
+              "modelInfo": {
+                "modelyear": 2026,
+                "genericModel": {
+                  "code": "AAFU",
+                  "text": "Q6 e-tron"
+                }
+              },
+              "carline": {
+                "id": "q6etron",
+                "name": "Q6 e-tron®"
+              },
+              "dealer": {
+                "id": "USA22A63",
+                "name": "Rusnak/Westlake Audi",
+                "region": null
+              },
+              "carPrices": [
+                {
+                  "label": null,
+                  "type": "dealerDiscount",
+                  "price": {
+                    "value": -5902,
+                    "valueAsText": "-5,902.00",
+                    "formattedValue": "$-5,902.00"
+                  }
+                },
+                {
+                  "label": null,
+                  "type": "dealerMarkup",
+                  "price": {
+                    "value": 37,
+                    "valueAsText": "37.00",
+                    "formattedValue": "$37.00"
+                  }
+                },
+                {
+                  "label": null,
+                  "type": "dealerPrice",
+                  "price": {
+                    "value": 67990,
+                    "valueAsText": "67,990.00",
+                    "formattedValue": "$67,990.00"
+                  }
+                },
+                {
+                  "label": null,
+                  "type": "dealerDocFees",
+                  "price": {
+                    "value": 85,
+                    "valueAsText": "85.00",
+                    "formattedValue": "$85.00"
+                  }
+                },
+                {
+                  "label": null,
+                  "type": "final",
+                  "price": {
+                    "value": 67990,
+                    "valueAsText": "67,990.00",
+                    "formattedValue": "$67,990.00"
+                  }
+                },
+                {
+                  "label": null,
+                  "type": "list",
+                  "price": {
+                    "value": 73770,
+                    "valueAsText": "73,770.00",
+                    "formattedValue": "$73,770.00"
+                  }
+                },
+                {
+                  "label": null,
+                  "type": "sale",
+                  "price": {
+                    "value": 67868,
+                    "valueAsText": "67,868.00",
+                    "formattedValue": "$67,868.00"
+                  }
+                }
+              ],
+              "salesInfo": {
+                "availableFromDateInfo": {
+                  "type": "text",
+                  "value": "Immediately"
+                },
+                "orderStatusText": "Dealer Stock",
+                "saleOrderTypeText": "SHIP - Deliverable Inventory Order"
+              },
+              "colorInfo": {
+                "exteriorColor": {
+                  "colorInfo": {
+                    "text": "Magnet Gray"
+                  },
+                  "baseColorInfo": {
+                    "code": "08",
+                    "text": "Gray"
+                  }
+                },
+                "interiorColor": {
+                  "colorInfo": {
+                    "text": "Black-Black-Steel Gray/Black-Black/Black/Rock Gray"
+                  },
+                  "baseColorInfo": {
+                    "code": "05",
+                    "text": "Black"
+                  }
+                }
+              },
+              "engineInfo": {
+                "fuel": {
+                  "code": "E",
+                  "text": "Electric"
+                }
+              },
+              "images": [
+                {
+                  "url": "https://mediaservice.audi.com/media/fast/v3_x2TXWhbZRjH3_6ydi45SXYymybZMdlyzsm2Qmy-GlolYnfhphYppFZhYHiTnKZp82Vy0las6M0QFEEUvFGUaUGQ6RS9kKlorR9MpsjwQofgkA382PALNkEcnnjz4_n6PzwXz__kFTHc7wqOHT7519jfIzfMX0CI9Y4Qri0xbPe75faQEGIOd70pa9bEcseqjSVkPmmt20m52pnIpDL55INObnfbreTMvbn0enJxspeUjYZf7HSkYniwYM3B0IKDkUsOdjT-j8SgYw6QHLRzwuXwASf9ZKATPl-_2-jIrmzeXOm2Oy31YDpbtXL5qWwuV5WVdCVrpaetqcVyerKSL-cq1al8NpvJZFOTAUe9LVyyLcVIrzJZSaXFSG2xLHNTYsfgYPbPclOF0acJFgm-TdhD-DqHzhN5ksjrRN5Fe4HYBLHXiL1H7Bzx74lfRR9CvxF9Gf03EvtJzCLuxO3C7cV9HKWL8hL-fYQeJnSKvWfQWmhltMfQbGK3YjyL8TXmUcw_EBnUDwmojJ4mmCZ4O5EaWhhNw3BhjGOcx7wP8y3cO3FvohxAyaPchi9HoE3gc0Y_JbxC-CzhPzH8GHGMEsYmxheYOTxH8VxF_ZVAiMARgq_iPYX3Yw45xQJqCVWibqN-RaBIYI3wB2j3oG0w7iP6A9FrRP8hep3YLmK7iZ8hfgU9jP4cuo3-PsYCxjXMPZgHMO_CnMO8gLKJ9wTed_D-jL_N7kfQpwn1CD1P-BUi9xM5jWYR3SK6TfQS-kcoAfzfMg7BJwhuMTZLaJnQccxjmF8iPIgNdl3EfTfuIu5l3GfxlPFs4PkMRUGZQnkDr4I3hfcpvN_g8-LT8D2KfwZ_Ef_jBGYJ3kH4GSI_sldHexPtHLFbiP-LfhD1CAE_4XnCD6Ep6D8hfkH8jjKCsg_fZfyXUYdQX0R9GfUiwe-c3zphtVbrzr83rZZdKFb6jY7jFGtOdldK87LXlK26LB2WlZVOQ9pWL7FWr9pLhfR0JpVYsuq1JbuQzuVSCdnoLMmC3e1biYpsWl1ZKNr9ar1dmillSqmUM9ByTGfX261eYa7dqw-i2YE80bMtq1tv1WSr1rAK6VSiadmyKm25anV7zlQhs8c1szD3H89T1GHcAwAA.png",
+                  "type": "render",
+                  "mimeType": "image/png",
+                  "id": {
+                    "group": "renderImagesPNG",
+                    "image": "sc5c01"
+                  }
+                },
+                {
+                  "url": "https://mediaservice.audi.com/media/fast/v3_x2TbWhbdRTG__1l7Vxyk-xmNs3NrsmWe5NthdibLH1TInaCq1qkkDqFfQj_pLdp2rx5c9tVrCjCEBRBFPyi-FoQZDpFEZnKNovKZIoMP-gQHDLBlw3fYBPE4Y1fHs55eJ5zzofnHLss-lccweEDx_4a-nvgurkLCLHWEcJ3SvS7K06l3SeEmMVfb8qaPbLUsWtDGTmWtdfcrFztjOSt_Fj2fq93nXYrO3VPIbeWXRjtZmWjERZbPavo9wb03daDggcDeQ-2nBT_Y49c681_r9fzqM9Tr3mrp3s-EQqtOI2OdGTzxqrT7rTUvZP785XCQs62KnJ8dHwiZ0-MWRVLLuQK9uT8ZG5i3rZy43J0POK5N4VPtqUY6FYLVWu_GKgtVGRhQmzpHczuGW6oMvgU0RLRd9ACaNfYd574E8TfIP4--vMkR0i-TvIDkudIfUfqCkYfxvUYSxi_kdlNZgZxB34f_iD-oygOyouEdxF7kNhxdp5Bb6FX0B9Bd0nejPkM5lekp0n_gcijniSiMniCaI7orcRr6Bq6junDHMY8T_pe0m_j34p_A2UPyhjKLYQKRNpEPmPwE7RltLNof2KGMVOYZcwNzM9JFwhME7iC-iuRGJGDRF8jeJzgx-zzyCJqGVWibqJ-SaRE5AjaR-h3o68zHCLxPYmrJP4hcY3kNpLbSZ0hdRlDw3gWw8X4EPMQ5lXSO0jvIX0n6VnSF1A2CL5M8F2CPxNus_0hjEliXWLPob1K_D7iJ9BtEqdJbJL4EeMUSoTwNwxD9HGipxmaIbZE7Cjpw6S_QAQQ62y7iP8u_CX8S_jPEqgQWCfwKYqCMoHyJkGFoEXwSYJfEwoS0gk9THiKcInwY0RmiN6O9jTxH9hpoL-Ffo7kTaT-xdiLepBIGG0O7QF0BeMnxC-I31EGUHYRukT4Emof6guor6BeJPqtl62X7NZq3ct70265xVJ1pdHxPsWelc5yeU52m7JVl-UDsrrcaUjX7maO1OfdxWJuMm9lFu16bdEt5goFKyMbnUVZdJ0VO1OVTduRxZK7Ml9vl6fKubJleYKW93Ruvd3qFmfb3XqvmunZM13Xtp16qyZbtYZdtDJN25Xz0pWrttP1RMX8Dt_Uodn_AAuBTWfbAwAA.png",
+                  "type": "render",
+                  "mimeType": "image/png",
+                  "id": {
+                    "group": "renderImagesPNG",
+                    "image": "sc4c03"
+                  }
+                },
+                {
+                  "url": "https://mediaservice.audi.com/media/fast/v3_x2TX2hbdRTHf_1k7Vxyk-xmNs3NrsmWe2-2FWKTNE07JWL34KoWKaRuwh7CL8ltmy7_TG66ihV9GaIiDBVfFEVXEGS6iSIyFZ1FZTJFhg86BIdM0LnhP9gEcXjjy5dzvpzvOefh-z1xVQz2OoJD-078NfL30E3zFxFitS2E55QYdHqdcmtACDGHt9aQi_bYctteHEnKfMpedVJypT2WTWfzqQfd3um0mqnp-3OZ1dTCRDcl6_Wg2OxKxaC7YOBgH3QXhsZd2HRZ_I998rn-_nf7PU943OlV9_RMXycCgV6n3pYd2bi10mm1m-puu1qtynI-K7ML4xNT-Uoum8vnJ6uTlQW7MjmxUBmfyo9XJ7PlkKveEB7ZkmKoW8lVMhkxtLhQlrkpsan_MDtnuaXC8DHCRcJvo_nQbrDnAtGniL5B9D30F4mPEX-d-PvEz5P4nsQ1jAGMmzGWMX4juZPkLOJuvB68frxHUTooLxPcQeRhIifZfha9iV5GfwzdIX475rOYX2PNYP2ByKJ-REhl-DThDOE7iS6ia-g6pgdzFPMC1kGst_BuxruOsgslj3IHgRyhFqHPGf4U7TDaObQ_MYOYCcwS5jrmF1g5fDP4rqH-SihCaD_h1_CfxP8Je1yygFpClagbqF8RKhI6gvYh-n3oa4wGiP1A7Dqxf4jdIL6F-FYSZ0lcxdAwnsdwMD7APIB5HWsb1i6se7DmsC6irON_Bf87-H8h2GLrIxh7iXSJvIB2nOgDRE-j28TOENsg9hPGxyghgt8yCuEnCZ9hZJbIMpGjWIewvkT4EGtsuYT3XrxFvMt4z-Er41vD9xmKgjKF8iZ-BX8a_9P4vyHgJ6ATeJTgNMEiwccJzRK-C-0Zoj-y3UA_hX6e-G0k_sXYjbqfUBBtHu0hdAXjZ8RlxO8oQyg7CFwheAV1APUl1FdRLxH-zvXWMbu5UnP93rCbTqFY6dXbblLsOdk5XJqX3YZs1mRpn6wcbtelY3eTR2pVZ6mQ2ZtNJ5fs2uKSU8jkcumkrLeXZMHp9OxkRTbsjiwUnV611ipNlyZK6bQ70HRD59RazW5hrtWt9avZvjzZsB1ZlY5csTtdlyxkt3mmD8z9B05dCHfLAwAA.png",
+                  "type": "render",
+                  "mimeType": "image/png",
+                  "id": {
+                    "group": "renderImagesPNG",
+                    "image": "sc4c11"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "geoDistance": {
+              "unitText": "mile",
+              "value": {
+                "formatted": "24.02",
+                "number": 24.017038921914978
+              }
+            },
+            "stockCar": {
+              "id": "VVNBMjJBNjM1MjIxNTI2MDg=",
+              "vin": "WA154BGF9VA000705",
+              "weblink": "https://www.audiwestlake.com/en/inventory/vehicle/?isdealer&market=us&vehicleId=WA154BGF9VA000705",
+              "titleText": "2027 Audi Q6 e-tron",
+              "subtitleText": "Premium Plus quattro®",
+              "cartypeText": "N",
+              "driveText": "All-wheel drive",
+              "gearText": null,
+              "commissionNumber": "522152608",
+              "model": {
+                "name": "Audi Q6 e-tron Premium Plus quattro®",
+                "salesModelyear": 2027,
+                "id": {
+                  "code": "GFBA48"
+                }
+              },
+              "modelInfo": {
+                "modelyear": 2026,
+                "genericModel": {
+                  "code": "AAFU",
+                  "text": "Q6 e-tron"
+                }
+              },
+              "carline": {
+                "id": "q6etron",
+                "name": "Q6 e-tron®"
+              },
+              "dealer": {
+                "id": "USA22A63",
+                "name": "Rusnak/Westlake Audi",
+                "region": null
+              },
+              "carPrices": [
+                {
+                  "label": null,
+                  "type": "dealerDiscount",
+                  "price": {
+                    "value": -6016,
+                    "valueAsText": "-6,016.00",
+                    "formattedValue": "$-6,016.00"
+                  }
+                },
+                {
+                  "label": null,
+                  "type": "dealerMarkup",
+                  "price": {
+                    "value": 37,
+                    "valueAsText": "37.00",
+                    "formattedValue": "$37.00"
+                  }
+                },
+                {
+                  "label": null,
+                  "type": "dealerPrice",
+                  "price": {
+                    "value": 69306,
+                    "valueAsText": "69,306.00",
+                    "formattedValue": "$69,306.00"
+                  }
+                },
+                {
+                  "label": null,
+                  "type": "dealerDocFees",
+                  "price": {
+                    "value": 85,
+                    "valueAsText": "85.00",
+                    "formattedValue": "$85.00"
+                  }
+                },
+                {
+                  "label": null,
+                  "type": "final",
+                  "price": {
+                    "value": 69306,
+                    "valueAsText": "69,306.00",
+                    "formattedValue": "$69,306.00"
+                  }
+                },
+                {
+                  "label": null,
+                  "type": "list",
+                  "price": {
+                    "value": 75200,
+                    "valueAsText": "75,200.00",
+                    "formattedValue": "$75,200.00"
+                  }
+                },
+                {
+                  "label": null,
+                  "type": "sale",
+                  "price": {
+                    "value": 69184,
+                    "valueAsText": "69,184.00",
+                    "formattedValue": "$69,184.00"
+                  }
+                }
+              ],
+              "salesInfo": {
+                "availableFromDateInfo": {
+                  "type": "text",
+                  "value": "Immediately"
+                },
+                "orderStatusText": "Dealer Stock",
+                "saleOrderTypeText": "SHIP - Deliverable Inventory Order"
+              },
+              "colorInfo": {
+                "exteriorColor": {
+                  "colorInfo": {
+                    "text": "Mythos Black metallic"
+                  },
+                  "baseColorInfo": {
+                    "code": "05",
+                    "text": "Black"
+                  }
+                },
+                "interiorColor": {
+                  "colorInfo": {
+                    "text": "Black-Black-Steel Gray/Black-Black/Black/Rock Gray"
+                  },
+                  "baseColorInfo": {
+                    "code": "05",
+                    "text": "Black"
+                  }
+                }
+              },
+              "engineInfo": {
+                "fuel": {
+                  "code": "E",
+                  "text": "Electric"
+                }
+              },
+              "images": [
+                {
+                  "url": "https://mediaservice.audi.com/media/fast/v3_x2TXWhbZRjH3_6ydi45SXYym-Zkx2Tm5GRbIfYkTWuqROwu3NQihdQqDAxv0tM0bb5MTtqKFb0ZgiKIgjeKMi0IMp2iFzIVrfWDyRQZXugQHLKBHxt-wSaIwxNvfjxf_4fn4vmfuCwGex3B0UMn_hr5e-i6ufMIsd4WwrMlBp1ep9waEELM4q01ZNUeW27b1ZGUnEzb605arrbHslZ2Mv2gmzudVjM9fW8us55enOimZb0eFDtdqRjsL1hzMTDvYuiiix31_yPR75h9pPvtnPC4fMBNP-nrRCDQ69TbsiMbN1U6rXZTPVCeylmV8Uz55rxljVfyuWw2W5nKluW4ZS9WcnmZn8gt5C1phVz1tvDIlhRD3cpExcqIoepiWebyYkf_YBKCGyoMP024SPhtNB_aNQ6eI_ok0deJvov-AvEx4q8Rf4_4WRLfk7iCMYBxPcYyxm-kbiQ1g7gTrwevH-8xlA7KSwT3EXmYyEn2nkZvopfRH0N3iN9K8lmSX2MewfwDkUX9kJDK8CnCGcK3E62ia-g6SQ_JUZLnMO_DfAvvTrybKPtRJlFuI5Aj1CL0OcOfoq2gnUH7k2SQZIJkieQmyS8wc_iO4LuC-iuhCKHDhF_FfxL_xxx0iwXUEqpE3Ub9ilCR0BraB-j3oG8wGiD2A7GrxP4hdo34LuK7SZwmcRlDw3gOw8F4n-Q8yauYezD3Y96FOYt5HmUT_3H87-D_mWCL3Y9gTBHpEnke7RWi9xM9hW4T2yK2TewixkcoIYLfMgrhJwhvMTJDZJnIMcyjmF8ifIgNdl3AezfeIt5lvGfwlfFt4PsMRUHJo7yBX8Fv4X8K_zcE_AR0Ao8SnCZYJPg4oRnCd6A9Q_RH9hrob6KfJX4LiX8xDqAeJhREm0N7CF3B-AnxC-J3lCGUfQQuEbyEOoD6IurLqBcIf-f-1nG7uVpz_71hN51CsdKrt12n2LOys1Kak92GbNZk6ZCsrLTr0rG7qbXagrNUyExlrdSSXasuOYVMLmelZL29JAtOp2enKrJhd2Sh6PQWaq3SdClbsix3oOmazqm1mt3CbKtb60czfXmq69h2p9asyma1bhcyVqphO3JBOnLV7nTdqUJ2j2d6fvY_RIx_pNwDAAA.png",
+                  "type": "render",
+                  "mimeType": "image/png",
+                  "id": {
+                    "group": "renderImagesPNG",
+                    "image": "sc5c01"
+                  }
+                },
+                {
+                  "url": "https://mediaservice.audi.com/media/fast/v3_x2TbWhbdRTG__1l7Vxyk-xmNs3NrsnMvcm2QmySJrFRInaCq1qkkDmFfQj_pDdp2ryZ3HQVK4owBEUQBb8ovhYEmU5RRKayzaIymSLDDzoEh0zwZcM32ARxeOOXh3Menuec8-E5Ry-J0UFPcGjf0b8m_h675sB5hFjrCuE6KUbtQa_SGRFCLOButGTdmlruWvWJhMwnrTU7KVe7U5lUJp-83-ntXqednL0nm15L1nL9pGw2_WKrYxWjzoCR24aQdWAs48CWE-J_HJJrw_nvDXsedTnqNWf13NAnfL5Br9mVPdm6odrrdNvqnsx0KpXP56zCYq5w43RmpjZdqGRStVwhNZOr1LIz2dx0IV9Ly4Dj3hQu2ZFirF_NVlPTYqxeq8jsjNgyPJiY4Loq408RLBF8B82DdpW95wg_QfgNwu-jP090iujrRD8gepbYd8QuY4xgXIuxjPEbietJzCPuwO3C7cV9BKWH8iL-XYQeJHSMnafR2-gV9EfQbaI3Yz6D-RXxOeJ_IDKoJwiojB8nmCZ4K-E6uoauY7owJzHPEb-X-Nu4t-LeQNmNkke5BV-WQIfAZ4x_graCdgbtT0w_ZgyzjLmB-TnxLJ45PJdRfyUQIrCf4Gt4j-H9mL0OWUQto0rUTdQvCZQIHEb7CP1u9HUmfUS-J3KFyD9ErhLdRnQ7sdPELmFoGM9i2BgfYh7EvEJ8B_HdxO8kvkD8PMoG3pfxvov3Z_wdtj-EUSDUJ_Qc2quE7yN8HN0icorIJpEfMU6iBPB_wyQEHyd4iol5QsuEjhA_RPwLhAexzrYLuO_CXcK9jPsMngqedTyfoigoMyhv4lXwpvA-ifdrfF58Or6H8c_iL-F_jMA8wdvRnib8AzsN9LfQzxK9idi_GHtQ9xPwox1AewBdwfgJ8Qvid5QxlF34LuK_iDqC-gLqK6gXCH7rZOslq73acPLestp2sVQdNLvOp1gLsrdSPiD7LdluyPI-WV3pNqVt9ROHG4v2UjFdyKQSS1ajvmQX09lsKiGb3SVZtHsDK1GVLasniyV7sNjolGfL6XIq5QjaztPZjU67X1zo9BvDan5oT_Rty-o12nXZrjetYirRsmy5KG25avX6jqiY2eGaPbjwH9CdxpvbAwAA.png",
+                  "type": "render",
+                  "mimeType": "image/png",
+                  "id": {
+                    "group": "renderImagesPNG",
+                    "image": "sc4c03"
+                  }
+                },
+                {
+                  "url": "https://mediaservice.audi.com/media/fast/v3_x2TX2hbdRTHf_1k7Vxyk-xmNs3NrsnMvTfbCrFJmsZUidg9uKpFCqmbsIfwS3Lbpk2TmNx0FSv6MkRFGCq-KIquIMh0E0VkKjqLymSKDB90CA6ZoHPDf7AJ4vDGly_nfDnfc87D93v8ihjsdQSH9h3_a-TvoRvmLiDEWlsIz0kx6PQ6ldaAEGIWb31FLthjS217YSQp8yl7zUnJ1fZYNp3Npx50e6fTaqam7s9l1lLzE92UbDSCYqsrFYPugoGDfdBdGBp3Ycsl8T_2yef6-9_t9zzhcafX3NPTfZ0IBHqdRlt25Mot1U6r3VT3ZNPjE5VsoWDnJ26dL6Qn8rlapVDLT6ZrUsrJarpSkdXxyvh4yFVvCo9sSTHUreaqmYwYWpivyFxBbOk_TEJwU5Xho4RLhN9G86FdZ-95ok8RfYPoe-gvEh8j_jrx94mfI_E9iasYAxg3Yixh_EbyZpIziLvxevD68R5B6aC8THAXkYeJnGDnGfQmegX9MXSH-O2Yz2J-jTWN9Qcii_oRIZXhU4QzhO8kuoCuoeuYHsxRzPNYB7HewrsV7wbKbpQ8yh0EcoRahD5n-FO0ZbSzaH9iBjETmGXMDcwvsHL4pvFdRf2VUITQfsKv4T-B_xP2umQRtYwqUTdRvyJUInQY7UP0-9DXGQ0Q-4HYNWL_ELtOfBvx7STOkLiCoWE8j-FgfIB5APMa1g6s3Vj3YM1iXUDZwP8K_nfw_0KwxfZHMCaJdIm8gHaM6ANET6HbxE4T2yT2E8bHKCGC3zIK4ScJn2ZkhsgSkSNYh7C-RPgQ62y7iPdevCW8S3jP4qvgW8f3GYqCUkB5E7-CP43_afzfEPAT0Ak8SnCKYIng44RmCN-F9gzRH9lpoJ9EP0f8NhL_YuxB3U8oiDaH9hC6gvEz4hLid5QhlF0ELhO8jDqA-hLqq6gXCX_neuuo3Vytu35fsZtOsVTtNdpuUuxZ2Vkuz8nuimzWZXmfrC63G9Kxu8nD9ZqzWMxMZtPJRbu-sOgUM7lcOikb7UVZdDo9O1mVK3ZHFktOr1ZvlafKE-V02h1ouqFz6q1mtzjb6tb71UxfnlyxHVmTjly1O12XLGZ3eKYOzP4H2OYbS8sDAAA.png",
+                  "type": "render",
+                  "mimeType": "image/png",
+                  "id": {
+                    "group": "renderImagesPNG",
+                    "image": "sc4c11"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "geoDistance": {
+              "unitText": "mile",
+              "value": {
+                "formatted": "24.02",
+                "number": 24.017038921914978
+              }
+            },
+            "stockCar": {
+              "id": "VVNBMjJBNjM1MjIxNTI2MTY=",
+              "vin": "WA114BGF7VA000958",
+              "weblink": "https://www.audiwestlake.com/en/inventory/vehicle/?isdealer&market=us&vehicleId=WA114BGF7VA000958",
+              "titleText": "2027 Audi Q6 e-tron",
+              "subtitleText": "Premium quattro®",
+              "cartypeText": "N",
+              "driveText": "All-wheel drive",
+              "gearText": null,
+              "commissionNumber": "522152616",
+              "model": {
+                "name": "Audi Q6 e-tron Premium quattro®",
+                "salesModelyear": 2027,
+                "id": {
+                  "code": "GFBA48"
+                }
+              },
+              "modelInfo": {
+                "modelyear": 2026,
+                "genericModel": {
+                  "code": "AAFU",
+                  "text": "Q6 e-tron"
+                }
+              },
+              "carline": {
+                "id": "q6etron",
+                "name": "Q6 e-tron®"
+              },
+              "dealer": {
+                "id": "USA22A63",
+                "name": "Rusnak/Westlake Audi",
+                "region": null
+              },
+              "carPrices": [
+                {
+                  "label": null,
+                  "type": "dealerDiscount",
+                  "price": {
+                    "value": -5614,
+                    "valueAsText": "-5,614.00",
+                    "formattedValue": "$-5,614.00"
+                  }
+                },
+                {
+                  "label": null,
+                  "type": "dealerMarkup",
+                  "price": {
+                    "value": 37,
+                    "valueAsText": "37.00",
+                    "formattedValue": "$37.00"
+                  }
+                },
+                {
+                  "label": null,
+                  "type": "dealerPrice",
+                  "price": {
+                    "value": 64678,
+                    "valueAsText": "64,678.00",
+                    "formattedValue": "$64,678.00"
+                  }
+                },
+                {
+                  "label": null,
+                  "type": "dealerDocFees",
+                  "price": {
+                    "value": 85,
+                    "valueAsText": "85.00",
+                    "formattedValue": "$85.00"
+                  }
+                },
+                {
+                  "label": null,
+                  "type": "final",
+                  "price": {
+                    "value": 64678,
+                    "valueAsText": "64,678.00",
+                    "formattedValue": "$64,678.00"
+                  }
+                },
+                {
+                  "label": null,
+                  "type": "list",
+                  "price": {
+                    "value": 70170,
+                    "valueAsText": "70,170.00",
+                    "formattedValue": "$70,170.00"
+                  }
+                },
+                {
+                  "label": null,
+                  "type": "sale",
+                  "price": {
+                    "value": 64556,
+                    "valueAsText": "64,556.00",
+                    "formattedValue": "$64,556.00"
+                  }
+                }
+              ],
+              "salesInfo": {
+                "availableFromDateInfo": {
+                  "type": "text",
+                  "value": "Immediately"
+                },
+                "orderStatusText": "Dealer Stock",
+                "saleOrderTypeText": "SHIP - Deliverable Inventory Order"
+              },
+              "colorInfo": {
+                "exteriorColor": {
+                  "colorInfo": {
+                    "text": "Manhattan Gray metallic"
+                  },
+                  "baseColorInfo": {
+                    "code": "08",
+                    "text": "Gray"
+                  }
+                },
+                "interiorColor": {
+                  "colorInfo": {
+                    "text": "Black-Black-Steel Gray/Black-Black/Black/Rock Gray"
+                  },
+                  "baseColorInfo": {
+                    "code": "05",
+                    "text": "Black"
+                  }
+                }
+              },
+              "engineInfo": {
+                "fuel": {
+                  "code": "E",
+                  "text": "Electric"
+                }
+              },
+              "images": [
+                {
+                  "url": "https://mediaservice.audi.com/media/fast/v3_x2TW2hbdRzHTz9puy05SXZSm-Vkx2Tm5MSuEHuSpV2iRNY9WJEihdQqDAz_JKdp2tw8Ob2IFfYyBoogCj6IeFtBkOkUfZB53eaFyhAZPmgRHLKBsomosAni8MSXD7_b98fv4fc9_Zs0tGpLHDt6-q99fw_vnr-MJG10JcnziTTkrNqVzoAkSXN4Gy1RtyaWu1Z9X0pMpa0NJy3WuhNZMzuVfszNHbvTTk8_lMtspBcne2nRbAalXa5UGuovWHcxsOBi-KqLweb_kdTvGH2k--2c5HH5qJt-3tdJgcCq3ewKW7TuqtqdblsZy1vZTD5n5gvmocVK9XC2kJ_MicnM4ULtUKWQE5kpczFfMwv5kKs-L3lER0jDvepk1cxIw_XFisjlpcH-wSROcnuV0WcJlwi_h-pDvcXBHaJPE32L6AdoLxGfIP4m8Q-JXyLxI4kb6APot6Evo_9O6g5Ss0hH8Hrw-vGeQLaRXyF4gMgTRM6wfxutjVZBO47mEL-H5PMkv8W4H-MPpCzKp4QURs8SzhA-QrSOpqKNkfSQHCe5g_Ewxrt4d-HdQr4TeQr5XgI5Qh1CXzH6BeoK6kXUP0kGSSZIlklukfwaI4fvKL4bKNcIRQjNEH4D_xn85znoFosoZRSBcgHlG0IlQuuoH6M9iLbJeIDYDrGbxP4hdov4HuJ7SWyTuIauor-A7qB_RHKB5E2MEQwV4wGMOYzLyFv4X8X_Pv5fCXbY-yR6gUiPyIuop4g-QvQsWo3YOWIXiF1F_wxZIfg9I6cIP0X4HOO7iSwTOYFxDGMbyYe0yZ4reGfwlvAu472Ir4JvE9-XyDJyHvlt_DJ-E_8z-L8j4CegEThOcJpgieBJQrOE70N9jujP7NfR3kG7RPxuEv-ij6HMEAqizqM-jiaj_4L0E_Iw8gEC1wleRxlEeRnldZQrhH9wH-s1q73WcJ-9ZbWdYqm62uy6NrHmhL1Snhe9lmg3RPmoqK50m8Kxeqn1Rs1ZKmYKWTO1ZDXqS04xk8uZKdHsLomiY69aqapoWbYolpzVWqNTni5ny6bpDrRdxzmNTrtXnOv0Gv1oti9P9RzLshvtumjXm1YxY6ZaliNqwhFrlt1zp4rZEc_0wtx_itLvQdkDAAA.png",
+                  "type": "render",
+                  "mimeType": "image/png",
+                  "id": {
+                    "group": "renderImagesPNG",
+                    "image": "sc5c01"
+                  }
+                },
+                {
+                  "url": "https://mediaservice.audi.com/media/fast/v3_x2Tb2gbdRjHr5-03ZZckl1qs1x2JjN3F7tCbZJlWatE1gl2SJFC6hT2IvxyuaZp88_LpatYYQhjoAii4AsRHa4gyHSKIjIdcxsqlSEyfKFFcMgEZRNRYRPE4cU3X57ny_f7PM-L73PmN2mo50gcPXTmr11_D29fuIYkrXUkyXdeGnJ7TqU9IEnSPP56U9TsyeWOXduVFoUJe82dEKudyVwmV5h40utdp92amHksn12bWNzfnRCNRlja5lmlIW_AwEN9yHswnPNg8IL0P_bJtf78j_o9z_o89Zq3-nDfJ4VCPafREY5o3mc57U5LGasWsgUhFvO5RduyqtZ0_sC-qXylUBAH7PyUqFqVglXZPzVdjXjuS5JPtIU03LXyVmafNFxbrIj8lDTYP5jUSe62GH2RaInoB6gB1Dvs3SL-PPF3iH-M9hrJSZJvk_yE5FVSP5C6hT6Afhf6MvrvpO8hPYd0EL8PfxD_CWQH-Q3Ce4g9TewsuzfRWmgVtONoLskHMF7G-AbzMOYfSDmUC0QURs8RzRI9SLyGpqKNYfgwxjG2MB_HfB__NvwbyPciF5AfJJQn0ibyJaOfo66gXkH9EyOMkcIoY2xgfIWZJ3CIwC2UG0RiRGaJvkXwLMFL7PXIIkoZRaBcRvmaSInIMdTzaI-irTMeIrFF4jaJf0jcIbmD5E5Sm6RuoKvor6C76J9iHMG4jTmCqWI-gjmPeQ15g-Apgh8S_JVwm53PoE8T6xJ7FfU08SeIn0OrkrhI4jKJn9E_Q1YIf8fIaaLPEb3I-HZiy8ROYB7F3EQKIK2z4zr-Wfwl_Mv4rxCoEFgn8AWyjDyF_C5BmWCG4AsEvyUUJKQROk54hnCJ8Ekic0QfRn2J-E_s1tHeQ7tK8n5S_6KPocwSCaMuoD6FJqP_gvQj8jDyHkI3Cd9EGUR5HeVNlOtEv_eCdcpurda9sDftllssWb1Gx3sTe144K-UF0W2KVl2UDwlrpdMQrt1NH6tX3aVidjqXSS_Z9dqSW8zm85m0aHSWRNF1enbaEk3bEcWS26vW2-WZcracyXiClvdxbr3d6hbn2916v5rr29Nd17adeqsmWrWGXcykm7YrqsIVq7bT9UTF3Ihv5sj8f0fPGWDYAwAA.png",
+                  "type": "render",
+                  "mimeType": "image/png",
+                  "id": {
+                    "group": "renderImagesPNG",
+                    "image": "sc4c03"
+                  }
+                },
+                {
+                  "url": "https://mediaservice.audi.com/media/fast/v3_x2TX2hbdRTHbz9puy25N9lNbZabXZOZe2_sCrFJmv6JEln3YIcUKaRuwh7CL8ltmzb_TG66ihX2MoaKMFR8EFFxBWFsTlFEpqLbUKkMkeGDFsEhE9RNRIVNEIc3vnw558v5nnMevt-zv0kD3bbE0YNn_9rz9-DOhWtI0npLkjznpAGn2y41-yRJmsdbrYsle2ylZS_tSYjJpL3uJMVaayyTykwmH3d7p91sJGcezabXk4sTnaSo1QLSDlcqDbgL-o70QHdhcNyF_l-l_7FHvtjb_36v52mPO73unj7U00l-f7dda4m2qN9XbjdbDXWkPJHK2VO5yUomla6UJ6Zz6VRFTE1lx9OVyVIpbS-Ol3OLUxk76KovSR7RFNJgp5wtp9PS4NJiSWSnpf7ew8RPcneZ4VOECoTeRfOh3WH_NpFniZwj8gH6K8TGiJ0h9iGxq8S_J34Low_jLowVjN9J3ENiDukAXg9eBe8J5DbyawT2EX6S8Hn2bqE30Evox9EdYg9gvoD5NdYhrD-QMqifEFQZvkAoTegAkSV0DX0E04M5irmNdQTrHbw78G4i34s8ifwg_izBJsEvGP4MbRXtCtqfmAHMOGYRcxPzS6wsvoP4bqHeIBgmOEvoTZTzKJfY75J51CKqQL2M-hXBAsFjaB-jP4K-waif6DbR20T_IXqH2C5iu4lvEb-BoWG8hOFgfIR5GPM21hCWhvUw1jzWNeRNlNdR3kP5hUCT3U9h5Ah3CL-MdprIY0QuoFeIXiR6mehPGJ8iqwS-Zeg0oWcIXWR0J-EVwiewjmJtIfmQNth1He8s3gLeFbxX8JXwbeD7HFlGnkZ-C0VGSaE8h_INfgW_jv84gRkCBQInCc4RegjteSI_stdAfxv9KrH7if-LMYI6SzCAtoD2BLqM8TPSD8iDyPvw3yRwE7Uf9VXUN1CvE_rONdYpu7FWdc1etxtOvlDu1lpuTOx50V4tLohOXTSqonhQlFdbNeHYncSxasVZzqdzmVRi2a4uLTv5dDabSohaa1nknXbXTpRF3W6LfMHpVqrN4kxxophKuQMNN3FOtdno5OebnWqvmuvJE3XbERXhiDW73XHJfGbIM3N4_j94npSAyAMAAA.png",
+                  "type": "render",
+                  "mimeType": "image/png",
+                  "id": {
+                    "group": "renderImagesPNG",
+                    "image": "sc4c11"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "geoDistance": {
+              "unitText": "mile",
+              "value": {
+                "formatted": "24.02",
+                "number": 24.017038921914978
+              }
+            },
+            "stockCar": {
+              "id": "VVNBMjJBNjM1MjQyNTA0NjI=",
+              "vin": "WA124BGF2VA002332",
+              "weblink": "https://www.audiwestlake.com/en/inventory/vehicle/?isdealer&market=us&vehicleId=WA124BGF2VA002332",
+              "titleText": "2027 Audi Q6 e-tron",
+              "subtitleText": "Premium Plus quattro®",
+              "cartypeText": "N",
+              "driveText": "All-wheel drive",
+              "gearText": null,
+              "commissionNumber": "524250462",
+              "model": {
+                "name": "Audi Q6 e-tron Premium Plus quattro®",
+                "salesModelyear": 2027,
+                "id": {
+                  "code": "GFBA48"
+                }
+              },
+              "modelInfo": {
+                "modelyear": 2026,
+                "genericModel": {
+                  "code": "AAFU",
+                  "text": "Q6 e-tron"
+                }
+              },
+              "carline": {
+                "id": "q6etron",
+                "name": "Q6 e-tron®"
+              },
+              "dealer": {
+                "id": "USA22A63",
+                "name": "Rusnak/Westlake Audi",
+                "region": null
+              },
+              "carPrices": [
+                {
+                  "label": null,
+                  "type": "dealerDiscount",
+                  "price": {
+                    "value": -6105,
+                    "valueAsText": "-6,105.00",
+                    "formattedValue": "$-6,105.00"
+                  }
+                },
+                {
+                  "label": null,
+                  "type": "dealerMarkup",
+                  "price": {
+                    "value": 37,
+                    "valueAsText": "37.00",
+                    "formattedValue": "$37.00"
+                  }
+                },
+                {
+                  "label": null,
+                  "type": "dealerPrice",
+                  "price": {
+                    "value": 70332,
+                    "valueAsText": "70,332.00",
+                    "formattedValue": "$70,332.00"
+                  }
+                },
+                {
+                  "label": null,
+                  "type": "dealerDocFees",
+                  "price": {
+                    "value": 85,
+                    "valueAsText": "85.00",
+                    "formattedValue": "$85.00"
+                  }
+                },
+                {
+                  "label": null,
+                  "type": "final",
+                  "price": {
+                    "value": 70332,
+                    "valueAsText": "70,332.00",
+                    "formattedValue": "$70,332.00"
+                  }
+                },
+                {
+                  "label": null,
+                  "type": "list",
+                  "price": {
+                    "value": 76315,
+                    "valueAsText": "76,315.00",
+                    "formattedValue": "$76,315.00"
+                  }
+                },
+                {
+                  "label": null,
+                  "type": "sale",
+                  "price": {
+                    "value": 70210,
+                    "valueAsText": "70,210.00",
+                    "formattedValue": "$70,210.00"
+                  }
+                }
+              ],
+              "salesInfo": {
+                "availableFromDateInfo": {
+                  "type": "text",
+                  "value": "Immediately"
+                },
+                "orderStatusText": "Dealer Stock",
+                "saleOrderTypeText": "SHIP - Deliverable Inventory Order"
+              },
+              "colorInfo": {
+                "exteriorColor": {
+                  "colorInfo": {
+                    "text": "Plasma Blue metallic"
+                  },
+                  "baseColorInfo": {
+                    "code": "01",
+                    "text": "Blue"
+                  }
+                },
+                "interiorColor": {
+                  "colorInfo": {
+                    "text": "Santos Brown-Santos Brown-Steel Gray/ Black-Black/Black/Black"
+                  },
+                  "baseColorInfo": {
+                    "code": "10",
+                    "text": "Brown"
+                  }
+                }
+              },
+              "engineInfo": {
+                "fuel": {
+                  "code": "E",
+                  "text": "Electric"
+                }
+              },
+              "images": [
+                {
+                  "url": "https://mediaservice.audi.com/media/fast/v3_x2Te2hbdRTHbz9pO5fcJL2pTXOza1Jz780eEJvEpA8lsk6wQ4oUUqswMPya3KZp8_Lmpq1YH_8MQRFEwX8UXxQEmZuif4gPtNYHkyky_EOH4JANfGyICpsiDm-Ew4fz5Zzv4fxxzonL0kDXljh25MSfo38NXrdwHknabEuSZ0cacLr2UqtPkqR5vLWGqFrjq22rOpoUEylr00mJ9fZ4Np2dSN3vasduNVMzd-cym6nlfCcl6vWgtMe1SgO9ARsu-hZdDF500V__P5N6FbOHVK-ckzwu73PlJz2fFAh07Xpb2KJxU9lutZvKAZG1JisZKyeyk_lKPr-cydw8tTy1lM-mM1OVyUl3ldx0fmLaCrnuXckjWkIa7JTz5XRGGqwuL4nclNTfW5ix27nhYUaeIlwk_BaqD_UaB88RfYLo60TfQXue-Djx14i_R_wsie9JXEHvQ78efRX9N5I3kpxDOozXg1fGexzZRn6R4BiRB4mcYt9ptCbaEtqjaA7xWzGewfga8yjm70hZlA8JKYycJJwhfJhoFU1F0zA8GIcwzmHeg_km3j14t5H3I08g30YgR6hN6HNGPkVdQz2D-gdGECOBUcLYxvgCM4fvKL6_UX4lFCE0S_hV_Kfwf8zBKygFlBKKQNlF-YpQkdAG6gdod6FtcShA7AdiV4n9Q-wa8b3Eh0icJnEZXUV_Ft1Bfx9jEeMq5jDmfsw7MecxzyNv438J_9v4fybYYugh9GkiHSLPoW4TvZfou2gWsR1iu8Quon_EwBCyQvBbhh3CjxPeYXSOyCqR45jHML9E8iFtsfcC3lm8RbyreM_gW8K3he8zZBl5Cvkkfhn_k_i_IeAnoBF4hOAMwSLBxwjNEb4D9WmiP7JPR3sD7SzxW0j8i34AZZZQEHUB9QE0Gf0nJDd-QR5EHiNwieAllH6UF1BeQblA-Dv3tl62mus1994bVtMpFMvdetv9FGte2GulBdFpiGZNlI6I8lq7Lhyrk9yoVZyVQmY6m06uWLXqilPI5HLppKi3V0TBsbtWsiwali0KRadbqbVKM6VsKZ12G5ru0zm1VrNTmG91ar1srmdPdhzLsmvNqmhW61Yhk042LEdUhCPWLbvjdhWyw56Zxfn_AA-b6EzcAwAA.png",
+                  "type": "render",
+                  "mimeType": "image/png",
+                  "id": {
+                    "group": "renderImagesPNG",
+                    "image": "sc5c01"
+                  }
+                },
+                {
+                  "url": "https://mediaservice.audi.com/media/fast/v3_x2TbWhbdRTGb39pO5fcJL2pS3Oza1Jz781eIDYv12xVIusGtkiRQuoU9iH8k96madMk3tx0FesLwhAUQRT8ouiQgiBzUxQRX9hmUZlMkeEHHYJDJviyISpsiji8EQ4P5xye5znnwzknrkpDPUfiyMETf479NXzT_CUkab0jSb4z0pDbc6rtAUmS5vA3VkXdnlju2PWxtChm7HU3I9Y6E_lsvph50Ktdp93KTN1n5dYzi7d3M6LZDEvbPKk05BkMHOqD5cFw3oPB09L_2G-u9_3f7dc84fPY697omb5OCoV6TrMjHLF6W81pd1rK7ly1uGBVC_mamMxbi7maKBT3FXJFqyD2VQuTk9Vs3rKs6mIx4qm3JJ9oC2m4W7Nq2YI0XF-sCmu_NNhfmPFD3PIoO54lWib6NmoA9QZ7LhJ_mvgbxN9De4nkBMnXSX5A8gKp70hdQx9Avxl9Gf030reSnkU6gN-HX8Z_DNlBfoXwOLGHiZ1i5zm0FloV7XE0l-SdGM9jfIU5g_k7Uh7lNBGFHSeJ5ogeIF5HU9E0DB_GXoyLmPdjvoV_G_5N5F3IReS7CFlEOkQ-Y8cnqCuo51H_wAhjpDAqGJsYn2NaBGYI_I3yK5EYkWmirxE8RfBj9lxDKaFUUATKFsqXRMpEjqJ-hHYv2gZ7QyS-J3GdxD8kbpDcTnKE1DlSV9FV9BfQXfQPMQ5jXMccxdyFeQ_mHOYl5E2Cxwm-Q_Bnwm1GHkGfJNYl9iLqJvEHiL-PZpM4S2KLxI_oZxgaQVYIf8OoS_QpomcZmyW2TOwY5hHML5ACSBtsv4x_Gn8Z_zL-8wSqBDYIfIosI-9HPklQJvgMwa8JBQlphB4jPEW4TPhJIrNE70Z9jvgP7NTR3kS7QPIOUv-i70aZJhJGnUd9CE1G_wnJi1-Qh5HHCV0hfAVlEOVllFdRLhP91rut43ZrreHd-6rdckvlWq_Z8T7FnhPOSmVedFdFqyEqB0VtpdMUrt1NH20suEul3GQ-m16yG_Ult5SzrGxaNDtLouQ6PTtdE6u2I0plt7fQaFemKrlKNusRWt7TuY12q1uaa3cb_Wy2L093Xdt2Gq26aNWbdimbXrVdsSBcsWY7XY9Uyo_6pg7P_QczQsC_2wMAAA.png",
+                  "type": "render",
+                  "mimeType": "image/png",
+                  "id": {
+                    "group": "renderImagesPNG",
+                    "image": "sc4c03"
+                  }
+                },
+                {
+                  "url": "https://mediaservice.audi.com/media/fast/v3_x2TbWhbdRTG__2l7Vxyk_SmNs3NrknNvTd7gdgmTfqiRNYJrkiRQuom7EP4J71t0-bN5KarWF--DFERhopfFBUpCDK3iSLiCzqLymSKDD_oEBwyQeeGqLAp4vBGODyc83Cec86H55y4Kvo6LcGRAyf-HP6r_6aFiwix0RTCc1r0OZ1WqdEjhJjHW6nJZXt0tWkvDyflRMrecFJyvTmaGctMpB5wa6fVqKdm7sumN1JLuXZKVqtBscOVij53QM_hLugu9I-70HtZ_I9d8rnu_He6NU943O4Nd_VsVycCgU6r2pQtWbut3Go06-qedLlkT2TSmcnskkxPTozLUi6XzaUzGXtycbo8nk1npzLjOXsp5Kq3hUc2pOhvl7PldFr0Ly-VZHZK9HYPZuQubnmEoeOEC4TfQvOh3WDvBaJPEX2D6LvoLxIfJf468feJnyfxPYlrGD0YN2OsYvxG8laSc4j9eD14FbzHUFooLxMcIfIQkVPsOoteRy-hP4buEL8D81nMr7FmsX5HZFA_IqQydJJwmvB-osvoGrqO6cHch3kB6zDWm3h34N1C2Y0ygXIngSyhJqHPGfoUbQ3tHNofmEHMBGYRcwvzC6wsvll8f6P-SihC6CDh1_Cfwv8Je6-h5lGLqBJ1G_UrQgVCR9E-RL8XfZN9AWI_ELtO7B9iN4jvJD5A4iyJqxgaxvMYDsYHmIcwr2MNYu3GugdrHusiyhb-V_C_jf8Xgg0GHsaYJtIm8gLaFtH7ib6HbhM7Q2yb2E8YH9M3gKIS_JZBh_CThM8wPEdklcgxrCNYXyJ8iE12XsJ7EG8B7yrec_hK-DbxfYaioEyhnMSv4H8a_zcE_AR0Ao8SnCFYIPg4oTnCd6M9Q_RHdhnop9HPE7-dxL8Ye1APEgqiLaA9iK5g_Ixw4zJKP8oIgSsEr6D2or6E-irqJcLfud46btfXK67fa3bdyRfKnWrT_RR7XrbWiguyXZP1iiwekOW1ZlU6djt5tLLorOTT05mx5IpdWV5x8ulsdiwpq80VmXdaHTtZljW7JfMFp7NYaRRnirni2JjbUHefzqk06u38fKNd6WZzXXmyZjtyUTpy3W61XTKfGfTMHJr_D3yjGWTLAwAA.png",
+                  "type": "render",
+                  "mimeType": "image/png",
+                  "id": {
+                    "group": "renderImagesPNG",
+                    "image": "sc4c11"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "geoDistance": {
+              "unitText": "mile",
+              "value": {
+                "formatted": "24.02",
+                "number": 24.017038921914978
+              }
+            },
+            "stockCar": {
+              "id": "VVNBMjJBNjM1MDY3NTk4NjE=",
+              "vin": "WA154BGF0VA001385",
+              "weblink": "https://www.audiwestlake.com/en/inventory/vehicle/?isdealer&market=us&vehicleId=WA154BGF0VA001385",
+              "titleText": "2027 Audi Q6 e-tron",
+              "subtitleText": "Premium Plus quattro®",
+              "cartypeText": "N",
+              "driveText": "All-wheel drive",
+              "gearText": null,
+              "commissionNumber": "506759861",
+              "model": {
+                "name": "Audi Q6 e-tron Premium Plus quattro®",
+                "salesModelyear": 2027,
+                "id": {
+                  "code": "GFBA48"
+                }
+              },
+              "modelInfo": {
+                "modelyear": 2026,
+                "genericModel": {
+                  "code": "AAFU",
+                  "text": "Q6 e-tron"
+                }
+              },
+              "carline": {
+                "id": "q6etron",
+                "name": "Q6 e-tron®"
+              },
+              "dealer": {
+                "id": "USA22A63",
+                "name": "Rusnak/Westlake Audi",
+                "region": null
+              },
+              "carPrices": [
+                {
+                  "label": null,
+                  "type": "dealerDiscount",
+                  "price": {
+                    "value": -6226,
+                    "valueAsText": "-6,226.00",
+                    "formattedValue": "$-6,226.00"
+                  }
+                },
+                {
+                  "label": null,
+                  "type": "dealerMarkup",
+                  "price": {
+                    "value": 37,
+                    "valueAsText": "37.00",
+                    "formattedValue": "$37.00"
+                  }
+                },
+                {
+                  "label": null,
+                  "type": "dealerPrice",
+                  "price": {
+                    "value": 71716,
+                    "valueAsText": "71,716.00",
+                    "formattedValue": "$71,716.00"
+                  }
+                },
+                {
+                  "label": null,
+                  "type": "dealerDocFees",
+                  "price": {
+                    "value": 85,
+                    "valueAsText": "85.00",
+                    "formattedValue": "$85.00"
+                  }
+                },
+                {
+                  "label": null,
+                  "type": "final",
+                  "price": {
+                    "value": 71716,
+                    "valueAsText": "71,716.00",
+                    "formattedValue": "$71,716.00"
+                  }
+                },
+                {
+                  "label": null,
+                  "type": "list",
+                  "price": {
+                    "value": 77820,
+                    "valueAsText": "77,820.00",
+                    "formattedValue": "$77,820.00"
+                  }
+                },
+                {
+                  "label": null,
+                  "type": "sale",
+                  "price": {
+                    "value": 71594,
+                    "valueAsText": "71,594.00",
+                    "formattedValue": "$71,594.00"
+                  }
+                }
+              ],
+              "salesInfo": {
+                "availableFromDateInfo": {
+                  "type": "text",
+                  "value": "Immediately"
+                },
+                "orderStatusText": "Dealer Stock",
+                "saleOrderTypeText": "SHIP - Deliverable Inventory Order"
+              },
+              "colorInfo": {
+                "exteriorColor": {
+                  "colorInfo": {
+                    "text": "Mythos Black metallic"
+                  },
+                  "baseColorInfo": {
+                    "code": "05",
+                    "text": "Black"
+                  }
+                },
+                "interiorColor": {
+                  "colorInfo": {
+                    "text": "Black-Black-Steel Gray/Black-Black/Black/Rock Gray"
+                  },
+                  "baseColorInfo": {
+                    "code": "05",
+                    "text": "Black"
+                  }
+                }
+              },
+              "engineInfo": {
+                "fuel": {
+                  "code": "E",
+                  "text": "Electric"
+                }
+              },
+              "images": [
+                {
+                  "url": "https://mediaservice.audi.com/media/fast/v3_x2TbWhbZRTHn_6ydi65SXYzmybZNZm598atEJtk6ZsSsfvgphYppFZhYHiS3KZp8-bNTVuwvnwZgiKIgl8UZVJQZDpFP8hUdM45Jgpa_KBDcMgGvmz4BpsiDm-Ew49zOOd_OB_O_9hlMdizBYcPHPtz5K-h6-bPI8R6RwjPGTHo9Oxye0AIMYe33pQ1a2y5Y9VGUnIiba07abnaGctlchPpB93asdut9My9-ex6enG8m5aNRlBsd6VisL9gzcXAgouhiy62Nf7PRL9j9pHut_PC4_IBt_ykrxOBQM9udKQtmzdX7Hanpe4t75-Yqubk5HS-vJhfnK7msvlMeWJyUu6fzFqLE5XparmaH69UQq76tPDIthRD3cp4JZMVQ7XFssxPiW39g0kKbqgw_DThIuG3ifqIXmPfOWJPEnud2LtoL5AYI_EaifdIbJH8juQV9AH069GX0X8ldSOpWcSdeD14FbxHUGyUlwjuIfIQkePsPovWQiujPYbmkLgV41mMLzEPYf6OyKF-SEhl-AThLOHbidXQomgahgdjFOMc5n2Yb-HdjncT5SaUCZTbCOQJdQidYfg00RWinxP9AyOIkcQoYWxifIaZx3cI39-ovxCKEDpI-BX8x_F_zL4rqAXUEmoV9RTqV4SKhNaIfoB2D9oGowHi3xO_Svwf4tdI7CCxk-RZkpfRo-jPoTvo72MsYFzF3IU5inkX5hzmeZRN_Efxv4P_J4Jtdj6MPk2kS-R5oq8Su5_YCTSL-Enip4hfRP-IwWGUEMFvGIXwE4RPMjJLZJnIEczDmF8gfIgNdlzAezfeIt5lvFv4yvg28H2KoqBMobyBX8Gfwf8U_q8J-AkkCDxKcIZgkeDjhGYJ30H0GWI_sFtHexNti8QtJP9F34t6kFCQ6DzRR9AU9B8RbvyM-A1lCGUPgUsEL6EOoL6I-jLqBcLfuh921Gqt1t2vb1otp1Cs9Bod1y_WnLRXSvOy25StuiwdkJWVTkM6Vje1Vq86S4XsdC6TWrLqtSWnkM3nMynZ6CzJgmP3rFRFNi1bFopOr1pvl2ZKuVIm4w60XOs59XarW5hrd-v9bLYvT3Udy7LrrZps1RpWIZtJNS1HVqUjVy27604Vcrs8Mwtz_wENEsbW4gMAAA.png",
+                  "type": "render",
+                  "mimeType": "image/png",
+                  "id": {
+                    "group": "renderImagesPNG",
+                    "image": "sc5c01"
+                  }
+                },
+                {
+                  "url": "https://mediaservice.audi.com/media/fast/v3_x2TbWhbdRTG__1l7Vxyk-xmNs3NrsnMzY1bITbJkpoqETvBVS1SSJ3CPoR_krs0bd68uekK1heEISiCKPhF8Y2BItMpishU5hybTBS0-EGH4JAJvmz4BpsiDm-Ew8M5h-d5zvlwzpGLYnRgC_bvOfLnxF9jVy2eQ4i1nhCe02LUGdjV7ogQYgFvsy0b1tRyz2pMpOR02lpz0nK1N5XL5KbT97m1Y3c76dm789m19IFCPy1braDY7ErFqGswcusQ8i6M5VzYdFz8j8Pm2tD_3WHNIx6XveaOnhvqRCAwsFs9acv29TW72-uoOwuWLN5Qy01X67uLhUI-k6nVZ6y8VawWqsV8rpCbnilkZc7Kh1z1KeGRXSnG-rV8LbNbjDUOVGW-KDYNFyYhuKbG-JOEy4TfRvOhXWHXWaKPE32d6HvozxGfIv4a8feJb5D4lsQljBGMqzGWMX4ldS2pecTteD14FbyHUGyUFwjuIHI_kaNsP4PeQa-iP4zuEL-J5NMkv8Ccw_wdkUM9Tkhl_BjhLOFbiDbQNXSdpIfkJMmzmPdgvoV3M97DKNehTKPcTCBPqEfoE8ZPoa2gfYb2B8kgyQTJCsnDJD_FzOObw_c36i-EIoT2En4F_1H8H7PrEmoJtYJaRz2J-iWhMqGDaB-i34W-zmSA2HfELhP7h9gV4luIbyVxhsRFDA3jGQwH4wOS-0hextyGOYl5B-YC5jmUw_hfwv8O_p8Idtn6AMYMkT6RZ9FeJXov0WPoFrETxE4S-wHjI0bHUUIEv2YSwo8RPsHEPJFlIocw92N-jvAh1tlyHu-deMt4l_Fu4KviW8d3GkVBKaK8gV_Bn8H_BP6vCPgJxAk8RHCWYJngo4TmCd-G9hTR79luoL-JvkH8RhL_YuxE3UsoiLaI9iC6gvEjwo2fEb-hjKHsIHCB4AXUEdTnUV9GPU_4G_fCXrQ6q0336ttWxymVa4NWz_0Xa0HaK5VF2W_LTlNW9sjaSq8lHaufOtisO0ul7Ewuk1qymo0lp5TN5zMp2eotyZJjD6xUTbYtW5bKzqDe7FZmK9lKJuMSOu7rOc1up19a6Pabw2x-KE_1Hcuym52G7DRaVimTaluOrEtHrlp23yWVcts8s_sW_gMV0Orj4QMAAA.png",
+                  "type": "render",
+                  "mimeType": "image/png",
+                  "id": {
+                    "group": "renderImagesPNG",
+                    "image": "sc4c03"
+                  }
+                },
+                {
+                  "url": "https://mediaservice.audi.com/media/fast/v3_x2TbWhbdRTG__1l7Vxyk-xmNs3NrsnMvTduhdgkTWOrROw-uKpFCqmbsA_hn-S2TZs3k5uuYH35MkRFGCp-URSlMJHpFGXIVHSOKRMFLX7QIThkgs4N32BTxOGNcHg45-E855wPzzl2WQz2OoKDe4_9OfLX0HXz5xFirS2E54QYdHqdcmtACDGHt9aQi_bYctteHEnKfMpec1JytT2WTWfzqQfc2um0mqnp-3KZtdTCRDcl6_Wg2OpKxaA7YOBAH3QXhsZd2HJR_I998tn-_BP9msc9bveau3qmrxOBQK9Tb8uObNxc6bTaTXW3Xc2VFyaz41OZbEVWp9LZSZldKGdvyaTLE9VqPpOxq-P5SiUfctVnhEe2pBjqVnKVTEYMLS6UZW5SbOkfTEJwQ4XhI4SLhN9G86FdY885ok8SfZ3ou-gvEB8j_hrx94hvkviOxBWMAYzrMZYxfiV5I8lZxF14PXgVvIdROigvEdxF5EEix9l5Fr2JXkZ_FN0hfhvmM5hfYs1g_Y7Ion5ISGX4JOEM4TuILqJr6DqmB3MU8xzWAay38G7Fu4FyE0oe5XYCOUJtQp8yfAZtBe1ztD8wg5gJzBLmBuZnWDl8M_j-Rv2FUITQPsJH8R_H_zF7rqAWUEuoVdTTqF8RKhI6hPYB-r3o64wGiH1P7Cqxf4hdI76N-HYSZ0lcxtAwnsNwMN7H3I95FWsH1ijW3VhzWOdRNvC_jP8d_D8TbLH9IYwpIl0iz6O9SvR-oifRbWKniJ0m9iPGRwwOo4QIfsMohJ8gfIqRWSLLRA5jHcT6AuFDrLPtAt578BbxLuPdxFfGt47vExQFZRLlDfwK_jT-p_B_TcBPIE7gEYLTBIsEHyM0S_hOtKeJ_sBOA_1N9E3it5L4F2M36j5CQbR5tIfRFYyfEG5cRPyGMoSyi8AlgpdQB1BfRH0F9QLhb12HHbGbqzXX9Q276RSKlV697f6LPSc7K6V52W3IZk2W9srKSrsuHbubPFSrOkuFzFQ2nVyya4tLTiGTy6WTst5ekgWn07OTFdmwO7JQdHrVWqs0XZoopdNuQ9N9PafWanYLc61urZ_N9uXJhu3IqnTkqt3pumQhu8MzvX_uP0DWglTRAwAA.png",
+                  "type": "render",
+                  "mimeType": "image/png",
+                  "id": {
+                    "group": "renderImagesPNG",
+                    "image": "sc4c11"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "geoDistance": {
+              "unitText": "mile",
+              "value": {
+                "formatted": "24.02",
+                "number": 24.017038921914978
+              }
+            },
+            "stockCar": {
+              "id": "VVNBMjJBNjM1MzgyOTg4MzA=",
+              "vin": "WA154BGF2VA015286",
+              "weblink": "https://www.audiwestlake.com/en/inventory/vehicle/?isdealer&market=us&vehicleId=WA154BGF2VA015286",
+              "titleText": "2027 Audi Q6 e-tron",
+              "subtitleText": "Premium Plus quattro®",
+              "cartypeText": "N",
+              "driveText": "All-wheel drive",
+              "gearText": null,
+              "commissionNumber": "538298830",
+              "model": {
+                "name": "Audi Q6 e-tron Premium Plus quattro®",
+                "salesModelyear": 2027,
+                "id": {
+                  "code": "GFBA48"
+                }
+              },
+              "modelInfo": {
+                "modelyear": 2027,
+                "genericModel": {
+                  "code": "AAFU",
+                  "text": "Q6 e-tron"
+                }
+              },
+              "carline": {
+                "id": "q6etron",
+                "name": "Q6 e-tron®"
+              },
+              "dealer": {
+                "id": "USA22A63",
+                "name": "Rusnak/Westlake Audi",
+                "region": null
+              },
+              "carPrices": [
+                {
+                  "label": null,
+                  "type": "dealerDiscount",
+                  "price": {
+                    "value": -6137,
+                    "valueAsText": "-6,137.00",
+                    "formattedValue": "$-6,137.00"
+                  }
+                },
+                {
+                  "label": null,
+                  "type": "dealerMarkup",
+                  "price": {
+                    "value": 37,
+                    "valueAsText": "37.00",
+                    "formattedValue": "$37.00"
+                  }
+                },
+                {
+                  "label": null,
+                  "type": "dealerPrice",
+                  "price": {
+                    "value": 70700,
+                    "valueAsText": "70,700.00",
+                    "formattedValue": "$70,700.00"
+                  }
+                },
+                {
+                  "label": null,
+                  "type": "dealerDocFees",
+                  "price": {
+                    "value": 85,
+                    "valueAsText": "85.00",
+                    "formattedValue": "$85.00"
+                  }
+                },
+                {
+                  "label": null,
+                  "type": "final",
+                  "price": {
+                    "value": 70700,
+                    "valueAsText": "70,700.00",
+                    "formattedValue": "$70,700.00"
+                  }
+                },
+                {
+                  "label": null,
+                  "type": "list",
+                  "price": {
+                    "value": 76715,
+                    "valueAsText": "76,715.00",
+                    "formattedValue": "$76,715.00"
+                  }
+                },
+                {
+                  "label": null,
+                  "type": "sale",
+                  "price": {
+                    "value": 70578,
+                    "valueAsText": "70,578.00",
+                    "formattedValue": "$70,578.00"
+                  }
+                }
+              ],
+              "salesInfo": {
+                "availableFromDateInfo": {
+                  "type": "text",
+                  "value": "Immediately"
+                },
+                "orderStatusText": "Dealer Stock",
+                "saleOrderTypeText": "SHIP - Deliverable Inventory Order"
+              },
+              "colorInfo": {
+                "exteriorColor": {
+                  "colorInfo": {
+                    "text": "Mythos Black metallic"
+                  },
+                  "baseColorInfo": {
+                    "code": "05",
+                    "text": "Black"
+                  }
+                },
+                "interiorColor": {
+                  "colorInfo": {
+                    "text": "Black-Black-Steel Gray/Black-Black/Black/Rock Gray"
+                  },
+                  "baseColorInfo": {
+                    "code": "05",
+                    "text": "Black"
+                  }
+                }
+              },
+              "engineInfo": {
+                "fuel": {
+                  "code": "E",
+                  "text": "Electric"
+                }
+              },
+              "images": [
+                {
+                  "url": "https://mediaservice.audi.com/media/fast/v3_x2TW2hbdRzH__1k7VxykuxkNk2yYzJzzolrIDZJ0zRVInYPbmqRQmsRBsZ_0tM0bW4mJ23BenkZgiKIgi-KMikoMp2iDzKv27xNFLT4oENwyAZeNrzBJojDE18-_G7fH7-H3_fYJTHY6wgOHzj218jfQ9fMn0OIjbYQrvfFoN3rlFsDQohZ3LWGrFpjK22rOpKQ-ZS1YafkWnssm85Opu53crvTaqam785lNlJLE92UrNf9YqcjFYP9BesOBhYcDF1wsKP-fyT6HbOPVL-dEy6H9zrpR32d8Pl6nXpbdmTjxkqn1W6q-wvjk-lCYXy8nM1OyIys5KeyS1Z6spArlPNT6UwmL7OFiXTeCjjqU8IlW1IMdSsTlXRGDFWXyjJXEDv6BxMXXFdh-EmCcwTfJOwhfJXRs0QeJ_IqkbfRniM2RuwVYu8Q2yb-PfHL6APo16KvoP9G4noSM4jbcbtwe3EfQemgvIB_H6EHCB1n7xm0JloZ7RE0m9jNGE9jfIV5CPMPRBb1AwIqwycIZgjeSqSKFkbTMFwYSYyzmG_g3ol7C-UGlDzKLfhyBFoEPmX4Y8KrhL8g_CeGHyOOUcLYwvgcM4fnEJ7LqL8SCBE4SPAlvMfxnmLUKRZRS6iLqKdRvyYwR2Cd8Htod6FtkvQR_YHoFaL_EL1KbBex3cTPEL-EHkZ_Bt1GfxdjAeMK5h7MJOYdmLOY51C28B7F-xben_G32P0g-hShLqFnSd5H-GUi9xA5gWYRPUn0NNEL6B8yOIwSwP8tSQg-RvAkIzOEVggdwTyM-SXCg9hk13ncd-Kew72CextPGc8mnk9QFJQCymt4n8D7DT4vvhi-h_FPk6zif5TRzwjeRvgpIj-yV0d7HW2b2E3E_0Xfj3qQgJ_wPOGH0BT0nxC_IH5HGULZh-8i_ouoA6jPo76Iep7gd85jHbWaazXn2RtW0y7OVXr1tmMTa1Z2VkvzstuQzZosHZCV1XZd2lY3sV5btJeLmalsOrFs1arLdjGTy6UTst5elkW707MSFdmwOrI4Z_cWa63SdClbSqedgabjOLvWanaLs61urR_N9OWJrm1ZnVqzKpvVulXMpBMNy5aL0pZrVqfrTBWze1zTC7P_AdNbQCXZAwAA.png",
+                  "type": "render",
+                  "mimeType": "image/png",
+                  "id": {
+                    "group": "renderImagesPNG",
+                    "image": "sc5c01"
+                  }
+                },
+                {
+                  "url": "https://mediaservice.audi.com/media/fast/v3_x2TbWhbdRTG__1l7Vxyk-xmNs3NrsnMvYlrIDZJ065VInaCq1qk0DmEfYj_JLdp2rx5c9MVrC8IQ1AEUfCL4ssoKDKdoohMx9yGLxMFLX7QIThkgi8bvsEmiMMbvzyc8_A855wPzzl6SQz2bMHBvUf_Gvl76Jr95xFirSOE54QYdHp2uT0ghJjHW2_KmjW23LFqIyk5mbHWnIxc7Yzls_k9mfvd3rHbrczMPYXcWmZxopuRjUZQbHWtYtAdMHBbHwouDOVd2HJS_I99cq0__91-z6MeV73mrp7t-0Qg0LMbHWnL5o0Vu91pqbtze8ar5aly1ZqeKC9a0_nxcjVrTRQmc9PZ3HhlfDIr5WRuciIXct2nhUe2pRjqVgqV7LgYqi2WZWFKbOkfTEJwXYXhpwgvEH4bzYd2ldFzRJ8g-jrR99CfJz5G_DXi7xPfJPEdicsYAxjXYixj_EbqelJziDvwevD68R5GsVFeJLiLyANEjrHzLHoLvYz-CLpD_GbMZzC_JDlL8g9EHvUkIZXh44RzhG8lWkPX0HVMD2Ya8xzJt_BuxbuBcgPKJMotBAqE2oQ-YfgjtBW0z9H-xAxiJjBLmBuYn5Es4JvFdxn1V0IRQvsIv4L_GP7TjLpkEbWEWkU9g_oVoQVCh9BOoN-Nvk46QOx7YleI_UPsKvFtxLeTOEviEoaG8SyGg_EB5gHMKyR3kEyTvJPkPMnzKBv4X8b_Dv6fCbbZ_iDGNJEukedI34f2KtF7iR5Ht4idInaG2I8YHzI4jBIi-A1pCD9O-BQjc0SWiRwmeZDkFwgfYp1tF_DehXcB7zLeTXxlfOv4PkZRUKZQ3sD_JP6vCfgJxAk8THCGdI3gY4x-Svh2tKeJ_sBOA_1N9E3iN5H4F2M36j5CQbT9aA-hKxg_IX5B_I4yhLKLwEWCF1EHUF9APYJ6gfC3brBeslqrdTfsTavlFBcqvUbHfRNrXtorpf2y25StuiztlZWVTkM6Vjd1qF51loq56Xw2tWTVa0tOMVcoZFOy0VmSRcfuWamKbFq2LC44vWq9XZop5UrZrCtouR_n1NutbnG-3a33q7m-PdV1LMuut2qyVWtYxWyqaTmyKh25atldV1TM7_DMHJj_D-AVS1PYAwAA.png",
+                  "type": "render",
+                  "mimeType": "image/png",
+                  "id": {
+                    "group": "renderImagesPNG",
+                    "image": "sc4c03"
+                  }
+                },
+                {
+                  "url": "https://mediaservice.audi.com/media/fast/v3_x2TXWhbdRjG__1l7VxykuxkNs3JjsnMOYlrIDZJ07RVInYXrmqRQusUdhH_PT1N0-bL5KQrWD9uhqgIQ8UbRVEKimxOUUSmotvwY6KgxQsdgkMm6NzwCzZBHJ548_C-D-_zvu_F8xy9JPq7bcHBfUf_Gvp74Jr5cwix3hLCc0z0O932QrNPCDGLt1qXFXtkpWVXhlKymLHXnYxca43ks_nxzP1u77SbjczU3YXcemZprJORtVpQbHelot9d0HdPD3QXBkZd2HZB_I898pne_nd6PY953Ol19_R0TycCgW671pJtWb_RajdbDXXvhFVczOXzk4Ulq1C0ZHEsa0_mJ8azowt2sWgVxvOjheKkNWqFXPUp4ZFNKQY6VsHK5cRAZWlBFibEtt7DJATXWQweITxH-C00H9pVhs8SfYLoMaLvoj9PfIT4a8TfI75F4nsSlzH6MK7FWMH4jdT1pGYQt-P14PXjPYzSRnmR4B4iDxA5zu4z6A30BfRH0B3iN2M-jfkVyWmSfyDyqB8SUhk8QThH-FaiFXQNXcf0YKYxz5J8E-92vJsoN6AUUW4hUCDUJPQpgx-jraJ9gfYnZhAzgVnG3MT8nGQB3zS-y6i_EooQ2k_4FfzH8Z9i2CVLqGXURdTTqF8TmiN0CO0D9LvQN0gHiP1A7Aqxf4hdJb6D-E4SZ0hcwtAwnsVwMN7HPIB5heQukmmSd5CcJXkOZRP_S_jfxv8LwSY7H8SYJNIh8hzp-9BeJXov0RPoNrGTxE4T-wnjI_oHUUIEvyUN4ccJn2RohsgKkcMkD5L8EuFDbLDjPN478c7hXcG7hW8B3wa-T1AUlAmU1_E_if8bAn4CcQIPE5wiXSH4KMOfEb4N7SmiP7LbQH8DfYv4TST-xdiLup9QEG0e7SF0BeNnxAXE7ygDKHsIXCR4EbUP9QXUl1HPE_7ONdYRu7FWdc1etxtOac7q1lpuTOxZ2V4tz8tOXTaqsrxPWqutmnTsTupQddFZLuUm89nUsl2tLDulXKGQTclaa1mWnHbXTlmybrdlac7pLlab5anyWDmbdQcabuKcarPRKc02O9VeNdOTp-q2IxelI9fsdsclS_ldnqkDs_8B0vv1ccgDAAA.png",
+                  "type": "render",
+                  "mimeType": "image/png",
+                  "id": {
+                    "group": "renderImagesPNG",
+                    "image": "sc4c11"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "geoDistance": {
+              "unitText": "mile",
+              "value": {
+                "formatted": "24.02",
+                "number": 24.017038921914978
+              }
+            },
+            "stockCar": {
+              "id": "VVNBMjJBNjM1NjcxODgwNTI=",
+              "vin": "WA154BGF2VA031830",
+              "weblink": "https://www.audiwestlake.com/en/inventory/vehicle/?isdealer&market=us&vehicleId=WA154BGF2VA031830",
+              "titleText": "2027 Audi Q6 e-tron",
+              "subtitleText": "Premium Plus quattro®",
+              "cartypeText": "N",
+              "driveText": "All-wheel drive",
+              "gearText": null,
+              "commissionNumber": "567188052",
+              "model": {
+                "name": "Audi Q6 e-tron Premium Plus quattro®",
+                "salesModelyear": 2027,
+                "id": {
+                  "code": "GFBA48"
+                }
+              },
+              "modelInfo": {
+                "modelyear": 2027,
+                "genericModel": {
+                  "code": "AAFU",
+                  "text": "Q6 e-tron"
+                }
+              },
+              "carline": {
+                "id": "q6etron",
+                "name": "Q6 e-tron®"
+              },
+              "dealer": {
+                "id": "USA22A63",
+                "name": "Rusnak/Westlake Audi",
+                "region": null
+              },
+              "carPrices": [
+                {
+                  "label": null,
+                  "type": "dealerPrice",
+                  "price": {
+                    "value": 77135,
+                    "valueAsText": "77,135.00",
+                    "formattedValue": "$77,135.00"
+                  }
+                },
+                {
+                  "label": null,
+                  "type": "final",
+                  "price": {
+                    "value": 77135,
+                    "valueAsText": "77,135.00",
+                    "formattedValue": "$77,135.00"
+                  }
+                },
+                {
+                  "label": null,
+                  "type": "list",
+                  "price": {
+                    "value": 77135,
+                    "valueAsText": "77,135.00",
+                    "formattedValue": "$77,135.00"
+                  }
+                },
+                {
+                  "label": null,
+                  "type": "sale",
+                  "price": {
+                    "value": 77135,
+                    "valueAsText": "77,135.00",
+                    "formattedValue": "$77,135.00"
+                  }
+                }
+              ],
+              "salesInfo": {
+                "availableFromDateInfo": {
+                  "type": "timestamp",
+                  "value": "2090-01-01T00:00:00.00+01:00"
+                },
+                "orderStatusText": "Intransit From Factory",
+                "saleOrderTypeText": "SHIP - Deliverable Inventory Order"
+              },
+              "colorInfo": {
+                "exteriorColor": {
+                  "colorInfo": {
+                    "text": "Glacier White metallic"
+                  },
+                  "baseColorInfo": {
+                    "code": "04",
+                    "text": "White"
+                  }
+                },
+                "interiorColor": {
+                  "colorInfo": {
+                    "text": "Pearl Beige - Pearl Beige - Steel Gray/ Black - Black/Black/Rock Gray"
+                  },
+                  "baseColorInfo": {
+                    "code": "09",
+                    "text": "Beige"
+                  }
+                }
+              },
+              "engineInfo": {
+                "fuel": {
+                  "code": "E",
+                  "text": "Electric"
+                }
+              },
+              "images": [
+                {
+                  "url": "https://mediaservice.audi.com/media/fast/v3_x2Te2hbdRTHbz9ZO5fcJLvZmuZm12Tm3hvXQGwSkz6UiN0fbmqRQmsRBsZfkts0bV7e3LQF6_CfKSiCKPiHimMyEGRuE_1DfKBz8zFR0OIfOgSHbOBjwxdsiji8GRw-5xzO-R7OH-ccuywN9myJA3uP_TXy99AN8-eRpPWOJHnOSINOzy63ByRJmsVbb4qaNbbcsWojSTGettadtFjtjOUyuYn0w27u2O1Wevr-fHY9vVjopkWjEZS2ulJpsD9gzcXAgouhiy62NK5HUr9i9pHul_OSx-WDbnqmr5MCgZ7d6AhbNG-p2O1OS9mTn6xmK4XyuOsnxKQoZAr5Qn5S3ComyrlsYWJqUVStan4xE7o-wyPaQhrqVgqVTFYaqi2WRX5S2tJfmMQIN77A8DOE5wi_iepDvcboOaJPEX2d6NtoLxEfI_4a8XeJb5L4nsQV9AH0nejL6L-RvInkDNLdeD14ZbyHkG3kwwR3E3mEyAl2nUVroZXRHiNVJ347xnMYX2Hux_wDKYfyASGF4eOEs4TvJFpDU9E0DA9GCuMc5ht4t-I9inwz8jjyHQTyhNqEPmX4Y9QV1C9Q_8QIYiQwShiHMT7HzOPbj-8flF8JRQjtI_wq_hP4P2L0CkoRpYRSRTmN8jWhOUJrqO-j3Ye2QSpA7AdiV4n9S-wa8W3Et5M4S-Iyuor-PLqD_h7GAsZVzB2YKcx7MGcxzyMfxX8E_1v4fybYYvuj6FNEukReJPUQ6kmiDxB9B80idorYaWIX0T9kcCdyiOC3pCD8JOFTjMwQWSZyCPMA5pdIPqQNtl3Aey_eObzLeDfxlfFt4PsEWUaeRD6O_2n83xDwE4gTOEhwmuACwScY_YzwXajPEv2RXTraSbRN4reR-A99D8o-QkHUedSDaDL6T0iu_YL0O_IQ8m62PE7gEsFLKAMoL6O8gnKB8HfueR2xWqt19-SbVsspzlV6jY77LNassFdK86LbFK26KO0VlZVOQzhWN7lWrzpLxexULpNcsuq1JaeYzeczSdHoLImiY_esZEU0LVsU55xetd4uTZdypUzGbWi5f-fU261ucbbdrfejmb482XUsy663aqJVa1jFbCbZtBxRFY5Yteyu21XM7fBML8z-D8PPbTLfAwAA.png",
+                  "type": "render",
+                  "mimeType": "image/png",
+                  "id": {
+                    "group": "renderImagesPNG",
+                    "image": "sc5c01"
+                  }
+                },
+                {
+                  "url": "https://mediaservice.audi.com/media/fast/v3_x2TbWhbdRTG__2l7Vxyk-xma5qbXZOZexPXQGySZn1RInaCq1qk0FmEfYj_pDdp2ryZ3HQF6xBhCoogCn5QcU4Ggsxtooj4wpz1baKgxQ86BIdM8GXDN9gUcXgjHB7OOTzPc86Hc45fEgPdtuDA3uN_Dv81eM3-8wix1hLCtSEG7G672OwTQszhrtZlxRpdblmV4YQcT1lrdkqutkaz6exE6j6nttvNRmr67lxmLVXe00nJWs0vtjhSMeAY9N3ag5wDg1kH-k-L_7HXXOv5v9GrecjlsNec0TM9nfD5uu1aS7Zl_YZSu9lqqLtltjg1XsxM5LJT5ZwsZSeLmVI5K6096dzYRDkzOVUslieyY8WAo_5AuGRTisFOKVdKj4nBSrkoc5Oiv7cwsWGufYahJwjOE3wNzYN2lZFzhB8j_ArhN9GfIzpK9GWibxPdJPYtscsYfRg7MJYxfiVxHYlZxO24XbgV3IdR2ihH8O8idD-hk-w8i95AL6I_SLJK9CbMpzC_ID5D_HdEFvU0AZWhEwQzBG8hXEHX0HVMF2YS8xzxV3FvwX0M5XqUcZSb8eUINAl8zNCHaCton6H9genHjGEWMI9gfko8h2cGz9-ovxAIEdhH8CW8J_G-z8hl1DxqAXURdQP1SwLzBA6ivYt-F_o6SR-R74hcIfIPkatEtxLdRuwssUsYGsbTGDbGO5gLmFeIbyeeJH4H8Tni51GO4T2K93W8P-FvsO0BjClCHULPkrwX7RThewi_hW4ROUNkg8gPGO8xsAMlgP9rkhB8lOAZhmcJLRM6TPwA8c8RHsQ6Wy_gvhP3PO5l3Jt4injW8XyEoqBMopzA-zjer_B58UXxHcI_jX8B_yOMfELwNrQnCX_PTgP9FPom0RuJ_YuxG3UfAT_afrRD6ArGjwgnfkb8hjKIsov-h_FdxH8RtQ_1edQXUS8Q_MY5rxesxmrVOfm61bDz86VureU8izUn2yuF_bJTl42qLOyVpZVWTdpWJ3Gwumgv5TNT2XRiyapWlux8JpdLJ2SttSTzdrtrJUqybrVlft7uLlabhelCppBOO4SG83d2tdno5OeanWovm-3JEx3bstrVRkU2KjUrn07ULVsuSluuWu2OQ8pnt7umF-b-A2XU3WreAwAA.png",
+                  "type": "render",
+                  "mimeType": "image/png",
+                  "id": {
+                    "group": "renderImagesPNG",
+                    "image": "sc4c03"
+                  }
+                },
+                {
+                  "url": "https://mediaservice.audi.com/media/fast/v3_x2TbWhbdRTG__2l7Vxyk-xma5qbXZOZexPXQGwS07RVInYfXNUihdYq7EP8J7lt0-bN5KYrWIdfpqgIQ8UPKg5lIMjcJhMRX9A53yYKWvygQ3DIBJ0bvsGmiMMb4fBwzsN5zjkfnnP0khjotgX79hz9c_ivwWvmzyHEeksI10kxYHfbpWafEGIWd7Uul6zRlZa1NJyQ-ZS1bqfkWms0m86Op-53arvdbKSm7s5l1lOLY52UrNX8YosjFQPOgL57eqA7MHijA_0XxP_YI5_uzX-jV_Ooy-led1ZP93TC5-u2ay3ZlvUbyu1mq6HuzmfTk3Iyl53Il8Yr5dxEbmxxYnF8MrdoVUqlyXylkk2PWaXxfMBRfyhcsinFYKecK2cyYnBpsSRzE6K_dzCxYa59lqFDBOcInkTzoF1l5Czhxwm_SvhN9OeJjhJ9hejbRDeJfUfsMkYfxg6MFYxfSVxHYgZxO24XbgX3QZQ2ymH8uwg9QOg4O8-gN9BL6A-RrBK9GfMpzC-JTxP_HZFFfY-AytAxghmCtxJeQtfQdUwXZhLzLPHXcG_BfQTlepQ8yi34cgSaBD5h6CO0VbTP0f7A9GPGMIuYhzE_I57DM43nb9RfCIQI7CX4Mt7jeD9g5DJqAbWIWkE9jfoVgTkC-9HeRb8LfYOkj8j3RK4Q-YfIVaJbiW4jdobYJQwN4xkMG-MdzAXMK8S3E08Sv4P4LPFzKEfwvoj3dbw_42-w7UGMSUIdQs-RvA_tBOF7Cb-FbhE5ReQ0kR8x3mdgB0oA_zckIfgYwVMMzxBaIXSQ-D7iXyA8iA22nsd9J-453Cu4N_GU8Gzg-RhFQZlAOYb3Cbxf4_Pii-I7gH8K_wL-Rxj5lOBtaE8S_oGdBvoJ9E2iNxH7F2M36l4CfrR5tAPoCsZPCCcuIH5DGUTZRf_D-C7iv4jah_oC6kuo5wl-69jrkNVYqzqWr1sNuzBX7tZazrNYs7K9WpyXnbpsVGVxjyyvtmrStjqJ_dWKvVzITGbTiWWrurRsFzK5XDoha61lWbDbXStRlnWrLQtzdrdSbRanimPFdNppaDh_Z1ebjU5httmp9rKZnjxRt2xZkbZcs9odhyxkt7umFmb_Awo6CnTOAwAA.png",
+                  "type": "render",
+                  "mimeType": "image/png",
+                  "id": {
+                    "group": "renderImagesPNG",
+                    "image": "sc4c11"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "data": {
+    "stockCarSearch": {
+      "resultNumber": 0,
+      "results": {
+        "sort": {
+          "id": "BY_DISTANCE",
+          "direction": "ASC"
+        },
+        "paging": {
+          "limit": 24,
+          "offset": 0
+        },
+        "cars": []
+      }
+    }
+  }
+}

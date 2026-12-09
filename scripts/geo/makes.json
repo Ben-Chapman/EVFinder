@@ -90,7 +90,7 @@
     },
     {
       "slug": "audi",
-      "include": false,
+      "include": true,
       "brandPatterns": ["\\baudi\\b"],
       "namePatterns": ["\\baudi\\b"],
       "websitePatterns": ["audi"],

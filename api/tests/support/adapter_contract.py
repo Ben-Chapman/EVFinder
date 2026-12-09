@@ -69,6 +69,21 @@ class AdapterFixtureSpec:
 # Wave 1 lanes append their AdapterFixtureSpec here when merging each make.
 ADAPTER_FIXTURE_SPECS: tuple[AdapterFixtureSpec, ...] = (
     AdapterFixtureSpec(
+        adapter_id="audi",
+        make_slug="audi",
+        model_slug="q6-etron",
+        search_zip="90210",
+        radius_mi=25,
+        search_cassettes=(
+            CASSETTES_ROOT / "audi" / "q6etron_90210_p1.json",
+            CASSETTES_ROOT / "audi" / "q6etron_90210_p2.json",
+            CASSETTES_ROOT / "audi" / "q6etron_90210_p3.json",
+        ),
+        empty_cassette=CASSETTES_ROOT / "audi" / "q6etron_99701_empty.json",
+        detail_vin="WA1D4BGF1VA002329",
+        detail_cassette=CASSETTES_ROOT / "audi" / "vin_detail.json",
+    ),
+    AdapterFixtureSpec(
         adapter_id="cadillac",
         make_slug="cadillac",
         model_slug="lyriq",
