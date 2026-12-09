@@ -501,7 +501,7 @@ class InventoryService:
                 additional = adapter.next_requests(
                     initial_resp, query, max_pages=max_pages - len(follow_ups)
                 )
-            except (UpstreamPayloadError, UpstreamStatusError):
+            except UpstreamPayloadError, UpstreamStatusError:
                 # Preserve the adapter's treatment of malformed later pages, but propagate
                 # blocked responses before making any more upstream requests.
                 try:

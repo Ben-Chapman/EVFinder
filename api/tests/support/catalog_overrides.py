@@ -30,8 +30,7 @@ def with_make_disabled(catalog: Catalog, make_slug: str) -> Catalog:
     Keeps the disabled-make contract covered once every shipped make is enabled.
     """
     makes = tuple(
-        replace(make, enabled=False) if make.slug == make_slug else make
-        for make in catalog.makes
+        replace(make, enabled=False) if make.slug == make_slug else make for make in catalog.makes
     )
     return replace(catalog, makes=makes)
 
