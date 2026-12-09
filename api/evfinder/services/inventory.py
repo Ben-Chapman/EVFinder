@@ -489,7 +489,9 @@ class InventoryService:
                 raise
             responses.extend(initial_ok)
 
-        extra_budget = max(0, max_pages - len(initial_requests))
+        # The shared budget counts requests, not pages: adapters may emit non-page follow-ups
+        # (e.g. GM AEC's facets request) alongside at most `max_pages` search pages.
+        extra_budget = max(0, adapter.policy.max_requests_per_search - len(initial_requests))
         follow_ups = list(follow_ups[:extra_budget])
         for initial_resp in responses[1:]:
             remaining = extra_budget - len(follow_ups)
@@ -499,7 +501,7 @@ class InventoryService:
                 additional = adapter.next_requests(
                     initial_resp, query, max_pages=max_pages - len(follow_ups)
                 )
-            except UpstreamPayloadError, UpstreamStatusError:
+            except (UpstreamPayloadError, UpstreamStatusError):
                 # Preserve the adapter's treatment of malformed later pages, but propagate
                 # blocked responses before making any more upstream requests.
                 try:

@@ -25,17 +25,19 @@ from tests.conftest import (
     make_test_settings,
     schema_validator,
 )
+from tests.support.catalog_overrides import with_make_disabled
 
 
-def _disabled_make() -> tuple[str, str]:
-    """The first make disabled by CAT-005 and one of its non-retired model slugs.
+def _disabled_make_catalog() -> tuple[Any, str, str]:
+    """A catalog copy with one make gated off (CAT-005), its make slug and a live model slug.
 
-    Lane-neutral: which makes are enabled changes per Wave 1 lane, so the disabled-make cases
-    resolve a make from the catalog instead of naming one.
+    Lane-neutral: Wave 1 ships every make enabled, so the disabled-make contract is exercised
+    against a gated catalog copy instead of assuming the shipped catalog still has a disabled make.
     """
-    make = next(m for m in load_catalog(CATALOG_DIR).makes if not m.enabled)
-    model = next(m for m in make.models if m.lifecycle != "retired")
-    return make.slug, model.slug
+    catalog = load_catalog(CATALOG_DIR)
+    make = next(m for m in catalog.makes if any(md.lifecycle != "retired" for md in m.models))
+    model = next(md for md in make.models if md.lifecycle != "retired")
+    return with_make_disabled(catalog, make.slug), make.slug, model.slug
 
 
 TEST_AUTH_HEADER = "X-Test-Gate"
@@ -372,13 +374,26 @@ async def test_validation_disabled_retired_and_fault_injection(
             assert r.status_code == 404
             err_validator.validate(r.json())
 
-        # Disabled make (CAT-005) -> 503, zero upstream calls.
-        disabled_make, disabled_model = _disabled_make()
-        r_disabled = await client.get(
-            f"/api/v1/inventory/{disabled_make}/{disabled_model}?zip=10001&radius=50"
+        # Disabled make (CAT-005) -> 503, zero upstream calls (gated catalog copy, own transport).
+        gated_catalog, disabled_make, disabled_model = _disabled_make_catalog()
+        gated_transport = RecordingTransport(
+            lambda _r, _t: json_upstream_response({"data": {"totalPages": 1, "items": []}})
         )
+        gated_app = create_app(
+            settings=make_test_settings(),
+            catalog=gated_catalog,
+            clock=fixed_clock,
+            transport=gated_transport,
+        )
+        async with httpx2.AsyncClient(
+            transport=httpx2.ASGITransport(app=gated_app), base_url="http://testserver"
+        ) as gated_client:
+            r_disabled = await gated_client.get(
+                f"/api/v1/inventory/{disabled_make}/{disabled_model}?zip=10001&radius=50"
+            )
         assert r_disabled.status_code == 503
         assert r_disabled.json()["error"]["code"] == "MAKE_DISABLED"
+        assert len(gated_transport.calls) == 0
         assert len(transport.calls) == 0
 
     # Fault injection matrix: upstream 404, 500, timeout, invalid JSON, schema mismatch -> 502/502/504/502/502.
@@ -496,9 +511,23 @@ async def test_vin_detail_resolution_codes_counters_and_validation(fixed_clock: 
         )
         assert r_304.status_code == 304
 
-        # Disabled make on VIN detail -> 503.
-        r_dis = await client.get(f"/api/v1/vin/{_disabled_make()[0]}/3FMTK3R77TMA11633")
+        # Disabled make on VIN detail -> 503 (CAT-005 gated catalog copy).
+        gated_catalog, disabled_make, _ = _disabled_make_catalog()
+        gated_transport = RecordingTransport(
+            lambda _r, _t: json_upstream_response({"data": {"totalPages": 1, "items": []}})
+        )
+        gated_app = create_app(
+            settings=make_test_settings(),
+            catalog=gated_catalog,
+            clock=fixed_clock,
+            transport=gated_transport,
+        )
+        async with httpx2.AsyncClient(
+            transport=httpx2.ASGITransport(app=gated_app), base_url="http://testserver"
+        ) as gated_client:
+            r_dis = await gated_client.get(f"/api/v1/vin/{disabled_make}/3FMTK3R77TMA11633")
         assert r_dis.status_code == 503
+        assert len(gated_transport.calls) == 0
 
     # Upstream 500 and timeout on VIN detail -> 502 and 504 with API-005 envelope.
     for fault_handler, expected in (

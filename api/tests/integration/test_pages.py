@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+import html
 import xml.etree.ElementTree as ET
 from datetime import UTC, datetime
 from pathlib import Path
+from urllib.parse import quote
 
 import httpx2
 import pytest
@@ -14,7 +16,11 @@ from evfinder.app import create_app
 from evfinder.catalog.loader import load_catalog
 from evfinder.catalog.models import Catalog, CatalogMake, CatalogModel, Photo
 from evfinder.clock import FixedClock
-from evfinder.routes.pages import build_csp_header, build_pages_router, map_csp_origins
+from evfinder.routes.pages import (
+    build_csp_header,
+    build_pages_router,
+    map_csp_origins,
+)
 from evfinder.settings import Settings
 from evfinder.upstream.types import UpstreamRequest, UpstreamResponse
 
@@ -116,7 +122,13 @@ async def test_home_page_head_and_strict_csp(tmp_path: Path) -> None:
             in res.text
         )
         assert '<link rel="canonical" href="https://theevfinder.com/" />' in res.text
-        assert "Hyundai IONIQ 5" in res.text
+        # The description should advertise an enabled make's current catalog model (SEO-002).
+        make = next(make for make in load_catalog(_CATALOG_DIR).makes if make.enabled)
+        model = next(model for model in make.models if model.lifecycle != "retired")
+        description = next(
+            line for line in res.text.splitlines() if '<meta name="description"' in line
+        )
+        assert html.escape(f"{make.name} {model.display_name}", quote=True) in description
         assert res.headers["cache-control"] == "no-cache"
         assert res.headers["x-content-type-options"] == "nosniff"
         assert res.headers["referrer-policy"] == "strict-origin-when-cross-origin"
@@ -259,8 +271,13 @@ async def test_single_model_deep_link_and_preload_links(tmp_path: Path) -> None:
             '<link rel="canonical" href="https://theevfinder.com/inventory/hyundai/ioniq-5" />'
             in res_no_qs.text
         )
+        # og:image is the selected model's catalog showcase photo (SEO-002), not a pinned filename.
+        ioniq5 = load_catalog(_CATALOG_DIR).model("hyundai", "ioniq-5")
+        assert ioniq5 is not None and ioniq5.showcase
+        showcase_file = quote(ioniq5.showcase[0].file, safe="-_.")
         assert (
-            'content="https://theevfinder.com/img/models/2023-ioniq5-2-960.webp"' in res_no_qs.text
+            f'content="https://theevfinder.com/img/models/{showcase_file}-960.webp"'
+            in res_no_qs.text
         )
         assert "link" not in res_no_qs.headers
 

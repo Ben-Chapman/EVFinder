@@ -122,7 +122,15 @@ async def test_probe_egress_all_pass_recommends_httpx2_default() -> None:
         "Content-Type": "application/json",
     }
     assert by_make["kia"].json_body is not None
-    assert by_make["kia"].json_body["series"] == "NAE"
+    # The first enabled in-window Kia model is used for the probe.
+    kia_make = catalog.make("kia")
+    assert kia_make is not None
+    kia_model = next(
+        model
+        for model in kia_make.models
+        if model.enabled and model.lifecycle != "retired" and catalog.years_in_window(model)
+    )
+    assert by_make["kia"].json_body["series"] == kia_model.upstream["series"]
 
     # Audi omnigraph GraphQL query uses every declared variable (no unused GraphQL vars).
     audi_body = by_make["audi"].json_body

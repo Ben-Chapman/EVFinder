@@ -24,6 +24,18 @@ def with_model_enabled(catalog: Catalog, make_slug: str, model_slug: str) -> Cat
     return replace(catalog, makes=makes)
 
 
+def with_make_disabled(catalog: Catalog, make_slug: str) -> Catalog:
+    """Return ``catalog`` with one make forced disabled (the CAT-005 gated path).
+
+    Keeps the disabled-make contract covered once every shipped make is enabled.
+    """
+    makes = tuple(
+        replace(make, enabled=False) if make.slug == make_slug else make
+        for make in catalog.makes
+    )
+    return replace(catalog, makes=makes)
+
+
 def with_model_disabled(catalog: Catalog, make_slug: str, model_slug: str) -> Catalog:
     """Return ``catalog`` with one model forced disabled (the CAT-005 gated path).
 
