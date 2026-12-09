@@ -284,25 +284,6 @@ def _unregistered_legacy_probes() -> dict[str, UpstreamRequest]:
             },
             max_retries=0,
         ),
-        "kia": UpstreamRequest(
-            method="POST",
-            url="https://www.kia.com/us/services/en/inventory/initial",
-            headers={
-                "Accept": "application/json",
-                "Content-Type": "application/json",
-                "Origin": "https://www.kia.com",
-                "Referer": "https://www.kia.com/us/en/inventory/result?zipCode=90210&seriesId=NAE&year=2026",
-            },
-            json_body={
-                "series": "NAE",
-                "year": 2026,
-                "zipCode": "90210",
-                "status": ["DS", "IT"],
-                "selectedRange": 25,
-                "currentRange": 25,
-            },
-            max_retries=0,
-        ),
         "volkswagen": UpstreamRequest(
             method="GET",
             url="https://www.vw.com/en/inventory.html",

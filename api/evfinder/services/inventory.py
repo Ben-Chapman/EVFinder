@@ -442,16 +442,56 @@ class InventoryService:
                 f"{make.name} inventory service returned unreadable data.",
             ) from exc
 
-        # Combine any additional initial requests beyond page 1 with paginated follow-ups.
-        extra_requests = list(initial_requests[1:]) + list(follow_ups)
+        # Fetch all initial searches before scheduling their follow-up pages. Each response
+        # may describe a separate year or model code, and all share one request budget.
         responses: list[UpstreamResponse] = [first_resp]
         failed_pages = 0
         unfetched_pages = 0
 
-        if extra_requests:
+        if len(initial_requests) > 1:
             try:
-                extra_ok, failed_pages, unfetched_pages = await self._fetch_extra_pages(
-                    extra_requests,
+                initial_ok, failed_pages, unfetched_pages = await self._fetch_extra_pages(
+                    initial_requests[1:],
+                    deadline_mono=deadline_mono,
+                    per_request_timeout=per_req_timeout,
+                    make_slug=make.slug,
+                    request_id=request_id,
+                )
+            except asyncio.CancelledError:
+                breaker.release_half_open()
+                raise
+            responses.extend(initial_ok)
+
+        extra_budget = max(0, max_pages - len(initial_requests))
+        follow_ups = list(follow_ups[:extra_budget])
+        for initial_resp in responses[1:]:
+            remaining = extra_budget - len(follow_ups)
+            # Inspect later initial responses even when the page budget is exhausted:
+            # an anti-bot response must stop the search before more requests are sent.
+            try:
+                additional = adapter.next_requests(
+                    initial_resp, query, max_pages=max_pages - len(follow_ups)
+                )
+            except UpstreamPayloadError, UpstreamStatusError:
+                # Preserve the adapter's treatment of malformed later pages, but propagate
+                # blocked responses before making any more upstream requests.
+                try:
+                    adapter.parse([first_resp, initial_resp], query)
+                except UpstreamPayloadError as exc:
+                    breaker.record_failure()
+                    self._metrics.adapter_errors[(make.slug, "payload")] += 1
+                    raise ApiError(
+                        502,
+                        "UPSTREAM_ERROR",
+                        f"{make.name} inventory service returned unreadable data.",
+                    ) from exc
+                continue
+            follow_ups.extend(additional[:remaining])
+
+        if follow_ups:
+            try:
+                extra_ok, extra_failed, extra_unfetched = await self._fetch_extra_pages(
+                    follow_ups,
                     deadline_mono=deadline_mono,
                     per_request_timeout=per_req_timeout,
                     make_slug=make.slug,
@@ -461,6 +501,8 @@ class InventoryService:
                 breaker.release_half_open()
                 raise
             responses.extend(extra_ok)
+            failed_pages += extra_failed
+            unfetched_pages += extra_unfetched
 
         try:
             parsed = adapter.parse(responses, query)

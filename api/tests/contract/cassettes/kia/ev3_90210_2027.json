@@ -1,0 +1,496 @@
+{
+  "vehicleCount": 8,
+  "inventoryVehicleCount": 2,
+  "inTransitVehicleCount": 6,
+  "filterSet": {
+    "series": "9AE",
+    "seriesName": "EV3",
+    "year": "2027",
+    "zipCode": "90210",
+    "page": 1,
+    "pageSize": 210,
+    "sortOrder": "DISTANCE_ASC",
+    "status": [
+      "DS",
+      "IT"
+    ],
+    "selectedRange": 250,
+    "currentRange": 250,
+    "criteriaGroups": [
+      {
+        "groupName": "Colors",
+        "alwaysOpenAccordion": false,
+        "componentType": "colors",
+        "groupCriteria": [
+          {
+            "name": "Exterior",
+            "alwaysOpenAccordian": true,
+            "componentType": "colors",
+            "elements": [
+              {
+                "value": "Aurora Black Pearl",
+                "active": true,
+                "selected": false,
+                "name": "Aurora Black Pearl",
+                "baseHex": "141414",
+                "useSwatch": false
+              },
+              {
+                "value": "Interstellar Gray",
+                "active": true,
+                "selected": false,
+                "name": "Interstellar Gray",
+                "baseHex": "61656a",
+                "useSwatch": false
+              },
+              {
+                "value": "Frost Blue",
+                "active": true,
+                "selected": false,
+                "name": "Frost Blue",
+                "baseHex": "8c9bb2",
+                "useSwatch": false
+              },
+              {
+                "value": "Morning Haze",
+                "active": true,
+                "selected": false,
+                "name": "Morning Haze",
+                "baseHex": "97a2a2",
+                "useSwatch": false
+              },
+              {
+                "value": "Snow White Pearl",
+                "active": true,
+                "selected": false,
+                "name": "Snow White Pearl",
+                "baseHex": "ffffff",
+                "useSwatch": false
+              },
+              {
+                "value": "Frost Blue / Black Roof",
+                "active": true,
+                "selected": false,
+                "name": "Frost Blue / Black Roof",
+                "useSwatch": false
+              },
+              {
+                "value": "Snow White Pearl / Black Roof",
+                "active": true,
+                "selected": false,
+                "name": "Snow White Pearl / Black Roof",
+                "useSwatch": false
+              }
+            ]
+          },
+          {
+            "name": "Interior",
+            "alwaysOpenAccordian": true,
+            "componentType": "colors",
+            "elements": [
+              {
+                "value": "Gray & Smoky Black SynTex Seat Trim",
+                "active": true,
+                "selected": false,
+                "name": "Gray & Smoky Black SynTex Seat Trim",
+                "useSwatch": true,
+                "swatchImage": "/us/content/dam/kia/us/en/vehicles/ev3/2027/swatches/interior/my27-ev3-mep-interior-swatch-gray-smokey-black-syntex.jpg"
+              },
+              {
+                "value": "Gray  W/ Pale Blue Accents SynTex Seat Trim",
+                "active": true,
+                "selected": false,
+                "name": "Gray  W/ Pale Blue Accents SynTex Seat Trim",
+                "useSwatch": true,
+                "swatchImage": "/us/content/dam/kia/us/en/vehicles/ev3/2027/swatches/interior/my27-ev3-mep-interior-swatch-gray-syntex.jpg"
+              },
+              {
+                "value": "Off-white & Gray SynTex Seat Trim",
+                "active": true,
+                "selected": false,
+                "name": "Off-white & Gray SynTex Seat Trim",
+                "useSwatch": true,
+                "swatchImage": "/us/content/dam/kia/us/en/vehicles/ev3/2027/swatches/interior/my27-ev3-mep-interior-swatch-off-white-gray-syntex.jpg"
+              },
+              {
+                "value": "Gray  W/ Neon Green Accents SynTex & Suede Seat Trim",
+                "active": true,
+                "selected": false,
+                "name": "Gray  W/ Neon Green Accents SynTex & Suede Seat Trim",
+                "useSwatch": true,
+                "swatchImage": "/us/content/dam/kia/us/en/vehicles/ev3/2027/swatches/interior/my27-ev3-mep-interior-swatch-gray-syntex-suede-seat-trim-w-neon-green-accents.jpg"
+              },
+              {
+                "value": "Gray  W/ Pale Blue Accents Cloth Seat Trim",
+                "active": true,
+                "selected": false,
+                "name": "Gray  W/ Pale Blue Accents Cloth Seat Trim",
+                "useSwatch": true,
+                "swatchImage": "/us/content/dam/kia/us/en/vehicles/ev3/2027/swatches/interior/my27-ev3-mep-interior-swatch-gray-cloth-syntex.jpg"
+              },
+              {
+                "value": "Medium Gray",
+                "active": true,
+                "selected": false,
+                "name": "Medium Gray",
+                "useSwatch": false
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "dealers": [
+      {
+        "code": "CA333",
+        "name": "Kia Santa Monica",
+        "url": "http://KIASANTAMONICA.COM",
+        "distance": "5.5",
+        "inventoryCount": 15,
+        "location": {
+          "street1": "2440 Santa Monica Blvd. ",
+          "street2": null,
+          "city": "Santa Monica",
+          "state": "CA",
+          "zipCode": "90404",
+          "latitude": "34.03193",
+          "longitude": "-118.47563"
+        }
+      }
+    ]
+  },
+  "inventoryVehicles": [
+    {
+      "year": "2027",
+      "model": "EV3",
+      "modelCode": "9AE5455",
+      "trim": "Wind",
+      "dealer": {
+        "code": "CA333",
+        "name": "Kia Santa Monica",
+        "distance": "5.5",
+        "url": "http://KIASANTAMONICA.COM",
+        "vdp_URL": null
+      },
+      "vin": "3KMDBDDC4VE006466",
+      "msrp": "41185",
+      "dealerPrice": "40368",
+      "seriesId": "9AE",
+      "edwTrim": "WIND AWD",
+      "status": "DS",
+      "extColor": "Aurora Black Pearl",
+      "intColor": "Gray & Smoky Black SynTex Seat Trim",
+      "packageList": [
+        "NACS Charge Port AC/DC Adapter Package",
+        "Wind AWD Nightfall Package"
+      ],
+      "exteriorImages": {
+        "exteriorProfile": "/us/content/dam/kia/us/en/vehicles/ev3/2027/trims/wind-awd-night/exterior/141414/360/05.png",
+        "exterior360": "/us/content/dam/kia/us/en/vehicles/ev3/2027/trims/wind-awd-night/exterior/141414/360"
+      },
+      "transmission": {
+        "id": 1548169216,
+        "transmission": "Awd Auto"
+      },
+      "drivetrain": {
+        "id": 1906432753,
+        "drivetrain": "All-Wheel Drive (AWD)",
+        "description": "AWD"
+      },
+      "engineCylinders": {
+        "id": 940580340,
+        "engineCylinders": "Electric Motor"
+      }
+    },
+    {
+      "year": "2027",
+      "model": "EV3",
+      "modelCode": "9AE4265",
+      "trim": "Land",
+      "dealer": {
+        "code": "CA333",
+        "name": "Kia Santa Monica",
+        "distance": "5.5",
+        "url": "http://KIASANTAMONICA.COM",
+        "vdp_URL": null
+      },
+      "vin": "3KMDC4DA9VE009746",
+      "msrp": "39985",
+      "dealerPrice": "39213",
+      "seriesId": "9AE",
+      "edwTrim": "LAND FWD",
+      "status": "IT",
+      "extColor": "Interstellar Gray",
+      "intColor": "Gray & Smoky Black SynTex Seat Trim",
+      "packageList": [
+        "NACS Charge Port AC/DC Adapter Package"
+      ],
+      "exteriorImages": {
+        "exteriorProfile": "/us/content/dam/kia/us/en/vehicles/ev3/2027/trims/land-fwd/exterior/61656a/360/05.png",
+        "exterior360": "/us/content/dam/kia/us/en/vehicles/ev3/2027/trims/land-fwd/exterior/61656a/360"
+      },
+      "transmission": {
+        "id": 1424052133,
+        "transmission": "Fwd Auto"
+      },
+      "drivetrain": {
+        "id": 1066568525,
+        "drivetrain": "Front-Wheel Drive (FWD)",
+        "description": "FWD"
+      },
+      "engineCylinders": {
+        "id": 2139297813,
+        "engineCylinders": "Electric Motor"
+      }
+    },
+    {
+      "year": "2027",
+      "model": "EV3",
+      "modelCode": "9AE5475",
+      "trim": "GT-Line",
+      "dealer": {
+        "code": "CA333",
+        "name": "Kia Santa Monica",
+        "distance": "5.5",
+        "url": "http://KIASANTAMONICA.COM",
+        "vdp_URL": null
+      },
+      "vin": "3KMDEDDCXVE010304",
+      "msrp": "44985",
+      "dealerPrice": "43675",
+      "seriesId": "9AE",
+      "edwTrim": "GTL AWD",
+      "status": "IT",
+      "extColor": "Interstellar Gray",
+      "intColor": "Off-white & Gray SynTex Seat Trim",
+      "packageList": [
+        "NACS Charge Port AC/DC Adapter Package"
+      ],
+      "exteriorImages": {
+        "exteriorProfile": "/us/content/dam/kia/us/en/vehicles/ev3/2027/trims/gt-line-awd/exterior/61656a/360/05.png",
+        "exterior360": "/us/content/dam/kia/us/en/vehicles/ev3/2027/trims/gt-line-awd/exterior/61656a/360"
+      },
+      "transmission": {
+        "id": 1548169216,
+        "transmission": "Awd Auto"
+      },
+      "drivetrain": {
+        "id": 1906432753,
+        "drivetrain": "All-Wheel Drive (AWD)",
+        "description": "AWD"
+      },
+      "engineCylinders": {
+        "id": 940580340,
+        "engineCylinders": "Electric Motor"
+      }
+    },
+    {
+      "year": "2027",
+      "model": "EV3",
+      "modelCode": "9AE4265",
+      "trim": "Land",
+      "dealer": {
+        "code": "CA333",
+        "name": "Kia Santa Monica",
+        "distance": "5.5",
+        "url": "http://KIASANTAMONICA.COM",
+        "vdp_URL": null
+      },
+      "vin": "3KMDC4DA5VE009744",
+      "msrp": "39985",
+      "dealerPrice": "39213",
+      "seriesId": "9AE",
+      "edwTrim": "LAND FWD",
+      "status": "IT",
+      "extColor": "Interstellar Gray",
+      "intColor": "Gray & Smoky Black SynTex Seat Trim",
+      "packageList": [
+        "NACS Charge Port AC/DC Adapter Package"
+      ],
+      "exteriorImages": {
+        "exteriorProfile": "/us/content/dam/kia/us/en/vehicles/ev3/2027/trims/land-fwd/exterior/61656a/360/05.png",
+        "exterior360": "/us/content/dam/kia/us/en/vehicles/ev3/2027/trims/land-fwd/exterior/61656a/360"
+      },
+      "transmission": {
+        "id": 1424052133,
+        "transmission": "Fwd Auto"
+      },
+      "drivetrain": {
+        "id": 1066568525,
+        "drivetrain": "Front-Wheel Drive (FWD)",
+        "description": "FWD"
+      },
+      "engineCylinders": {
+        "id": 2139297813,
+        "engineCylinders": "Electric Motor"
+      }
+    },
+    {
+      "year": "2027",
+      "model": "EV3",
+      "modelCode": "9AE5455",
+      "trim": "Wind",
+      "dealer": {
+        "code": "CA333",
+        "name": "Kia Santa Monica",
+        "distance": "5.5",
+        "url": "http://KIASANTAMONICA.COM",
+        "vdp_URL": null
+      },
+      "vin": "3KMDBDDC7VE009975",
+      "msrp": "41185",
+      "dealerPrice": "40368",
+      "seriesId": "9AE",
+      "edwTrim": "WIND AWD",
+      "status": "IT",
+      "extColor": "Morning Haze",
+      "intColor": "Gray & Smoky Black SynTex Seat Trim",
+      "packageList": [
+        "NACS Charge Port AC/DC Adapter Package",
+        "Wind AWD Nightfall Package"
+      ],
+      "exteriorImages": {
+        "exteriorProfile": "/us/content/dam/kia/us/en/vehicles/ev3/2027/trims/wind-awd-night/exterior/97a2a2/360/05.png",
+        "exterior360": "/us/content/dam/kia/us/en/vehicles/ev3/2027/trims/wind-awd-night/exterior/97a2a2/360"
+      },
+      "transmission": {
+        "id": 1548169216,
+        "transmission": "Awd Auto"
+      },
+      "drivetrain": {
+        "id": 1906432753,
+        "drivetrain": "All-Wheel Drive (AWD)",
+        "description": "AWD"
+      },
+      "engineCylinders": {
+        "id": 940580340,
+        "engineCylinders": "Electric Motor"
+      }
+    },
+    {
+      "year": "2027",
+      "model": "EV3",
+      "modelCode": "9AE4255",
+      "trim": "Wind",
+      "dealer": {
+        "code": "CA333",
+        "name": "Kia Santa Monica",
+        "distance": "5.5",
+        "url": "http://KIASANTAMONICA.COM",
+        "vdp_URL": null
+      },
+      "vin": "3KMDB4DA1VE010425",
+      "msrp": "37985",
+      "dealerPrice": "37225",
+      "seriesId": "9AE",
+      "edwTrim": "WIND FWD",
+      "status": "IT",
+      "extColor": "Morning Haze",
+      "intColor": "Gray & Smoky Black SynTex Seat Trim",
+      "packageList": [
+        "NACS Charge Port AC/DC Adapter Package",
+        "Wind FWD Nightfall Package"
+      ],
+      "exteriorImages": {
+        "exteriorProfile": "/us/content/dam/kia/us/en/vehicles/ev3/2027/trims/wind-fwd/exterior/97a2a2/360/05.png",
+        "exterior360": "/us/content/dam/kia/us/en/vehicles/ev3/2027/trims/wind-fwd/exterior/97a2a2/360"
+      },
+      "transmission": {
+        "id": 1424052133,
+        "transmission": "Fwd Auto"
+      },
+      "drivetrain": {
+        "id": 1066568525,
+        "drivetrain": "Front-Wheel Drive (FWD)",
+        "description": "FWD"
+      },
+      "engineCylinders": {
+        "id": 2139297813,
+        "engineCylinders": "Electric Motor"
+      }
+    },
+    {
+      "year": "2027",
+      "model": "EV3",
+      "modelCode": "9AE4265",
+      "trim": "Land",
+      "dealer": {
+        "code": "CA333",
+        "name": "Kia Santa Monica",
+        "distance": "5.5",
+        "url": "http://KIASANTAMONICA.COM",
+        "vdp_URL": null
+      },
+      "vin": "3KMDC4DA8VE009107",
+      "msrp": "40430",
+      "dealerPrice": "39628",
+      "seriesId": "9AE",
+      "edwTrim": "LAND FWD",
+      "status": "DS",
+      "extColor": "Snow White Pearl",
+      "intColor": "Gray & Smoky Black SynTex Seat Trim",
+      "packageList": [
+        "NACS Charge Port AC/DC Adapter Package"
+      ],
+      "exteriorImages": {
+        "exteriorProfile": "/us/content/dam/kia/us/en/vehicles/ev3/2027/trims/land-fwd/exterior/ffffff/360/05.png",
+        "exterior360": "/us/content/dam/kia/us/en/vehicles/ev3/2027/trims/land-fwd/exterior/ffffff/360"
+      },
+      "transmission": {
+        "id": 1424052133,
+        "transmission": "Fwd Auto"
+      },
+      "drivetrain": {
+        "id": 1066568525,
+        "drivetrain": "Front-Wheel Drive (FWD)",
+        "description": "FWD"
+      },
+      "engineCylinders": {
+        "id": 2139297813,
+        "engineCylinders": "Electric Motor"
+      }
+    },
+    {
+      "year": "2027",
+      "model": "EV3",
+      "modelCode": "9AE5455",
+      "trim": "Wind",
+      "dealer": {
+        "code": "CA333",
+        "name": "Kia Santa Monica",
+        "distance": "5.5",
+        "url": "http://KIASANTAMONICA.COM",
+        "vdp_URL": null
+      },
+      "vin": "3KMDBDDC4VE010002",
+      "msrp": "41630",
+      "dealerPrice": "40783",
+      "seriesId": "9AE",
+      "edwTrim": "WIND AWD",
+      "status": "IT",
+      "extColor": "Snow White Pearl",
+      "intColor": "Gray & Smoky Black SynTex Seat Trim",
+      "packageList": [
+        "NACS Charge Port AC/DC Adapter Package",
+        "Wind AWD Nightfall Package"
+      ],
+      "exteriorImages": {
+        "exteriorProfile": "/us/content/dam/kia/us/en/vehicles/ev3/2027/trims/wind-awd-night/exterior/ffffff/360/05.png",
+        "exterior360": "/us/content/dam/kia/us/en/vehicles/ev3/2027/trims/wind-awd-night/exterior/ffffff/360"
+      },
+      "transmission": {
+        "id": 1548169216,
+        "transmission": "Awd Auto"
+      },
+      "drivetrain": {
+        "id": 1906432753,
+        "drivetrain": "All-Wheel Drive (AWD)",
+        "description": "AWD"
+      },
+      "engineCylinders": {
+        "id": 940580340,
+        "engineCylinders": "Electric Motor"
+      }
+    }
+  ]
+}

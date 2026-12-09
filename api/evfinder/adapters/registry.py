@@ -12,12 +12,16 @@ from typing import cast
 
 from evfinder.adapters.base import Adapter, AdapterRegistry
 from evfinder.adapters.hyundai import HyundaiAdapter
+from evfinder.adapters.kia import KiaAdapter
 from evfinder.settings import Settings
 
 AdapterFactory = type[Adapter] | Callable[[Settings], Adapter]
 
 # Wave 1 lanes append their adapter class (or Settings -> Adapter factory) here in one line.
-REGISTERED_ADAPTERS: tuple[AdapterFactory, ...] = (HyundaiAdapter,)
+REGISTERED_ADAPTERS: tuple[AdapterFactory, ...] = (
+    HyundaiAdapter,
+    KiaAdapter,
+)
 
 
 def build_adapter(factory: AdapterFactory, cfg: Settings) -> Adapter:

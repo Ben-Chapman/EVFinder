@@ -1,0 +1,310 @@
+{
+  "vehicleCount": 5,
+  "inventoryVehicleCount": 5,
+  "inTransitVehicleCount": 0,
+  "filterSet": {
+    "series": "NAE",
+    "seriesName": "EV6",
+    "year": "2025",
+    "zipCode": "90210",
+    "page": 1,
+    "pageSize": 210,
+    "sortOrder": "DISTANCE_ASC",
+    "status": [
+      "DS",
+      "IT"
+    ],
+    "selectedRange": 250,
+    "currentRange": 250,
+    "criteriaGroups": [
+      {
+        "groupName": "Colors",
+        "alwaysOpenAccordion": false,
+        "componentType": "colors",
+        "groupCriteria": [
+          {
+            "name": "Exterior",
+            "alwaysOpenAccordian": true,
+            "componentType": "colors",
+            "elements": [
+              {
+                "value": "Wolf Gray",
+                "active": true,
+                "selected": false,
+                "name": "Wolf Gray",
+                "useSwatch": false
+              },
+              {
+                "value": "Glacial White Pearl",
+                "active": true,
+                "selected": false,
+                "name": "Glacial White Pearl",
+                "useSwatch": false
+              },
+              {
+                "value": "Ebony Black",
+                "active": true,
+                "selected": false,
+                "name": "Ebony Black",
+                "useSwatch": false
+              },
+              {
+                "value": "Panthera Metal",
+                "active": true,
+                "selected": false,
+                "name": "Panthera Metal",
+                "useSwatch": false
+              }
+            ]
+          },
+          {
+            "name": "Interior",
+            "alwaysOpenAccordian": true,
+            "componentType": "colors",
+            "elements": [
+              {
+                "value": "Black",
+                "active": true,
+                "selected": false,
+                "name": "Black",
+                "useSwatch": false
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "dealers": [
+      {
+        "code": "IN036",
+        "name": "Michigan City Kia",
+        "url": "http://MICHIGANCITYKIA.COM",
+        "distance": "1789.9776217672468",
+        "inventoryCount": 1,
+        "location": {
+          "street1": "710 Us - 20 ",
+          "street2": null,
+          "city": "Michigan City",
+          "state": "IN",
+          "zipCode": "46360",
+          "latitude": "41.68316",
+          "longitude": "-86.88222"
+        }
+      },
+      {
+        "code": "KY012",
+        "name": "Kia Store East",
+        "url": "http://KIASTOREEAST.COM",
+        "distance": "1846.001868563375",
+        "inventoryCount": 2,
+        "location": {
+          "street1": "7301 New Lagrange Road ",
+          "street2": null,
+          "city": "Louisville",
+          "state": "KY",
+          "zipCode": "40222",
+          "latitude": "38.25042",
+          "longitude": "-85.6163"
+        }
+      },
+      {
+        "code": "MI012",
+        "name": "Lafontaine Kia of Dearborn",
+        "url": "http://LAFONTAINEKIA.COM",
+        "distance": "1979.2724156662025",
+        "inventoryCount": 2,
+        "location": {
+          "street1": "2027 S. Telegraph Rd. ",
+          "street2": null,
+          "city": "Dearborn",
+          "state": "MI",
+          "zipCode": "48124",
+          "latitude": "42.29651",
+          "longitude": "-83.2707"
+        }
+      }
+    ]
+  },
+  "inventoryVehicles": [
+    {
+      "year": "2025",
+      "model": "EV6",
+      "modelCode": "NAE4365",
+      "trim": "GT-Line RWD",
+      "dealer": {
+        "code": "IN036",
+        "name": "Michigan City Kia",
+        "distance": "1789.9776217672468",
+        "url": "http://MICHIGANCITYKIA.COM",
+        "vdp_URL": null
+      },
+      "vin": "5XYC44JA8SG014189",
+      "msrp": "55915",
+      "dealerPrice": "54518",
+      "seriesId": "NAE",
+      "edwTrim": "GTL RWD",
+      "status": "DS",
+      "extColor": "Wolf Gray",
+      "intColor": "Black",
+      "packageList": null,
+      "exteriorImages": null,
+      "transmission": {
+        "id": 1985164593,
+        "transmission": "Rwd Auto"
+      },
+      "drivetrain": {
+        "id": 1221589808,
+        "drivetrain": "Rear-Wheel Drive (RWD)",
+        "description": "RWD"
+      },
+      "engineCylinders": {
+        "id": -919945074,
+        "engineCylinders": "Electric Motor"
+      }
+    },
+    {
+      "year": "2025",
+      "model": "EV6",
+      "modelCode": "NAE4345",
+      "trim": "Light Long Range RWD",
+      "dealer": {
+        "code": "KY012",
+        "name": "Kia Store East",
+        "distance": "1846.001868563375",
+        "url": "http://KIASTOREEAST.COM",
+        "vdp_URL": null
+      },
+      "vin": "5XYC34JA3SG010716",
+      "msrp": "50410",
+      "dealerPrice": "49336",
+      "seriesId": "NAE",
+      "edwTrim": "LT LR RWD",
+      "status": "DS",
+      "extColor": "Ebony Black",
+      "intColor": "Black",
+      "packageList": null,
+      "exteriorImages": null,
+      "transmission": {
+        "id": 1985164593,
+        "transmission": "Rwd Auto"
+      },
+      "drivetrain": {
+        "id": 1221589808,
+        "drivetrain": "Rear-Wheel Drive (RWD)",
+        "description": "RWD"
+      },
+      "engineCylinders": {
+        "id": -919945074,
+        "engineCylinders": "Electric Motor"
+      }
+    },
+    {
+      "year": "2025",
+      "model": "EV6",
+      "modelCode": "NAE4345",
+      "trim": "Light Long Range RWD",
+      "dealer": {
+        "code": "KY012",
+        "name": "Kia Store East",
+        "distance": "1846.001868563375",
+        "url": "http://KIASTOREEAST.COM",
+        "vdp_URL": null
+      },
+      "vin": "5XYC34JA3SG010313",
+      "msrp": "47915",
+      "dealerPrice": "46956",
+      "seriesId": "NAE",
+      "edwTrim": "LT LR RWD",
+      "status": "DS",
+      "extColor": "Panthera Metal",
+      "intColor": "Black",
+      "packageList": null,
+      "exteriorImages": null,
+      "transmission": {
+        "id": 1985164593,
+        "transmission": "Rwd Auto"
+      },
+      "drivetrain": {
+        "id": 1221589808,
+        "drivetrain": "Rear-Wheel Drive (RWD)",
+        "description": "RWD"
+      },
+      "engineCylinders": {
+        "id": -919945074,
+        "engineCylinders": "Electric Motor"
+      }
+    },
+    {
+      "year": "2025",
+      "model": "EV6",
+      "modelCode": "NAE5445",
+      "trim": "Light Long Range AWD",
+      "dealer": {
+        "code": "MI012",
+        "name": "Lafontaine Kia of Dearborn",
+        "distance": "1979.2724156662025",
+        "url": "http://LAFONTAINEKIA.COM",
+        "vdp_URL": null
+      },
+      "vin": "5XYC3DJC3SG007221",
+      "msrp": "52475",
+      "dealerPrice": "51652",
+      "seriesId": "NAE",
+      "edwTrim": "LT LR AWD",
+      "status": "DS",
+      "extColor": "Glacial White Pearl",
+      "intColor": "Black",
+      "packageList": null,
+      "exteriorImages": null,
+      "transmission": {
+        "id": 1548169216,
+        "transmission": "Awd Auto"
+      },
+      "drivetrain": {
+        "id": 1906432753,
+        "drivetrain": "All-Wheel Drive (AWD)",
+        "description": "AWD"
+      },
+      "engineCylinders": {
+        "id": 294088969,
+        "engineCylinders": "Electric Motor"
+      }
+    },
+    {
+      "year": "2025",
+      "model": "EV6",
+      "modelCode": "NAE5445",
+      "trim": "Light Long Range AWD",
+      "dealer": {
+        "code": "MI012",
+        "name": "Lafontaine Kia of Dearborn",
+        "distance": "1979.2724156662025",
+        "url": "http://LAFONTAINEKIA.COM",
+        "vdp_URL": null
+      },
+      "vin": "5XYC3DJC4SG006305",
+      "msrp": "54475",
+      "dealerPrice": "53581",
+      "seriesId": "NAE",
+      "edwTrim": "LT LR AWD",
+      "status": "DS",
+      "extColor": "Glacial White Pearl",
+      "intColor": "Black",
+      "packageList": null,
+      "exteriorImages": null,
+      "transmission": {
+        "id": 1548169216,
+        "transmission": "Awd Auto"
+      },
+      "drivetrain": {
+        "id": 1906432753,
+        "drivetrain": "All-Wheel Drive (AWD)",
+        "description": "AWD"
+      },
+      "engineCylinders": {
+        "id": 294088969,
+        "engineCylinders": "Electric Motor"
+      }
+    }
+  ]
+}

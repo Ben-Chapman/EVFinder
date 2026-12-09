@@ -116,9 +116,13 @@ async def test_probe_egress_all_pass_recommends_httpx2_default() -> None:
     assert by_make["genesis"].url == "https://www.genesis.com/bin/api/v2/inventory/search"
     assert "genesis.com" in by_make["genesis"].headers["Referer"]
 
-    # Kia initial search with Origin/Referer and three-letter series code.
-    assert by_make["kia"].headers["Origin"] == "https://www.kia.com"
-    assert "kia.com" in by_make["kia"].headers["Referer"]
+    # Kia's probe comes from its adapter's build_requests: genuine identity only (the declared
+    # Referer exception applies to vinInfo detail, never to search).
+    assert by_make["kia"].url == "https://www.kia.com/us/services/en/inventory/initial"
+    assert by_make["kia"].headers == {
+        "Accept": "application/json",
+        "Content-Type": "application/json",
+    }
     assert by_make["kia"].json_body is not None
     assert by_make["kia"].json_body["series"] == "NAE"
 

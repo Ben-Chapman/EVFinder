@@ -1,0 +1,475 @@
+{
+  "vehicleCount": 8,
+  "inventoryVehicleCount": 8,
+  "inTransitVehicleCount": 0,
+  "filterSet": {
+    "series": "GAE",
+    "seriesName": "Niro EV",
+    "year": "2026",
+    "zipCode": "90210",
+    "page": 1,
+    "pageSize": 210,
+    "sortOrder": "DISTANCE_ASC",
+    "status": [
+      "DS",
+      "IT"
+    ],
+    "selectedRange": 250,
+    "currentRange": 250,
+    "criteriaGroups": [
+      {
+        "groupName": "Colors",
+        "alwaysOpenAccordion": false,
+        "componentType": "colors",
+        "groupCriteria": [
+          {
+            "name": "Exterior",
+            "alwaysOpenAccordian": true,
+            "componentType": "colors",
+            "elements": [
+              {
+                "value": "Aurora Black Pearl",
+                "active": true,
+                "selected": false,
+                "name": "Aurora Black Pearl",
+                "baseHex": "141414",
+                "useSwatch": false
+              },
+              {
+                "value": "Interstellar Gray",
+                "active": true,
+                "selected": false,
+                "name": "Interstellar Gray",
+                "baseHex": "61656a",
+                "useSwatch": false
+              },
+              {
+                "value": "Runway Red",
+                "active": true,
+                "selected": false,
+                "name": "Runway Red",
+                "baseHex": "c0393c",
+                "useSwatch": false
+              },
+              {
+                "value": "Cityscape Green",
+                "active": true,
+                "selected": false,
+                "name": "Cityscape Green",
+                "baseHex": "647268",
+                "useSwatch": false
+              },
+              {
+                "value": "Mineral Blue",
+                "active": true,
+                "selected": false,
+                "name": "Mineral Blue",
+                "baseHex": "738ba5",
+                "useSwatch": false
+              },
+              {
+                "value": "Steel Gray",
+                "active": true,
+                "selected": false,
+                "name": "Steel Gray",
+                "baseHex": "adb0b3",
+                "useSwatch": false
+              },
+              {
+                "value": "Snow White Pearl",
+                "active": true,
+                "selected": false,
+                "name": "Snow White Pearl",
+                "baseHex": "ffffff",
+                "useSwatch": false
+              }
+            ]
+          },
+          {
+            "name": "Interior",
+            "alwaysOpenAccordian": true,
+            "componentType": "colors",
+            "elements": [
+              {
+                "value": "Charcoal SynTex & Cloth Seat Trim",
+                "active": true,
+                "selected": false,
+                "name": "Charcoal SynTex & Cloth Seat Trim",
+                "useSwatch": true,
+                "swatchImage": "/us/content/dam/kia/us/en/vehicles/niro-ev/2026/swatches/kia_2025_niro-ev_interior-swatches_charcoal-syntex-cloth.png"
+              },
+              {
+                "value": "Perforated, Charcoal Syntex Seat Trim Perforated SynTex Seat Trim",
+                "active": true,
+                "selected": false,
+                "name": "Perforated, Charcoal Syntex Seat Trim Perforated SynTex Seat Trim",
+                "useSwatch": true,
+                "swatchImage": "/us/content/dam/kia/us/en/vehicles/niro-ev/2026/swatches/kia_2025_niro-ev_interior-swatches_perforated-charcoal-syntex.png"
+              },
+              {
+                "value": "Charcoal",
+                "active": true,
+                "selected": false,
+                "name": "Charcoal",
+                "useSwatch": false
+              },
+              {
+                "value": "Perforated, Gray & Charcoal Syntex Seat Trim Perforated SynTex Seat Trim",
+                "active": true,
+                "selected": false,
+                "name": "Perforated, Gray & Charcoal Syntex Seat Trim Perforated SynTex Seat Trim",
+                "useSwatch": true,
+                "swatchImage": "/us/content/dam/kia/us/en/vehicles/niro-ev/2026/swatches/kia_2025_niro-ev_interior-swatches_perforated-gray-charcoal-syntex.png"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "dealers": [
+      {
+        "code": "CA320",
+        "name": "Van Nuys Kia",
+        "url": "http://VANNUYSKIA.COM",
+        "distance": "7.1",
+        "inventoryCount": 2,
+        "location": {
+          "street1": "6115 Van Nuys Blvd. ",
+          "street2": null,
+          "city": "Van Nuys",
+          "state": "CA",
+          "zipCode": "91401",
+          "latitude": "34.18136",
+          "longitude": "-118.44925"
+        }
+      },
+      {
+        "code": "CA335",
+        "name": "Kia of Cerritos",
+        "url": "http://KIACERRITOS.COM",
+        "distance": "23.1",
+        "inventoryCount": 1,
+        "location": {
+          "street1": "18201 Studebaker Road ",
+          "street2": null,
+          "city": "Cerritos",
+          "state": "CA",
+          "zipCode": "90703",
+          "latitude": "33.86719",
+          "longitude": "-118.10037"
+        }
+      },
+      {
+        "code": "CA342",
+        "name": "Sutherlin Kia",
+        "url": "http://SUTHERLINKIA.COM",
+        "distance": "36.3",
+        "inventoryCount": 1,
+        "location": {
+          "street1": "18835 Beach Blvd. ",
+          "street2": null,
+          "city": "Huntington Beach",
+          "state": "CA",
+          "zipCode": "92648",
+          "latitude": "33.6887",
+          "longitude": "-117.98943"
+        }
+      },
+      {
+        "code": "CA336",
+        "name": "Trust Palmdale Kia",
+        "url": "http://TRUSTKIA.COM",
+        "distance": "38.1",
+        "inventoryCount": 8,
+        "location": {
+          "street1": "438 Auto Vista Drive ",
+          "street2": null,
+          "city": "Palmdale",
+          "state": "CA",
+          "zipCode": "93551",
+          "latitude": "34.59254",
+          "longitude": "-118.13793"
+        }
+      }
+    ]
+  },
+  "inventoryVehicles": [
+    {
+      "year": "2026",
+      "model": "Niro EV",
+      "modelCode": "GAE1285",
+      "trim": "Wave",
+      "dealer": {
+        "code": "CA320",
+        "name": "Van Nuys Kia",
+        "distance": "7.1",
+        "url": "http://VANNUYSKIA.COM",
+        "vdp_URL": null
+      },
+      "vin": "KNDCT3L11T5158445",
+      "msrp": "46835",
+      "dealerPrice": "45423",
+      "seriesId": "GAE",
+      "edwTrim": "WAVE",
+      "status": "DS",
+      "extColor": "Aurora Black Pearl",
+      "intColor": "Charcoal",
+      "packageList": null,
+      "exteriorImages": null,
+      "transmission": {
+        "id": 1424052133,
+        "transmission": "Fwd Auto"
+      },
+      "drivetrain": null,
+      "engineCylinders": {
+        "id": 2139297813,
+        "engineCylinders": "Electric Motor"
+      }
+    },
+    {
+      "year": "2026",
+      "model": "Niro EV",
+      "modelCode": "GAE1285",
+      "trim": "Wave",
+      "dealer": {
+        "code": "CA320",
+        "name": "Van Nuys Kia",
+        "distance": "7.1",
+        "url": "http://VANNUYSKIA.COM",
+        "vdp_URL": null
+      },
+      "vin": "KNDCT3L12T5156879",
+      "msrp": "46835",
+      "dealerPrice": "45423",
+      "seriesId": "GAE",
+      "edwTrim": "WAVE",
+      "status": "DS",
+      "extColor": "Aurora Black Pearl",
+      "intColor": "Charcoal",
+      "packageList": null,
+      "exteriorImages": null,
+      "transmission": {
+        "id": 1424052133,
+        "transmission": "Fwd Auto"
+      },
+      "drivetrain": null,
+      "engineCylinders": {
+        "id": 2139297813,
+        "engineCylinders": "Electric Motor"
+      }
+    },
+    {
+      "year": "2026",
+      "model": "Niro EV",
+      "modelCode": "GAE1245",
+      "trim": "WIND",
+      "dealer": {
+        "code": "CA335",
+        "name": "Kia of Cerritos",
+        "distance": "23.1",
+        "url": "http://KIACERRITOS.COM",
+        "vdp_URL": null
+      },
+      "vin": "KNDCR3L12T5158226",
+      "msrp": "41835",
+      "dealerPrice": "40972",
+      "seriesId": "GAE",
+      "edwTrim": "WIND",
+      "status": "DS",
+      "extColor": "Aurora Black Pearl",
+      "intColor": "Charcoal SynTex & Cloth Seat Trim",
+      "packageList": null,
+      "exteriorImages": {
+        "exteriorProfile": "/us/content/dam/kia/us/en/vehicles/niro-ev/2026/trims/wind/exterior/141414/360/04.png",
+        "exterior360": "/us/content/dam/kia/us/en/vehicles/niro-ev/2026/trims/wind/exterior/141414/360"
+      },
+      "transmission": {
+        "id": 1424052133,
+        "transmission": "Fwd Auto"
+      },
+      "drivetrain": null,
+      "engineCylinders": {
+        "id": 2139297813,
+        "engineCylinders": "Electric Motor"
+      }
+    },
+    {
+      "year": "2026",
+      "model": "Niro EV",
+      "modelCode": "GAE1245",
+      "trim": "WIND",
+      "dealer": {
+        "code": "CA342",
+        "name": "Sutherlin Kia",
+        "distance": "36.3",
+        "url": "http://SUTHERLINKIA.COM",
+        "vdp_URL": null
+      },
+      "vin": "KNDCR3L11T5160601",
+      "msrp": "41575",
+      "dealerPrice": "40716",
+      "seriesId": "GAE",
+      "edwTrim": "WIND",
+      "status": "DS",
+      "extColor": "Cityscape Green",
+      "intColor": "Charcoal SynTex & Cloth Seat Trim",
+      "packageList": null,
+      "exteriorImages": {
+        "exteriorProfile": "/us/content/dam/kia/us/en/vehicles/niro-ev/2026/trims/wind/exterior/8b928f/360/04.png",
+        "exterior360": "/us/content/dam/kia/us/en/vehicles/niro-ev/2026/trims/wind/exterior/8b928f/360"
+      },
+      "transmission": {
+        "id": 1424052133,
+        "transmission": "Fwd Auto"
+      },
+      "drivetrain": null,
+      "engineCylinders": {
+        "id": 2139297813,
+        "engineCylinders": "Electric Motor"
+      }
+    },
+    {
+      "year": "2026",
+      "model": "Niro EV",
+      "modelCode": "GAE1285",
+      "trim": "Wave",
+      "dealer": {
+        "code": "CA336",
+        "name": "Trust Palmdale Kia",
+        "distance": "38.1",
+        "url": "http://TRUSTKIA.COM",
+        "vdp_URL": null
+      },
+      "vin": "KNDCT3L17T5159230",
+      "msrp": "46995",
+      "dealerPrice": "45557",
+      "seriesId": "GAE",
+      "edwTrim": "WAVE",
+      "status": "DS",
+      "extColor": "Aurora Black Pearl",
+      "intColor": "Charcoal",
+      "packageList": null,
+      "exteriorImages": null,
+      "transmission": {
+        "id": 1424052133,
+        "transmission": "Fwd Auto"
+      },
+      "drivetrain": null,
+      "engineCylinders": {
+        "id": 2139297813,
+        "engineCylinders": "Electric Motor"
+      }
+    },
+    {
+      "year": "2026",
+      "model": "Niro EV",
+      "modelCode": "GAE1245",
+      "trim": "WIND",
+      "dealer": {
+        "code": "CA336",
+        "name": "Trust Palmdale Kia",
+        "distance": "38.1",
+        "url": "http://TRUSTKIA.COM",
+        "vdp_URL": null
+      },
+      "vin": "KNDCR3L13T5160938",
+      "msrp": "43050",
+      "dealerPrice": "42113",
+      "seriesId": "GAE",
+      "edwTrim": "WIND",
+      "status": "DS",
+      "extColor": "Cityscape Green",
+      "intColor": "Charcoal SynTex & Cloth Seat Trim",
+      "packageList": [
+        "Wind Preserve Package"
+      ],
+      "exteriorImages": {
+        "exteriorProfile": "/us/content/dam/kia/us/en/vehicles/niro-ev/2026/trims/wind/exterior/8b928f/360/04.png",
+        "exterior360": "/us/content/dam/kia/us/en/vehicles/niro-ev/2026/trims/wind/exterior/8b928f/360"
+      },
+      "transmission": {
+        "id": 1424052133,
+        "transmission": "Fwd Auto"
+      },
+      "drivetrain": null,
+      "engineCylinders": {
+        "id": 2139297813,
+        "engineCylinders": "Electric Motor"
+      }
+    },
+    {
+      "year": "2026",
+      "model": "Niro EV",
+      "modelCode": "GAE1245",
+      "trim": "WIND",
+      "dealer": {
+        "code": "CA336",
+        "name": "Trust Palmdale Kia",
+        "distance": "38.1",
+        "url": "http://TRUSTKIA.COM",
+        "vdp_URL": null
+      },
+      "vin": "KNDCR3L12T5160624",
+      "msrp": "43050",
+      "dealerPrice": "42113",
+      "seriesId": "GAE",
+      "edwTrim": "WIND",
+      "status": "DS",
+      "extColor": "Steel Gray",
+      "intColor": "Charcoal SynTex & Cloth Seat Trim",
+      "packageList": [
+        "Wind Preserve Package"
+      ],
+      "exteriorImages": {
+        "exteriorProfile": "/us/content/dam/kia/us/en/vehicles/niro-ev/2026/trims/wind/exterior/adb0b3/360/04.png",
+        "exterior360": "/us/content/dam/kia/us/en/vehicles/niro-ev/2026/trims/wind/exterior/adb0b3/360"
+      },
+      "transmission": {
+        "id": 1424052133,
+        "transmission": "Fwd Auto"
+      },
+      "drivetrain": null,
+      "engineCylinders": {
+        "id": 2139297813,
+        "engineCylinders": "Electric Motor"
+      }
+    },
+    {
+      "year": "2026",
+      "model": "Niro EV",
+      "modelCode": "GAE1245",
+      "trim": "WIND",
+      "dealer": {
+        "code": "CA336",
+        "name": "Trust Palmdale Kia",
+        "distance": "38.1",
+        "url": "http://TRUSTKIA.COM",
+        "vdp_URL": null
+      },
+      "vin": "KNDCR3L14T5160821",
+      "msrp": "43050",
+      "dealerPrice": "42113",
+      "seriesId": "GAE",
+      "edwTrim": "WIND",
+      "status": "DS",
+      "extColor": "Cityscape Green",
+      "intColor": "Charcoal SynTex & Cloth Seat Trim",
+      "packageList": [
+        "Wind Preserve Package"
+      ],
+      "exteriorImages": {
+        "exteriorProfile": "/us/content/dam/kia/us/en/vehicles/niro-ev/2026/trims/wind/exterior/8b928f/360/04.png",
+        "exterior360": "/us/content/dam/kia/us/en/vehicles/niro-ev/2026/trims/wind/exterior/8b928f/360"
+      },
+      "transmission": {
+        "id": 1424052133,
+        "transmission": "Fwd Auto"
+      },
+      "drivetrain": null,
+      "engineCylinders": {
+        "id": 2139297813,
+        "engineCylinders": "Electric Motor"
+      }
+    }
+  ]
+}

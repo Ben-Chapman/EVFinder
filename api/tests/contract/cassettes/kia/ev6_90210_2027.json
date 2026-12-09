@@ -1,0 +1,467 @@
+{
+  "vehicleCount": 8,
+  "inventoryVehicleCount": 3,
+  "inTransitVehicleCount": 5,
+  "filterSet": {
+    "series": "NAE",
+    "seriesName": "EV6",
+    "year": "2027",
+    "zipCode": "90210",
+    "page": 1,
+    "pageSize": 210,
+    "sortOrder": "DISTANCE_ASC",
+    "status": [
+      "DS",
+      "IT"
+    ],
+    "selectedRange": 100,
+    "currentRange": 100,
+    "criteriaGroups": [
+      {
+        "groupName": "Colors",
+        "alwaysOpenAccordion": false,
+        "componentType": "colors",
+        "groupCriteria": [
+          {
+            "name": "Exterior",
+            "alwaysOpenAccordian": true,
+            "componentType": "colors",
+            "elements": [
+              {
+                "value": "Glacial White Pearl / Black Ro",
+                "active": true,
+                "selected": false,
+                "name": "Glacial White Pearl / Black Ro",
+                "useSwatch": false
+              },
+              {
+                "value": "Glacial White Pearl",
+                "active": true,
+                "selected": false,
+                "name": "Glacial White Pearl",
+                "useSwatch": false
+              },
+              {
+                "value": "Panthera Metal",
+                "active": true,
+                "selected": false,
+                "name": "Panthera Metal",
+                "useSwatch": false
+              },
+              {
+                "value": "Wolf Gray",
+                "active": true,
+                "selected": false,
+                "name": "Wolf Gray",
+                "useSwatch": false
+              },
+              {
+                "value": "Wolf Gray / Black Roof",
+                "active": true,
+                "selected": false,
+                "name": "Wolf Gray / Black Roof",
+                "useSwatch": false
+              },
+              {
+                "value": "Midnight Lake Blue",
+                "active": true,
+                "selected": false,
+                "name": "Midnight Lake Blue",
+                "useSwatch": false
+              },
+              {
+                "value": "Nebular Blue",
+                "active": true,
+                "selected": false,
+                "name": "Nebular Blue",
+                "useSwatch": false
+              },
+              {
+                "value": "Panthera Metal Matte",
+                "active": true,
+                "selected": false,
+                "name": "Panthera Metal Matte",
+                "useSwatch": false
+              },
+              {
+                "value": "Ebony Black",
+                "active": true,
+                "selected": false,
+                "name": "Ebony Black",
+                "useSwatch": false
+              },
+              {
+                "value": "Runway Red",
+                "active": true,
+                "selected": false,
+                "name": "Runway Red",
+                "useSwatch": false
+              }
+            ]
+          },
+          {
+            "name": "Interior",
+            "alwaysOpenAccordian": true,
+            "componentType": "colors",
+            "elements": [
+              {
+                "value": "Black",
+                "active": true,
+                "selected": false,
+                "name": "Black",
+                "useSwatch": false
+              },
+              {
+                "value": "Black / Mild Toffee Brown",
+                "active": true,
+                "selected": false,
+                "name": "Black / Mild Toffee Brown",
+                "useSwatch": false
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "dealers": [
+      {
+        "code": "CA333",
+        "name": "Kia Santa Monica",
+        "url": "http://KIASANTAMONICA.COM",
+        "distance": "5.5",
+        "inventoryCount": 3,
+        "location": {
+          "street1": "2440 Santa Monica Blvd. ",
+          "street2": null,
+          "city": "Santa Monica",
+          "state": "CA",
+          "zipCode": "90404",
+          "latitude": "34.03193",
+          "longitude": "-118.47563"
+        }
+      },
+      {
+        "code": "CA320",
+        "name": "Van Nuys Kia",
+        "url": "http://VANNUYSKIA.COM",
+        "distance": "7.1",
+        "inventoryCount": 4,
+        "location": {
+          "street1": "6115 Van Nuys Blvd. ",
+          "street2": null,
+          "city": "Van Nuys",
+          "state": "CA",
+          "zipCode": "91401",
+          "latitude": "34.18136",
+          "longitude": "-118.44925"
+        }
+      },
+      {
+        "code": "CA308",
+        "name": "Kia Downtown Los Angeles",
+        "url": "http://KIAOFDTLA.COM",
+        "distance": "8.4",
+        "inventoryCount": 18,
+        "location": {
+          "street1": "2100 S. Figueroa Street ",
+          "street2": null,
+          "city": "Los Angeles",
+          "state": "CA",
+          "zipCode": "90007",
+          "latitude": "34.03172",
+          "longitude": "-118.2732"
+        }
+      }
+    ]
+  },
+  "inventoryVehicles": [
+    {
+      "year": "2027",
+      "model": "EV6",
+      "modelCode": "NAE4345",
+      "trim": "LT",
+      "dealer": {
+        "code": "CA333",
+        "name": "Kia Santa Monica",
+        "distance": "5.5",
+        "url": "http://KIASANTAMONICA.COM",
+        "vdp_URL": null
+      },
+      "vin": "5XYC34JA9VG019974",
+      "msrp": "42985",
+      "dealerPrice": "42118",
+      "seriesId": "NAE",
+      "edwTrim": "LT LR RWD",
+      "status": "DS",
+      "extColor": "Panthera Metal",
+      "intColor": "Black",
+      "packageList": null,
+      "exteriorImages": null,
+      "transmission": {
+        "id": 1985164593,
+        "transmission": "Rwd Auto"
+      },
+      "drivetrain": {
+        "id": 1221589808,
+        "drivetrain": "Rear-Wheel Drive (RWD)",
+        "description": "RWD"
+      },
+      "engineCylinders": {
+        "id": -919945074,
+        "engineCylinders": "Electric Motor"
+      }
+    },
+    {
+      "year": "2027",
+      "model": "EV6",
+      "modelCode": "NAE4345",
+      "trim": "LT",
+      "dealer": {
+        "code": "CA333",
+        "name": "Kia Santa Monica",
+        "distance": "5.5",
+        "url": "http://KIASANTAMONICA.COM",
+        "vdp_URL": null
+      },
+      "vin": "5XYC34JA3VG020179",
+      "msrp": "43240",
+      "dealerPrice": "42331",
+      "seriesId": "NAE",
+      "edwTrim": "LT LR RWD",
+      "status": "IT",
+      "extColor": "Panthera Metal",
+      "intColor": "Black",
+      "packageList": null,
+      "exteriorImages": null,
+      "transmission": {
+        "id": 1985164593,
+        "transmission": "Rwd Auto"
+      },
+      "drivetrain": {
+        "id": 1221589808,
+        "drivetrain": "Rear-Wheel Drive (RWD)",
+        "description": "RWD"
+      },
+      "engineCylinders": {
+        "id": -919945074,
+        "engineCylinders": "Electric Motor"
+      }
+    },
+    {
+      "year": "2027",
+      "model": "EV6",
+      "modelCode": "NAE4345",
+      "trim": "LT",
+      "dealer": {
+        "code": "CA333",
+        "name": "Kia Santa Monica",
+        "distance": "5.5",
+        "url": "http://KIASANTAMONICA.COM",
+        "vdp_URL": null
+      },
+      "vin": "5XYC34JA8VG020016",
+      "msrp": "43480",
+      "dealerPrice": "42580",
+      "seriesId": "NAE",
+      "edwTrim": "LT LR RWD",
+      "status": "DS",
+      "extColor": "Glacial White Pearl",
+      "intColor": "Black",
+      "packageList": null,
+      "exteriorImages": null,
+      "transmission": {
+        "id": 1985164593,
+        "transmission": "Rwd Auto"
+      },
+      "drivetrain": {
+        "id": 1221589808,
+        "drivetrain": "Rear-Wheel Drive (RWD)",
+        "description": "RWD"
+      },
+      "engineCylinders": {
+        "id": -919945074,
+        "engineCylinders": "Electric Motor"
+      }
+    },
+    {
+      "year": "2027",
+      "model": "EV6",
+      "modelCode": "NAE4365",
+      "trim": "GTL",
+      "dealer": {
+        "code": "CA320",
+        "name": "Van Nuys Kia",
+        "distance": "7.1",
+        "url": "http://VANNUYSKIA.COM",
+        "vdp_URL": null
+      },
+      "vin": "5XYC44JA8VG020143",
+      "msrp": "51280",
+      "dealerPrice": "49721",
+      "seriesId": "NAE",
+      "edwTrim": "GTL RWD",
+      "status": "IT",
+      "extColor": "Wolf Gray / Black Roof",
+      "intColor": "Black",
+      "packageList": null,
+      "exteriorImages": null,
+      "transmission": {
+        "id": 1985164593,
+        "transmission": "Rwd Auto"
+      },
+      "drivetrain": {
+        "id": 1221589808,
+        "drivetrain": "Rear-Wheel Drive (RWD)",
+        "description": "RWD"
+      },
+      "engineCylinders": {
+        "id": -919945074,
+        "engineCylinders": "Electric Motor"
+      }
+    },
+    {
+      "year": "2027",
+      "model": "EV6",
+      "modelCode": "NAE4355",
+      "trim": "WIND",
+      "dealer": {
+        "code": "CA320",
+        "name": "Van Nuys Kia",
+        "distance": "7.1",
+        "url": "http://VANNUYSKIA.COM",
+        "vdp_URL": null
+      },
+      "vin": "5XYC34JA6VG020032",
+      "msrp": "46585",
+      "dealerPrice": "45645",
+      "seriesId": "NAE",
+      "edwTrim": "WIND RWD",
+      "status": "IT",
+      "extColor": "Wolf Gray",
+      "intColor": "Black",
+      "packageList": null,
+      "exteriorImages": null,
+      "transmission": {
+        "id": 1985164593,
+        "transmission": "Rwd Auto"
+      },
+      "drivetrain": {
+        "id": 1221589808,
+        "drivetrain": "Rear-Wheel Drive (RWD)",
+        "description": "RWD"
+      },
+      "engineCylinders": {
+        "id": -919945074,
+        "engineCylinders": "Electric Motor"
+      }
+    },
+    {
+      "year": "2027",
+      "model": "EV6",
+      "modelCode": "NAE4345",
+      "trim": "LT",
+      "dealer": {
+        "code": "CA320",
+        "name": "Van Nuys Kia",
+        "distance": "7.1",
+        "url": "http://VANNUYSKIA.COM",
+        "vdp_URL": null
+      },
+      "vin": "5XYC34JAXVG020227",
+      "msrp": "43480",
+      "dealerPrice": "42580",
+      "seriesId": "NAE",
+      "edwTrim": "LT LR RWD",
+      "status": "IT",
+      "extColor": "Glacial White Pearl",
+      "intColor": "Black",
+      "packageList": null,
+      "exteriorImages": null,
+      "transmission": {
+        "id": 1985164593,
+        "transmission": "Rwd Auto"
+      },
+      "drivetrain": {
+        "id": 1221589808,
+        "drivetrain": "Rear-Wheel Drive (RWD)",
+        "description": "RWD"
+      },
+      "engineCylinders": {
+        "id": -919945074,
+        "engineCylinders": "Electric Motor"
+      }
+    },
+    {
+      "year": "2027",
+      "model": "EV6",
+      "modelCode": "NAE4345",
+      "trim": "LT",
+      "dealer": {
+        "code": "CA320",
+        "name": "Van Nuys Kia",
+        "distance": "7.1",
+        "url": "http://VANNUYSKIA.COM",
+        "vdp_URL": null
+      },
+      "vin": "5XYC34JA5VG020023",
+      "msrp": "43480",
+      "dealerPrice": "42580",
+      "seriesId": "NAE",
+      "edwTrim": "LT LR RWD",
+      "status": "DS",
+      "extColor": "Glacial White Pearl",
+      "intColor": "Black",
+      "packageList": null,
+      "exteriorImages": null,
+      "transmission": {
+        "id": 1985164593,
+        "transmission": "Rwd Auto"
+      },
+      "drivetrain": {
+        "id": 1221589808,
+        "drivetrain": "Rear-Wheel Drive (RWD)",
+        "description": "RWD"
+      },
+      "engineCylinders": {
+        "id": -919945074,
+        "engineCylinders": "Electric Motor"
+      }
+    },
+    {
+      "year": "2027",
+      "model": "EV6",
+      "modelCode": "NAE4365",
+      "trim": "GTL",
+      "dealer": {
+        "code": "CA308",
+        "name": "Kia Downtown Los Angeles",
+        "distance": "8.4",
+        "url": "http://KIAOFDTLA.COM",
+        "vdp_URL": null
+      },
+      "vin": "5XYC44JA1VG020209",
+      "msrp": "51425",
+      "dealerPrice": "49841",
+      "seriesId": "NAE",
+      "edwTrim": "GTL RWD",
+      "status": "IT",
+      "extColor": "Wolf Gray / Black Roof",
+      "intColor": "Black",
+      "packageList": null,
+      "exteriorImages": null,
+      "transmission": {
+        "id": 1985164593,
+        "transmission": "Rwd Auto"
+      },
+      "drivetrain": {
+        "id": 1221589808,
+        "drivetrain": "Rear-Wheel Drive (RWD)",
+        "description": "RWD"
+      },
+      "engineCylinders": {
+        "id": -919945074,
+        "engineCylinders": "Electric Motor"
+      }
+    }
+  ]
+}

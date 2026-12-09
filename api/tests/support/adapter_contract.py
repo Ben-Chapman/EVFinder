@@ -98,6 +98,22 @@ ADAPTER_FIXTURE_SPECS: tuple[AdapterFixtureSpec, ...] = (
         detail_ref={"model_slug": "ioniq-9", "model_year": 2026},
         detail_cassette=CASSETTES_ROOT / "hyundai" / "ioniq9_vin_detail.json",
     ),
+    AdapterFixtureSpec(
+        adapter_id="kia",
+        make_slug="kia",
+        model_slug="ev6",
+        search_zip="90210",
+        radius_mi=100,
+        search_cassettes=(
+            CASSETTES_ROOT / "kia" / "ev6_90210_2025.json",
+            CASSETTES_ROOT / "kia" / "ev6_90210_2026.json",
+            CASSETTES_ROOT / "kia" / "ev6_90210_2027.json",
+        ),
+        empty_cassette=CASSETTES_ROOT / "kia" / "kia_empty_no_dealers.json",
+        detail_vin="5XYC3DJC6TG016805",
+        detail_ref={"model_slug": "ev6", "model_year": 2026, "dealer_zip": "90404"},
+        detail_cassette=CASSETTES_ROOT / "kia" / "ev6_vin_detail.json",
+    ),
 )
 
 
