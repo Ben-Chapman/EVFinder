@@ -65,4 +65,11 @@ repos:
     hooks:
       - id: addlicense
         name: Validate License Headers
-        args: [-f, LICENSE]
+        args: [-f, "./docs/gpl-header.txt", -y, "2023 - 2026"]
+        files: \.(py|ts|js|mjs|css)$
+        exclude: >-
+          (?x)^(
+            web/src/lib/api/schema\.generated\.ts|
+            web/static/theme-init\.js|
+            api/tests/contract/cassettes/
+          )
