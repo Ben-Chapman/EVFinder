@@ -102,7 +102,9 @@ _SENSITIVE_KEY_TOKENS: tuple[str, ...] = (
     "gclid",
     "signature",
 )
-_EXACT_SENSITIVE_KEYS: frozenset[str] = frozenset({"tel", "auth", "jwt", "csrf", "xsrf"})
+_EXACT_SENSITIVE_KEYS: frozenset[str] = frozenset(
+    {"tel", "auth", "jwt", "csrf", "xsrf"}
+)
 # Opaque pagination cursors (GM AEC `pagination.nextPageToken`) are not credentials and are needed to
 # replay multi-page sequences; exact-key allowlist so the broad "token" substring still scrubs secrets.
 _NON_SENSITIVE_EXACT_KEYS: frozenset[str] = frozenset({"nextpagetoken"})
@@ -124,8 +126,12 @@ _TRACKING_QUERY_KEYS: frozenset[str] = frozenset(
 )
 
 _EMAIL_RE = re.compile(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b")
-_US_PHONE_RE = re.compile(r"(?<!\d)(?:\+?1[-.\s]?)?(?:\(\d{3}\)|\d{3})[-.\s]\d{3}[-.\s]\d{4}(?!\d)")
-_HTML_TAG_RE = re.compile(r"^\s*(?:<!doctype\s+html|<html\b|<head\b|<body\b)", re.IGNORECASE)
+_US_PHONE_RE = re.compile(
+    r"(?<!\d)(?:\+?1[-.\s]?)?(?:\(\d{3}\)|\d{3})[-.\s]\d{3}[-.\s]\d{4}(?!\d)"
+)
+_HTML_TAG_RE = re.compile(
+    r"^\s*(?:<!doctype\s+html|<html\b|<head\b|<body\b)", re.IGNORECASE
+)
 
 _CHALLENGE_MARKERS: tuple[tuple[str, str], ...] = (
     ("attention required", "Cloudflare Attention Required challenge"),
@@ -151,7 +157,9 @@ class RateLimitBlockedError(RuntimeError):
     """Raised when an upstream returns HTTP 429 or 403 so the recorder stops politely."""
 
 
-def is_challenge_html(status_code: int, headers: dict[str, str], body: bytes) -> str | None:
+def is_challenge_html(
+    status_code: int, headers: dict[str, str], body: bytes
+) -> str | None:
     """Return a non-empty reason if the response looks like an anti-bot/CAPTCHA HTML challenge."""
     content_type = ""
     for k, v in headers.items():
@@ -193,7 +201,13 @@ def _scrub_url(raw: str) -> str:
         if not k.lower().startswith("utm_") and k.lower() not in _TRACKING_QUERY_KEYS
     ]
     return urlunsplit(
-        (parsed.scheme, parsed.netloc, parsed.path, urlencode(kept, doseq=True), parsed.fragment)
+        (
+            parsed.scheme,
+            parsed.netloc,
+            parsed.path,
+            urlencode(kept, doseq=True),
+            parsed.fragment,
+        )
     )
 
 
@@ -248,12 +262,16 @@ def validate_and_scrub_response(response: UpstreamResponse) -> Any:
             "Upstream returned HTTP 403; stopping politely without bypassing."
         )
     if not (200 <= response.status_code < 300):
-        raise RuntimeError(f"Upstream returned HTTP {response.status_code}; refusing to save.")
+        raise RuntimeError(
+            f"Upstream returned HTTP {response.status_code}; refusing to save."
+        )
 
     try:
         parsed = json.loads(response.body.decode("utf-8"))
     except (UnicodeDecodeError, json.JSONDecodeError) as exc:
-        raise RuntimeError("Upstream response is not valid UTF-8 JSON; refusing to save.") from exc
+        raise RuntimeError(
+            "Upstream response is not valid UTF-8 JSON; refusing to save."
+        ) from exc
     return scrub_payload(parsed)
 
 
@@ -273,7 +291,9 @@ def _load_host_timestamps(state_file: Path | None) -> dict[str, float]:
     return out
 
 
-def _save_host_timestamps(state_file: Path | None, timestamps: dict[str, float]) -> None:
+def _save_host_timestamps(
+    state_file: Path | None, timestamps: dict[str, float]
+) -> None:
     if state_file is None:
         return
     try:
@@ -304,7 +324,9 @@ async def record_requests(
 ) -> list[Path]:
     """Execute ``requests`` politely (>= 2 s per-host spacing), scrub responses, and write cassettes."""
     if spacing_seconds < MIN_SPACING_SECONDS:
-        raise ValueError(f"spacing_seconds must be >= {MIN_SPACING_SECONDS}s (polite rate limit).")
+        raise ValueError(
+            f"spacing_seconds must be >= {MIN_SPACING_SECONDS}s (polite rate limit)."
+        )
     if len(requests) != len(out_paths):
         raise ValueError("requests and out_paths must have identical lengths.")
 
@@ -325,7 +347,9 @@ async def record_requests(
         if host:
             last_by_host[host] = now_fn()
             _save_host_timestamps(state_file, last_by_host)
-        resp = await transport.send(replace(req, max_retries=0), read_timeout=read_timeout)
+        resp = await transport.send(
+            replace(req, max_retries=0), read_timeout=read_timeout
+        )
         scrubbed = validate_and_scrub_response(resp)
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(format_deterministic_json(scrubbed), encoding="utf-8")
@@ -352,7 +376,9 @@ def build_adapter_record_requests(
         raise ValueError(f"Unknown catalog make {make_slug!r}.")
     model = make.model(model_slug)
     if model is None:
-        raise ValueError(f"Unknown catalog model {model_slug!r} for make {make_slug!r}.")
+        raise ValueError(
+            f"Unknown catalog model {model_slug!r} for make {make_slug!r}."
+        )
 
     if detail_vin:
         req = adapter.build_detail_request(detail_vin.upper(), detail_ref, model=model)
@@ -368,7 +394,9 @@ def build_adapter_record_requests(
         years=cat.years_in_window(model),
         zip=zip_code,
         radius_mi=radius_mi,
-        geo=geo_resolver.lookup_zip(zip_code) if adapter.capabilities.needs_geo else None,
+        geo=geo_resolver.lookup_zip(zip_code)
+        if adapter.capabilities.needs_geo
+        else None,
     )
     return adapter.build_requests(query)
 
@@ -380,16 +408,33 @@ def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument(
         "--make", required=True, help="Catalog make slug (e.g. hyundai, kia, ford)."
     )
-    parser.add_argument("--model", help="Catalog model slug (required in adapter mode).")
-    parser.add_argument("--zip", dest="zip_code", default="90210", help="5-digit US search ZIP.")
-    parser.add_argument("--radius", type=int, default=25, help="Search radius in miles.")
-    parser.add_argument("--detail-vin", help="Record VIN detail instead of inventory search.")
-    parser.add_argument("--detail-ref-json", help="Optional JSON dict for adapter detail_ref.")
-    parser.add_argument("--url", help="Raw URL mode (for pre-adapter research recording).")
     parser.add_argument(
-        "--method", default="GET", choices=("GET", "POST"), help="HTTP method in raw mode."
+        "--model", help="Catalog model slug (required in adapter mode)."
     )
-    parser.add_argument("--body-file", type=Path, help="Optional JSON body file in raw mode.")
+    parser.add_argument(
+        "--zip", dest="zip_code", default="90210", help="5-digit US search ZIP."
+    )
+    parser.add_argument(
+        "--radius", type=int, default=25, help="Search radius in miles."
+    )
+    parser.add_argument(
+        "--detail-vin", help="Record VIN detail instead of inventory search."
+    )
+    parser.add_argument(
+        "--detail-ref-json", help="Optional JSON dict for adapter detail_ref."
+    )
+    parser.add_argument(
+        "--url", help="Raw URL mode (for pre-adapter research recording)."
+    )
+    parser.add_argument(
+        "--method",
+        default="GET",
+        choices=("GET", "POST"),
+        help="HTTP method in raw mode.",
+    )
+    parser.add_argument(
+        "--body-file", type=Path, help="Optional JSON body file in raw mode."
+    )
     parser.add_argument(
         "--out",
         required=True,
@@ -402,7 +447,9 @@ def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         default=MIN_SPACING_SECONDS,
         help="Delay in seconds between upstream requests (minimum 2.0).",
     )
-    parser.add_argument("--timeout", type=float, default=30.0, help="Read timeout in seconds.")
+    parser.add_argument(
+        "--timeout", type=float, default=30.0, help="Read timeout in seconds."
+    )
     parser.add_argument(
         "--state-file",
         type=Path,
@@ -452,7 +499,10 @@ async def _async_main(args: argparse.Namespace) -> int:
             ]
         else:
             if not args.model:
-                print("ERROR: --model is required unless --url is provided.", file=sys.stderr)
+                print(
+                    "ERROR: --model is required unless --url is provided.",
+                    file=sys.stderr,
+                )
                 return 2
             cat = load_catalog(cfg.catalog_dir)
             make_obj = cat.make(args.make)
@@ -466,7 +516,9 @@ async def _async_main(args: argparse.Namespace) -> int:
                     file=sys.stderr,
                 )
                 return 2
-            ref_dict = json.loads(args.detail_ref_json) if args.detail_ref_json else None
+            ref_dict = (
+                json.loads(args.detail_ref_json) if args.detail_ref_json else None
+            )
             requests = build_adapter_record_requests(
                 adapter=adapter,
                 make_slug=args.make,
