@@ -176,7 +176,7 @@ def test_protocol_capabilities_policy_and_settings_validation() -> None:
     assert adapter.policy.max_cache_ttl == 900
     assert adapter.policy.history_allowed is False
     assert adapter.policy.panel_allowed is False
-    assert adapter.policy.totals_allowed is False
+    assert adapter.policy.totals_allowed is True
     assert adapter.policy.max_requests_per_search == 5
     assert adapter.policy.max_retries == 1
     assert adapter.policy.image_policy == "hotlink_only"

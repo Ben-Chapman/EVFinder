@@ -545,7 +545,7 @@ class MercedesBenzAdapter:
         link_policy="unchanged",
         image_policy="hotlink_only",
         geo_registry_allowed=False,
-        totals_allowed=False,
+        totals_allowed=True,
         terms_url=MBUSA_TERMS_URL,
         terms_reviewed_at=date(2026, 12, 10),
     )

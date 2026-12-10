@@ -176,11 +176,20 @@ test.describe('Mercedes-Benz core E2E journeys', () => {
 			await expect(page.locator('[data-origin-zip="90210"]')).toContainText('90210');
 			const dealerPins = page.locator('button.evf-pin');
 			await expect(dealerPins.first()).toBeVisible();
-			expect(
-				await dealerPins.evaluateAll((pins) =>
-					pins.length > 0 && pins.every((pin) => pin.getAttribute('data-precision') === 'EXACT')
-				)
-			).toBe(true);
+			const pinSummary = await dealerPins.evaluateAll((pins) =>
+				pins.map((pin) => ({
+					precision: pin.getAttribute('data-precision'),
+					text: (pin.textContent ?? '').trim(),
+					hasNonCountableBadge: pin.querySelector('b.nc') !== null,
+				}))
+			);
+			expect(pinSummary.length).toBeGreaterThan(0);
+			for (const pin of pinSummary) {
+				expect(pin.precision).toBe('EXACT');
+				expect(pin.text).toMatch(/^\d+/);
+				expect(pin.text).not.toContain('Mercedes-Benz');
+				expect(pin.hasNonCountableBadge).toBe(false);
+			}
 		}
 
 		// 5. Compare -> open Window Sticker for first vehicle.

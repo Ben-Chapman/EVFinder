@@ -85,8 +85,8 @@ async def test_cursor_pagination_cache_ttl_disclaimer_and_totals_policy() -> Non
         assert all(not {"origin", "referer"} & {h.lower() for h in r.headers} for r in reqs)
 
         assert body["meta"]["returned"] == len(body["vehicles"]) == 28
-        assert body["meta"]["totalsAllowed"] is False
-        assert body["meta"]["totalReported"] is None
+        assert body["meta"]["totalsAllowed"] is True
+        assert body["meta"]["totalReported"] == 286
         assert body["meta"]["disclaimers"] == list(MercedesBenzAdapter.policy.required_disclaimers)
         # 286 total reported at limit=50 -> 6 pages > max_requests_per_search (5) -> PAGE_CAP warning
         assert body["meta"]["complete"] is False
