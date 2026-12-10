@@ -3,7 +3,7 @@ import { resolve } from 'node:path';
 import { expect, type Locator, type Page } from '@playwright/test';
 
 const LOCAL_VEHICLE_WEBP = readFileSync(
-	resolve(import.meta.dirname, '../../static/img/models/2023-ioniq5-2-480.webp')
+	resolve(import.meta.dirname, '../fixtures/2023-ioniq5-2-480.webp')
 );
 
 /** GM AEC hotlinked configurator renders (Chevrolet, GMC, Cadillac). */

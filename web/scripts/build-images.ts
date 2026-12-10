@@ -1,6 +1,6 @@
 // Generates responsive webp renditions for every catalog model showcase photo (CAT-001).
 //   node scripts/build-images.ts
-// Source of truth: static/heroes/*.jpg (the curated master for every catalog showcase photo).
+// Source of truth: assets/heroes/*.jpg (the curated master for every catalog showcase photo).
 // Output: static/img/models/{file}-{480|960|1600}.webp.
 // Skips up-to-date renditions; regenerates when the source JPG is newer.
 import sharp from 'sharp';
@@ -24,7 +24,7 @@ for (const entry of readdirSync(makesDir).filter((f) => f.endsWith('.yaml')).sor
 
 let made = 0;
 for (const file of photoFiles) {
-	const src = `${root}static/heroes/${file}.jpg`;
+	const src = `${root}assets/heroes/${file}.jpg`;
 	if (!existsSync(src)) throw new Error(`Missing source photo: ${file}`);
 	const srcMtimeMs = statSync(src).mtimeMs;
 	for (const w of WIDTHS) {

@@ -11,7 +11,7 @@ import { assertNoFocusZoomAndMinFontSize, assertZeroHorizontalOverflow, installO
  */
 
 const FORD_RENDER_WEBP = readFileSync(
-	resolve(import.meta.dirname, '../../static/img/models/2021-mustang-mache-3-480.webp')
+	resolve(import.meta.dirname, '../fixtures/2021-mustang-mache-3-480.webp')
 );
 
 const FORD_DISCLAIMER =
