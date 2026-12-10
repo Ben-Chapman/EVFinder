@@ -9,7 +9,7 @@
 			<span>© 2022–{year} The EVFinder</span>
 			<span aria-hidden="true">·</span>
 			<a
-				class="-my-1.5 inline-flex items-center justify-center rounded-md p-1.5 text-ink-2 transition-colors hover:text-ink focus-visible:ring-2 focus-visible:ring-[var(--focus)] focus-visible:outline-none"
+				class="hit relative -m-1.5 inline-flex items-center justify-center rounded-md p-1.5 text-ink-2 transition-colors hover:text-ink focus-visible:ring-2 focus-visible:ring-[var(--focus)] focus-visible:outline-none"
 				href="https://github.com/Ben-Chapman/EVFinder"
 				rel="noopener noreferrer"
 				target="_blank"
