@@ -37,7 +37,7 @@ WORKDIR /app
 COPY api/pyproject.toml api/uv.lock ./api/
 COPY api/evfinder ./api/evfinder
 
-RUN --mount=from=ghcr.io/astral-sh/uv:0.13.13,source=/uv,target=/bin/uv \
+RUN --mount=from=ghcr.io/astral-sh/uv:latest,source=/uv,target=/bin/uv \
     --mount=type=cache,target=/root/.cache/uv \
     uv sync --project /app/api --frozen --no-dev --no-editable
 
