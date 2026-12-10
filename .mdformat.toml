@@ -1,0 +1,17 @@
+# Configuration for the mdformat Markdown formatter
+# Where possible, the Google Markdown style guide is followed
+# https://google.github.io/styleguide/docguide/style.html
+
+wrap = 80            # Paragraph word wrap mode. Options: {"keep", "no", INTEGER}
+number = true         # Apply consecutive numbering to ordered lists. Options: {false, true}.
+end_of_line = "lf"    # Output file line ending mode. Options: {"lf", "crlf", "keep"}
+validate = true       # options: {false, true}
+extensions = [        # options: a list of enabled extensions (default: all installed are enabled)
+  "frontmatter",
+  "gfm",
+  "gfm_alerts"
+]
+# codeformatters = [] # options: a list of enabled code formatter languages (default: all installed are enabled)
+
+# Python 3.13+ only:
+exclude = []          # A list of file exclusion patterns. Options: a list of file path pattern strings
