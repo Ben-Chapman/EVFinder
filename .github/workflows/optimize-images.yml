@@ -1,0 +1,250 @@
+name: Optimize Images
+
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - '**/*.jpg'
+      - '**/*.jpeg'
+      - '**/*.webp'
+      - '**/*.avif'
+      - 'web/scripts/build-images.ts'
+      - 'web/scripts/optimize-images.ts'
+      - 'web/scripts/lib/image-optimizer.ts'
+      - '.github/workflows/optimize-images.yml'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Re-optimize all catalog showcase and static images even if already in manifest'
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: optimize-images-${{ github.head_ref || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  optimize-images:
+    name: Optimize committed images
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || '' }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Detect changed images
+        id: detect
+        shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          BASE_REF: ${{ github.event.pull_request.base.ref }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+
+          if [ "${EVENT_NAME}" = "workflow_dispatch" ]; then
+            echo "mode=all" >> "${GITHUB_OUTPUT}"
+            echo "has_work=true" >> "${GITHUB_OUTPUT}"
+            exit 0
+          fi
+
+          if ! git cat-file -e "${BASE_SHA}^{commit}" 2>/dev/null; then
+            AUTH_B64="$(printf 'x-access-token:%s' "${GITHUB_TOKEN}" | base64 | tr -d '\n')"
+            GIT_CONFIG_COUNT=1 \
+              GIT_CONFIG_KEY_0="http.${GITHUB_SERVER_URL}/.extraheader" \
+              GIT_CONFIG_VALUE_0="AUTHORIZATION: basic ${AUTH_B64}" \
+              git fetch --no-tags origin "+refs/heads/${BASE_REF}:refs/remotes/origin/${BASE_REF}"
+          fi
+
+          if git cat-file -e "${BASE_SHA}^{commit}" 2>/dev/null; then
+            DIFF_BASE="${BASE_SHA}"
+          else
+            DIFF_BASE="origin/${BASE_REF}"
+          fi
+
+          LIST_FILE="${RUNNER_TEMP}/changed-images.lst"
+          : > "${LIST_FILE}"
+          COUNT=0
+          shopt -s nocasematch
+
+          while IFS= read -r -d '' path; do
+            case "${path}" in
+              web/tests/*|*/web/tests/*|node_modules/*|*/node_modules/*)
+                continue
+                ;;
+            esac
+            if [[ "${path}" =~ \.(jpe?g|webp|avif)$ ]]; then
+              printf '%s\0' "${path}" >> "${LIST_FILE}"
+              COUNT=$((COUNT + 1))
+            fi
+          done < <(git diff -z --name-only --diff-filter=ACMR "${DIFF_BASE}...HEAD")
+
+          echo "count=${COUNT}" >> "${GITHUB_OUTPUT}"
+          if [ "${COUNT}" -eq 0 ]; then
+            echo "mode=none" >> "${GITHUB_OUTPUT}"
+            echo "has_work=false" >> "${GITHUB_OUTPUT}"
+            echo "No .jpg, .jpeg, .webp, or .avif images changed in this PR."
+            {
+              echo "### Image Optimization"
+              echo ""
+              echo "No .jpg, .jpeg, .webp, or .avif images changed in this PR."
+            } >> "${GITHUB_STEP_SUMMARY}"
+          else
+            echo "mode=paths" >> "${GITHUB_OUTPUT}"
+            echo "has_work=true" >> "${GITHUB_OUTPUT}"
+            echo "Found ${COUNT} changed image(s) to check/optimize."
+          fi
+
+      - name: Set up Node.js
+        if: steps.detect.outputs.has_work == 'true'
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Install web dependencies
+        if: steps.detect.outputs.has_work == 'true'
+        working-directory: web
+        run: npm ci
+
+      - name: Run image optimizer
+        if: steps.detect.outputs.has_work == 'true'
+        working-directory: web
+        shell: bash
+        env:
+          UV_THREADPOOL_SIZE: '8'
+          OPTIMIZE_MODE: ${{ steps.detect.outputs.mode }}
+          FORCE_OPTIMIZE: ${{ inputs.force == true }}
+        run: |
+          set -euo pipefail
+
+          SUMMARY_FILE="${RUNNER_TEMP}/image-summary.md"
+          if [ "${OPTIMIZE_MODE}" = "all" ]; then
+            ARGS=(--all --concurrency 4 --summary-md "${SUMMARY_FILE}")
+            if [ "${FORCE_OPTIMIZE}" = "true" ]; then
+              ARGS+=(--force)
+            fi
+            node scripts/optimize-images.ts "${ARGS[@]}"
+          else
+            mapfile -d '' -t IMAGE_PATHS < "${RUNNER_TEMP}/changed-images.lst"
+            if [ "${#IMAGE_PATHS[@]}" -eq 0 ]; then
+              echo "No candidate images to optimize."
+              exit 0
+            fi
+            node scripts/optimize-images.ts --concurrency 4 --summary-md "${SUMMARY_FILE}" -- "${IMAGE_PATHS[@]}"
+          fi
+
+          if [ -f "${SUMMARY_FILE}" ]; then
+            {
+              echo "### Image Optimization"
+              echo ""
+              cat "${SUMMARY_FILE}"
+            } >> "${GITHUB_STEP_SUMMARY}"
+          fi
+
+      - name: Verify outputs and prepare delivery
+        id: delivery
+        if: steps.detect.outputs.has_work == 'true'
+        shell: bash
+        env:
+          IS_SAME_REPO_PR: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository }}
+        run: |
+          set -euo pipefail
+
+          HERO_CHANGES="$(git status --porcelain -uall -- web/assets/heroes/)"
+          if [ -n "${HERO_CHANGES}" ]; then
+            echo "::error::Master photos in web/assets/heroes/ must never be modified by the optimizer."
+            printf '%s\n' "${HERO_CHANGES}"
+            exit 1
+          fi
+
+          CHANGED_STATUS="$(git status --porcelain -uall -- web/static/ web/assets/image-manifest.json)"
+          if [ -z "${CHANGED_STATUS}" ]; then
+            echo "All committed images are already optimized — nothing to commit."
+            echo "should_push=false" >> "${GITHUB_OUTPUT}"
+            echo "upload_artifact=false" >> "${GITHUB_OUTPUT}"
+            exit 0
+          fi
+
+          if [ "${IS_SAME_REPO_PR}" = "true" ]; then
+            echo "should_push=true" >> "${GITHUB_OUTPUT}"
+            echo "upload_artifact=false" >> "${GITHUB_OUTPUT}"
+            exit 0
+          fi
+
+          ARTIFACT_DIR="${RUNNER_TEMP}/optimized-images"
+          rm -rf "${ARTIFACT_DIR}"
+          mkdir -p "${ARTIFACT_DIR}"
+
+          while IFS= read -r -d '' entry; do
+            rel="${entry:3}"
+            if [ -f "${rel}" ]; then
+              cp --parents -- "${rel}" "${ARTIFACT_DIR}/"
+            fi
+          done < <(git status --porcelain -z -uall -- web/static/ web/assets/image-manifest.json)
+
+          echo "should_push=false" >> "${GITHUB_OUTPUT}"
+          echo "upload_artifact=true" >> "${GITHUB_OUTPUT}"
+          echo "Optimized images staged for artifact upload (fork PR or manual dispatch)."
+          {
+            echo ""
+            echo "> **Action required to apply:** Download the \`optimized-images\` workflow artifact"
+            echo "> and extract it into the repository root, or run \`npm --prefix web run optimize:images\`"
+            echo "> locally and commit the result."
+          } >> "${GITHUB_STEP_SUMMARY}"
+
+      # Commits pushed with the default GITHUB_TOKEN do not trigger follow-up workflows,
+      # preventing infinite loops (Percy/CI re-runs on the next developer push or manual dispatch).
+      - name: Commit and push optimized images
+        if: >-
+          steps.delivery.outputs.should_push == 'true'
+          && github.event_name == 'pull_request'
+          && github.event.pull_request.head.repo.full_name == github.repository
+        shell: bash
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add -- web/static/ web/assets/image-manifest.json
+          if git diff --cached --quiet; then
+            echo "All committed images are already optimized — nothing to commit."
+            exit 0
+          fi
+
+          git commit -m "chore(images): optimize committed images"
+
+          AUTH_B64="$(printf 'x-access-token:%s' "${GITHUB_TOKEN}" | base64 | tr -d '\n')"
+          GIT_CONFIG_COUNT=1 \
+            GIT_CONFIG_KEY_0="http.${GITHUB_SERVER_URL}/.extraheader" \
+            GIT_CONFIG_VALUE_0="AUTHORIZATION: basic ${AUTH_B64}" \
+            git push origin "HEAD:refs/heads/${HEAD_REF}"
+
+          {
+            echo ""
+            printf 'Committed and pushed optimized images to `%s`.\n' "${HEAD_REF}"
+          } >> "${GITHUB_STEP_SUMMARY}"
+
+      - name: Upload optimized images artifact
+        if: steps.delivery.outputs.upload_artifact == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: optimized-images
+          path: ${{ runner.temp }}/optimized-images/
+          if-no-files-found: error
+          retention-days: 14

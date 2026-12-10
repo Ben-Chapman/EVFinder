@@ -13,7 +13,7 @@ import yaml
 _REPO_ROOT = Path(__file__).resolve().parents[3]
 
 
-def _load_yaml(path: Path) -> dict[str, Any]:
+def _load_yaml(path: Path) -> dict[Any, Any]:
     data = yaml.safe_load(path.read_text(encoding="utf-8"))
     assert isinstance(data, dict)
     return data
@@ -178,3 +178,95 @@ def test_gcs_cache_lifecycle_and_bucket_env_vars() -> None:
         assert any(
             "EVF_CACHE_GCS_BUCKET=${_CACHE_GCS_BUCKET}" in str(a) for a in deploy_steps[0]["args"]
         )
+
+
+def test_optimize_images_workflow_hardening_and_triggers() -> None:
+    """CAT-001: image optimizer workflow uses SHA-pinned actions, minimal perms, and safe staging."""
+    workflow_path = _REPO_ROOT / ".github" / "workflows" / "optimize-images.yml"
+    cfg = _load_yaml(workflow_path)
+
+    # PyYAML 1.1 parses unquoted top-level `on:` as boolean True.
+    triggers = cfg.get("on") or cfg.get(True)
+    assert isinstance(triggers, dict)
+    assert "pull_request" in triggers
+    assert "workflow_dispatch" in triggers
+
+    pr_trigger = triggers["pull_request"]
+    assert pr_trigger["branches"] == ["main"]
+    pr_paths = set(pr_trigger["paths"])
+    for expected_path in (
+        "**/*.jpg",
+        "**/*.jpeg",
+        "**/*.webp",
+        "**/*.avif",
+        "web/scripts/build-images.ts",
+        "web/scripts/optimize-images.ts",
+        "web/scripts/lib/image-optimizer.ts",
+        ".github/workflows/optimize-images.yml",
+    ):
+        assert expected_path in pr_paths
+
+    force_input = triggers["workflow_dispatch"]["inputs"]["force"]
+    assert force_input["type"] == "boolean"
+    assert force_input["default"] is False
+
+    assert cfg["permissions"] == {"contents": "write"}
+
+    concurrency = cfg["concurrency"]
+    assert concurrency["group"].startswith("optimize-images-")
+    assert "github.event_name == 'pull_request'" in str(concurrency["cancel-in-progress"])
+
+    sha_pin_pattern = re.compile(
+        r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_./-]+)?@[0-9a-f]{40}$"
+    )
+    uses_refs: list[str] = []
+    run_blocks: list[str] = []
+    sets_threadpool = False
+    has_checkout_no_persist = False
+
+    jobs = cfg["jobs"]
+    assert isinstance(jobs, dict) and jobs
+    for job in jobs.values():
+        assert "permissions" not in job
+        for step in job["steps"]:
+            if "uses" in step:
+                uses = str(step["uses"])
+                uses_refs.append(uses)
+                assert sha_pin_pattern.fullmatch(uses), f"Action not SHA-pinned: {uses}"
+                if uses.startswith("actions/checkout@"):
+                    assert step.get("with", {}).get("persist-credentials") is False
+                    has_checkout_no_persist = True
+            if "run" in step:
+                script = str(step["run"])
+                run_blocks.append(script)
+                assert "${{" not in script, "Never interpolate GitHub expressions inside run:"
+                if "scripts/optimize-images.ts" in script:
+                    env = step.get("env", {})
+                    assert int(str(env.get("UV_THREADPOOL_SIZE", "0"))) >= 8
+                    sets_threadpool = True
+
+    assert len(uses_refs) >= 3
+    assert has_checkout_no_persist
+    assert sets_threadpool
+
+    git_add_lines = [
+        line.strip()
+        for script in run_blocks
+        for line in script.splitlines()
+        if re.search(r"\bgit\s+add\b", line)
+    ]
+    assert git_add_lines, "Expected an explicit git add step for optimized outputs"
+    for line in git_add_lines:
+        assert "web/assets/heroes" not in line
+        assert not re.search(r"\bgit\s+add\s+(?:--\s+)?(-A|--all|-u|\.)(?:\s|$)", line)
+        assert "web/static/" in line
+        assert "web/assets/image-manifest.json" in line
+
+    assert any(
+        "git status --porcelain" in script and "web/assets/heroes/" in script
+        for script in run_blocks
+    )
+    assert any(
+        "git fetch --no-tags origin" in script and "refs/remotes/origin/${BASE_REF}" in script
+        for script in run_blocks
+    )
