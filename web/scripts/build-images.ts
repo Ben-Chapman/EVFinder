@@ -1,40 +1,61 @@
-// Generates responsive webp renditions for every catalog model showcase photo (CAT-001).
+// Generates the responsive avif/webp renditions every build needs (CAT-001), a fast
+// local fallback for `npm run build`/`prebuild`.
 //   node scripts/build-images.ts
 // Source of truth: assets/heroes/*.jpg (the curated master for every catalog showcase photo).
-// Output: static/img/models/{file}-{480|960|1600}.webp.
-// Skips up-to-date renditions; regenerates when the source JPG is newer.
-import sharp from 'sharp';
-import { existsSync, mkdirSync, readdirSync, readFileSync, statSync } from 'node:fs';
+// Output: static/img/models/{file}-{480|960|1600}.{avif,webp}.
+//
+// A rendition is skipped when assets/image-manifest.json records the current master hash AND
+// the file exists on disk: that is deterministic across git checkouts and Docker COPY, with no
+// mtime fragility. Anything missing or stale is regenerated at build speed quality; the
+// manifest is never touched here, so `npm run optimize:images` still knows those renditions
+// need the full SSIMULACRA2 pass.
+import sharp, { type Sharp } from 'sharp';
+import { existsSync, mkdirSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import {
+	FORMATS,
+	WIDTHS,
+	catalogHeroFiles,
+	readManifest,
+	sha256File,
+	type ImageFormat,
+	type Width
+} from './lib/image-manifest.ts';
 
-const root = new URL('..', import.meta.url).pathname;
-const makesDir = `${root}../catalog/makes`;
-const out = `${root}static/img/models`;
+const webRoot = resolve(import.meta.dirname, '..');
+const repoRoot = resolve(webRoot, '..');
+const assetsDir = join(webRoot, 'assets', 'heroes');
+const out = join(webRoot, 'static', 'img', 'models');
 mkdirSync(out, { recursive: true });
 
-const WIDTHS = [480, 960, 1600] as const;
-const QUALITY: Record<number, number> = { 480: 62, 960: 64, 1600: 66 };
+// Fast fallback settings: good enough to ship if a dev builds before optimizing.
+const FALLBACK_QUALITY: Record<ImageFormat, number> = { avif: 60, webp: 76 };
 
-const photoFiles = new Set<string>();
-for (const entry of readdirSync(makesDir).filter((f) => f.endsWith('.yaml')).sort()) {
-	const raw = readFileSync(`${makesDir}/${entry}`, 'utf8');
-	for (const match of raw.matchAll(/file:\s*"([^"]+)"/g)) {
-		photoFiles.add(match[1]);
-	}
+function fallbackPipeline(src: string, width: Width, format: ImageFormat): Sharp {
+	const pipeline = sharp(src)
+		.rotate()
+		.resize({ width, withoutEnlargement: true })
+		.toColourspace('srgb');
+	return format === 'avif'
+		? pipeline.avif({ quality: FALLBACK_QUALITY.avif, effort: 4, chromaSubsampling: '4:2:0' })
+		: pipeline.webp({ quality: FALLBACK_QUALITY.webp, effort: 5, preset: 'photo', smartSubsample: true });
 }
+
+const photos = catalogHeroFiles(join(repoRoot, 'catalog', 'makes'));
+const manifest = readManifest(join(webRoot, 'assets', 'image-manifest.json'));
 
 let made = 0;
-for (const file of photoFiles) {
-	const src = `${root}assets/heroes/${file}.jpg`;
+for (const file of photos) {
+	const src = `${assetsDir}/${file}.jpg`;
 	if (!existsSync(src)) throw new Error(`Missing source photo: ${file}`);
-	const srcMtimeMs = statSync(src).mtimeMs;
-	for (const w of WIDTHS) {
-		const dest = `${out}/${file}-${w}.webp`;
-		if (existsSync(dest) && srcMtimeMs <= statSync(dest).mtimeMs) continue;
-		await sharp(src)
-			.resize({ width: w, withoutEnlargement: true })
-			.webp({ quality: QUALITY[w], effort: 5 })
-			.toFile(dest);
-		made++;
+	const upToDate = manifest.heroes[file]?.sourceSha256 === sha256File(src);
+	for (const width of WIDTHS) {
+		for (const format of FORMATS) {
+			const dest = `${out}/${file}-${width}.${format}`;
+			if (upToDate && existsSync(dest)) continue;
+			await fallbackPipeline(src, width, format).toFile(dest);
+			made++;
+		}
 	}
 }
-console.log(`webp renditions written: ${made}`);
+console.log(`renditions written: ${made}`);

@@ -1,0 +1,3066 @@
+{
+  "version": 1,
+  "targets": {
+    "avif": 75,
+    "jpeg": 75,
+    "webp": 72
+  },
+  "heroes": {
+    "2023-audi-q4-etron-1": {
+      "sourceSha256": "7c5982d3d9d6758361869662e6c13925193e4e417d9f7254aade5463d0fc0ef1",
+      "renditions": {
+        "480": {
+          "avif": {
+            "sha256": "33576fb9a67129b202a2652062bc8868d8387cef3585c8d1ed56a67fcd27d625",
+            "bytes": 8621,
+            "quality": 58,
+            "ssim2": 75.65
+          },
+          "webp": {
+            "sha256": "bcc51bf1a068a53d273d422c5cc3cd77eadf9cea1ca0eac81f04dc04d4742646",
+            "bytes": 10160,
+            "quality": 77,
+            "ssim2": 73.6
+          }
+        },
+        "960": {
+          "avif": {
+            "sha256": "b4c972998ea0632143ef3d79fbae9360669b06e02643a26d8071dee09a8a0dc0",
+            "bytes": 32759,
+            "quality": 59,
+            "ssim2": 75.96
+          },
+          "webp": {
+            "sha256": "13aada77589478c5defdaf7e79408854539a1920790a09dfb28c3cba997537f0",
+            "bytes": 41984,
+            "quality": 80,
+            "ssim2": 72.98
+          }
+        },
+        "1600": {
+          "avif": {
+            "sha256": "c1a1591e0746575e7c47be6b9caacff8ff693e066f37ffbab9597c996a9b6fa8",
+            "bytes": 96133,
+            "quality": 62,
+            "ssim2": 75.15
+          },
+          "webp": {
+            "sha256": "7eb28ca4d5368cee081c88b7b406eeb43850c09fea35cbfc323aacd345e52226",
+            "bytes": 129312,
+            "quality": 83,
+            "ssim2": 72.93
+          }
+        }
+      }
+    },
+    "2024-audi-q8-1": {
+      "sourceSha256": "3750676cfbfa607332c4e49199b504f5a858abe972a721fdab2fc6b97ba70632",
+      "renditions": {
+        "480": {
+          "avif": {
+            "sha256": "9edec81e0262ba83db0c8bc7c1267577308717d9b0e8f0d62e352a9f1d4e859d",
+            "bytes": 8256,
+            "quality": 56,
+            "ssim2": 75.36
+          },
+          "webp": {
+            "sha256": "9646a04d3a8f61d83e69abaa545d2a0d143c2a1b96dc6df311332beb14cb61aa",
+            "bytes": 10690,
+            "quality": 76,
+            "ssim2": 72.47
+          }
+        },
+        "960": {
+          "avif": {
+            "sha256": "645ab1bc35ef01cf0d5bc0f2d88d465a9483a11bf1eefb71c55180e93b8974f2",
+            "bytes": 28911,
+            "quality": 59,
+            "ssim2": 75.68
+          },
+          "webp": {
+            "sha256": "e5a14759974f4ec3e93cb14d71b1c6255ca59bbf4a3714bb4315c1ce110e0db5",
+            "bytes": 40494,
+            "quality": 80,
+            "ssim2": 73.11
+          }
+        },
+        "1600": {
+          "avif": {
+            "sha256": "dbf8fc9d44fcb4b17cf9a49b18b5d8e6935b1e58b3c5283e224743c5184b64fd",
+            "bytes": 75893,
+            "quality": 62,
+            "ssim2": 76.12
+          },
+          "webp": {
+            "sha256": "8349296ed62b937634b055e32ab5010f2925f61c77ce84c5a7d99b1f8deca35c",
+            "bytes": 105352,
+            "quality": 82,
+            "ssim2": 72.91
+          }
+        }
+      }
+    },
+    "2024-audi-sq8-1": {
+      "sourceSha256": "62a68c3c423e709f35fb42e5267809a31aa8f45192651fb8fd9a3958a722b550",
+      "renditions": {
+        "480": {
+          "avif": {
+            "sha256": "b1649cf94d1830500f401298d46fbf2f7f6a6958338a044b76de447aed210513",
+            "bytes": 8336,
+            "quality": 58,
+            "ssim2": 75.25
+          },
+          "webp": {
+            "sha256": "37e788363208eadf67959d25bd895bd2bc0e52061c568a660b0d8fe81e3e7893",
+            "bytes": 10998,
+            "quality": 76,
+            "ssim2": 72.53
+          }
+        },
+        "960": {
+          "avif": {
+            "sha256": "b85442ba49bb8467959f08b016b9aaadc4639d43da787b2421735883c9901504",
+            "bytes": 33247,
+            "quality": 62,
+            "ssim2": 75.39
+          },
+          "webp": {
+            "sha256": "748bc8e82db555fe5ac10e2f9357aae02646f0134aed48a827557d090db39e47",
+            "bytes": 45048,
+            "quality": 80,
+            "ssim2": 72.39
+          }
+        },
+        "1600": {
+          "avif": {
+            "sha256": "154b495caf8d30b6cd54c04b4b18b42f5773d7faacec2393e7aadd478ed72433",
+            "bytes": 88946,
+            "quality": 63,
+            "ssim2": 75.33
+          },
+          "webp": {
+            "sha256": "1dd4e9a515f2197f0a1cb0613783c1a20fb3fed5c7746dd8fe8c7e27d9f0f7d9",
+            "bytes": 127854,
+            "quality": 82,
+            "ssim2": 72.14
+          }
+        }
+      }
+    },
+    "2024-kia-ev9-2": {
+      "sourceSha256": "da052ef5a47e4c7f0847c003c985d7f0dc2c5e2561ca0a119baa9f698688e843",
+      "renditions": {
+        "480": {
+          "avif": {
+            "sha256": "de8889ecc9599fda8775c54e0ecf95ac2f8d4562c21a294724f08660e970f913",
+            "bytes": 6363,
+            "quality": 55,
+            "ssim2": 76.44
+          },
+          "webp": {
+            "sha256": "b8d7bd3d8c15f7a3a4fa8935b237ce4a5b65a55caae18176e356b946fa03f8eb",
+            "bytes": 8250,
+            "quality": 71,
+            "ssim2": 72.83
+          }
+        },
+        "960": {
+          "avif": {
+            "sha256": "c41ebe31fc2bb6b7fec3f52ec0c8d3efae2dc0fd6c289e2bed51e06932904568",
+            "bytes": 17038,
+            "quality": 55,
+            "ssim2": 75.81
+          },
+          "webp": {
+            "sha256": "5f7421cb7594359107094528019978780f59ae5b2b3611e9124fdd1457ad351b",
+            "bytes": 26924,
+            "quality": 79,
+            "ssim2": 72.75
+          }
+        },
+        "1600": {
+          "avif": {
+            "sha256": "cac82aac43cae0cad95e87694d0efdbf50262cd8101c6320b259e4521e3cba0e",
+            "bytes": 36549,
+            "quality": 56,
+            "ssim2": 75.31
+          },
+          "webp": {
+            "sha256": "131d8ba431d5fdc02066c499075e980e8ec9ee3e6a95b4de018517be891dcdd4",
+            "bytes": 63798,
+            "quality": 82,
+            "ssim2": 72.58
+          }
+        }
+      }
+    },
+    "2025-audi-a6-sportback-etron-1": {
+      "sourceSha256": "263fde4a3aa82d390a7cefecfd256a1f229d16063872a99e979e66f13e15a590",
+      "renditions": {
+        "480": {
+          "avif": {
+            "sha256": "f1b24e14a3a494710c653c47f80e0b1b1477d91d79a0e0c0b0ddeb7fea6c4994",
+            "bytes": 6654,
+            "quality": 55,
+            "ssim2": 75.73
+          },
+          "webp": {
+            "sha256": "de60fe7c09305e079a7b952d7c8436155fdcfef9703e9ac52e93c78a55abf248",
+            "bytes": 9150,
+            "quality": 76,
+            "ssim2": 72.06
+          }
+        },
+        "960": {
+          "avif": {
+            "sha256": "ce16c3f798dc22675fd7552ad9af8ee016fa31ad2f54a7ec439f57f27f62f3a4",
+            "bytes": 20873,
+            "quality": 56,
+            "ssim2": 76.32
+          },
+          "webp": {
+            "sha256": "bfd5be68c124f906d22d245144db6bc58b0a63ace3ca906daec8e5a367e31560",
+            "bytes": 34128,
+            "quality": 80,
+            "ssim2": 72.36
+          }
+        },
+        "1600": {
+          "avif": {
+            "sha256": "6ca0bd0d2f3e11e9c2bdbcb1b964fc6f86d76cce5d73f58b0131926f8c34260e",
+            "bytes": 53117,
+            "quality": 59,
+            "ssim2": 76.6
+          },
+          "webp": {
+            "sha256": "e1902f73689de34758ec58204074c2503d41bb7e3ba3004c85deaddb567035c9",
+            "bytes": 91848,
+            "quality": 83,
+            "ssim2": 72
+          }
+        }
+      }
+    },
+    "2025-audi-q6-etron-3": {
+      "sourceSha256": "491577f8f1d407744415bc85d1fa014068a04ba4d59e476041195ee889ff8528",
+      "renditions": {
+        "480": {
+          "avif": {
+            "sha256": "224368fdb4dffa5d34ca79893f3101ed1492ae53ad9f5708ac4e710ec34e82b6",
+            "bytes": 10538,
+            "quality": 56,
+            "ssim2": 75.82
+          },
+          "webp": {
+            "sha256": "fad17bcd46f523a0a93f4bf46e755ab766fb040ba04fec4cccadce2dc034cdb9",
+            "bytes": 12452,
+            "quality": 71,
+            "ssim2": 72.77
+          }
+        },
+        "960": {
+          "avif": {
+            "sha256": "5b76b4d9984b5142231957674c62b8f9b224bc452622a385913ec16b89a825d5",
+            "bytes": 31712,
+            "quality": 58,
+            "ssim2": 76.15
+          },
+          "webp": {
+            "sha256": "c171fa4a3aaf97d7bc8a3fe7069d9f0cf78845b5b53fda8fd7b570ec11847f7b",
+            "bytes": 41476,
+            "quality": 77,
+            "ssim2": 72.1
+          }
+        },
+        "1600": {
+          "avif": {
+            "sha256": "809e3efb131fa2a7dce03f571b285dee7e238517f9793fb5b3690c170bb47191",
+            "bytes": 72771,
+            "quality": 59,
+            "ssim2": 75.22
+          },
+          "webp": {
+            "sha256": "08d170b3712e83c6dc83453d4f7ec3d4dc93456eda22d368712d906490a81ed9",
+            "bytes": 112448,
+            "quality": 81,
+            "ssim2": 73.46
+          }
+        }
+      }
+    },
+    "2025-audi-rs-etron-gt-1": {
+      "sourceSha256": "3b9a91ef19b4ebce32a249aff8c6420d151331f13a3694328ea0a501a354f3d7",
+      "renditions": {
+        "480": {
+          "avif": {
+            "sha256": "4c695b3b9f100e8a8bf0c08947c96caf9431cf27fc0e99f74ab4bb3be1b61cde",
+            "bytes": 5176,
+            "quality": 57,
+            "ssim2": 76.23
+          },
+          "webp": {
+            "sha256": "42797731f2115d316284f70abc387ac54925a2aaebe952570a68fffcd22acb5c",
+            "bytes": 6792,
+            "quality": 69,
+            "ssim2": 72.15
+          }
+        },
+        "960": {
+          "avif": {
+            "sha256": "f1a9a54ad984c87e9ab4427594e8367992fcf6c2e366e661594ff3c0a81b2f48",
+            "bytes": 13583,
+            "quality": 55,
+            "ssim2": 75.21
+          },
+          "webp": {
+            "sha256": "f9eb6f5bf1258d5d2402de1b65d172ae6cee46f85800f8018415c52be2a188a3",
+            "bytes": 23192,
+            "quality": 79,
+            "ssim2": 72.62
+          }
+        },
+        "1600": {
+          "avif": {
+            "sha256": "23b99ca6c775248b5373d99bc77f08841f6ef5b608df2a31d4f287dc7203cb66",
+            "bytes": 31134,
+            "quality": 56,
+            "ssim2": 75.62
+          },
+          "webp": {
+            "sha256": "26fdc683333ac9fe7c06e271cad363cd92a4b75ba338ff545fcbb7d1842df2d0",
+            "bytes": 55702,
+            "quality": 82,
+            "ssim2": 72.81
+          }
+        }
+      }
+    },
+    "2025-audi-rs-etron-gt-2": {
+      "sourceSha256": "cf0abe740f05706da75738eaa1661d3fa32bb318eb02e7feef2664f1a2c23d43",
+      "renditions": {
+        "480": {
+          "avif": {
+            "sha256": "3e4941b24d553a56ea5f6dab841cbb8b3b32b1bcd52da8d6ceb4ab8009143e89",
+            "bytes": 6073,
+            "quality": 58,
+            "ssim2": 76.25
+          },
+          "webp": {
+            "sha256": "8ceb34b0b6ad41a32fcb23e48a214e2389bc44cb29f19b0b963655e3448a2ccb",
+            "bytes": 7666,
+            "quality": 75,
+            "ssim2": 72.43
+          }
+        },
+        "960": {
+          "avif": {
+            "sha256": "8f1e0e1e65629b75e9199b4340b09a45f10c596b777c63b7f5fa1954056bfb80",
+            "bytes": 17977,
+            "quality": 58,
+            "ssim2": 75.17
+          },
+          "webp": {
+            "sha256": "21d506d6b358ff65b25b7536f46339123d5d25cec3508059e5fb78a6213271ce",
+            "bytes": 28018,
+            "quality": 80,
+            "ssim2": 72.45
+          }
+        },
+        "1600": {
+          "avif": {
+            "sha256": "d7299829c5c799ca33445fd4006ec5f48affd5f3575f688e00e884716ae11498",
+            "bytes": 44318,
+            "quality": 59,
+            "ssim2": 75.62
+          },
+          "webp": {
+            "sha256": "0ce947859100abe431c21a1f97e0e0784deac3005df1606b18192e2d949a9e4f",
+            "bytes": 67480,
+            "quality": 82,
+            "ssim2": 72.07
+          }
+        }
+      }
+    },
+    "2025-audi-s-etron-gt-1": {
+      "sourceSha256": "969de671f2bf689f7deb90aa264f1d4bb03334bbd936802bc7eec836ea102b3d",
+      "renditions": {
+        "480": {
+          "avif": {
+            "sha256": "89cde350b449b4bcf921df2a862725fd7e0f38014401431d510234a109851a33",
+            "bytes": 10208,
+            "quality": 56,
+            "ssim2": 75.85
+          },
+          "webp": {
+            "sha256": "0a06cb2b56c12e2b6ce0e87d764706e51b3edf5a4cfcc4ecd262ef2f6858c867",
+            "bytes": 12146,
+            "quality": 73,
+            "ssim2": 72.72
+          }
+        },
+        "960": {
+          "avif": {
+            "sha256": "8896c97ba4967d902488296e61c143537a6405b062667e201bf90060620027e6",
+            "bytes": 28494,
+            "quality": 56,
+            "ssim2": 75.64
+          },
+          "webp": {
+            "sha256": "900605e7ab383144dd92a9800e222f692a89417b142e9efb81ed58691fb667f5",
+            "bytes": 37958,
+            "quality": 78,
+            "ssim2": 72.08
+          }
+        },
+        "1600": {
+          "avif": {
+            "sha256": "68504ebe0f4a7f89a9b8be75879d9ae7ec5b193f30eaead8a7b3ef6541259715",
+            "bytes": 58947,
+            "quality": 56,
+            "ssim2": 75.94
+          },
+          "webp": {
+            "sha256": "30583416d969d18bcaaadff3a60bf59e86d0b7ff3bcbf4f40abca5a9e19f5626",
+            "bytes": 85486,
+            "quality": 80,
+            "ssim2": 72.33
+          }
+        }
+      }
+    },
+    "2025-audi-s6-sportback-etron-1": {
+      "sourceSha256": "fdd494756c4e9531a6758aa0413cd2b283b5ab3f4baea8108dd538f89342bfa5",
+      "renditions": {
+        "480": {
+          "avif": {
+            "sha256": "cc815303bed64fa2322301e47a74d5fc54f0b002ce0f12a5f26c7151848006a9",
+            "bytes": 5303,
+            "quality": 52,
+            "ssim2": 75.52
+          },
+          "webp": {
+            "sha256": "fa57fdb4e962905c99fee4d935ae02139c7b4efb666dd5493f5433f3bb7ec15c",
+            "bytes": 7492,
+            "quality": 69,
+            "ssim2": 72.4
+          }
+        },
+        "960": {
+          "avif": {
+            "sha256": "3cbba516f7a07e19b5bf857cb31cf379acb1f651c6072f6653580e8e33e771b6",
+            "bytes": 17609,
+            "quality": 55,
+            "ssim2": 76.22
+          },
+          "webp": {
+            "sha256": "c6025eeaa496873fa266049ddbd65015132fbfc9dc9e40000311c6a9b26f13cd",
+            "bytes": 26532,
+            "quality": 78,
+            "ssim2": 72.38
+          }
+        },
+        "1600": {
+          "avif": {
+            "sha256": "d323e28d8e391c9727a0d79a4503951aa42a00d3a3e70a4e447d8d6beb860ae6",
+            "bytes": 42997,
+            "quality": 56,
+            "ssim2": 76.12
+          },
+          "webp": {
+            "sha256": "ee292752c91da43a42197ef015fe921cb5aff698ce0a290202a6ee20f505acc7",
+            "bytes": 76680,
+            "quality": 82,
+            "ssim2": 72.98
+          }
+        }
+      }
+    },
+    "2025-audi-sq6-etron-2": {
+      "sourceSha256": "604b80e9c7803284f638bb5bed2c3de147d45e833e356961deb6046404044c14",
+      "renditions": {
+        "480": {
+          "avif": {
+            "sha256": "d011fc63814b2377f83134f88fecef455383e3acf97dcc2e5136b90e1b316981",
+            "bytes": 14945,
+            "quality": 59,
+            "ssim2": 75.34
+          },
+          "webp": {
+            "sha256": "3d3e91d246cf7f95b236b59c90cd0f55a1fcd7abf7b11d2ad86d8a6c46bb9504",
+            "bytes": 17592,
+            "quality": 77,
+            "ssim2": 72.78
+          }
+        },
+        "960": {
+          "avif": {
+            "sha256": "af7b8d64c634e8b2202f05a392505d201a9af93593f2354e8e9444249ed2afe5",
+            "bytes": 67216,
+            "quality": 63,
+            "ssim2": 76.31
+          },
+          "webp": {
+            "sha256": "718e5215a2eab4ae0afae00646fc8f6b6614b2187e9a50366e65cdccda64e527",
+            "bytes": 75834,
+            "quality": 78,
+            "ssim2": 72.28
+          }
+        },
+        "1600": {
+          "avif": {
+            "sha256": "ac35b36dbbf0031e89cde5c94ffd000f4a4d5caf389ae85499e03b94f7d1ca17",
+            "bytes": 186827,
+            "quality": 66,
+            "ssim2": 76.56
+          },
+          "webp": {
+            "sha256": "9641ca4efa7b4be2211ba7b62f1ea78c3a957a31b0fd620981f9b1090f57f01c",
+            "bytes": 221268,
+            "quality": 80,
+            "ssim2": 72.55
+          }
+        }
+      }
+    },
+    "2025-bmw-i5-1": {
+      "sourceSha256": "7b131fb4af40a2ceb8f92428c4968d47ca2aea8bafad6e0aa068e9f3bdf3b91f",
+      "renditions": {
+        "480": {
+          "avif": {
+            "sha256": "07caede4ff3c90d7eb58e21301ae428ff63bf286045d573dadc5ad28147f3476",
+            "bytes": 11901,
+            "quality": 59,
+            "ssim2": 75.2
+          },
+          "webp": {
+            "sha256": "05fb4ce2ece5413f4bf9ccc603a4eac52423a3f62d683cfc06e1af34bf5308b7",
+            "bytes": 14542,
+            "quality": 73,
+            "ssim2": 72.36
+          }
+        },
+        "960": {
+          "avif": {
+            "sha256": "72ec56014ef8cfc7f5f23897432d99ce0f27b64d9d60987b2b7506ad3fa788ca",
+            "bytes": 41669,
+            "quality": 62,
+            "ssim2": 75.79
+          },
+          "webp": {
+            "sha256": "1ebf6da7cadf003d1fdf446a06db3f9171a9f5b74e63e5d91fc59641460274a4",
+            "bytes": 52910,
+            "quality": 78,
+            "ssim2": 72.18
+          }
+        },
+        "1600": {
+          "avif": {
+            "sha256": "40dde3a5f49e77fb83f9e1767306ba8926c2e936dd7a1395eda2e67f58e12cbe",
+            "bytes": 107661,
+            "quality": 64,
+            "ssim2": 76.48
+          },
+          "webp": {
+            "sha256": "a647fcfc28b79bb4b38ee9450af50decd8ab9f5aaf3ae5bf68835e090ee66052",
+            "bytes": 140086,
+            "quality": 81,
+            "ssim2": 72.38
+          }
+        }
+      }
+    },
+    "2025-bmw-i5-2": {
+      "sourceSha256": "be9320f04b187b99a3db60c3c8dd7cdba4ec3c6b6ee680d92e6ef92a65316acd",
+      "renditions": {
+        "480": {
+          "avif": {
+            "sha256": "40c8036ca2f3641d02f67d1fb9e14e37fb47dce3bd22e2ff06548739b235979d",
+            "bytes": 9859,
+            "quality": 56,
+            "ssim2": 75.36
+          },
+          "webp": {
+            "sha256": "4f9fd9d46934dd5c9dcabaf7783fffe26388c91102edadbfc73c441c6bdcf447",
+            "bytes": 11334,
+            "quality": 63,
+            "ssim2": 72.23
+          }
+        },
+        "960": {
+          "avif": {
+            "sha256": "b11b38c4e9a71e83433a0cb99e0d86995899aa0409399d0b6049927c044617f5",
+            "bytes": 29242,
+            "quality": 58,
+            "ssim2": 75.72
+          },
+          "webp": {
+            "sha256": "436b57a8416726b1473ab586ef50ce271dc3b9d45062e923e0ed7e009c5358fb",
+            "bytes": 37608,
+            "quality": 74,
+            "ssim2": 72.4
+          }
+        },
+        "1600": {
+          "avif": {
+            "sha256": "4126cb80ba525003f8e2e28fbdfee4de3ab20ee9318e79ca70da40e407940765",
+            "bytes": 64855,
+            "quality": 58,
+            "ssim2": 75.68
+          },
+          "webp": {
+            "sha256": "e34646c41198aa6109da8c85b433caf981b1e3a23d2862804d57a310a7244f8a",
+            "bytes": 88332,
+            "quality": 77,
+            "ssim2": 72.27
+          }
+        }
+      }
+    },
+    "2025-cadillac-escalade-iq-sport-1": {
+      "sourceSha256": "8dcf185e312402849f1ce08a0380e88464e08064c622cbe876d1656a806c5393",
+      "renditions": {
+        "480": {
+          "avif": {
+            "sha256": "dcca45f3074a7b6827d2041e4caef5bd92d48328a4824fcb0ba3f57335b13ac3",
+            "bytes": 12126,
+            "quality": 58,
+            "ssim2": 75.86
+          },
+          "webp": {
+            "sha256": "023160fb9f22dcb3ba77a1bebfc24506fe4108f4904c88e4c42091c298d09f3a",
+            "bytes": 14964,
+            "quality": 72,
+            "ssim2": 72.54
+          }
+        },
+        "960": {
+          "avif": {
+            "sha256": "c668e88c3926d3cb7f543a0669fb397a30108bcd6c0669a987baf296ef803b40",
+            "bytes": 41391,
+            "quality": 59,
+            "ssim2": 75.57
+          },
+          "webp": {
+            "sha256": "3a8e97ce67735661f9ea1e007d4bd3e64142b67d2eb4290af6e72f5e18b27451",
+            "bytes": 51116,
+            "quality": 78,
+            "ssim2": 72.38
+          }
+        },
+        "1600": {
+          "avif": {
+            "sha256": "527a377ec5a36bed525d03f011fb41f715d50579afae43d358482bba08c4a323",
+            "bytes": 111845,
+            "quality": 60,
+            "ssim2": 75.68
+          },
+          "webp": {
+            "sha256": "e44383527efd2ad81d1427a60ae1d898c2af5de1feb6f548d5740207413073e1",
+            "bytes": 142168,
+            "quality": 81,
+            "ssim2": 73.14
+          }
+        }
+      }
+    },
+    "2025-cadillac-lyriq-2": {
+      "sourceSha256": "96f060abccca6d00d3de1a2b3330a9e2c4045772980ab39054dbb64496e12de0",
+      "renditions": {
+        "480": {
+          "avif": {
+            "sha256": "157c1b129a6973a290dea010a9133905119568d135d4cad61055ff78465d63fb",
+            "bytes": 15636,
+            "quality": 60,
+            "ssim2": 75.87
+          },
+          "webp": {
+            "sha256": "54445d4823d3bf15df475b2d56fa9ebd47ae16068653992ec3d23e3d655f6f81",
+            "bytes": 19770,
+            "quality": 79,
+            "ssim2": 72.48
+          }
+        },
+        "960": {
+          "avif": {
+            "sha256": "6115c8827f0229f83b39ce65269588ed0936e27af082186a97df286f7aa1fee8",
+            "bytes": 56976,
+            "quality": 62,
+            "ssim2": 75.62
+          },
+          "webp": {
+            "sha256": "cd9d888c43e9eeb81d7c06b4d700f0e304eb3679ac752f1001a584b7df15eda0",
+            "bytes": 75658,
+            "quality": 82,
+            "ssim2": 72.42
+          }
+        },
+        "1600": {
+          "avif": {
+            "sha256": "c9f160ffc08220e8797ee94bf6ec76164372cc73162dcf7ecfe45c5785262c7a",
+            "bytes": 139968,
+            "quality": 62,
+            "ssim2": 75.44
+          },
+          "webp": {
+            "sha256": "89843c5b7f0436d6fcfb08883beb4406a79e580c7fc2fb080b00a6b123bbe8e1",
+            "bytes": 189288,
+            "quality": 83,
+            "ssim2": 72.93
+          }
+        }
+      }
+    },
+    "2025-cadillac-optiq-3": {
+      "sourceSha256": "194813fb2a23b76f304c63a90d2a756785f1c57124a0392e39cdd2f530cb0132",
+      "renditions": {
+        "480": {
+          "avif": {
+            "sha256": "4d655ca5d8231077275366fcc4882da236572bc8334acbfe650af39761132901",
+            "bytes": 6595,
+            "quality": 55,
+            "ssim2": 75.74
+          },
+          "webp": {
+            "sha256": "5bb3667ecc9a439e6949ff7c82018bd6662361ebe637c79760df052ef03341cb",
+            "bytes": 8704,
+            "quality": 77,
+            "ssim2": 72.2
+          }
+        },
+        "960": {
+          "avif": {
+            "sha256": "a12812b2c4a8986be57753ccfcc40b4c4ef5e78fd8fcae3cabfa46d732a86237",
+            "bytes": 21999,
+            "quality": 60,
+            "ssim2": 75.86
+          },
+          "webp": {
+            "sha256": "c29692132f2f972600c4038851d5efbcabdaec71b66f83bbb759c9ff0acb8c17",
+            "bytes": 30832,
+            "quality": 82,
+            "ssim2": 73
+          }
+        },
+        "1600": {
+          "avif": {
+            "sha256": "35874aa85320411e05f9ed194bdc8642eea65322e184c03dcfedb0049886c460",
+            "bytes": 53280,
+            "quality": 62,
+            "ssim2": 76.06
+          },
+          "webp": {
+            "sha256": "1d3db2ac0948ff26e053866c281be7f7cdb1d16342ff12fa21bbd9f2f321c374",
+            "bytes": 74572,
+            "quality": 83,
+            "ssim2": 72.05
+          }
+        }
+      }
+    },
+    "2025-chevrolet-brightdrop-400-1": {
+      "sourceSha256": "b10c1ecf72c0d1e0e4cef2a274a47e8ddc2d1d7c36b2f8d949e6716f8e555420",
+      "renditions": {
+        "480": {
+          "avif": {
+            "sha256": "38597ed196185bdcca59242cfe4472b1e2a5f4ead4ec5a03a998c7f7c7e89000",
+            "bytes": 12890,
+            "quality": 56,
+            "ssim2": 75.86
+          },
+          "webp": {
+            "sha256": "890aa1fb506e7a89b60cd40c4aaf1984f5186e5649347acea2fe4cd57b61b269",
+            "bytes": 16392,
+            "quality": 60,
+            "ssim2": 72.99
+          }
+        },
+        "960": {
+          "avif": {
+            "sha256": "68e0487ecfded554e505353dc6a8141f3cfa821ddc9a397875fcab71de274cd2",
+            "bytes": 36812,
+            "quality": 56,
+            "ssim2": 75.39
+          },
+          "webp": {
+            "sha256": "515a17ec1342772f9c46c5343313fd6ab82232d24f00bb73b50ae773de0d7df9",
+            "bytes": 50214,
+            "quality": 69,
+            "ssim2": 72.32
+          }
+        },
+        "1600": {
+          "avif": {
+            "sha256": "b0933e9330e5de07cce0933f9e23e3159203398e86f7c4ee1a298ad45b5bfc82",
+            "bytes": 83750,
+            "quality": 58,
+            "ssim2": 76.05
+          },
+          "webp": {
+            "sha256": "6ef86911499274601449b007a57b3c7f194999f27b245286c8c5d39ba4bba3f8",
+            "bytes": 126814,
+            "quality": 78,
+            "ssim2": 73.2
+          }
+        }
+      }
+    },
+    "2025-chevrolet-brightdrop-600-1": {
+      "sourceSha256": "7dc2b0822a2ef7ad9d19addeaf6dd4d178b5025f3011caf19c44cf492cd0324f",
+      "renditions": {
+        "480": {
+          "avif": {
+            "sha256": "fec2ad3109edb724488f3a9a9e1b494c911cf13f806a042f7be892e64f7608e5",
+            "bytes": 10332,
+            "quality": 58,
+            "ssim2": 75.54
+          },
+          "webp": {
+            "sha256": "4eb1f107e5b8dbfeb5e6a2fb7850c2e80766ab01b78ffd7d344ce2f1b85a9c5d",
+            "bytes": 13994,
+            "quality": 76,
+            "ssim2": 72.89
+          }
+        },
+        "960": {
+          "avif": {
+            "sha256": "eaeab0372636637fe567e27fa7ed660275c09ebd7a9e42eacf6fcc2d107e2a63",
+            "bytes": 33137,
+            "quality": 61,
+            "ssim2": 76.03
+          },
+          "webp": {
+            "sha256": "239c46fc93653f924b1a15ca957a6228970af67271a58aa0ff17673f8240d5b0",
+            "bytes": 52408,
+            "quality": 81,
+            "ssim2": 73.59
+          }
+        },
+        "1600": {
+          "avif": {
+            "sha256": "6db454dccd4aba92517fe076ea92f8bd16c6be53ed94634757663d569aa22090",
+            "bytes": 82109,
+            "quality": 63,
+            "ssim2": 76.25
+          },
+          "webp": {
+            "sha256": "714e2ed7ddfe539468091b2d724a8189a8a18afaba9e686f08c21addfb7b6039",
+            "bytes": 128268,
+            "quality": 82,
+            "ssim2": 72.38
+          }
+        }
+      }
+    },
+    "2025-ford-e-transit-1": {
+      "sourceSha256": "ea3a7bd7e827d69b3f4e34e570eb9c0d49ddf2b1c359b71fbae0ad8f608ad536",
+      "renditions": {
+        "480": {
+          "avif": {
+            "sha256": "d37ac342ebbf3ee5fa681cd65798794c9fb8812f309b0134b769f285d1f91464",
+            "bytes": 16544,
+            "quality": 59,
+            "ssim2": 75.91
+          },
+          "webp": {
+            "sha256": "93976c45a44f0a113820a65bf30a754b113d64e6962c19cbb7603e93ba664507",
+            "bytes": 19664,
+            "quality": 72,
+            "ssim2": 72.07
+          }
+        },
+        "960": {
+          "avif": {
+            "sha256": "5a6d66212ea605c5de516632faf57e06f4dc6d08d16dc14fa00b0728ae9da818",
+            "bytes": 61375,
+            "quality": 62,
+            "ssim2": 75.39
+          },
+          "webp": {
+            "sha256": "69cc259a687e9be93bc3b27d2c7ead5ff8b29f2334585c17856c718aa9f4211c",
+            "bytes": 74508,
+            "quality": 77,
+            "ssim2": 72.47
+          }
+        },
+        "1600": {
+          "avif": {
+            "sha256": "1b6ab1a977cb53973d72ec1f5a9ba9a124f9a3d36179940dfa079663db6a4282",
+            "bytes": 167447,
+            "quality": 63,
+            "ssim2": 75.55
+          },
+          "webp": {
+            "sha256": "64ab0b8c7a369415ab067931e5894bdad3df894b317f646b8cf578c9b82aebf4",
+            "bytes": 204968,
+            "quality": 79,
+            "ssim2": 72.45
+          }
+        }
+      }
+    },
+    "2025-genesis-electrified-gv70-1": {
+      "sourceSha256": "fbc523f07ae6767e626b84611b1085ae8ac9cd99336fc35a976eaafbbe76c28c",
+      "renditions": {
+        "480": {
+          "avif": {
+            "sha256": "e167e486edc9d6858f96e2de585540f9ad5dedecf4c3635a0bc44b108f0ae88c",
+            "bytes": 17774,
+            "quality": 60,
+            "ssim2": 76.65
+          },
+          "webp": {
+            "sha256": "8decaa982ab56d39197088574bda27d09bf0f49e13eca797baa6d0bb17502e63",
+            "bytes": 20058,
+            "quality": 76,
+            "ssim2": 72.5
+          }
+        },
+        "960": {
+          "avif": {
+            "sha256": "8cab2258a6faaf5bd612682dc86d824b6a45298e533c8d59264091448d860c10",
+            "bytes": 68665,
+            "quality": 63,
+            "ssim2": 76.18
+          },
+          "webp": {
+            "sha256": "e5fbd7b487339942ac0df2e316aaa4729bb7c6c10dae881b1ec0d39ae226bf6f",
+            "bytes": 78960,
+            "quality": 77,
+            "ssim2": 72.22
+          }
+        },
+        "1600": {
+          "avif": {
+            "sha256": "0e9973b7c76947e8cd2fd8d012b72a561bd6326463b60fab300e1425b6477729",
+            "bytes": 174083,
+            "quality": 63,
+            "ssim2": 75.38
+          },
+          "webp": {
+            "sha256": "7bf74a9bc4175fec50b37ac5d7ab05c8160ea6fb0c9bc7316ae78b4ad1ab41c7",
+            "bytes": 217564,
+            "quality": 78,
+            "ssim2": 72.62
+          }
+        }
+      }
+    },
+    "2025-gmc-hummer-ev-pickup-1": {
+      "sourceSha256": "5c20348b44ef0109475224adbc9673b6f817fbcf65fee2f9d26fe321633cec5b",
+      "renditions": {
+        "480": {
+          "avif": {
+            "sha256": "bf58af067cc5389eb24b7a1ee4a49a53005b58c67dfa5c68b87a5107c7508c6e",
+            "bytes": 9263,
+            "quality": 60,
+            "ssim2": 77.6
+          },
+          "webp": {
+            "sha256": "8f7cae06df8f5300253b6b3ac6b71b9ee8157ee6669dca1ce2d995505354cb73",
+            "bytes": 10018,
+            "quality": 80,
+            "ssim2": 72.37
+          }
+        },
+        "960": {
+          "avif": {
+            "sha256": "3608723c7fb8824372467e86ed2f61d71681fa388e32fbe5c8c9032574506cc5",
+            "bytes": 31906,
+            "quality": 60,
+            "ssim2": 75.57
+          },
+          "webp": {
+            "sha256": "ba390446102f784c501eeb1f1d682e662eb7a99f69af716682e0e767098ff4b2",
+            "bytes": 40174,
+            "quality": 83,
+            "ssim2": 73.07
+          }
+        },
+        "1600": {
+          "avif": {
+            "sha256": "1a3c50ea0fcf7a32987076920108d0555219f86635e1c41f1aad360d77231d02",
+            "bytes": 75107,
+            "quality": 59,
+            "ssim2": 75.66
+          },
+          "webp": {
+            "sha256": "31759e9414b3db80b8515a39cad05d4e364e121c329ad760b15a4aab5507bb86",
+            "bytes": 98090,
+            "quality": 83,
+            "ssim2": 72.73
+          }
+        }
+      }
+    },
+    "2025-gmc-hummer-ev-suv-1": {
+      "sourceSha256": "5c269a85f385b50c2c35c6535ff153b522d5418651706a11f35e275663382b83",
+      "renditions": {
+        "480": {
+          "avif": {
+            "sha256": "dc4e638dcfea1430ec850fb4f33b93eafda801db3abd4df79ae4002e6d55d227",
+            "bytes": 19192,
+            "quality": 59,
+            "ssim2": 75.05
+          },
+          "webp": {
+            "sha256": "277ccf39a11214fac91a1c0d5cb0b4ea72602f0c1444d5a040faa61ce3ae5601",
+            "bytes": 22542,
+            "quality": 69,
+            "ssim2": 72.71
+          }
+        },
+        "960": {
+          "avif": {
+            "sha256": "40fb41de3358c69b594a311c80401ba64ada62971c83f5aacf4aa811b8b5c42d",
+            "bytes": 71852,
+            "quality": 60,
+            "ssim2": 75.19
+          },
+          "webp": {
+            "sha256": "09df0d4398684621243166ccf8dd9869fc66617cd7f8049caf7ed36ca6fd13ed",
+            "bytes": 84020,
+            "quality": 76,
+            "ssim2": 72.42
+          }
+        },
+        "1600": {
+          "avif": {
+            "sha256": "ff815146d828c8321e3c3e151764a5ab3f7184c83fe71831dea9d0998b3a3dfc",
+            "bytes": 195808,
+            "quality": 62,
+            "ssim2": 75.82
+          },
+          "webp": {
+            "sha256": "030ad4824f5021ccdf7822c5016d1a10116005d30fc900a784e324d79bbe980a",
+            "bytes": 224516,
+            "quality": 77,
+            "ssim2": 73.02
+          }
+        }
+      }
+    },
+    "2025-gmc-sierra-ev-denali-1": {
+      "sourceSha256": "cc13b4d7d3b2dc408a3c15cf8ed4e969eadb3d5666746c608a6c3ad01fcce62a",
+      "renditions": {
+        "480": {
+          "avif": {
+            "sha256": "53a29cc45701c306a4624addb3aa74e97f58c07716b3ccc7f4d2e471aa2f6419",
+            "bytes": 14269,
+            "quality": 63,
+            "ssim2": 76.81
+          },
+          "webp": {
+            "sha256": "194d99d81e85e9ba4dc8ed5638c4e827b8e3aa2a0f4b1dc936772896f76371b5",
+            "bytes": 14748,
+            "quality": 78,
+            "ssim2": 72.37
+          }
+        },
+        "960": {
+          "avif": {
+            "sha256": "02ff2eec91c93101b692bad2ba2902d2a1005166727751de516d2d92f60bfd97",
+            "bytes": 64465,
+            "quality": 66,
+            "ssim2": 76.71
+          },
+          "webp": {
+            "sha256": "fe20029358e22f81efe80f7f86b39148eba2868ef07dd73a9e8a617f9298099f",
+            "bytes": 72566,
+            "quality": 81,
+            "ssim2": 72.37
+          }
+        },
+        "1600": {
+          "avif": {
+            "sha256": "f9eabda0d0705f49561c82bc210bc61076416664e5bd1bf5e986493a13f11754",
+            "bytes": 178563,
+            "quality": 66,
+            "ssim2": 75.92
+          },
+          "webp": {
+            "sha256": "a3e11d3be6f68fde9b017bcd9003e57e979010409356d79dc0e29bc8f89ea26a",
+            "bytes": 204130,
+            "quality": 82,
+            "ssim2": 72.28
+          }
+        }
+      }
+    },
+    "2025-hyundai-ioniq5n-1": {
+      "sourceSha256": "658c881a661f67b8b6cce05e566cdb1c3ed0c5f0f030bd921725dbe90ecabdea",
+      "renditions": {
+        "480": {
+          "avif": {
+            "sha256": "953061740641212454791a7be5c637531cda7578513539ab828185163e6fc973",
+            "bytes": 11142,
+            "quality": 60,
+            "ssim2": 76.26
+          },
+          "webp": {
+            "sha256": "04c1b5bab0c319e6543b470a958db84e5765df772572d61fbb551de8ae4deac2",
+            "bytes": 13388,
+            "quality": 77,
+            "ssim2": 72.03
+          }
+        },
+        "960": {
+          "avif": {
+            "sha256": "18c469e9a09cccb5e8d0315ebf0c2bea0bcfc2c0284c4107ec6b4d9aac8674bb",
+            "bytes": 50370,
+            "quality": 63,
+            "ssim2": 75.94
+          },
+          "webp": {
+            "sha256": "89c3ac7b82470efa7da6140a1ed2b023673b5eda8a9421356e4a41afead35895",
+            "bytes": 61636,
+            "quality": 79,
+            "ssim2": 72.7
+          }
+        },
+        "1600": {
+          "avif": {
+            "sha256": "2384e6659952da8d9065ce0cd1d4e18caf5692ccecf32b48bf601ad570b66802",
+            "bytes": 138306,
+            "quality": 63,
+            "ssim2": 75.38
+          },
+          "webp": {
+            "sha256": "b2a2e7dffcaedebd63680e5c2c0885f6af21716973eb1daea5db533ad69492fa",
+            "bytes": 169346,
+            "quality": 79,
+            "ssim2": 72.13
+          }
+        }
+      }
+    },
+    "2025-hyundai-ioniq5n-2": {
+      "sourceSha256": "9ef4dd7c77acaf22d02d0e784acd70099477d25fd73b0ac9e32182cbfbef5be2",
+      "renditions": {
+        "480": {
+          "avif": {
+            "sha256": "d0bb86ef4a0693203d3ba08f2739d488bf44b33538416c20813742c5534ef251",
+            "bytes": 11034,
+            "quality": 59,
+            "ssim2": 75.4
+          },
+          "webp": {
+            "sha256": "e97253503f25278c196ccee0e6f1ed05066b23943c72771f65c8558647fff58d",
+            "bytes": 13616,
+            "quality": 77,
+            "ssim2": 72.08
+          }
+        },
+        "960": {
+          "avif": {
+            "sha256": "41ed79a327d590ca96ecdaabadb92203da37485e20a409610e7367c4b62f3c98",
+            "bytes": 49488,
+            "quality": 62,
+            "ssim2": 76.22
+          },
+          "webp": {
+            "sha256": "aa702d15489e200fb8e794555648fafa93ce6674214801eb5e3b8176e8aa82e3",
+            "bytes": 61020,
+            "quality": 80,
+            "ssim2": 72.31
+          }
+        },
+        "1600": {
+          "avif": {
+            "sha256": "31288a149e654b90f7a77d06f7529270973f2a2ed6dacaa562852538be8ef102",
+            "bytes": 127754,
+            "quality": 62,
+            "ssim2": 75.5
+          },
+          "webp": {
+            "sha256": "fd636ddbb1eb5585f95e48586682dd1784ff0238d1229f3cd67c729eb30290b7",
+            "bytes": 159872,
+            "quality": 80,
+            "ssim2": 72.58
+          }
+        }
+      }
+    },
+    "2025-hyundai-ioniq6-1": {
+      "sourceSha256": "5f3d9a362bdfb0c865d32c818fc63d0b949126a48d84963de2294e24b85affba",
+      "renditions": {
+        "480": {
+          "avif": {
+            "sha256": "637ea8a3d014dd3b26ad206498cd5820ee75cdd6323e265c892d6fd9bfc3930f",
+            "bytes": 18595,
+            "quality": 62,
+            "ssim2": 75.89
+          },
+          "webp": {
+            "sha256": "2a9632705a535f6ba6ba304269e9ca8669d8695f0ccc17433d13815ea2349413",
+            "bytes": 20260,
+            "quality": 76,
+            "ssim2": 72.49
+          }
+        },
+        "960": {
+          "avif": {
+            "sha256": "a1c8b7ff328091159eae4381e574fa0dee17a15b14d24e23782b61e81a037e08",
+            "bytes": 68255,
+            "quality": 62,
+            "ssim2": 75.74
+          },
+          "webp": {
+            "sha256": "42fff13d4e49a49de4c7d394ecbd10e89d8ebd91829b5389c7152e64443e567b",
+            "bytes": 78858,
+            "quality": 78,
+            "ssim2": 72.82
+          }
+        },
+        "1600": {
+          "avif": {
+            "sha256": "f854b4247dc74e3a14742b64c9e73a3ba7be706b67b714a6216ea0fa214c1f0b",
+            "bytes": 162650,
+            "quality": 62,
+            "ssim2": 75.7
+          },
+          "webp": {
+            "sha256": "c235223ea061f2c78047fabd392a438e94d21151a6f96ba4892a410ed56014da",
+            "bytes": 208880,
+            "quality": 80,
+            "ssim2": 73.2
+          }
+        }
+      }
+    },
+    "2025-hyundai-ioniq6-2": {
+      "sourceSha256": "8c504e178d380a7bd168fad554d8a78369e4a34de3e0772abc8c409ef70741be",
+      "renditions": {
+        "480": {
+          "avif": {
+            "sha256": "154b46610e754641fecbd5c3c920ffca635d6a32a1e9073c14d02a621eee3688",
+            "bytes": 5651,
+            "quality": 56,
+            "ssim2": 76.04
+          },
+          "webp": {
+            "sha256": "717d1be9e74c00d266f8fd57b977b477f0cad7b58874932e0b8bada427bab3e7",
+            "bytes": 8676,
+            "quality": 69,
+            "ssim2": 72.05
+          }
+        },
+        "960": {
+          "avif": {
+            "sha256": "1d527929a77b8025ca9eba341d4165a5c62c9ffee9321200201486620426be42",
+            "bytes": 15668,
+            "quality": 55,
+            "ssim2": 76.33
+          },
+          "webp": {
+            "sha256": "6fe0b4a09c60590f1850541f8abd807a097cb3c7997435fabc118e869ae238f6",
+            "bytes": 26438,
+            "quality": 75,
+            "ssim2": 72.66
+          }
+        },
+        "1600": {
+          "avif": {
+            "sha256": "ce87ab4e1c0ce458741c8b65bdb9b3242b8facb31f5b7213b353b04f252e1643",
+            "bytes": 32109,
+            "quality": 52,
+            "ssim2": 76.29
+          },
+          "webp": {
+            "sha256": "17e3162da0b0b2a130607e368a190e36b9a6757fb85ca2848700573422008cea",
+            "bytes": 61974,
+            "quality": 76,
+            "ssim2": 72.33
+          }
+        }
+      }
+    },
+    "2025-hyundai-kona-ev-1": {
+      "sourceSha256": "b6fa737a409a7d8f05e2a0b67061c86d2d9be3c8c50f45b88efd67df8419e59d",
+      "renditions": {
+        "480": {
+          "avif": {
+            "sha256": "9d124ae3cada00fd47242f2eca71bed3892e033565263ce7e38146805e5d62cd",
+            "bytes": 22649,
+            "quality": 60,
+            "ssim2": 75.64
+          },
+          "webp": {
+            "sha256": "c16cb2b6be9ca90ecc31b516fbf95fb3d931bdb93c690dd4f1e12b3599a37938",
+            "bytes": 25346,
+            "quality": 72,
+            "ssim2": 72.19
+          }
+        },
+        "960": {
+          "avif": {
+            "sha256": "956dbc0fdc30aad968f4b0564f7863cc554e8d3363c0df44d3b442893cef2020",
+            "bytes": 82022,
+            "quality": 62,
+            "ssim2": 75.91
+          },
+          "webp": {
+            "sha256": "a7997608a794e056160d37eae55874a53747bee6957739553846924d291464b3",
+            "bytes": 99914,
+            "quality": 76,
+            "ssim2": 72.83
+          }
+        },
+        "1600": {
+          "avif": {
+            "sha256": "7042fea9710c9279c8cc674ea8987dedfa3222750b4e315624c74bedec252c1c",
+            "bytes": 201113,
+            "quality": 63,
+            "ssim2": 76.52
+          },
+          "webp": {
+            "sha256": "15296ddb96215c843040d53481ba5d911a34887ec8af4a0ec12df5667d5042d8",
+            "bytes": 233596,
+            "quality": 75,
+            "ssim2": 72.76
+          }
+        }
+      }
+    },
+    "2025-hyundai-kona-ev-2": {
+      "sourceSha256": "6a81d417ceca6dd4bb37aebdf3fff09282f11a9fd3a094023a9e21cf0404203b",
+      "renditions": {
+        "480": {
+          "avif": {
+            "sha256": "529d0da4a822f4153c5287ec0bc28ddbe510716880a4c1186b563160321662cf",
+            "bytes": 11062,
+            "quality": 56,
+            "ssim2": 75.55
+          },
+          "webp": {
+            "sha256": "8a666c1e3220b7175fbac57ca74587193cc4cb81f3e5b3c8232ecc75bc792cf2",
+            "bytes": 14236,
+            "quality": 65,
+            "ssim2": 72.42
+          }
+        },
+        "960": {
+          "avif": {
+            "sha256": "82709b6cd5627400e86d7fed5e3dc87712e14fd3f2bd1f46ffbc2edf0d1f28c7",
+            "bytes": 32378,
+            "quality": 56,
+            "ssim2": 75.48
+          },
+          "webp": {
+            "sha256": "2941f47a6497e72ce66e5c5d59b85884aa6f65deef95471626e6696840369acf",
+            "bytes": 48280,
+            "quality": 76,
+            "ssim2": 72.13
+          }
+        },
+        "1600": {
+          "avif": {
+            "sha256": "81b695863f87c6f6c6ea987b770469c85b9cca5cde69edbee78a5cadba2ec140",
+            "bytes": 72236,
+            "quality": 56,
+            "ssim2": 75.24
+          },
+          "webp": {
+            "sha256": "66ecd38949331693aa09156f001385856bb27809e5c702e632117ef9e4b50e9f",
+            "bytes": 120248,
+            "quality": 79,
+            "ssim2": 72.08
+          }
+        }
+      }
+    },
+    "2025-vw-id.4-1": {
+      "sourceSha256": "10087dd0a58c5c11446ff8532bd6d167d25fb06f24358ba21f4f739b85b26e60",
+      "renditions": {
+        "480": {
+          "avif": {
+            "sha256": "200ce257ab5cd7a8163f90496489b7a723f2cff2d8ff2c1e1e1a986ec74af78a",
+            "bytes": 13597,
+            "quality": 59,
+            "ssim2": 76.03
+          },
+          "webp": {
+            "sha256": "9d80a331267f8923427898f4979cc3cd52fbea5f9d881347e2c9cdf0a8096477",
+            "bytes": 15470,
+            "quality": 75,
+            "ssim2": 73.14
+          }
+        },
+        "960": {
+          "avif": {
+            "sha256": "79b602d08cfc74989ecec677d481af8870700ac46939135259e73a585ae7f9f8",
+            "bytes": 62994,
+            "quality": 63,
+            "ssim2": 76.5
+          },
+          "webp": {
+            "sha256": "cdc5681fcca0119bb54e326413cb237785c5ac5f7d34dfd985caa3e613669c11",
+            "bytes": 72398,
+            "quality": 79,
+            "ssim2": 72.19
+          }
+        },
+        "1600": {
+          "avif": {
+            "sha256": "85e7647ad946a2ed4a3720746b5e014e0a472f27c07963fc43471e2204791764",
+            "bytes": 215800,
+            "quality": 67,
+            "ssim2": 76.87
+          },
+          "webp": {
+            "sha256": "410c34eebab600ab0578f0275ff13f7ba94c60ddb382a59899b2e4329c75b801",
+            "bytes": 247054,
+            "quality": 82,
+            "ssim2": 72.28
+          }
+        }
+      }
+    },
+    "2025-vw-id.buzz-2": {
+      "sourceSha256": "543b00654a17d4ccfc04ca6cbfa21265fdd91cb35a5508e229ffbb00b276ad87",
+      "renditions": {
+        "480": {
+          "avif": {
+            "sha256": "d48831671da9ef2cc28709e90a11a86ae5d52ee9a762a39d632cd8e710a610e6",
+            "bytes": 14243,
+            "quality": 60,
+            "ssim2": 76.03
+          },
+          "webp": {
+            "sha256": "8e5e6673b026c780f0cd70289e3e7e12d3206d2c5381c7523b598dfe824d6741",
+            "bytes": 16282,
+            "quality": 77,
+            "ssim2": 72.56
+          }
+        },
+        "960": {
+          "avif": {
+            "sha256": "c9f82e026ea5ce1f833301258ee070ee14f2714333b4c95f321a23bce2233be3",
+            "bytes": 65556,
+            "quality": 63,
+            "ssim2": 75.55
+          },
+          "webp": {
+            "sha256": "2b2a79f4d08e76c79d493f7eb7c0f53ebe7619397cc49b342e444b5273ffc695",
+            "bytes": 78124,
+            "quality": 80,
+            "ssim2": 72.34
+          }
+        },
+        "1600": {
+          "avif": {
+            "sha256": "484c6bb640aa103f8748f967992542c30a2408923fe0a75b3683a75ef7e274da",
+            "bytes": 184470,
+            "quality": 64,
+            "ssim2": 75.77
+          },
+          "webp": {
+            "sha256": "dd2d2e5839a1694e4ac76bc18fbd0ca2ffcdf62515c0d44dcb8610f271634ba7",
+            "bytes": 213532,
+            "quality": 80,
+            "ssim2": 72.3
+          }
+        }
+      }
+    },
+    "2025-vw-id.buzz-5": {
+      "sourceSha256": "8145433c2094c9209d1c26ca4f71a17be2d67ee6bce53e9943c1e02889b18cc0",
+      "renditions": {
+        "480": {
+          "avif": {
+            "sha256": "69557fc1d67e355996a0d61741f62112e48ccaed93ec71a4df576b6455277f04",
+            "bytes": 4396,
+            "quality": 52,
+            "ssim2": 75.46
+          },
+          "webp": {
+            "sha256": "38f1ab0d5d192ae345f5daacf403bff6cef61e0d01360236699b823f87a11fcf",
+            "bytes": 6886,
+            "quality": 70,
+            "ssim2": 72.41
+          }
+        },
+        "960": {
+          "avif": {
+            "sha256": "e61b17704c619eeb8c4f85b3e544c9944649f85711c598ef339c4095569382c3",
+            "bytes": 13433,
+            "quality": 55,
+            "ssim2": 75.73
+          },
+          "webp": {
+            "sha256": "31982f6ada4a444b103326836d0227fb0c655dd0a5b101160e40347fe20b974f",
+            "bytes": 25788,
+            "quality": 80,
+            "ssim2": 72.61
+          }
+        },
+        "1600": {
+          "avif": {
+            "sha256": "959d8da8f8d5999e8bb31a2c719770a10297999fafa0e969b0588b8c99576e34",
+            "bytes": 32863,
+            "quality": 58,
+            "ssim2": 75.46
+          },
+          "webp": {
+            "sha256": "fa158d6f82d1893d2013ae10437f60562fccad2c69d178c2ddcbacaf6d386046",
+            "bytes": 69088,
+            "quality": 84,
+            "ssim2": 73.03
+          }
+        }
+      }
+    },
+    "2026-bmw-i4-1": {
+      "sourceSha256": "0f64f66da1e69d3c596e1c44b8f3f707c3abef26e0d39fcde4e5bc3cc94a4775",
+      "renditions": {
+        "480": {
+          "avif": {
+            "sha256": "440832f3dda4257c1aa4b74176ac666f598383621fc91b1f850280e0318ec1c1",
+            "bytes": 8355,
+            "quality": 55,
+            "ssim2": 75.54
+          },
+          "webp": {
+            "sha256": "c4153a9462c38239e8eac22606ffbd0dee913143272f930f1ea2195afd509056",
+            "bytes": 11048,
+            "quality": 69,
+            "ssim2": 72.01
+          }
+        },
+        "960": {
+          "avif": {
+            "sha256": "16d9047002370dc453a44e68dd2c6f36153441ac7c4a28d0d684a468efdd4cd4",
+            "bytes": 23743,
+            "quality": 56,
+            "ssim2": 76.03
+          },
+          "webp": {
+            "sha256": "884bc23f5765bf4bbc5da03c8d2ecce84a134f9123d6c6d3bf32e65580fb89d0",
+            "bytes": 38510,
+            "quality": 78,
+            "ssim2": 72.86
+          }
+        },
+        "1600": {
+          "avif": {
+            "sha256": "79e8999bc3c7536a58abea039c4c67bf538059eff36007e0e4baac67fafca02c",
+            "bytes": 50960,
+            "quality": 56,
+            "ssim2": 75.54
+          },
+          "webp": {
+            "sha256": "5b9e0f30bf0968effea162d11452b0578f960663430a5c8cacec5ccecacfc3db",
+            "bytes": 84158,
+            "quality": 79,
+            "ssim2": 72.06
+          }
+        }
+      }
+    },
+    "2026-bmw-i4-2": {
+      "sourceSha256": "fb5e7e0d57dad0da81192b98aa97b12bce891fe75551f6f74e4d9e0134dc8a9c",
+      "renditions": {
+        "480": {
+          "avif": {
+            "sha256": "6a6280fa2340ab00ea14078e007b6914103a82637507fd398c4c1b0a63821fa1",
+            "bytes": 10170,
+            "quality": 59,
+            "ssim2": 75.32
+          },
+          "webp": {
+            "sha256": "044e1028b6653be759671654caa0c5ec24a41d5f8f3ada81d984b8c129c86118",
+            "bytes": 11628,
+            "quality": 75,
+            "ssim2": 72.67
+          }
+        },
+        "960": {
+          "avif": {
+            "sha256": "7565fee546b0bc2d1a7cb331d4cca5737a4e87b4f0487dc2e0334f04db0f7af7",
+            "bytes": 39903,
+            "quality": 62,
+            "ssim2": 75.89
+          },
+          "webp": {
+            "sha256": "e141751368c2d8b1863d3c7e14e8b52c519a9abbaef4c54e8a06e1b0ef4a0abe",
+            "bytes": 49614,
+            "quality": 80,
+            "ssim2": 72.13
+          }
+        },
+        "1600": {
+          "avif": {
+            "sha256": "baa8a546b4cbe8d5c6f5e84e4a3f0b0cc82a8f0e9ef020f0da9aadeeb3cda955",
+            "bytes": 106523,
+            "quality": 63,
+            "ssim2": 75.16
+          },
+          "webp": {
+            "sha256": "88837fa091d85ad6b23c9dc16a794b0c3595f09004e1b9bb586e407802079291",
+            "bytes": 145636,
+            "quality": 83,
+            "ssim2": 72.83
+          }
+        }
+      }
+    },
+    "2026-bmw-ix-1": {
+      "sourceSha256": "001545c7014548df49310ae75bece9c76fa4d89ba0152f672bf91cc4a04fffbc",
+      "renditions": {
+        "480": {
+          "avif": {
+            "sha256": "86b087d970fb9e9b19bf040babe1535bce839a00d7cd5135cb5d2bbc08f4c4f9",
+            "bytes": 13318,
+            "quality": 59,
+            "ssim2": 77.09
+          },
+          "webp": {
+            "sha256": "b44fcbe471d3eef60bb56da5bbcec5a4fd82732d46b1aebea232158131f801b8",
+            "bytes": 15276,
+            "quality": 77,
+            "ssim2": 72.88
+          }
+        },
+        "960": {
+          "avif": {
+            "sha256": "ee0cb05557555060adee5de4bf22051f45809bd418de5ad62813051d36160e3c",
+            "bytes": 51222,
+            "quality": 62,
+            "ssim2": 75.95
+          },
+          "webp": {
+            "sha256": "2ccb3623d01c51af646ad9e8d8d56e3da217b6b1a445c8b5dd064734dda43061",
+            "bytes": 62532,
+            "quality": 80,
+            "ssim2": 72.03
+          }
+        },
+        "1600": {
+          "avif": {
+            "sha256": "b21bbedf46830c63176b114b706117389643da511fc2aea27336be62038747bf",
+            "bytes": 135190,
+            "quality": 63,
+            "ssim2": 76.03
+          },
+          "webp": {
+            "sha256": "820141cdee1c05f42616a9154b6b9bfc703b50ee81bbf55087c6df5902310e4a",
+            "bytes": 183640,
+            "quality": 83,
+            "ssim2": 74.05
+          }
+        }
+      }
+    },
+    "2026-bmw-ix-2": {
+      "sourceSha256": "897ad35307f5f504abee12eca87d638d972865480f05a524dce9be711a957de4",
+      "renditions": {
+        "480": {
+          "avif": {
+            "sha256": "23ec9a1b266a8a7d8b6a62c1322dbcb1b437312a788dd4fb1612b2d45e19714f",
+            "bytes": 14754,
+            "quality": 59,
+            "ssim2": 76.02
+          },
+          "webp": {
+            "sha256": "6775e77b43f4831f444adeb890167224bfd5ff44fdc248bec183ffc7b45c3d62",
+            "bytes": 18228,
+            "quality": 72,
+            "ssim2": 72.45
+          }
+        },
+        "960": {
+          "avif": {
+            "sha256": "97e44f47863c08e3d42414435daa873c737946b66d3677be073d398c6273ba00",
+            "bytes": 40996,
+            "quality": 58,
+            "ssim2": 75.3
+          },
+          "webp": {
+            "sha256": "4161de91f86a8d15e1b26a2df0a9525e2f6e79e645289a6e5f8a07a4fd936e42",
+            "bytes": 57034,
+            "quality": 76,
+            "ssim2": 72.52
+          }
+        },
+        "1600": {
+          "avif": {
+            "sha256": "0dce95edefb3a20842ae3fa1122db7fc98ab845120128aef16cfd2a4ff2aa6d0",
+            "bytes": 86937,
+            "quality": 58,
+            "ssim2": 75.99
+          },
+          "webp": {
+            "sha256": "1bad4e084497e7a35584e5d4f1ea9e20e2566f6bbefb0f06bcf75741826066b0",
+            "bytes": 125666,
+            "quality": 78,
+            "ssim2": 72.08
+          }
+        }
+      }
+    },
+    "2026-cadillac-escalade-iql-1": {
+      "sourceSha256": "f8b306b63521bdfe9ceb4ba97ebfb46cb629b90707449638bdc105194728a0f4",
+      "renditions": {
+        "480": {
+          "avif": {
+            "sha256": "3f3073d1d7e005209ca92ea7f4c85e85860a0f6fb98eb5a4e3a761c15b63a682",
+            "bytes": 13611,
+            "quality": 58,
+            "ssim2": 75.9
+          },
+          "webp": {
+            "sha256": "647970c23ee92d0861a279ced7f95fb80f6f06f75b547e97e0b4529a14b9e5af",
+            "bytes": 15968,
+            "quality": 69,
+            "ssim2": 72.19
+          }
+        },
+        "960": {
+          "avif": {
+            "sha256": "6ccfad4f27cd78bb8d1468235975b3b10339e27fc49b1f0c3b421186954936f2",
+            "bytes": 47509,
+            "quality": 59,
+            "ssim2": 75.17
+          },
+          "webp": {
+            "sha256": "2b6da7165a3a50d2e4d4e361921815d69433d1737b997c603e21be64490e39be",
+            "bytes": 61370,
+            "quality": 77,
+            "ssim2": 72.82
+          }
+        },
+        "1600": {
+          "avif": {
+            "sha256": "7f269bd3727cc1ea25252db68a0d3fea27a2a5d8379f12e36f6ce9de7b9b70d1",
+            "bytes": 114702,
+            "quality": 60,
+            "ssim2": 75.62
+          },
+          "webp": {
+            "sha256": "f1380386f1da8cc9c02cff180ecbca64c90fad61845dd305540e94c7323bd1fd",
+            "bytes": 143792,
+            "quality": 78,
+            "ssim2": 72.25
+          }
+        }
+      }
+    },
+    "2026-cadillac-lyriq-v-1": {
+      "sourceSha256": "1ad38fd7e4488b944f9e8209dfd1a232638c012c719d293ccb2157c6ccd69a3e",
+      "renditions": {
+        "480": {
+          "avif": {
+            "sha256": "4b9c9d0f5cfc6312885f0fff081d675e27118ab0f8132948ef2b9083bd105c4e",
+            "bytes": 4225,
+            "quality": 52,
+            "ssim2": 75.9
+          },
+          "webp": {
+            "sha256": "a9401376eace0ed7a4424fe3defe450a1b8da5970b1d9ac7e491735c33361093",
+            "bytes": 5540,
+            "quality": 69,
+            "ssim2": 72.46
+          }
+        },
+        "960": {
+          "avif": {
+            "sha256": "007f408a508ff21413d55ae8bde5f380f88f1bd21341b0dd5779f06825ab70c9",
+            "bytes": 14850,
+            "quality": 58,
+            "ssim2": 75.97
+          },
+          "webp": {
+            "sha256": "2d81509acada0d5bed16dd8e10404a838d3862f8da45b1df340ff299c7b98706",
+            "bytes": 23946,
+            "quality": 81,
+            "ssim2": 72.25
+          }
+        },
+        "1600": {
+          "avif": {
+            "sha256": "af752ae179d379ba224319ca7c5b243eeb61c882f247774dc3ce3cb1596028e1",
+            "bytes": 40177,
+            "quality": 60,
+            "ssim2": 76.08
+          },
+          "webp": {
+            "sha256": "d0accc8ef0d1151408bfdcbfbb378b417186251245a83e29624998f1b16f3534",
+            "bytes": 70400,
+            "quality": 84,
+            "ssim2": 72.47
+          }
+        }
+      }
+    },
+    "2026-cadillac-optiq-v-1": {
+      "sourceSha256": "d016185024413164ec9f6b55c848a90f52249b98df6851d0401eadba68f61b36",
+      "renditions": {
+        "480": {
+          "avif": {
+            "sha256": "5b0a6b9a6d0d7df12b8c01d939f6ca662afe2e9f9a8263362989bf4b3698456b",
+            "bytes": 7465,
+            "quality": 55,
+            "ssim2": 75.52
+          },
+          "webp": {
+            "sha256": "de6d60a811394bac06374e6e950be52b35f47cf42cd770da318a4cdc0e34e208",
+            "bytes": 10026,
+            "quality": 77,
+            "ssim2": 74.19
+          }
+        },
+        "960": {
+          "avif": {
+            "sha256": "2156ac5cfc170bdc0c0f3a29c5f7388952bb9055bef7abb2188aec52afac6be1",
+            "bytes": 30819,
+            "quality": 62,
+            "ssim2": 76.1
+          },
+          "webp": {
+            "sha256": "b2a8a9cbaf28073af3559412916d2edd11f4c601e1d573384a4916ea37be9389",
+            "bytes": 38420,
+            "quality": 81,
+            "ssim2": 72.56
+          }
+        },
+        "1600": {
+          "avif": {
+            "sha256": "9cc8cffbb8cc6d2dda0becd826e980b1f96d8f313639b66ff8752cc6bf824920",
+            "bytes": 85320,
+            "quality": 64,
+            "ssim2": 75.73
+          },
+          "webp": {
+            "sha256": "5fc0ad8eceec514a363790bb8d58ec9531f45d8f65becffb3dd417d09ec56311",
+            "bytes": 118486,
+            "quality": 84,
+            "ssim2": 72.81
+          }
+        }
+      }
+    },
+    "2026-cadillac-vistiq-1": {
+      "sourceSha256": "f8bea38e5be71314f3bf3f45e6c318c169ec504f912f9f8283cddb7596c121e5",
+      "renditions": {
+        "480": {
+          "avif": {
+            "sha256": "7b98f33a5dda180275685f56f3fe6ecd9681e4e553f9564837d66eb0a699fdf1",
+            "bytes": 10974,
+            "quality": 59,
+            "ssim2": 75.85
+          },
+          "webp": {
+            "sha256": "08a8a725afcce6c306a87d680e8f92d6387437f79c2a6a487e71720d60fa9e14",
+            "bytes": 12396,
+            "quality": 78,
+            "ssim2": 72.09
+          }
+        },
+        "960": {
+          "avif": {
+            "sha256": "21119f6347cd87c580a0f62008fa91d782e2edc4c7d0cf238da72ff04398716a",
+            "bytes": 48346,
+            "quality": 62,
+            "ssim2": 75.56
+          },
+          "webp": {
+            "sha256": "b9e2df7bc7b3c9941e3431d765d7e3628ef392ef12d6d8442e4c9e4fe7f6719d",
+            "bytes": 59058,
+            "quality": 82,
+            "ssim2": 73.12
+          }
+        },
+        "1600": {
+          "avif": {
+            "sha256": "fb30c7dc57cda6bdaabe913c5a83cf4318836f08581f7b3ac6d9f88cf45f8515",
+            "bytes": 126382,
+            "quality": 63,
+            "ssim2": 76.1
+          },
+          "webp": {
+            "sha256": "f1bfb3160eb43872fcc81ba0659401f0f000c1464f1f02fb37c8f93aea2a9352",
+            "bytes": 149270,
+            "quality": 82,
+            "ssim2": 72.79
+          }
+        }
+      }
+    },
+    "2026-ford-mustang-mach-e-1": {
+      "sourceSha256": "f902da8698160d8a5580e68b9c22e7cb11b96974f8334dc46720c1ec3af784a0",
+      "renditions": {
+        "480": {
+          "avif": {
+            "sha256": "ddbf0c336e09e8d16ac3ff07ea6fe61cd8e16143555d9ce1e919bea3c2f50e1b",
+            "bytes": 7553,
+            "quality": 56,
+            "ssim2": 77.5
+          },
+          "webp": {
+            "sha256": "a2716643c77f479e444e63be582ab84be5c90c9e0e2ef7587572a02a3338f475",
+            "bytes": 8954,
+            "quality": 61,
+            "ssim2": 72.47
+          }
+        },
+        "960": {
+          "avif": {
+            "sha256": "d7a9d33f8a8542dbd9ddbae505c565f3fb878da05bdee99af7f624e7291c0448",
+            "bytes": 18290,
+            "quality": 54,
+            "ssim2": 75.77
+          },
+          "webp": {
+            "sha256": "ccc439d562329affd1641197cb2dea51eeb8aec044da1c3af36eea0ab4b7842f",
+            "bytes": 27814,
+            "quality": 76,
+            "ssim2": 72.03
+          }
+        },
+        "1600": {
+          "avif": {
+            "sha256": "7b58d218d272d4f8330aeb30b26a356af1a7ff71d46b81344f3766c7333eb291",
+            "bytes": 37350,
+            "quality": 55,
+            "ssim2": 75.37
+          },
+          "webp": {
+            "sha256": "ffb6512747dd370970fceb63cbf59e9fefb05102c093284fe512be4e9034bc47",
+            "bytes": 65422,
+            "quality": 80,
+            "ssim2": 73.14
+          }
+        }
+      }
+    },
+    "2026-ford-mustang-mach-e-2": {
+      "sourceSha256": "e33c1a16b8cf658cf66ee0454ff47d5b9df6921118d0e58f7cd27e6ce02ea31e",
+      "renditions": {
+        "480": {
+          "avif": {
+            "sha256": "9f090e5fda9ca359051a8cc43e6b29292d49e3fe74e4a3585367a25fd1d01c5a",
+            "bytes": 8424,
+            "quality": 57,
+            "ssim2": 76.19
+          },
+          "webp": {
+            "sha256": "d31fff5e4eeb3e400c68f9cc6eca23c2ffa1972e1a74c11a65f3847ededa1cc3",
+            "bytes": 11220,
+            "quality": 74,
+            "ssim2": 72.23
+          }
+        },
+        "960": {
+          "avif": {
+            "sha256": "84277a4bd387397f38f756940ba2e30d033e828d76191a65a6872d090ae49798",
+            "bytes": 20354,
+            "quality": 54,
+            "ssim2": 75.21
+          },
+          "webp": {
+            "sha256": "87897a9f2df6ddd24dcda170ee9a8e73415bc772113f9784c45cf46fd378d0ae",
+            "bytes": 32422,
+            "quality": 77,
+            "ssim2": 72.2
+          }
+        },
+        "1600": {
+          "avif": {
+            "sha256": "11f090d02cd61de532ef3ad551c076a66a9d89f284e82362f008048d22a9ffb3",
+            "bytes": 41015,
+            "quality": 54,
+            "ssim2": 75.61
+          },
+          "webp": {
+            "sha256": "bc451588be7bc64b8375b9601f9107b115faee3d374338a29ceea26a640fa645",
+            "bytes": 76244,
+            "quality": 80,
+            "ssim2": 73.11
+          }
+        }
+      }
+    },
+    "2026-genesis-gv60-1": {
+      "sourceSha256": "9076d0ad9e4282ffd42c593d9f653c7a65b11ab779592841c220570a9c01ebab",
+      "renditions": {
+        "480": {
+          "avif": {
+            "sha256": "98ded753eb809a7f9a44ea290cbd4bec89c8ada25c7563aa41f9c28899dd9d97",
+            "bytes": 11454,
+            "quality": 58,
+            "ssim2": 76.29
+          },
+          "webp": {
+            "sha256": "e3fd81db1993669367d4f394dc016c382660f0c1e8aed49f5768f20e8b555dc5",
+            "bytes": 13662,
+            "quality": 75,
+            "ssim2": 72.25
+          }
+        },
+        "960": {
+          "avif": {
+            "sha256": "3cdaf3f55b418576b8a5c849b50b8153944bc51fef99e8d3eb314f7c0146f860",
+            "bytes": 43667,
+            "quality": 60,
+            "ssim2": 76.23
+          },
+          "webp": {
+            "sha256": "43da0ef86b679f2b2a1ab455a2943a056a80a970985d464af9eb38c6f01ed8d8",
+            "bytes": 56576,
+            "quality": 79,
+            "ssim2": 72.5
+          }
+        },
+        "1600": {
+          "avif": {
+            "sha256": "5b781d37dfe2c12a49ca8618b0c8c74fa4283d13bb7c96a8ce4c70c35454b1a1",
+            "bytes": 108326,
+            "quality": 60,
+            "ssim2": 75.41
+          },
+          "webp": {
+            "sha256": "73cf688005af5ac2dd7b489a7f469654778756431ba142d74f1fa4d7ac4f125e",
+            "bytes": 149006,
+            "quality": 81,
+            "ssim2": 72.26
+          }
+        }
+      }
+    },
+    "2026-hyundai-ioniq9-1": {
+      "sourceSha256": "78140735e67b0575c3b36b893ed5eb7e5573fca708d02bf65c264b36e80c2808",
+      "renditions": {
+        "480": {
+          "avif": {
+            "sha256": "3da902a1bfbcfb6e14c7574286a0290fe43719380403c29c3a7370d59d61f42d",
+            "bytes": 15849,
+            "quality": 66,
+            "ssim2": 76.59
+          },
+          "webp": {
+            "sha256": "a168760561b1bdf9530c99505213f62b55f5e4c00542a33dd45421d020571c67",
+            "bytes": 14522,
+            "quality": 81,
+            "ssim2": 72.99
+          }
+        },
+        "960": {
+          "avif": {
+            "sha256": "7d620513fa591d7fc83b8a618d28f338e77276b111b85addfd2bda3bf73c7720",
+            "bytes": 85139,
+            "quality": 67,
+            "ssim2": 77.66
+          },
+          "webp": {
+            "sha256": "8558dd44836f8ffc44a1b14dd6ce6191b3360308437593fe79d870ab4e8423ea",
+            "bytes": 85334,
+            "quality": 83,
+            "ssim2": 73.37
+          }
+        },
+        "1600": {
+          "avif": {
+            "sha256": "0a31af273de2c0f264d0474ba4a6b78babb0ac6d3ad0d4e3e3c1d975aa1843d8",
+            "bytes": 238659,
+            "quality": 67,
+            "ssim2": 77.78
+          },
+          "webp": {
+            "sha256": "7166d9f9469f944aba2c1f9a64eff2c30e68184f1b45f658e8c1ca6b3733f0cc",
+            "bytes": 237384,
+            "quality": 82,
+            "ssim2": 73.43
+          }
+        }
+      }
+    },
+    "2026-hyundai-ioniq9-3": {
+      "sourceSha256": "b62624a73173829354b0b363042987772bf8cc195ed52d390411d7bd55f9a84f",
+      "renditions": {
+        "480": {
+          "avif": {
+            "sha256": "a2acd5323d9b0d30292ce2e6214f5d07ec94243cd0119c0d3a5eff6d2c029908",
+            "bytes": 7234,
+            "quality": 56,
+            "ssim2": 76.88
+          },
+          "webp": {
+            "sha256": "3590eb85102a8858fb8fefe69c0c7066d2b2998e04ab79f051c167d30022aadc",
+            "bytes": 8246,
+            "quality": 70,
+            "ssim2": 72.76
+          }
+        },
+        "960": {
+          "avif": {
+            "sha256": "8560e0c3433f32fed0a5eb0b330ed3dcef23e0c33247c7c3649c760015282fdd",
+            "bytes": 21578,
+            "quality": 56,
+            "ssim2": 75.48
+          },
+          "webp": {
+            "sha256": "3f0dcd0d79851438ecab44c8918ff6a16eb8f90ba90a86315cf90943dc1aceab",
+            "bytes": 28474,
+            "quality": 78,
+            "ssim2": 72.01
+          }
+        },
+        "1600": {
+          "avif": {
+            "sha256": "f06b228e664b0f7d1c20e6b369ac99bee7e42d17ca5155cb7f7377b1cf813ffa",
+            "bytes": 55166,
+            "quality": 59,
+            "ssim2": 75.97
+          },
+          "webp": {
+            "sha256": "f18b180a31010cd65623281888a318031c6d6ca6c6bc1d357ba95ecca21266fa",
+            "bytes": 78864,
+            "quality": 82,
+            "ssim2": 72.57
+          }
+        }
+      }
+    },
+    "2026-kia-niro-ev-1": {
+      "sourceSha256": "123fd924ecb651c8f82d309982f2c96554e580e9f3ec55573a9e7eff0fbae72c",
+      "renditions": {
+        "480": {
+          "avif": {
+            "sha256": "75de7bcbf7c785a87be53cb5ea3803b80203183b077ed278d83a10f04bcb7b24",
+            "bytes": 10860,
+            "quality": 58,
+            "ssim2": 76.57
+          },
+          "webp": {
+            "sha256": "0b2e3333b4a238cb30878bf7b6e78d07b0b362d30aac8a62eea2eddeb3a56e9b",
+            "bytes": 12828,
+            "quality": 71,
+            "ssim2": 72.05
+          }
+        },
+        "960": {
+          "avif": {
+            "sha256": "60e2a2ea2a229ffbae9dd6bc60b4dba8420e66854d04e84b285025048ea12184",
+            "bytes": 31888,
+            "quality": 56,
+            "ssim2": 76.06
+          },
+          "webp": {
+            "sha256": "f9c6fd066ecd3808dbbbdd460617308aa7d315c02923cd656cc036b5b91fc58d",
+            "bytes": 44032,
+            "quality": 77,
+            "ssim2": 72.73
+          }
+        },
+        "1600": {
+          "avif": {
+            "sha256": "1ac1a63626c92312399668e69117df8cf235efd2398a3162cf4a432d63233208",
+            "bytes": 68392,
+            "quality": 56,
+            "ssim2": 75.91
+          },
+          "webp": {
+            "sha256": "558c857038e44a3742dba402903eac9b58a8e76060ce51c7433218bdd99f6718",
+            "bytes": 99766,
+            "quality": 78,
+            "ssim2": 72.11
+          }
+        }
+      }
+    },
+    "2027-audi-q6-sportback-etron-1": {
+      "sourceSha256": "76dcbc1e5050f539c44c66527b32936c404ac8c6cf29fde38da729ff2c7289e8",
+      "renditions": {
+        "480": {
+          "avif": {
+            "sha256": "e03b6c96413420725ffffc4faca391b241cc17c8d39aa9429d77cd2fa0ce4ba2",
+            "bytes": 19512,
+            "quality": 60,
+            "ssim2": 76.39
+          },
+          "webp": {
+            "sha256": "11b26b816709a8a03a6df884a8e7da5a9357f170e918f60b8debf0b48cc9f74f",
+            "bytes": 20424,
+            "quality": 76,
+            "ssim2": 72.02
+          }
+        },
+        "960": {
+          "avif": {
+            "sha256": "e285889451aed1cf0bad91c0f0312353a0b742c2efd26aeb3c7d21879312d54e",
+            "bytes": 95157,
+            "quality": 66,
+            "ssim2": 76.12
+          },
+          "webp": {
+            "sha256": "ae51295f133b2cbbe02a2899e3f25b55a3b0843e3de7944b9d2b9f0bf0170077",
+            "bytes": 102464,
+            "quality": 79,
+            "ssim2": 72.44
+          }
+        },
+        "1600": {
+          "avif": {
+            "sha256": "e939d840d7b565bdd4019b93cd0e4b11d8dc50dbb0e9979b5c969d696c44c9e6",
+            "bytes": 317026,
+            "quality": 67,
+            "ssim2": 77.01
+          },
+          "webp": {
+            "sha256": "8d8ec56392de10e1d0d19a940dab01be0a4f9d91ec44b0b046690f8464791df6",
+            "bytes": 329554,
+            "quality": 80,
+            "ssim2": 72.15
+          }
+        }
+      }
+    },
+    "2027-audi-sq6-sportback-etron-1": {
+      "sourceSha256": "5727ce6e578c41ac104d7425e11e43e966a98da9b64c1857c6771de98402c7a6",
+      "renditions": {
+        "480": {
+          "avif": {
+            "sha256": "c8c29a90075c15efe6c5e5c2e1dd2e4d184053c806f6f13b49413275c00a0106",
+            "bytes": 7251,
+            "quality": 55,
+            "ssim2": 76.39
+          },
+          "webp": {
+            "sha256": "abf66642e1171184ddc821e372b6277c9a87effb0f470cc6e88fb66ad1f5ee9f",
+            "bytes": 9972,
+            "quality": 74,
+            "ssim2": 72.36
+          }
+        },
+        "960": {
+          "avif": {
+            "sha256": "f453a40cff09e4468c3e709c618d59bf96b3db51dc6f949947e9d0e05f52f765",
+            "bytes": 17963,
+            "quality": 54,
+            "ssim2": 75.43
+          },
+          "webp": {
+            "sha256": "5851a23e606b0429413f5422688832b304d4eaddc37383a64abbf5e9f85bfaf6",
+            "bytes": 28076,
+            "quality": 77,
+            "ssim2": 72.54
+          }
+        },
+        "1600": {
+          "avif": {
+            "sha256": "3c3c087cbd8179f09b91f784768669f9bc50abe77a3cdb3e76ea4dcb9a3ee393",
+            "bytes": 34901,
+            "quality": 54,
+            "ssim2": 75.45
+          },
+          "webp": {
+            "sha256": "903a32a3180144a5852c907215a58bdc317cafb07ca1e5f1d6ec832aaba633b8",
+            "bytes": 58260,
+            "quality": 79,
+            "ssim2": 72.04
+          }
+        }
+      }
+    },
+    "2027-bmw-i3-1": {
+      "sourceSha256": "e2daae4d826e1258aa8cd1cf84ce6f6321b2ecc1abd1aa3209821d387363297e",
+      "renditions": {
+        "480": {
+          "avif": {
+            "sha256": "c4c2fadfede74ce97016ab8c27bf8fd9e2f504dbf35845efa28ceccc77ede8ba",
+            "bytes": 7993,
+            "quality": 56,
+            "ssim2": 76.04
+          },
+          "webp": {
+            "sha256": "af155fff6f764c4e0538c2cd79f8a61cefbb9e74c98481876379b0d9c5e54197",
+            "bytes": 9222,
+            "quality": 70,
+            "ssim2": 72.64
+          }
+        },
+        "960": {
+          "avif": {
+            "sha256": "5477981f636e4682627edc3ce0c66231da1f3e1d04ad18bc073465e212cb3c11",
+            "bytes": 27525,
+            "quality": 59,
+            "ssim2": 76.3
+          },
+          "webp": {
+            "sha256": "87af6e9ce373cf06c388831e3a6d79b35be918c3ebb0e313bcd30d144653323f",
+            "bytes": 35742,
+            "quality": 78,
+            "ssim2": 72.09
+          }
+        },
+        "1600": {
+          "avif": {
+            "sha256": "b43388a34f58205992dd11a576951c76c83e6d33fd3cea25f9ada7a1f3dc010c",
+            "bytes": 68863,
+            "quality": 60,
+            "ssim2": 75.93
+          },
+          "webp": {
+            "sha256": "2475cf387b81813961d681a87bc6f8c7e2bb8ddf10e615612c9176d3fbca0035",
+            "bytes": 98470,
+            "quality": 81,
+            "ssim2": 72.65
+          }
+        }
+      }
+    },
+    "2027-bmw-i7-1": {
+      "sourceSha256": "be09161fbeb866d75709317b3f1abfd5a87b28493314c5dd55230c37daecfb77",
+      "renditions": {
+        "480": {
+          "avif": {
+            "sha256": "e46a6e53a5f74335ae69d2dcd7506dff7482662efb563ec0dbf0330e5cd0dff9",
+            "bytes": 12007,
+            "quality": 58,
+            "ssim2": 76.02
+          },
+          "webp": {
+            "sha256": "f4326cb1a3268674f6904cb9a17053d7c7ac3478303b83941eea12923504bc00",
+            "bytes": 14392,
+            "quality": 62,
+            "ssim2": 72.63
+          }
+        },
+        "960": {
+          "avif": {
+            "sha256": "d8aaf4282f40065739cee7adf45f9328ab1e8e6b5a668ab628eddee34a864f88",
+            "bytes": 38814,
+            "quality": 59,
+            "ssim2": 76.14
+          },
+          "webp": {
+            "sha256": "e4d33298028b2c55b22e512dbe7424cfd6c096a6ebfa5bc428cca2e3fc6d16eb",
+            "bytes": 51068,
+            "quality": 74,
+            "ssim2": 72.16
+          }
+        },
+        "1600": {
+          "avif": {
+            "sha256": "c8fe6ea48309097ffc3fe5b54570675de2d09bf1ab68ed0e3b4d47d1c7c86783",
+            "bytes": 91076,
+            "quality": 60,
+            "ssim2": 75.92
+          },
+          "webp": {
+            "sha256": "52d57e3d74e652d1bbbe3eb72f9909833de2df7d05ff48c12382953cd7956039",
+            "bytes": 133414,
+            "quality": 78,
+            "ssim2": 72.63
+          }
+        }
+      }
+    },
+    "2027-bmw-i7-2": {
+      "sourceSha256": "dc5c41a752b4ab31a0beb2f8495b7f0d36162648ec8a86d82cf7f6bc9e1b9aad",
+      "renditions": {
+        "480": {
+          "avif": {
+            "sha256": "2906a9072594ea0cd8aaa01fc4e6f90119abde3791a8155c7e7545b6b8e629ea",
+            "bytes": 10274,
+            "quality": 56,
+            "ssim2": 76.17
+          },
+          "webp": {
+            "sha256": "17e4e909c06ea8c40d313204f663fb3deacfe9b4bb300a8e6b3608975f66639f",
+            "bytes": 12376,
+            "quality": 69,
+            "ssim2": 72.77
+          }
+        },
+        "960": {
+          "avif": {
+            "sha256": "eb3ad395e1ed50595138a7de23bb4b5a1f8db9bab9d3e39be57546b59f6e44e2",
+            "bytes": 29543,
+            "quality": 56,
+            "ssim2": 75.77
+          },
+          "webp": {
+            "sha256": "a1c7c62ba276ac3bf71f3bac77196f2665574461257c9634c72e34470368d81d",
+            "bytes": 41496,
+            "quality": 77,
+            "ssim2": 72.18
+          }
+        },
+        "1600": {
+          "avif": {
+            "sha256": "5f0f672e194340e6fa5cd98faeedb1a10676f51e566bea3f8e866bce2076ca37",
+            "bytes": 64918,
+            "quality": 56,
+            "ssim2": 75.33
+          },
+          "webp": {
+            "sha256": "64941178cceef2a2a00095e4c1683c76f06cac5bf8996545f9200a2139cf3130",
+            "bytes": 100104,
+            "quality": 79,
+            "ssim2": 72.13
+          }
+        }
+      }
+    },
+    "2027-bmw-ix3-1": {
+      "sourceSha256": "d8d564e23d0a1b2f9aa485359409d9d804df00534663575051a80aa9d3836c3b",
+      "renditions": {
+        "480": {
+          "avif": {
+            "sha256": "0c972eb9f0e5c6a8243d7a6e61e10dfadb6cc925ad781cd5e4aacf8c2452a88c",
+            "bytes": 8314,
+            "quality": 59,
+            "ssim2": 76.29
+          },
+          "webp": {
+            "sha256": "aba8296984102ec8d2d724f37841675bc442a99ae984083caeefa204023f79c6",
+            "bytes": 10174,
+            "quality": 77,
+            "ssim2": 73.06
+          }
+        },
+        "960": {
+          "avif": {
+            "sha256": "aa10d61656143765235b14a4258f5c5aa0fccc48f388505e0cc3cb1f477c2a0a",
+            "bytes": 26031,
+            "quality": 62,
+            "ssim2": 76.21
+          },
+          "webp": {
+            "sha256": "a646342d09ad075440bc476bd88b91b7e059606586b06ff966ea34a30a456ce5",
+            "bytes": 37258,
+            "quality": 82,
+            "ssim2": 72.56
+          }
+        },
+        "1600": {
+          "avif": {
+            "sha256": "eb1b41eb66df17109a43cfb0613c880e6a8a48165f48c0e5a725de7d228fcf29",
+            "bytes": 60003,
+            "quality": 63,
+            "ssim2": 75.74
+          },
+          "webp": {
+            "sha256": "e6e4018b4e8b943f009d6a1335364106a3c5cba760ea4ddf28fbe9a18cda2335",
+            "bytes": 92728,
+            "quality": 84,
+            "ssim2": 72.28
+          }
+        }
+      }
+    },
+    "2027-bmw-ix3-2": {
+      "sourceSha256": "8f9154d6448e07295024a8827077d3852b97e2c31bd18aafd524b0f760dcff09",
+      "renditions": {
+        "480": {
+          "avif": {
+            "sha256": "1139ce9457fd39a879971c0f9f43019f88a7b8779e2970bef0dcfd508f61b11d",
+            "bytes": 12153,
+            "quality": 59,
+            "ssim2": 75.46
+          },
+          "webp": {
+            "sha256": "5fab2e108803c3a3773a25ddd5789ba9f35295246a5483c8bec31e2cb8be8003",
+            "bytes": 15072,
+            "quality": 76,
+            "ssim2": 72.72
+          }
+        },
+        "960": {
+          "avif": {
+            "sha256": "c1e65ec4cb0290469e5e1e2ff8e4480637dfd8fcf40eaeb576c17c882f31d39e",
+            "bytes": 40269,
+            "quality": 60,
+            "ssim2": 76.23
+          },
+          "webp": {
+            "sha256": "88f94d955618c6f910ff02f6f2e0b658077a71613cc8d575f67d6f396c1b0aaa",
+            "bytes": 52518,
+            "quality": 79,
+            "ssim2": 72.01
+          }
+        },
+        "1600": {
+          "avif": {
+            "sha256": "8a43f2032e64ff62fde52c588e8ad8d9bf7dfb886bbf43b95c8813586ac58fdd",
+            "bytes": 93247,
+            "quality": 62,
+            "ssim2": 75.65
+          },
+          "webp": {
+            "sha256": "a14ed5aa755cec32733140bb883269f6ebc0f3f0d9b958ae898572c8535bf3f7",
+            "bytes": 141786,
+            "quality": 83,
+            "ssim2": 72.67
+          }
+        }
+      }
+    },
+    "2027-chevrolet-blazer-ev-1": {
+      "sourceSha256": "c1bb24e7fc6288f347cd849f79106bac275e4b7f3915acd324dff6706142521f",
+      "renditions": {
+        "480": {
+          "avif": {
+            "sha256": "ee1b67451f5063ad2e002f60ad7d52c341ee33f7806d5df8492bce0f31338dac",
+            "bytes": 12160,
+            "quality": 62,
+            "ssim2": 75.53
+          },
+          "webp": {
+            "sha256": "e2825e416daa7f9b64d7b52469b3292714e4f4ca86af66acd70bee232e593487",
+            "bytes": 13900,
+            "quality": 79,
+            "ssim2": 72.44
+          }
+        },
+        "960": {
+          "avif": {
+            "sha256": "063f52ffff06ba10146ef849492e05f98c5163ecd96ac87da1f5aa5adc057838",
+            "bytes": 41334,
+            "quality": 63,
+            "ssim2": 75.64
+          },
+          "webp": {
+            "sha256": "2cecbaa7d6ef2d24fc4b613674e2a65ed81f814d44ee809c71ceead49bb9cae8",
+            "bytes": 50876,
+            "quality": 81,
+            "ssim2": 72.17
+          }
+        },
+        "1600": {
+          "avif": {
+            "sha256": "38c681e26a567a65e854ea0bd4804e15b71c428b8d4ffd7391f77bfa241445c2",
+            "bytes": 99068,
+            "quality": 63,
+            "ssim2": 75.43
+          },
+          "webp": {
+            "sha256": "f6808c74df7277aa2c3000ce711fb1e7a097f7bde5f5cbb29b46b932e4d5f5be",
+            "bytes": 130762,
+            "quality": 83,
+            "ssim2": 72.43
+          }
+        }
+      }
+    },
+    "2027-chevrolet-bolt-1": {
+      "sourceSha256": "33640892e2bd5c19674cf834722a467dc7700ec43cb5e462666b12b7be08ff87",
+      "renditions": {
+        "480": {
+          "avif": {
+            "sha256": "8cb500788853f751aec5485ea6ea8ea095a28b94b59e6ccb7908ac5a9fcbbc0c",
+            "bytes": 11070,
+            "quality": 62,
+            "ssim2": 76.28
+          },
+          "webp": {
+            "sha256": "291f2672c52a328894e46112957c2d1ee645fc7eaae03b62c727517a118b74ce",
+            "bytes": 13184,
+            "quality": 76,
+            "ssim2": 72.54
+          }
+        },
+        "960": {
+          "avif": {
+            "sha256": "8fb531418d91fa98b30efd955e6dac4547053676501df043fbfc83ed3b6e1b12",
+            "bytes": 32533,
+            "quality": 62,
+            "ssim2": 75.79
+          },
+          "webp": {
+            "sha256": "956e023d3a430823e2eede995600c1a80616675d7b68481cb474638775b3e3aa",
+            "bytes": 41840,
+            "quality": 79,
+            "ssim2": 72.92
+          }
+        },
+        "1600": {
+          "avif": {
+            "sha256": "5edb9b32dc7285eba64ef958d5aa40119be9c8daec43918c20218aa376e02b81",
+            "bytes": 72145,
+            "quality": 62,
+            "ssim2": 75.93
+          },
+          "webp": {
+            "sha256": "f7e8a8a4628bf77ce7d448fd6a16e2b6c1f548200998d242a1136abca4bce2de",
+            "bytes": 102912,
+            "quality": 82,
+            "ssim2": 72.97
+          }
+        }
+      }
+    },
+    "2027-chevrolet-equinox-ev-1": {
+      "sourceSha256": "d9e19ad163fcd42477f37090c892124c437123993cf3b35ae6f9366b33c437f7",
+      "renditions": {
+        "480": {
+          "avif": {
+            "sha256": "b1bac48e8d56320d3d975ebe42060cdbe0c0e3be65f902db4e1d60f0cf9bdd6d",
+            "bytes": 19332,
+            "quality": 63,
+            "ssim2": 76.76
+          },
+          "webp": {
+            "sha256": "38b726497a2cb0a3b73820cab329a7c496065ef2972ac7946c4242c2eae1e32a",
+            "bytes": 22948,
+            "quality": 79,
+            "ssim2": 72.38
+          }
+        },
+        "960": {
+          "avif": {
+            "sha256": "24d0ec22bb47a02b579f6e98205061f643de26b454f2756ef67a659080f23e00",
+            "bytes": 82082,
+            "quality": 64,
+            "ssim2": 75.88
+          },
+          "webp": {
+            "sha256": "130809a5e0f9ab78737d18224c3171b6f815b3c76d55f4ca71e0e0a51725fa9a",
+            "bytes": 104980,
+            "quality": 81,
+            "ssim2": 72.9
+          }
+        },
+        "1600": {
+          "avif": {
+            "sha256": "9bb11271d3bc12d0cf75cf6cd14ea7485ac01cac78902e69ed594c476047b40e",
+            "bytes": 239241,
+            "quality": 66,
+            "ssim2": 76.05
+          },
+          "webp": {
+            "sha256": "29e9e6a1f44f892065708606b59589f8932b5bc54cc4614ec213217513ff9903",
+            "bytes": 280526,
+            "quality": 80,
+            "ssim2": 72.32
+          }
+        }
+      }
+    },
+    "2027-chevrolet-equinox-ev-2": {
+      "sourceSha256": "d18ccafa5002a2ae2c2f5ef2af25709497f3fbce189b09f494552db8106c6598",
+      "renditions": {
+        "480": {
+          "avif": {
+            "sha256": "e49f5dfbcb832400c66e147c0a4a27950268098f14cfaabd71a32075de57aac4",
+            "bytes": 15385,
+            "quality": 59,
+            "ssim2": 75.98
+          },
+          "webp": {
+            "sha256": "650c7cb4e3bcd1fb021bff70efcffa879f8067fa1703200ad7d0303b4c274818",
+            "bytes": 17966,
+            "quality": 68,
+            "ssim2": 72
+          }
+        },
+        "960": {
+          "avif": {
+            "sha256": "99cce92e1f371bf98669148472a4f643e45ae841387554946b5a140776c27d55",
+            "bytes": 44059,
+            "quality": 59,
+            "ssim2": 75.81
+          },
+          "webp": {
+            "sha256": "da2fef7b048b1bc1f8222d0b59e5973926ab6f1cfc3f9b326ef7e75be0df2b45",
+            "bytes": 57530,
+            "quality": 77,
+            "ssim2": 73.57
+          }
+        },
+        "1600": {
+          "avif": {
+            "sha256": "3ff0d668af3b1f4fcab0d81bfc9cde27ae4752a324d8dc74f70cf5f4bea92efc",
+            "bytes": 97789,
+            "quality": 60,
+            "ssim2": 76.31
+          },
+          "webp": {
+            "sha256": "9536c25f8f174ec84dd9d94a87f6112b926e2cfc252110f2b42034342822dd27",
+            "bytes": 123604,
+            "quality": 79,
+            "ssim2": 72.56
+          }
+        }
+      }
+    },
+    "2027-chevrolet-silverado-ev-1": {
+      "sourceSha256": "4ef7ff409ef6d545dba4370d85d2bb529657959e4352203cf0d81a6ccdca9fa7",
+      "renditions": {
+        "480": {
+          "avif": {
+            "sha256": "0c5dda17a201e7517149c04d216d4090670137eb6ae90865c38ce851d60eefea",
+            "bytes": 12811,
+            "quality": 63,
+            "ssim2": 75.93
+          },
+          "webp": {
+            "sha256": "7b0b28550d601bddcd8d0a56cf5fdf0c84f6cedb70cc7638042d7fac02a00497",
+            "bytes": 15792,
+            "quality": 82,
+            "ssim2": 72.06
+          }
+        },
+        "960": {
+          "avif": {
+            "sha256": "15e6186384bb28733591438ce2f905aca62eb614b3b7fac68e0619ec9332bc97",
+            "bytes": 48664,
+            "quality": 64,
+            "ssim2": 75.62
+          },
+          "webp": {
+            "sha256": "4144779b2bb3733d8544b35475dde5c0b200dde69c9b4fa3446be8eb94a1b7e1",
+            "bytes": 61158,
+            "quality": 83,
+            "ssim2": 72.09
+          }
+        },
+        "1600": {
+          "avif": {
+            "sha256": "d0396260dc578df6d9a1cd5c19a21eefc03138366a8fc91d1b1c8f7d69cb2921",
+            "bytes": 110333,
+            "quality": 64,
+            "ssim2": 76.13
+          },
+          "webp": {
+            "sha256": "3cb211829ebc64ebca078a13dc427c81281dbc8ecafcb73a25241679e7bc578b",
+            "bytes": 143066,
+            "quality": 84,
+            "ssim2": 72.01
+          }
+        }
+      }
+    },
+    "2027-hyundai-ioniq5-1": {
+      "sourceSha256": "d4bba8b83a9c17f4c4d4c8a037f222c6d84f4be7f127fcf493ef2e4eeeed60fb",
+      "renditions": {
+        "480": {
+          "avif": {
+            "sha256": "6c8ed41028997a6eaabe75ed5bd20fcb29b8399d7873df2b0b6f0a3d172b4903",
+            "bytes": 21264,
+            "quality": 62,
+            "ssim2": 76.44
+          },
+          "webp": {
+            "sha256": "a51b5bc83f815292b68522322d7a18379a4420bb2379117635fc62d819943cba",
+            "bytes": 23748,
+            "quality": 76,
+            "ssim2": 72.53
+          }
+        },
+        "960": {
+          "avif": {
+            "sha256": "53484a50ab14a8773ec0b777b8cd932fbb7439f97153b16be73e513361c3e3a4",
+            "bytes": 78290,
+            "quality": 62,
+            "ssim2": 76.17
+          },
+          "webp": {
+            "sha256": "f17851b00de774aaf90e2e663c5de646dcc6914da339df161d295a710efae064",
+            "bytes": 100050,
+            "quality": 79,
+            "ssim2": 73.13
+          }
+        },
+        "1600": {
+          "avif": {
+            "sha256": "3893b22d59211343fdc759ff4fc3e09304d1209215d5e2f6da469a1518e1bbe7",
+            "bytes": 203006,
+            "quality": 63,
+            "ssim2": 75.69
+          },
+          "webp": {
+            "sha256": "b0524a6af97bdca560a5f93328e89bd1f51c5e0190abf7cb6b29cc27d9f79c8a",
+            "bytes": 251146,
+            "quality": 79,
+            "ssim2": 72.72
+          }
+        }
+      }
+    },
+    "2027-hyundai-ioniq5-2": {
+      "sourceSha256": "27a2aa52ac3d2eced99feb8ee74ea9a6b67074695aa3ace5c87b7226e92a5740",
+      "renditions": {
+        "480": {
+          "avif": {
+            "sha256": "cf1d92bbfa40b388b1c43765263187e382fc834894871bb6eb2fdd51260cdb29",
+            "bytes": 7041,
+            "quality": 58,
+            "ssim2": 76.09
+          },
+          "webp": {
+            "sha256": "12f8bd2699ac4e0b2dab42dee8eeca4d50e9854421842f7f4ca065aedce42f74",
+            "bytes": 10128,
+            "quality": 77,
+            "ssim2": 73.29
+          }
+        },
+        "960": {
+          "avif": {
+            "sha256": "9700cf528d3defbc021a6af7b6631a1ae6369890700a457fb0bf3ee717dc8e42",
+            "bytes": 19917,
+            "quality": 58,
+            "ssim2": 75.98
+          },
+          "webp": {
+            "sha256": "e45b827db5124940675ea799bf7bced239ccd1a5168c804e8623212152299ac8",
+            "bytes": 33646,
+            "quality": 80,
+            "ssim2": 72.19
+          }
+        },
+        "1600": {
+          "avif": {
+            "sha256": "a2ff99b7b239e9b133bb1be642a44967588fc358cce4e881d5387e58936211ba",
+            "bytes": 44186,
+            "quality": 59,
+            "ssim2": 75.2
+          },
+          "webp": {
+            "sha256": "3d245ea6e22d84877b6533afc53489b38a45cc1f7893faa019dbcdc615f83873",
+            "bytes": 77836,
+            "quality": 82,
+            "ssim2": 72.32
+          }
+        }
+      }
+    },
+    "2027-kia-ev3-1": {
+      "sourceSha256": "655791d832488de97e5f8ce4fbe39418fdd03f411215b1ade2f997a93ae43297",
+      "renditions": {
+        "480": {
+          "avif": {
+            "sha256": "8af10120f3fcd187d7db7c52989acd9ee2fc6ec130edf46df50f79d74b255153",
+            "bytes": 9324,
+            "quality": 56,
+            "ssim2": 76.28
+          },
+          "webp": {
+            "sha256": "3a7defdfdb839ccf50953cfcee189cb62594e9e7df8c3be8450862dd47aaa78e",
+            "bytes": 12176,
+            "quality": 71,
+            "ssim2": 72.76
+          }
+        },
+        "960": {
+          "avif": {
+            "sha256": "f9f7ad7bab2ea106f72b431d19a69f99d3c17e46395e54e1a8de559636fec4ab",
+            "bytes": 27979,
+            "quality": 56,
+            "ssim2": 76.04
+          },
+          "webp": {
+            "sha256": "ea082cee0d8e5003f96965df1e76ecbb8ccfd144b17a1d450e5e02b6399f8e50",
+            "bytes": 41974,
+            "quality": 78,
+            "ssim2": 72.14
+          }
+        },
+        "1600": {
+          "avif": {
+            "sha256": "940eb4687b42d9f1cf7cacb82674ea78e2ad5c73c90db8449d30d81583e5a698",
+            "bytes": 64007,
+            "quality": 58,
+            "ssim2": 76.23
+          },
+          "webp": {
+            "sha256": "b56c2b6ff8fbf40a1f32fb40d578b70ab03f156e82e745845d7cb56b7200e509",
+            "bytes": 99184,
+            "quality": 80,
+            "ssim2": 72.43
+          }
+        }
+      }
+    },
+    "2027-kia-ev3-2": {
+      "sourceSha256": "7907cd3eb234223b3b292830265f7debc9c2e8c6bc238637d0339462ed05a1c1",
+      "renditions": {
+        "480": {
+          "avif": {
+            "sha256": "1c97e6ee2fd6f12bbf170b7301982b93ffbc7ecf60974347dbbc4e86bc9d1278",
+            "bytes": 13329,
+            "quality": 59,
+            "ssim2": 76.44
+          },
+          "webp": {
+            "sha256": "e78bf0edf0f11cf85ba3fb58934638cae5c4e271f1525f29d41108db2ab7c8ff",
+            "bytes": 15958,
+            "quality": 73,
+            "ssim2": 72.97
+          }
+        },
+        "960": {
+          "avif": {
+            "sha256": "7f3a4806a0a8b4699a9c11abdcb2c5a4263d9a33366f711dbc4879fa7c58b919",
+            "bytes": 41784,
+            "quality": 59,
+            "ssim2": 75.85
+          },
+          "webp": {
+            "sha256": "4d7adebed826931c12f1b1e8b2adadd12fc164a5da0c7cef56814ef9dccc317f",
+            "bytes": 53484,
+            "quality": 77,
+            "ssim2": 72.45
+          }
+        },
+        "1600": {
+          "avif": {
+            "sha256": "6e5b7e0bb668135c10a99857ea6a9bb746cd6f84a7433d16bf683c80607aff2c",
+            "bytes": 93298,
+            "quality": 59,
+            "ssim2": 75.79
+          },
+          "webp": {
+            "sha256": "4e712dab77a6a10dc1ae7f045cc7f3b3e2b431c437db1c1f46f9a53b844f9f8c",
+            "bytes": 138038,
+            "quality": 81,
+            "ssim2": 74.01
+          }
+        }
+      }
+    },
+    "2027-kia-ev6-1": {
+      "sourceSha256": "a2dfdb2ce90ef0b0ca397d3b0d72fca7fd79c04477277939b718c7939ae06a85",
+      "renditions": {
+        "480": {
+          "avif": {
+            "sha256": "d512154192493d0c2b6cd7480a267d230ecc5218a1f8dc488a680681373a0d55",
+            "bytes": 9181,
+            "quality": 56,
+            "ssim2": 75.78
+          },
+          "webp": {
+            "sha256": "10004d7cd61e82278fbb3e812e76c89bf8695143597ef05f272032005c041bfc",
+            "bytes": 12600,
+            "quality": 76,
+            "ssim2": 72
+          }
+        },
+        "960": {
+          "avif": {
+            "sha256": "edbd0f527598f86a29fcd8f0755759d410765bdec63338785511ef7089094ae6",
+            "bytes": 28721,
+            "quality": 58,
+            "ssim2": 75.78
+          },
+          "webp": {
+            "sha256": "a8bc5b664ccd5c27bebb1a3f2b2b7c1ce54002fe24504a0ab7aec7af8279356f",
+            "bytes": 47982,
+            "quality": 80,
+            "ssim2": 72.06
+          }
+        },
+        "1600": {
+          "avif": {
+            "sha256": "e5b2399022cac102aaa24d2c80e76d3c17dbbbe995cdbf57fbc0ec07c01ccdd7",
+            "bytes": 73550,
+            "quality": 60,
+            "ssim2": 76.03
+          },
+          "webp": {
+            "sha256": "f9ecbddff50f8910fa6cd16a35287fa3b44fa6b32e706f83a395194205abf0bf",
+            "bytes": 137072,
+            "quality": 83,
+            "ssim2": 73.15
+          }
+        }
+      }
+    },
+    "2027-kia-ev6-2": {
+      "sourceSha256": "594136eaa692684b67d854acad08aba7f6cdcde6f3277cd4251bdbdf9fd7a315",
+      "renditions": {
+        "480": {
+          "avif": {
+            "sha256": "2b5897f6f8327ae711f9aed6a7c1a02982dbf036ed790a09b06dacc820c0f0be",
+            "bytes": 6895,
+            "quality": 55,
+            "ssim2": 75.57
+          },
+          "webp": {
+            "sha256": "2ad58ec93990d933c35318fd50d1f48ed5e39f18cc629dc82361ce7a710119c9",
+            "bytes": 9724,
+            "quality": 71,
+            "ssim2": 72.35
+          }
+        },
+        "960": {
+          "avif": {
+            "sha256": "b314945069d0c4c819fcd7544c2215e8352e92a4f4269b41db6357e67224e9f0",
+            "bytes": 21218,
+            "quality": 56,
+            "ssim2": 75.98
+          },
+          "webp": {
+            "sha256": "b720911a660826862efd79d7a71a37de2472579141b56281f090a7dbaef8f852",
+            "bytes": 34308,
+            "quality": 79,
+            "ssim2": 72.82
+          }
+        },
+        "1600": {
+          "avif": {
+            "sha256": "a66de929e8e705369f1f2911920342ae58f1089ac7b2d04ce53f9ca6a4982fca",
+            "bytes": 50414,
+            "quality": 59,
+            "ssim2": 75.52
+          },
+          "webp": {
+            "sha256": "c3fd33d710fd63b6b4da69c8639a99ba656d6ab9d1cb6ccf1eb9ac30fe1d5842",
+            "bytes": 91090,
+            "quality": 83,
+            "ssim2": 72.88
+          }
+        }
+      }
+    },
+    "2027-kia-ev9-1": {
+      "sourceSha256": "c2f695bf436a4d8930a4ff1739c19f3c4196f73c98797bc7878e314bfe7a3367",
+      "renditions": {
+        "480": {
+          "avif": {
+            "sha256": "e3459f0ed438b515175d49f5a3423cad6e031065746abf5a3a4cc9b61beb2110",
+            "bytes": 14315,
+            "quality": 58,
+            "ssim2": 75.61
+          },
+          "webp": {
+            "sha256": "cbf86103ef55dc9b216c2dfba1de64fa1bc840a6a3116a53f06d14dbe8a64493",
+            "bytes": 15604,
+            "quality": 58,
+            "ssim2": 72.07
+          }
+        },
+        "960": {
+          "avif": {
+            "sha256": "445c2e03ef929ae14839079b861862afa576417365ee347f98b63c6e373bb1e5",
+            "bytes": 42455,
+            "quality": 58,
+            "ssim2": 76.06
+          },
+          "webp": {
+            "sha256": "9d47a4b7698f84b6fec5387eaf732c519ea762fb20fdd809ab1f81251c34de14",
+            "bytes": 53114,
+            "quality": 68,
+            "ssim2": 72.02
+          }
+        },
+        "1600": {
+          "avif": {
+            "sha256": "6020dc61f5f7592942cfd4f5aeda099c937263d75f366b56e218cdbd80ab5964",
+            "bytes": 102851,
+            "quality": 60,
+            "ssim2": 76.5
+          },
+          "webp": {
+            "sha256": "ec737b07a7567868db01682764a838d71bdc1dd8e49b95c87f4c3e6a0ffdfc61",
+            "bytes": 130724,
+            "quality": 76,
+            "ssim2": 72.05
+          }
+        }
+      }
+    }
+  },
+  "standalone": {}
+}
