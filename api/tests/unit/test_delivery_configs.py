@@ -137,36 +137,45 @@ def test_cloudbuild_pr_never_touches_production_service_or_traffic() -> None:
             assert "--set-secrets" in args
 
 
-def test_cloudbuild_release_uses_canary_and_explicit_traffic_shift() -> None:
-    """OPS-001 / OPS-003: tagged releases deploy canary --no-traffic then update-traffic."""
+def test_cloudbuild_release_deploys_production_directly() -> None:
+    """OPS-001 / OPS-003: tagged releases deploy directly to production at 100% traffic."""
     raw = (_REPO_ROOT / "cloudbuild.yaml").read_text(encoding="utf-8")
     cfg = _load_yaml(_REPO_ROOT / "cloudbuild.yaml")
 
     assert cfg["options"]["logging"] == "CLOUD_LOGGING_ONLY"
     assert "APP_VERSION=${TAG_NAME}" in raw
+    assert "_CANARY_PERCENT" not in cfg["substitutions"]
 
     deploy_steps = [
         step for step in cfg["steps"] if step.get("args", [])[:3] == ["gcloud", "run", "deploy"]
     ]
     traffic_steps = [
-        step
-        for step in cfg["steps"]
-        if step.get("args", [])[:4] == ["gcloud", "run", "services", "update-traffic"]
+        step for step in cfg["steps"] if "update-traffic" in [str(a) for a in step.get("args", [])]
     ]
     assert len(deploy_steps) == 1
-    assert len(traffic_steps) == 1
+    assert len(traffic_steps) == 0
+    assert deploy_steps[0]["id"] == "deploy-prod"
 
     deploy_args = [str(a) for a in deploy_steps[0]["args"]]
-    assert "--tag" in deploy_args
-    assert "canary" in deploy_args
-    assert "--no-traffic" in deploy_args
+    assert deploy_args[3] == "${_PROD_SERVICE}"
+    for arg in deploy_args:
+        assert arg != "--tag" and not arg.startswith("--tag=")
+        assert "canary" not in arg.lower()
+        assert arg != "--no-traffic"
     assert "--cpu-boost" in deploy_args
     assert "--set-secrets" in deploy_args
-    assert any("EVF_ENV=production" in a and "EVF_VERSION=${TAG_NAME}" in a for a in deploy_args)
-
-    traffic_args = [str(a) for a in traffic_steps[0]["args"]]
-    assert "--to-tags" in traffic_args
-    assert any(a.startswith("canary=") for a in traffic_args)
+    assert any(
+        all(
+            token in arg
+            for token in (
+                "EVF_ENV=production",
+                "EVF_VERSION=${TAG_NAME}",
+                "EVF_CACHE_GCS_BUCKET=${_CACHE_GCS_BUCKET}",
+                "EVF_MAX_INSTANCES=10",
+            )
+        )
+        for arg in deploy_args
+    )
 
 
 def test_gcs_cache_lifecycle_and_bucket_env_vars() -> None:
