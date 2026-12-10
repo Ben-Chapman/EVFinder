@@ -23,6 +23,11 @@ import { defineConfig, loadEnv } from 'vite';
 export default defineConfig(({ mode }) => {
 	const env = loadEnv(mode, '.', 'EVF_');
 	const apiTarget = env.EVF_API_ORIGIN || 'http://127.0.0.1:8000';
+	const allowedHosts = env.EVF_ALLOWED_HOSTS
+		? env.EVF_ALLOWED_HOSTS.split(',')
+				.map((h) => h.trim())
+				.filter(Boolean)
+		: undefined;
 
 	return {
 		plugins: [
@@ -44,6 +49,7 @@ export default defineConfig(({ mode }) => {
 			host: true,
 			port: 5180,
 			strictPort: false,
+			...(allowedHosts?.length ? { allowedHosts } : {}),
 			proxy: {
 				'/api': {
 					target: apiTarget,
@@ -54,6 +60,7 @@ export default defineConfig(({ mode }) => {
 		preview: {
 			host: true,
 			port: 5181,
+			...(allowedHosts?.length ? { allowedHosts } : {}),
 			proxy: {
 				'/api': {
 					target: apiTarget,
