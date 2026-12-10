@@ -297,11 +297,7 @@ def haversine_miles(lat1: float, lon1: float, lat2: float, lon2: float) -> float
     dp = math.radians(lat2 - lat1)
     dl = math.radians(lon2 - lon1)
     a = math.sin(dp / 2.0) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2.0) ** 2
-    return (
-        2.0
-        * EARTH_RADIUS_MILES
-        * math.atan2(math.sqrt(a), math.sqrt(max(0.0, 1.0 - a)))
-    )
+    return 2.0 * EARTH_RADIUS_MILES * math.atan2(math.sqrt(a), math.sqrt(max(0.0, 1.0 - a)))
 
 
 def normalize_state(raw: str | None) -> str | None:
@@ -330,12 +326,7 @@ def extract_domain(url: str | None) -> str | None:
     raw = url.strip()
     if "://" not in raw:
         raw = f"https://{raw}"
-    host = (
-        (urllib.parse.urlsplit(raw).hostname or "")
-        .lower()
-        .rstrip(".")
-        .removeprefix("www.")
-    )
+    host = (urllib.parse.urlsplit(raw).hostname or "").lower().rstrip(".").removeprefix("www.")
     if not host or "." not in host or host in GENERIC_DOMAINS:
         return None
     return host
@@ -382,16 +373,12 @@ def load_build_config(path: Path) -> BuildConfig:
                     re.compile(p, re.IGNORECASE) for p in item.get("namePatterns", [])
                 ),
                 website_patterns=tuple(
-                    re.compile(p, re.IGNORECASE)
-                    for p in item.get("websitePatterns", [])
+                    re.compile(p, re.IGNORECASE) for p in item.get("websitePatterns", [])
                 ),
                 exclude_name_patterns=tuple(
-                    re.compile(p, re.IGNORECASE)
-                    for p in item.get("excludeNamePatterns", [])
+                    re.compile(p, re.IGNORECASE) for p in item.get("excludeNamePatterns", [])
                 ),
-                stop_tokens=frozenset(
-                    str(t).lower() for t in item.get("stopTokens", [])
-                ),
+                stop_tokens=frozenset(str(t).lower() for t in item.get("stopTokens", [])),
             )
         )
     return BuildConfig(
@@ -419,10 +406,7 @@ def matches_make(row: RawPlaceRow, cfg: MakeConfig) -> bool:
 
 def _valid_coords(lat: float, lon: float) -> bool:
     return (
-        math.isfinite(lat)
-        and math.isfinite(lon)
-        and 17.0 <= lat <= 72.0
-        and -180.0 <= lon <= -64.0
+        math.isfinite(lat) and math.isfinite(lon) and 17.0 <= lat <= 72.0 and -180.0 <= lon <= -64.0
     )
 
 
@@ -448,25 +432,17 @@ def _row_from_mapping(m: dict[str, Any]) -> RawPlaceRow | None:
     return RawPlaceRow(
         overture_id=oid,
         name=name,
-        brand_name=_clean_text(str(m.get("brand_name") or ""))
-        if m.get("brand_name")
-        else None,
+        brand_name=_clean_text(str(m.get("brand_name") or "")) if m.get("brand_name") else None,
         basic_category=_clean_text(str(m.get("basic_category") or "")) or "",
-        tax_primary=_clean_text(str(m.get("tax_primary") or ""))
-        if m.get("tax_primary")
-        else None,
+        tax_primary=_clean_text(str(m.get("tax_primary") or "")) if m.get("tax_primary") else None,
         operating_status=(
-            _clean_text(str(m.get("operating_status") or ""))
-            if m.get("operating_status")
-            else None
+            _clean_text(str(m.get("operating_status") or "")) if m.get("operating_status") else None
         ),
         confidence=_parse_float(m.get("confidence")),
         street=_clean_text(str(m.get("street") or "")) if m.get("street") else None,
         city=_clean_text(str(m.get("city") or "")) if m.get("city") else None,
         state=_clean_text(str(m.get("state") or "")) if m.get("state") else None,
-        postcode=_clean_text(str(m.get("postcode") or ""))
-        if m.get("postcode")
-        else None,
+        postcode=_clean_text(str(m.get("postcode") or "")) if m.get("postcode") else None,
         country=_clean_text(str(m.get("country") or "")) if m.get("country") else None,
         website=_clean_text(str(m.get("website") or "")) if m.get("website") else None,
         lat=lat,
@@ -520,9 +496,7 @@ def _list_overture_us_partitions(release: str) -> list[str]:
 
     prefix = f"release/{release}/theme=places/type=place/"
     list_url = f"{OVERTURE_S3_HTTP}/?list-type=2&prefix={urllib.parse.quote(prefix)}"
-    req = urllib.request.Request(
-        list_url, headers={"User-Agent": "EVFinder-GeoBuild/1.0"}
-    )
+    req = urllib.request.Request(list_url, headers={"User-Agent": "EVFinder-GeoBuild/1.0"})
     with urllib.request.urlopen(req, timeout=30) as resp:
         xml_bytes = resp.read()
     root = ET.fromstring(xml_bytes)
@@ -533,14 +507,10 @@ def _list_overture_us_partitions(release: str) -> list[str]:
         if el.text and el.text.endswith(".parquet")
     ]
     if not all_urls:
-        raise RuntimeError(
-            f"No Parquet files found under Overture release {release!r}."
-        )
+        raise RuntimeError(f"No Parquet files found under Overture release {release!r}.")
 
     con = duckdb.connect()
-    con.execute(
-        "INSTALL httpfs; LOAD httpfs; SET s3_region='us-west-2'; SET s3_url_style='path';"
-    )
+    con.execute("INSTALL httpfs; LOAD httpfs; SET s3_region='us-west-2'; SET s3_url_style='path';")
     url_list_sql = "[" + ", ".join(f"'{u}'" for u in all_urls) + "]"
     meta_rows = con.execute(
         f"""
@@ -577,15 +547,11 @@ def _query_parquet_with_duckdb(
     # Detect whether local parquet uses nested Overture schema or flat fixture columns.
     schema_cols = {
         str(r[0])
-        for r in con.execute(
-            f"DESCRIBE SELECT * FROM read_parquet('{paths[0]}')"
-        ).fetchall()
+        for r in con.execute(f"DESCRIBE SELECT * FROM read_parquet('{paths[0]}')").fetchall()
     }
     cats_sql = ", ".join(f"'{c}'" for c in cfg.categories)
     excl_sql = ", ".join(f"'{t}'" for t in cfg.excluded_taxonomies)
-    excl_clause = (
-        f"AND coalesce(taxonomy.primary, '') NOT IN ({excl_sql})" if excl_sql else ""
-    )
+    excl_clause = f"AND coalesce(taxonomy.primary, '') NOT IN ({excl_sql})" if excl_sql else ""
     make_clause = ""
     if sql_make_regex:
         escaped = sql_make_regex.replace("'", "''")
@@ -627,9 +593,7 @@ def _query_parquet_with_duckdb(
           {make_clause}
         """
     else:
-        flat_excl = (
-            f"AND coalesce(tax_primary, '') NOT IN ({excl_sql})" if excl_sql else ""
-        )
+        flat_excl = f"AND coalesce(tax_primary, '') NOT IN ({excl_sql})" if excl_sql else ""
         sql = f"""
         SELECT
             id, name, brand_name, basic_category, tax_primary, operating_status, confidence,
@@ -671,9 +635,7 @@ def build_make_entries(
         state = normalize_state(row.state)
         if state is None:
             continue
-        tokens = normalize_dealer_name_tokens(
-            row.name, extra_stop_tokens=cfg.stop_tokens
-        )
+        tokens = normalize_dealer_name_tokens(row.name, extra_stop_tokens=cfg.stop_tokens)
         domain = extract_domain(row.website)
         zip5 = normalize_zip5(row.postcode)
         entry = DealerRegistryEntry(
@@ -779,15 +741,11 @@ def format_diff_summary(make_slug: str, diff: DiffSummary) -> str:
     )
     lines = [header]
     for e in diff.added[:10]:
-        lines.append(
-            f"  + {e.state} | {e.name} ({e.city or ''}, {e.zip5 or ''}) [{e.category}]"
-        )
+        lines.append(f"  + {e.state} | {e.name} ({e.city or ''}, {e.zip5 or ''}) [{e.category}]")
     if len(diff.added) > 10:
         lines.append(f"  ... +{len(diff.added) - 10} more added")
     for d in diff.removed[:10]:
-        lines.append(
-            f"  - {d.get('state', '')} | {d.get('name', '')} ({d.get('city') or ''})"
-        )
+        lines.append(f"  - {d.get('state', '')} | {d.get('name', '')} ({d.get('city') or ''})")
     if len(diff.removed) > 10:
         lines.append(f"  ... -{len(diff.removed) - 10} more removed")
     for e, dist in diff.moved[:10]:
@@ -1004,18 +962,14 @@ def main(argv: list[str] | None = None) -> int:
     census_reports: dict[str, Any] = {}
 
     for mc in selected:
-        entries = build_make_entries(
-            rows, mc, release=release, dedupe_miles=args.dedupe_miles
-        )
+        entries = build_make_entries(rows, mc, release=release, dedupe_miles=args.dedupe_miles)
         out_path = args.out_dir / f"{mc.slug}.overture.json.gz"
         previous = load_existing_registry(out_path)
         diff = compute_diff(previous, entries)
         print(format_diff_summary(mc.slug, diff))
 
         if args.census_check:
-            report = run_census_check(
-                entries, threshold_miles=args.census_threshold_miles
-            )
+            report = run_census_check(entries, threshold_miles=args.census_threshold_miles)
             census_reports[mc.slug] = report
             print(
                 f"[{mc.slug}] Census check: checked={report['checked']}, "
@@ -1033,15 +987,11 @@ def main(argv: list[str] | None = None) -> int:
                 make_slug=mc.slug, release=release, entries=entries
             )
             compressed = write_deterministic_gzip_json(out_path, payload)
-            print(
-                f"[{mc.slug}] Wrote {out_path} ({len(compressed) / 1024:.1f} KB gzipped)"
-            )
+            print(f"[{mc.slug}] Wrote {out_path} ({len(compressed) / 1024:.1f} KB gzipped)")
 
     if args.census_report and census_reports:
         args.census_report.parent.mkdir(parents=True, exist_ok=True)
-        args.census_report.write_text(
-            json.dumps(census_reports, indent=2), encoding="utf-8"
-        )
+        args.census_report.write_text(json.dumps(census_reports, indent=2), encoding="utf-8")
         print(f"Wrote Census review report to {args.census_report}")
 
     return 0

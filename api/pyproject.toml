@@ -44,6 +44,9 @@ target-version = "py314"
 [tool.ruff.lint]
 extend-select = ["I", "B", "UP", "SIM", "ASYNC"]
 
+[tool.ruff.lint.isort]
+known-first-party = ["evfinder", "tests"]
+
 [tool.pyright]
 include = ["evfinder", "tests"]
 pythonVersion = "3.14"

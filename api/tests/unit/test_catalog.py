@@ -23,6 +23,7 @@ from dataclasses import replace
 from pathlib import Path
 
 import pytest
+import yaml
 
 from evfinder.adapters.registry import build_default_adapters
 from evfinder.catalog.loader import CatalogError, load_catalog
@@ -138,7 +139,10 @@ def test_loader_rejects_bad_window_and_mismatched_slug(tmp_path: Path) -> None:
     shutil.rmtree(cat_dir)
     shutil.copytree(CATALOG_DIR, cat_dir)
     hyu = cat_dir / "makes" / "hyundai.yaml"
-    hyu.write_text(hyu.read_text().replace("slug: hyundai", "slug: wrong"))
+    hyu_data = yaml.safe_load(hyu.read_text())
+    assert isinstance(hyu_data, dict)
+    hyu_data["slug"] = "wrong"
+    hyu.write_text(yaml.safe_dump(hyu_data))
     with pytest.raises(CatalogError, match="file name"):
         load_catalog(cat_dir)
 
@@ -147,7 +151,10 @@ def test_loader_rejects_duplicate_model_slug(tmp_path: Path) -> None:
     shutil.copytree(CATALOG_DIR, tmp_path / "cat")
     cat_dir = tmp_path / "cat"
     vw = cat_dir / "makes" / "volkswagen.yaml"
-    vw.write_text(vw.read_text().replace('slug: "id.buzz"', 'slug: "id.4"'))
+    vw_data = yaml.safe_load(vw.read_text())
+    assert isinstance(vw_data, dict)
+    vw_data["models"][1]["slug"] = vw_data["models"][0]["slug"]
+    vw.write_text(yaml.safe_dump(vw_data))
     with pytest.raises(CatalogError, match="duplicate model slug"):
         load_catalog(cat_dir)
 
@@ -192,10 +199,10 @@ def test_loader_rejects_default_model_that_is_missing_or_retired(
 ) -> None:
     shutil.copytree(CATALOG_DIR, tmp_path / "cat")
     cat_dir = tmp_path / "cat"
-    (cat_dir / "config.yaml").write_text(
-        (cat_dir / "config.yaml")
-        .read_text()
-        .replace("{ make: hyundai, model: ioniq-5 }", f"{{ make: {make}, model: {model} }}")
-    )
+    cfg_path = cat_dir / "config.yaml"
+    cfg = yaml.safe_load(cfg_path.read_text())
+    assert isinstance(cfg, dict)
+    cfg["defaultModel"] = {"make": make, "model": model}
+    cfg_path.write_text(yaml.safe_dump(cfg))
     with pytest.raises(CatalogError, match="defaultModel"):
         load_catalog(cat_dir)

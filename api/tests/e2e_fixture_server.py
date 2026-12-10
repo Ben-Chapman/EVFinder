@@ -24,7 +24,6 @@ from __future__ import annotations
 
 import argparse
 import asyncio
-import base64
 import copy
 import json
 import sys
@@ -39,6 +38,7 @@ _API_DIR = Path(__file__).resolve().parents[1]
 if str(_API_DIR) not in sys.path:
     sys.path.insert(0, str(_API_DIR))
 
+from evfinder.adapters.detail_ref import encode_detail_ref
 from evfinder.app import create_app
 from evfinder.clock import FixedClock
 from evfinder.settings import Settings
@@ -295,13 +295,7 @@ def main() -> None:
     app = build_fixture_app(host=args.host, port=args.port)
     # Pre-cache the cold standalone Window Sticker VIN before any parallel worker runs an inventory
     # search, keeping visual.spec.ts deterministic regardless of Playwright worker ordering (TST-006).
-    standalone_ref = (
-        base64.urlsafe_b64encode(
-            json.dumps({"m": "ioniq-5", "y": 2027, "dc": "CA393"}).encode("utf-8")
-        )
-        .decode("ascii")
-        .rstrip("=")
-    )
+    standalone_ref = encode_detail_ref(model_slug="ioniq-5", model_year=2027, dealer_code="CA393")
     asyncio.run(
         app.state.container.vin_detail_service.get_detail(
             make_slug="hyundai",
