@@ -62,10 +62,14 @@ export async function pinLandingModel(page: Page, modelKey = 'hyundai/ioniq-5'):
 /**
  * Intercepts external manufacturer CDN images, configured basemap hosts, and analytics so Playwright
  * runs 100% offline while still exercising real browser CSP enforcement (TST-005, TST-006, NFR-004).
- * Also pins the random landing model to Hyundai IONIQ 5 (see {@link pinLandingModel}).
+ * Also pins the random landing model to Hyundai IONIQ 5 (see {@link pinLandingModel}) unless
+ * `pinLanding` is false, which leaves the real `Math.random` in place for specs that seed it.
  */
-export async function installOfflineRoutes(page: Page): Promise<string[]> {
-	await pinLandingModel(page);
+export async function installOfflineRoutes(
+	page: Page,
+	{ pinLanding = true }: { pinLanding?: boolean } = {}
+): Promise<string[]> {
+	if (pinLanding) await pinLandingModel(page);
 	const externalHosts: string[] = [];
 
 	await page.route(/^https?:\/\/(?!127\.0\.0\.1|localhost)/i, async (route) => {
