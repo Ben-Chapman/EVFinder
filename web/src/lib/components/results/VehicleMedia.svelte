@@ -108,6 +108,28 @@
 	:global(.group:hover) .render {
 		transform: translateX(-1.5%) scale(1.015);
 	}
+	/* 16:9 matches studio renders (Hyundai Scene7 1600x900) with zero crop and keeps wider photos edge to edge. */
+	.hero {
+		aspect-ratio: 16 / 9;
+	}
+	/* Window Sticker carousel: the render fills the whole frame; the plinth shows only behind transparent cutouts. */
+	.hero .render {
+		inset: 0;
+		left: 0;
+		bottom: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: center;
+		translate: none;
+		filter: none;
+	}
+	.hero .horizon {
+		display: none;
+	}
+	:global(.group:hover) .hero .render {
+		transform: none;
+	}
 	/* Model-level photo standing in for a VIN, in natural color: the "Representative photo" label and
 	   the listing's paint chip say which paint the actual car has. */
 	.photo {

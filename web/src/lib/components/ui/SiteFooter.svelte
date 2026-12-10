@@ -5,10 +5,21 @@
 <!-- One compact band aligned to the 1240px content column: stacked lines below 1024px, one row above. -->
 <footer class="shrink-0 border-t border-line pt-2.5 pb-[max(10px,env(safe-area-inset-bottom))] text-[0.75rem] leading-snug text-ink-3 md:py-3 md:text-[0.8125rem]">
 	<div class="mx-auto flex max-w-[1240px] flex-col gap-0.5 px-3 md:px-6 lg:flex-row lg:items-center lg:justify-between lg:gap-4 lg:px-3">
-		<p class="num">
-			© 2022–{year} The EVFinder · <span class="max-md:hidden">Open source</span> GPL-3.0 ·
-			<a class="font-semibold text-ink-2 underline decoration-line-strong underline-offset-4 hover:text-ink" href="https://github.com/Ben-Chapman/EVFinder" rel="noopener noreferrer" target="_blank">GitHub</a> ·
-			<a class="whitespace-nowrap font-semibold text-ink-2 underline decoration-line-strong underline-offset-4 hover:text-ink" href="https://overturemaps.org" rel="noopener noreferrer" target="_blank" title="Dealer locations derived from Overture Maps Foundation Places (CDLA-Permissive-2.0)">Overture Maps</a>
+		<p class="num inline-flex items-center gap-1.5">
+			<span>© 2022–{year} The EVFinder</span>
+			<span aria-hidden="true">·</span>
+			<a
+				class="-my-1.5 inline-flex items-center justify-center rounded-md p-1.5 text-ink-2 transition-colors hover:text-ink focus-visible:ring-2 focus-visible:ring-[var(--focus)] focus-visible:outline-none"
+				href="https://github.com/Ben-Chapman/EVFinder"
+				rel="noopener noreferrer"
+				target="_blank"
+				aria-label="The EVFinder on GitHub"
+				title="GitHub"
+			>
+				<svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false">
+					<path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z" />
+				</svg>
+			</a>
 		</p>
 		<p>Not affiliated with<span class="max-md:hidden">, provided by, or endorsed by</span> any vehicle manufacturer.</p>
 	</div>

@@ -352,10 +352,10 @@
 						</span>
 						{#if views.length > 1}
 							<button type="button" class="nav nav-prev" aria-label="Previous photo" onclick={() => go(active - 1)}>
-								<ChevronLeft size={20} aria-hidden="true" />
+								<ChevronLeft size={18} aria-hidden="true" />
 							</button>
 							<button type="button" class="nav nav-next" aria-label="Next photo" onclick={() => go(active + 1)}>
-								<ChevronRight size={20} aria-hidden="true" />
+								<ChevronRight size={18} aria-hidden="true" />
 							</button>
 							<div class="dots" class:compact={views.length > 2}>
 								{#if views.length <= MAX_DOTS}
@@ -606,18 +606,29 @@
 		top: 50%;
 		display: grid;
 		place-items: center;
-		width: 40px;
-		height: 40px;
+		width: 34px;
+		height: 34px;
 		translate: 0 -50%;
 		border-radius: 999px;
-		background: rgb(8 10 14 / 0.68);
-		box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14);
+		background: rgb(8 10 14 / 0.3);
+		box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12);
 		color: #fff;
+		opacity: 0.6;
 		backdrop-filter: blur(4px);
-		transition: background-color 150ms;
+		transition:
+			background-color 150ms,
+			opacity 150ms;
 	}
-	.nav:hover {
-		background: rgb(8 10 14 / 0.84);
+	.nav:focus-visible {
+		background: rgb(8 10 14 / 0.72);
+		opacity: 1;
+	}
+	@media (hover: hover) {
+		.hero:hover .nav,
+		.nav:hover {
+			background: rgb(8 10 14 / 0.72);
+			opacity: 1;
+		}
 	}
 	.nav-prev {
 		left: 10px;
@@ -689,6 +700,7 @@
 		.nav {
 			width: 44px;
 			height: 44px;
+			opacity: 0.85;
 		}
 		.dot {
 			min-width: 28px;

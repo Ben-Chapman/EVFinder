@@ -1,3 +1,20 @@
+/**
+ * Copyright (C) 2023 - 2026 Ben Chapman
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ */
+
 import { describe, expect, it } from 'vitest';
 import vectors from '../../../catalog/validation-vectors.json';
 import { mapCatalogResponse } from '#lib/api/mappers.ts';
@@ -285,7 +302,13 @@ describe('url/codec builders & titles (URL-001, URL-005, URL-008, SRCH-008)', ()
 		const matrix = [
 			{ vin: 'km8krddf0su123456', modelKey: 'hyundai/ioniq-5', makeSlug: 'hyundai', detailRef: 'opaque-ref-1' },
 			{ vin: '7YAKR4DA8VY083865', modelKey: 'hyundai/ioniq-5', makeSlug: 'hyundai', detailRef: null },
-			{ vin: '3FMTK3R77TMA11633', modelKey: 'ford/mustang-mach-e', detailRef: 'a/b+c=d' }
+			{ vin: '3FMTK3R77TMA11633', modelKey: 'ford/mustang-mach-e', detailRef: 'a/b+c=d' },
+			{
+				vin: 'WA1L2BGE0TA012345',
+				modelKey: 'audi/q6-etron',
+				makeSlug: 'audi',
+				detailRef: 'q6-etron~2027~USA08B14'
+			}
 		];
 
 		const forbiddenParams = [
@@ -326,6 +349,19 @@ describe('url/codec builders & titles (URL-001, URL-005, URL-008, SRCH-008)', ()
 				expect(parsed.searchParams.has(forbidden), `${forbidden} leaked in ${href}`).toBe(false);
 			}
 		}
+
+		// Compact ~-delimited detailRef stays literal in the serialized URL (never %7E).
+		const compactHref = vehicleHref({
+			vin: 'WA1L2BGE0TA012345',
+			modelKey: 'audi/q6-etron',
+			makeSlug: 'audi',
+			detailRef: 'q6-etron~2027~USA08B14'
+		});
+		expect(compactHref).toContain('ref=q6-etron~2027~USA08B14');
+		expect(compactHref).not.toContain('%7E');
+		expect(new URL(compactHref, 'https://theevfinder.com').searchParams.get('ref')).toBe(
+			'q6-etron~2027~USA08B14'
+		);
 	});
 
 	it('builds Share Comparator links with models, zip, radius, view, pins and compare=1', () => {

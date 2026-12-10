@@ -1,3 +1,18 @@
+# Copyright (C) 2023 - 2026 Ben Chapman
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
 """Unit tests for HyundaiAdapter and detailRef codec ([MFR-HYU], [DET-003], [UPS-001], [UPS-007], [API-004], [URL-008])."""
 
 from __future__ import annotations
@@ -332,41 +347,189 @@ def test_hyundai_vin_detail_parsing_and_det003_invariants(catalog: Catalog) -> N
     assert empty.not_listed is True
 
 
-def test_detail_ref_is_deterministic_and_rejects_search_derived_fields(catalog: Catalog) -> None:
+def test_detail_ref_is_deterministic_and_rejects_invalid_inputs(catalog: Catalog) -> None:
     hyundai = catalog.make("hyundai")
-    assert hyundai is not None
+    kia = catalog.make("kia")
+    audi = catalog.make("audi")
+    ford = catalog.make("ford")
+    vw = catalog.make("volkswagen")
+    chevrolet = catalog.make("chevrolet")
+    assert (
+        hyundai is not None
+        and kia is not None
+        and audi is not None
+        and ford is not None
+        and vw is not None
+        and chevrolet is not None
+    )
 
+    # Deterministic equality & canonical compact `~`-delimited encoding.
     ref_a = encode_detail_ref(model_slug="ioniq-5", model_year=2026, dealer_code="CA393")
     ref_b = encode_detail_ref(model_slug="ioniq-5", model_year=2026, dealer_code="CA393")
-    assert ref_a == ref_b
+    assert ref_a == ref_b == "ioniq-5~2026~CA393"
     assert len(ref_a) < 80
 
-    decoded = decode_detail_ref(ref_a, make=hyundai)
-    assert decoded == {"model_slug": "ioniq-5", "model_year": 2026, "dealer_code": "CA393"}
+    # Roundtrip across all positional combinations (including empty middle segments & dot slugs).
+    roundtrip_cases = [
+        (
+            encode_detail_ref(model_slug="q6-etron", model_year=2027, dealer_code="USA08B14"),
+            "q6-etron~2027~USA08B14",
+            audi,
+            {"model_slug": "q6-etron", "model_year": 2027, "dealer_code": "USA08B14"},
+        ),
+        (
+            encode_detail_ref(model_slug="ioniq-5", model_year=2027),
+            "ioniq-5~2027",
+            hyundai,
+            {"model_slug": "ioniq-5", "model_year": 2027},
+        ),
+        (
+            encode_detail_ref(
+                model_slug="mustang-mach-e",
+                model_year=2026,
+                dealer_code="01234",
+                dealer_zip="90210",
+            ),
+            "mustang-mach-e~2026~01234~90210",
+            ford,
+            {
+                "model_slug": "mustang-mach-e",
+                "model_year": 2026,
+                "dealer_code": "01234",
+                "dealer_zip": "90210",
+            },
+        ),
+        (
+            encode_detail_ref(model_slug="ev6", dealer_code="CA123"),
+            "ev6~~CA123",
+            kia,
+            {"model_slug": "ev6", "dealer_code": "CA123"},
+        ),
+        (
+            encode_detail_ref(model_slug="ev6", model_year=2026, dealer_zip="90210"),
+            "ev6~2026~~90210",
+            kia,
+            {"model_slug": "ev6", "model_year": 2026, "dealer_zip": "90210"},
+        ),
+        (
+            encode_detail_ref(model_slug="ev6", dealer_zip="90210"),
+            "ev6~~~90210",
+            kia,
+            {"model_slug": "ev6", "dealer_zip": "90210"},
+        ),
+        (
+            encode_detail_ref(model_slug="ioniq-5"),
+            "ioniq-5",
+            hyundai,
+            {"model_slug": "ioniq-5"},
+        ),
+        (
+            encode_detail_ref(
+                model_slug="id.4",
+                model_year=2026,
+                dealer_code="USA22507VW260498",
+                dealer_zip="91343",
+            ),
+            "id.4~2026~USA22507VW260498~91343",
+            vw,
+            {
+                "model_slug": "id.4",
+                "model_year": 2026,
+                "dealer_code": "USA22507VW260498",
+                "dealer_zip": "91343",
+            },
+        ),
+        (
+            encode_detail_ref(model_slug="ioniq-5", model_year=2020, dealer_code="A" * 32),
+            f"ioniq-5~2020~{'A' * 32}",
+            hyundai,
+            {"model_slug": "ioniq-5", "model_year": 2020, "dealer_code": "A" * 32},
+        ),
+        (
+            encode_detail_ref(model_slug="ioniq-5", model_year=2100),
+            "ioniq-5~2100",
+            hyundai,
+            {"model_slug": "ioniq-5", "model_year": 2100},
+        ),
+    ]
+    for encoded, expected_ref, make, expected_decoded in roundtrip_cases:
+        assert encoded == expected_ref
+        assert decode_detail_ref(encoded, make=make) == expected_decoded
 
-    # Forged ref with searcher zip or radius is rejected.
-    bad_payload = json.dumps({"m": "ioniq-5", "y": 2026, "zip": "90210"}).encode()
-    bad_ref = base64.urlsafe_b64encode(bad_payload).decode().rstrip("=")
-    assert decode_detail_ref(bad_ref, make=hyundai) is None
+    # Invalid optional fields passed to encode_detail_ref are dropped and trailing empties trimmed.
+    assert (
+        encode_detail_ref(
+            model_slug="ioniq-5",
+            model_year=1900,
+            dealer_code="bad/code!",
+            dealer_zip="00000",
+        )
+        == "ioniq-5"
+    )
+    assert (
+        encode_detail_ref(
+            model_slug="ev6",
+            model_year=2026,
+            dealer_code="bad/code!",
+            dealer_zip="90210",
+        )
+        == "ev6~2026~~90210"
+    )
 
-    # Wrong make or malformed ref returns None.
-    kia = catalog.make("kia")
-    assert kia is not None
-    assert decode_detail_ref(ref_a, make=kia) is None
-    assert decode_detail_ref(None, make=hyundai) is None
-    assert decode_detail_ref("not-valid-base64!!!", make=hyundai) is None
-    non_dict = base64.urlsafe_b64encode(b"[1,2,3]").decode().rstrip("=")
-    assert decode_detail_ref(non_dict, make=hyundai) is None
-    bad_year = base64.urlsafe_b64encode(json.dumps({"m": "ioniq-5", "y": 1900}).encode()).decode()
-    assert decode_detail_ref(bad_year.rstrip("="), make=hyundai) is None
-    bad_code = base64.urlsafe_b64encode(
-        json.dumps({"m": "ioniq-5", "y": 2026, "d": 123}).encode()
-    ).decode()
-    assert decode_detail_ref(bad_code.rstrip("="), make=hyundai) is None
-    bad_zip = base64.urlsafe_b64encode(
-        json.dumps({"m": "ioniq-5", "y": 2026, "z": "not-a-zip"}).encode()
-    ).decode()
-    assert decode_detail_ref(bad_zip.rstrip("="), make=hyundai) is None
+    # Legacy base64url-JSON refs (valid-looking or forged) are strictly rejected (no fallback).
+    legacy_valid = (
+        base64.urlsafe_b64encode(json.dumps({"m": "ioniq-5", "y": 2026, "dc": "CA393"}).encode())
+        .decode()
+        .rstrip("=")
+    )
+    legacy_forged = (
+        base64.urlsafe_b64encode(json.dumps({"m": "ioniq-5", "y": 2026, "zip": "90210"}).encode())
+        .decode()
+        .rstrip("=")
+    )
+    assert legacy_valid.startswith("eyJ")
+    assert decode_detail_ref(legacy_valid, make=hyundai) is None
+    assert decode_detail_ref(legacy_forged, make=hyundai) is None
+
+    # Wrong make, unknown model, retired model.
+    assert decode_detail_ref("ioniq-5~2026~CA393", make=kia) is None
+    assert decode_detail_ref("nonexistent-ev~2026", make=hyundai) is None
+    assert decode_detail_ref("bolt-ev~2026", make=chevrolet) is None
+    assert decode_detail_ref("f-150-lightning~2026", make=ford) is None
+
+    # Structural, length, character, and field validation failures all return None.
+    invalid_hyundai_refs: list[str | None] = [
+        None,
+        "",
+        "~",
+        "~2026",
+        "~~CA393",
+        "ioniq-5~",  # trailing ~
+        "ioniq-5~2026~",  # trailing ~
+        "ioniq-5~2026~CA393~",  # trailing ~
+        "ioniq-5~~~",  # trailing ~
+        "ioniq-5~2026~CA393~90210~extra",  # > 4 parts
+        "ioniq-5~2026~CA393~90210~",  # > 4 parts + trailing ~
+        "ioniq-5~" + "A" * 125,  # > 128 chars
+        "ioniq-5~2026~CA/393",  # invalid char '/'
+        "ioniq-5~2026~CA 393",  # invalid char ' '
+        "ioniq-5~2026!",  # invalid char '!'
+        "ioniq-5~2026\n",  # trailing newline
+        "ioniq-5~2026%7ECA393",  # percent-encoded char '%'
+        "ioniq-5~1900",  # year below min
+        "ioniq-5~2019",  # year below min boundary
+        "ioniq-5~2101",  # year above max boundary
+        "ioniq-5~26",  # non-4-digit year
+        "ioniq-5~02026",  # 5-digit year
+        "ioniq-5~abcd",  # non-numeric year
+        "ioniq-5~2026~" + "A" * 33,  # dealer_code > 32 chars
+        "ioniq-5~2026~CA393~00000",  # invalid zip (below 00501)
+        "ioniq-5~2026~CA393~99951",  # invalid zip (above 99950)
+        "ioniq-5~2026~CA393~9021",  # 4-digit zip
+        "ioniq-5~2026~CA393~abcde",  # non-numeric zip
+    ]
+    for bad_ref in invalid_hyundai_refs:
+        assert decode_detail_ref(bad_ref, make=hyundai) is None, f"expected None for {bad_ref!r}"
 
 
 async def test_hyundai_adapter_edge_branches_for_inventory_and_detail(

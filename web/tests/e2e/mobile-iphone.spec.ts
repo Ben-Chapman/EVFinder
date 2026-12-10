@@ -1,3 +1,20 @@
+/**
+ * Copyright (C) 2023 - 2026 Ben Chapman
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ */
+
 import { expect, test } from '@playwright/test';
 import {
 	assertNoFocusZoomAndMinFontSize,
@@ -110,7 +127,7 @@ test.describe('NFR-005 WebKit iPhone mobile fit, overflow & focus-zoom suite', (
 			await expect(page.getByRole('dialog')).toBeHidden();
 
 			// 4. Open standalone Window Sticker and verify fit within 100vw.
-			const ref = Buffer.from(JSON.stringify({ m: 'ioniq-5', y: 2027, dc: 'CA393' })).toString('base64url');
+			const ref = 'ioniq-5~2027~CA393';
 			await page.goto(`/search?vin=7YAKR4DA8VY083865&make=hyundai&ref=${ref}`);
 			await expect(page.getByRole('dialog')).toBeVisible();
 			await expect(page.getByRole('dialog')).toContainText('MSRP');

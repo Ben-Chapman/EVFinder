@@ -1,3 +1,20 @@
+/**
+ * Copyright (C) 2023 - 2026 Ben Chapman
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ */
+
 // Perceptual optimizer contract (CAT-001): six renditions per hero at the per-format SSIMULACRA2
 // floors, a master that never changes, and SHA-256 idempotency for heroes and standalone images.
 // Fixtures are real photos shrunk into a throwaway workspace; no repo asset is written.
