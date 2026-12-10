@@ -58,6 +58,22 @@ export function searchModels(models: readonly CatalogModel[], query: string): Ca
 	return scored.sort((a, b) => b[0] - a[0]).map(([, m]) => m);
 }
 
+/**
+ * Uniform random pick among `models`, preferring those with showcase photos (the landing hero needs one).
+ * Falls back to any model, then to `fallbackKey`. `rng` is Math.random-shaped: [0, 1).
+ */
+export function pickRandomModelKey(
+	models: readonly CatalogModel[],
+	fallbackKey: string | null,
+	rng: () => number = Math.random
+): string | null {
+	const withPhotos = models.filter((m) => m.photos.length > 0);
+	const pool = withPhotos.length ? withPhotos : models;
+	if (!pool.length) return fallbackKey;
+	const idx = Math.min(pool.length - 1, Math.max(0, Math.floor(rng() * pool.length)));
+	return pool[idx].key;
+}
+
 export class CatalogState implements CatalogLookup {
 	status = $state<'idle' | 'loading' | 'ready' | 'error'>('idle');
 	error = $state<ApiErrorInfo | null>(null);
@@ -89,6 +105,11 @@ export class CatalogState implements CatalogLookup {
 	}
 	get defaultModelKey(): string | null {
 		return this.#data.defaultModelKey;
+	}
+
+	/** A random selectable model for the landing hero; see {@link pickRandomModelKey}. */
+	pickRandomModelKey(rng: () => number = Math.random): string | null {
+		return pickRandomModelKey(this.#data.selectableModels, this.#data.defaultModelKey, rng);
 	}
 
 	get = (key: string): CatalogModel | undefined => this.#data.get(key);

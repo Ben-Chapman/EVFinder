@@ -13,10 +13,19 @@
 	// Minimal showroom landing: logo, theme, editorial stage with the 3-field search docked on it.
 	// Also serves as the backdrop of a vehicle-only share link's Window Sticker, and the form of a
 	// search link that can't run as given (`prefill`).
-	let { prefill }: { prefill?: Pick<SearchQuery, 'models' | 'zip' | 'radius'> } = $props();
+	// `deterministic` keeps a stable backdrop (the catalog default) instead of a random model.
+	let {
+		prefill,
+		deterministic = false
+	}: { prefill?: Pick<SearchQuery, 'models' | 'zip' | 'radius'>; deterministic?: boolean } = $props();
 	const initial = untrack(() => prefill);
-	const defaultModels = untrack(() => (catalog.defaultModelKey ? [catalog.defaultModelKey] : []));
-	let models = $state([...(initial?.models?.length ? initial.models : defaultModels)]);
+	// A fresh visit to `/` shows a random selectable EV (the app is client-only, so no hydration mismatch).
+	const startModels = untrack(() => {
+		if (initial?.models?.length) return initial.models;
+		const key = deterministic ? catalog.defaultModelKey : catalog.pickRandomModelKey();
+		return key ? [key] : [];
+	});
+	let models = $state([...startModels]);
 	let zip = $state(initial?.zip ?? '');
 	let radius = $state(initial?.radius ?? DEFAULT_RADIUS);
 </script>

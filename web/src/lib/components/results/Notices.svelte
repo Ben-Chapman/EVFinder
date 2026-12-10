@@ -41,16 +41,6 @@
 		return out;
 	});
 
-	const scopeNotices = $derived.by(() => {
-		const out: { key: string; modelLabel: string; scopeLabel: string }[] = [];
-		for (const key of results.query.models) {
-			const scope = results.metaFor(key)?.scopeLabel?.trim();
-			if (!scope) continue;
-			out.push({ key, modelLabel: labelFor(key), scopeLabel: scope });
-		}
-		return out;
-	});
-
 	const partialDisabled = $derived.by(() => {
 		if (results.allDisabled) return [];
 		return results.query.models
@@ -70,7 +60,6 @@
 		Boolean(results.query.truncated) ||
 			results.prunedYearNotice != null ||
 			warnings.length > 0 ||
-			scopeNotices.length > 0 ||
 			partialDisabled.length > 0 ||
 			partialErrors.length > 0
 	);
@@ -115,12 +104,6 @@
 					<Info size={17} class="mt-0.5 shrink-0" />
 				{/if}
 				<p class="flex-1"><b>{w.modelLabel}:</b> {w.message}</p>
-			</div>
-		{/each}
-		{#each scopeNotices as item (item.key)}
-			<div class="notice info" role="status" data-notice="scope-label" data-model-key={item.key}>
-				<Info size={17} class="mt-0.5 shrink-0" />
-				<p class="flex-1"><b>{item.modelLabel}:</b> {item.scopeLabel}.</p>
 			</div>
 		{/each}
 		{#each partialDisabled as item (item.key)}

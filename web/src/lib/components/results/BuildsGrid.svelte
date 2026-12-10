@@ -58,12 +58,16 @@
 			<span>Nearest {miles(g.nearest)}</span>
 		</p>
 	{:else}
-		<p class="num flex flex-wrap gap-x-1.5 text-ink-2">
-			<span><b class="font-semibold text-ink">{g.vehicles.length}</b> matching {g.vehicles.length === 1 ? 'VIN' : 'VINs'}</span>
-			<span class="text-ink-3">·</span>{#if disclaimer}<span class="inline-flex items-center gap-0.5"><span>From <b class="font-semibold text-ink">{money(g.minPrice)}</b></span><Disclaimer text={disclaimer} source={disclaimerSource} /></span>{:else}<span>From <b class="font-semibold text-ink">{money(g.minPrice)}</b></span>{/if}
-			<span class="text-ink-3">·</span><span class={g.onLot ? 'text-volt-ink font-semibold' : ''}>{g.onLot} on lot</span>
-			<span class="text-ink-3">·</span><span>Nearest {miles(g.nearest)}</span>
-		</p>
+		<div class="num text-ink-2">
+			<p class="flex flex-wrap gap-x-1.5">
+				<span><b class="font-semibold text-ink">{g.vehicles.length}</b> matching {g.vehicles.length === 1 ? 'vehicle' : 'vehicles'}</span>
+				<span class="text-ink-3">·</span>{#if disclaimer}<span class="inline-flex items-center gap-0.5"><span>From <b class="font-semibold text-ink">{money(g.minPrice)}</b></span><Disclaimer text={disclaimer} source={disclaimerSource} /></span>{:else}<span>From <b class="font-semibold text-ink">{money(g.minPrice)}</b></span>{/if}
+			</p>
+			<p class="flex flex-wrap gap-x-1.5">
+				<span class={g.onLot ? 'text-volt-ink font-semibold' : ''}>{g.onLot} on lot</span>
+				<span class="text-ink-3">·</span><span>Nearest {miles(g.nearest)}</span>
+			</p>
+		</div>
 	{/if}
 {/snippet}
 
@@ -294,6 +298,5 @@
 		font-size: 0.75rem;
 		font-weight: 700;
 		letter-spacing: 0.01em;
-		box-shadow: inset 0 2px 0 var(--volt);
 	}
 </style>

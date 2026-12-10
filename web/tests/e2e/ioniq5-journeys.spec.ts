@@ -208,6 +208,22 @@ test.describe('Hyundai IONIQ 5 core E2E journeys', () => {
 		await expect(heroImg).toHaveAttribute('src', /wid=960&fmt=webp-alpha/);
 		await expect(heroImg).toHaveAttribute('srcset', /wid=960.*1x.*wid=1600.*2x/);
 
+		// Photo slider: wrap-around chevrons, indicator dots and Arrow keys move through the listing's photos.
+		const nextPhoto = dialog.getByRole('button', { name: 'Next photo' });
+		{
+			const dots = dialog.getByRole('button', { name: /^Photo \d+ of \d+/ });
+			const current = dialog.locator('.dot[aria-current="true"]');
+			await expect(current).toHaveAttribute('aria-label', /^Photo 1 of /);
+			await nextPhoto.click();
+			await expect(current).toHaveAttribute('aria-label', /^Photo 2 of /);
+			await dialog.getByRole('button', { name: 'Previous photo' }).click();
+			await dialog.getByRole('button', { name: 'Previous photo' }).click();
+			await expect(current).toHaveAttribute('aria-label', new RegExp(`^Photo ${await dots.count()} of `));
+			await dialog.getByRole('group', { name: 'Vehicle photos' }).focus();
+			await page.keyboard.press('ArrowRight');
+			await expect(current).toHaveAttribute('aria-label', /^Photo 1 of /);
+		}
+
 		// Capture Share Window Sticker URL via clipboard stub (DET-004, URL-008: vehicle-only, zero zip/models).
 		await page.evaluate(() => {
 			(window as unknown as { __copied?: string }).__copied = '';

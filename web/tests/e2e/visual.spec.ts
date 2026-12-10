@@ -8,11 +8,13 @@ async function prepVisualPage(
 	theme: 'light' | 'dark'
 ): Promise<void> {
 	await page.clock.install({ time: FIXED_BROWSER_TIME });
+	// Offline routes (incl. the landing-model pin init script) go first: WebKit bundles init scripts into
+	// one, and the theme script below throws before <html> exists, which would skip any script after it.
+	await installOfflineRoutes(page);
 	await page.addInitScript((mode) => {
 		localStorage.setItem('evf.theme', mode);
 		document.documentElement.dataset.theme = mode;
 	}, theme);
-	await installOfflineRoutes(page);
 }
 
 test.describe('Visual regression baselines (TST-006, Playwright toHaveScreenshot)', () => {

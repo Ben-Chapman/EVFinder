@@ -104,14 +104,12 @@ test.describe('Ford Mustang Mach-E journey', () => {
 		expect(await rows.count()).toBeGreaterThan(0);
 		expect(inventoryRequests.length).toBe(1);
 
-		// Ford terms via make-agnostic fields: 50-vehicle window notice, "participating Ford dealers" scope label,
-		// and the pricing disclaimer trigger next to MSRP.
+		// Ford terms via make-agnostic fields: 50-vehicle window notice and the pricing disclaimer trigger next to MSRP.
 		const capNotice = page.locator('[data-warning-code="UPSTREAM_WINDOW_CAP"]');
 		await expect(capNotice).toBeVisible();
 		await expect(capNotice).toContainText('Showing the nearest 50 vehicles.');
-		const scopeNotice = page.locator('[data-notice="scope-label"]');
-		await expect(scopeNotice).toBeVisible();
-		await expect(scopeNotice).toContainText('participating Ford dealers');
+		// The scope label is disclosed in the Window Sticker footer, not as a top-of-results banner.
+		await expect(page.locator('[data-notice="scope-label"]')).toHaveCount(0);
 		const disclaimerBtn = page.getByRole('button', { name: 'Pricing disclaimer' }).first();
 		await expect(disclaimerBtn).toBeVisible();
 		await disclaimerBtn.click();
@@ -170,6 +168,7 @@ test.describe('Ford Mustang Mach-E journey', () => {
 		await expect(dialog).toContainText(firstVin);
 		await expect(dialog).toContainText('MSRP');
 		await expect(dialog).toContainText(FORD_DISCLAIMER);
+		await expect(dialog).toContainText('Scope: participating Ford dealers');
 		await expect(dialog.getByRole('link', { name: 'Window sticker (PDF)' })).toHaveAttribute(
 			'href',
 			`https://www.windowsticker.forddirect.com/windowsticker.pdf?vin=${firstVin}`

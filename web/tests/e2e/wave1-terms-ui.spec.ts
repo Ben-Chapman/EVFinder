@@ -109,14 +109,12 @@ test.describe('Wave 1 make-agnostic UI contracts', () => {
 
 		await page.goto('/inventory/hyundai/ioniq-5?zip=90210&radius=25&view=table');
 
-		// 1. UPSTREAM_WINDOW_CAP and meta.scopeLabel notices render without make-specific branches.
+		// 1. UPSTREAM_WINDOW_CAP notice renders without make-specific branches; meta.scopeLabel is not a banner.
 		const capNotice = page.locator('[data-warning-code="UPSTREAM_WINDOW_CAP"]');
 		await expect(capNotice).toBeVisible();
 		await expect(capNotice).toContainText('Showing the nearest');
 
-		const scopeNotice = page.locator('[data-notice="scope-label"]');
-		await expect(scopeNotice).toBeVisible();
-		await expect(scopeNotice).toContainText(scopeText);
+		await expect(page.locator('[data-notice="scope-label"]')).toHaveCount(0);
 
 		// 2. Pricing disclaimer trigger sits next to MSRP and opens popover with full disclaimer text.
 		const disclaimerBtn = page.getByRole('button', { name: 'Pricing disclaimer' }).first();
@@ -135,6 +133,8 @@ test.describe('Wave 1 make-agnostic UI contracts', () => {
 		const dialog = page.getByRole('dialog');
 		await expect(dialog).toBeVisible();
 		await expect(dialog.getByText(disclaimerText)).toBeVisible();
+		// meta.scopeLabel is still disclosed in the Window Sticker footer.
+		await expect(dialog).toContainText(`Scope: ${scopeText}`);
 
 		const dealerLink = dialog.getByRole('link', { name: 'Dealer listing' });
 		await expect(dealerLink).toHaveAttribute('href', vdpUrl);

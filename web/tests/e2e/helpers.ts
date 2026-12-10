@@ -26,11 +26,46 @@ const OFFLINE_MAP_STYLE = JSON.stringify({
 	layers: [{ id: 'bg', type: 'background', paint: { 'background-color': '#f4f6f8' } }]
 });
 
+interface CatalogProbe {
+	makes: {
+		enabled: boolean;
+		models: { slug: string; enabled: boolean; commercial: boolean; showcase: unknown[] }[];
+		slug: string;
+	}[];
+}
+
+/**
+ * `/` opens on a random selectable EV (`catalog.pickRandomModelKey`). Pin `Math.random` to the slot of
+ * `modelKey` in the same pool the app draws from (enabled models with showcase photos, catalog order)
+ * so E2E and visual baselines always land on it.
+ */
+export async function pinLandingModel(page: Page, modelKey = 'hyundai/ioniq-5'): Promise<void> {
+	const res = await page.request.get('/api/v1/catalog');
+	expect(res.ok()).toBe(true);
+	const catalog = (await res.json()) as CatalogProbe;
+	const pool: string[] = [];
+	for (const make of catalog.makes) {
+		for (const m of [...make.models].sort((a, b) => Number(a.commercial) - Number(b.commercial))) {
+			if (make.enabled && m.enabled && m.showcase.length > 0) pool.push(`${make.slug}/${m.slug}`);
+		}
+	}
+	const idx = pool.indexOf(modelKey);
+	expect(idx, `${modelKey} is a selectable model with photos`).toBeGreaterThanOrEqual(0);
+	// Pinned only while the document is on `/` (the landing draw); every other route keeps the real
+	// Math.random so libraries that rely on it (maplibre) behave normally.
+	await page.addInitScript((r) => {
+		const real = Math.random.bind(Math);
+		Math.random = () => (location.pathname === '/' ? r : real());
+	}, (idx + 0.5) / pool.length);
+}
+
 /**
  * Intercepts external manufacturer CDN images, configured basemap hosts, and analytics so Playwright
  * runs 100% offline while still exercising real browser CSP enforcement (TST-005, TST-006, NFR-004).
+ * Also pins the random landing model to Hyundai IONIQ 5 (see {@link pinLandingModel}).
  */
 export async function installOfflineRoutes(page: Page): Promise<string[]> {
+	await pinLandingModel(page);
 	const externalHosts: string[] = [];
 
 	await page.route(/^https?:\/\/(?!127\.0\.0\.1|localhost)/i, async (route) => {

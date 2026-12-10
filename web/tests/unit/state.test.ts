@@ -7,7 +7,13 @@ import type {
 	UiInventoryResponse,
 	UiVehicle
 } from '#lib/api/types.ts';
-import { CatalogState, photoSrc, photoSrcset, searchModels } from '#lib/state/catalog.svelte.ts';
+import {
+	CatalogState,
+	photoSrc,
+	photoSrcset,
+	pickRandomModelKey,
+	searchModels
+} from '#lib/state/catalog.svelte.ts';
 import {
 	ResultsState,
 	buildKey,
@@ -229,6 +235,51 @@ describe('CatalogState', () => {
 		expect(withDefault('ford/mustang-mach-e').defaultModelKey).toBe('hyundai/ioniq-5');
 		expect(withDefault('hyundai/nope').defaultModelKey).toBe('hyundai/ioniq-5');
 		expect(withDefault().defaultModelKey).toBe('hyundai/ioniq-5');
+	});
+
+	it('pickRandomModelKey draws uniformly from selectable models with photos, with clean fallbacks', () => {
+		type ModelRow = CatalogResponse['makes'][number]['models'][number];
+		const photo = { file: 'p', focus: '50% 50%' };
+		const model = (slug: string, showcase: ModelRow['showcase'], enabled = true): ModelRow => ({
+			slug,
+			displayName: slug.toUpperCase(),
+			bodyStyle: 'SUV',
+			lifecycle: 'active',
+			commercial: false,
+			supportedYears: [2026],
+			aliases: [],
+			showcase,
+			capabilities: { hasDetail: true, hasWindowSticker: false, hasDealerVdp: true, needsGeo: false },
+			enabled
+		});
+		const build = (models: ModelRow[]) =>
+			mapCatalogResponse({
+				modelYearWindow: { first: 2025, last: 2027 },
+				makes: [{ slug: 'acme', name: 'Acme', brandColor: '#000', enabled: true, models }]
+			});
+
+		const state = new CatalogState();
+		state.setCatalog(
+			build([model('a', [photo]), model('b', []), model('c', [photo]), model('d', [photo], false)])
+		);
+		// Only enabled models with photos are drawn (a, c); the rng slot picks between them.
+		expect(state.pickRandomModelKey(() => 0)).toBe('acme/a');
+		expect(state.pickRandomModelKey(() => 0.49)).toBe('acme/a');
+		expect(state.pickRandomModelKey(() => 0.5)).toBe('acme/c');
+		expect(state.pickRandomModelKey(() => 0.999)).toBe('acme/c');
+		const seen = new Set(Array.from({ length: 20 }, (_, i) => state.pickRandomModelKey(() => i / 20)));
+		expect(seen).toEqual(new Set(['acme/a', 'acme/c']));
+
+		// No model has photos: any selectable model, never a disabled one.
+		const photoless = new CatalogState();
+		photoless.setCatalog(build([model('b', []), model('e', []), model('d', [photo], false)]));
+		expect(photoless.pickRandomModelKey(() => 0)).toBe('acme/b');
+		expect(photoless.pickRandomModelKey(() => 0.9)).toBe('acme/e');
+
+		// Out-of-range rng stays in bounds; an empty selectable set falls back to the default key (null).
+		expect(state.pickRandomModelKey(() => 1)).toBe('acme/c');
+		expect(new CatalogState().pickRandomModelKey()).toBeNull();
+		expect(pickRandomModelKey([], 'x/y')).toBe('x/y');
 	});
 });
 

@@ -1,4 +1,6 @@
 <script lang="ts">
+	import ChevronLeft from '@lucide/svelte/icons/chevron-left';
+	import ChevronRight from '@lucide/svelte/icons/chevron-right';
 	import ExternalLink from '@lucide/svelte/icons/external-link';
 	import FileText from '@lucide/svelte/icons/file-text';
 	import Navigation from '@lucide/svelte/icons/navigation';
@@ -130,12 +132,52 @@
 		return out;
 	});
 
-	const current = $derived(views[view] ?? null);
-	const heroVehicle = $derived(
-		v && current
-			? { ...v, media: { ...v.media, render: current.url, renderVariants: current.variants } }
-			: v
-	);
+	// Beyond this many photos the indicator pill becomes a compact "n / N" counter (dots would not fit a 320px hero).
+	const MAX_DOTS = 4;
+	const active = $derived(Math.min(view, Math.max(views.length - 1, 0)));
+	// One slide per view; a listing with no media at all still gets a single slide (catalog photo / fallback tier).
+	const slides = $derived.by(() => {
+		if (!v) return [];
+		const vehicle = v;
+		if (!views.length) return [{ url: '', vehicle }];
+		return views.map((g) => ({
+			url: g.url,
+			vehicle: { ...vehicle, media: { ...vehicle.media, render: g.url, renderVariants: g.variants } }
+		}));
+	});
+
+	function go(next: number): void {
+		const n = views.length;
+		if (n > 1) view = ((next % n) + n) % n;
+	}
+
+	let swipe: { x: number; y: number } | null = null;
+	function onSwipeStart(e: PointerEvent): void {
+		if (views.length < 2 || (e.target as Element).closest('button')) return;
+		swipe = { x: e.clientX, y: e.clientY };
+		// Keep receiving the drag even if it ends outside the photo.
+		(e.currentTarget as Element).setPointerCapture?.(e.pointerId);
+	}
+	function onSwipeEnd(e: PointerEvent): void {
+		if (!swipe) return;
+		const dx = e.clientX - swipe.x;
+		const dy = e.clientY - swipe.y;
+		swipe = null;
+		(e.currentTarget as Element).releasePointerCapture?.(e.pointerId);
+		if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy) * 1.5) go(active + (dx < 0 ? 1 : -1));
+	}
+	function onSliderKey(e: KeyboardEvent): void {
+		if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+		if (views.length < 2) return;
+		e.preventDefault();
+		go(active + (e.key === 'ArrowRight' ? 1 : -1));
+	}
+
+	/** Newline-separated option lists (e.g. Audi categories) render one option per line. */
+	/** One multi-line item makes the whole section a subheading + list layout (CAT-004: same shape for 1-option categories). */
+	const hasOptionLists = (items: DetailItem[]): boolean => items.some((x) => x.value.includes("\n"));
+	const optionLines = (value: string): string[] =>
+		value.split('\n').map((l) => l.trim()).filter(Boolean);
 
 	const d = $derived(v ? priceDelta(v) : null);
 	const modelMeta = $derived(v ? results?.metaFor(v.modelKey) ?? null : null);
@@ -274,21 +316,65 @@
 		<article class="sticker">
 			<div class="top">
 				<div class="min-w-0">
-					<div class="hero relative">
-						{#if heroVehicle}
-							<VehicleMedia vehicle={heroVehicle} size="hero" eager />
-						{/if}
+					<!-- Photo slider: native track + overlaid prev/next and indicator pill. Swipe and Arrow keys work with focus on the photo. -->
+					<!-- svelte-ignore a11y_no_noninteractive_element_interactions, a11y_no_noninteractive_tabindex -->
+					<div
+						class="hero relative"
+						role="group"
+						aria-roledescription="carousel"
+						aria-label="Vehicle photos"
+						tabindex={views.length > 1 ? 0 : undefined}
+						onkeydown={onSliderKey}
+						onpointerdown={onSwipeStart}
+						onpointerup={onSwipeEnd}
+						onpointercancel={(e) => {
+							swipe = null;
+							(e.currentTarget as Element).releasePointerCapture?.(e.pointerId);
+						}}
+					>
+						<div class="track" style:transform="translateX(-{active * 100}%)">
+							{#each slides as s, i (s.url)}
+								<div
+									class="slide"
+									class:off={i !== active}
+									role="group"
+									aria-roledescription="slide"
+									aria-label="{i + 1} of {slides.length}"
+									aria-hidden={i === active ? undefined : 'true'}
+									inert={i !== active}
+								>
+									<VehicleMedia vehicle={s.vehicle} size="hero" eager={views.length <= 6 || i === active || i === (active + 1) % views.length || i === (active - 1 + views.length) % views.length} />
+								</div>
+							{/each}
+						</div>
 						<span class="absolute top-3 left-3 rounded-full bg-surface/85 px-2.5 py-1 text-[0.6875rem] font-semibold tracking-[0.08em] text-ink uppercase shadow-[inset_0_0_0_1px_var(--line)] backdrop-blur">
 							{v.make}
 						</span>
+						{#if views.length > 1}
+							<button type="button" class="nav nav-prev" aria-label="Previous photo" onclick={() => go(active - 1)}>
+								<ChevronLeft size={20} aria-hidden="true" />
+							</button>
+							<button type="button" class="nav nav-next" aria-label="Next photo" onclick={() => go(active + 1)}>
+								<ChevronRight size={20} aria-hidden="true" />
+							</button>
+							<div class="dots" class:compact={views.length > 2}>
+								{#if views.length <= MAX_DOTS}
+										{#each views as g, i (g.url)}
+										<button
+											type="button"
+											class="dot"
+											aria-label="Photo {i + 1} of {views.length}: {g.label}"
+											aria-current={active === i ? 'true' : undefined}
+											onclick={() => go(i)}
+										><span></span></button>
+									{/each}
+								{/if}
+								{#if views.length > 2}
+									<span class="count num" class:opt={views.length <= MAX_DOTS} aria-live="polite">{active + 1} / {views.length}</span>
+								{/if}
+							</div>
+						{/if}
 					</div>
-					{#if views.length > 1}
-						<div class="gallery flex flex-wrap gap-1.5" role="group" aria-label="Image angle">
-							{#each views as g, i (g.url)}
-								<button type="button" class="chip-toggle" aria-pressed={view === i} onclick={() => (view = i)}>{g.label}</button>
-							{/each}
-						</div>
-					{/if}
 				</div>
 
 				<div class="summary">
@@ -370,7 +456,15 @@
 								<section class="sec" aria-label={sec.name}>
 									<h3 class="sec-h">{sec.name}</h3>
 									{#each sec.items as it, idx (`${sec.name}-${idx}-${it.label}`)}
-										{@render row(it.label, it.value)}
+										{#if hasOptionLists(sec.items)}
+											{@const lines = optionLines(it.value)}
+											<h4 class="sub-h">{it.label}</h4>
+											<ul class="opt-list">
+												{#each lines as line, li (li)}<li>{line}</li>{/each}
+											</ul>
+										{:else}
+											{@render row(it.label, it.value)}
+										{/if}
 									{/each}
 								</section>
 							{/each}
@@ -482,8 +576,132 @@
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 	}
-	.gallery {
-		padding: 10px 16px 0;
+	.hero {
+		overflow: hidden;
+		touch-action: pan-y;
+		user-select: none;
+	}
+	.hero :global(img) {
+		-webkit-user-drag: none;
+	}
+	.hero:focus-visible {
+		outline-offset: -3px;
+	}
+	.track {
+		display: flex;
+		transition: transform 280ms cubic-bezier(0.32, 0.72, 0, 1);
+	}
+	.slide {
+		flex: 0 0 100%;
+		min-width: 0;
+	}
+	/* Off-screen slides leave the render tree once the slide-out finishes (no hidden geometry, no tab stops). */
+	.slide.off {
+		visibility: hidden;
+		transition: visibility 0s 280ms;
+	}
+	/* Frosted dark controls stay legible over both bright studio plinths and photos. */
+	.nav {
+		position: absolute;
+		top: 50%;
+		display: grid;
+		place-items: center;
+		width: 40px;
+		height: 40px;
+		translate: 0 -50%;
+		border-radius: 999px;
+		background: rgb(8 10 14 / 0.68);
+		box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14);
+		color: #fff;
+		backdrop-filter: blur(4px);
+		transition: background-color 150ms;
+	}
+	.nav:hover {
+		background: rgb(8 10 14 / 0.84);
+	}
+	.nav-prev {
+		left: 10px;
+	}
+	.nav-next {
+		right: 10px;
+	}
+	/* Centered between the "Representative photo" label (left) and the paint chip (right). */
+	.dots {
+		position: absolute;
+		bottom: 10px;
+		left: 50%;
+		display: flex;
+		align-items: center;
+		max-width: calc(100% - 200px);
+		padding: 3px 8px;
+		translate: -50% 0;
+		border-radius: 999px;
+		background: rgb(8 10 14 / 0.68);
+		box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14);
+		backdrop-filter: blur(4px);
+	}
+	/* 3-4 photos show dots on wider screens and fall back to the counter on narrow phones. */
+	.count.opt {
+		display: none;
+	}
+	@media (max-width: 420px) {
+		.dots.compact .dot {
+			display: none;
+		}
+		.count.opt {
+			display: inline-block;
+		}
+	}
+	.count {
+		padding: 0 8px;
+		height: 24px;
+		line-height: 24px;
+		font-size: 0.75rem;
+		font-weight: 600;
+		color: #fff;
+		white-space: nowrap;
+	}
+	.dot {
+		display: grid;
+		place-items: center;
+		min-width: 24px;
+		height: 26px;
+		padding: 0 4px;
+	}
+	.dot span {
+		display: block;
+		width: 7px;
+		height: 7px;
+		border-radius: 999px;
+		background: rgb(255 255 255 / 0.68);
+		transition:
+			width 200ms,
+			background-color 200ms;
+	}
+	.dot:hover span {
+		background: rgb(255 255 255 / 0.8);
+	}
+	.dot[aria-current='true'] span {
+		width: 20px;
+		background: #fff;
+	}
+	@media (pointer: coarse) {
+		.nav {
+			width: 44px;
+			height: 44px;
+		}
+		.dot {
+			min-width: 28px;
+			height: 30px;
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.track,
+		.slide.off,
+		.dot span,
+		.nav {
+			transition: none;
+		}
 	}
 	.summary {
 		display: grid;
@@ -530,6 +748,40 @@
 	.row .value {
 		margin-left: auto;
 		text-align: right;
+	}
+	/* Option categories with several lines (e.g. Audi): subheading, then one option per line, flush left. */
+	.sub-h {
+		margin: 12px 0 4px;
+		font-size: 0.8125rem;
+		font-weight: 700;
+		color: var(--ink);
+	}
+	.sec-h + .sub-h {
+		margin-top: 0;
+	}
+	.opt-list {
+		display: grid;
+		gap: 3px;
+		margin: 0 0 6px;
+		padding: 0;
+		list-style: none;
+		font-size: 0.875rem;
+		line-height: 1.4;
+		color: var(--ink-2);
+	}
+	.opt-list li {
+		position: relative;
+		padding-left: 14px;
+	}
+	.opt-list li::before {
+		content: '';
+		position: absolute;
+		left: 2px;
+		top: 0.58em;
+		width: 4px;
+		height: 4px;
+		border-radius: 999px;
+		background: var(--ink-3);
 	}
 	.row.strong {
 		margin-top: 4px;
@@ -604,11 +856,7 @@
 			padding: 20px 24px 0;
 		}
 		.hero {
-			overflow: hidden;
 			border-radius: 10px;
-		}
-		.gallery {
-			padding: 10px 0 0;
 		}
 		.summary {
 			padding: 0;
