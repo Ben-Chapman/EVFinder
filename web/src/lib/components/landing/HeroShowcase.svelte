@@ -28,16 +28,20 @@
 				{@const photo = m.photos[0]}
 				<figure class="slice" animate:flip={{ duration: 380 }} in:grow out:grow={{ duration: 260 }}>
 					{#if photo}
-						<img
-							src={photoSrc(photo, 960)}
-							srcset={photoSrcset(photo)}
-							sizes={single ? '100vw' : 'min(960px, 100vw)'}
-							alt="{m.make} {plainName(m.model)}"
-							style="object-position: {photo.focus}"
-							loading={i === 0 ? 'eager' : 'lazy'}
-							fetchpriority={i === 0 ? 'high' : 'auto'}
-							decoding="async"
-						/>
+						{@const sizes = single ? '100vw' : 'min(960px, 100vw)'}
+						<picture>
+							<source type="image/avif" srcset={photoSrcset(photo, 'avif')} {sizes} />
+							<img
+								src={photoSrc(photo, 960)}
+								srcset={photoSrcset(photo)}
+								{sizes}
+								alt="{m.make} {plainName(m.model)}"
+								style="object-position: {photo.focus}"
+								loading={i === 0 ? 'eager' : 'lazy'}
+								fetchpriority={i === 0 ? 'high' : 'auto'}
+								decoding="async"
+							/>
+						</picture>
 					{:else}
 						<div class="poster" role="img" aria-label="{m.make} {plainName(m.model)} (no photo yet)">
 							<span class="display">{plainName(m.model)}</span>
@@ -116,6 +120,9 @@
 		min-width: 0;
 		margin: 0;
 		overflow: hidden;
+	}
+	.slice picture {
+		display: contents;
 	}
 	.slice img {
 		position: absolute;

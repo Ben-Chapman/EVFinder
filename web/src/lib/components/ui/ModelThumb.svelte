@@ -11,14 +11,17 @@
 
 <span class="thumb {klass}">
 	{#if photo}
-		<img
-			src={photoSrc(photo, 480)}
-			alt=""
-			loading={eager ? 'eager' : 'lazy'}
-			decoding="async"
-			style="object-position: {photo.focus}"
-			class="size-full object-cover"
-		/>
+		<picture class="contents">
+			<source type="image/avif" srcset={photoSrc(photo, 480, 'avif')} />
+			<img
+				src={photoSrc(photo, 480)}
+				alt=""
+				loading={eager ? 'eager' : 'lazy'}
+				decoding="async"
+				style="object-position: {photo.focus}"
+				class="size-full object-cover"
+			/>
+		</picture>
 	{:else}
 		<!-- First word of the model name only ("A6", "BrightDrop"): it must fit a 64px plate. -->
 		<span class="plate display" class:long={plate.length > 5} aria-hidden="true">{plate}</span>

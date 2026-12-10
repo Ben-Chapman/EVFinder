@@ -24,12 +24,17 @@ const EMPTY_CATALOG: CatalogLookup = {
 	hasMake: () => false
 };
 
-/** Responsive webp rendition of a model photo produced by scripts/build-images.ts. */
-export const photoSrc = (photo: CatalogPhoto, width: 480 | 960 | 1600): string =>
-	`/img/models/${photo.file}-${width}.webp`;
+export type PhotoFormat = 'webp' | 'avif';
 
-export const photoSrcset = (photo: CatalogPhoto): string =>
-	`${photoSrc(photo, 480)} 480w, ${photoSrc(photo, 960)} 960w, ${photoSrc(photo, 1600)} 1600w`;
+/** Responsive rendition of a model photo produced by scripts/build-images.ts (webp default, avif optional). */
+export const photoSrc = (
+	photo: CatalogPhoto,
+	width: 480 | 960 | 1600,
+	format: PhotoFormat = 'webp'
+): string => `/img/models/${photo.file}-${width}.${format}`;
+
+export const photoSrcset = (photo: CatalogPhoto, format: PhotoFormat = 'webp'): string =>
+	`${photoSrc(photo, 480, format)} 480w, ${photoSrc(photo, 960, format)} 960w, ${photoSrc(photo, 1600, format)} 1600w`;
 
 /** Fuzzy match over selectable catalog models: every query token must prefix-match or substring-match. */
 export function searchModels(models: readonly CatalogModel[], query: string): CatalogModel[] {

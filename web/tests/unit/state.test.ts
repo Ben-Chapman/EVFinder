@@ -204,7 +204,14 @@ describe('CatalogState', () => {
 
 		const photo = { file: '2023-ioniq5-2', focus: '42% 74%' };
 		expect(photoSrc(photo, 480)).toBe('/img/models/2023-ioniq5-2-480.webp');
-		expect(photoSrcset(photo)).toContain('1600w');
+		expect(photoSrc(photo, 960)).toBe('/img/models/2023-ioniq5-2-960.webp');
+		expect(photoSrc(photo, 480, 'avif')).toBe('/img/models/2023-ioniq5-2-480.avif');
+		expect(photoSrcset(photo)).toBe(
+			'/img/models/2023-ioniq5-2-480.webp 480w, /img/models/2023-ioniq5-2-960.webp 960w, /img/models/2023-ioniq5-2-1600.webp 1600w'
+		);
+		expect(photoSrcset(photo, 'avif')).toBe(
+			'/img/models/2023-ioniq5-2-480.avif 480w, /img/models/2023-ioniq5-2-960.avif 960w, /img/models/2023-ioniq5-2-1600.avif 1600w'
+		);
 
 		// Error handling
 		const failing = new CatalogState();
