@@ -14,7 +14,11 @@ from evfinder.adapters.hyundai import HyundaiAdapter
 from evfinder.catalog.models import Catalog
 from evfinder.clock import FixedClock
 from evfinder.core.observability import DriftTracker
-from evfinder.normalize.color_family import classify_color_family, resolve_interior_swatch_hex
+from evfinder.normalize.color_family import (
+    classify_color_family,
+    resolve_exterior_swatch_hex,
+    resolve_interior_swatch_hex,
+)
 from evfinder.normalize.formatters import (
     format_currency,
     format_date,
@@ -37,9 +41,10 @@ from evfinder.normalize.geo import (
 from evfinder.normalize.pipeline import (
     filter_response_by_radius,
     normalize_inventory,
+    normalize_vehicle_core,
     resolve_search_origin,
 )
-from evfinder.schemas.models import Links, Media
+from evfinder.schemas.models import ColorFamily, Links, Media, VehicleCore
 
 
 def test_formatters() -> None:
@@ -141,6 +146,127 @@ def test_interior_swatch_hex_resolution(
     interior: str | None, upstream_hex: str | None, expected: str | None
 ) -> None:
     assert resolve_interior_swatch_hex(interior, upstream_hex=upstream_hex) == expected
+
+
+@pytest.mark.parametrize(
+    ("exterior", "family", "upstream_hex", "expected"),
+    [
+        # Empty / missing input -> None (unless an upstream hex is supplied).
+        (None, None, None, None),
+        ("", "WHITE", None, None),
+        ("   ", "GRAY", None, None),
+        # Upstream hex always wins, even with a resolvable name/family.
+        ("Atlas White", "WHITE", "#123456", "#123456"),
+        (None, None, "#ABCDEF", "#abcdef"),
+        ("Digital Teal", "BLUE", "#0A0B0C", "#0a0b0c"),
+        ("Kemora Gray Metallic", "GRAY", "#FFEEDD", "#ffeedd"),
+        # Nuanced paint names render distinctly (Ford / GM / Audi / BMW / VW / Genesis).
+        ("Midnight Blue", "BLUE", None, "#1d3557"),
+        ("Glacier Blue Metallic", "BLUE", None, "#6b93b8"),
+        ("Velocity Blue", "BLUE", None, "#2563a8"),
+        ("Adriatic Blue Metallic", "BLUE", None, "#2563a8"),
+        ("Digital Teal", "BLUE", None, "#2d6a6a"),
+        ("Eruption Green Metallic", "GREEN", None, "#3b5d44"),
+        ("Sage Green", "GREEN", None, "#6e856d"),
+        ("Star White Metallic Tri-Coat", "WHITE", None, "#f2f3f0"),
+        ("Shadow Black", "BLACK", None, "#1c1e22"),
+        ("Mythos Black Metallic", "BLACK", None, "#1c1e22"),
+        ("Daytona Gray Metallic", "GRAY", None, "#4a5058"),
+        ("Cement Gray", "GRAY", None, "#8a9099"),
+        ("Floret Silver Metallic", "SILVER", None, "#bfc4ca"),
+        ("Race Red", "RED", None, "#b3262e"),
+        ("Ruby Red Metallic Tinted Clearcoat", "RED", None, "#6e1d2a"),
+        ("Desert Sand", "BROWN", None, "#bfb49f"),
+        ("Bronze", "BROWN", None, "#6e4e37"),
+        ("Tangerine", "ORANGE_YELLOW", None, "#d96b27"),
+        ("Volt Yellow", "ORANGE_YELLOW", None, "#d9b326"),
+        ("Plum", None, None, "#5b3a70"),
+        # Bare hues and real marketing names without a paint-name token fall back to family.
+        ("Oxford White", "WHITE", None, "#f2f3f0"),
+        ("Onyx Black", "BLACK", None, "#1c1e22"),
+        ("Brooklyn Grey Metallic", "GRAY", None, "#4a5058"),
+        ("Kemora Gray Metallic", "GRAY", None, "#4a5058"),
+        ("Savile Silver", "SILVER", None, "#bfc4ca"),
+        ("Capri Blue", "BLUE", None, "#2563a8"),
+        ("Vik Black", "BLACK", None, "#1c1e22"),
+        # Modifier words are finishes, not colors: they refine the shade inside the color's
+        # own family and never leak another family's hue.
+        ("Bright White", None, None, "#f2f3f0"),
+        ("Midnight Black", None, None, "#1c1e22"),
+        ("Sapphire Black", None, None, "#1c1e22"),
+        ("Dark Red", None, None, "#b3262e"),
+        ("Red Pearl", None, None, "#b3262e"),
+        ("Ruby Red Pearl", None, None, "#6e1d2a"),
+        ("Electric Silver", None, None, "#bfc4ca"),
+        ("Midnight Silver", None, None, "#bfc4ca"),
+        ("Ocean Gray", None, None, "#4a5058"),
+        # Even a conflicting caller-supplied family cannot pull a color into another hue.
+        ("Bright White", "BLUE", None, "#f2f3f0"),
+        ("Dark Red", "GRAY", None, "#b3262e"),
+        ("Ocean Gray", "BLUE", None, "#4a5058"),
+        ("Midnight Silver", "BLACK", None, "#bfc4ca"),
+        # Unknown name and/or unknown family -> None.
+        ("Cosmic Mystery", "OTHER", None, None),
+        ("Cosmic Mystery", None, None, None),
+        ("Sage Green", None, None, "#6e856d"),
+    ],
+)
+def test_exterior_swatch_hex_resolution(
+    exterior: str | None,
+    family: ColorFamily | None,
+    upstream_hex: str | None,
+    expected: str | None,
+) -> None:
+    assert (
+        resolve_exterior_swatch_hex(exterior, family=family, upstream_hex=upstream_hex) == expected
+    )
+
+
+def test_pipeline_resolves_exterior_swatch_for_non_hyundai(catalog: Catalog) -> None:
+    make = catalog.make("audi")
+    assert make is not None
+    model = make.model("q6-etron")
+    assert model is not None
+
+    def core(exterior_color: str, upstream_hex: str | None) -> VehicleCore:
+        return normalize_vehicle_core(
+            raw=RawVehicle(
+                vin="WA1D4BGF1VA002329",
+                model_year=2025,
+                model_variant=None,
+                trim="Premium Plus",
+                exterior_color=exterior_color,
+                exterior_generic_color=None,
+                exterior_swatch_hex=upstream_hex,
+                interior_color="BLACK",
+                drivetrain="AWD",
+                drivetrain_label="All Wheel Drive",
+                msrp=65000.0,
+                advertised_price=None,
+                availability_status="IN_STOCK",
+                availability_label="Available Now",
+                availability_date=None,
+                seller_type="DEALER",
+                dealer=RawDealer(raw_code="NONE", name="Test Audi"),
+                distance_miles=None,
+                upstream_days_on_lot=None,
+                media=Media(hotlink_only=True),
+                links=Links(),
+                detail_ref="ref",
+            ),
+            make=make,
+            model=model,
+            dealer_code="audi:NONE",
+        )
+
+    # Audi sends no upstream swatch hex -> derive a realistic swatch from the paint name.
+    audi = core("Kemora Gray Metallic", None)
+    assert audi.exterior_color_family == "GRAY"
+    assert audi.exterior_swatch_hex == "#4a5058"
+
+    # Any adapter that does send an upstream hex keeps it verbatim.
+    exact = core("Kemora Gray Metallic", "#203C40")
+    assert exact.exterior_swatch_hex == "#203c40"
 
 
 def test_haversine_and_geo_ladder_and_sanity_demotion(

@@ -478,7 +478,11 @@ def _make_audi_vin_car(**overrides: object) -> dict[str, object]:
                         {
                             "id": "seats",
                             "label": "Seats",
-                            "features": [{"text": "Heated Front Seats", "featureType": "standard"}],
+                            "features": [
+                                {"text": "Heated Front Seats", "featureType": "standard"},
+                                {"text": "Ventilated Front Seats", "featureType": "standard"},
+                                {"text": "Heated Front Seats", "featureType": "standard"},
+                            ],
                         }
                     ],
                 },
@@ -553,7 +557,10 @@ async def test_audi_vin_only_detail_ported_cases_html_strip_and_section_order(
     assert "Empty Field" not in by_label
     assert "Empty Section" not in by_label
     assert "Vehicle Mileage" not in by_label
-    assert by_label["Comfort & Convenience"] == "Heated Front Seats"
+    # #7: each option in a category is on its own line, deduped, no blank lines.
+    comfort = by_label["Comfort & Convenience"]
+    assert comfort == "Heated Front Seats\nVentilated Front Seats"
+    assert "" not in comfort.split("\n")
     assert by_label["Dealer Note"] == "Great electric car & ready now!"
     assert by_label["Body Type"] == "Sedan"
     assert by_label["Seating capacity"] == "5"

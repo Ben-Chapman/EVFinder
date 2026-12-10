@@ -1,4 +1,4 @@
-"""Canonical exterior color-family classifier and interior upholstery swatch table (RES-001)."""
+"""Canonical exterior color-family classifier and swatch tables (RES-001)."""
 
 from __future__ import annotations
 
@@ -199,3 +199,165 @@ def resolve_interior_swatch_hex(
         if pattern.search(lower):
             return hex_val
     return None
+
+
+# Exterior paint swatch hexes, scoped strictly per canonical ColorFamily (RES-001). A
+# WHITE-family color can only resolve to a white shade, BLACK only to a black shade, and so
+# on: modifiers such as "midnight", "bright", "glacier", "pearl" or "electric" refine the
+# shade *within* the color's own family and can never leak another family's hue.
+_EXTERIOR_SHADE_RULES: dict[ColorFamily, tuple[tuple[re.Pattern[str], str], ...]] = {
+    "WHITE": (
+        (
+            re.compile(r"\b(star|pearl|glacier|snow|summit|ivory|alabaster|chalk)\b"),
+            "#f2f3f0",
+        ),
+    ),
+    "BLACK": (
+        (
+            re.compile(r"\b(shadow|obsidian|mythos|phantom|jet|onyx|ebony|noir|abyss|charcoal)\b"),
+            "#1c1e22",
+        ),
+    ),
+    "GRAY": (
+        (
+            re.compile(
+                r"\b(dark|charcoal|graphite|slate|daytona|magnetic|gunmetal|anthracite|steel|iron|basalt)\b"
+            ),
+            "#4a5058",
+        ),
+        (
+            re.compile(r"\b(light|cement|cyber|glacier|stone|ash|dove|pewter|cloud|mist|frost)\b"),
+            "#8a9099",
+        ),
+    ),
+    "SILVER": (
+        (
+            re.compile(r"\b(floret|platinum|titanium|lunar|sterling|quicksilver|argent)\b"),
+            "#bfc4ca",
+        ),
+    ),
+    "BLUE": (
+        (re.compile(r"\b(midnight|navy|cosmos|moonlight|deep|dark)\b"), "#1d3557"),
+        (
+            re.compile(r"\b(glacier|ice|sky|pale|arctic|light)\s+blue\b|\bpowder\s+blue\b"),
+            "#6b93b8",
+        ),
+        (
+            re.compile(
+                r"\b(velocity|adriatic|bright|hyper|electric|lucid|pacific|ocean|denim|sapphire|cobalt|azure|indigo|cerulean)\b"
+            ),
+            "#2563a8",
+        ),
+        (re.compile(r"\b(teal|lagoon)\b"), "#2d6a6a"),
+    ),
+    "RED": (
+        (re.compile(r"\b(ruby|burgundy|maroon|garnet|infrared|bordeaux|merlot)\b"), "#6e1d2a"),
+        (re.compile(r"\b(race|crimson|scarlet|cherry|cardinal|fiery|soul|red)\b"), "#b3262e"),
+    ),
+    "GREEN": (
+        (re.compile(r"\b(eruption|forest|district|cypress|jungle|cactus|emerald)\b"), "#3b5d44"),
+        (re.compile(r"\b(sage|mint|olive|moss|jade)\b"), "#6e856d"),
+    ),
+    "BROWN": (
+        (
+            re.compile(r"\b(desert|sand|beige|tan|champagne|dune|khaki|taupe|parchment)\b"),
+            "#bfb49f",
+        ),
+        (re.compile(r"\b(bronze|copper|espresso|mocha|walnut|chestnut|cognac|brown)\b"), "#6e4e37"),
+    ),
+    "ORANGE_YELLOW": (
+        (re.compile(r"\b(orange|tangerine|papaya|amber|solar|sunburst|terracotta)\b"), "#d96b27"),
+        (re.compile(r"\b(yellow|volt|citrus|gold|mustard|acid)\b"), "#d9b326"),
+    ),
+}
+
+# Canonical swatch for each family when no shade rule inside it matches.
+_FAMILY_DEFAULT_SWATCH: dict[ColorFamily, str] = {
+    "WHITE": "#f2f3f0",
+    "BLACK": "#1c1e22",
+    "GRAY": "#4a5058",
+    "SILVER": "#bfc4ca",
+    "BLUE": "#2563a8",
+    "RED": "#b3262e",
+    "GREEN": "#3b5d44",
+    "BROWN": "#6e4e37",
+    "ORANGE_YELLOW": "#d96b27",
+}
+
+# Concrete base-color nouns only, never finishes/modifiers ("midnight", "bright", "pearl",
+# "glacier", "electric", ...). The first matching rule wins, so a compound name such as
+# "Sapphire Black" or "Midnight Silver" keys on its actual paint color, not its finish word.
+_HUE_NOUN_RULES: tuple[tuple[re.Pattern[str], ColorFamily], ...] = (
+    (re.compile(r"\b(white|ivory|cream|alabaster|chalk)\b"), "WHITE"),
+    (re.compile(r"\b(black|ebony|onyx|noir)\b"), "BLACK"),
+    (re.compile(r"\b(silver)\b"), "SILVER"),
+    (re.compile(r"\b(gr[ae]y)\b"), "GRAY"),
+    (
+        re.compile(r"\b(blue|navy|azure|cobalt|cyan|aqua|turquoise|sapphire|indigo|cerulean)\b"),
+        "BLUE",
+    ),
+    (re.compile(r"\b(teal)\b"), "BLUE"),
+    (re.compile(r"\b(green|olive|lime|emerald|mint|jade|sage)\b"), "GREEN"),
+    (
+        re.compile(
+            r"\b(red|crimson|scarlet|maroon|burgundy|ruby|cherry|cardinal|garnet|infrared)\b"
+        ),
+        "RED",
+    ),
+    (re.compile(r"\b(brown|beige|tan|bronze|sand|copper|khaki|taupe|chestnut)\b"), "BROWN"),
+    (re.compile(r"\b(orange|amber|tangerine|papaya)\b"), "ORANGE_YELLOW"),
+    (re.compile(r"\b(yellow|gold|citrus|mustard|volt)\b"), "ORANGE_YELLOW"),
+)
+
+# Unambiguous concrete hue nouns with no canonical ColorFamily (purple). Only these may
+# resolve a name whose family is unknown/OTHER; bare modifiers never do.
+_OTHER_SHADE_RULES: tuple[tuple[re.Pattern[str], str], ...] = (
+    (re.compile(r"\b(purple|violet|plum|amethyst|grape|magenta)\b"), "#5b3a70"),
+)
+
+
+def _hue_noun_family(exterior_color: str) -> ColorFamily | None:
+    """Return the family of the first concrete hue noun in ``exterior_color``, else ``None``."""
+    lower = exterior_color.strip().lower()
+    for pattern, family in _HUE_NOUN_RULES:
+        if pattern.search(lower):
+            return family
+    return None
+
+
+def resolve_exterior_swatch_hex(
+    exterior_color: str | None,
+    *,
+    family: ColorFamily | None = None,
+    upstream_hex: str | None = None,
+) -> str | None:
+    """Resolve an exterior paint color to a normalized ``#rrggbb`` swatch hex.
+
+    Prefers an upstream-provided hex (exact OEM swatch from Hyundai/Kia or any adapter that
+    supplies one). Otherwise resolves the color's family — a concrete hue noun in the paint
+    name outranks the caller-supplied ``family``, which is itself derived from the same
+    modifier-heavy names — and matches shade rules scoped strictly inside that family, so a
+    color can never resolve to another family's hue. Returns ``None`` when no color is
+    provided, or when the name matches no family and no unambiguous hue noun.
+    """
+    direct = normalize_hex_color(upstream_hex)
+    if direct:
+        return direct
+    if not exterior_color or not exterior_color.strip():
+        return None
+    lower = exterior_color.strip().lower()
+    effective: ColorFamily | None = (
+        family if family is not None else classify_color_family(exterior_color)
+    )
+    hue_family = _hue_noun_family(exterior_color)
+    if hue_family is not None:
+        effective = hue_family
+    if effective is None or effective == "OTHER":
+        for pattern, hex_val in _OTHER_SHADE_RULES:
+            if pattern.search(lower):
+                return hex_val
+        return None
+    for pattern, hex_val in _EXTERIOR_SHADE_RULES[effective]:
+        if pattern.search(lower):
+            return hex_val
+    return _FAMILY_DEFAULT_SWATCH[effective]

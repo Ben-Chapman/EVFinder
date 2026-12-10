@@ -976,6 +976,21 @@ class AudiAdapter:
                 return
             items.append(DetailItem(section=section, label=cleaned_label, value=cleaned_val))
 
+        def add_lines(section: Any, label: str, lines: list[str]) -> None:
+            """Add one item whose value is one cleaned, deduped line per option (#7)."""
+            cleaned_label = _clean_str(label)
+            if not cleaned_label:
+                return
+            kept: list[str] = []
+            for line in lines:
+                cleaned = _clean_str(line)
+                if cleaned and cleaned not in kept:
+                    kept.append(cleaned)
+            if kept:
+                items.append(
+                    DetailItem(section=section, label=cleaned_label, value="\n".join(kept))
+                )
+
         # 1. Pricing
         if raw_vehicle.msrp is not None:
             add("Pricing", "MSRP", format_currency(raw_vehicle.msrp))
@@ -1071,7 +1086,7 @@ class AudiAdapter:
                                         if ft and ft not in feats:
                                             feats.append(ft)
                     if feats:
-                        add("Options & packages", cat_label, ", ".join(feats))
+                        add_lines("Options & packages", cat_label, feats)
 
         # 5. Order & production
         add("Order & production", "Commission Number", _clean_str(sc.get("commissionNumber")))
