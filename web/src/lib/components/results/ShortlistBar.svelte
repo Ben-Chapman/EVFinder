@@ -4,6 +4,7 @@
 	import Copy from '@lucide/svelte/icons/copy';
 	import Star from '@lucide/svelte/icons/star';
 	import X from '@lucide/svelte/icons/x';
+	import { trackComparatorOpen } from '#lib/analytics/plausible.ts';
 	import { cachedVinDetail, loadVinDetail } from '#lib/api/client.ts';
 	import type { UiVehicle, UiVinDetail } from '#lib/api/types.ts';
 	import { delta, miles, money } from '#lib/format/format.ts';
@@ -21,6 +22,14 @@
 	const results = useResults();
 	const list = $derived(shortlist.vehicles);
 	let details = $state.raw<Record<string, UiVinDetail>>({});
+	let wasOpen = false;
+
+	$effect(() => {
+		const open = shortlist.open;
+		const count = list.length;
+		if (open && !wasOpen && count > 0) trackComparatorOpen(count);
+		wasOpen = open && count > 0;
+	});
 
 	// DET-002 / VIEW-006: fetch per-VIN details (via shared session cache) when Comparator opens so
 	// EPA range, horsepower and longest-range winner highlights populate without opening each sticker first.

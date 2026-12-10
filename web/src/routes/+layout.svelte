@@ -1,6 +1,7 @@
 <script lang="ts">
 	import './layout.css';
 	import { onMount } from 'svelte';
+	import { initAnalytics } from '#lib/analytics/plausible.ts';
 	import { reportClientError } from '#lib/api/client.ts';
 	import Toaster from '#lib/components/ui/Toaster.svelte';
 	import Logo from '#lib/components/ui/Logo.svelte';
@@ -11,6 +12,7 @@
 	let { children }: LayoutProps = $props();
 
 	onMount(() => {
+		initAnalytics();
 		void catalog.load();
 		const onError = (event: ErrorEvent) => {
 			if (event.message) void reportClientError(`Unhandled error: ${event.message}`);

@@ -5,6 +5,7 @@
 	import ExternalLink from '@lucide/svelte/icons/external-link';
 	import Info from '@lucide/svelte/icons/info';
 	import TriangleAlert from '@lucide/svelte/icons/triangle-alert';
+	import { trackSearch } from '#lib/analytics/plausible.ts';
 	import type { UiVehicle } from '#lib/api/types.ts';
 	import { catalog } from '#lib/state/catalog.svelte.ts';
 	import { ResultsState, provideResults } from '#lib/state/results.svelte.ts';
@@ -122,6 +123,7 @@
 			const readyNow = !isNew && !results.loading && Object.keys(results.loads).length > 0;
 			void results.load(q);
 			if (isNew) {
+				trackSearch({ models: q.models, zip: q.zip, radius: q.radius, view: q.view });
 				results.readFilters(url.search);
 				if (!url.searchParams.has('group') && !url.searchParams.has('grp')) {
 					results.groupBuilds = readStoredGroup();

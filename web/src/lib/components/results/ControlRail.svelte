@@ -5,6 +5,7 @@
 	import MapIcon from '@lucide/svelte/icons/map';
 	import Rows3 from '@lucide/svelte/icons/rows-3';
 	import SlidersHorizontal from '@lucide/svelte/icons/sliders-horizontal';
+	import { trackViewSwitch } from '#lib/analytics/plausible.ts';
 	import type { SortDir, SortKey, View } from '#lib/api/types.ts';
 	import { count } from '#lib/format/format.ts';
 	import { catalog } from '#lib/state/catalog.svelte.ts';
@@ -89,6 +90,7 @@
 					aria-selected={results.query.view === v.id}
 					class="seg-btn"
 					onclick={() => {
+						if (v.id !== results.query.view) trackViewSwitch(v.id);
 						results.setView(v.id);
 						writeStoredView(v.id);
 					}}
