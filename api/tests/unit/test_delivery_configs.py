@@ -46,7 +46,6 @@ def test_dockerignore_and_gcloudignore_exclude_private_docs_and_local_artifacts(
             "paseo.json",
             "docs/",
             "deploy/",
-            "app/",
             "api/.venv",
             "api/tests",
             "web/node_modules",

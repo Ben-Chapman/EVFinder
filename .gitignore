@@ -1,7 +1,5 @@
 .DS_Store
 node_modules
-**dist/
-
 
 # local env files
 .env
@@ -42,10 +40,3 @@ web/playwright-report/
 
 # Local harness config
 paseo.json
-
-# Cypress
-app/cypress/videos
-app/cypress/screenshots
-
-# Jest Code Coverage Reports
-app/coverage

@@ -1,4 +1,4 @@
-# Exclude local state, legacy code, tests, docs and build caches from container context.
+# Exclude local state, tests, docs and build caches from container context.
 .git
 .github
 .gitignore
@@ -8,7 +8,6 @@
 paseo.json
 docs/
 deploy/
-app/
 scripts/
 
 # Python caches, test suites and local virtual environments.

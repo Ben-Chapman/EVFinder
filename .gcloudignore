@@ -1,4 +1,4 @@
-# Exclude private docs, local state, legacy app, tests and caches from Cloud Build uploads.
+# Exclude private docs, local state, tests and caches from Cloud Build uploads.
 .git
 .github
 .gitignore
@@ -7,7 +7,6 @@
 paseo.json
 docs/
 deploy/
-app/
 scripts/
 
 # Python caches, test suites and local virtual environments.
