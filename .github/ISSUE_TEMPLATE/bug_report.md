@@ -6,10 +6,9 @@ labels: bug
 assignees: Ben-Chapman
 ---
 
-**Describe the bug**
-A clear and concise description of what the bug is.
+**Describe the bug** A clear and concise description of what the bug is.
 
-** The EV Finder Version and Debug Information:**
+\*\* The EV Finder Version and Debug Information:\*\*
 
 - Visit https://theevfinder.com/debug.html
 - Copy and paste the information presented on that page here:
@@ -18,21 +17,19 @@ A clear and concise description of what the bug is.
 
 ```
 
-**To Reproduce**
-Steps to reproduce the behavior:
+**To Reproduce** Steps to reproduce the behavior:
 
 1. Go to '...'
 2. Click on '....'
 3. Scroll down to '....'
 4. See error
 
-**Expected behavior**
-A clear and concise description of what you expected to happen.
+**Expected behavior** A clear and concise description of what you expected to
+happen.
 
 **Device and Web Browser:**
 
 - iPhone 12, Safari
 - Chrome on Galaxy S20
 
-**Additional context**
-Add any other context about the problem here.
+**Additional context** Add any other context about the problem here.
