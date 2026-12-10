@@ -103,7 +103,7 @@
         "slug": { "$ref": "#/$defs/slug" },
         "name": { "type": "string", "minLength": 1 },
         "brandColor": { "type": "string", "pattern": "^#[0-9a-f]{6}$" },
-        "adapter": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+        "adapter": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]*$" },
         "availability": { "$ref": "#/$defs/availability" },
         "models": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/model" } }
       }

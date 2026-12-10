@@ -1,0 +1,17 @@
+{
+  "messages": [],
+  "result": null,
+  "status": {
+    "code": 500,
+    "debugLog": [
+      "Profile:[kubernetes, prod]",
+      "Exec:1796935289001"
+    ],
+    "error": {},
+    "message": "Server error",
+    "ok": false,
+    "tmstmp": "1796935289001",
+    "traceId": "1796935289001"
+  },
+  "success": false
+}

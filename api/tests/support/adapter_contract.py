@@ -235,6 +235,20 @@ ADAPTER_FIXTURE_SPECS: tuple[AdapterFixtureSpec, ...] = (
         detail_cassette=CASSETTES_ROOT / "kia" / "ev6_vin_detail.json",
     ),
     AdapterFixtureSpec(
+        adapter_id="mercedes-benz",
+        make_slug="mercedes-benz",
+        model_slug="cla-electric",
+        search_zip="90210",
+        radius_mi=50,
+        search_cassettes=(
+            CASSETTES_ROOT / "mercedes-benz" / "cla_electric_90210_p1.json",
+            CASSETTES_ROOT / "mercedes-benz" / "cla_electric_90210_p2.json",
+        ),
+        empty_cassette=CASSETTES_ROOT / "mercedes-benz" / "cla_electric_99701_empty.json",
+        detail_vin="W1KFJ1DB4VJ094870",
+        detail_cassette=CASSETTES_ROOT / "mercedes-benz" / "vin_detail.json",
+    ),
+    AdapterFixtureSpec(
         adapter_id="volkswagen",
         make_slug="volkswagen",
         model_slug="id.4",

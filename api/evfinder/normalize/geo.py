@@ -177,6 +177,7 @@ _MAKE_STOP_TOKENS: dict[str, frozenset[str]] = {
     "gmc": frozenset({"gmc"}),
     "hyundai": frozenset({"hyundai", "hyu"}),
     "kia": frozenset({"kia"}),
+    "mercedes-benz": frozenset({"mercedes", "benz", "mb"}),
     "volkswagen": frozenset({"volkswagen", "vw"}),
 }
 

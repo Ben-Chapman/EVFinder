@@ -84,18 +84,18 @@ async def test_probe_egress_all_pass_recommends_httpx2_default() -> None:
         sleep_fn=fake_sleep,
     )
 
-    # 3 UA profiles * 2 rounds * 2 endpoints = 12 Ford requests + 10 legacy makes = 22 total.
-    assert len(transport.requests) == 22
-    assert len(sleeps) == 22
+    # 3 UA profiles * 2 rounds * 2 endpoints = 12 Ford requests + 11 makes = 23 total.
+    assert len(transport.requests) == 23
+    assert len(sleeps) == 23
     assert report["gate1_ford_ua"]["recommendation"] == "use_httpx2_default_ua"
     assert report["summary"]["fordGatePassed"] is True
-    assert report["summary"]["legacyMakesTotal"] == 10
-    assert report["summary"]["legacyMakesPassed"] == 10
+    assert report["summary"]["legacyMakesTotal"] == 11
+    assert report["summary"]["legacyMakesPassed"] == 11
     assert report["summary"]["legacyMakesFailed"] == []
 
     # Verify real Gate 2 upstream probe contracts across legacy makes (UPS-006).
     by_make = dict(probe_egress.build_legacy_make_probes())
-    assert len(by_make) == 10
+    assert len(by_make) == 11
 
     # Hyundai probe comes directly from HyundaiAdapter.build_requests (no duplicated payload).
     cfg = Settings(env="test", edge_auth_enabled=False)
@@ -161,6 +161,15 @@ async def test_probe_egress_all_pass_recommends_httpx2_default() -> None:
     assert by_make["bmw"].url == "https://www.bmwusa.com/inventory/graphql"
     assert "Referer" not in by_make["bmw"].headers
     assert "Origin" not in by_make["bmw"].headers
+
+    # Mercedes-Benz queries NAFTA combined search with BEV-only filters and no custom headers.
+    mb_req = by_make["mercedes-benz"]
+    assert mb_req.url == "https://nafta-service.mbusa.com/api/inv/v1/en_us/combined/vehicles/search"
+    assert mb_req.params is not None
+    assert mb_req.params["fuelType"] == "E"
+    assert mb_req.params["stockCategory"] == "new"
+    assert mb_req.params["withFilters"] == "true"
+    assert mb_req.headers == {"Accept": "application/json"}
 
 
 async def test_probe_egress_fallback_ua_recommendation_and_legacy_failure() -> None:

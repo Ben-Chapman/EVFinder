@@ -13,7 +13,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""Offline cassette routing for the European makes (Audi, BMW, Volkswagen).
+"""Offline cassette routing for the European makes (Audi, BMW, Mercedes-Benz, Volkswagen).
 
 One fake upstream per make, built on ``CassetteTransport`` and the scrubbed cassettes under
 ``api/tests/contract/cassettes/<make>/``. Shared by the integration tests and the offline E2E fixture
@@ -364,3 +364,135 @@ def register_volkswagen_routes(
 def register_volkswagen_e2e_routes(transport: CassetteTransport) -> None:
     """Replay detail for all recorded search results on the offline E2E server."""
     register_volkswagen_routes(transport, synthesize_detail=True)
+
+
+# --------------------------------------------------------------------------------------------------
+# Mercedes-Benz (nafta-service.mbusa.com combined/vehicles/search & new/vehicles/lookup/vin)
+# --------------------------------------------------------------------------------------------------
+
+MERCEDES_BENZ_HOST = "nafta-service.mbusa.com"
+MERCEDES_BENZ_DETAIL_VIN = "W1KFJ1DB4VJ094870"
+
+_MB_SEARCH_CASSETTES: tuple[str, ...] = (
+    "cla_electric_90210_p1.json",
+    "cla_electric_90210_p2.json",
+    "glc_electric_90210_p1.json",
+    "g_580_eq_90210_p1.json",
+    "eqs_sedan_90210_p1.json",
+)
+
+
+@lru_cache(maxsize=1)
+def _mb_cla_p1_token() -> str:
+    doc = json.loads(read_cassette("mercedes-benz", "cla_electric_90210_p1.json"))
+    token = doc["result"]["pagedVehicles"]["paging"].get("nextPageToken")
+    assert isinstance(token, str) and token
+    return token
+
+
+@lru_cache(maxsize=1)
+def _mb_stock_by_vin() -> dict[str, dict[str, Any]]:
+    records: dict[str, dict[str, Any]] = {}
+    for name in _MB_SEARCH_CASSETTES:
+        doc = json.loads(read_cassette("mercedes-benz", name))
+        for rec in doc["result"]["pagedVehicles"]["records"]:
+            vin = str(rec.get("vin") or "").upper()
+            if vin:
+                records[vin] = rec
+    return records
+
+
+def _mb_search_cassette_bytes(params: dict[str, str]) -> bytes:
+    """Serve one scrubbed MBUSA search cassette, clearing `nextPageToken` past recorded pages."""
+    zip_code = params.get("zip", "")
+    mb_class = params.get("class", "").upper()
+    body_style = params.get("bodyStyle", "").upper()
+    token = params.get("nextPageToken", "")
+
+    if zip_code != "90210":
+        return read_cassette("mercedes-benz", "cla_electric_99701_empty.json")
+
+    if mb_class == "CLA" and body_style in ("", "SDN"):
+        if not token:
+            return read_cassette("mercedes-benz", "cla_electric_90210_p1.json")
+        if token == _mb_cla_p1_token():
+            # Page 2 cassette is the last recorded CLA page; clear nextPageToken so finite
+            # sequential pagination terminates cleanly at 2 pages without needing page 3.
+            doc = json.loads(read_cassette("mercedes-benz", "cla_electric_90210_p2.json"))
+            doc["result"]["pagedVehicles"]["paging"]["nextPageToken"] = None
+            return json.dumps(doc).encode("utf-8")
+        return read_cassette("mercedes-benz", "cla_electric_99701_empty.json")
+
+    single_page_map: dict[tuple[str, str], str] = {
+        ("GLC", "SUV"): "glc_electric_90210_p1.json",
+        ("G", "SUV"): "g_580_eq_90210_p1.json",
+        ("EQS", "SDN"): "eqs_sedan_90210_p1.json",
+    }
+    cassette = single_page_map.get((mb_class, body_style))
+    if cassette is not None and not token:
+        doc = json.loads(read_cassette("mercedes-benz", cassette))
+        doc["result"]["pagedVehicles"]["paging"]["nextPageToken"] = None
+        return json.dumps(doc).encode("utf-8")
+
+    return read_cassette("mercedes-benz", "cla_electric_99701_empty.json")
+
+
+def _synthesize_mb_detail(vin: str) -> bytes | None:
+    """Overlay one searched MBUSA record onto the scrubbed VIN-detail template (E2E only)."""
+    searched = _mb_stock_by_vin().get(vin)
+    if searched is None:
+        return None
+    doc = json.loads(read_cassette("mercedes-benz", "vin_detail.json"))
+    veh = doc["result"]["vehicle"]
+    _deep_merge(veh, {k: v for k, v in searched.items() if v is not None})
+    return json.dumps(doc).encode("utf-8")
+
+
+def register_mercedes_benz_routes(
+    transport: CassetteTransport,
+    *,
+    synthesize_detail: bool = False,
+    preserve_p2_token: bool = False,
+) -> None:
+    """Route ``nafta-service.mbusa.com`` search and VIN-detail requests to scrubbed MBUSA cassettes.
+
+    ``synthesize_detail`` (E2E only) answers VIN detail for any searched vehicle, not just the one
+    recorded detail cassette. ``preserve_p2_token`` keeps the raw p2 cursor for cap-overflow tests.
+    """
+
+    def handler(req: UpstreamRequest) -> UpstreamResponse:
+        parsed = urlsplit(req.url)
+        params = dict(req.params or {})
+        if parsed.query:
+            for k, vals in parse_qs(parsed.query).items():
+                if vals and k not in params:
+                    params[k] = vals[0]
+
+        if parsed.path.endswith("/new/vehicles/lookup/vin"):
+            vin = params.get("vin", "").upper()
+            if vin == MERCEDES_BENZ_DETAIL_VIN:
+                return json_response(read_cassette("mercedes-benz", "vin_detail.json"))
+            synthesized = _synthesize_mb_detail(vin) if synthesize_detail else None
+            if synthesized is not None:
+                return json_response(synthesized)
+            return json_response(
+                read_cassette("mercedes-benz", "vin_not_found.json"), status_code=500
+            )
+
+        if parsed.path.endswith("/combined/vehicles/search"):
+            if (
+                preserve_p2_token
+                and params.get("class", "").upper() == "CLA"
+                and params.get("nextPageToken") == _mb_cla_p1_token()
+            ):
+                return json_response(read_cassette("mercedes-benz", "cla_electric_90210_p2.json"))
+            return json_response(_mb_search_cassette_bytes(params))
+
+        raise ValueError(f"Unexpected Mercedes-Benz route: {parsed.path}")
+
+    transport.register_handler(MERCEDES_BENZ_HOST, handler, make="mercedes-benz")
+
+
+def register_mercedes_benz_e2e_routes(transport: CassetteTransport) -> None:
+    """E2E fixture-server registrar for Mercedes-Benz (see ``E2E_ROUTE_REGISTRARS``)."""
+    register_mercedes_benz_routes(transport, synthesize_detail=True)

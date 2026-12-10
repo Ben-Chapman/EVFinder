@@ -49,7 +49,7 @@ _API_DIR = _REPO_ROOT / "api"
 if str(_API_DIR) not in sys.path:
     sys.path.insert(0, str(_API_DIR))
 
-from evfinder.adapters.base import Adapter, AdapterQuery
+from evfinder.adapters.base import Adapter, AdapterQuery, CursorPaginated
 from evfinder.adapters.registry import build_default_registry
 from evfinder.catalog.loader import load_catalog
 from evfinder.clock import SystemClock
@@ -103,8 +103,9 @@ _SENSITIVE_KEY_TOKENS: tuple[str, ...] = (
     "signature",
 )
 _EXACT_SENSITIVE_KEYS: frozenset[str] = frozenset({"tel", "auth", "jwt", "csrf", "xsrf"})
-# Opaque pagination cursors (GM AEC `pagination.nextPageToken`) are not credentials and are needed to
-# replay multi-page sequences; exact-key allowlist so the broad "token" substring still scrubs secrets.
+# Opaque pagination cursors (GM AEC `pagination.nextPageToken`, Mercedes-Benz
+# `pagedVehicles.paging.nextPageToken`) are not credentials and are needed to replay multi-page
+# sequences; exact-key allowlist so the broad "token" substring still scrubs secrets.
 _NON_SENSITIVE_EXACT_KEYS: frozenset[str] = frozenset({"nextpagetoken"})
 _TRACKING_QUERY_KEYS: frozenset[str] = frozenset(
     {
@@ -297,6 +298,31 @@ def _default_recorder_settings() -> Settings:
         return Settings(env="local", edge_auth_enabled=False)
 
 
+async def _wait_for_host_spacing(
+    *,
+    host: str,
+    idx: int,
+    spacing_seconds: float,
+    last_by_host: dict[str, float],
+    sleep_fn: SleepFn,
+    now_fn: TimeFn,
+    state_file: Path | None,
+) -> None:
+    now = now_fn()
+    wait_needed = 0.0
+    if host and host in last_by_host:
+        elapsed = now - last_by_host[host]
+        if elapsed < spacing_seconds:
+            wait_needed = spacing_seconds - elapsed
+    elif idx > 0:
+        wait_needed = spacing_seconds
+    if wait_needed > 0:
+        await sleep_fn(wait_needed)
+    if host:
+        last_by_host[host] = now_fn()
+        _save_host_timestamps(state_file, last_by_host)
+
+
 async def record_requests(
     *,
     transport: UpstreamTransport,
@@ -318,24 +344,71 @@ async def record_requests(
     written: list[Path] = []
     for idx, (req, dest) in enumerate(zip(requests, out_paths, strict=True)):
         host = (urlsplit(req.url).hostname or "").lower()
-        now = now_fn()
-        wait_needed = 0.0
-        if host and host in last_by_host:
-            elapsed = now - last_by_host[host]
-            if elapsed < spacing_seconds:
-                wait_needed = spacing_seconds - elapsed
-        elif idx > 0:
-            wait_needed = spacing_seconds
-        if wait_needed > 0:
-            await sleep_fn(wait_needed)
-        if host:
-            last_by_host[host] = now_fn()
-            _save_host_timestamps(state_file, last_by_host)
+        await _wait_for_host_spacing(
+            host=host,
+            idx=idx,
+            spacing_seconds=spacing_seconds,
+            last_by_host=last_by_host,
+            sleep_fn=sleep_fn,
+            now_fn=now_fn,
+            state_file=state_file,
+        )
         resp = await transport.send(replace(req, max_retries=0), read_timeout=read_timeout)
         scrubbed = validate_and_scrub_response(resp)
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(format_deterministic_json(scrubbed), encoding="utf-8")
         written.append(dest)
+    return written
+
+
+async def record_cursor_pages(
+    *,
+    transport: UpstreamTransport,
+    adapter: CursorPaginated,
+    query: AdapterQuery,
+    first_request: UpstreamRequest,
+    out_path: Path,
+    max_pages: int,
+    spacing_seconds: float = MIN_SPACING_SECONDS,
+    read_timeout: float = 30.0,
+    sleep_fn: SleepFn = asyncio.sleep,
+    state_file: Path | None = None,
+    now_fn: TimeFn = time.time,
+) -> list[Path]:
+    """Politely record up to ``max_pages`` sequential cursor pages via ``next_page_request``."""
+    if spacing_seconds < MIN_SPACING_SECONDS:
+        raise ValueError(f"spacing_seconds must be >= {MIN_SPACING_SECONDS}s (polite rate limit).")
+    if max_pages < 1:
+        raise ValueError("max_pages must be >= 1.")
+
+    last_by_host = _load_host_timestamps(state_file)
+    written: list[Path] = []
+    req: UpstreamRequest | None = first_request
+    for page_num in range(1, max_pages + 1):
+        if req is None:
+            break
+        host = (urlsplit(req.url).hostname or "").lower()
+        await _wait_for_host_spacing(
+            host=host,
+            idx=page_num - 1,
+            spacing_seconds=spacing_seconds,
+            last_by_host=last_by_host,
+            sleep_fn=sleep_fn,
+            now_fn=now_fn,
+            state_file=state_file,
+        )
+        resp = await transport.send(replace(req, max_retries=0), read_timeout=read_timeout)
+        scrubbed = validate_and_scrub_response(resp)
+        dest = (
+            out_path
+            if max_pages == 1
+            else out_path.with_name(f"{out_path.stem}_p{page_num}{out_path.suffix}")
+        )
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_text(format_deterministic_json(scrubbed), encoding="utf-8")
+        written.append(dest)
+        if page_num < max_pages:
+            req = adapter.next_page_request(resp, query, page_index=page_num + 1)
     return written
 
 
@@ -384,7 +457,7 @@ def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         description="Politely record and scrub manufacturer cassettes (>= 2 s spacing, genuine UA)."
     )
     parser.add_argument(
-        "--make", required=True, help="Catalog make slug (e.g. hyundai, kia, ford)."
+        "--make", required=True, help="Catalog make slug (e.g. hyundai, kia, ford, mercedes-benz)."
     )
     parser.add_argument("--model", help="Catalog model slug (required in adapter mode).")
     parser.add_argument("--zip", dest="zip_code", default="90210", help="5-digit US search ZIP.")
@@ -410,6 +483,12 @@ def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         type=float,
         default=MIN_SPACING_SECONDS,
         help="Delay in seconds between upstream requests (minimum 2.0).",
+    )
+    parser.add_argument(
+        "--max-pages",
+        type=int,
+        default=1,
+        help="Pages to record in adapter mode for cursor-paginated adapters (default 1).",
     )
     parser.add_argument("--timeout", type=float, default=30.0, help="Read timeout in seconds.")
     parser.add_argument(
@@ -490,6 +569,43 @@ async def _async_main(args: argparse.Namespace) -> int:
                 catalog_dir=cfg.catalog_dir,
                 geo_dir=cfg.geo_dir,
             )
+            if (
+                args.max_pages > 1
+                and not args.detail_vin
+                and len(requests) == 1
+                and isinstance(adapter, CursorPaginated)
+            ):
+                model_obj = make_obj.model(args.model)
+                if model_obj is None:
+                    raise RuntimeError(
+                        f"Unknown catalog model {args.model!r} for make {args.make!r}."
+                    )
+                geo_resolver = GeoResolver.from_dir(cfg.geo_dir)
+                query = AdapterQuery(
+                    model=model_obj,
+                    years=cat.years_in_window(model_obj),
+                    zip=args.zip_code,
+                    radius_mi=args.radius,
+                    geo=(
+                        geo_resolver.lookup_zip(args.zip_code)
+                        if adapter.capabilities.needs_geo
+                        else None
+                    ),
+                )
+                written = await record_cursor_pages(
+                    transport=transport,
+                    adapter=adapter,
+                    query=query,
+                    first_request=requests[0],
+                    out_path=args.out,
+                    max_pages=args.max_pages,
+                    spacing_seconds=args.spacing,
+                    read_timeout=args.timeout,
+                    state_file=args.state_file,
+                )
+                for path in written:
+                    print(f"Recorded scrubbed cassette: {path}")
+                return 0
 
         out_paths = [
             args.out

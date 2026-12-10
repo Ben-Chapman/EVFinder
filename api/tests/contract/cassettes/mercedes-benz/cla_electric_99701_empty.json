@@ -1,0 +1,24 @@
+{
+  "messages": [],
+  "result": {
+    "facets": {},
+    "pagedVehicles": {
+      "paging": {
+        "currentCount": 0,
+        "currentOffset": 0,
+        "newTotalCount": 0,
+        "nextPageToken": null,
+        "totalCount": 0,
+        "usedTotalCount": 0
+      },
+      "records": []
+    }
+  },
+  "status": {
+    "code": 200,
+    "ok": true,
+    "tmstmp": "1796935697106",
+    "traceId": "1796935697106"
+  },
+  "success": true
+}

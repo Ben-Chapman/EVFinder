@@ -28,6 +28,7 @@ from evfinder.adapters.base import (
     Adapter,
     AdapterQuery,
     AdapterRegistry,
+    CursorPaginated,
     RequestPreparer,
 )
 from evfinder.catalog.models import Catalog, CatalogMake, CatalogModel
@@ -473,27 +474,19 @@ class InventoryService:
                 f"{make.name} inventory service returned an error.",
             )
 
-        try:
-            follow_ups = adapter.next_requests(first_resp, query, max_pages=max_pages)
-        except (UpstreamPayloadError, UpstreamStatusError) as exc:
-            breaker.record_failure()
-            self._metrics.adapter_errors[(make.slug, "payload")] += 1
-            raise ApiError(
-                502,
-                "UPSTREAM_ERROR",
-                f"{make.name} inventory service returned unreadable data.",
-            ) from exc
-
-        # Fetch all initial searches before scheduling their follow-up pages. Each response
-        # may describe a separate year or model code, and all share one request budget.
+        # Fetch initial + follow-up pages. Cursor-paginated adapters walk opaque tokens sequentially;
+        # page-number/offset adapters return all follow-up requests upfront for bounded fan-out.
         responses: list[UpstreamResponse] = [first_resp]
         failed_pages = 0
         unfetched_pages = 0
 
-        if len(initial_requests) > 1:
+        if isinstance(adapter, CursorPaginated) and len(initial_requests) == 1:
             try:
-                initial_ok, failed_pages, unfetched_pages = await self._fetch_extra_pages(
-                    initial_requests[1:],
+                cursor_ok, failed_pages, unfetched_pages = await self._fetch_cursor_pages(
+                    adapter=adapter,
+                    first_resp=first_resp,
+                    query=query,
+                    max_pages=max_pages,
                     deadline_mono=deadline_mono,
                     per_request_timeout=per_req_timeout,
                     make_slug=make.slug,
@@ -502,51 +495,84 @@ class InventoryService:
             except asyncio.CancelledError:
                 breaker.release_half_open()
                 raise
-            responses.extend(initial_ok)
-
-        # The shared budget counts requests, not pages: adapters may emit non-page follow-ups
-        # (e.g. GM AEC's facets request) alongside at most `max_pages` search pages.
-        extra_budget = max(0, adapter.policy.max_requests_per_search - len(initial_requests))
-        follow_ups = list(follow_ups[:extra_budget])
-        for initial_resp in responses[1:]:
-            remaining = extra_budget - len(follow_ups)
-            # Inspect later initial responses even when the page budget is exhausted:
-            # an anti-bot response must stop the search before more requests are sent.
+            except (UpstreamPayloadError, UpstreamStatusError) as exc:
+                breaker.record_failure()
+                self._metrics.adapter_errors[(make.slug, "payload")] += 1
+                raise ApiError(
+                    502,
+                    "UPSTREAM_ERROR",
+                    f"{make.name} inventory service returned unreadable data.",
+                ) from exc
+            responses.extend(cursor_ok)
+        else:
             try:
-                additional = adapter.next_requests(
-                    initial_resp, query, max_pages=max_pages - len(follow_ups)
-                )
-            except UpstreamPayloadError, UpstreamStatusError:
-                # Preserve the adapter's treatment of malformed later pages, but propagate
-                # blocked responses before making any more upstream requests.
+                follow_ups = adapter.next_requests(first_resp, query, max_pages=max_pages)
+            except (UpstreamPayloadError, UpstreamStatusError) as exc:
+                breaker.record_failure()
+                self._metrics.adapter_errors[(make.slug, "payload")] += 1
+                raise ApiError(
+                    502,
+                    "UPSTREAM_ERROR",
+                    f"{make.name} inventory service returned unreadable data.",
+                ) from exc
+
+            if len(initial_requests) > 1:
                 try:
-                    adapter.parse([first_resp, initial_resp], query)
-                except UpstreamPayloadError as exc:
-                    breaker.record_failure()
-                    self._metrics.adapter_errors[(make.slug, "payload")] += 1
-                    raise ApiError(
-                        502,
-                        "UPSTREAM_ERROR",
-                        f"{make.name} inventory service returned unreadable data.",
-                    ) from exc
-                continue
-            follow_ups.extend(additional[:remaining])
+                    initial_ok, failed_pages, unfetched_pages = await self._fetch_extra_pages(
+                        initial_requests[1:],
+                        deadline_mono=deadline_mono,
+                        per_request_timeout=per_req_timeout,
+                        make_slug=make.slug,
+                        request_id=request_id,
+                    )
+                except asyncio.CancelledError:
+                    breaker.release_half_open()
+                    raise
+                responses.extend(initial_ok)
 
-        if follow_ups:
-            try:
-                extra_ok, extra_failed, extra_unfetched = await self._fetch_extra_pages(
-                    follow_ups,
-                    deadline_mono=deadline_mono,
-                    per_request_timeout=per_req_timeout,
-                    make_slug=make.slug,
-                    request_id=request_id,
-                )
-            except asyncio.CancelledError:
-                breaker.release_half_open()
-                raise
-            responses.extend(extra_ok)
-            failed_pages += extra_failed
-            unfetched_pages += extra_unfetched
+            # The shared budget counts requests, not pages: adapters may emit non-page follow-ups
+            # (e.g. GM AEC's facets request) alongside at most `max_pages` search pages.
+            extra_budget = max(0, adapter.policy.max_requests_per_search - len(initial_requests))
+            follow_ups = list(follow_ups[:extra_budget])
+            for initial_resp in responses[1:]:
+                remaining = extra_budget - len(follow_ups)
+                # Inspect later initial responses even when the page budget is exhausted:
+                # an anti-bot response must stop the search before more requests are sent.
+                try:
+                    additional = adapter.next_requests(
+                        initial_resp, query, max_pages=max_pages - len(follow_ups)
+                    )
+                except UpstreamPayloadError, UpstreamStatusError:
+                    # Preserve the adapter's treatment of malformed later pages, but propagate
+                    # blocked responses before making any more upstream requests.
+                    try:
+                        adapter.parse([first_resp, initial_resp], query)
+                    except UpstreamPayloadError as exc:
+                        breaker.record_failure()
+                        self._metrics.adapter_errors[(make.slug, "payload")] += 1
+                        raise ApiError(
+                            502,
+                            "UPSTREAM_ERROR",
+                            f"{make.name} inventory service returned unreadable data.",
+                        ) from exc
+                    continue
+                follow_ups.extend(additional[:remaining])
+
+            if follow_ups:
+                try:
+                    extra_ok, extra_failed, extra_unfetched = await self._fetch_extra_pages(
+                        follow_ups,
+                        deadline_mono=deadline_mono,
+                        per_request_timeout=per_req_timeout,
+                        make_slug=make.slug,
+                        request_id=request_id,
+                    )
+                except asyncio.CancelledError:
+                    breaker.release_half_open()
+                    raise
+                responses.extend(extra_ok)
+                failed_pages += extra_failed
+                unfetched_pages += extra_unfetched
 
         try:
             parsed = adapter.parse(responses, query)
@@ -669,6 +695,103 @@ class InventoryService:
             outcome="partial" if (failed_pages or unfetched_pages) else "ok",
         )
         return entry, "MISS", request_id
+
+    async def _fetch_cursor_pages(
+        self,
+        *,
+        adapter: CursorPaginated,
+        first_resp: UpstreamResponse,
+        query: AdapterQuery,
+        max_pages: int,
+        deadline_mono: float,
+        per_request_timeout: float | None = None,
+        make_slug: str,
+        request_id: str,
+    ) -> tuple[list[UpstreamResponse], int, int]:
+        """Walk sequential cursor pages up to ``max_pages`` within the shared deadline (UPS-003/004)."""
+        if max_pages <= 1:
+            return [], 0, 0
+
+        loop = asyncio.get_running_loop()
+        collected: list[UpstreamResponse] = []
+        seen_keys: set[tuple[str, str, tuple[tuple[str, str], ...]]] = set()
+        prev_resp = first_resp
+        failed = 0
+        unfetched = 0
+
+        for page_index in range(2, max_pages + 1):
+            try:
+                next_req = adapter.next_page_request(prev_resp, query, page_index=page_index)
+            except (UpstreamPayloadError, UpstreamStatusError) as exc:
+                if page_index == 2:
+                    raise
+                failed += 1
+                emit_event(
+                    "upstream_page_failed",
+                    version=self._settings.version,
+                    severity="WARNING",
+                    requestId=request_id,
+                    make=make_slug,
+                    pageIndex=page_index,
+                    error=type(exc).__name__,
+                )
+                break
+            if next_req is None:
+                break
+
+            req_key = (
+                next_req.method.upper(),
+                next_req.url,
+                tuple(sorted((next_req.params or {}).items())),
+            )
+            if req_key in seen_keys:
+                break
+            seen_keys.add(req_key)
+
+            remaining = deadline_mono - loop.time()
+            if remaining <= 0:
+                unfetched += 1
+                break
+            req_timeout = (
+                min(remaining, per_request_timeout)
+                if per_request_timeout is not None
+                else remaining
+            )
+            try:
+                resp = await asyncio.wait_for(
+                    self._transport.send(next_req, read_timeout=req_timeout),
+                    timeout=req_timeout,
+                )
+            except (TimeoutError, UpstreamTimeoutError, UpstreamError) as exc:
+                failed += 1
+                emit_event(
+                    "upstream_page_failed",
+                    version=self._settings.version,
+                    severity="WARNING",
+                    requestId=request_id,
+                    make=make_slug,
+                    pageIndex=page_index,
+                    error=type(exc).__name__,
+                )
+                break
+
+            if resp.status_code != 200:
+                failed += 1
+                emit_event(
+                    "upstream_page_failed",
+                    version=self._settings.version,
+                    severity="WARNING",
+                    requestId=request_id,
+                    make=make_slug,
+                    pageIndex=page_index,
+                    upstreamStatus=resp.status_code,
+                )
+                break
+
+            collected.append(resp)
+            prev_resp = resp
+
+        return collected, failed, unfetched
 
     async def _fetch_extra_pages(
         self,

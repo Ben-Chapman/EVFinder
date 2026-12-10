@@ -268,6 +268,24 @@ class Adapter(Protocol):
 
 
 @runtime_checkable
+class CursorPaginated(Protocol):
+    """Optional adapter hook for sequential opaque-cursor pagination (UPS-003).
+
+    Adapters whose upstream issues a signed/opaque cursor per page (e.g. ``nextPageToken``)
+    implement ``next_page_request`` so ``InventoryService`` can walk pages sequentially up to
+    the configured page/request ceiling while respecting the shared search deadline.
+    """
+
+    def next_page_request(
+        self,
+        response: UpstreamResponse,
+        q: AdapterQuery,
+        *,
+        page_index: int,
+    ) -> UpstreamRequest | None: ...
+
+
+@runtime_checkable
 class RequestPreparer(Protocol):
     """Optional adapter hook: resolve runtime configuration before requests are built (UPS-005).
 
