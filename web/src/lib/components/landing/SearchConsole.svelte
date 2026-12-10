@@ -108,6 +108,8 @@
 <style>
 	.console {
 		display: grid;
+		/* A single track must not grow to a nowrap label's max-content width (long model names). */
+		grid-template-columns: minmax(0, 1fr);
 		gap: 8px;
 		padding: 10px;
 		border-radius: 12px;
@@ -116,6 +118,9 @@
 		box-shadow:
 			var(--shadow-lg),
 			inset 0 0 0 1px var(--line);
+	}
+	.console > * {
+		min-width: 0;
 	}
 	.submit {
 		height: 56px;

@@ -286,10 +286,17 @@ test.describe('edge cases (TST-005)', () => {
 
 		// The pre-selected vehicle's remove button is operable from the first open.
 		const remove = picker.getByRole('button', { name: /^Remove / });
+		const showcase = page.locator('.stage .slice img');
+		const showcaseSrc = await showcase.getAttribute('src');
+		expect(showcaseSrc).toBeTruthy();
 		await expect(remove).toBeEnabled();
 		await remove.click();
 		await expect(counter).toHaveText('0/5');
 		await expect(picker.getByText('Select at least 1 vehicle')).toBeVisible();
+		// The stage keeps the previous photo instead of falling to a black background.
+		await expect(showcase).toHaveCount(1);
+		await expect(showcase).toBeVisible();
+		await expect(showcase).toHaveAttribute('src', showcaseSrc!);
 		await expect(done).toBeDisabled();
 		// A forced click on the disabled button must not close the picker.
 		await done.click({ force: true });
@@ -301,6 +308,9 @@ test.describe('edge cases (TST-005)', () => {
 		await expect(done).toBeEnabled();
 		const pickedName = ((await remove.getAttribute('aria-label')) ?? '').replace(/^Remove /, '');
 		expect(pickedName).not.toBe('');
+		// The stage switches to the newly picked vehicle's photo.
+		await expect(showcase).toHaveCount(1);
+		await expect(showcase).toHaveAttribute('alt', pickedName);
 		await done.click();
 		await expect(picker).toBeHidden();
 		await expect(trigger).toContainText('1 of 5');
@@ -309,6 +319,70 @@ test.describe('edge cases (TST-005)', () => {
 		} else {
 			await expect(trigger).not.toContainText('Select EVs');
 		}
+	});
+
+	test('long vehicle names truncate inside the phone search console without overflowing it', async ({
+		page
+	}) => {
+		test.skip(isDesktop(page), 'the single-column console layout is a phone layout');
+		await installOfflineRoutes(page);
+		await page.goto('/');
+
+		const trigger = page.locator('[data-model-picker]');
+		await trigger.click();
+		const sheet = page.getByRole('dialog');
+		await expect(sheet).toBeVisible();
+		await sheet.getByRole('button', { name: /^Remove / }).click();
+		for (const name of ['A6 Sportback e-tron', 'S6 Sportback e-tron']) {
+			await sheet.locator('button[aria-pressed="false"]', { hasText: `Audi ${name}` }).first().click();
+		}
+		await expect(sheet.getByRole('group', { name: 'Selected vehicles' }).locator('span.num')).toHaveText('2/5');
+		await sheet.getByRole('button', { name: /^Done/ }).click();
+		await expect(sheet).toBeHidden();
+		await expect(trigger).toContainText('A6 Sportback e-tron, S6 Sportback e-tron');
+
+		const geometry = await page.evaluate(() => {
+			const form = document.querySelector('form.console')!.getBoundingClientRect();
+			const button = document.querySelector('[data-model-picker]')!.getBoundingClientRect();
+			const root = document.documentElement;
+			return {
+				scrollOverflow: root.scrollWidth - root.clientWidth,
+				formLeft: form.left,
+				formRight: form.right,
+				buttonRight: button.right,
+				innerWidth: window.innerWidth
+			};
+		});
+		expect(geometry.scrollOverflow).toBeLessThanOrEqual(0);
+		expect(geometry.formLeft).toBeGreaterThanOrEqual(0);
+		expect(geometry.formRight).toBeLessThanOrEqual(geometry.innerWidth);
+		expect(geometry.buttonRight, 'the Vehicles field stays inside the console').toBeLessThanOrEqual(
+			geometry.formRight
+		);
+	});
+
+	test('on phones the search console is pinned to the footer and the photo reaches it', async ({ page }) => {
+		test.skip(isDesktop(page), 'the pinned stage is a phone layout');
+		await installOfflineRoutes(page);
+		await page.goto('/');
+		await expect(page.locator('.slice img').first()).toBeVisible();
+
+		const g = await page.evaluate(() => {
+			const rect = (s: string) => document.querySelector(s)!.getBoundingClientRect();
+			const root = document.documentElement;
+			return {
+				consoleTop: rect('form.console').top,
+				consoleBottom: rect('form.console').bottom,
+				mediaBottom: rect('.stage .media').bottom,
+				footerTop: rect('footer').top,
+				overflowX: root.scrollWidth - root.clientWidth,
+				overflowY: root.scrollHeight - root.clientHeight
+			};
+		});
+		expect(g.footerTop - g.consoleBottom, 'no dead band between console and footer').toBeLessThanOrEqual(16);
+		expect(g.mediaBottom, 'photo meets the console top').toBeGreaterThanOrEqual(g.consoleTop - 1);
+		expect(g.overflowX).toBeLessThanOrEqual(0);
+		expect(g.overflowY).toBeLessThanOrEqual(0);
 	});
 
 	test('theme toggle persists across reloads and follows the system preference', async ({

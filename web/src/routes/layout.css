@@ -321,6 +321,8 @@
 	.field {
 		display: block;
 		width: 100%;
+		min-width: 0;
+		max-width: 100%;
 		min-height: 60px;
 		padding: 9px 14px 10px;
 		text-align: left;

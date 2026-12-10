@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { Snippet } from 'svelte';
+	import { type Snippet, untrack } from 'svelte';
 	import { flip } from 'svelte/animate';
 	import { cubicOut } from 'svelte/easing';
 	import type { CatalogModel } from '#lib/api/types.ts';
@@ -7,14 +7,23 @@
 	import { plainName } from '#lib/url/codec.ts';
 
 	// Editorial showroom stage: one model full-bleed, morphing into a 2–5 slice filmstrip.
-	// Below 768px the photo is a fixed band and `children` (the search console) stacks under it;
-	// from 768px the stage fills the viewport and the console docks over its lower edge.
+	// Below 768px the photo and headline stretch above the search console, which sits pinned to the
+	// footer; from 768px the stage fills the viewport and the console docks over its lower edge.
 	let { models, children }: { models: string[]; children?: Snippet } = $props();
 
 	const list = $derived(
 		models.map((k) => catalog.get(k)).filter((m): m is CatalogModel => m != null)
 	);
 	const single = $derived(list.length === 1);
+
+	// Emptying the picker keeps the last photo on stage (the headline reverts to the generic one)
+	// until another vehicle is picked.
+	let retained = $state<CatalogModel[]>(untrack(() => list));
+	$effect.pre(() => {
+		if (list.length > 0) retained = list;
+	});
+	const shown = $derived(list.length > 0 ? list : retained);
+	const shownSingle = $derived(shown.length === 1);
 
 	function grow(_node: Element, { duration = 420 } = {}) {
 		return { duration, easing: cubicOut, css: (t: number) => `flex-grow: ${t}; opacity: ${0.4 + 0.6 * t}` };
@@ -24,11 +33,11 @@
 <section class="stage">
 	<div class="media">
 		<div class="slices" role="group" aria-label="Selected vehicles">
-			{#each list as m, i (m.key)}
+			{#each shown as m, i (m.key)}
 				{@const photo = m.photos[0]}
 				<figure class="slice" animate:flip={{ duration: 380 }} in:grow out:grow={{ duration: 260 }}>
 					{#if photo}
-						{@const sizes = single ? '100vw' : 'min(960px, 100vw)'}
+						{@const sizes = shownSingle ? '100vw' : 'min(960px, 100vw)'}
 						<picture>
 							<source type="image/avif" srcset={photoSrcset(photo, 'avif')} {sizes} />
 							<img
@@ -47,7 +56,7 @@
 							<span class="display">{plainName(m.model)}</span>
 						</div>
 					{/if}
-					{#if !single}
+					{#if !shownSingle && list.length > 0}
 						<figcaption>
 							<span class="kicker-make max-md:sr-only">{m.make}</span>
 							<span class="display name">{plainName(m.model)}</span>
@@ -277,5 +286,35 @@
 		margin: 0 0.16em;
 		color: #9df24a;
 		font-weight: 500;
+	}
+	/* Phones: the stage fills the space between header and footer. The photo and headline share
+	   the stretchy first row; the console sits in the second row, pinned to the footer. */
+	@media (max-width: 767px) {
+		.stage {
+			flex: 1 1 auto;
+			display: grid;
+			grid-template-columns: minmax(0, 1fr);
+			grid-template-rows: minmax(220px, 1fr) auto;
+		}
+		.media {
+			position: relative;
+			inset: auto;
+			grid-area: 1 / 1;
+			height: auto;
+		}
+		.content {
+			display: contents;
+		}
+		.headline {
+			position: relative;
+			z-index: 2;
+			grid-area: 1 / 1;
+			align-self: end;
+			min-height: 0;
+			padding-bottom: 36px;
+		}
+		.content > :global(:not(.headline)) {
+			grid-area: 2 / 1;
+		}
 	}
 </style>

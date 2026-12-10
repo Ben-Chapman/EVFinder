@@ -40,7 +40,7 @@
 
 	<main id="main" class="flex flex-1 flex-col">
 		<HeroShowcase {models}>
-			<div class="relative mx-auto -mt-10 w-full max-w-[1240px] px-3 pb-4 md:mt-0 md:px-6 md:pb-7 lg:px-3">
+			<div class="relative z-[2] mx-auto -mt-6 w-full max-w-[1240px] px-3 pb-2 md:mt-0 md:px-6 md:pb-7 lg:px-3">
 				<SearchConsole bind:models bind:zip bind:radius onsubmit={() => goto(resultsHref({ models, zip, radius, view: readStoredView() }))} />
 			</div>
 		</HeroShowcase>
