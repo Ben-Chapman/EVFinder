@@ -89,6 +89,16 @@ test.describe('edge cases (TST-005)', () => {
 					.poll(() => hero.evaluate((img: HTMLImageElement) => img.naturalWidth))
 					.toBeGreaterThan(0);
 
+				// Desktop landing never scrolls: no hidden touch-target pseudo-element may stretch the document.
+				const viewport = page.viewportSize();
+				if (viewport && viewport.width >= 768 && viewport.height >= 700) {
+					const overflow = await page.evaluate(() => ({
+						x: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+						y: document.documentElement.scrollHeight - document.documentElement.clientHeight
+					}));
+					expect(overflow, `seed ${seed}: landing overflows the desktop viewport`).toEqual({ x: 0, y: 0 });
+				}
+
 				const trigger = page.locator('[data-model-picker]');
 				draws.push({
 					heading: (await page.getByRole('heading', { level: 1 }).innerText()).trim(),
