@@ -3,7 +3,7 @@
 	import { goto } from '$app/navigation';
 	import { useResults } from '#lib/state/results.svelte.ts';
 	import { desktop } from '#lib/state/ui.svelte.ts';
-	import { ZIP_MESSAGE, isZip, resultsHref } from '#lib/url/codec.ts';
+	import { MODELS_EMPTY_MESSAGE, ZIP_MESSAGE, isZip, resultsHref } from '#lib/url/codec.ts';
 	import ModelPicker from '../landing/ModelPicker.svelte';
 	import SearchConsole from '../landing/SearchConsole.svelte';
 	import RadiusSelector from '../ui/RadiusSelector.svelte';
@@ -21,8 +21,10 @@
 	// Phone sheet ZIP guidance (SRCH-004), as in the search console: shown once the field is left or Update pressed.
 	let touched = $state(false);
 	let zipInput: HTMLInputElement | undefined = $state();
+	let submitted = $state(false);
 	const zipId = $props.id();
 	const zipError = $derived(touched && !isZip(zip) ? ZIP_MESSAGE : null);
+	const modelsError = $derived(submitted && models.length === 0 ? MODELS_EMPTY_MESSAGE : null);
 	// Copied before the sheet renders, so the radius it focuses is the search's.
 	$effect.pre(() => {
 		if (!open) return;
@@ -31,12 +33,15 @@
 			zip = results.query.zip;
 			radius = results.query.radius;
 			touched = false;
+			submitted = false;
 		});
 	});
 
-	// Update stays operable (aria-disabled): with an invalid ZIP it shows the message and focuses the field.
+	// Update stays operable (aria-disabled): with no vehicle or an invalid ZIP it shows the message (focusing the field) and stays put.
 	function submit() {
 		touched = true;
+		submitted = true;
+		if (models.length === 0) return;
 		if (!isZip(zip)) {
 			zipInput?.focus();
 			return;
@@ -78,7 +83,8 @@
 		</div>
 		<ModelPicker bind:selected={models} layout="sheet" />
 		{#snippet footer()}
-			<button type="button" class="btn-volt h-12 w-full" aria-disabled={!isZip(zip)} onclick={submit}>
+			{#if modelsError}<p class="mb-2 text-center text-[0.75rem] font-medium text-markup" role="alert">{modelsError}</p>{/if}
+			<button type="button" class="btn-volt h-12 w-full" aria-disabled={models.length === 0 || !isZip(zip)} onclick={submit}>
 				Update
 				<span class="num font-sans text-[0.875rem] font-semibold tracking-normal normal-case opacity-80">
 					{models.length} {models.length === 1 ? 'EV' : 'EVs'} · {zip} · {radius} mi

@@ -22,6 +22,9 @@
 			return m ? `${m.make} ${plainName(m.model)}` : k;
 		})
 	);
+	const pickerHint = $derived(
+		selected.length === 0 ? 'Select at least one EV to continue.' : 'Pick up to five EVs to cross-shop in one search.'
+	);
 
 	function focusDialog(e: Event) {
 		e.preventDefault();
@@ -35,6 +38,7 @@
 		<!-- ≥768px: one chip per vehicle. Phones: compact "IONIQ 5, EV6 +1". -->
 		<span class="chips flex min-w-0 flex-1 items-center gap-1.5 overflow-hidden max-md:hidden">
 			{#each selected as key, i (key)}<span class="model-chip">{names[i]}</span>{/each}
+			{#if selected.length === 0}<span class="truncate text-[1.0625rem] leading-tight font-semibold text-ink-3">Select EVs</span>{/if}
 		</span>
 		<span class="flex min-w-0 flex-1 items-baseline gap-1.5 md:hidden">
 			<span class="truncate text-[1.0625rem] leading-tight font-semibold text-ink">{names.slice(0, 2).join(', ') || 'Select EVs'}</span>
@@ -77,8 +81,8 @@
 				</div>
 				<ModelPicker bind:selected layout="two-pane" fill />
 				<div class="flex shrink-0 items-center justify-between border-t border-line px-5 py-3">
-					<p class="text-[0.8125rem] text-ink-3">Pick up to five EVs to cross-shop in one search.</p>
-					<Dialog.Close class="btn-volt h-10 px-5">Done</Dialog.Close>
+					<p class="text-[0.8125rem] text-ink-3">{pickerHint}</p>
+					<Dialog.Close class="btn-volt h-10 px-5" disabled={selected.length === 0}>Done</Dialog.Close>
 				</div>
 			</Dialog.Content>
 		</Dialog.Portal>
@@ -97,8 +101,8 @@
 			>
 				<ModelPicker bind:selected layout="two-pane" autofocus />
 				<div class="flex shrink-0 items-center justify-between border-t border-line px-5 py-3">
-					<p class="text-[0.8125rem] text-ink-3">Pick up to five EVs to cross-shop in one search.</p>
-					<Popover.Close class="btn-volt h-10 px-5">Done</Popover.Close>
+					<p class="text-[0.8125rem] text-ink-3">{pickerHint}</p>
+					<Popover.Close class="btn-volt h-10 px-5" disabled={selected.length === 0}>Done</Popover.Close>
 				</div>
 			</Popover.Content>
 		</Popover.Portal>
@@ -110,7 +114,7 @@
 	<Sheet bind:open title="Choose 1–5 EVs" kicker="Vehicles">
 		<ModelPicker bind:selected layout="sheet" />
 		{#snippet footer()}
-			<button type="button" class="btn-volt h-12 w-full" onclick={() => (open = false)}>
+			<button type="button" class="btn-volt h-12 w-full" disabled={selected.length === 0} onclick={() => (open = false)}>
 				Done · {selected.length} selected
 			</button>
 		{/snippet}

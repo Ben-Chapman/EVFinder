@@ -43,7 +43,9 @@
 
 	function toggle(key: string) {
 		if (selected.includes(key)) {
-			if (selected.length > 1) selected = selected.filter((k) => k !== key);
+			// Keep the make pane stable when the last pick is removed (currentMake would otherwise fall back to makes[0]).
+			activeMake ??= currentMake;
+			selected = selected.filter((k) => k !== key);
 		} else if (!full) {
 			selected = [...selected, key];
 		}
@@ -86,7 +88,7 @@
 
 <div class="flex min-h-0 flex-col {layout === 'two-pane' ? (fill ? 'flex-1' : 'h-[min(520px,70dvh)] shrink') : ''}">
 	<div class="shrink-0 border-b border-line bg-surface px-4 pt-3 pb-3 md:px-5 {layout === 'sheet' ? 'sticky top-0 z-[2]' : ''}">
-		<div class="mb-2.5 flex flex-wrap items-center gap-1.5" role="group" aria-label="Selected vehicles">
+		<div class="mb-2.5 flex min-h-9 flex-wrap items-center gap-1.5" role="group" aria-label="Selected vehicles">
 			{#each selected as key (key)}
 				{@const m = catalog.get(key)}
 				{#if m}
@@ -94,9 +96,8 @@
 						<span><span class="text-ink-2">{m.make}</span> {plainName(m.model)}</span>
 						<button
 							type="button"
-							class="hit relative grid size-6 place-items-center rounded text-ink-2 hover:text-ink disabled:opacity-30"
+							class="hit relative grid size-6 place-items-center rounded text-ink-2 hover:text-ink"
 							aria-label="Remove {m.make} {plainName(m.model)}"
-							disabled={selected.length === 1}
 							onclick={() => toggle(key)}
 						>
 							<X size={14} strokeWidth={2.25} />
@@ -104,6 +105,7 @@
 					</span>
 				{/if}
 			{/each}
+			{#if selected.length === 0}<span class="text-[0.8125rem] text-ink-3">Select at least 1 vehicle</span>{/if}
 			<span class="label-micro ml-auto num">{selected.length}/{MAX_MODELS}</span>
 		</div>
 		<label class="relative block">

@@ -3,7 +3,7 @@
 </script>
 
 <!-- One centered band: two stacked lines below 768px, a single row from 768px up. -->
-<footer class="shrink-0 overflow-clip border-t border-line pt-2.5 pb-[max(10px,env(safe-area-inset-bottom))] text-[0.75rem] leading-snug text-ink-3 md:py-3 md:text-[0.8125rem]">
+<footer class="shrink-0 overflow-clip border-t border-line pt-2 pb-[max(6px,env(safe-area-inset-bottom))] text-[0.75rem] leading-tight text-ink-3 md:py-3 md:text-[0.8125rem] md:leading-snug">
 	<div class="mx-auto flex max-w-[1240px] flex-col items-center justify-center gap-0.5 px-3 text-center md:flex-row md:gap-2 md:px-6">
 		<p class="num inline-flex items-center justify-center gap-1.5">
 			<span>© 2022–{year} The EVFinder</span>

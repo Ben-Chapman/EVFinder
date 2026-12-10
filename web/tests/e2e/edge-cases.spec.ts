@@ -267,6 +267,50 @@ test.describe('edge cases (TST-005)', () => {
 		await expect(picker.locator('button[aria-pressed="false"]').first()).toBeEnabled();
 	});
 
+	test('the last pick can be removed, Done stays disabled at 0/5, and a new pick re-enables it', async ({
+		page
+	}) => {
+		await installOfflineRoutes(page);
+		await page.goto('/');
+
+		const trigger = page.locator('[data-model-picker]');
+		await trigger.click();
+		const picker = isDesktop(page)
+			? page.locator('[data-popover-content]')
+			: page.getByRole('dialog');
+		await expect(picker).toBeVisible();
+		const counter = picker.getByRole('group', { name: 'Selected vehicles' }).locator('span.num');
+		const done = picker.getByRole('button', { name: /^Done/ });
+		await expect(counter).toHaveText('1/5');
+		await expect(done).toBeEnabled();
+
+		// The pre-selected vehicle's remove button is operable from the first open.
+		const remove = picker.getByRole('button', { name: /^Remove / });
+		await expect(remove).toBeEnabled();
+		await remove.click();
+		await expect(counter).toHaveText('0/5');
+		await expect(picker.getByText('Select at least 1 vehicle')).toBeVisible();
+		await expect(done).toBeDisabled();
+		// A forced click on the disabled button must not close the picker.
+		await done.click({ force: true });
+		await expect(picker).toBeVisible();
+
+		// Picking a replacement re-enables Done and commits the new selection.
+		await picker.locator('button[aria-pressed="false"]').first().click();
+		await expect(counter).toHaveText('1/5');
+		await expect(done).toBeEnabled();
+		const pickedName = ((await remove.getAttribute('aria-label')) ?? '').replace(/^Remove /, '');
+		expect(pickedName).not.toBe('');
+		await done.click();
+		await expect(picker).toBeHidden();
+		await expect(trigger).toContainText('1 of 5');
+		if (isDesktop(page)) {
+			await expect(trigger).toHaveAttribute('aria-label', new RegExp(`Vehicles: ${pickedName}\\.`));
+		} else {
+			await expect(trigger).not.toContainText('Select EVs');
+		}
+	});
+
 	test('theme toggle persists across reloads and follows the system preference', async ({
 		page,
 		browser
