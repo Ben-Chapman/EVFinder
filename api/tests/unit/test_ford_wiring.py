@@ -3,8 +3,11 @@
 from __future__ import annotations
 
 from datetime import timedelta
+from pathlib import Path
+from typing import Any
 
 import pytest
+import yaml
 
 from evfinder.adapters.base import AdapterQuery
 from evfinder.adapters.ford import FordAdapter
@@ -125,3 +128,35 @@ async def test_ford_budget_spaces_requests_across_the_minute(
     # The next request is not available until the minute has elapsed, so synchronized
     # instances cannot exceed 40 requests within the same half-open minute.
     assert (fixed_clock.now() - started_at).total_seconds() == pytest.approx(60)
+
+
+_REPO_ROOT = Path(__file__).resolve().parents[3]
+
+
+def _flag_value(args: list[str], flag: str) -> str | None:
+    for index, token in enumerate(args):
+        if token == flag:
+            return args[index + 1] if index + 1 < len(args) else None
+        if token.startswith(f"{flag}="):
+            return token.split("=", 1)[1]
+    return None
+
+
+def _env_vars(args: list[str]) -> dict[str, str]:
+    raw = _flag_value(args, "--set-env-vars") or ""
+    return dict(item.split("=", 1) for item in raw.split(",") if "=" in item)
+
+
+@pytest.mark.parametrize("filename", ["cloudbuild.yaml", "cloudbuild-pr.yaml"])
+def test_cloud_run_deploy_pairs_max_instances_with_the_app_env(filename: str) -> None:
+    """UPS-009: the exported EVF_MAX_INSTANCES must match the Cloud Run --max-instances ceiling."""
+    config: dict[str, Any] = yaml.safe_load((_REPO_ROOT / filename).read_text(encoding="utf-8"))
+    steps = [step for step in config["steps"] if "--max-instances" in step.get("args", [])]
+    assert steps, f"{filename}: no Cloud Run deploy step sets --max-instances"
+
+    for step in steps:
+        args = step["args"]
+        max_instances = _flag_value(args, "--max-instances")
+        assert _env_vars(args).get("EVF_MAX_INSTANCES") == max_instances, (
+            f"{filename}: --max-instances {max_instances} must pair with EVF_MAX_INSTANCES"
+        )

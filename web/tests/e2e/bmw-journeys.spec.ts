@@ -140,7 +140,7 @@ test.describe('BMW core E2E journeys', () => {
 			const response = page.waitForResponse((res) => res.url().includes(`/api/v1/inventory/bmw/${slug}`));
 			await page.goto(`/inventory/bmw/${slug}?zip=90210&radius=25`);
 			expect((await response).status()).toBe(200);
-			await expect((await resultRows(page)).first().or(page.getByRole('heading', { name: /No Inventory Available/i }))).toBeVisible();
+			await expect((await resultRows(page)).first()).toBeVisible();
 		}
 	});
 

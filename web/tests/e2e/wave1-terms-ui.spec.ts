@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { installOfflineRoutes } from './helpers.ts';
 
 /**
  * Make-agnostic Wave 1 UI contract tests (Stage 0):
@@ -254,5 +255,54 @@ test.describe('Wave 1 make-agnostic UI contracts', () => {
 		await retryBtn.click();
 		await expect(partialBanner).toBeHidden();
 		expect(secondModelCalls).toBe(callsBeforeRetry + 1);
+	});
+
+	test('model picker opens on the searched make, not the first alphabetical one (SRCH-001)', async ({
+		page
+	}) => {
+		// The two-pane picker only renders at the desktop breakpoint; the phone sheet groups every make.
+		test.skip((page.viewportSize()?.width ?? 0) < 768, 'Two-pane picker requires the desktop layout');
+		await installOfflineRoutes(page);
+
+		const cases = [
+			{ path: '/inventory/hyundai/ioniq-5?zip=90210&radius=25', make: 'Hyundai', model: /IONIQ 5 N/i },
+			{ path: '/inventory/kia/ev6?zip=90210&radius=25', make: 'Kia', model: /EV9|Niro EV/i }
+		] as const;
+
+		for (const { path, make, model } of cases) {
+			await page.goto(path);
+			await page.getByRole('button', { name: /^Edit search:/ }).click();
+			await page
+				.getByRole('dialog', { name: /Edit search/i })
+				.locator('[data-model-picker]')
+				.click();
+
+			const picker = page.locator('[data-model-picker-dialog]');
+			await expect(picker).toBeVisible();
+
+			// The pane beside the Make rail (ul[aria-label="Makes"] + div) already lists the searched
+			// make's models; no make is clicked, even though Audi, BMW, Cadillac, Chevrolet, Ford and
+			// Genesis sort before Hyundai.
+			const modelsPane = picker.locator('ul[aria-label="Makes"] + div');
+			await expect(modelsPane.getByRole('button', { name: model }).first()).toBeVisible();
+			await expect(modelsPane.getByRole('button').first()).toContainText(make);
+			await expect(modelsPane).not.toContainText('Audi');
+		}
+	});
+
+	test('CAT-005: a disabled commercial model renders its notice and sends zero inventory requests', async ({
+		page
+	}) => {
+		const inventoryRequests: string[] = [];
+		page.on('request', (req) => {
+			if (req.url().includes('/api/v1/inventory/')) inventoryRequests.push(req.url());
+		});
+
+		await page.goto('/inventory/chevrolet/brightdrop-400?zip=90210&radius=25');
+
+		await expect(
+			page.getByRole('heading', { name: 'Commercial inventory not searchable online' })
+		).toBeVisible();
+		expect(inventoryRequests).toEqual([]);
 	});
 });

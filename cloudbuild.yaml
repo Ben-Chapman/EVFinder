@@ -59,7 +59,7 @@ steps:
       - "canary"
       - "--no-traffic"
       - "--set-env-vars"
-      - "EVF_ENV=production,EVF_VERSION=${TAG_NAME},EVF_SITE_ORIGIN=${_SITE_ORIGIN},EVF_CACHE_GCS_BUCKET=${_CACHE_GCS_BUCKET}"
+      - "EVF_ENV=production,EVF_VERSION=${TAG_NAME},EVF_SITE_ORIGIN=${_SITE_ORIGIN},EVF_CACHE_GCS_BUCKET=${_CACHE_GCS_BUCKET},EVF_MAX_INSTANCES=10"
       - "--set-secrets"
       - "EVF_EDGE_AUTH_HEADER=${_PROD_AUTH_HEADER_SECRET}:latest,EVF_EDGE_AUTH_SECRET=${_PROD_AUTH_VALUE_SECRET}:latest"
     waitFor:

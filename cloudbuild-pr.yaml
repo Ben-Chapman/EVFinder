@@ -56,7 +56,7 @@ steps:
       - "32"
       - "--allow-unauthenticated"
       - "--set-env-vars"
-      - "EVF_ENV=dev,EVF_VERSION=pr-${_PR_NUMBER}-${SHORT_SHA},EVF_SITE_ORIGIN=${_DEV_SITE_ORIGIN},EVF_CACHE_GCS_BUCKET=${_CACHE_GCS_BUCKET}"
+      - "EVF_ENV=dev,EVF_VERSION=pr-${_PR_NUMBER}-${SHORT_SHA},EVF_SITE_ORIGIN=${_DEV_SITE_ORIGIN},EVF_CACHE_GCS_BUCKET=${_CACHE_GCS_BUCKET},EVF_MAX_INSTANCES=4"
       - "--set-secrets"
       - "EVF_EDGE_AUTH_HEADER=${_DEV_AUTH_HEADER_SECRET}:latest,EVF_EDGE_AUTH_SECRET=${_DEV_AUTH_VALUE_SECRET}:latest"
     waitFor:
