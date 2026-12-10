@@ -1,0 +1,94 @@
+name: Percy Visual Tests
+
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'web/**'
+      - 'api/**'
+      - 'catalog/**'
+      - 'data/**'
+      - 'scripts/**'
+      - '.github/workflows/percy-visual-tests.yml'
+  push:
+    branches:
+      - main
+    paths:
+      - 'web/**'
+      - 'api/**'
+      - 'catalog/**'
+      - 'data/**'
+      - 'scripts/**'
+      - '.github/workflows/percy-visual-tests.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: percy-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  percy-visual:
+    name: Percy visual snapshots
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Set up uv and Python
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: '3.14'
+          enable-cache: true
+          cache-dependency-glob: api/uv.lock
+
+      - name: Sync API dependencies for offline fixture server
+        run: uv sync --project api --frozen
+
+      - name: Install web dependencies and build production bundle
+        working-directory: web
+        run: |
+          npm ci
+          npm run build
+
+      - name: Install Playwright Chromium
+        working-directory: web
+        run: npx playwright install --with-deps chromium
+
+      - name: Run Percy visual tests against offline fixture server
+        working-directory: web
+        env:
+          EVF_E2E_PORT: '18765'
+          PERCY_TOKEN: ${{ secrets.PERCY_TOKEN }}
+        run: |
+          if [ -z "${PERCY_TOKEN:-}" ]; then
+            echo "::notice::PERCY_TOKEN is not set (e.g. fork PR); running Playwright visual tests without Percy upload."
+            npx playwright test tests/e2e/visual.spec.ts --project=chromium
+          else
+            npx percy exec -- npx playwright test tests/e2e/visual.spec.ts --project=chromium
+          fi
+
+      - name: Upload Playwright report on failure
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: percy-playwright-report
+          path: |
+            web/playwright-report/
+            web/test-results/
+          if-no-files-found: ignore
+          retention-days: 14

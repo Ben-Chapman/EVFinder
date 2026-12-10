@@ -47,15 +47,31 @@ describe('web architecture boundaries (CAT-004, TST-001)', () => {
 		}
 	});
 
-	it('enforces NFR-005 viewport zoom accessibility, zero Percy usage, and env-only BrowserStack config', () => {
+	it('enforces NFR-005 viewport zoom accessibility, Percy dev-only usage, and env-only secrets', () => {
 		const webRoot = resolve(__dirname, '../..');
 		const appHtml = readFileSync(join(webRoot, 'src/app.html'), 'utf8');
 		expect(appHtml).toContain('width=device-width');
 		expect(appHtml).not.toMatch(/maximum-scale/i);
 		expect(appHtml).not.toMatch(/user-scalable\s*=\s*no/i);
 
-		const pkgText = readFileSync(join(webRoot, 'package.json'), 'utf8');
-		expect(pkgText).not.toMatch(/\bpercy\b/i);
+		// Owner-approved Percy PR visual testing (TST-006): devDependencies only, never shipped, and its
+		// token comes from the CI environment (PERCY_TOKEN), never from a committed file.
+		const approvedPercyDevDeps = ['@percy/cli', '@percy/playwright'];
+		const pkg = JSON.parse(readFileSync(join(webRoot, 'package.json'), 'utf8')) as {
+			dependencies?: Record<string, string>;
+			devDependencies?: Record<string, string>;
+		};
+		const percyDevDeps = Object.keys(pkg.devDependencies ?? {}).filter((name) => /percy/i.test(name));
+		expect(percyDevDeps.length).toBeGreaterThan(0);
+		for (const name of percyDevDeps) {
+			expect(approvedPercyDevDeps, `${name} is not an owner-approved Percy package`).toContain(name);
+		}
+		expect(Object.keys(pkg.dependencies ?? {}).filter((name) => /percy/i.test(name))).toEqual([]);
+
+		const percyYml = readFileSync(join(webRoot, '.percy.yml'), 'utf8');
+		expect(percyYml, '.percy.yml must not hardcode a Percy token or secret').not.toMatch(
+			/\b(?:token|secret|api[_-]?key|access[_-]?key)\s*:\s*(?!\$\{?)[^\s#]+/i
+		);
 
 		const bsYaml = readFileSync(join(webRoot, 'browserstack.yml'), 'utf8');
 		expect(bsYaml).toContain('${BROWSERSTACK_USERNAME}');

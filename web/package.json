@@ -21,7 +21,8 @@
 		"test:coverage": "vitest run --coverage",
 		"test:e2e": "playwright test",
 		"test:e2e:update-snapshots": "playwright test --update-snapshots",
-		"test:e2e:browserstack": "npx --yes browserstack-node-sdk playwright test -c playwright.browserstack.config.ts"
+		"test:e2e:browserstack": "npx --yes browserstack-node-sdk playwright test -c playwright.browserstack.config.ts",
+		"test:percy": "percy exec -- playwright test tests/e2e/visual.spec.ts --project=chromium"
 	},
 	"devDependencies": {
 		"@fontsource-variable/dm-sans": "^5.3.0",
@@ -29,6 +30,8 @@
 		"@fontsource/barlow-semi-condensed": "^5.3.0",
 		"@internationalized/date": "^3.12.4",
 		"@lucide/svelte": "^1.87.0",
+		"@percy/cli": "^1.33.2",
+		"@percy/playwright": "^1.1.3-beta.0",
 		"@playwright/test": "^1.65.2",
 		"@sveltejs/adapter-static": "^4.0.1",
 		"@sveltejs/kit": "^3.2.0",
