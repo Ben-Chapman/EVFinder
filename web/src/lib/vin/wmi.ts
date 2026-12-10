@@ -47,7 +47,14 @@ export const WMI_TABLE: WmiTable = Object.freeze({
 	'1G1': ['chevrolet'],
 	'1GC': ['chevrolet'],
 	'1GN': ['chevrolet'],
-	'3GN': ['chevrolet']
+	'3GN': ['chevrolet'],
+	// Mercedes-Benz: Germany/Hungary/etc. (W1K cars, W1N SUVs, WDD/WDC legacy), Tuscaloosa AL (4JG SUVs, 55S cars)
+	W1K: ['mercedes-benz'],
+	W1N: ['mercedes-benz'],
+	'4JG': ['mercedes-benz'],
+	'55S': ['mercedes-benz'],
+	WDD: ['mercedes-benz'],
+	WDC: ['mercedes-benz']
 });
 
 /** Normalize a VIN string: trim surrounding whitespace and uppercase (URL-008). */

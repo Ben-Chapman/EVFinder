@@ -1369,6 +1369,53 @@
         }
       }
     },
+    "2025-mercedes-benz-eqb-suv-1": {
+      "sourceSha256": "8d25137931ea0030a82fd68a1b7c73451d141ed6b9940aee476a4635afda8899",
+      "renditions": {
+        "480": {
+          "avif": {
+            "sha256": "e1fb1ec8844bda9a1d10449e4ff48ed9563014d9679b8134ad6e20b15d388248",
+            "bytes": 8430,
+            "quality": 57,
+            "ssim2": 76.14
+          },
+          "webp": {
+            "sha256": "d6e94aae859f7271048c6284a52ecfc88e8c94bb64f4eed7f2978e845366d09f",
+            "bytes": 9870,
+            "quality": 76,
+            "ssim2": 72.46
+          }
+        },
+        "960": {
+          "avif": {
+            "sha256": "56ba5bb566af0343adbce6506c101451067337af6097cef807bb8d7360aa2a1e",
+            "bytes": 29562,
+            "quality": 58,
+            "ssim2": 76.08
+          },
+          "webp": {
+            "sha256": "83258b5c5fafae278a0b2be79b1aa6f41a4851038e00e7a90cab25179445474e",
+            "bytes": 35708,
+            "quality": 78,
+            "ssim2": 72.39
+          }
+        },
+        "1600": {
+          "avif": {
+            "sha256": "60fafbb39d2e3e09f8300b2f360777f12e28071e019dd4088ec92aed9e1d2df5",
+            "bytes": 74934,
+            "quality": 59,
+            "ssim2": 75.91
+          },
+          "webp": {
+            "sha256": "2643c8f3e42df9c07e8f71a11d6468f56379b6a79e824aaf602210fb862bed2c",
+            "bytes": 91090,
+            "quality": 80,
+            "ssim2": 72.35
+          }
+        }
+      }
+    },
     "2025-vw-id.4-1": {
       "sourceSha256": "10087dd0a58c5c11446ff8532bd6d167d25fb06f24358ba21f4f739b85b26e60",
       "renditions": {
@@ -2164,6 +2211,100 @@
             "bytes": 99766,
             "quality": 78,
             "ssim2": 72.11
+          }
+        }
+      }
+    },
+    "2026-mercedes-benz-eqe-sedan-1": {
+      "sourceSha256": "ec141a5bd5b2ce9438098ebc658823f733997f21b8677ae497956279c4330a47",
+      "renditions": {
+        "480": {
+          "avif": {
+            "sha256": "baa0da619e4f33cef91781de9afea7dbd79122d2cf4096fa093f8c3e1387c58e",
+            "bytes": 18430,
+            "quality": 60,
+            "ssim2": 76.13
+          },
+          "webp": {
+            "sha256": "386a907b2956c01a617bee4fb0ff498505c02405fa7d0b98b96e0a3e8e73547b",
+            "bytes": 20216,
+            "quality": 75,
+            "ssim2": 72.24
+          }
+        },
+        "960": {
+          "avif": {
+            "sha256": "1254d1249893dff1994cc21ec3da72e6f4b0597eb2f7fb04d2c1816f7b544b2c",
+            "bytes": 71960,
+            "quality": 62,
+            "ssim2": 75.74
+          },
+          "webp": {
+            "sha256": "c8c186fb100d17bc0806dbc7f43bc89c3915953cab2cbdf577ea6d6c20140c69",
+            "bytes": 81406,
+            "quality": 77,
+            "ssim2": 72.58
+          }
+        },
+        "1600": {
+          "avif": {
+            "sha256": "24734806e3c9f082f4715cb1cbe2ef95e6f02f0f854a3a2ec97c239957100532",
+            "bytes": 153738,
+            "quality": 62,
+            "ssim2": 76.24
+          },
+          "webp": {
+            "sha256": "7a8244707c9567ac1237feec61a3d87fede70eed9854ebfb0acba8f8236140dd",
+            "bytes": 183458,
+            "quality": 78,
+            "ssim2": 72.46
+          }
+        }
+      }
+    },
+    "2026-mercedes-benz-maybach-eqs-suv-1": {
+      "sourceSha256": "111c9497d8f6dad80193643c9a481e9a803da988933ff43487f137331b8e6194",
+      "renditions": {
+        "480": {
+          "avif": {
+            "sha256": "543ff534319edc0803f5ac57c5d590cbb5cac333e3a28a8532238afb3b67c1ab",
+            "bytes": 8602,
+            "quality": 56,
+            "ssim2": 76.53
+          },
+          "webp": {
+            "sha256": "b1cfe07a91bf752c06deb3960c110cb71afa857f3d9a712d9c12fb7b0cf3e54e",
+            "bytes": 10404,
+            "quality": 69,
+            "ssim2": 73.18
+          }
+        },
+        "960": {
+          "avif": {
+            "sha256": "d55f5f068501e00d3c3bf0ba39f0f98675ccb04d26279113803a7b1940580481",
+            "bytes": 29385,
+            "quality": 58,
+            "ssim2": 75.55
+          },
+          "webp": {
+            "sha256": "49fd5d0bff6ef2b18ba29a4c82d18f383855c8aae23be56adc6c2bbc4f8ea5ad",
+            "bytes": 37770,
+            "quality": 77,
+            "ssim2": 73.12
+          }
+        },
+        "1600": {
+          "avif": {
+            "sha256": "0ee460e8b8d466cbf76192a42cf09d94110dd575396122aabb920dd9797b015a",
+            "bytes": 68584,
+            "quality": 59,
+            "ssim2": 76.06
+          },
+          "webp": {
+            "sha256": "ef28d249e296eb9e0a096c3de4c85f8fbc84093ddc0cfde8d319d7d9cda83478",
+            "bytes": 90984,
+            "quality": 80,
+            "ssim2": 72.18
           }
         }
       }
@@ -3057,6 +3198,382 @@
             "bytes": 130724,
             "quality": 76,
             "ssim2": 72.05
+          }
+        }
+      }
+    },
+    "2027-mercedes-benz-amg-gt-4-door-electric-1": {
+      "sourceSha256": "05f63627bf3feaf3a041f88a6eacc98096c98b330c653a45ac509285f120549d",
+      "renditions": {
+        "480": {
+          "avif": {
+            "sha256": "6ec4fb49a16adfbcd92186634f4e0c9bb3893d3c808f4dfb6593ba65e227ec53",
+            "bytes": 9204,
+            "quality": 58,
+            "ssim2": 75.05
+          },
+          "webp": {
+            "sha256": "f4372f8e02b54452ec68f294e4faed1a503e60d06e8707dd668942712d2fc4e2",
+            "bytes": 11726,
+            "quality": 78,
+            "ssim2": 72.91
+          }
+        },
+        "960": {
+          "avif": {
+            "sha256": "dc1cf6583ed2eba6cd85f52a735337d600fa456859d3f5af78a2febd8d8c0cb4",
+            "bytes": 34831,
+            "quality": 62,
+            "ssim2": 76.41
+          },
+          "webp": {
+            "sha256": "4eced27cba79a3be6aeed09bb16d9f4d184ec6408f5d3cf32b55ef66201dc7f8",
+            "bytes": 47030,
+            "quality": 82,
+            "ssim2": 72.9
+          }
+        },
+        "1600": {
+          "avif": {
+            "sha256": "740ce2300a3c33b0ea0d78209fcd705d522b793685107ec54c6dd11ef181e160",
+            "bytes": 85008,
+            "quality": 63,
+            "ssim2": 76.22
+          },
+          "webp": {
+            "sha256": "1587f4dd9f693207277f66de0edfa97840fa7c28626f6416d2d8654ee0092d67",
+            "bytes": 126322,
+            "quality": 84,
+            "ssim2": 72.38
+          }
+        }
+      }
+    },
+    "2027-mercedes-benz-cla-electric-1": {
+      "sourceSha256": "4d352cb919f66ee3dcf60773d27200780ffaf922276ff5ce52103cff7f556072",
+      "renditions": {
+        "480": {
+          "avif": {
+            "sha256": "cf7e0076fc86b0a835c3777f58d049c1ef0902b8db7bf07e91d46c889f05c4c2",
+            "bytes": 5956,
+            "quality": 54,
+            "ssim2": 75.57
+          },
+          "webp": {
+            "sha256": "bfaa21c1f51bfc757cb7b9110aac0f08ad66c1ac80797e280d224d0a96c801ed",
+            "bytes": 7840,
+            "quality": 65,
+            "ssim2": 72.13
+          }
+        },
+        "960": {
+          "avif": {
+            "sha256": "b07cca38d78808cf83559d1e4da97b684c86fb3c0fa4a7625a86de168e47cd46",
+            "bytes": 16060,
+            "quality": 55,
+            "ssim2": 76.12
+          },
+          "webp": {
+            "sha256": "0ef74baa64db16a2fd58f37d313d69e77a040ebbd167e07452d038be3f2d0df5",
+            "bytes": 23644,
+            "quality": 75,
+            "ssim2": 72.61
+          }
+        },
+        "1600": {
+          "avif": {
+            "sha256": "9dbbe1c50dfdff09c55ba7c4c01aa0d0cd3e156330ea3d8ac02b4bd4a791eb58",
+            "bytes": 30285,
+            "quality": 52,
+            "ssim2": 75.73
+          },
+          "webp": {
+            "sha256": "a1386dbc6351b2a1bd484a9b59231d81d2f6bed3f2b9d7e374bdaa5a253becbd",
+            "bytes": 53562,
+            "quality": 78,
+            "ssim2": 72.26
+          }
+        }
+      }
+    },
+    "2027-mercedes-benz-eqe-suv-1": {
+      "sourceSha256": "878a52a7baaeeb232e23be1bcd98ef3ba76d4d621433fea52fe1ff6d0402165e",
+      "renditions": {
+        "480": {
+          "avif": {
+            "sha256": "598042ac89c4331a7b3239a2dbfb063d7e5111d43e6587aebee8580bee46d045",
+            "bytes": 10358,
+            "quality": 58,
+            "ssim2": 75.69
+          },
+          "webp": {
+            "sha256": "9cfe00d2b1b5f08536bf0e0307ea40ccd15454c26220379c6dc34a0e21d28996",
+            "bytes": 12800,
+            "quality": 71,
+            "ssim2": 72.21
+          }
+        },
+        "960": {
+          "avif": {
+            "sha256": "2e05f945166fe3e894fd33075ca0d159b6c5501878862931d8b5f62cb8694174",
+            "bytes": 33458,
+            "quality": 60,
+            "ssim2": 77.45
+          },
+          "webp": {
+            "sha256": "67b005c24c2bb5fa71e5a99575b025dbd4af948f2f33f731120932236fa6b794",
+            "bytes": 42826,
+            "quality": 78,
+            "ssim2": 72.03
+          }
+        },
+        "1600": {
+          "avif": {
+            "sha256": "af6223e8000e34a56762653135840d69def80d0e3aaa912b95129e1657317e2f",
+            "bytes": 69045,
+            "quality": 59,
+            "ssim2": 75.59
+          },
+          "webp": {
+            "sha256": "970f06fbff411e8a04a62fa82283cdffb9f9d162fcded5c3f1842a40b9c254f6",
+            "bytes": 103636,
+            "quality": 81,
+            "ssim2": 72.5
+          }
+        }
+      }
+    },
+    "2027-mercedes-benz-eqs-sedan-1": {
+      "sourceSha256": "d4a125c76af7914336ffe8a88a9381104abeae8ca03f4b39afa35caab93d20c4",
+      "renditions": {
+        "480": {
+          "avif": {
+            "sha256": "34e76e5484645dfe8eb92c3e9a782c704845fb8954600a96650cd335f72fa58d",
+            "bytes": 13678,
+            "quality": 62,
+            "ssim2": 75.14
+          },
+          "webp": {
+            "sha256": "282433becf2d2699d21e420de5da9ceba16ed449f7c841c81b36ee3e8330e8aa",
+            "bytes": 16924,
+            "quality": 74,
+            "ssim2": 72.33
+          }
+        },
+        "960": {
+          "avif": {
+            "sha256": "5f51d022d4308dbe2bd3914bee1d032bd60e8b98f37c727f76f1c06188ca890c",
+            "bytes": 73646,
+            "quality": 67,
+            "ssim2": 76.86
+          },
+          "webp": {
+            "sha256": "25549025f578856666ab5eda9127f506d554d9d0c60d65c7832b989c2d7cdcf4",
+            "bytes": 75404,
+            "quality": 78,
+            "ssim2": 72.4
+          }
+        },
+        "1600": {
+          "avif": {
+            "sha256": "22480fbee7529e6cca46271547a6fcf1921fad0ba5f8b16c0b804d7b2b8cc4ac",
+            "bytes": 228308,
+            "quality": 68,
+            "ssim2": 75.6
+          },
+          "webp": {
+            "sha256": "ef18e4fdf4c3a7877d2189955d089a31df94a525127c9049beac0b7a497c88cd",
+            "bytes": 249914,
+            "quality": 81,
+            "ssim2": 72.38
+          }
+        }
+      }
+    },
+    "2027-mercedes-benz-eqs-suv-1": {
+      "sourceSha256": "bbee4294e0252e7b6d30d6a02d8f5e81787aad816773e540be05219c42584231",
+      "renditions": {
+        "480": {
+          "avif": {
+            "sha256": "b953cf73e95563c555fd43baaa7429cce85049bdafb100cf6ebff72801bc6c0a",
+            "bytes": 5397,
+            "quality": 52,
+            "ssim2": 76.02
+          },
+          "webp": {
+            "sha256": "eafac768681113b4a73155284a39cef4e8ba57f4166d8c809ff9e7c32a793fdf",
+            "bytes": 7526,
+            "quality": 57,
+            "ssim2": 72.39
+          }
+        },
+        "960": {
+          "avif": {
+            "sha256": "589e8c40682f1278d43d6927710efa0e9e38430fe16c42c8524055ea17429941",
+            "bytes": 15019,
+            "quality": 54,
+            "ssim2": 75.94
+          },
+          "webp": {
+            "sha256": "ffbb076608a3e91a2241c4d01bd0f0f36159b98e0b3420546b3898b77cf61efc",
+            "bytes": 20606,
+            "quality": 66,
+            "ssim2": 72.2
+          }
+        },
+        "1600": {
+          "avif": {
+            "sha256": "f1b60dd4ea07c3de9768c30aea0afdd2c6a15e492e27a18028c12f69785ed728",
+            "bytes": 28706,
+            "quality": 52,
+            "ssim2": 75.11
+          },
+          "webp": {
+            "sha256": "4b746b803cb89935dbf8e20cc701ccf0b0a9a8c320b0db3d250f8af3af15ffeb",
+            "bytes": 43386,
+            "quality": 74,
+            "ssim2": 72.17
+          }
+        }
+      }
+    },
+    "2027-mercedes-benz-g-580-eq-1": {
+      "sourceSha256": "8f8e636bd031e920af21b6c825fbb62ac0f12eac0c57c40bb198eaacd2b615c4",
+      "renditions": {
+        "480": {
+          "avif": {
+            "sha256": "1aa451b5cc742e7d103dfe06decd2c9c1155518aa64d5d7fb6166289fbec3fb9",
+            "bytes": 11710,
+            "quality": 58,
+            "ssim2": 75.79
+          },
+          "webp": {
+            "sha256": "4cd6db0869adeb2037513b91cc1048fe5857aa0ce3be63cf2b104f8eba3adf51",
+            "bytes": 13958,
+            "quality": 73,
+            "ssim2": 72.04
+          }
+        },
+        "960": {
+          "avif": {
+            "sha256": "705976e21aa2976a356d7b42954bd4459f7edf89bcda14ae57bbb2d63c73c1cd",
+            "bytes": 39416,
+            "quality": 59,
+            "ssim2": 76.06
+          },
+          "webp": {
+            "sha256": "d06ad3d8945a41858963876724b76ccbdc588135aa47d4665d774c9624aaf58f",
+            "bytes": 51134,
+            "quality": 78,
+            "ssim2": 72.91
+          }
+        },
+        "1600": {
+          "avif": {
+            "sha256": "eac35509ef6c47ea41bc1d19a6901ee9096351d16e07fbf26f604d4f8629cd59",
+            "bytes": 91201,
+            "quality": 59,
+            "ssim2": 75.18
+          },
+          "webp": {
+            "sha256": "8f7767d8d82527ed587be61b1c4539bc3ee72ee04d9417fc3825caf79051ade7",
+            "bytes": 126506,
+            "quality": 79,
+            "ssim2": 72.85
+          }
+        }
+      }
+    },
+    "2027-mercedes-benz-glb-electric-1": {
+      "sourceSha256": "dbcf4389dbc754dda13a903ac18245eb31fea7a46bc508ecc5dae596939a41f1",
+      "renditions": {
+        "480": {
+          "avif": {
+            "sha256": "8876e0680cc954695d9f66cefc0368f31c60ec8a5f7dd9cafc153c5749e7a076",
+            "bytes": 11262,
+            "quality": 56,
+            "ssim2": 76.22
+          },
+          "webp": {
+            "sha256": "a04c1123fc7863ea5f7971e8fa8fa01f732efe1d6d37a6152ce16b1d71e9c34a",
+            "bytes": 13076,
+            "quality": 72,
+            "ssim2": 72.08
+          }
+        },
+        "960": {
+          "avif": {
+            "sha256": "ef9218b0093f1641573dd1305c2caffcef1c0257c5861597ebe76490650ffe14",
+            "bytes": 31340,
+            "quality": 56,
+            "ssim2": 75.67
+          },
+          "webp": {
+            "sha256": "c30e9b33872710553bb8906cb83670d99e0c0d2dff94bb1af364e053c2b6b87d",
+            "bytes": 41902,
+            "quality": 77,
+            "ssim2": 72.11
+          }
+        },
+        "1600": {
+          "avif": {
+            "sha256": "0e3bde37b18b0b056af8ef3243cfcabad4b2149dfd05a5f4bea79f6ff6b746bb",
+            "bytes": 67538,
+            "quality": 58,
+            "ssim2": 75.83
+          },
+          "webp": {
+            "sha256": "c155886bee4f24bc4673165cca15620b25c20269b54c4b8ff13a6a0815191af1",
+            "bytes": 94318,
+            "quality": 79,
+            "ssim2": 72.14
+          }
+        }
+      }
+    },
+    "2027-mercedes-benz-glc-electric-1": {
+      "sourceSha256": "4c92c4d7e96851ceb5e13c381f374180e5b77a2be9a52c6d48bb9a9f78fc81e7",
+      "renditions": {
+        "480": {
+          "avif": {
+            "sha256": "b72281669bb06295c0a5527dbe5aa23940301469fa4b98ffa2b224e3f9f827f1",
+            "bytes": 20178,
+            "quality": 60,
+            "ssim2": 76.57
+          },
+          "webp": {
+            "sha256": "2aefa161b57a9b390c5d18dfd64c4faf0af4192e315b8f1ebe41895e2d0282aa",
+            "bytes": 25074,
+            "quality": 75,
+            "ssim2": 72.75
+          }
+        },
+        "960": {
+          "avif": {
+            "sha256": "6e04aad6ba580ccc586244ebb7068a3969d604bdec407277e091ae5da7e0e96d",
+            "bytes": 69579,
+            "quality": 60,
+            "ssim2": 75.48
+          },
+          "webp": {
+            "sha256": "dec4a6dec4e71ae128b3d3beb52366022028482704f195b51d5a0ad88361ae99",
+            "bytes": 89208,
+            "quality": 77,
+            "ssim2": 72.59
+          }
+        },
+        "1600": {
+          "avif": {
+            "sha256": "53c241c55e7a59d1f7abb11def27d9fa5fbe8bc417b4fb324634b914758d6676",
+            "bytes": 154868,
+            "quality": 60,
+            "ssim2": 75.6
+          },
+          "webp": {
+            "sha256": "400d43b95752e715c694ec85fdcda713fb4113c183b291fe8d20947634de27ca",
+            "bytes": 203700,
+            "quality": 78,
+            "ssim2": 72.24
           }
         }
       }

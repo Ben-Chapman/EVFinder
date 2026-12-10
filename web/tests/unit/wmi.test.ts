@@ -51,7 +51,13 @@ describe('vin/wmi (URL-008, TST-002)', () => {
 			'1G1': ['chevrolet'],
 			'1GC': ['chevrolet'],
 			'1GN': ['chevrolet'],
-			'3GN': ['chevrolet']
+			'3GN': ['chevrolet'],
+			W1K: ['mercedes-benz'],
+			W1N: ['mercedes-benz'],
+			'4JG': ['mercedes-benz'],
+			'55S': ['mercedes-benz'],
+			WDD: ['mercedes-benz'],
+			WDC: ['mercedes-benz']
 		};
 
 		for (const [wmi, makes] of Object.entries(expectedSeed)) {
@@ -59,6 +65,12 @@ describe('vin/wmi (URL-008, TST-002)', () => {
 			expect(WMI_TABLE[wmi]).toEqual(makes);
 			expect(candidateMakes(vin)).toEqual(makes);
 		}
+	});
+
+	it('resolves representative Mercedes-Benz BEV VINs to mercedes-benz', () => {
+		expect(candidateMakes('W1KFJ1DB4VJ094870')).toEqual(['mercedes-benz']);
+		expect(candidateMakes('4JGGM2CB5PA012345')).toEqual(['mercedes-benz']);
+		expect(candidateMakes('W1N9M0KB9PN054321')).toEqual(['mercedes-benz']);
 	});
 
 	it('resolves lowercase and padded VINs identically to uppercase', () => {
