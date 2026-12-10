@@ -38,6 +38,7 @@ COPY api/pyproject.toml api/uv.lock ./api/
 COPY api/evfinder ./api/evfinder
 
 RUN --mount=from=ghcr.io/astral-sh/uv:0.13.13,source=/uv,target=/bin/uv \
+    --mount=type=cache,target=/root/.cache/uv \
     uv sync --project /app/api --frozen --no-dev --no-editable
 
 COPY catalog ./catalog
@@ -48,4 +49,14 @@ USER evfinder
 
 EXPOSE 8080
 
-CMD ["/bin/sh", "-c", "exec /app/api/.venv/bin/uvicorn evfinder.app:create_app --factory --host 0.0.0.0 --port \"${PORT:-8080}\" --ws none --timeout-keep-alive 30"]
+ENTRYPOINT [ \
+  "/app/api/.venv/bin/uvicorn", \
+  "evfinder.app:create_app", \
+  "--factory", \
+  "--host", "0.0.0.0", \
+  "--port", "8080", \
+  "--loop", "uvloop", \
+  "--http", "httptools", \
+  "--ws", "none", \
+  "--timeout-keep-alive", "30" \
+]

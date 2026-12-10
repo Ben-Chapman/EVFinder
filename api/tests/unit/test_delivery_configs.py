@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+import json
+import re
+import tomllib
 from pathlib import Path
 from typing import Any
 
@@ -27,10 +30,48 @@ def test_dockerfile_multistage_nonroot_and_single_version() -> None:
     assert "EVF_GEO_DIR=/app/data/geo" in text
     assert "EVF_WEB_DIR=/app/web/build" in text
     assert "COPY data/geo ./data/geo" in text
+    assert "--mount=type=cache,target=/root/.cache/uv" in text
     assert "uv sync --project /app/api --frozen --no-dev" in text
     assert "chown -R" not in text
     assert "USER evfinder" in text
     assert "evfinder.app:create_app" in text
+
+
+def test_dockerfile_exec_entrypoint_and_uvicorn_standard() -> None:
+    """Runtime image launches uvicorn directly via exec-form ENTRYPOINT with uvloop + httptools."""
+    raw = (_REPO_ROOT / "Dockerfile").read_text(encoding="utf-8")
+    assert "/bin/sh" not in raw
+    assert "sh -c" not in raw
+
+    logical_lines = re.sub(r"\\\r?\n\s*", " ", raw).splitlines()
+    entrypoint_lines = [
+        line.strip() for line in logical_lines if line.strip().startswith("ENTRYPOINT")
+    ]
+    assert len(entrypoint_lines) == 1
+    assert not any(line.strip().startswith("CMD") for line in logical_lines)
+
+    entrypoint = json.loads(entrypoint_lines[0].removeprefix("ENTRYPOINT").strip())
+    assert entrypoint == [
+        "/app/api/.venv/bin/uvicorn",
+        "evfinder.app:create_app",
+        "--factory",
+        "--host",
+        "0.0.0.0",
+        "--port",
+        "8080",
+        "--loop",
+        "uvloop",
+        "--http",
+        "httptools",
+        "--ws",
+        "none",
+        "--timeout-keep-alive",
+        "30",
+    ]
+
+    pyproject = tomllib.loads((_REPO_ROOT / "api" / "pyproject.toml").read_text(encoding="utf-8"))
+    dependencies = pyproject["project"]["dependencies"]
+    assert any(dep.startswith("uvicorn[standard]") for dep in dependencies)
 
 
 def test_dockerignore_and_gcloudignore_exclude_private_docs_and_local_artifacts() -> None:
@@ -115,8 +156,6 @@ def test_cloudbuild_release_uses_canary_and_explicit_traffic_shift() -> None:
 
 def test_gcs_cache_lifecycle_and_bucket_env_vars() -> None:
     """API-006 / NFR-007: 1-day storage cleanup lifecycle rule and distinct dev/prod L2 buckets."""
-    import json
-
     lifecycle = json.loads(
         (_REPO_ROOT / "deploy" / "gcs-cache-lifecycle.json").read_text(encoding="utf-8")
     )

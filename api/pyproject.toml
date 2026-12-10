@@ -5,23 +5,23 @@ description = "The EVFinder API and page server."
 requires-python = ">=3.14"
 license = { text = "GPL-3.0-or-later" }
 dependencies = [
-  "fastapi>=0.136",
-  "google-cloud-storage>=2.18",
-  "httpx2[http2]>=2.18",
-  "jsonschema>=4.23",
-  "pydantic>=2.11",
-  "pydantic-settings>=2.8",
-  "pyyaml>=6.0",
-  "uvicorn>=0.40",
+  "fastapi>=0.166.0",
+  "google-cloud-storage>=3.18.0",
+  "httpx2[http2]>=2.18.1",
+  "jsonschema>=4.26.0",
+  "pydantic>=2.14.4",
+  "pydantic-settings>=2.16.4",
+  "pyyaml>=6.0.4",
+  "uvicorn[standard]>=0.56.0",
 ]
 
 [dependency-groups]
 dev = [
-  "pyright>=1.1.400",
-  "pytest>=9.0",
-  "pytest-asyncio>=1.0",
-  "pytest-cov>=6.0",
-  "ruff>=0.14",
+  "pyright>=1.1.414",
+  "pytest>=9.2.0",
+  "pytest-asyncio>=1.5.0",
+  "pytest-cov>=7.1.0",
+  "ruff>=0.17.6",
 ]
 
 [build-system]
