@@ -1,0 +1,33 @@
+# Changelog
+
+## [2.0.0](https://github.com/Ben-Chapman/EVFinder/compare/v1.30.7...v2.0.0) (2026-12-11)
+
+
+### ⚠ BREAKING CHANGES
+
+* rewrite EVFinder 2.0 on FastAPI and SvelteKit 3 / Svelte 5
+
+### Features
+
+* **audi:** add Audi e-tron inventory and VIN detail adapter ([281a7e9](https://github.com/Ben-Chapman/EVFinder/commit/281a7e9aa4be48e340224109429e09299304ea10))
+* **bmw:** add BMW i inventory and VIN detail adapter ([281a7e9](https://github.com/Ben-Chapman/EVFinder/commit/281a7e9aa4be48e340224109429e09299304ea10))
+* **ford:** add Ford agent inventory adapter for Mustang Mach-E ([281a7e9](https://github.com/Ben-Chapman/EVFinder/commit/281a7e9aa4be48e340224109429e09299304ea10))
+* **genesis:** add Genesis EV inventory adapter for GV60 and Electrified GV70 ([281a7e9](https://github.com/Ben-Chapman/EVFinder/commit/281a7e9aa4be48e340224109429e09299304ea10))
+* **geo:** add offline Overture Maps dealer location registry and accuracy-tiered dealer geo resolver ([281a7e9](https://github.com/Ben-Chapman/EVFinder/commit/281a7e9aa4be48e340224109429e09299304ea10))
+* **gm:** add shared GM AEC inventory adapter for Chevrolet, GMC, and Cadillac EVs ([281a7e9](https://github.com/Ben-Chapman/EVFinder/commit/281a7e9aa4be48e340224109429e09299304ea10))
+* **hyundai:** add Hyundai EV inventory adapter for IONIQ 5, IONIQ 5 N, IONIQ 6, IONIQ 9, and Kona Electric ([281a7e9](https://github.com/Ben-Chapman/EVFinder/commit/281a7e9aa4be48e340224109429e09299304ea10))
+* **kia:** add Kia EV inventory adapter for EV3, EV6, EV9, and Niro EV ([281a7e9](https://github.com/Ben-Chapman/EVFinder/commit/281a7e9aa4be48e340224109429e09299304ea10))
+* **map:** add full-width MapLibre GL dealer map with clustered pins, ZIP origin marker, radius ring, and toggleable dealer list ([281a7e9](https://github.com/Ben-Chapman/EVFinder/commit/281a7e9aa4be48e340224109429e09299304ea10))
+* **mercedes-benz:** add Mercedes-Benz USA and Maybach EV adapter ([281a7e9](https://github.com/Ben-Chapman/EVFinder/commit/281a7e9aa4be48e340224109429e09299304ea10))
+* rewrite EVFinder 2.0 on FastAPI and SvelteKit 3 / Svelte 5 ([281a7e9](https://github.com/Ben-Chapman/EVFinder/commit/281a7e9aa4be48e340224109429e09299304ea10))
+* **search:** support cross-shopping up to 5 EVs in one search with declarative YAML catalog and compact shareable URLs ([281a7e9](https://github.com/Ben-Chapman/EVFinder/commit/281a7e9aa4be48e340224109429e09299304ea10))
+* **ui:** add Compare, Builds, Map, and Dealers views with collapsible facets, paint swatches, and responsive light/dark layouts ([281a7e9](https://github.com/Ben-Chapman/EVFinder/commit/281a7e9aa4be48e340224109429e09299304ea10))
+* **ui:** add side-by-side VIN Comparator for up to 5 starred vehicles with shareable links ([281a7e9](https://github.com/Ben-Chapman/EVFinder/commit/281a7e9aa4be48e340224109429e09299304ea10))
+* **ui:** add Window Sticker drawer with swipeable photo carousel, packages/options, and compact tilde-delimited share links ([281a7e9](https://github.com/Ben-Chapman/EVFinder/commit/281a7e9aa4be48e340224109429e09299304ea10))
+* **volkswagen:** add Volkswagen ID inventory and vehicle detail adapter ([281a7e9](https://github.com/Ben-Chapman/EVFinder/commit/281a7e9aa4be48e340224109429e09299304ea10))
+
+
+### Performance Improvements
+
+* **api:** add GCS L2 cache tier ([281a7e9](https://github.com/Ben-Chapman/EVFinder/commit/281a7e9aa4be48e340224109429e09299304ea10))
+* **web:** optimize showcase photography with SSIMULACRA2-calibrated AVIF and WebP renditions and automated PR image optimization ([281a7e9](https://github.com/Ben-Chapman/EVFinder/commit/281a7e9aa4be48e340224109429e09299304ea10))
