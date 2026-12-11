@@ -24,10 +24,11 @@ import io
 import json
 import math
 import re
+import threading
 import urllib.parse
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any
+from typing import Any, NamedTuple
 
 from evfinder.adapters.base import RawDealer
 from evfinder.core.observability import DriftTracker
@@ -608,6 +609,112 @@ def _parse_overture_entry(make_slug: str, raw: dict[str, Any]) -> OvertureDealer
     )
 
 
+def _load_zip5(path: Path) -> dict[str, tuple[float, float]]:
+    zip5: dict[str, tuple[float, float]] = {}
+    with gzip.open(path, "rt", encoding="utf-8") as fh:
+        reader = csv.reader(fh)
+        header = next(reader, None)
+        if header:
+            idx_map = {h.strip(): i for i, h in enumerate(header)}
+            z_i = idx_map.get("zip", idx_map.get("ZCTA", 0))
+            lat_i = idx_map.get("lat", idx_map.get("INTPTLAT", 1))
+            lon_i = idx_map.get("lon", idx_map.get("INTPTLONG", 2))
+            need = max(z_i, lat_i, lon_i)
+            for row in reader:
+                if len(row) <= need:
+                    continue
+                code = row[z_i].strip().zfill(5)
+                if len(code) != 5:
+                    continue
+                try:
+                    lat_f, lon_f = float(row[lat_i]), float(row[lon_i])
+                except ValueError:
+                    continue
+                if _valid_coords(lat_f, lon_f):
+                    zip5[code] = (lat_f, lon_f)
+    return zip5
+
+
+def _load_places(path: Path) -> dict[tuple[str, str], tuple[float, float]]:
+    places: dict[tuple[str, str], tuple[float, float]] = {}
+    with gzip.open(path, "rt", encoding="utf-8") as fh:
+        reader = csv.reader(fh)
+        header = next(reader, None)
+        if header:
+            idx_map = {h.strip(): i for i, h in enumerate(header)}
+            c_i = idx_map.get("city", 0)
+            s_i = idx_map.get("state", 1)
+            lat_i = idx_map.get("lat", 2)
+            lon_i = idx_map.get("lon", 3)
+            need = max(c_i, s_i, lat_i, lon_i)
+            for row in reader:
+                if len(row) <= need:
+                    continue
+                city = _normalize_place_name(row[c_i])
+                state = row[s_i].strip().upper()
+                if not city or not state:
+                    continue
+                try:
+                    lat_f, lon_f = float(row[lat_i]), float(row[lon_i])
+                except ValueError:
+                    continue
+                if _valid_coords(lat_f, lon_f):
+                    places[(city, state)] = (lat_f, lon_f)
+    return places
+
+
+def _load_dealer_overrides(path: Path) -> dict[str, tuple[float, float]]:
+    raw: Any = json.loads(path.read_text(encoding="utf-8"))
+    make_map: dict[str, tuple[float, float]] = {}
+    entries = raw.get("dealers", raw) if isinstance(raw, dict) else raw
+    if isinstance(entries, dict):
+        for code, info in entries.items():
+            if isinstance(info, dict) and "lat" in info:
+                lon_val = info.get("lon", info.get("lng"))
+                if lon_val is None:
+                    continue
+                try:
+                    lat_f, lon_f = float(info["lat"]), float(lon_val)
+                except TypeError, ValueError:
+                    continue
+                if _valid_coords(lat_f, lon_f):
+                    make_map[str(code)] = (lat_f, lon_f)
+    elif isinstance(entries, list):
+        for info in entries:
+            if isinstance(info, dict) and "dealerCode" in info and "lat" in info:
+                lon_val = info.get("lon", info.get("lng"))
+                if lon_val is None:
+                    continue
+                try:
+                    lat_f, lon_f = float(info["lat"]), float(lon_val)
+                except TypeError, ValueError:
+                    continue
+                if _valid_coords(lat_f, lon_f):
+                    make_map[str(info["dealerCode"])] = (lat_f, lon_f)
+    return make_map
+
+
+def _load_overture(make_slug: str, path: Path) -> list[OvertureDealerEntry] | None:
+    with gzip.open(path, "rt", encoding="utf-8") as fh:
+        raw_ov: Any = json.load(fh)
+    raw_list = raw_ov.get("dealers", raw_ov) if isinstance(raw_ov, dict) else raw_ov
+    if not isinstance(raw_list, list):
+        return None
+    parsed_entries: list[OvertureDealerEntry] = []
+    for item in raw_list:
+        if not isinstance(item, dict):
+            continue
+        parsed = _parse_overture_entry(make_slug, item)
+        if parsed is not None:
+            parsed_entries.append(parsed)
+    return parsed_entries
+
+
+class _PendingDealerPaths(NamedTuple):
+    override: Path | None
+    overture: Path | None
+
+
 class GeoResolver:
     """Server-side offline coordinate resolver implementing the UPS-011 precision ladder."""
 
@@ -627,14 +734,58 @@ class GeoResolver:
         self._overture_all: dict[str, tuple[OvertureDealerEntry, ...]] = {}
         self._overture_by_state: dict[str, dict[str, tuple[OvertureDealerEntry, ...]]] = {}
         for make_slug, entries in (overture_dealers or {}).items():
-            all_tuple = tuple(entries)
-            self._overture_all[make_slug] = all_tuple
-            by_state: dict[str, list[OvertureDealerEntry]] = {}
-            for entry in all_tuple:
-                by_state.setdefault(entry.state, []).append(entry)
-            self._overture_by_state[make_slug] = {st: tuple(lst) for st, lst in by_state.items()}
+            self._index_overture(make_slug, entries)
+        # Lazy-load state (populated only by ``from_dir(lazy=True)``): paths awaiting first use.
+        self._lazy_lock = threading.Lock()
+        self._pending_zip5: Path | None = None
+        self._pending_places: Path | None = None
+        self._pending_dealers: dict[str, _PendingDealerPaths] = {}
         self._tolerance_miles = tolerance_miles
         self._tolerance_ratio = tolerance_ratio
+
+    def _index_overture(self, make_slug: str, entries: list[OvertureDealerEntry]) -> None:
+        all_tuple = tuple(entries)
+        by_state: dict[str, list[OvertureDealerEntry]] = {}
+        for entry in all_tuple:
+            by_state.setdefault(entry.state, []).append(entry)
+        self._overture_by_state[make_slug] = {st: tuple(lst) for st, lst in by_state.items()}
+        self._overture_all[make_slug] = all_tuple
+
+    def _ensure_zip5(self) -> None:
+        if self._pending_zip5 is None:
+            return
+        with self._lazy_lock:
+            path = self._pending_zip5
+            if path is None:
+                return
+            self._zip5 = _load_zip5(path)
+            self._pending_zip5 = None
+
+    def _ensure_places(self) -> None:
+        if self._pending_places is None:
+            return
+        with self._lazy_lock:
+            path = self._pending_places
+            if path is None:
+                return
+            self._places = _load_places(path)
+            self._pending_places = None
+
+    def _ensure_dealers(self, make_slug: str) -> None:
+        if make_slug not in self._pending_dealers:
+            return
+        with self._lazy_lock:
+            pending = self._pending_dealers.get(make_slug)
+            if pending is None:
+                return
+            override_path, overture_path = pending.override, pending.overture
+            if override_path is not None:
+                self._dealers[make_slug] = _load_dealer_overrides(override_path)
+            if overture_path is not None:
+                parsed = _load_overture(make_slug, overture_path)
+                if parsed is not None:
+                    self._index_overture(make_slug, parsed)
+            del self._pending_dealers[make_slug]
 
     @classmethod
     def from_dir(
@@ -643,124 +794,40 @@ class GeoResolver:
         *,
         tolerance_miles: float = 10.0,
         tolerance_ratio: float = 0.25,
+        lazy: bool = False,
     ) -> GeoResolver:
-        zip5: dict[str, tuple[float, float]] = {}
-        places: dict[tuple[str, str], tuple[float, float]] = {}
-        dealers: dict[str, dict[str, tuple[float, float]]] = {}
-        overture_dealers: dict[str, list[OvertureDealerEntry]] = {}
-
+        """Load the offline geo datasets; ``lazy`` defers parsing each file to its first use."""
         zip_path = geo_dir / "zip5.csv.gz"
-        if zip_path.is_file():
-            with gzip.open(zip_path, "rt", encoding="utf-8") as fh:
-                reader = csv.reader(fh)
-                header = next(reader, None)
-                if header:
-                    idx_map = {h.strip(): i for i, h in enumerate(header)}
-                    z_i = idx_map.get("zip", idx_map.get("ZCTA", 0))
-                    lat_i = idx_map.get("lat", idx_map.get("INTPTLAT", 1))
-                    lon_i = idx_map.get("lon", idx_map.get("INTPTLONG", 2))
-                    need = max(z_i, lat_i, lon_i)
-                    for row in reader:
-                        if len(row) <= need:
-                            continue
-                        code = row[z_i].strip().zfill(5)
-                        if len(code) != 5:
-                            continue
-                        try:
-                            lat_f, lon_f = float(row[lat_i]), float(row[lon_i])
-                        except ValueError:
-                            continue
-                        if _valid_coords(lat_f, lon_f):
-                            zip5[code] = (lat_f, lon_f)
-
         places_path = geo_dir / "places.csv.gz"
-        if places_path.is_file():
-            with gzip.open(places_path, "rt", encoding="utf-8") as fh:
-                reader = csv.reader(fh)
-                header = next(reader, None)
-                if header:
-                    idx_map = {h.strip(): i for i, h in enumerate(header)}
-                    c_i = idx_map.get("city", 0)
-                    s_i = idx_map.get("state", 1)
-                    lat_i = idx_map.get("lat", 2)
-                    lon_i = idx_map.get("lon", 3)
-                    need = max(c_i, s_i, lat_i, lon_i)
-                    for row in reader:
-                        if len(row) <= need:
-                            continue
-                        city = _normalize_place_name(row[c_i])
-                        state = row[s_i].strip().upper()
-                        if not city or not state:
-                            continue
-                        try:
-                            lat_f, lon_f = float(row[lat_i]), float(row[lon_i])
-                        except ValueError:
-                            continue
-                        if _valid_coords(lat_f, lon_f):
-                            places[(city, state)] = (lat_f, lon_f)
-
         dealers_dir = geo_dir / "dealers"
+        override_paths: dict[str, Path] = {}
+        overture_paths: dict[str, Path] = {}
         if dealers_dir.is_dir():
-            # 1. Hand-kept per-make override files keyed by dealerCode (`<make>.json`).
+            # Hand-kept per-make override files keyed by dealerCode (`<make>.json`).
             for path in sorted(dealers_dir.glob("*.json")):
-                raw: Any = json.loads(path.read_text(encoding="utf-8"))
-                make_map: dict[str, tuple[float, float]] = {}
-                entries = raw.get("dealers", raw) if isinstance(raw, dict) else raw
-                if isinstance(entries, dict):
-                    for code, info in entries.items():
-                        if isinstance(info, dict) and "lat" in info:
-                            lon_val = info.get("lon", info.get("lng"))
-                            if lon_val is None:
-                                continue
-                            try:
-                                lat_f, lon_f = float(info["lat"]), float(lon_val)
-                            except TypeError, ValueError:
-                                continue
-                            if _valid_coords(lat_f, lon_f):
-                                make_map[str(code)] = (lat_f, lon_f)
-                elif isinstance(entries, list):
-                    for info in entries:
-                        if isinstance(info, dict) and "dealerCode" in info and "lat" in info:
-                            lon_val = info.get("lon", info.get("lng"))
-                            if lon_val is None:
-                                continue
-                            try:
-                                lat_f, lon_f = float(info["lat"]), float(lon_val)
-                            except TypeError, ValueError:
-                                continue
-                            if _valid_coords(lat_f, lon_f):
-                                make_map[str(info["dealerCode"])] = (lat_f, lon_f)
-                dealers[path.stem] = make_map
-
-            # 2. Offline Overture Maps Places registries (`<make>.overture.json.gz`).
+                override_paths[path.stem] = path
+            # Offline Overture Maps Places registries (`<make>.overture.json.gz`).
             for path in sorted(dealers_dir.glob("*.overture.json.gz")):
                 make_slug = path.name.removesuffix(".overture.json.gz").strip().lower()
-                if not make_slug:
-                    continue
-                with gzip.open(path, "rt", encoding="utf-8") as fh:
-                    raw_ov: Any = json.load(fh)
-                raw_list = raw_ov.get("dealers", raw_ov) if isinstance(raw_ov, dict) else raw_ov
-                if not isinstance(raw_list, list):
-                    continue
-                parsed_entries: list[OvertureDealerEntry] = []
-                for item in raw_list:
-                    if not isinstance(item, dict):
-                        continue
-                    parsed = _parse_overture_entry(make_slug, item)
-                    if parsed is not None:
-                        parsed_entries.append(parsed)
-                overture_dealers[make_slug] = parsed_entries
+                if make_slug:
+                    overture_paths[make_slug] = path
 
-        return cls(
-            zip5=zip5,
-            places=places,
-            dealers=dealers,
-            overture_dealers=overture_dealers,
-            tolerance_miles=tolerance_miles,
-            tolerance_ratio=tolerance_ratio,
-        )
+        resolver = cls(tolerance_miles=tolerance_miles, tolerance_ratio=tolerance_ratio)
+        resolver._pending_zip5 = zip_path if zip_path.is_file() else None
+        resolver._pending_places = places_path if places_path.is_file() else None
+        for make_slug in sorted(override_paths.keys() | overture_paths.keys()):
+            resolver._pending_dealers[make_slug] = _PendingDealerPaths(
+                override_paths.get(make_slug), overture_paths.get(make_slug)
+            )
+        if not lazy:
+            resolver._ensure_zip5()
+            resolver._ensure_places()
+            for make_slug in list(resolver._pending_dealers):
+                resolver._ensure_dealers(make_slug)
+        return resolver
 
     def lookup_zip(self, zip_code: str) -> Geo | None:
+        self._ensure_zip5()
         coords = self._zip5.get(zip_code)
         if coords is None:
             return None
@@ -790,6 +857,7 @@ class GeoResolver:
         reported_distance_miles: float | None,
     ) -> list[OvertureDealerEntry]:
         """Rank Overture POI candidates primarily by dealer name, with street/domain/distance tie-breakers."""
+        self._ensure_dealers(make_slug)
         by_state = self._overture_by_state.get(make_slug)
         all_entries = self._overture_all.get(make_slug)
         if not all_entries:
@@ -884,6 +952,7 @@ class GeoResolver:
 
         # 2. Reviewed per-make override layer keyed by dealerCode (ADDRESS).
         if geo_registry_allowed:
+            self._ensure_dealers(make_slug)
             make_registry = self._dealers.get(make_slug, {})
             reg_coords = make_registry.get(dealer_code)
             if reg_coords is None and dealer.raw_code and dealer.raw_code.strip():
@@ -902,6 +971,7 @@ class GeoResolver:
                 candidates.append(Geo(lat=ov_cand.lat, lon=ov_cand.lon, precision="ADDRESS"))
 
         # 4. Upstream or address-parsed ZIP centroid (ZIP).
+        self._ensure_zip5()
         zip_coords: tuple[float, float] | None = None
         if dealer.zip and dealer.zip.strip():
             zip_coords = self._zip5.get(dealer.zip.strip()[:5])
@@ -913,6 +983,7 @@ class GeoResolver:
             candidates.append(Geo(lat=zip_coords[0], lon=zip_coords[1], precision="ZIP"))
 
         # 5. Upstream or address-parsed city/state centroid (CITY).
+        self._ensure_places()
         place_coords: tuple[float, float] | None = None
         if dealer.city and dealer.city.strip() and dealer.state and dealer.state.strip():
             place_coords = self._places.get(

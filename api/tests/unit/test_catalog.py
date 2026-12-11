@@ -207,3 +207,7 @@ def test_loader_rejects_default_model_that_is_missing_or_retired(
     cfg_path.write_text(yaml.safe_dump(cfg))
     with pytest.raises(CatalogError, match="defaultModel"):
         load_catalog(cat_dir)
+
+
+def test_load_catalog_without_schema_validation_matches_validated_load() -> None:
+    assert load_catalog(CATALOG_DIR, validate=False) == load_catalog(CATALOG_DIR, validate=True)

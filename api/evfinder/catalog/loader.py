@@ -19,10 +19,12 @@ from __future__ import annotations
 
 from pathlib import Path
 from types import MappingProxyType
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 import yaml
-from jsonschema import Draft202012Validator
+
+if TYPE_CHECKING:
+    from jsonschema import Draft202012Validator
 
 from .models import Capabilities, Catalog, CatalogMake, CatalogModel, Notice, Photo
 
@@ -32,6 +34,8 @@ class CatalogError(ValueError):
 
 
 def _validator(schema: dict[str, Any], name: str) -> Draft202012Validator:
+    from jsonschema import Draft202012Validator
+
     return Draft202012Validator({"$ref": f"#/$defs/{name}", "$defs": schema["$defs"]})
 
 
@@ -47,13 +51,21 @@ def _notice(raw: dict[str, Any] | None) -> Notice | None:
     return Notice(raw["title"], raw["body"], raw.get("url")) if raw else None
 
 
-def load_catalog(directory: Path) -> Catalog:
-    import json
+def load_catalog(directory: Path, *, validate: bool = True) -> Catalog:
+    """Load ``directory``; ``validate=False`` skips JSON-schema validation (fast production start).
 
-    schema = json.loads((directory / "catalog.schema.json").read_text())
+    The structural checks (slug matches file name, unique model slugs, year window, default model)
+    always run; the schema is validated in CI and non-production environments.
+    """
     config_path = directory / "config.yaml"
     config = yaml.safe_load(config_path.read_text())
-    _check(_validator(schema, "config"), config, config_path)
+    make_validator: Draft202012Validator | None = None
+    if validate:
+        import json
+
+        schema = json.loads((directory / "catalog.schema.json").read_text())
+        _check(_validator(schema, "config"), config, config_path)
+        make_validator = _validator(schema, "make")
     window = config["modelYearWindow"]
     if window["first"] > window["last"]:
         raise CatalogError("config.yaml: modelYearWindow.first is after last")
@@ -64,11 +76,11 @@ def load_catalog(directory: Path) -> Catalog:
         else None
     )
 
-    make_validator = _validator(schema, "make")
     makes: list[CatalogMake] = []
     for path in sorted((directory / "makes").glob("*.yaml")):
         raw = yaml.safe_load(path.read_text())
-        _check(make_validator, raw, path)
+        if make_validator is not None:
+            _check(make_validator, raw, path)
         if raw["slug"] != path.stem:
             raise CatalogError(f"{path.name}: slug must match the file name")
         make_notice = _notice(raw["availability"].get("notice"))

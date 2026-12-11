@@ -28,7 +28,13 @@ from google.api_core.exceptions import NotFound
 
 from evfinder.clock import FixedClock
 from evfinder.core.cache import Cache, CacheEntry, MemoryCache
-from evfinder.core.gcs_cache import GcsCache, TieredCache, hash_cache_key, normalize_prefix
+from evfinder.core.gcs_cache import (
+    GcsCache,
+    TieredCache,
+    _is_not_found,
+    hash_cache_key,
+    normalize_prefix,
+)
 from evfinder.core.observability import MetricsRecorder
 
 _UNSET = object()
@@ -347,3 +353,13 @@ async def test_tiered_cache_l1_l2_promotion_sync_write_and_close() -> None:
     assert len(bucket.objects) == 0
 
     await tiered.close()
+
+
+class _SubNotFound(NotFound):
+    pass
+
+
+def test_is_not_found_recognizes_api_core_not_found_and_subclasses() -> None:
+    assert _is_not_found(NotFound("gone"))
+    assert _is_not_found(_SubNotFound("gone"))
+    assert not _is_not_found(RuntimeError("boom"))

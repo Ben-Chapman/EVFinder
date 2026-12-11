@@ -1103,3 +1103,138 @@ def test_overture_name_normalization_tiebreaks_sanity_fallback_and_unmatched_dri
     assert unmatched_events[1]["driftValue"] == "hyundai:FL888"
     assert "Brand New Coral Hyundai" in (unmatched_events[1].get("detail") or "")
     assert "33101" not in json.dumps(unmatched_events[1])
+
+
+def test_lazy_geo_resolver_defers_loading_and_matches_eager(tmp_path: Path) -> None:
+    """``from_dir(lazy=True)`` reads nothing on construction and resolves identically to eager."""
+    geo_dir = tmp_path / "geo"
+    (geo_dir / "dealers").mkdir(parents=True)
+    (geo_dir / "zip5.csv.gz").write_bytes(
+        build_gzip_csv(
+            [
+                {"zip": "33101", "lat": "25.77976", "lon": "-80.19876"},
+                {"zip": "60601", "lat": "41.88515", "lon": "-87.62151"},
+            ],
+            ["zip", "lat", "lon"],
+        )
+    )
+    (geo_dir / "places.csv.gz").write_bytes(
+        build_gzip_csv(
+            [{"city": "Springfield", "state": "IL", "lat": "39.78", "lon": "-89.65"}],
+            ["city", "state", "lat", "lon"],
+        )
+    )
+    (geo_dir / "dealers" / "hyundai.json").write_text(
+        json.dumps({"hyundai:FL999": {"lat": 25.8, "lon": -80.2}}), encoding="utf-8"
+    )
+    overture = {
+        "dealers": [
+            {
+                "id": "ov-1",
+                "name": "Bayview Hyundai",
+                "tokens": ["bayview"],
+                "street": "20 Second St",
+                "city": "Miami",
+                "state": "FL",
+                "zip5": "33101",
+                "lat": 25.81,
+                "lon": -80.195,
+                "domain": "bayviewhyundai.com",
+                "category": "auto_dealer",
+                "release": "2026-11-18.0",
+            }
+        ]
+    }
+    (geo_dir / "dealers" / "hyundai.overture.json.gz").write_bytes(
+        gzip.compress(json.dumps(overture).encode("utf-8"))
+    )
+
+    lazy = GeoResolver.from_dir(geo_dir, lazy=True)
+    eager = GeoResolver.from_dir(geo_dir)
+    assert lazy._zip5 == {} and lazy._places == {} and lazy._dealers == {}  # nothing read yet
+    assert lazy._overture_all == {}
+
+    assert lazy.lookup_zip("60601") == eager.lookup_zip("60601")
+    assert lazy.lookup_zip("00000") is None
+
+    cases = [
+        RawDealer(raw_code="FL999", name="Override Hyundai"),  # override by dealer code
+        RawDealer(raw_code="X1", name="Bayview Hyundai", address="20 Second St"),  # Overture
+        RawDealer(raw_code="X2", name="Nobody", zip="33101"),  # ZIP fallback
+        RawDealer(raw_code="X3", name="Nobody", city="Springfield", state="IL"),  # city/state
+        RawDealer(raw_code="X4", name="Exact", lat=40.0, lon=-90.0),  # upstream exact
+    ]
+    for dealer in cases:
+        for code in ("hyundai:FL999", "hyundai:X"):
+            kwargs = {
+                "make_slug": "hyundai",
+                "dealer_code": code,
+                "dealer": dealer,
+                "geo_registry_allowed": True,
+                "search_zip": "33101",
+            }
+            assert lazy.resolve_dealer(**kwargs) == eager.resolve_dealer(**kwargs)
+
+
+def test_lazy_geo_resolver_with_no_datasets_resolves_none(tmp_path: Path) -> None:
+    resolver = GeoResolver.from_dir(tmp_path, lazy=True)
+    geo = resolver.resolve_dealer(
+        make_slug="kia",
+        dealer_code="kia:1",
+        dealer=RawDealer(raw_code="1", name="Nobody"),
+        geo_registry_allowed=True,
+    )
+    assert geo.precision == "NONE"
+
+
+def test_lazy_geo_resolver_concurrent_first_use_loads_each_file_once(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    import threading
+    from concurrent.futures import ThreadPoolExecutor
+
+    import evfinder.normalize.geo as geo_mod
+
+    geo_dir = tmp_path / "geo"
+    (geo_dir / "dealers").mkdir(parents=True)
+    (geo_dir / "zip5.csv.gz").write_bytes(
+        build_gzip_csv([{"zip": "33101", "lat": "25.77", "lon": "-80.19"}], ["zip", "lat", "lon"])
+    )
+    (geo_dir / "dealers" / "hyundai.json").write_text(
+        json.dumps({"hyundai:FL999": {"lat": 25.8, "lon": -80.2}}), encoding="utf-8"
+    )
+    calls = {"zip": 0, "dealers": 0}
+    real_zip, real_dealers = geo_mod._load_zip5, geo_mod._load_dealer_overrides
+
+    def counting_zip(path: Path):  # type: ignore[no-untyped-def]
+        calls["zip"] += 1
+        return real_zip(path)
+
+    def counting_dealers(path: Path):  # type: ignore[no-untyped-def]
+        calls["dealers"] += 1
+        return real_dealers(path)
+
+    monkeypatch.setattr(geo_mod, "_load_zip5", counting_zip)
+    monkeypatch.setattr(geo_mod, "_load_dealer_overrides", counting_dealers)
+
+    resolver = GeoResolver.from_dir(geo_dir, lazy=True)
+    workers = 8
+    barrier = threading.Barrier(workers)
+
+    def work(i: int):  # type: ignore[no-untyped-def]
+        barrier.wait()
+        zip_geo = resolver.lookup_zip("33101")
+        resolved = resolver.resolve_dealer(
+            make_slug="hyundai",
+            dealer_code="hyundai:FL999",
+            dealer=RawDealer(raw_code="FL999", name="x"),
+            geo_registry_allowed=True,
+        )
+        return zip_geo, resolved
+
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        results = list(pool.map(work, range(workers)))
+
+    assert calls == {"zip": 1, "dealers": 1}
+    assert all(r == results[0] for r in results)
+    assert results[0][0] is not None and results[0][1].precision == "ADDRESS"

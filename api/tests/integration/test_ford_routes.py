@@ -22,6 +22,7 @@ server-side, and the VIN-detail 404 fallback for in-stock E-Transit vans.
 
 from __future__ import annotations
 
+import asyncio
 from dataclasses import replace
 from datetime import timedelta
 from pathlib import Path
@@ -142,6 +143,11 @@ async def test_colors_are_warmed_at_startup_and_never_requested_on_the_user_path
     app = _app(enable_ford_catalog(catalog), fixed_clock, transport)
 
     async with app.router.lifespan_context(app), _client(app) as client:
+        # Start-up no longer blocks on the warm-up; let the background refresh finish.
+        for _ in range(100):
+            if len(_ford_paths(transport)) >= 2:
+                break
+            await asyncio.sleep(0.01)
         assert _ford_paths(transport) == ["/colors", "/colors"]
         transport.reset_counts()
 

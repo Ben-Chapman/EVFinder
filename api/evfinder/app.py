@@ -88,7 +88,7 @@ def create_app(
 ) -> FastAPI:
     cfg = settings or load_settings()
     clk = clock or SystemClock()
-    cat = catalog or load_catalog(cfg.catalog_dir)
+    cat = catalog or load_catalog(cfg.catalog_dir, validate=cfg.env != "production")
     started_at = clk.now()
 
     owns_transport = transport is None
@@ -143,6 +143,7 @@ def create_app(
         cfg.geo_dir,
         tolerance_miles=cfg.geo_distance_tolerance_miles,
         tolerance_ratio=cfg.geo_distance_tolerance_ratio,
+        lazy=True,
     )
     active_registry = registry or build_default_registry(cfg, clock=clk)
 

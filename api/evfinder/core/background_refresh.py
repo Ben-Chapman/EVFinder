@@ -32,7 +32,7 @@ from evfinder.upstream.types import UpstreamTransport
 
 Sleep = Callable[[float], Awaitable[None]]
 
-DEFAULT_WARMUP_TIMEOUT_SECONDS = 5.0
+DEFAULT_WARMUP_TIMEOUT_SECONDS = 0.0
 DEFAULT_RETRY_DELAY_SECONDS = 60.0
 
 
@@ -59,16 +59,17 @@ class BackgroundRefresher:
         self._first_attempts: list[asyncio.Event] = []
 
     async def start(self, *, warmup_timeout: float = DEFAULT_WARMUP_TIMEOUT_SECONDS) -> None:
-        """Launch the refresh loops and wait (bounded) for each adapter's first attempt.
+        """Launch the refresh loops; optionally wait (bounded) for each adapter's first attempt.
 
-        The warm-up wait runs during application start-up, before the server accepts requests, so
-        the first searches see warm caches without any refresh sitting on a user request path.
+        By default (``warmup_timeout <= 0``) this returns immediately so the server binds its port
+        without blocking on upstream network calls; caches warm in the background. A positive
+        timeout waits up to that long for every adapter's first attempt.
         """
         for adapter_id, adapter in self._targets:
             first_attempt = asyncio.Event()
             self._first_attempts.append(first_attempt)
             self._tasks.append(asyncio.create_task(self._run(adapter_id, adapter, first_attempt)))
-        if not self._first_attempts:
+        if warmup_timeout <= 0 or not self._first_attempts:
             return
         with contextlib.suppress(TimeoutError):
             await asyncio.wait_for(

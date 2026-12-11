@@ -95,7 +95,7 @@ async def test_start_waits_for_first_refresh_then_reschedules_at_the_adapter_int
     fake, sleep = _FakeRefreshable(), _GatedSleep()
     refresher = _refresher(fake, sleep)
 
-    await refresher.start()
+    await refresher.start(warmup_timeout=1.0)
     await _settle()
 
     assert fake.read_timeouts == [7.5]  # the per-adapter timeout, applied to the background call
@@ -114,7 +114,7 @@ async def test_failed_refresh_is_logged_and_retried_on_the_short_delay(
     refresher = _refresher(fake, sleep)
 
     with caplog.at_level(logging.WARNING, logger="evfinder"):
-        await refresher.start()
+        await refresher.start(warmup_timeout=1.0)
         await _settle()
 
     assert sleep.delays == [60.0]
@@ -127,6 +127,13 @@ async def test_failed_refresh_is_logged_and_retried_on_the_short_delay(
     assert len(fake.read_timeouts) == 2  # the loop survived the failure
     assert sleep.delays == [60.0, 1800.0]  # and went back to the normal interval on success
     await refresher.stop()
+
+
+async def test_default_start_returns_immediately_even_when_upstream_hangs() -> None:
+    refresher = _refresher(_HangingRefreshable(), _GatedSleep())
+
+    await asyncio.wait_for(refresher.start(), timeout=0.5)  # no warm-up wait by default
+    await refresher.stop()  # cancels the hung refresh without raising
 
 
 async def test_start_is_bounded_by_the_warmup_timeout_when_upstream_hangs() -> None:
@@ -171,3 +178,49 @@ async def test_one_failing_nameplate_never_skips_the_other_palette() -> None:
 
     assert adapter.colors_cache.lookup("e-transit", "YZ") == ("Oxford White", None)
     assert adapter.colors_cache.lookup("mach-e", "PN4LH")[1] == "COLORS_CACHE_MISS"
+
+
+class _StubFordTransport:
+    """Delegates to the cassette transport but fails the first nameplate (mach-e) its own way."""
+
+    def __init__(self, inner: CassetteTransport, failure: BaseException) -> None:
+        self._inner = inner
+        self._failure = failure
+
+    async def send(self, request, *, read_timeout=None):  # type: ignore[no-untyped-def]
+        if (request.params or {}).get("nameplate") == "mach-e":
+            raise self._failure
+        return await self._inner.send(request, read_timeout=read_timeout)
+
+
+def _stub_transport(failure: BaseException) -> UpstreamTransport:
+    inner = CassetteTransport()
+    register_ford_e2e_routes(inner)
+    return cast(UpstreamTransport, _StubFordTransport(inner, failure))
+
+
+async def test_concurrent_partial_upstream_error_still_caches_the_other_palette() -> None:
+    adapter = FordAdapter(colors_cache=FordColorsCache(clock=FixedClock(_NOW)))
+    failure = UpstreamError("first")
+
+    with pytest.raises(UpstreamError) as caught:
+        await adapter.refresh_colors(transport=_stub_transport(failure))
+
+    assert caught.value is failure
+    assert adapter.colors_cache.lookup("e-transit", "YZ") == ("Oxford White", None)
+
+
+async def test_concurrent_unexpected_error_propagates_after_caching_the_other_palette() -> None:
+    adapter = FordAdapter(colors_cache=FordColorsCache(clock=FixedClock(_NOW)))
+
+    with pytest.raises(RuntimeError, match="bug"):
+        await adapter.refresh_colors(transport=_stub_transport(RuntimeError("bug")))
+
+    assert adapter.colors_cache.lookup("e-transit", "YZ") == ("Oxford White", None)
+
+
+async def test_concurrent_cancellation_is_never_swallowed() -> None:
+    adapter = FordAdapter(colors_cache=FordColorsCache(clock=FixedClock(_NOW)))
+
+    with pytest.raises(asyncio.CancelledError):
+        await adapter.refresh_colors(transport=_stub_transport(asyncio.CancelledError()))

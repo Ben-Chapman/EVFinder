@@ -307,3 +307,20 @@ def test_no_private_spec_references_in_public_api_and_delivery_files() -> None:
         text = path.read_text(encoding="utf-8")
         for token in forbidden:
             assert token not in text, f"Private reference {token!r} leaked in {path}"
+
+
+def test_importing_the_app_does_not_import_heavy_start_up_modules() -> None:
+    """GCS client + jsonschema are lazy so they stay off the container start-up path."""
+    import subprocess
+    import sys
+
+    code = (
+        "import sys, evfinder.app\n"
+        "heavy = [m for m in ('google.cloud.storage', 'jsonschema') if m in sys.modules]\n"
+        "print(','.join(heavy))\n"
+    )
+    result = subprocess.run(
+        [sys.executable, "-c", code], check=False, capture_output=True, text=True
+    )
+    assert result.returncode == 0, result.stderr
+    assert result.stdout.strip() == ""

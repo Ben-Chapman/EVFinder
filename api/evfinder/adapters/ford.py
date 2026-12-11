@@ -17,6 +17,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import math
 import re
 from dataclasses import dataclass
@@ -638,20 +639,31 @@ class FordAdapter:
         One nameplate failing never skips the others: every palette is attempted, and the first
         upstream failure is re-raised afterwards so the caller logs it and retries soon.
         """
+
+        async def _fetch(nameplate: str) -> dict[str, str]:
+            req = self.build_colors_request(nameplate)
+            resp = await transport.send(req, read_timeout=read_timeout)
+            return self.parse_colors_response(resp)
+
+        results = await asyncio.gather(*(_fetch(n) for n in nameplates), return_exceptions=True)
+        for result in results:
+            if isinstance(result, BaseException) and not isinstance(result, Exception):
+                raise result  # e.g. CancelledError: never swallow.
         refreshed: dict[str, dict[str, str]] = {}
-        first_failure: UpstreamError | None = None
-        for nameplate in nameplates:
-            try:
-                req = self.build_colors_request(nameplate)
-                resp = await transport.send(req, read_timeout=read_timeout)
-                palette = self.parse_colors_response(resp)
-            except UpstreamError as exc:
-                first_failure = first_failure or exc
-                continue
-            self._colors_cache.put(nameplate, palette)
-            refreshed[nameplate] = palette
-        if first_failure is not None:
-            raise first_failure
+        first_upstream: UpstreamError | None = None
+        first_unexpected: Exception | None = None
+        for nameplate, result in zip(nameplates, results, strict=True):
+            if isinstance(result, UpstreamError):
+                first_upstream = first_upstream or result
+            elif isinstance(result, Exception):
+                first_unexpected = first_unexpected or result
+            elif not isinstance(result, BaseException):
+                self._colors_cache.put(nameplate, result)
+                refreshed[nameplate] = result
+        if first_unexpected is not None:
+            raise first_unexpected
+        if first_upstream is not None:
+            raise first_upstream
         return refreshed
 
     async def refresh_background(

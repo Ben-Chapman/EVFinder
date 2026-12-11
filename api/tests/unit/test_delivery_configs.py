@@ -52,7 +52,7 @@ def test_dockerfile_multistage_nonroot_and_single_version() -> None:
     assert "evfinder.app:create_app" in text
 
 
-def test_dockerfile_exec_entrypoint_and_uvicorn_standard() -> None:
+def test_dockerfile_exec_entrypoint_and_explicit_uvicorn_deps() -> None:
     """Runtime image launches uvicorn directly via exec-form ENTRYPOINT with uvloop + httptools."""
     raw = (_REPO_ROOT / "Dockerfile").read_text(encoding="utf-8")
     assert "/bin/sh" not in raw
@@ -86,7 +86,9 @@ def test_dockerfile_exec_entrypoint_and_uvicorn_standard() -> None:
 
     pyproject = tomllib.loads((_REPO_ROOT / "api" / "pyproject.toml").read_text(encoding="utf-8"))
     dependencies = pyproject["project"]["dependencies"]
-    assert any(dep.startswith("uvicorn[standard]") for dep in dependencies)
+    names = {re.split(r"[<>=\[ ]", dep, maxsplit=1)[0] for dep in dependencies}
+    assert {"uvicorn", "uvloop", "httptools"} <= names
+    assert not any(dep.startswith("uvicorn[") for dep in dependencies)
 
 
 def test_dockerignore_and_gcloudignore_exclude_private_docs_and_local_artifacts() -> None:

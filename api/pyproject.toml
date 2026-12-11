@@ -12,7 +12,9 @@ dependencies = [
   "pydantic>=2.14.4",
   "pydantic-settings>=2.16.4",
   "pyyaml>=6.0.4",
-  "uvicorn[standard]>=0.56.0",
+  "httptools>=0.9.0",
+  "uvicorn>=0.56.0",
+  "uvloop>=0.24.0",
 ]
 
 [dependency-groups]

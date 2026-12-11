@@ -31,9 +31,6 @@ from collections.abc import Callable
 from datetime import UTC, datetime
 from typing import Any, Literal, Protocol
 
-from google.api_core.exceptions import NotFound
-from google.cloud import storage  # type: ignore[import-untyped]
-
 from evfinder.clock import Clock
 from evfinder.core.cache import Cache, CacheEntry
 from evfinder.core.observability import MetricsRecorder, emit_event
@@ -79,9 +76,7 @@ def hash_cache_key(key: str, *, prefix: str = "cache/v1/") -> tuple[str, str]:
 
 
 def _is_not_found(exc: Exception) -> bool:
-    return isinstance(exc, (NotFound, FileNotFoundError, KeyError)) or (
-        getattr(exc, "code", None) == 404
-    )
+    return isinstance(exc, (FileNotFoundError, KeyError)) or getattr(exc, "code", None) == 404
 
 
 def _encode_envelope(entry: CacheEntry) -> str:
@@ -155,7 +150,7 @@ class GcsCache:
         self._prefix = normalize_prefix(prefix)
         self._timeout = timeout_seconds
         self._injected_bucket = bucket
-        self._client_factory = client_factory or (lambda: storage.Client(project=None))
+        self._client_factory = client_factory
         self._client: Any | None = None
         self._bucket: GcsBucketLike | None = bucket
         self._init_lock = threading.Lock()
@@ -171,7 +166,12 @@ class GcsCache:
         with self._init_lock:
             if self._bucket is not None:
                 return self._bucket
-            client = self._client_factory()
+            if self._client_factory is None:
+                from google.cloud import storage  # type: ignore[import-untyped]
+
+                client = storage.Client(project=None)
+            else:
+                client = self._client_factory()
             # Prime lazy HTTP session under the lock so parallel worker threads share one session.
             _ = getattr(client, "_http", None)
             bucket: GcsBucketLike = client.bucket(self._bucket_name)
