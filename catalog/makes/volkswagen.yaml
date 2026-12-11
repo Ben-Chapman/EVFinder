@@ -1,0 +1,33 @@
+# Make catalog entry (CAT-001). Validated by catalog.schema.json.
+slug: volkswagen
+name: "Volkswagen"
+brandColor: "#001e50"
+adapter: volkswagen
+availability:
+  enabled: true
+models:
+  - slug: "id.4"
+    displayName: "ID.4"
+    bodyStyle: "SUV"
+    lifecycle: active
+    commercial: false
+    supportedYears: [2025, 2026]
+    aliases: ["id4"]
+    showcase:
+      - {file: "2025-vw-id.4-1", focus: "48% 76%"}
+    upstream:
+      code: "BQIE"
+    capabilities: {hasDetail: true, hasWindowSticker: false, hasDealerVdp: true, needsGeo: true}
+  - slug: "id.buzz"
+    displayName: "ID. Buzz"
+    bodyStyle: "Van"
+    lifecycle: active
+    commercial: false
+    supportedYears: [2025]
+    aliases: ["buzz", "idbuzz"]
+    showcase:
+      - {file: "2025-vw-id.buzz-5", focus: "56% 62%"}
+      - {file: "2025-vw-id.buzz-2", focus: "42% 64%"}
+    upstream:
+      code: "BQII"
+    capabilities: {hasDetail: true, hasWindowSticker: false, hasDealerVdp: true, needsGeo: true}

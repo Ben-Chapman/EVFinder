@@ -1,0 +1,1655 @@
+{
+  "$defs": {
+    "Attribution": {
+      "additionalProperties": false,
+      "properties": {
+        "disclaimer": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Disclaimer"
+        },
+        "sourceLabel": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sourcelabel"
+        }
+      },
+      "title": "Attribution",
+      "type": "object"
+    },
+    "Availability": {
+      "additionalProperties": false,
+      "properties": {
+        "date": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Date"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "IN_STOCK",
+            "IN_TRANSIT",
+            "IN_PRODUCTION",
+            "UNKNOWN"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "label",
+        "date"
+      ],
+      "title": "Availability",
+      "type": "object"
+    },
+    "CatalogCapabilities": {
+      "additionalProperties": false,
+      "properties": {
+        "hasDealerVdp": {
+          "title": "Hasdealervdp",
+          "type": "boolean"
+        },
+        "hasDetail": {
+          "title": "Hasdetail",
+          "type": "boolean"
+        },
+        "hasWindowSticker": {
+          "title": "Haswindowsticker",
+          "type": "boolean"
+        },
+        "needsGeo": {
+          "title": "Needsgeo",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "hasDetail",
+        "hasWindowSticker",
+        "hasDealerVdp",
+        "needsGeo"
+      ],
+      "title": "CatalogCapabilities",
+      "type": "object"
+    },
+    "CatalogMakeOut": {
+      "additionalProperties": false,
+      "properties": {
+        "brandColor": {
+          "title": "Brandcolor",
+          "type": "string"
+        },
+        "enabled": {
+          "title": "Enabled",
+          "type": "boolean"
+        },
+        "models": {
+          "items": {
+            "$ref": "#/$defs/CatalogModelOut"
+          },
+          "title": "Models",
+          "type": "array"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "notice": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CatalogNotice"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "slug": {
+          "title": "Slug",
+          "type": "string"
+        }
+      },
+      "required": [
+        "slug",
+        "name",
+        "brandColor",
+        "enabled",
+        "models"
+      ],
+      "title": "CatalogMakeOut",
+      "type": "object"
+    },
+    "CatalogModelOut": {
+      "additionalProperties": false,
+      "properties": {
+        "aliases": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Aliases",
+          "type": "array"
+        },
+        "bodyStyle": {
+          "title": "Bodystyle",
+          "type": "string"
+        },
+        "capabilities": {
+          "$ref": "#/$defs/CatalogCapabilities"
+        },
+        "commercial": {
+          "title": "Commercial",
+          "type": "boolean"
+        },
+        "displayName": {
+          "title": "Displayname",
+          "type": "string"
+        },
+        "enabled": {
+          "title": "Enabled",
+          "type": "boolean"
+        },
+        "lifecycle": {
+          "enum": [
+            "active",
+            "winding-down"
+          ],
+          "title": "Lifecycle",
+          "type": "string"
+        },
+        "notice": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CatalogNotice"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "showcase": {
+          "items": {
+            "$ref": "#/$defs/CatalogPhoto"
+          },
+          "title": "Showcase",
+          "type": "array"
+        },
+        "slug": {
+          "title": "Slug",
+          "type": "string"
+        },
+        "supportedYears": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Supportedyears",
+          "type": "array"
+        }
+      },
+      "required": [
+        "slug",
+        "displayName",
+        "bodyStyle",
+        "lifecycle",
+        "commercial",
+        "supportedYears",
+        "aliases",
+        "showcase",
+        "capabilities",
+        "enabled"
+      ],
+      "title": "CatalogModelOut",
+      "type": "object"
+    },
+    "CatalogNotice": {
+      "additionalProperties": false,
+      "properties": {
+        "body": {
+          "title": "Body",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Url"
+        }
+      },
+      "required": [
+        "title",
+        "body"
+      ],
+      "title": "CatalogNotice",
+      "type": "object"
+    },
+    "CatalogPhoto": {
+      "additionalProperties": false,
+      "properties": {
+        "file": {
+          "title": "File",
+          "type": "string"
+        },
+        "focus": {
+          "title": "Focus",
+          "type": "string"
+        }
+      },
+      "required": [
+        "file",
+        "focus"
+      ],
+      "title": "CatalogPhoto",
+      "type": "object"
+    },
+    "CatalogResponse": {
+      "additionalProperties": false,
+      "properties": {
+        "defaultModelKey": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Defaultmodelkey"
+        },
+        "makes": {
+          "items": {
+            "$ref": "#/$defs/CatalogMakeOut"
+          },
+          "title": "Makes",
+          "type": "array"
+        },
+        "map": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MapConfig"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "modelYearWindow": {
+          "$ref": "#/$defs/YearWindow"
+        }
+      },
+      "required": [
+        "modelYearWindow",
+        "makes"
+      ],
+      "title": "CatalogResponse",
+      "type": "object"
+    },
+    "ClientErrorAccepted": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "const": "OK",
+          "default": "OK",
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "title": "ClientErrorAccepted",
+      "type": "object"
+    },
+    "ClientErrorIn": {
+      "additionalProperties": false,
+      "properties": {
+        "appVersion": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Appversion",
+          "type": "string"
+        },
+        "errorMessage": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "title": "Errormessage",
+          "type": "string"
+        },
+        "userAgent": {
+          "maxLength": 1024,
+          "minLength": 1,
+          "title": "Useragent",
+          "type": "string"
+        }
+      },
+      "required": [
+        "errorMessage",
+        "userAgent",
+        "appVersion"
+      ],
+      "title": "ClientErrorIn",
+      "type": "object"
+    },
+    "Dealer": {
+      "additionalProperties": false,
+      "properties": {
+        "address": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Address"
+        },
+        "city": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "City"
+        },
+        "code": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Code"
+        },
+        "geo": {
+          "$ref": "#/$defs/Geo"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "phone": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Phone"
+        },
+        "state": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "State"
+        },
+        "websiteUrl": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Websiteurl"
+        },
+        "zip": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Zip"
+        }
+      },
+      "required": [
+        "name",
+        "geo"
+      ],
+      "title": "Dealer",
+      "type": "object"
+    },
+    "DetailItem": {
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "section": {
+          "anyOf": [
+            {
+              "enum": [
+                "Pricing",
+                "Performance",
+                "Drivetrain & range",
+                "Options & packages",
+                "Order & production",
+                "Logistics",
+                "Specs & warranty",
+                "Dealer"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Section"
+        },
+        "value": {
+          "title": "Value",
+          "type": "string"
+        }
+      },
+      "required": [
+        "label",
+        "value"
+      ],
+      "title": "DetailItem",
+      "type": "object"
+    },
+    "DetailMedia": {
+      "additionalProperties": false,
+      "properties": {
+        "angles": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Angles"
+        },
+        "hotlinkOnly": {
+          "title": "Hotlinkonly",
+          "type": "boolean"
+        },
+        "primary": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MediaPrimary"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "hotlinkOnly"
+      ],
+      "title": "DetailMedia",
+      "type": "object"
+    },
+    "ErrorBody": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "detail": {
+          "anyOf": [
+            {},
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Detail"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "requestId": {
+          "title": "Requestid",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "message",
+        "requestId"
+      ],
+      "title": "ErrorBody",
+      "type": "object"
+    },
+    "ErrorEnvelope": {
+      "additionalProperties": false,
+      "properties": {
+        "error": {
+          "$ref": "#/$defs/ErrorBody"
+        }
+      },
+      "required": [
+        "error"
+      ],
+      "title": "ErrorEnvelope",
+      "type": "object"
+    },
+    "Geo": {
+      "additionalProperties": false,
+      "properties": {
+        "lat": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Lat"
+        },
+        "lon": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Lon"
+        },
+        "precision": {
+          "enum": [
+            "EXACT",
+            "ADDRESS",
+            "ZIP",
+            "CITY",
+            "NONE"
+          ],
+          "title": "Precision",
+          "type": "string"
+        }
+      },
+      "required": [
+        "lat",
+        "lon",
+        "precision"
+      ],
+      "title": "Geo",
+      "type": "object"
+    },
+    "InventoryMeta": {
+      "additionalProperties": false,
+      "properties": {
+        "complete": {
+          "title": "Complete",
+          "type": "boolean"
+        },
+        "disclaimers": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Disclaimers",
+          "type": "array"
+        },
+        "fetchedAt": {
+          "format": "date-time",
+          "title": "Fetchedat",
+          "type": "string"
+        },
+        "origin": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SearchOrigin"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "returned": {
+          "title": "Returned",
+          "type": "integer"
+        },
+        "scopeLabel": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Scopelabel"
+        },
+        "source": {
+          "title": "Source",
+          "type": "string"
+        },
+        "totalReported": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Totalreported"
+        },
+        "totalsAllowed": {
+          "title": "Totalsallowed",
+          "type": "boolean"
+        },
+        "unreportedFields": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Unreportedfields",
+          "type": "array"
+        },
+        "warnings": {
+          "items": {
+            "$ref": "#/$defs/Warning"
+          },
+          "title": "Warnings",
+          "type": "array"
+        },
+        "years": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Years",
+          "type": "array"
+        }
+      },
+      "required": [
+        "years",
+        "totalReported",
+        "returned",
+        "complete",
+        "warnings",
+        "unreportedFields",
+        "totalsAllowed",
+        "fetchedAt",
+        "source"
+      ],
+      "title": "InventoryMeta",
+      "type": "object"
+    },
+    "InventoryQuery": {
+      "additionalProperties": false,
+      "properties": {
+        "make": {
+          "title": "Make",
+          "type": "string"
+        },
+        "model": {
+          "title": "Model",
+          "type": "string"
+        },
+        "radius": {
+          "title": "Radius",
+          "type": "integer"
+        },
+        "zip": {
+          "title": "Zip",
+          "type": "string"
+        }
+      },
+      "required": [
+        "make",
+        "model",
+        "zip",
+        "radius"
+      ],
+      "title": "InventoryQuery",
+      "type": "object"
+    },
+    "InventoryResponse": {
+      "additionalProperties": false,
+      "properties": {
+        "dealers": {
+          "additionalProperties": {
+            "$ref": "#/$defs/Dealer"
+          },
+          "title": "Dealers",
+          "type": "object"
+        },
+        "meta": {
+          "$ref": "#/$defs/InventoryMeta"
+        },
+        "query": {
+          "$ref": "#/$defs/InventoryQuery"
+        },
+        "vehicles": {
+          "items": {
+            "$ref": "#/$defs/Vehicle"
+          },
+          "title": "Vehicles",
+          "type": "array"
+        }
+      },
+      "required": [
+        "query",
+        "vehicles",
+        "dealers",
+        "meta"
+      ],
+      "title": "InventoryResponse",
+      "type": "object"
+    },
+    "Links": {
+      "additionalProperties": false,
+      "properties": {
+        "dealerVehiclePage": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dealervehiclepage"
+        },
+        "onlineSales": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Onlinesales"
+        },
+        "windowSticker": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Windowsticker"
+        }
+      },
+      "title": "Links",
+      "type": "object"
+    },
+    "Listing": {
+      "additionalProperties": false,
+      "description": "API-004 snapshot: the record without search-relative fields, plus its dealer.",
+      "properties": {
+        "attribution": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Attribution"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "availability": {
+          "$ref": "#/$defs/Availability"
+        },
+        "dealer": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Dealer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "dealerCode": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Dealercode"
+        },
+        "drivetrain": {
+          "enum": [
+            "AWD",
+            "RWD",
+            "FWD",
+            "4WD",
+            "UNKNOWN"
+          ],
+          "title": "Drivetrain",
+          "type": "string"
+        },
+        "drivetrainLabel": {
+          "title": "Drivetrainlabel",
+          "type": "string"
+        },
+        "exteriorColor": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Exteriorcolor"
+        },
+        "exteriorColorFamily": {
+          "anyOf": [
+            {
+              "enum": [
+                "WHITE",
+                "BLACK",
+                "GRAY",
+                "SILVER",
+                "BLUE",
+                "RED",
+                "GREEN",
+                "BROWN",
+                "ORANGE_YELLOW",
+                "OTHER"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Exteriorcolorfamily"
+        },
+        "exteriorSwatchHex": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Exteriorswatchhex"
+        },
+        "interiorColor": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Interiorcolor"
+        },
+        "interiorSwatchHex": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Interiorswatchhex"
+        },
+        "links": {
+          "$ref": "#/$defs/Links"
+        },
+        "make": {
+          "title": "Make",
+          "type": "string"
+        },
+        "makeSlug": {
+          "title": "Makeslug",
+          "type": "string"
+        },
+        "media": {
+          "$ref": "#/$defs/Media"
+        },
+        "model": {
+          "title": "Model",
+          "type": "string"
+        },
+        "modelSlug": {
+          "title": "Modelslug",
+          "type": "string"
+        },
+        "modelVariant": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Modelvariant"
+        },
+        "modelYear": {
+          "title": "Modelyear",
+          "type": "integer"
+        },
+        "msrp": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Msrp"
+        },
+        "pricing": {
+          "$ref": "#/$defs/Pricing"
+        },
+        "retrievedAt": {
+          "format": "date-time",
+          "title": "Retrievedat",
+          "type": "string"
+        },
+        "seller": {
+          "$ref": "#/$defs/Seller"
+        },
+        "trim": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Trim"
+        },
+        "upstreamDaysOnLot": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Upstreamdaysonlot"
+        },
+        "vin": {
+          "title": "Vin",
+          "type": "string"
+        }
+      },
+      "required": [
+        "vin",
+        "make",
+        "makeSlug",
+        "model",
+        "modelSlug",
+        "modelVariant",
+        "modelYear",
+        "trim",
+        "exteriorColor",
+        "exteriorColorFamily",
+        "exteriorSwatchHex",
+        "interiorColor",
+        "drivetrain",
+        "drivetrainLabel",
+        "msrp",
+        "pricing",
+        "availability",
+        "seller",
+        "dealerCode",
+        "upstreamDaysOnLot",
+        "media",
+        "links",
+        "attribution",
+        "dealer",
+        "retrievedAt"
+      ],
+      "title": "Listing",
+      "type": "object"
+    },
+    "MapConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "styleDark": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Styledark"
+        },
+        "styleLight": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Stylelight"
+        }
+      },
+      "title": "MapConfig",
+      "type": "object"
+    },
+    "Media": {
+      "additionalProperties": false,
+      "properties": {
+        "attribution": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Attribution"
+        },
+        "hotlinkOnly": {
+          "title": "Hotlinkonly",
+          "type": "boolean"
+        },
+        "primary": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MediaPrimary"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "hotlinkOnly"
+      ],
+      "title": "Media",
+      "type": "object"
+    },
+    "MediaPrimary": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "RENDER",
+            "PHOTO"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "profileUrl": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Profileurl"
+        },
+        "profileVariants": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/MediaVariant"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Profilevariants"
+        },
+        "url": {
+          "title": "Url",
+          "type": "string"
+        },
+        "variants": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/MediaVariant"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Variants"
+        }
+      },
+      "required": [
+        "url",
+        "kind"
+      ],
+      "title": "MediaPrimary",
+      "type": "object"
+    },
+    "MediaVariant": {
+      "additionalProperties": false,
+      "properties": {
+        "url": {
+          "title": "Url",
+          "type": "string"
+        },
+        "width": {
+          "title": "Width",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "width",
+        "url"
+      ],
+      "title": "MediaVariant",
+      "type": "object"
+    },
+    "Pricing": {
+      "additionalProperties": false,
+      "properties": {
+        "advertised": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Advertised"
+        }
+      },
+      "required": [
+        "advertised"
+      ],
+      "title": "Pricing",
+      "type": "object"
+    },
+    "SearchOrigin": {
+      "additionalProperties": false,
+      "description": "Server-resolved ZIP centroid for map framing (VIEW-004, SRCH-007).",
+      "properties": {
+        "lat": {
+          "title": "Lat",
+          "type": "number"
+        },
+        "lng": {
+          "title": "Lng",
+          "type": "number"
+        },
+        "zip": {
+          "title": "Zip",
+          "type": "string"
+        }
+      },
+      "required": [
+        "zip",
+        "lat",
+        "lng"
+      ],
+      "title": "SearchOrigin",
+      "type": "object"
+    },
+    "Seller": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "enum": [
+            "DEALER",
+            "MANUFACTURER_DIRECT"
+          ],
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "title": "Seller",
+      "type": "object"
+    },
+    "Vehicle": {
+      "additionalProperties": false,
+      "description": "RES-001 record as delivered inside an inventory response.",
+      "properties": {
+        "attribution": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Attribution"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "availability": {
+          "$ref": "#/$defs/Availability"
+        },
+        "dealerCode": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Dealercode"
+        },
+        "detailRef": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Detailref"
+        },
+        "distanceMiles": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Distancemiles"
+        },
+        "drivetrain": {
+          "enum": [
+            "AWD",
+            "RWD",
+            "FWD",
+            "4WD",
+            "UNKNOWN"
+          ],
+          "title": "Drivetrain",
+          "type": "string"
+        },
+        "drivetrainLabel": {
+          "title": "Drivetrainlabel",
+          "type": "string"
+        },
+        "exteriorColor": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Exteriorcolor"
+        },
+        "exteriorColorFamily": {
+          "anyOf": [
+            {
+              "enum": [
+                "WHITE",
+                "BLACK",
+                "GRAY",
+                "SILVER",
+                "BLUE",
+                "RED",
+                "GREEN",
+                "BROWN",
+                "ORANGE_YELLOW",
+                "OTHER"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Exteriorcolorfamily"
+        },
+        "exteriorSwatchHex": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Exteriorswatchhex"
+        },
+        "interiorColor": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Interiorcolor"
+        },
+        "interiorSwatchHex": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Interiorswatchhex"
+        },
+        "links": {
+          "$ref": "#/$defs/Links"
+        },
+        "make": {
+          "title": "Make",
+          "type": "string"
+        },
+        "makeSlug": {
+          "title": "Makeslug",
+          "type": "string"
+        },
+        "media": {
+          "$ref": "#/$defs/Media"
+        },
+        "model": {
+          "title": "Model",
+          "type": "string"
+        },
+        "modelSlug": {
+          "title": "Modelslug",
+          "type": "string"
+        },
+        "modelVariant": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Modelvariant"
+        },
+        "modelYear": {
+          "title": "Modelyear",
+          "type": "integer"
+        },
+        "msrp": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Msrp"
+        },
+        "pricing": {
+          "$ref": "#/$defs/Pricing"
+        },
+        "seller": {
+          "$ref": "#/$defs/Seller"
+        },
+        "trim": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Trim"
+        },
+        "upstreamDaysOnLot": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Upstreamdaysonlot"
+        },
+        "vin": {
+          "title": "Vin",
+          "type": "string"
+        }
+      },
+      "required": [
+        "vin",
+        "make",
+        "makeSlug",
+        "model",
+        "modelSlug",
+        "modelVariant",
+        "modelYear",
+        "trim",
+        "exteriorColor",
+        "exteriorColorFamily",
+        "exteriorSwatchHex",
+        "interiorColor",
+        "drivetrain",
+        "drivetrainLabel",
+        "msrp",
+        "pricing",
+        "availability",
+        "seller",
+        "dealerCode",
+        "upstreamDaysOnLot",
+        "media",
+        "links",
+        "attribution",
+        "distanceMiles",
+        "detailRef"
+      ],
+      "title": "Vehicle",
+      "type": "object"
+    },
+    "VersionResponse": {
+      "additionalProperties": false,
+      "properties": {
+        "apiVersion": {
+          "title": "Apiversion",
+          "type": "string"
+        }
+      },
+      "required": [
+        "apiVersion"
+      ],
+      "title": "VersionResponse",
+      "type": "object"
+    },
+    "VinDetailResponse": {
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "items": {
+            "$ref": "#/$defs/DetailItem"
+          },
+          "title": "Items",
+          "type": "array"
+        },
+        "links": {
+          "$ref": "#/$defs/Links"
+        },
+        "listing": {
+          "$ref": "#/$defs/Listing"
+        },
+        "media": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DetailMedia"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "vin": {
+          "title": "Vin",
+          "type": "string"
+        }
+      },
+      "required": [
+        "vin",
+        "listing",
+        "items",
+        "links"
+      ],
+      "title": "VinDetailResponse",
+      "type": "object"
+    },
+    "Warning": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "params": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Params"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "title": "Warning",
+      "type": "object"
+    },
+    "YearWindow": {
+      "additionalProperties": false,
+      "properties": {
+        "first": {
+          "title": "First",
+          "type": "integer"
+        },
+        "last": {
+          "title": "Last",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "first",
+        "last"
+      ],
+      "title": "YearWindow",
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EVFinder API"
+}

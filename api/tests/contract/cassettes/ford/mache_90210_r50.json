@@ -1,0 +1,1712 @@
+{
+  "pagination": {
+    "nextCursor": null,
+    "pageSize": 50,
+    "totalResults": 50
+  },
+  "searchContext": {
+    "generatedAt": "2026-12-09T01:46:45.571Z",
+    "postalCode": "90210",
+    "radius": 50
+  },
+  "vehicles": [
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:45.571Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Santa Monica",
+        "distanceMiles": 5.94,
+        "name": "Santa Monica Ford",
+        "state": "California"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "drivetrain": "rwd",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~D2VCM.~DR--B.~EN-EH.~PN4LH.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 49975,
+        "netPriceAfterIncentives": 45475
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3R77TMA11633/USA%7C00969%7CF71026%7CF/90404",
+      "vin": "3FMTK3R77TMA11633",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:45.571Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Santa Monica",
+        "distanceMiles": 5.94,
+        "name": "Santa Monica Ford",
+        "state": "California"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "drivetrain": "rwd",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~CHABB.~D2VCM.~DR--B.~EN-EH.~PNZAT.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 50855,
+        "netPriceAfterIncentives": 46355
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3R76TMA11879/USA%7C00969%7CF71026%7CF/90404",
+      "vin": "3FMTK3R76TMA11879",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:45.571Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Santa Monica",
+        "distanceMiles": 5.94,
+        "name": "Santa Monica Ford",
+        "state": "California"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Select",
+      "drivetrain": "rwd",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~D2VCN.~DR--B.~EN-EM.~PN4HR.~YZBAB]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 42720,
+        "netPriceAfterIncentives": 38220
+      },
+      "trim": "Select",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK1R48TMA05494/USA%7C00969%7CF71026%7CF/90404",
+      "vin": "3FMTK1R48TMA05494",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:45.571Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Santa Monica",
+        "distanceMiles": 5.94,
+        "name": "Santa Monica Ford",
+        "state": "California"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Select",
+      "drivetrain": "rwd",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~D2VCN.~DR--B.~EN-EM.~PN4HR.~YZBAB]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 42720,
+        "netPriceAfterIncentives": 38220
+      },
+      "trim": "Select",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK1R40TMA08695/USA%7C00969%7CF71026%7CF/90404",
+      "vin": "3FMTK1R40TMA08695",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:45.571Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Santa Monica",
+        "distanceMiles": 5.94,
+        "name": "Santa Monica Ford",
+        "state": "California"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Select",
+      "drivetrain": "rwd",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~D2VCN.~DR--B.~EN-EM.~PNZAT.~YZBAB]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 41925,
+        "netPriceAfterIncentives": 37425
+      },
+      "trim": "Select",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK1R49TMA04239/USA%7C00969%7CF71026%7CF/90404",
+      "vin": "3FMTK1R49TMA04239",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:45.571Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Santa Monica",
+        "distanceMiles": 5.94,
+        "name": "Santa Monica Ford",
+        "state": "California"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Select",
+      "drivetrain": "rwd",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~BY1AL.~D2VCN.~DR--B.~EN-EM.~J5XAF.~PNZAT.~YZBAB]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 43425,
+        "netPriceAfterIncentives": 38925
+      },
+      "trim": "Select",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK1R47TMA05017/USA%7C00969%7CF71026%7CF/90404",
+      "vin": "3FMTK1R47TMA05017",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:45.571Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Santa Monica",
+        "distanceMiles": 5.94,
+        "name": "Santa Monica Ford",
+        "state": "California"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~D2VCM.~DR--F.~EN-EJ.~PN4A7.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 52130,
+        "netPriceAfterIncentives": 47630
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU2TMA05593/USA%7C00969%7CF71026%7CF/90404",
+      "vin": "3FMTK3SU2TMA05593",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:45.571Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Santa Monica",
+        "distanceMiles": 5.94,
+        "name": "Santa Monica Ford",
+        "state": "California"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "drivetrain": "rwd",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000Y0.~D2VCM.~DR--B.~EN-EH.~PN4BZ.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 48906,
+        "netPriceAfterIncentives": 44406
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3R71TMA26757/USA%7C00969%7CF71026%7CF/90404",
+      "vin": "3FMTK3R71TMA26757",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:45.571Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Santa Monica",
+        "distanceMiles": 5.94,
+        "name": "Santa Monica Ford",
+        "state": "California"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "drivetrain": "rwd",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000Y0.~ADQAB.~CHABB.~D2VCM.~DBCAM.~DR--B.~EN-EM.~PN4GL.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 48750,
+        "netPriceAfterIncentives": 44250
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3R43TMA33277/USA%7C00969%7CF71026%7CF/90404",
+      "vin": "3FMTK3R43TMA33277",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:45.571Z",
+        "status": "in_transit"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Santa Monica",
+        "distanceMiles": 5.94,
+        "name": "Santa Monica Ford",
+        "state": "California"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "drivetrain": "rwd",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~ABFBR.~CHABB.~D2VCN.~DBCAM.~DR--B.~EN-EH.~PNZAT.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 55750,
+        "netPriceAfterIncentives": 51250
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3R78TMA31955/USA%7C00969%7CF71026%7CF/90404",
+      "vin": "3FMTK3R78TMA31955",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:45.571Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Los Angeles",
+        "distanceMiles": 6.77,
+        "name": "Airport Marina Ford",
+        "state": "California"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Select",
+      "drivetrain": "rwd",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~D2VA4.~DR--B.~EN-EM.~PN4HR.~YZBAB]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 41975,
+        "netPriceAfterIncentives": 37475
+      },
+      "trim": "Select",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK1R40TMA20538/USA%7C05563%7CF71015%7CF/90045",
+      "vin": "3FMTK1R40TMA20538",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:45.571Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Los Angeles",
+        "distanceMiles": 6.77,
+        "name": "Airport Marina Ford",
+        "state": "California"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "drivetrain": "rwd",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~CHABB.~D2VCM.~DBCAM.~DR--B.~EN-EH.~PN4JZ.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 52600,
+        "netPriceAfterIncentives": 48100
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3R7XTMA21623/USA%7C05563%7CF71015%7CF/90045",
+      "vin": "3FMTK3R7XTMA21623",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:45.571Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Los Angeles",
+        "distanceMiles": 6.77,
+        "name": "Airport Marina Ford",
+        "state": "California"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Select",
+      "drivetrain": "rwd",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~CJDAS.~D2VCN.~DR--B.~EN-EM.~PN4HR.~YZBAB]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 42575,
+        "netPriceAfterIncentives": 38075
+      },
+      "trim": "Select",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK1R40TMA25514/USA%7C05563%7CF71015%7CF/90045",
+      "vin": "3FMTK1R40TMA25514",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:45.571Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Los Angeles",
+        "distanceMiles": 6.77,
+        "name": "Airport Marina Ford",
+        "state": "California"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "drivetrain": "rwd",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000Y0.~CHABB.~D2VCM.~DBCAM.~DR--B.~EN-EM.~PN4HR.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 48595,
+        "netPriceAfterIncentives": 44095
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3R45TMA26735/USA%7C05563%7CF71015%7CF/90045",
+      "vin": "3FMTK3R45TMA26735",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:45.571Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Los Angeles",
+        "distanceMiles": 6.77,
+        "name": "Airport Marina Ford",
+        "state": "California"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Select",
+      "drivetrain": "rwd",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~CJDAS.~D2VCN.~DR--B.~EN-EM.~PN4LH.~YZBAB]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 42575,
+        "netPriceAfterIncentives": 38075
+      },
+      "trim": "Select",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK1R46TMA28563/USA%7C05563%7CF71015%7CF/90045",
+      "vin": "3FMTK1R46TMA28563",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:45.571Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Los Angeles",
+        "distanceMiles": 6.77,
+        "name": "Airport Marina Ford",
+        "state": "California"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Select",
+      "drivetrain": "rwd",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~D2VA4.~DR--B.~EN-EM.~PN4LH.~YZBAB]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 41830,
+        "netPriceAfterIncentives": 37330
+      },
+      "trim": "Select",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK1R40TMA28820/USA%7C05563%7CF71015%7CF/90045",
+      "vin": "3FMTK1R40TMA28820",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:45.571Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Los Angeles",
+        "distanceMiles": 6.77,
+        "name": "Airport Marina Ford",
+        "state": "California"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Select",
+      "drivetrain": "rwd",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~D2VA4.~DR--B.~EN-EM.~PN4HR.~YZBAB]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 41830,
+        "netPriceAfterIncentives": 37330
+      },
+      "trim": "Select",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK1R45TMA28795/USA%7C05563%7CF71015%7CF/90045",
+      "vin": "3FMTK1R45TMA28795",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:45.571Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Los Angeles",
+        "distanceMiles": 6.77,
+        "name": "Airport Marina Ford",
+        "state": "California"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "drivetrain": "rwd",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~D2VCM.~DBCAM.~DR--B.~EN-EH.~PN4F2.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 50720,
+        "netPriceAfterIncentives": 46220
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3R74TMA31516/USA%7C05563%7CF71015%7CF/90045",
+      "vin": "3FMTK3R74TMA31516",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:45.571Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Los Angeles",
+        "distanceMiles": 6.77,
+        "name": "Airport Marina Ford",
+        "state": "California"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Select",
+      "drivetrain": "rwd",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~D2VA4.~DR--B.~EN-EM.~PN4F2.~YZBAB]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 41330,
+        "netPriceAfterIncentives": 36830
+      },
+      "trim": "Select",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK1R46TMA32581/USA%7C05563%7CF71015%7CF/90045",
+      "vin": "3FMTK1R46TMA32581",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:45.571Z",
+        "status": "in_transit"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Los Angeles",
+        "distanceMiles": 6.77,
+        "name": "Airport Marina Ford",
+        "state": "California"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Select",
+      "drivetrain": "rwd",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~CJDAS.~D2VCN.~DR--B.~EN-EM.~PN4LH.~YZBAB]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 42575,
+        "netPriceAfterIncentives": 38075
+      },
+      "trim": "Select",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK1R43TMA31324/USA%7C05563%7CF71015%7CF/90045",
+      "vin": "3FMTK1R43TMA31324",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:45.571Z",
+        "status": "in_transit"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Los Angeles",
+        "distanceMiles": 6.77,
+        "name": "Airport Marina Ford",
+        "state": "California"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "drivetrain": "rwd",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~ABFBR.~CHABB.~D2VCN.~DBCAM.~DR--B.~EN-EH.~PN4HR.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 56240,
+        "netPriceAfterIncentives": 51740
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3R77TMA31543/USA%7C05563%7CF71015%7CF/90045",
+      "vin": "3FMTK3R77TMA31543",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:45.571Z",
+        "status": "in_transit"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Los Angeles",
+        "distanceMiles": 6.77,
+        "name": "Airport Marina Ford",
+        "state": "California"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Select",
+      "drivetrain": "rwd",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~D2VA4.~DR--B.~EN-EM.~PN4LH.~YZBAB]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 41830,
+        "netPriceAfterIncentives": 37330
+      },
+      "trim": "Select",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK1R4XTMA31742/USA%7C05563%7CF71015%7CF/90045",
+      "vin": "3FMTK1R4XTMA31742",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:45.571Z",
+        "status": "in_transit"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Los Angeles",
+        "distanceMiles": 6.77,
+        "name": "Airport Marina Ford",
+        "state": "California"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "drivetrain": "rwd",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~D2VCM.~DBCAM.~DR--B.~EN-EH.~PN4HR.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 51220,
+        "netPriceAfterIncentives": 46720
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3R77TMA31817/USA%7C05563%7CF71015%7CF/90045",
+      "vin": "3FMTK3R77TMA31817",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:45.571Z",
+        "status": "in_transit"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Los Angeles",
+        "distanceMiles": 6.77,
+        "name": "Airport Marina Ford",
+        "state": "California"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "drivetrain": "rwd",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~D2VCM.~DBCAM.~DR--B.~EN-EM.~PN4HR.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 45970,
+        "netPriceAfterIncentives": 41470
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3R47TMA32276/USA%7C05563%7CF71015%7CF/90045",
+      "vin": "3FMTK3R47TMA32276",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:45.571Z",
+        "status": "in_transit"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Los Angeles",
+        "distanceMiles": 6.77,
+        "name": "Airport Marina Ford",
+        "state": "California"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Select",
+      "drivetrain": "rwd",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~D2VA4.~DR--B.~EN-EM.~PN4GL.~YZBAB]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 41330,
+        "netPriceAfterIncentives": 36830
+      },
+      "trim": "Select",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK1R4XTMA32129/USA%7C05563%7CF71015%7CF/90045",
+      "vin": "3FMTK1R4XTMA32129",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:45.571Z",
+        "status": "in_transit"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Los Angeles",
+        "distanceMiles": 6.77,
+        "name": "Airport Marina Ford",
+        "state": "California"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Select",
+      "drivetrain": "rwd",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~D2VA4.~DR--B.~EN-EM.~PN4BZ.~YZBAB]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 40835,
+        "netPriceAfterIncentives": 36335
+      },
+      "trim": "Select",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK1R41TMA32231/USA%7C05563%7CF71015%7CF/90045",
+      "vin": "3FMTK1R41TMA32231",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:45.571Z",
+        "status": "in_transit"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Los Angeles",
+        "distanceMiles": 6.77,
+        "name": "Airport Marina Ford",
+        "state": "California"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "drivetrain": "rwd",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~D2VCM.~DBCAM.~DR--B.~EN-EH.~PN4LH.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 50875,
+        "netPriceAfterIncentives": 46375
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3R73TMA31961/USA%7C05563%7CF71015%7CF/90045",
+      "vin": "3FMTK3R73TMA31961",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:45.571Z",
+        "status": "in_transit"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Los Angeles",
+        "distanceMiles": 6.77,
+        "name": "Airport Marina Ford",
+        "state": "California"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "drivetrain": "rwd",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~CHABB.~D2VCM.~DBCAM.~DR--B.~EN-EH.~PN4LH.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 53245,
+        "netPriceAfterIncentives": 48745
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3R77TMA32563/USA%7C05563%7CF71015%7CF/90045",
+      "vin": "3FMTK3R77TMA32563",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:45.571Z",
+        "status": "in_transit"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Los Angeles",
+        "distanceMiles": 6.77,
+        "name": "Airport Marina Ford",
+        "state": "California"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "drivetrain": "rwd",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~D2VCM.~DBCAM.~DR--B.~EN-EH.~PNZAT.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 50080,
+        "netPriceAfterIncentives": 45580
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3R75TMA33310/USA%7C05563%7CF71015%7CF/90045",
+      "vin": "3FMTK3R75TMA33310",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:45.571Z",
+        "status": "in_transit"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Los Angeles",
+        "distanceMiles": 6.77,
+        "name": "Airport Marina Ford",
+        "state": "California"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Select",
+      "drivetrain": "rwd",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~D2VA4.~DR--B.~EN-EM.~PN4HR.~YZBAB]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 41830,
+        "netPriceAfterIncentives": 37330
+      },
+      "trim": "Select",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK1R42TMA32495/USA%7C05563%7CF71015%7CF/90045",
+      "vin": "3FMTK1R42TMA32495",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:45.571Z",
+        "status": "in_transit"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Los Angeles",
+        "distanceMiles": 6.77,
+        "name": "Airport Marina Ford",
+        "state": "California"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "drivetrain": "rwd",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~D2VCM.~DBCAM.~DR--B.~EN-EH.~PN4BZ.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 50225,
+        "netPriceAfterIncentives": 45725
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3R79TMA34427/USA%7C05563%7CF71015%7CF/90045",
+      "vin": "3FMTK3R79TMA34427",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:45.571Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "North Hollywood",
+        "distanceMiles": 6.8,
+        "name": "Sunrise Ford of North Hollywood",
+        "state": "California"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Select",
+      "drivetrain": "rwd",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~BY1AL.~D2VA4.~DR--B.~EN-EM.~J5XAF.~PN4GL.~YZBAB]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 43175,
+        "netPriceAfterIncentives": 38675
+      },
+      "trim": "Select",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK1R40TMA19826/USA%7C08925%7CF71019%7CF/91601",
+      "vin": "3FMTK1R40TMA19826",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:45.571Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "North Hollywood",
+        "distanceMiles": 6.8,
+        "name": "Sunrise Ford of North Hollywood",
+        "state": "California"
+      },
+      "displayName": "2026 Ford Mustang Mach-E GT",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000H3.~ABFBP.~BY1AL.~CHABB.~D2FDC.~DBCAM.~DR--E.~EN-EL.~PN4HR.~YZCBA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 63140,
+        "netPriceAfterIncentives": 58640
+      },
+      "trim": "GT",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK4SX0TMA01316/USA%7C08925%7CF71019%7CF/91601",
+      "vin": "3FMTK4SX0TMA01316",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:45.571Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "North Hollywood",
+        "distanceMiles": 6.8,
+        "name": "Sunrise Ford of North Hollywood",
+        "state": "California"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "drivetrain": "rwd",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~ADQAB.~CHABB.~D2VCM.~DBCAM.~DR--B.~EN-EH.~PN4LH.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 54490,
+        "netPriceAfterIncentives": 49990
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3R75TMA01893/USA%7C08925%7CF71019%7CF/91601",
+      "vin": "3FMTK3R75TMA01893",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:45.571Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "North Hollywood",
+        "distanceMiles": 6.8,
+        "name": "Sunrise Ford of North Hollywood",
+        "state": "California"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Select",
+      "drivetrain": "rwd",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~BY1AL.~D2VA4.~DR--B.~EN-EM.~J5XAF.~PN4BZ.~YZBAB]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 42680,
+        "netPriceAfterIncentives": 38180
+      },
+      "trim": "Select",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK1R42TMA22985/USA%7C08925%7CF71019%7CF/91601",
+      "vin": "3FMTK1R42TMA22985",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:45.571Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "North Hollywood",
+        "distanceMiles": 6.8,
+        "name": "Sunrise Ford of North Hollywood",
+        "state": "California"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "drivetrain": "rwd",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~ABFBR.~CHABB.~D2VCN.~DBCAM.~DR--B.~EN-EH.~PN4HR.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 56240,
+        "netPriceAfterIncentives": 51740
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3R73TMA16912/USA%7C08925%7CF71019%7CF/91601",
+      "vin": "3FMTK3R73TMA16912",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:45.571Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "North Hollywood",
+        "distanceMiles": 6.8,
+        "name": "Sunrise Ford of North Hollywood",
+        "state": "California"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "drivetrain": "rwd",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~ABFBR.~CHABB.~D2VCN.~DBCAM.~DR--B.~EN-EH.~PN4LH.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 56240,
+        "netPriceAfterIncentives": 51740
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3R76TMA18783/USA%7C08925%7CF71019%7CF/91601",
+      "vin": "3FMTK3R76TMA18783",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:45.571Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "North Hollywood",
+        "distanceMiles": 6.8,
+        "name": "Sunrise Ford of North Hollywood",
+        "state": "California"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "drivetrain": "rwd",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~CHABB.~D2VCM.~DBCAM.~DR--B.~EN-EH.~PN4HR.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 53245,
+        "netPriceAfterIncentives": 48745
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3R71TMA17010/USA%7C08925%7CF71019%7CF/91601",
+      "vin": "3FMTK3R71TMA17010",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:45.571Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "North Hollywood",
+        "distanceMiles": 6.8,
+        "name": "Sunrise Ford of North Hollywood",
+        "state": "California"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "drivetrain": "rwd",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~CHABB.~D2VCM.~DBCAM.~DR--B.~EN-EH.~PN4HR.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 53990,
+        "netPriceAfterIncentives": 49490
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3R71TMA17041/USA%7C08925%7CF71019%7CF/91601",
+      "vin": "3FMTK3R71TMA17041",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:45.571Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "North Hollywood",
+        "distanceMiles": 6.8,
+        "name": "Sunrise Ford of North Hollywood",
+        "state": "California"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "drivetrain": "rwd",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~CHABB.~D2VCM.~DBCAM.~DR--B.~EN-EH.~PNZAT.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 52250,
+        "netPriceAfterIncentives": 47750
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3R79TMA18826/USA%7C08925%7CF71019%7CF/91601",
+      "vin": "3FMTK3R79TMA18826",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:45.571Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "North Hollywood",
+        "distanceMiles": 6.8,
+        "name": "Sunrise Ford of North Hollywood",
+        "state": "California"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "drivetrain": "rwd",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~ABFBR.~ADQAB.~CHABB.~D2VCN.~DBCAM.~DR--B.~EN-EH.~PN4HR.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 57735,
+        "netPriceAfterIncentives": 53235
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3R70TMA19802/USA%7C08925%7CF71019%7CF/91601",
+      "vin": "3FMTK3R70TMA19802",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:45.571Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "North Hollywood",
+        "distanceMiles": 6.8,
+        "name": "Sunrise Ford of North Hollywood",
+        "state": "California"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "drivetrain": "rwd",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~ABFBR.~CHABB.~D2VCN.~DBCAM.~DR--B.~EN-EH.~PNZAT.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 55990,
+        "netPriceAfterIncentives": 51490
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3R73TMA21852/USA%7C08925%7CF71019%7CF/91601",
+      "vin": "3FMTK3R73TMA21852",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:45.571Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "North Hollywood",
+        "distanceMiles": 6.8,
+        "name": "Sunrise Ford of North Hollywood",
+        "state": "California"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "drivetrain": "rwd",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~ABFBR.~CHABB.~D2VCN.~DR--B.~EN-EH.~PN4LH.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 54250,
+        "netPriceAfterIncentives": 49750
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3R78TMA27842/USA%7C08925%7CF71019%7CF/91601",
+      "vin": "3FMTK3R78TMA27842",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:45.571Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "North Hollywood",
+        "distanceMiles": 6.8,
+        "name": "Sunrise Ford of North Hollywood",
+        "state": "California"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Select",
+      "drivetrain": "rwd",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~CJDAS.~D2VCN.~DR--B.~EN-EM.~PN4LH.~YZBAB]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 42575,
+        "netPriceAfterIncentives": 38075
+      },
+      "trim": "Select",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK1R46TMA25369/USA%7C08925%7CF71019%7CF/91601",
+      "vin": "3FMTK1R46TMA25369",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:45.571Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "North Hollywood",
+        "distanceMiles": 6.8,
+        "name": "Sunrise Ford of North Hollywood",
+        "state": "California"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "drivetrain": "rwd",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000Y0.~CHABB.~D2VCM.~DR--B.~EN-EM.~PN4BZ.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 46005,
+        "netPriceAfterIncentives": 41505
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3R4XTMA27945/USA%7C08925%7CF71019%7CF/91601",
+      "vin": "3FMTK3R4XTMA27945",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:45.571Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "North Hollywood",
+        "distanceMiles": 6.8,
+        "name": "Sunrise Ford of North Hollywood",
+        "state": "California"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Select",
+      "drivetrain": "rwd",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~D2VA4.~DR--B.~EN-EM.~PN4LH.~YZBAB]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 41975,
+        "netPriceAfterIncentives": 37475
+      },
+      "trim": "Select",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK1R40TMA26307/USA%7C08925%7CF71019%7CF/91601",
+      "vin": "3FMTK1R40TMA26307",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:45.571Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "North Hollywood",
+        "distanceMiles": 6.8,
+        "name": "Sunrise Ford of North Hollywood",
+        "state": "California"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "drivetrain": "rwd",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~D2VCM.~DR--B.~EN-EH.~PNZAT.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 47890,
+        "netPriceAfterIncentives": 43390
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3R74TMA26123/USA%7C08925%7CF71019%7CF/91601",
+      "vin": "3FMTK3R74TMA26123",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:45.571Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "North Hollywood",
+        "distanceMiles": 6.8,
+        "name": "Sunrise Ford of North Hollywood",
+        "state": "California"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Select",
+      "drivetrain": "rwd",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~CJDAS.~D2VCN.~DR--B.~EN-EM.~PN4LH.~YZBAB]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 42575,
+        "netPriceAfterIncentives": 38075
+      },
+      "trim": "Select",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK1R41TMA28521/USA%7C08925%7CF71019%7CF/91601",
+      "vin": "3FMTK1R41TMA28521",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:45.571Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "North Hollywood",
+        "distanceMiles": 6.8,
+        "name": "Sunrise Ford of North Hollywood",
+        "state": "California"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "drivetrain": "rwd",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~CHABB.~D2VCM.~DBCAM.~DR--B.~EN-EM.~PNZAT.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 47000,
+        "netPriceAfterIncentives": 42500
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3R4XTMA29839/USA%7C08925%7CF71019%7CF/91601",
+      "vin": "3FMTK3R4XTMA29839",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:45.571Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "North Hollywood",
+        "distanceMiles": 6.8,
+        "name": "Sunrise Ford of North Hollywood",
+        "state": "California"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "drivetrain": "rwd",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~D2VCM.~DR--B.~EN-EH.~PN4BZ.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 48730,
+        "netPriceAfterIncentives": 44230
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3R78TMA30126/USA%7C08925%7CF71019%7CF/91601",
+      "vin": "3FMTK3R78TMA30126",
+      "year": 2026
+    }
+  ]
+}

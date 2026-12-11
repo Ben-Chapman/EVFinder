@@ -1,0 +1,785 @@
+{
+  "data": {
+    "baseExteriorColor": [
+      {
+        "count": 134,
+        "displayValue": "Black",
+        "id": "2066841689",
+        "values": [
+          "black"
+        ]
+      },
+      {
+        "count": 127,
+        "displayValue": "White",
+        "id": "-1630353041",
+        "values": [
+          "white"
+        ]
+      },
+      {
+        "count": 109,
+        "displayValue": "Gray",
+        "id": "-1591098657",
+        "values": [
+          "gray"
+        ]
+      },
+      {
+        "count": 55,
+        "displayValue": "Green",
+        "id": "-2079317547",
+        "values": [
+          "green"
+        ]
+      },
+      {
+        "count": 34,
+        "displayValue": "Blue",
+        "id": "-1595876408",
+        "values": [
+          "blue"
+        ]
+      },
+      {
+        "count": 33,
+        "displayValue": "Orange",
+        "id": "-1527672012",
+        "values": [
+          "orange"
+        ]
+      },
+      {
+        "count": 10,
+        "displayValue": "Yellow",
+        "id": "-1604641362",
+        "values": [
+          "yellow"
+        ]
+      }
+    ],
+    "baseInteriorColor": [
+      {
+        "count": 502,
+        "displayValue": "Black",
+        "id": "2066841689",
+        "values": [
+          "black"
+        ]
+      }
+    ],
+    "batteryRange": {
+      "range": {
+        "max": 262.0,
+        "min": 262.0
+      }
+    },
+    "bodyType": [
+      {
+        "count": 502,
+        "displayValue": "SUV",
+        "id": "86597508",
+        "values": [
+          "SUV"
+        ]
+      }
+    ],
+    "cab": [
+      {
+        "count": 502,
+        "displayValue": "SUV",
+        "id": "86597508",
+        "values": [
+          "SUV"
+        ]
+      }
+    ],
+    "cash": {
+      "range": {
+        "max": 39908.0,
+        "min": 24715.0
+      }
+    },
+    "count": 502,
+    "driveType": [
+      {
+        "count": 502,
+        "displayValue": "Front Wheel Drive",
+        "id": "86211589",
+        "values": [
+          "FWD"
+        ]
+      }
+    ],
+    "driveTypeName": [
+      {
+        "count": 502,
+        "displayValue": "Front Wheel Drive",
+        "id": "1057591562",
+        "values": [
+          "Front Wheel Drive"
+        ]
+      }
+    ],
+    "engine": [
+      {
+        "count": 502,
+        "displayValue": "Integral drive unit with electric propulsion",
+        "id": "2093684472",
+        "values": [
+          "Integral drive unit with electric propulsion"
+        ]
+      }
+    ],
+    "exteriorColor": [
+      {
+        "count": 134,
+        "displayValue": "Mosaic Black Metallic",
+        "id": "86220827",
+        "url": "https://cgi.gm.com/mmgprod-us/dynres/prove/singlelayer/pngs/optionImagery/US/chevrolet/2027/1FF48/gmds2/GB8.jpg",
+        "values": [
+          "GB8"
+        ]
+      },
+      {
+        "count": 127,
+        "displayValue": "Summit White",
+        "id": "86220920",
+        "url": "https://cgi.gm.com/mmgprod-us/dynres/prove/singlelayer/pngs/optionImagery/US/chevrolet/2027/1FF48/gmds2/GAZ.jpg",
+        "values": [
+          "GAZ"
+        ]
+      },
+      {
+        "count": 109,
+        "displayValue": "Sterling Grey Metallic",
+        "id": "86242341",
+        "url": "https://cgi.gm.com/mmgprod-us/dynres/prove/singlelayer/pngs/optionImagery/US/chevrolet/2027/1FF48/gmds2/GXD.jpg",
+        "values": [
+          "GXD"
+        ]
+      },
+      {
+        "count": 55,
+        "displayValue": "Relic Green Metallic",
+        "id": "86207404",
+        "url": "https://cgi.gm.com/mmgprod-us/dynres/prove/singlelayer/pngs/optionImagery/US/chevrolet/2027/1FF48/gmds2/G49.jpg",
+        "values": [
+          "G49"
+        ]
+      },
+      {
+        "count": 34,
+        "displayValue": "Marina Blue Metallic",
+        "id": "86221385",
+        "url": "https://cgi.gm.com/mmgprod-us/dynres/prove/singlelayer/pngs/optionImagery/US/chevrolet/2027/1FF48/gmds2/GBJ.jpg",
+        "values": [
+          "GBJ"
+        ]
+      },
+      {
+        "count": 33,
+        "displayValue": "Habanero Orange",
+        "id": "86220331",
+        "url": "https://cgi.gm.com/mmgprod-us/dynres/prove/singlelayer/pngs/optionImagery/US/chevrolet/2027/1FF48/gmds2/GAG.jpg",
+        "values": [
+          "GAG"
+        ]
+      },
+      {
+        "count": 10,
+        "displayValue": "Atomic Yellow",
+        "id": "86207714",
+        "url": "https://cgi.gm.com/mmgprod-us/dynres/prove/singlelayer/pngs/optionImagery/US/chevrolet/2027/1FG48/gmds2/G4C.jpg",
+        "values": [
+          "G4C"
+        ]
+      }
+    ],
+    "fuelEconomy": {
+      "range": {
+        "max": 120.0,
+        "min": 120.0
+      }
+    },
+    "fuelType": [
+      {
+        "count": 502,
+        "displayValue": "Electric Fuel System",
+        "id": "679485484",
+        "values": [
+          "Electric Fuel System"
+        ]
+      }
+    ],
+    "interiorColor": [
+      {
+        "count": 304,
+        "displayValue": "Jet Black with Blue and Gray stitching, Cloth seat trim",
+        "id": "86234963",
+        "url": "https://cgi.gm.com/mmgprod-us/dynres/prove/singlelayer/pngs/optionImagery/US/chevrolet/2027/1FF48/gmds2/H1N.jpg",
+        "values": [
+          "H1N"
+        ]
+      },
+      {
+        "count": 138,
+        "displayValue": "Jet Black with Red stitching, Evotex seat trim",
+        "id": "86272566",
+        "url": "https://cgi.gm.com/mmgprod-us/dynres/prove/singlelayer/pngs/optionImagery/US/chevrolet/2027/1FG48/gmds2/HXR.jpg",
+        "values": [
+          "HXR"
+        ]
+      },
+      {
+        "count": 60,
+        "displayValue": "Jet Black with Blue and Gray stitching, Evotex seat trim",
+        "id": "86235707",
+        "url": "https://cgi.gm.com/mmgprod-us/dynres/prove/singlelayer/pngs/optionImagery/US/chevrolet/2027/1FF48/gmds2/H2G.jpg",
+        "values": [
+          "H2G"
+        ]
+      }
+    ],
+    "keyFeatures": [
+      {
+        "count": 502,
+        "displayValue": "Adaptive Cruise Control",
+        "id": "1384138588",
+        "values": [
+          "Adaptive Cruise Control"
+        ]
+      },
+      {
+        "count": 502,
+        "displayValue": "Automatic Emergency Braking",
+        "id": "866902068",
+        "values": [
+          "Automatic Emergency Braking"
+        ]
+      },
+      {
+        "count": 502,
+        "displayValue": "Forward Collision Alert",
+        "id": "793561829",
+        "values": [
+          "Forward Collision Alert"
+        ]
+      },
+      {
+        "count": 502,
+        "displayValue": "Teen Driver",
+        "id": "-179434038",
+        "values": [
+          "Teen Driver"
+        ]
+      },
+      {
+        "count": 491,
+        "displayValue": "Lane Keep Assist with Lane Departure Warning",
+        "id": "682479036",
+        "values": [
+          "Lane Keep Assist with Lane Departure Warning"
+        ]
+      },
+      {
+        "count": 349,
+        "displayValue": "Heated Seats",
+        "id": "-959327931",
+        "values": [
+          "Heated Seats"
+        ]
+      },
+      {
+        "count": 349,
+        "displayValue": "Heated Steering Wheel",
+        "id": "986342811",
+        "values": [
+          "Heated Steering Wheel"
+        ]
+      },
+      {
+        "count": 86,
+        "displayValue": "HD Surround Vision",
+        "id": "958685948",
+        "values": [
+          "HD Surround Vision"
+        ]
+      },
+      {
+        "count": 86,
+        "displayValue": "Rear Camera Mirror",
+        "id": "447203364",
+        "values": [
+          "Rear Camera Mirror"
+        ]
+      },
+      {
+        "count": 86,
+        "displayValue": "Wireless Charging",
+        "id": "-27933275",
+        "values": [
+          "Wireless Charging"
+        ]
+      },
+      {
+        "count": 63,
+        "displayValue": "Sunroof",
+        "id": "1371391160",
+        "values": [
+          "Sunroof"
+        ]
+      },
+      {
+        "count": 11,
+        "displayValue": "Super Cruise",
+        "id": "1268083144",
+        "values": [
+          "Super Cruise"
+        ]
+      }
+    ],
+    "model": [
+      {
+        "count": 181,
+        "displayValue": "Blazer",
+        "id": "-351736910",
+        "values": [
+          "blazer"
+        ]
+      },
+      {
+        "count": 160,
+        "displayValue": "Blazer EV",
+        "id": "1124199991",
+        "values": [
+          "blazer ev"
+        ]
+      },
+      {
+        "count": 502,
+        "displayValue": "Bolt",
+        "id": "-1595795219",
+        "values": [
+          "bolt"
+        ]
+      },
+      {
+        "count": 898,
+        "displayValue": "Colorado",
+        "id": "1278449945",
+        "values": [
+          "colorado"
+        ]
+      },
+      {
+        "count": 5,
+        "displayValue": "Corvette E-Ray",
+        "id": "-2042325200",
+        "values": [
+          "corvette e-ray"
+        ]
+      },
+      {
+        "count": 56,
+        "displayValue": "Corvette Grand Sport",
+        "id": "-1521875310",
+        "values": [
+          "corvette grand sport"
+        ]
+      },
+      {
+        "count": 12,
+        "displayValue": "Corvette Grand Sport X",
+        "id": "2061620218",
+        "values": [
+          "corvette grand sport x"
+        ]
+      },
+      {
+        "count": 63,
+        "displayValue": "Corvette Stingray",
+        "id": "206285151",
+        "values": [
+          "corvette stingray"
+        ]
+      },
+      {
+        "count": 31,
+        "displayValue": "Corvette Z06",
+        "id": "-68537614",
+        "values": [
+          "corvette z06"
+        ]
+      },
+      {
+        "count": 9,
+        "displayValue": "Corvette ZR1",
+        "id": "-68474343",
+        "values": [
+          "corvette zr1"
+        ]
+      },
+      {
+        "count": 3,
+        "displayValue": "Corvette ZR1X",
+        "id": "-2122703703",
+        "values": [
+          "corvette zr1x"
+        ]
+      },
+      {
+        "count": 835,
+        "displayValue": "Equinox",
+        "id": "-680745471",
+        "values": [
+          "equinox"
+        ]
+      },
+      {
+        "count": 191,
+        "displayValue": "Equinox EV",
+        "id": "745528712",
+        "values": [
+          "equinox ev"
+        ]
+      },
+      {
+        "count": 225,
+        "displayValue": "Express Cargo",
+        "id": "2006740972",
+        "values": [
+          "express cargo"
+        ]
+      },
+      {
+        "count": 12,
+        "displayValue": "Express Passenger",
+        "id": "-1388265138",
+        "values": [
+          "express passenger"
+        ]
+      },
+      {
+        "count": 2992,
+        "displayValue": "Silverado 1500",
+        "id": "-845687011",
+        "values": [
+          "silverado 1500"
+        ]
+      },
+      {
+        "count": 916,
+        "displayValue": "Silverado 2500 HD",
+        "id": "-2137457440",
+        "values": [
+          "silverado 2500 hd"
+        ]
+      },
+      {
+        "count": 65,
+        "displayValue": "Silverado 3500 HD",
+        "id": "-394647105",
+        "values": [
+          "silverado 3500 hd"
+        ]
+      },
+      {
+        "count": 25,
+        "displayValue": "Silverado EV",
+        "id": "2117605424",
+        "values": [
+          "silverado ev"
+        ]
+      },
+      {
+        "count": 480,
+        "displayValue": "Suburban",
+        "id": "-117390704",
+        "values": [
+          "suburban"
+        ]
+      },
+      {
+        "count": 626,
+        "displayValue": "Tahoe",
+        "id": "-1722739737",
+        "values": [
+          "tahoe"
+        ]
+      },
+      {
+        "count": 353,
+        "displayValue": "Trailblazer",
+        "id": "-1010031742",
+        "values": [
+          "trailblazer"
+        ]
+      },
+      {
+        "count": 44,
+        "displayValue": "Trailblazer Limited",
+        "id": "-824808376",
+        "values": [
+          "trailblazer limited"
+        ]
+      },
+      {
+        "count": 1049,
+        "displayValue": "Traverse",
+        "id": "566271792",
+        "values": [
+          "traverse"
+        ]
+      },
+      {
+        "count": 1316,
+        "displayValue": "Trax",
+        "id": "-1579092915",
+        "values": [
+          "trax"
+        ]
+      }
+    ],
+    "modelVariant": [
+      {
+        "count": 502,
+        "displayValue": "Bolt",
+        "id": "-1595795219",
+        "values": [
+          "bolt"
+        ],
+        "yearVariant": [
+          {
+            "count": 364,
+            "displayValue": "LT",
+            "id": "-2020327318",
+            "values": [
+              "2027_1FF48_LT"
+            ]
+          },
+          {
+            "count": 138,
+            "displayValue": "RS",
+            "id": "-1132817902",
+            "values": [
+              "2027_1FG48_RS"
+            ]
+          }
+        ]
+      }
+    ],
+    "packages": [
+      {
+        "count": 12,
+        "description": "<ul><li>All-weather cargo area liner</li><li>All-weather contoured floor liners</li></ul>",
+        "displayValue": "All-Weather Liner Package",
+        "id": "86490806",
+        "values": [
+          "PCU"
+        ]
+      },
+      {
+        "count": 86,
+        "description": "<ul><li>Lane Keep Assist with Lane Departure Warning<sup>1</sup></li><li>120-volt, 3 prong household style power outlet</li><li>Intersection Automatic Emergency Braking<sup>1</sup></li><li>Enhanced Automatic Emergency Braking<sup>1</sup></li><li>Rear Pedestrian Alert<sup>1</sup></li><li>Side Bicyclist Alert<sup>1</sup></li><li>HD Surround Vision<sup>1</sup></li><li>Traffic Sign Recognition<sup>1</sup> </li><li>Active Noise Cancellation</li></ul>",
+        "disclosure": "<sup>1</sup> Safety or driver assistance features are no substitute for the driver's responsibility to operate the vehicle in a safe manner. Read the vehicle Owner's Manual for important feature limitations and information.",
+        "displayValue": "Assisted Driving Package",
+        "id": "86122495",
+        "values": [
+          "CWM"
+        ]
+      },
+      {
+        "count": 34,
+        "description": "<ul><li>Automatic Emergency Braking<sup>1</sup></li><li>Forward Collision Alert<sup>1</sup></li><li>Front Pedestrian Braking<sup>1</sup></li><li>Following Distance Indicator<sup>1</sup></li><li>Lane Keep Assist with Lane Departure Warning<sup>1</sup></li><li>IntelliBeam auto high beams</li></ul>",
+        "disclosure": "<sup>1</sup> Safety or driver assistance features are no substitute for the driver's responsibility to operate the vehicle in a safe manner. Read the vehicle's owner's manual for important feature limitations and information.",
+        "displayValue": "Chevy Safety Assist",
+        "id": "86492201",
+        "values": [
+          "PED"
+        ]
+      },
+      {
+        "count": 211,
+        "description": "<ul><li>Memory settings for the power driver seat and outside mirrors</li><li>Bose<sup>&reg;</sup> Centerpoint<sup>&reg;</sup> Surround Sound 10-speaker audio system</li><li>Outside heated power-adjustable, power-folding and driver-side auto-dimming mirrors with integrated turn signal indicators and puddle lamps</li><li>Heated steering wheel</li><li>Second row outboard heated seats</li><li>Second row power folding bench seat</li><li>Third row power folding bench seat</li><li>LED animated headlamps and tail lamps</li><li>Includes Luxury Package on LT, which includes inside rearview auto-dimming mirror, Universal Home Remote and LED front fog lamps</li><li>May require additional optional equipment</li></ul>",
+        "displayValue": "Comfort Package",
+        "id": "86744479",
+        "values": [
+          "Y55"
+        ]
+      },
+      {
+        "count": 6,
+        "description": "<ul><li>Technology Package</li><ul style=\"list-style-type:circle\"><li>HD Surround Vision with Two Trailer View Camera Provisions<sup>1</sup></li><li>Rear Camera Mirror<sup>1</sup></li><li>Multi-color 15\" Diagonal Head-Up Display<sup>1</sup></li><li>Bed View Camera<sup>1</sup></li></ul><li>Sunroof</li></ul>",
+        "disclosure": "<sup>1</sup> Read the vehicle's owner's manual for important feature limitations and information.",
+        "displayValue": "Denali Ultimate Package",
+        "id": "86492170",
+        "values": [
+          "PEC"
+        ]
+      },
+      {
+        "count": 17,
+        "description": "<ul><li>Dual panel, panoramic, power sunroof with power sunshade</li><li>Gloss Black roof rails</li><li>May require additional optional equipment</li></ul>",
+        "displayValue": "Dual Panel Sunroof Package",
+        "id": "86745316",
+        "values": [
+          "Y5P"
+        ]
+      },
+      {
+        "count": 60,
+        "description": "<ul><li>Jet Black Evotex<sup>&trade;</sup> seating with Blue and Gray stitching</li><ul style=\"list-style-type:circle\"><li>GM's leather alternative seating material is durable, stain-resistant, soft to the touch and gives seats a premium look</li></ul><li>Ventilated driver and front passenger seats</li><li>Rear center armrest with dual cupholders</li><li>May require additional optional equipment</li></ul>",
+        "displayValue": "Evotex Package",
+        "id": "86773805",
+        "values": [
+          "YSE"
+        ]
+      },
+      {
+        "count": 9,
+        "description": "<ul><li>All-weather cargo mat</li><li>Front Row All-weather floor liners</li><li>Second Row All-weather mat</li></ul>",
+        "displayValue": "Floor Liner Package",
+        "id": "86491457",
+        "values": [
+          "PDK"
+        ]
+      },
+      {
+        "count": 11,
+        "description": "<ul><li>Super Cruise, a hands-free driver assistance system for use on compatible roads<sup>1</sup></li><li>Leather-wrapped Super Cruise steering wheel<sup>2</sup> with Alloy paddle shift controls</li><li>12\" diagonal HD color reconfigurable driver cluster</li><li>HD Surround Vision<sup>1</sup></li><li>Surround Vision Recorder<sup>1</sup></li><li>May require additional optional equipment</li></ul>",
+        "disclosure": "<sup>1</sup> Always pay attention while driving and when using Super Cruise. Always use Super Cruise in accordance with local laws. Do not use a hand-held device. Requires active Super Cruise plan or trial. Terms apply. Visit <a href=\"http://www.cadillac.com/supercruise\" target=\"_blank\">http://www.cadillac.com/supercruise</a> for compatible roads and full details.<br/><sup>2</sup> Always pay attention while driving and when using Super Cruise. Do not use a hand-held device. Requires active Super Cruise plan or trial. Terms apply. Visit chevysupercruise.com for compatible roads and full details.",
+        "displayValue": "Super Cruise 1 Package",
+        "id": "86706101",
+        "values": [
+          "WK7"
+        ]
+      },
+      {
+        "count": 181,
+        "description": "<ul><li>Work Truck Convenience Package</li><ul style=\"list-style-type:circle\"><li>Cruise control</li><li>Tinted glass</li><li>Rear-window defogger</li><li>Crew Cab and Double Cab models also include heated power mirrors</li></ul><li>Trailering Package<sup>1</sup></li><ul style=\"list-style-type:circle\"><li>Trailer hitch, 7-pin and 4-pin connectors</li><li>Hitch Guidance<sup>2</sup></li></ul></ul>",
+        "disclosure": "<sup>1</sup> Before you buy a vehicle or use it for trailering, carefully review the trailering section of the Owner's Manual.  The weight of passengers, cargo and options or accessories may reduce the amount you can tow.<br/><sup>2</sup> Safety or driver assistance features are no substitute for the driver's responsibility to operate the vehicle in a safe manner. Read the vehicle Owner's Manual for important feature limitations and information.",
+        "displayValue": "Work Truck Value Package",
+        "id": "86492139",
+        "values": [
+          "PEB"
+        ]
+      }
+    ],
+    "rearWheel": [
+      {
+        "count": 502,
+        "displayValue": "Single",
+        "id": "-853831622",
+        "values": [
+          "Single"
+        ]
+      }
+    ],
+    "rows": [
+      {
+        "count": 502,
+        "displayValue": "2",
+        "id": "89094",
+        "values": [
+          "2"
+        ]
+      }
+    ],
+    "seatsCount": [
+      {
+        "count": 502,
+        "displayValue": "5",
+        "id": "89187",
+        "values": [
+          "5"
+        ]
+      }
+    ],
+    "transmissionSpeed": [
+      {
+        "count": 502,
+        "displayValue": "Transmission, none (electric drive unit)",
+        "id": "-2060718434",
+        "values": [
+          "Transmission, none (electric drive unit)"
+        ]
+      }
+    ],
+    "trim": [
+      {
+        "count": 364,
+        "displayValue": "LT",
+        "id": "2786714",
+        "values": [
+          "LT"
+        ]
+      },
+      {
+        "count": 138,
+        "displayValue": "RS",
+        "id": "2792449",
+        "values": [
+          "RS"
+        ]
+      }
+    ],
+    "vehicleCategory": [
+      {
+        "count": 502,
+        "displayValue": "EV",
+        "id": "2780049",
+        "values": [
+          "EV"
+        ]
+      }
+    ],
+    "vehicleType": [
+      {
+        "count": 502,
+        "displayValue": "SUV",
+        "id": "86597508",
+        "values": [
+          "SUV"
+        ]
+      }
+    ],
+    "wheel": [
+      {
+        "count": 362,
+        "displayValue": "Wheels, 17\" (43.2 cm) Silver painted aluminum",
+        "id": "86565175",
+        "values": [
+          "RSB"
+        ]
+      },
+      {
+        "count": 138,
+        "displayValue": "Wheels, 17\" (43.2 cm) Gloss Black painted aluminum",
+        "id": "86568182",
+        "values": [
+          "RVF"
+        ]
+      },
+      {
+        "count": 2,
+        "displayValue": "Wheels, 17\" (43.2 cm) machined-face aluminum",
+        "id": "86566508",
+        "values": [
+          "RTN"
+        ]
+      }
+    ],
+    "year": [
+      {
+        "count": 502,
+        "displayValue": "2027",
+        "id": "-1642058689",
+        "values": [
+          "2027"
+        ]
+      }
+    ]
+  },
+  "status": "success"
+}

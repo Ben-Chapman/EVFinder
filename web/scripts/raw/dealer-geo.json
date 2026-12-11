@@ -1,0 +1,191 @@
+{
+	"hyundai:CA393": {
+		"lat": 34.17473,
+		"lng": -118.44861,
+		"precision": "ROOFTOP",
+		"query": "5746 Van Nuys Blvd, Van Nuys, CA 91401",
+		"label": "5746, Van Nuys Boulevard, Van Nuys Neighborhood Council District, Los Angeles, Los Angeles County, California, 91401, United States"
+	},
+	"hyundai:CA01S": {
+		"lat": 34.01547,
+		"lng": -118.49635,
+		"precision": "ROOFTOP",
+		"query": "801 Santa Monica Blvd, Santa Monica, CA 90401",
+		"label": "Santa Monica Boulevard, Third Street Promenade, Downtown Santa Monica, Santa Monica, Los Angeles County, California, 90401, United States"
+	},
+	"hyundai:CA01O": {
+		"lat": 34.01098,
+		"lng": -118.28737,
+		"precision": "ROOFTOP",
+		"query": "800 W Martin Luther King Jr Blvd, Los Angeles, CA 90037",
+		"label": "800, West Martin Luther King Junior Boulevard, Exposition Park, Los Angeles, Los Angeles County, California, 90037, United States"
+	},
+	"hyundai:CA02K": {
+		"lat": 34.14137,
+		"lng": -118.25481,
+		"precision": "ROOFTOP",
+		"query": "411 S Brand Blvd, Glendale, CA 91204",
+		"label": "411, South Brand Boulevard, Glendale, Los Angeles County, California, 91204, United States"
+	},
+	"hyundai:CA400": {
+		"lat": 34.26233,
+		"lng": -118.46723,
+		"precision": "ROOFTOP",
+		"query": "10919 Sepulveda Blvd, Mission Hills, CA 91345",
+		"label": "Sepulveda Boulevard, Mission Hills, Mission Hills Neighborhood Council District, Los Angeles, Los Angeles County, California, 91345, United States"
+	},
+	"hyundai:CA335": {
+		"lat": 33.84598,
+		"lng": -118.35413,
+		"precision": "ROOFTOP",
+		"query": "20433 Hawthorne Blvd, Torrance, CA 90503",
+		"label": "South Bay Hyundai, 20433, Hawthorne Boulevard, Delthorne, Torrance, Los Angeles County, California, 90503, United States"
+	},
+	"hyundai:CA296": {
+		"lat": 33.94609,
+		"lng": -118.14523,
+		"precision": "ROOFTOP",
+		"query": "7550 Firestone Blvd, Downey, CA 90241",
+		"label": "Downey Hyundai, 7550, Firestone Boulevard, Downey, Los Angeles County, California, 90241, United States"
+	},
+	"hyundai:CA01P": {
+		"lat": 33.82485,
+		"lng": -118.23446,
+		"precision": "ROOFTOP",
+		"query": "2205 E 223rd St, Carson, CA 90810",
+		"label": "Win Hyundai Carson, 2205, East 223rd Street, Carson, Los Angeles County, California, 90810, United States"
+	},
+	"hyundai:CA01M": {
+		"lat": 34.07038,
+		"lng": -118.0263,
+		"precision": "ROOFTOP",
+		"query": "3462 Peck Rd, El Monte, CA 91731",
+		"label": "3462, Peck Road, Hayes, El Monte, Los Angeles County, California, 91731, United States"
+	},
+	"hyundai:CA323": {
+		"lat": 33.86569,
+		"lng": -118.10182,
+		"precision": "ROOFTOP",
+		"query": "10901 183rd St, Cerritos, CA 90703",
+		"label": "10901, 183rd Street, Cerritos Auto Square, Cerritos, Los Angeles County, California, 90703, United States"
+	},
+	"hyundai:CA01R": {
+		"lat": 34.42043,
+		"lng": -118.55801,
+		"precision": "ROOFTOP",
+		"query": "24135 Creekside Rd, Valencia, CA 91355",
+		"label": "24135, Creekside Road, Valencia, Santa Clarita, Los Angeles County, California, 91355, United States"
+	},
+	"bmw:beverly-hills": {
+		"lat": 34.06206,
+		"lng": -118.33982,
+		"precision": "ROOFTOP",
+		"query": "5070 Wilshire Blvd, Los Angeles, CA 90036",
+		"label": "5070, Wilshire Boulevard, Mid-Wilshire, Los Angeles, Los Angeles County, California, 90036, United States"
+	},
+	"bmw:century-west": {
+		"lat": 34.1563,
+		"lng": -118.36945,
+		"precision": "ROOFTOP",
+		"query": "4245 Lankershim Blvd, North Hollywood, CA 91602",
+		"label": "Lankershim Boulevard, North Hollywood Neighborhood Council District, Los Angeles, Los Angeles County, California, 91602, United States"
+	},
+	"bmw:pacific": {
+		"lat": 34.13703,
+		"lng": -118.25479,
+		"precision": "ROOFTOP",
+		"query": "800 S Brand Blvd, Glendale, CA 91204",
+		"label": "800, South Brand Boulevard, Glendale, Los Angeles County, California, 91204, United States"
+	},
+	"bmw:santa-monica": {
+		"lat": 34.02721,
+		"lng": -118.4817,
+		"precision": "ROOFTOP",
+		"query": "1802 Santa Monica Blvd, Santa Monica, CA 90404",
+		"label": "1802, Santa Monica Boulevard, Santa Monica, Los Angeles County, California, 90404, United States"
+	},
+	"bmw:south-bay": {
+		"lat": 33.86028,
+		"lng": -118.35144,
+		"precision": "ROOFTOP",
+		"query": "18800 Hawthorne Blvd, Torrance, CA 90504",
+		"label": "18800, Hawthorne Boulevard, La Fresa, Torrance, Los Angeles County, California, 90503, United States"
+	},
+	"chevrolet:felix": {
+		"lat": 34.02259,
+		"lng": -118.27944,
+		"precision": "ROOFTOP",
+		"query": "3330 S Figueroa St, Los Angeles, CA 90007",
+		"label": "3330, South Figueroa Street, University Park, Historic South-Central, Los Angeles, Los Angeles County, California, 90007, United States"
+	},
+	"chevrolet:community": {
+		"lat": 34.17498,
+		"lng": -118.3005,
+		"precision": "ROOFTOP",
+		"query": "921 S San Fernando Blvd, Burbank, CA 91502",
+		"label": "921, South San Fernando Boulevard, Burbank, Los Angeles County, California, 91502, United States"
+	},
+	"chevrolet:martin": {
+		"lat": 33.81227,
+		"lng": -118.3509,
+		"precision": "ROOFTOP",
+		"query": "23505 Hawthorne Blvd, Torrance, CA 90505",
+		"label": "23505, Hawthorne Boulevard, Walteria, Southwood, Torrance, Los Angeles County, California, 90505, United States"
+	},
+	"chevrolet:rydell": {
+		"lat": 34.25718,
+		"lng": -118.53865,
+		"precision": "ROOFTOP",
+		"query": "18600 Devonshire St, Northridge, CA 91324",
+		"label": "18600, Devonshire Street, Northridge West Neighborhood Council District, Los Angeles, Los Angeles County, California, 91324, United States"
+	},
+	"ford:90404": {
+		"lat": 34.02879,
+		"lng": -118.47497,
+		"precision": "ZIP_CENTROID",
+		"query": "90404",
+		"label": "90404, Santa Monica, Los Angeles County, California, United States"
+	},
+	"ford:91601": {
+		"lat": 34.16646,
+		"lng": -118.37311,
+		"precision": "ZIP_CENTROID",
+		"query": "91601",
+		"label": "91601, North Hollywood Neighborhood Council District, Los Angeles, Los Angeles County, California, United States"
+	},
+	"ford:90045": {
+		"lat": 33.96513,
+		"lng": -118.39909,
+		"precision": "ZIP_CENTROID",
+		"query": "90045",
+		"label": "90045, Los Angeles, Los Angeles County, California, United States"
+	},
+	"ford:91343": {
+		"lat": 34.23769,
+		"lng": -118.46571,
+		"precision": "ZIP_CENTROID",
+		"query": "91343",
+		"label": "91343, North Hills East Neighborhood Council District, Los Angeles, Los Angeles County, California, United States"
+	},
+	"ford:91801": {
+		"lat": 34.09117,
+		"lng": -118.12757,
+		"precision": "ZIP_CENTROID",
+		"query": "91801",
+		"label": "91801, Alhambra, Los Angeles County, California, United States"
+	},
+	"search:90210": {
+		"lat": 34.09395,
+		"lng": -118.41125,
+		"precision": "ZIP_CENTROID",
+		"query": "90210",
+		"label": "90210, Los Angeles, Los Angeles County, California, United States"
+	},
+	"search:00501": {
+		"lat": 40.78774,
+		"lng": -73.04137,
+		"precision": "ZIP_CENTROID",
+		"query": "00501",
+		"label": "1040 Waverly Avenue, North Patchogue, Town of Brookhaven, Suffolk County, New York, 11742, United States"
+	}
+}

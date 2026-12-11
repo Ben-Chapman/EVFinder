@@ -1,0 +1,7 @@
+{
+  "error": {
+    "code": "INVALID_PARAMETER",
+    "docs": "https://www.ford.com/inventory/docs/agents.md",
+    "message": "Invalid parameter 'postalCode': Invalid input: expected string, received undefined"
+  }
+}

@@ -1,0 +1,339 @@
+{
+  "vehicleCount": 4,
+  "inventoryVehicleCount": 3,
+  "inTransitVehicleCount": 1,
+  "filterSet": {
+    "series": "NAE",
+    "seriesName": "EV6",
+    "year": "2027",
+    "zipCode": "60601",
+    "page": 1,
+    "pageSize": 210,
+    "sortOrder": "DISTANCE_ASC",
+    "status": [
+      "DS",
+      "IT"
+    ],
+    "selectedRange": 200,
+    "currentRange": 200,
+    "criteriaGroups": [
+      {
+        "groupName": "Colors",
+        "alwaysOpenAccordion": false,
+        "componentType": "colors",
+        "groupCriteria": [
+          {
+            "name": "Exterior",
+            "alwaysOpenAccordian": true,
+            "componentType": "colors",
+            "elements": [
+              {
+                "value": "Glacial White Pearl / Black Ro",
+                "active": true,
+                "selected": false,
+                "name": "Glacial White Pearl / Black Ro",
+                "useSwatch": false
+              },
+              {
+                "value": "Glacial White Pearl",
+                "active": true,
+                "selected": false,
+                "name": "Glacial White Pearl",
+                "useSwatch": false
+              },
+              {
+                "value": "Panthera Metal",
+                "active": true,
+                "selected": false,
+                "name": "Panthera Metal",
+                "useSwatch": false
+              },
+              {
+                "value": "Wolf Gray",
+                "active": true,
+                "selected": false,
+                "name": "Wolf Gray",
+                "useSwatch": false
+              },
+              {
+                "value": "Wolf Gray / Black Roof",
+                "active": true,
+                "selected": false,
+                "name": "Wolf Gray / Black Roof",
+                "useSwatch": false
+              },
+              {
+                "value": "Midnight Lake Blue",
+                "active": true,
+                "selected": false,
+                "name": "Midnight Lake Blue",
+                "useSwatch": false
+              },
+              {
+                "value": "Nebular Blue",
+                "active": true,
+                "selected": false,
+                "name": "Nebular Blue",
+                "useSwatch": false
+              },
+              {
+                "value": "Panthera Metal Matte",
+                "active": true,
+                "selected": false,
+                "name": "Panthera Metal Matte",
+                "useSwatch": false
+              },
+              {
+                "value": "Ebony Black",
+                "active": true,
+                "selected": false,
+                "name": "Ebony Black",
+                "useSwatch": false
+              },
+              {
+                "value": "Runway Red",
+                "active": true,
+                "selected": false,
+                "name": "Runway Red",
+                "useSwatch": false
+              }
+            ]
+          },
+          {
+            "name": "Interior",
+            "alwaysOpenAccordian": true,
+            "componentType": "colors",
+            "elements": [
+              {
+                "value": "Black",
+                "active": true,
+                "selected": false,
+                "name": "Black",
+                "useSwatch": false
+              },
+              {
+                "value": "Black / Mild Toffee Brown",
+                "active": true,
+                "selected": false,
+                "name": "Black / Mild Toffee Brown",
+                "useSwatch": false
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "dealers": [
+      {
+        "code": "WI037",
+        "name": "Van Horn Kia of Sheboygan",
+        "url": "http://VHKIASHEBOYGAN.COM",
+        "distance": "129.5",
+        "inventoryCount": 1,
+        "location": {
+          "street1": "3524 Wilgus Avenue ",
+          "street2": null,
+          "city": "Sheboygan",
+          "state": "WI",
+          "zipCode": "53081",
+          "latitude": "43.75974",
+          "longitude": "-87.75469"
+        }
+      },
+      {
+        "code": "IN026",
+        "name": "Kia of Muncie",
+        "url": "http://KIAOFMUNCIE.COM",
+        "distance": "161.2",
+        "inventoryCount": 1,
+        "location": {
+          "street1": "6732 W. Hometown Blvd. ",
+          "street2": null,
+          "city": "Muncie",
+          "state": "IN",
+          "zipCode": "47304",
+          "latitude": "40.21849",
+          "longitude": "-85.46451"
+        }
+      },
+      {
+        "code": "IN018",
+        "name": "Ray Skillman Northeast Kia",
+        "url": "http://RAYSKILLMANNORTHEASTKIA.COM",
+        "distance": "166.9",
+        "inventoryCount": 1,
+        "location": {
+          "street1": "1300 North Shadeland Avenue ",
+          "street2": null,
+          "city": "Indianapolis",
+          "state": "IN",
+          "zipCode": "46219",
+          "latitude": "39.78576",
+          "longitude": "-86.04632"
+        }
+      },
+      {
+        "code": "WI030",
+        "name": "Bergstrom Kia Appleton",
+        "url": "http://WWW.BERGSTROMKIAAPPLETON.COM",
+        "distance": "169.1",
+        "inventoryCount": 1,
+        "location": {
+          "street1": "2445 W. College Avenue ",
+          "street2": null,
+          "city": "Appleton",
+          "state": "WI",
+          "zipCode": "54914",
+          "latitude": "44.26068",
+          "longitude": "-88.4451"
+        }
+      }
+    ]
+  },
+  "inventoryVehicles": [
+    {
+      "year": "2027",
+      "model": "EV6",
+      "modelCode": "NAE5465",
+      "trim": "GTL",
+      "dealer": {
+        "code": "WI037",
+        "name": "Van Horn Kia of Sheboygan",
+        "distance": "129.5",
+        "url": "http://VHKIASHEBOYGAN.COM",
+        "vdp_URL": null
+      },
+      "vin": "5XYC4DJC8VG019947",
+      "msrp": "55575",
+      "dealerPrice": "53889",
+      "seriesId": "NAE",
+      "edwTrim": "GTL AWD",
+      "status": "DS",
+      "extColor": "Nebular Blue",
+      "intColor": "Black",
+      "packageList": null,
+      "exteriorImages": null,
+      "transmission": {
+        "id": 1548169216,
+        "transmission": "Awd Auto"
+      },
+      "drivetrain": {
+        "id": 1906432753,
+        "drivetrain": "All-Wheel Drive (AWD)",
+        "description": "AWD"
+      },
+      "engineCylinders": {
+        "id": 294088969,
+        "engineCylinders": "Electric Motor"
+      }
+    },
+    {
+      "year": "2027",
+      "model": "EV6",
+      "modelCode": "NAE5455",
+      "trim": "WIND",
+      "dealer": {
+        "code": "IN026",
+        "name": "Kia of Muncie",
+        "distance": "161.2",
+        "url": "http://KIAOFMUNCIE.COM",
+        "vdp_URL": null
+      },
+      "vin": "5XYC3DJC9VG020088",
+      "msrp": "50780",
+      "dealerPrice": "49751",
+      "seriesId": "NAE",
+      "edwTrim": "WIND AWD",
+      "status": "DS",
+      "extColor": "Wolf Gray",
+      "intColor": "Black / Mild Toffee Brown",
+      "packageList": null,
+      "exteriorImages": null,
+      "transmission": {
+        "id": 1548169216,
+        "transmission": "Awd Auto"
+      },
+      "drivetrain": {
+        "id": 1906432753,
+        "drivetrain": "All-Wheel Drive (AWD)",
+        "description": "AWD"
+      },
+      "engineCylinders": {
+        "id": 294088969,
+        "engineCylinders": "Electric Motor"
+      }
+    },
+    {
+      "year": "2027",
+      "model": "EV6",
+      "modelCode": "NAE5445",
+      "trim": "LT",
+      "dealer": {
+        "code": "IN018",
+        "name": "Ray Skillman Northeast Kia",
+        "distance": "166.9",
+        "url": "http://RAYSKILLMANNORTHEASTKIA.COM",
+        "vdp_URL": null
+      },
+      "vin": "5XYC3DJC8VG020020",
+      "msrp": "46985",
+      "dealerPrice": "45816",
+      "seriesId": "NAE",
+      "edwTrim": "LT LR AWD",
+      "status": "DS",
+      "extColor": "Midnight Lake Blue",
+      "intColor": "Black",
+      "packageList": null,
+      "exteriorImages": null,
+      "transmission": {
+        "id": 1548169216,
+        "transmission": "Awd Auto"
+      },
+      "drivetrain": {
+        "id": 1906432753,
+        "drivetrain": "All-Wheel Drive (AWD)",
+        "description": "AWD"
+      },
+      "engineCylinders": {
+        "id": 294088969,
+        "engineCylinders": "Electric Motor"
+      }
+    },
+    {
+      "year": "2027",
+      "model": "EV6",
+      "modelCode": "NAE5465",
+      "trim": "GTL",
+      "dealer": {
+        "code": "WI030",
+        "name": "Bergstrom Kia Appleton",
+        "distance": "169.1",
+        "url": "http://WWW.BERGSTROMKIAAPPLETON.COM",
+        "vdp_URL": null
+      },
+      "vin": "5XYC4DJC4VG020058",
+      "msrp": "55580",
+      "dealerPrice": "53630",
+      "seriesId": "NAE",
+      "edwTrim": "GTL AWD",
+      "status": "IT",
+      "extColor": "Panthera Metal Matte",
+      "intColor": "Black",
+      "packageList": null,
+      "exteriorImages": null,
+      "transmission": {
+        "id": 1548169216,
+        "transmission": "Awd Auto"
+      },
+      "drivetrain": {
+        "id": 1906432753,
+        "drivetrain": "All-Wheel Drive (AWD)",
+        "description": "AWD"
+      },
+      "engineCylinders": {
+        "id": 294088969,
+        "engineCylinders": "Electric Motor"
+      }
+    }
+  ]
+}

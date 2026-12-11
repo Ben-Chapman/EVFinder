@@ -1,0 +1,633 @@
+{
+  "data": {
+    "baseExteriorColor": [
+      {
+        "count": 21,
+        "displayValue": "Black",
+        "id": "2066841689",
+        "values": [
+          "black"
+        ]
+      },
+      {
+        "count": 14,
+        "displayValue": "White",
+        "id": "-1630353041",
+        "values": [
+          "white"
+        ]
+      },
+      {
+        "count": 10,
+        "displayValue": "Tan",
+        "id": "87592887",
+        "values": [
+          "tan"
+        ]
+      },
+      {
+        "count": 7,
+        "displayValue": "Gray",
+        "id": "-1591098657",
+        "values": [
+          "gray"
+        ]
+      },
+      {
+        "count": 2,
+        "displayValue": "Blue",
+        "id": "-1595876408",
+        "values": [
+          "blue"
+        ]
+      },
+      {
+        "count": 2,
+        "displayValue": "Silver",
+        "id": "1775075893",
+        "values": [
+          "silver"
+        ]
+      },
+      {
+        "count": 1,
+        "displayValue": "Orange",
+        "id": "-1527672012",
+        "values": [
+          "orange"
+        ]
+      }
+    ],
+    "baseInteriorColor": [
+      {
+        "count": 31,
+        "displayValue": "Black",
+        "id": "2066841689",
+        "values": [
+          "black"
+        ]
+      },
+      {
+        "count": 26,
+        "displayValue": "Brown",
+        "id": "2072819202",
+        "values": [
+          "brown"
+        ]
+      }
+    ],
+    "batteryRange": {
+      "range": {
+        "max": 318.0,
+        "min": 289.0
+      }
+    },
+    "bodyType": [
+      {
+        "count": 57,
+        "displayValue": "Crew Cab",
+        "id": "-1844236675",
+        "values": [
+          "Crew Cab"
+        ]
+      }
+    ],
+    "box": [
+      {
+        "count": 57,
+        "displayValue": "Short Box",
+        "id": "-1109004303",
+        "values": [
+          "Short Box"
+        ]
+      }
+    ],
+    "boxType": [
+      {
+        "count": 57,
+        "displayValue": "Short Box",
+        "id": "-1109004303",
+        "values": [
+          "Short Box"
+        ]
+      }
+    ],
+    "cab": [
+      {
+        "count": 57,
+        "displayValue": "Crew Cab",
+        "id": "-1844236675",
+        "values": [
+          "Crew Cab"
+        ]
+      }
+    ],
+    "cash": {
+      "range": {
+        "max": 136127.0,
+        "min": 91842.0
+      }
+    },
+    "count": 57,
+    "driveType": [
+      {
+        "count": 57,
+        "displayValue": "Four Wheel Drive",
+        "id": "85675351",
+        "values": [
+          "4WD"
+        ]
+      }
+    ],
+    "driveTypeName": [
+      {
+        "count": 57,
+        "displayValue": "Four Wheel Drive",
+        "id": "394431063",
+        "values": [
+          "Four Wheel Drive"
+        ]
+      }
+    ],
+    "engine": [
+      {
+        "count": 57,
+        "displayValue": "Engine, none (Electric Motors)",
+        "id": "-21575932",
+        "values": [
+          "Engine, none (Electric Motors)"
+        ]
+      }
+    ],
+    "exteriorColor": [
+      {
+        "count": 21,
+        "displayValue": "Void Black",
+        "id": "86221106",
+        "url": "https://cgi.gm.com/mmgprod-us/dynres/prove/singlelayer/pngs/optionImagery/US/gmc/2026/TT35743/gmds2/GBA.jpg",
+        "values": [
+          "GBA"
+        ]
+      },
+      {
+        "count": 14,
+        "displayValue": "Interstellar White",
+        "id": "86220920",
+        "url": "https://cgi.gm.com/mmgprod-us/dynres/prove/singlelayer/pngs/optionImagery/US/gmc/2026/TT35743/gmds2/GAZ.jpg",
+        "values": [
+          "GAZ"
+        ]
+      },
+      {
+        "count": 10,
+        "displayValue": "Coastal Dune",
+        "id": "86207187",
+        "url": "https://cgi.gm.com/mmgprod-us/dynres/prove/singlelayer/pngs/optionImagery/US/gmc/2026/TT35743/gmds2/G42.jpg",
+        "values": [
+          "G42"
+        ]
+      },
+      {
+        "count": 9,
+        "displayValue": "Meteorite Metallic",
+        "id": "86233072",
+        "values": [
+          "GNO"
+        ]
+      },
+      {
+        "count": 2,
+        "displayValue": "Graphite Blue Metallic",
+        "id": "86220393",
+        "url": "https://cgi.gm.com/mmgprod-us/dynres/prove/singlelayer/pngs/optionImagery/US/gmc/2026/TT35743/gmds2/GAI.jpg",
+        "values": [
+          "GAI"
+        ]
+      },
+      {
+        "count": 1,
+        "displayValue": "Solar Orange",
+        "id": "86220331",
+        "url": "https://cgi.gm.com/mmgprod-us/dynres/prove/singlelayer/pngs/optionImagery/US/gmc/2026/TT35743/gmds2/GAG.jpg",
+        "values": [
+          "GAG"
+        ]
+      }
+    ],
+    "fuelEconomy": {
+      "range": {
+        "max": 53.0,
+        "min": 48.0
+      }
+    },
+    "fuelType": [
+      {
+        "count": 57,
+        "displayValue": "Electric Fuel System",
+        "id": "679485484",
+        "values": [
+          "Electric Fuel System"
+        ]
+      }
+    ],
+    "interiorColor": [
+      {
+        "count": 31,
+        "displayValue": "Granite Drift, Premium leather-alternative seating surfaces",
+        "id": "86251672",
+        "url": "https://cgi.gm.com/mmgprod-us/dynres/prove/singlelayer/pngs/optionImagery/US/gmc/2026/TT35743/gmds2/HBZ.jpg",
+        "values": [
+          "HBZ"
+        ]
+      },
+      {
+        "count": 26,
+        "displayValue": "Stealth Eclipse, Premium leather-alternative seating surfaces",
+        "id": "86265901",
+        "url": "https://cgi.gm.com/mmgprod-us/dynres/prove/singlelayer/pngs/optionImagery/US/gmc/2026/TT35743/gmds2/HR5.jpg",
+        "values": [
+          "HR5"
+        ]
+      }
+    ],
+    "keyFeatures": [
+      {
+        "count": 57,
+        "displayValue": "Adaptive Cruise Control",
+        "id": "1384138588",
+        "values": [
+          "Adaptive Cruise Control"
+        ]
+      },
+      {
+        "count": 57,
+        "displayValue": "Automatic Emergency Braking",
+        "id": "866902068",
+        "values": [
+          "Automatic Emergency Braking"
+        ]
+      },
+      {
+        "count": 57,
+        "displayValue": "Forward Collision Alert",
+        "id": "793561829",
+        "values": [
+          "Forward Collision Alert"
+        ]
+      },
+      {
+        "count": 57,
+        "displayValue": "HD Surround Vision",
+        "id": "958685948",
+        "values": [
+          "HD Surround Vision"
+        ]
+      },
+      {
+        "count": 57,
+        "displayValue": "Heated Seats",
+        "id": "-959327931",
+        "values": [
+          "Heated Seats"
+        ]
+      },
+      {
+        "count": 57,
+        "displayValue": "Heated Steering Wheel",
+        "id": "986342811",
+        "values": [
+          "Heated Steering Wheel"
+        ]
+      },
+      {
+        "count": 57,
+        "displayValue": "Rear Camera Mirror",
+        "id": "447203364",
+        "values": [
+          "Rear Camera Mirror"
+        ]
+      },
+      {
+        "count": 57,
+        "displayValue": "Super Cruise",
+        "id": "1268083144",
+        "values": [
+          "Super Cruise"
+        ]
+      },
+      {
+        "count": 57,
+        "displayValue": "Teen Driver",
+        "id": "-179434038",
+        "values": [
+          "Teen Driver"
+        ]
+      },
+      {
+        "count": 57,
+        "displayValue": "Wireless Charging",
+        "id": "-27933275",
+        "values": [
+          "Wireless Charging"
+        ]
+      }
+    ],
+    "model": [
+      {
+        "count": 373,
+        "displayValue": "ACADIA",
+        "id": "-1497555035",
+        "values": [
+          "acadia"
+        ]
+      },
+      {
+        "count": 332,
+        "displayValue": "CANYON",
+        "id": "232831578",
+        "values": [
+          "canyon"
+        ]
+      },
+      {
+        "count": 57,
+        "displayValue": "HUMMER EV PICKUP",
+        "id": "-537048835",
+        "values": [
+          "hummer ev pickup"
+        ]
+      },
+      {
+        "count": 73,
+        "displayValue": "HUMMER EV SUV",
+        "id": "1858145901",
+        "values": [
+          "hummer ev suv"
+        ]
+      },
+      {
+        "count": 45,
+        "displayValue": "SAVANA CARGO",
+        "id": "-415388326",
+        "values": [
+          "savana cargo"
+        ]
+      },
+      {
+        "count": 11,
+        "displayValue": "SAVANA PASSENGER",
+        "id": "-972449860",
+        "values": [
+          "savana passenger"
+        ]
+      },
+      {
+        "count": 1399,
+        "displayValue": "SIERRA 1500",
+        "id": "1032441574",
+        "values": [
+          "sierra 1500"
+        ]
+      },
+      {
+        "count": 719,
+        "displayValue": "SIERRA 2500 HD",
+        "id": "-1347746697",
+        "values": [
+          "sierra 2500 hd"
+        ]
+      },
+      {
+        "count": 80,
+        "displayValue": "SIERRA 3500 HD",
+        "id": "395063638",
+        "values": [
+          "sierra 3500 hd"
+        ]
+      },
+      {
+        "count": 37,
+        "displayValue": "SIERRA EV",
+        "id": "-861442503",
+        "values": [
+          "sierra ev"
+        ]
+      },
+      {
+        "count": 195,
+        "displayValue": "TERRAIN",
+        "id": "1848494371",
+        "values": [
+          "terrain"
+        ]
+      },
+      {
+        "count": 230,
+        "displayValue": "YUKON",
+        "id": "-1561033910",
+        "values": [
+          "yukon"
+        ]
+      },
+      {
+        "count": 407,
+        "displayValue": "YUKON XL",
+        "id": "1142969788",
+        "values": [
+          "yukon xl"
+        ]
+      }
+    ],
+    "modelVariant": [
+      {
+        "count": 57,
+        "displayValue": "HUMMER EV Pickup",
+        "id": "-537048835",
+        "values": [
+          "hummer ev pickup"
+        ],
+        "yearVariant": [
+          {
+            "count": 43,
+            "displayValue": "2X",
+            "id": "-1552558230",
+            "values": [
+              "2026_TT35743_2X"
+            ]
+          },
+          {
+            "count": 14,
+            "displayValue": "3X",
+            "id": "-1552557269",
+            "values": [
+              "2026_TT35743_3X"
+            ]
+          }
+        ]
+      }
+    ],
+    "packages": [
+      {
+        "count": 11,
+        "description": "<ul><li>Universal Home Remote</li><li>Rear sliding power window</li><li>Bose<sup>&reg;</sup> Premium Sound System, 7-speakers with subwoofer (RST and LT Trail Boss)</li><li>Hitch Guidance with Hitch View<sup>1</sup></li><li>Trailer Brake Controller</li><li>Trailering App<sup>2</sup></li><li>May require additional optional equipment</li></ul>",
+        "disclosure": "<sup>1</sup> Safety or driver assistance features are no substitute for the driver's responsibility to operate the vehicle in a safe manner. Read the vehicle Owner's Manual for important feature limitations and information.<br/><sup>2</sup> App functionality and features vary with vehicle equipment and trim level. Device data connection may be required. Available on select Apple and Android devices. Some features require connected vehicle services trial or active plan and working electrical system.",
+        "displayValue": "Convenience Package II",
+        "id": "86490558",
+        "values": [
+          "PCM"
+        ]
+      },
+      {
+        "count": 2,
+        "description": "<ul><li>18\" Black aluminum wheels with machined accents</li><li>18\" LT305/70R18 Goodyear<sup>&reg;</sup> Wrangler Territory<sup>&reg;</sup> MT tires</li><li>Skid plates (including front differential, battery and rear differential)</li><li>Electronically locking front differential and Heavy-Duty Ball Spline Half Shafts</li><li>Electronically locking rear differential and Heavy-Duty Ball Spline Half Shafts </li><li>Forward and rearward underbody cameras</li><li>Rear D-Ring recovery hooks</li><li>Rocker protectors with assist steps</li><li>May require additional optional equipment</li></ul>",
+        "displayValue": "Extreme Off-Road Package",
+        "id": "86776316",
+        "values": [
+          "Z6X"
+        ]
+      },
+      {
+        "count": 2,
+        "displayValue": "LPO, Illumination Package",
+        "id": "86492449",
+        "values": [
+          "PEL"
+        ]
+      },
+      {
+        "count": 10,
+        "description": "<ul><li>SLT Convenience Package</li><li>SLT Preferred Package</li><li>Sierra HD Pro Safety Plus Package</li><li>6\" Chrome assist steps</li><li>Spray-on bedliner with GMC Logo</li></ul>",
+        "displayValue": "SLT Premium Package",
+        "id": "86491178",
+        "values": [
+          "PDB"
+        ]
+      },
+      {
+        "count": 11,
+        "description": "<ul><li>Sport pedal cover set</li><li>Emblems in Performance Red</li><li>Front and rear splash guards</li><li>2 front D-Ring recovery hooks<sup>1</sup> in Performance Red</li><ul style=\"list-style-type:circle\"><li>Includes 2 rear D-Ring recovery hooks when the available Extreme Off-Road Package is also ordered </li></ul></ul>",
+        "disclosure": "<sup>1</sup> To avoid the risk of injury, never use recovery hooks to tow a vehicle.",
+        "displayValue": "Sport Package",
+        "id": "86490651",
+        "values": [
+          "PCP"
+        ]
+      }
+    ],
+    "rearWheel": [
+      {
+        "count": 57,
+        "displayValue": "Single",
+        "id": "-853831622",
+        "values": [
+          "Single"
+        ]
+      }
+    ],
+    "rows": [
+      {
+        "count": 57,
+        "displayValue": "2",
+        "id": "89094",
+        "values": [
+          "2"
+        ]
+      }
+    ],
+    "seatsCount": [
+      {
+        "count": 57,
+        "displayValue": "5",
+        "id": "89187",
+        "values": [
+          "5"
+        ]
+      }
+    ],
+    "transmissionSpeed": [
+      {
+        "count": 57,
+        "displayValue": "Transmission, none (electric drive unit)",
+        "id": "-2060718434",
+        "values": [
+          "Transmission, none (electric drive unit)"
+        ]
+      }
+    ],
+    "trim": [
+      {
+        "count": 43,
+        "displayValue": "2X",
+        "id": "2761852",
+        "values": [
+          "2X"
+        ]
+      },
+      {
+        "count": 14,
+        "displayValue": "3X",
+        "id": "2762813",
+        "values": [
+          "3X"
+        ]
+      }
+    ],
+    "vehicleCategory": [
+      {
+        "count": 57,
+        "displayValue": "EV",
+        "id": "2780049",
+        "values": [
+          "EV"
+        ]
+      }
+    ],
+    "vehicleType": [
+      {
+        "count": 57,
+        "displayValue": "Truck",
+        "id": "1672170521",
+        "values": [
+          "Truck"
+        ]
+      }
+    ],
+    "wheel": [
+      {
+        "count": 51,
+        "displayValue": "Wheels, 22\" x 9.5\" Gloss Black Painted Aluminum",
+        "id": "86495735",
+        "values": [
+          "PHY"
+        ]
+      },
+      {
+        "count": 4,
+        "displayValue": "Wheels, 22\" x 9.5\" Premium Finish Painted Aluminum",
+        "id": "86495766",
+        "values": [
+          "PHZ"
+        ]
+      },
+      {
+        "count": 2,
+        "displayValue": "Wheels, 18\" x 9.5\" Black Aluminum with machined accents",
+        "id": "86548559",
+        "values": [
+          "RB9"
+        ]
+      }
+    ],
+    "year": [
+      {
+        "count": 57,
+        "displayValue": "2026",
+        "id": "-1642058720",
+        "values": [
+          "2026"
+        ]
+      }
+    ]
+  },
+  "status": "success"
+}

@@ -1,0 +1,1665 @@
+{
+  "pagination": {
+    "nextCursor": null,
+    "pageSize": 50,
+    "totalResults": 50
+  },
+  "searchContext": {
+    "generatedAt": "2026-12-09T01:46:51.922Z",
+    "postalCode": "60601",
+    "radius": 50
+  },
+  "vehicles": [
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:51.922Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Chicago",
+        "distanceMiles": 8.26,
+        "name": "Metro Ford Sales & Service, Inc.",
+        "state": "Illinois"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Select",
+      "drivetrain": "rwd",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~ADQAB.~CJDAS.~D2VCN.~DBCAM.~DR--B.~EN-EM.~PN4A7.~YZBAB]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 44965,
+        "netPriceAfterIncentives": 40465
+      },
+      "trim": "Select",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK1R43TMA29315/USA%7C01613%7CF41002%7CF/60636",
+      "vin": "3FMTK1R43TMA29315",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:51.922Z",
+        "status": "in_transit"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "North Riverside",
+        "distanceMiles": 9.64,
+        "name": "Zeigler Ford of North Riverside",
+        "state": "Illinois"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~ADQAB.~CHABB.~D2VCM.~DBCAM.~DR--F.~EN-EJ.~PNZAT.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 56155,
+        "netPriceAfterIncentives": 51655
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU9TMA31754/USA%7C05818%7CF41030%7CF/60546",
+      "vin": "3FMTK3SU9TMA31754",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:51.922Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Oak Lawn",
+        "distanceMiles": 13.89,
+        "name": "Napleton Ford of Oak Lawn",
+        "state": "Illinois"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~CHABB.~D2VCH.~DBCAM.~DR--F.~EN-EJ.~PN4LH.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 57045,
+        "netPriceAfterIncentives": 52545
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU8TMA00656/USA%7C05782%7CF41001%7CF/60453",
+      "vin": "3FMTK3SU8TMA00656",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:51.922Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Oak Lawn",
+        "distanceMiles": 13.89,
+        "name": "Napleton Ford of Oak Lawn",
+        "state": "Illinois"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~ABFBR.~CHABB.~D2VCN.~DR--F.~EN-EJ.~PN4A7.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 57495,
+        "netPriceAfterIncentives": 52995
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU3TMA00189/USA%7C05782%7CF41001%7CF/60453",
+      "vin": "3FMTK3SU3TMA00189",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:51.922Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Oak Lawn",
+        "distanceMiles": 13.89,
+        "name": "Napleton Ford of Oak Lawn",
+        "state": "Illinois"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~CHABB.~D2VCM.~DBCAM.~DR--F.~EN-EJ.~PNZAT.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 54905,
+        "netPriceAfterIncentives": 50405
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU1TMA19842/USA%7C05782%7CF41001%7CF/60453",
+      "vin": "3FMTK3SU1TMA19842",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:51.922Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Oak Lawn",
+        "distanceMiles": 13.89,
+        "name": "Napleton Ford of Oak Lawn",
+        "state": "Illinois"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~ABFBR.~CHABB.~D2VCN.~DBCAM.~DR--F.~EN-EJ.~PNZAT.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 57255,
+        "netPriceAfterIncentives": 52755
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU7TMA02592/USA%7C05782%7CF41001%7CF/60453",
+      "vin": "3FMTK3SU7TMA02592",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:51.922Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Oak Lawn",
+        "distanceMiles": 13.89,
+        "name": "Napleton Ford of Oak Lawn",
+        "state": "Illinois"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~ABFBR.~D2VCN.~DR--F.~EN-EJ.~PN4LH.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 55770,
+        "netPriceAfterIncentives": 51270
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SUXTMA04241/USA%7C05782%7CF41001%7CF/60453",
+      "vin": "3FMTK3SUXTMA04241",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:51.922Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Oak Lawn",
+        "distanceMiles": 13.89,
+        "name": "Napleton Ford of Oak Lawn",
+        "state": "Illinois"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~ADQAB.~D2VCM.~DBCAM.~DR--F.~EN-EJ.~PNZAT.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 53875,
+        "netPriceAfterIncentives": 49375
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU0TMA13918/USA%7C05782%7CF41001%7CF/60453",
+      "vin": "3FMTK3SU0TMA13918",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:51.922Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Oak Lawn",
+        "distanceMiles": 13.89,
+        "name": "Napleton Ford of Oak Lawn",
+        "state": "Illinois"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~ADQAB.~D2VCM.~DBCAM.~DR--F.~EN-EJ.~PN4LH.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 54870,
+        "netPriceAfterIncentives": 50370
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU5TMA13915/USA%7C05782%7CF41001%7CF/60453",
+      "vin": "3FMTK3SU5TMA13915",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:51.922Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Oak Lawn",
+        "distanceMiles": 13.89,
+        "name": "Napleton Ford of Oak Lawn",
+        "state": "Illinois"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~ADQAB.~D2VCM.~DBCAM.~DR--F.~EN-EJ.~PN4HR.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 54970,
+        "netPriceAfterIncentives": 50470
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU5TMA19584/USA%7C05782%7CF41001%7CF/60453",
+      "vin": "3FMTK3SU5TMA19584",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:51.922Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Oak Lawn",
+        "distanceMiles": 13.89,
+        "name": "Napleton Ford of Oak Lawn",
+        "state": "Illinois"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~ADQAB.~CHABB.~D2VCM.~DR--F.~EN-EJ.~PN4HR.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 55355,
+        "netPriceAfterIncentives": 50855
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU7TMA01877/USA%7C05782%7CF41001%7CF/60453",
+      "vin": "3FMTK3SU7TMA01877",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:51.922Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Oak Lawn",
+        "distanceMiles": 13.89,
+        "name": "Napleton Ford of Oak Lawn",
+        "state": "Illinois"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~ABFBR.~D2VCN.~DBCAM.~DR--F.~EN-EJ.~PNZAT.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 55875,
+        "netPriceAfterIncentives": 51375
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU9TMA21502/USA%7C05782%7CF41001%7CF/60453",
+      "vin": "3FMTK3SU9TMA21502",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:51.922Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Oak Lawn",
+        "distanceMiles": 13.89,
+        "name": "Napleton Ford of Oak Lawn",
+        "state": "Illinois"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~CHABB.~D2VCM.~DBCAM.~DR--F.~EN-EJ.~PNZAT.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 55995,
+        "netPriceAfterIncentives": 51495
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU5TMA28799/USA%7C05782%7CF41001%7CF/60453",
+      "vin": "3FMTK3SU5TMA28799",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:51.922Z",
+        "status": "in_transit"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Oak Lawn",
+        "distanceMiles": 13.89,
+        "name": "Napleton Ford of Oak Lawn",
+        "state": "Illinois"
+      },
+      "displayName": "2026 Ford Mustang Mach-E GT",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000M5.~BY1AL.~CHABB.~D2FDB.~DBCAM.~DR--E.~EN-EL.~PNZAT.~YZCBA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 62550,
+        "netPriceAfterIncentives": 58050
+      },
+      "trim": "GT",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK4SX0TMA31433/USA%7C05782%7CF41001%7CF/60453",
+      "vin": "3FMTK4SX0TMA31433",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:51.922Z",
+        "status": "in_transit"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Chicago",
+        "distanceMiles": 14.75,
+        "name": "McCarthy Ford, Inc.",
+        "state": "Illinois"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~CHABB.~D2VCM.~DBCAM.~DR--F.~EN-EJ.~PN4LH.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 56245,
+        "netPriceAfterIncentives": 51745
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU6TMA32599/USA%7C04011%7CF41007%7CF/60655",
+      "vin": "3FMTK3SU6TMA32599",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:51.922Z",
+        "status": "in_transit"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Chicago",
+        "distanceMiles": 14.75,
+        "name": "McCarthy Ford, Inc.",
+        "state": "Illinois"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~CHABB.~D2VCM.~DBCAM.~DR--F.~EN-EJ.~PNZAT.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 55005,
+        "netPriceAfterIncentives": 50505
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU6TMA34711/USA%7C04011%7CF41007%7CF/60655",
+      "vin": "3FMTK3SU6TMA34711",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:51.922Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Niles",
+        "distanceMiles": 15.77,
+        "name": "Golf Mill Motor Sales, Inc.",
+        "state": "Illinois"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~ABFBR.~D2VCN.~DR--F.~EN-EJ.~PN4GL.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 53880,
+        "netPriceAfterIncentives": 49380
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU8TMA04173/USA%7C04626%7CF41066%7CF/60714",
+      "vin": "3FMTK3SU8TMA04173",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:51.922Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Niles",
+        "distanceMiles": 15.77,
+        "name": "Golf Mill Motor Sales, Inc.",
+        "state": "Illinois"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~CHABB.~D2VCH.~DR--F.~EN-EJ.~PN4JZ.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 53755,
+        "netPriceAfterIncentives": 49255
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU0TMA02563/USA%7C04626%7CF41066%7CF/60714",
+      "vin": "3FMTK3SU0TMA02563",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:51.922Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Niles",
+        "distanceMiles": 15.77,
+        "name": "Golf Mill Motor Sales, Inc.",
+        "state": "Illinois"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~CHABB.~D2VCH.~DR--F.~EN-EJ.~PN4JZ.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 54405,
+        "netPriceAfterIncentives": 49905
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU0TMA19718/USA%7C04626%7CF41066%7CF/60714",
+      "vin": "3FMTK3SU0TMA19718",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:51.922Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Niles",
+        "distanceMiles": 15.77,
+        "name": "Golf Mill Motor Sales, Inc.",
+        "state": "Illinois"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~D2VCM.~DR--F.~EN-EJ.~PNZAT.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 52130,
+        "netPriceAfterIncentives": 47630
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU7TMA25757/USA%7C04626%7CF41066%7CF/60714",
+      "vin": "3FMTK3SU7TMA25757",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:51.922Z",
+        "status": "in_transit"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Niles",
+        "distanceMiles": 15.77,
+        "name": "Golf Mill Motor Sales, Inc.",
+        "state": "Illinois"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~ABFBR.~CHABB.~D2VCN.~DR--F.~EN-EJ.~PN4HR.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 56405,
+        "netPriceAfterIncentives": 51905
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU5TMA29547/USA%7C04626%7CF41066%7CF/60714",
+      "vin": "3FMTK3SU5TMA29547",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:51.922Z",
+        "status": "in_transit"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Niles",
+        "distanceMiles": 15.77,
+        "name": "Golf Mill Motor Sales, Inc.",
+        "state": "Illinois"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~ABFBR.~CHABB.~D2VCN.~DR--F.~EN-EJ.~PN4BZ.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 55410,
+        "netPriceAfterIncentives": 50910
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU3TMA29434/USA%7C04626%7CF41066%7CF/60714",
+      "vin": "3FMTK3SU3TMA29434",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:51.922Z",
+        "status": "in_transit"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Niles",
+        "distanceMiles": 15.77,
+        "name": "Golf Mill Motor Sales, Inc.",
+        "state": "Illinois"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~ABFBR.~CHABB.~D2VCN.~DR--F.~EN-EJ.~PNZAT.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 55410,
+        "netPriceAfterIncentives": 50910
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU0TMA30220/USA%7C04626%7CF41066%7CF/60714",
+      "vin": "3FMTK3SU0TMA30220",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:51.922Z",
+        "status": "in_transit"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Niles",
+        "distanceMiles": 15.77,
+        "name": "Golf Mill Motor Sales, Inc.",
+        "state": "Illinois"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000Y0.~ADQAB.~CHABB.~D2VCM.~DBCAM.~DR--F.~EN-EJ.~PN4JZ.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 56895,
+        "netPriceAfterIncentives": 52395
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU7TMA34264/USA%7C04626%7CF41066%7CF/60714",
+      "vin": "3FMTK3SU7TMA34264",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:51.922Z",
+        "status": "in_transit"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Niles",
+        "distanceMiles": 15.77,
+        "name": "Golf Mill Motor Sales, Inc.",
+        "state": "Illinois"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000Y0.~ADQAB.~CHABB.~D2VCM.~DBCAM.~DR--F.~EN-EJ.~PN4LH.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 56650,
+        "netPriceAfterIncentives": 52150
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU9TMA31799/USA%7C04626%7CF41066%7CF/60714",
+      "vin": "3FMTK3SU9TMA31799",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:51.922Z",
+        "status": "in_transit"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Niles",
+        "distanceMiles": 15.77,
+        "name": "Golf Mill Motor Sales, Inc.",
+        "state": "Illinois"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~ADQAB.~CHABB.~D2VCM.~DBCAM.~DR--F.~EN-EJ.~PNZAT.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 55160,
+        "netPriceAfterIncentives": 50660
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU3TMA32317/USA%7C04626%7CF41066%7CF/60714",
+      "vin": "3FMTK3SU3TMA32317",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:51.922Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Glenview",
+        "distanceMiles": 16.84,
+        "name": "Bredemann Ford In Glenview",
+        "state": "Illinois"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~ADQAB.~CHABB.~D2VCM.~DBCAM.~DR--F.~EN-EJ.~PN4HR.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 56850,
+        "netPriceAfterIncentives": 52350
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU7TMA01250/USA%7C01554%7CF41077%7CF/60025",
+      "vin": "3FMTK3SU7TMA01250",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:51.922Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Glenview",
+        "distanceMiles": 16.84,
+        "name": "Bredemann Ford In Glenview",
+        "state": "Illinois"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~ABFBR.~D2VCN.~DR--F.~EN-EJ.~PN4BZ.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 54525,
+        "netPriceAfterIncentives": 50025
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU0TMA11957/USA%7C01554%7CF41077%7CF/60025",
+      "vin": "3FMTK3SU0TMA11957",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:51.922Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Glenview",
+        "distanceMiles": 16.84,
+        "name": "Bredemann Ford In Glenview",
+        "state": "Illinois"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~ABFBR.~D2VCN.~DR--F.~EN-EJ.~PN4JZ.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 55020,
+        "netPriceAfterIncentives": 50520
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU7TMA12216/USA%7C01554%7CF41077%7CF/60025",
+      "vin": "3FMTK3SU7TMA12216",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:51.922Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Glenview",
+        "distanceMiles": 16.84,
+        "name": "Bredemann Ford In Glenview",
+        "state": "Illinois"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~ABFBR.~D2VCN.~DBCAM.~DR--F.~EN-EJ.~PN4HR.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 57015,
+        "netPriceAfterIncentives": 52515
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU6TMA11722/USA%7C01554%7CF41077%7CF/60025",
+      "vin": "3FMTK3SU6TMA11722",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:51.922Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Bensenville",
+        "distanceMiles": 17.27,
+        "name": "Elmhurst Ford",
+        "state": "Illinois"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Select",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~ADQAB.~BY1AL.~D2VA4.~DR--F.~EN-EN.~J5XAF.~PN4LH.~YZBAB]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 47280,
+        "netPriceAfterIncentives": 42940
+      },
+      "trim": "Select",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK1S57TMA19812/USA%7C05528%7CF41061%7CF/60106",
+      "vin": "3FMTK1S57TMA19812",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:51.922Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Bensenville",
+        "distanceMiles": 17.27,
+        "name": "Elmhurst Ford",
+        "state": "Illinois"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Select",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~ADQAB.~BY1AL.~D2VA4.~DR--F.~EN-EN.~J5XAF.~PNZAT.~YZBAB]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 46285,
+        "netPriceAfterIncentives": 41945
+      },
+      "trim": "Select",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK1S56TMA20644/USA%7C05528%7CF41061%7CF/60106",
+      "vin": "3FMTK1S56TMA20644",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:51.922Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Bensenville",
+        "distanceMiles": 17.27,
+        "name": "Elmhurst Ford",
+        "state": "Illinois"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Select",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~ADQAB.~BY1AL.~D2VA4.~DR--F.~EN-EN.~J5XAF.~PN4JZ.~YZBAB]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 46780,
+        "netPriceAfterIncentives": 42440
+      },
+      "trim": "Select",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK1S5XTMA21103/USA%7C05528%7CF41061%7CF/60106",
+      "vin": "3FMTK1S5XTMA21103",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:51.922Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Bensenville",
+        "distanceMiles": 17.27,
+        "name": "Elmhurst Ford",
+        "state": "Illinois"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~ABFBR.~CHABB.~D2VCN.~DBCAM.~DR--F.~EN-EJ.~PNZAT.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 60795,
+        "netPriceAfterIncentives": 56295
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU7TMA06660/USA%7C05528%7CF41061%7CF/60106",
+      "vin": "3FMTK3SU7TMA06660",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:51.922Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Bensenville",
+        "distanceMiles": 17.27,
+        "name": "Elmhurst Ford",
+        "state": "Illinois"
+      },
+      "displayName": "2026 Ford Mustang Mach-E GT",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000M5.~ADQAB.~BY1AL.~CHABB.~D2FCC.~DBCAM.~DR--E.~EN-EL.~PN4F2.~YZCBA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 62045,
+        "netPriceAfterIncentives": 57545
+      },
+      "trim": "GT",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK4SX2TMA02046/USA%7C05528%7CF41061%7CF/60106",
+      "vin": "3FMTK4SX2TMA02046",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:51.922Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Bensenville",
+        "distanceMiles": 17.27,
+        "name": "Elmhurst Ford",
+        "state": "Illinois"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~ABFBR.~ADQAB.~CHABB.~D2VCN.~DBCAM.~DR--F.~EN-EJ.~PN4LH.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 59645,
+        "netPriceAfterIncentives": 55145
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU6TMA26110/USA%7C05528%7CF41061%7CF/60106",
+      "vin": "3FMTK3SU6TMA26110",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:51.922Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Bensenville",
+        "distanceMiles": 17.27,
+        "name": "Elmhurst Ford",
+        "state": "Illinois"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~D2VCM.~DBCAM.~DR--F.~EN-EJ.~PNZAT.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 53025,
+        "netPriceAfterIncentives": 48525
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU7TMA29601/USA%7C05528%7CF41061%7CF/60106",
+      "vin": "3FMTK3SU7TMA29601",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:51.922Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Bensenville",
+        "distanceMiles": 17.27,
+        "name": "Elmhurst Ford",
+        "state": "Illinois"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~ABFBR.~CHABB.~D2VCN.~DR--F.~EN-EJ.~PN4F2.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 57045,
+        "netPriceAfterIncentives": 52545
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU2TMA29151/USA%7C05528%7CF41061%7CF/60106",
+      "vin": "3FMTK3SU2TMA29151",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:51.922Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Bensenville",
+        "distanceMiles": 17.27,
+        "name": "Elmhurst Ford",
+        "state": "Illinois"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~ABFBR.~CHABB.~D2VCN.~DBCAM.~DR--F.~EN-EJ.~PN4LH.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 59040,
+        "netPriceAfterIncentives": 54540
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU8TMA30871/USA%7C05528%7CF41061%7CF/60106",
+      "vin": "3FMTK3SU8TMA30871",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:51.922Z",
+        "status": "in_transit"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Bensenville",
+        "distanceMiles": 17.27,
+        "name": "Elmhurst Ford",
+        "state": "Illinois"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~ABFBR.~ADQAB.~CHABB.~D2VCN.~DBCAM.~DR--F.~EN-EJ.~PNZAT.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 58995,
+        "netPriceAfterIncentives": 54495
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU5TMA27054/USA%7C05528%7CF41061%7CF/60106",
+      "vin": "3FMTK3SU5TMA27054",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:51.922Z",
+        "status": "in_transit"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Bensenville",
+        "distanceMiles": 17.27,
+        "name": "Elmhurst Ford",
+        "state": "Illinois"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~ABFBR.~CHABB.~D2VCN.~DR--F.~EN-EJ.~PNZAT.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 56550,
+        "netPriceAfterIncentives": 52050
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU9TMA30295/USA%7C05528%7CF41061%7CF/60106",
+      "vin": "3FMTK3SU9TMA30295",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:51.922Z",
+        "status": "in_transit"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Bensenville",
+        "distanceMiles": 17.27,
+        "name": "Elmhurst Ford",
+        "state": "Illinois"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~D2VCM.~DBCAM.~DR--F.~EN-EJ.~PN4HR.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 54020,
+        "netPriceAfterIncentives": 49520
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SUXTMA29902/USA%7C05528%7CF41061%7CF/60106",
+      "vin": "3FMTK3SUXTMA29902",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:51.922Z",
+        "status": "in_transit"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Bensenville",
+        "distanceMiles": 17.27,
+        "name": "Elmhurst Ford",
+        "state": "Illinois"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~CHABB.~D2VCM.~DBCAM.~DR--F.~EN-EJ.~PN4F2.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 55745,
+        "netPriceAfterIncentives": 51245
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU0TMA31528/USA%7C05528%7CF41061%7CF/60106",
+      "vin": "3FMTK3SU0TMA31528",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:51.922Z",
+        "status": "in_transit"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Bensenville",
+        "distanceMiles": 17.27,
+        "name": "Elmhurst Ford",
+        "state": "Illinois"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~ABFBR.~CHABB.~D2VCN.~DBCAM.~DR--F.~EN-EJ.~PN4HR.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 59040,
+        "netPriceAfterIncentives": 54540
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SUXTMA31441/USA%7C05528%7CF41061%7CF/60106",
+      "vin": "3FMTK3SUXTMA31441",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:51.922Z",
+        "status": "in_transit"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Bensenville",
+        "distanceMiles": 17.27,
+        "name": "Elmhurst Ford",
+        "state": "Illinois"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~CHABB.~D2VCM.~DBCAM.~DR--F.~EN-EJ.~PNZAT.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 55250,
+        "netPriceAfterIncentives": 50750
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU6TMA32795/USA%7C05528%7CF41061%7CF/60106",
+      "vin": "3FMTK3SU6TMA32795",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:51.922Z",
+        "status": "in_transit"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Willowbrook",
+        "distanceMiles": 18.92,
+        "name": "Willowbrook Ford, Inc.",
+        "state": "Illinois"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~D2VCM.~DR--F.~EN-EJ.~PNZAT.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 51635,
+        "netPriceAfterIncentives": 47135
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU5TMA31511/USA%7C01534%7CF41063%7CF/60527",
+      "vin": "3FMTK3SU5TMA31511",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:51.922Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Downers Grove",
+        "distanceMiles": 21.66,
+        "name": "Packey Webb Ford",
+        "state": "Illinois"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Select",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~ADQAB.~BY1AL.~D2VA4.~DBCAM.~DR--F.~EN-EN.~J5XAF.~PNZAT.~YZBAB]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 47425,
+        "netPriceAfterIncentives": 42925
+      },
+      "trim": "Select",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK1S51TMA22883/USA%7C03356%7CF41060%7CF/60515",
+      "vin": "3FMTK1S51TMA22883",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:51.922Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Downers Grove",
+        "distanceMiles": 21.66,
+        "name": "Packey Webb Ford",
+        "state": "Illinois"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~CHABB.~D2VCM.~DBCAM.~DR--F.~EN-EJ.~PN4JZ.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 55745,
+        "netPriceAfterIncentives": 51245
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU7TMA22888/USA%7C03356%7CF41060%7CF/60515",
+      "vin": "3FMTK3SU7TMA22888",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:51.922Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Downers Grove",
+        "distanceMiles": 21.66,
+        "name": "Packey Webb Ford",
+        "state": "Illinois"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~ABFBR.~CHABB.~D2VCN.~DBCAM.~DR--F.~EN-EJ.~PN4LH.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 58890,
+        "netPriceAfterIncentives": 54390
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU1TMA06590/USA%7C03356%7CF41060%7CF/60515",
+      "vin": "3FMTK3SU1TMA06590",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:51.922Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Downers Grove",
+        "distanceMiles": 21.66,
+        "name": "Packey Webb Ford",
+        "state": "Illinois"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~CHABB.~D2VCM.~DBCAM.~DR--F.~EN-EJ.~PNZAT.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 54536,
+        "netPriceAfterIncentives": 50036
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU2TMA29618/USA%7C03356%7CF41060%7CF/60515",
+      "vin": "3FMTK3SU2TMA29618",
+      "year": 2026
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "errorDetails": {
+    "context": {},
+    "errorCode": "AEC_DISC_CLIENT_NOT_PRESENT",
+    "key": "request.client.notPresent",
+    "params": []
+  },
+  "status": "failed"
+}

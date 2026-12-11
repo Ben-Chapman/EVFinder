@@ -1,0 +1,159 @@
+{
+  "data": {
+    "count": 2,
+    "hits": [
+      {
+        "baseExteriorColor": "Tan",
+        "bodyStyle": "Crew Cab",
+        "boxType": "Short Box",
+        "dealer": {
+          "bac": "204824",
+          "distance": {
+            "unit": "MILES",
+            "value": 143
+          },
+          "name": "LITHIA CHEVROLET GMC OF HELENA",
+          "postalCode": "596011022"
+        },
+        "driveType": "4WD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GT4EUED5VU400982",
+        "images": [
+          {
+            "url": "https://cgi.gmc.com/mmgprod-us/dynres/prove/image.gen?i=2027%2FTT35843%2FTT35843__4SC%2FG42_0ST_1NF_1SZ_2NF_2ST_3ST_4SC_4SN_4ST_5A7_5CH_5FC_5ST_6X1_7X1_8X2_9L3_9X2_A2X_A45_A7K_A8H_AAC_AGG_AHV_AKO_AL0_AR9_ARU_AS2_AS3_ASV_AT8_ATH_AU3_AVI_AVK_AVU_AXK_AYH_B30_BOY_BTT_BTV_BVE_C49_C59_C7G_CA3_CE1_CGN_CJ2_CPL_CTB_CTT_CWM_D53_D75_DEH_DNS_DP6_DRZ_DV0_DX6_E63_EBI_EF7_EH9_EMI_EN0_EN5_EPH_ESG_ETI_F46_F89_FE9_FJP_G2B_GGC_HS1_I27_IKP_IVE_JBV_JCF_JL1_JSV_K12_K28_K7A_KAM_KCB_KD4_KI3_KI6_KPB_KRV_KSG_KTI_KU9_KV7_KWP_LHD_LPA_MAH_MF1_N38_N5G_NAM_NCH_NF6_NKD_NYS_P8N_PDM_PEC_PSC_PZ8_PZG_QK2_QT5_QTZ_R9M_R9N_RIA_RRM_RSR_RYK_RYW_S80_SLM_SP9_T3V_T4L_T8Z_TAU_TDM_TGD_TQ5_TRG_TSQ_U05_U2K_U5G_UBI_UBJ_UBK_UCV_UE1_UE4_UED_UEN_UET_UEU_UF2_UFB_UG1_UGN_UH5_UJN_UK3_UKK_UKL_UKT_UKW_UKZ_ULM_UMN_UOW_UQA_URC_URG_URR_UTJ_UUQ_UV2_UV6_UVN_UVX_UVZ_V8D_VBY_VJQ_VK3_VRD_VRF_VRG_VRH_VRK_VRL_VRM_VRN_VRQ_VRR_VSX_VV4_WD9_WLN_WMI_WNS_XL8_XRJ_YM8_Z7X_Z88_ZL6_ZM9gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "GMC",
+        "mileage": 3.0,
+        "model": "Sierra EV",
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "86788.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "86788.0"
+            },
+            "discounts": {
+              "oem": {
+                "prefix": "$",
+                "value": "500.0"
+              }
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "88332.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "87287.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "rearWheel": "Single",
+        "silhouetteImage": {
+          "url": "https://www.gmc.com/shopping/public-assets/aec-web/gmc/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "VU400982",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "488302",
+          "code": "TT35843_4SC",
+          "name": "AT4 Extended Range"
+        },
+        "vehicleType": "Truck",
+        "wishlisted": false,
+        "year": "2027"
+      },
+      {
+        "baseExteriorColor": "White",
+        "bodyStyle": "Crew Cab",
+        "boxType": "Short Box",
+        "dealer": {
+          "bac": "204824",
+          "distance": {
+            "unit": "MILES",
+            "value": 143
+          },
+          "name": "LITHIA CHEVROLET GMC OF HELENA",
+          "postalCode": "596011022"
+        },
+        "driveType": "4WD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GT4EXED5VU401261",
+        "images": [
+          {
+            "url": "https://cgi.gmc.com/mmgprod-us/dynres/prove/image.gen?i=2027%2FTT35843%2FTT35843__5SC%2FG4J_0ST_1NF_1SZ_2NF_2ST_3ST_4NK_4ST_5FC_5SC_5ST_6X1_7X1_8X2_9X2_A2X_A45_A68_A7K_AAC_AGG_AHV_AKO_AL0_AR9_ARU_AS2_AS3_ASV_AT8_ATH_AU3_AVI_AVK_AVU_AXK_AYH_B30_BKG_BKL_BOY_BTT_BTV_BVE_C49_C59_CA3_CE1_CGN_CJ2_CKU_CPL_CTB_CTT_D53_D75_DD8_DEH_DNS_DP6_DV0_DX6_E4V_E63_EBI_EF7_EMI_EN0_EN5_EPH_ETI_F46_FE2_FE9_FJP_GGC_GQE_HS1_I27_IKP_IVE_JBV_JCF_JL1_JSV_K12_K28_K7A_KAM_KC9_KCB_KD4_KI3_KI6_KPB_KRV_KSG_KU9_KV9_KWP_LHD_LPA_MAH_MF1_N38_N5G_NAM_NCH_NF6_NKD_P8N_PSC_PZ8_Q8E_QK2_QMN_QT5_R9M_R9N_RSR_S80_SG8_SIY_SLM_SP9_T3U_T4L_T8Z_TAU_TDM_TGE_TQ5_TSQ_U05_U2K_U5G_UBI_UBJ_UBK_UCV_UE1_UE4_UED_UEN_UEU_UF2_UFB_UG1_UGN_UH5_UJN_UK3_UKI_UKK_UKL_UKT_UKZ_ULM_UMN_UOW_UQA_URC_URG_URR_UTJ_UUQ_UV2_UV6_UVX_UVZ_V8D_VBY_VK3_VRD_VRF_VRG_VRH_VRK_VRL_VRM_VRN_VRQ_VRR_VSX_VV4_WLN_WMI_WNS_XL8_XRJ_Z88_ZBDgmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "GMC",
+        "mileage": 4.0,
+        "model": "Sierra EV",
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "80988.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "80988.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "82390.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "81487.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "rearWheel": "Single",
+        "silhouetteImage": {
+          "url": "https://www.gmc.com/shopping/public-assets/aec-web/gmc/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "In Transit"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "VU401261",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {
+            "value": "IN TRANSIT"
+          }
+        ],
+        "variant": {
+          "chromeStyleId": "488305",
+          "code": "TT35843_5SC",
+          "name": "Denali Extended Range"
+        },
+        "vehicleType": "Truck",
+        "wishlisted": false,
+        "year": "2027"
+      }
+    ],
+    "pagination": {
+      "size": 2
+    }
+  },
+  "status": "success"
+}

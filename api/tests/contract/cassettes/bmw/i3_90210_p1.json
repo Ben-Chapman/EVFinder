@@ -1,0 +1,2041 @@
+{
+  "data": {
+    "getInventory": {
+      "numberOfFilteredVehicles": 12,
+      "pageNumber": 1,
+      "totalPages": 1,
+      "dealerInfo": [
+        {
+          "centerID": "52685",
+          "newVehicleSales": [
+            {
+              "dealerName": "BMW of Downtown Los Angeles",
+              "distance": "12.16265470505191",
+              "latitude": "33.9824",
+              "longitude": "-118.2369",
+              "locationID": "01",
+              "dealerURL": "",
+              "phoneNumber": null,
+              "address": [
+                {
+                  "lineOne": "6333 S Alameda Street",
+                  "lineTwo": "BMW of Downtown Los Angeles",
+                  "city": "Los Angeles",
+                  "state": "CA",
+                  "zipcode": "90001-1812"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "centerID": "47724",
+          "newVehicleSales": [
+            {
+              "dealerName": "BMW of Sherman Oaks",
+              "distance": "5.849035766726757",
+              "latitude": "34.165538",
+              "longitude": "-118.44932",
+              "locationID": "01",
+              "dealerURL": "",
+              "phoneNumber": null,
+              "address": [
+                {
+                  "lineOne": "5201 Van Nuys Blvd",
+                  "lineTwo": "BMW of Sherman Oaks",
+                  "city": "Sherman Oaks",
+                  "state": "CA",
+                  "zipcode": "91401-5618"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "centerID": "21390",
+          "newVehicleSales": [
+            {
+              "dealerName": "Beverly Hills BMW",
+              "distance": "4.245023201923123",
+              "latitude": "34.061833",
+              "longitude": "-118.339477",
+              "locationID": "01",
+              "dealerURL": "https://www.bmwofbeverlyhills.com",
+              "phoneNumber": null,
+              "address": [
+                {
+                  "lineOne": "5070 Wilshire Blvd",
+                  "lineTwo": "Beverly Hills BMW",
+                  "city": "Los Angeles",
+                  "state": "CA",
+                  "zipcode": "90036-4381"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "centerID": "76837",
+          "newVehicleSales": [
+            {
+              "dealerName": "Pacific BMW",
+              "distance": "9.274005925713178",
+              "latitude": "34.137006",
+              "longitude": "-118.254813",
+              "locationID": "01",
+              "dealerURL": "https://www.pacificbmw.com",
+              "phoneNumber": null,
+              "address": [
+                {
+                  "lineOne": "800 S Brand Blvd",
+                  "lineTwo": "Pacific BMW",
+                  "city": "Glendale",
+                  "state": "CA",
+                  "zipcode": "91204-2106"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "centerID": "20268",
+          "newVehicleSales": [
+            {
+              "dealerName": "Century West BMW",
+              "distance": "4.710239643684261",
+              "latitude": "34.146912",
+              "longitude": "-118.363051",
+              "locationID": "01",
+              "dealerURL": "https://www.centurywestbmw.com",
+              "phoneNumber": null,
+              "address": [
+                {
+                  "lineOne": "4245 Lankershim Blvd",
+                  "lineTwo": "Century West BMW",
+                  "city": "North Hollywood",
+                  "state": "CA",
+                  "zipcode": "91602-2802"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "centerID": "54878",
+          "newVehicleSales": [
+            {
+              "dealerName": "BMW of Santa Monica",
+              "distance": "6.546461479030319",
+              "latitude": "34.022654",
+              "longitude": "-118.487991",
+              "locationID": "01",
+              "dealerURL": "",
+              "phoneNumber": null,
+              "address": [
+                {
+                  "lineOne": "1127 Santa Monica Blvd",
+                  "lineTwo": "BMW of Santa Monica",
+                  "city": "Santa Monica",
+                  "state": "CA",
+                  "zipcode": "90401-3001"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "result": [
+        {
+          "vin": "WBA53JB03VFX82599",
+          "name": "i3 50 xDrive",
+          "modelYear": 2027,
+          "code": "273I",
+          "qualifiedModelCode": "273I",
+          "series": {
+            "code": "i3",
+            "name": "3 Series"
+          },
+          "bodyStyle": {
+            "name": "Sedan"
+          },
+          "engineDriveType": {
+            "name": "xDrive"
+          },
+          "totalMsrp": 68700,
+          "orderStatus": "4",
+          "orderType": "Priority Stock",
+          "sold": false,
+          "technicalText": "Dual all-electric motors",
+          "hybridFlag": "BEVE",
+          "sportsFlag": false,
+          "milesPerGallon": 0.0,
+          "milesPerGallonEqv": 0.0,
+          "dealerId": "21390",
+          "dealerLocation": "01",
+          "distanceToLocatorZip": 4.245023201923123,
+          "initialCOSYURL": "https://prod.cosy.bmw.cloud/vsr/cosySec?COSY-EU-100-6618etMxyx4pN%25GIxH91ILOLdLDVxRtCLadbO0TA6fTmkH%25DHT5aJrxhuhefB%25OSYxH9bMD1Z2LDVgL%2599PuHfqXCOxw%25P0LaOMLxMnhVzLBXUpxEs9LLaOMLxMnhFKuXXUpxnEHFLaOMLxMnhGFdjXUpxnEKSLaOMLxMnhGFDnXUpxnENYLaOMLxMnhGFIEXUpxnE9SLaOMLxMnhGFunXUpxnE9aLaOMLxMnhGFuUXUpxnE9DLaOMLxMnhGFuCXUpxnEJZLaOMLxMnhGFQPXUpxnEJqLaOMLxMnhGFQlXUpxnEEpLaOMLxMnhGFFfXUpxnEBtLaOMLxMnhGFYNXUpxnElkLaOMLxMnhGFcvXUpxnEjBLaOMLxMnhGF7YXUpxnEj4LaOMLxMnhGF7eXUpxn5biLaOMLxMnhG9JSXUpxn5bfLaOMLxMnhG9JkXUpxn5wDLaOMLxMnhG9VCXUpxnmkYLaOMLxMnhGsvEXUpxnmP5LaOMLxMnhGsL9XUpxnmiHLaOMLxMnhGsSdXUpxnmUuLaOMLxMnhGsHaXUpxnmUyLaOMLxMnhGsHrXUpxnmezLaOMLxMnhGsmgXUpxnV%25tLaOMLxMnhGOzNXUpxnVBMLaOMLxMnhGOYyXUpxnVleLaOMLxMnhGOcmXUpxnVluLaOMLxMnhGOcaXUpxnVlzLaOMLxMnhGOcgXUpxnViDLaOMLxMnhGOSCXUpxnVrvLaOMLxMnhGOWwXUpxnrHYLaOMLxMnhGWdEXUpxnrH0LaOMLxMnhGWdBXUpxnrk5LaOMLxMnhGWv9XUpxnrkZLaOMLxMnhGWvPXUpxnrnBLaOMLxMnhGWGYXUpxnUHkLaOMLxMnhGHdvXUpxnUHnLaOMLxMnhGHdGXUpxnU9SLaOMLxMnhGHunXUpxnUUiLaOMLxMnhGHHSXUpxnUwMLaOMLxMnhGHVyXUpxnUgvLaOMLxMnhGHiwXUpxniiiLaOMLxMnhGSSSXUpxn4PtLaOMLxMnhGeLNXUpxn4B5LaOMLxMnhGeY9XUpxn4B0LaOMLxMnhGeYBXUpxn4d4LaOMLxMnhGe5eXUpxn4y4LaOMLxMnhGereXUpxnWBaLaOMLxMnhGqYUXUpxnWBHLaOMLxMnhGqYdXUpxnWdMLaOMLxMnhGq5yXUpxnWrHLaOMLxMnhGqWdXUpxnWryLaOMLxMnhGqWrXUpZ9UQC8PKwbqAQy2mqLcLadcXTAvPKwVi",
+          "cosy": {
+            "panoramaViewUrlPart": "COSY-EU-100-2645rExoLJcAFpfFJ%25n00QARz8ytoaFl8g%25uAD3776Rq6%25vyGRniuLb8nbl1sVNODJ%25nHxl7oj8ytwoOinoiztZQM2QNw348gNToJhfJtvoCQztQKlzJ8gNToJhfJsq%25bQztQpCnK8gNToJhfJODSsQztQpCyV8gNToJhfJODMwQztQpCjm8gNToJhfJODFeQztQpCzV8gNToJhfJOD%25wQztQpCzn8gNToJhfJOD%25SQztQpCzq8gNToJhfJOD%25WQztQpC5R8gNToJhfJODd3QztQpC5L8gNToJhfJODdPQztQpCe68gNToJhfJOD4IQztQpCC78gNToJhfJODDjQztQpCPA8gNToJhfJODZ1QztQpCse8gNToJhfJODm4QztQpCsc8gNToJhfJODmlQztQpndw8gNToJhfJOSHvQztQpnd18gNToJhfJOSH6QztQpnAq8gNToJhfJOS1WQztQpq6m8gNToJhfJOWIeQztQpq3g8gNToJhfJOWozQztQpqk%258gNToJhfJOWfGQztQpqSS8gNToJhfJOWiiQztQpqST8gNToJhfJOWihQztQpqlk8gNToJhfJOWqfQztQp1O78gNToJhfJO6VjQztQp1Ch8gNToJhfJO6DxQztQp1PM8gNToJhfJO6ZcQztQp1PS8gNToJhfJO6ZiQztQp1Pk8gNToJhfJO6ZfQztQp1kq8gNToJhfJO6fWQztQp1h28gNToJhfJO6xAQztQpXnm8gNToJhfJOLSeQztQpXn48gNToJhfJOLSCQztQpX6g8gNToJhfJOLIzQztQpX6R8gNToJhfJOLI3QztQpXwe8gNToJhfJOLv4QztQpgnA8gNToJhfJOzS1QztQpgnO8gNToJhfJOzSVQztQpgzV8gNToJhfJOz%25wQztQpgSw8gNToJhfJOzivQztQpgAh8gNToJhfJOz1xQztQpgf28gNToJhfJOzpAQztQppkw8gNToJhfJOOfvQztQpr378gNToJhfJOyojQztQprCg8gNToJhfJOyDzQztQprC48gNToJhfJOyDCQztQprGc8gNToJhfJOynlQztQprxc8gNToJhfJOyXlQztQpxCn8gNToJhfJOXDSQztQpxC%258gNToJhfJOXDGQztQpxGh8gNToJhfJOXnxQztQpxh%258gNToJhfJOXxGQztQpxhT8gNToJhfJOXxhQzt3Sg9ldorNE2bgIFdTRl",
+            "walkaround360DegViewUrlPart": "COSY-EU-100-7824O2a7civwrLgrE5N56S8L1jKD7orkTAl8s%25Pqdkzfk6hKIBH2scgjHgkvTZp0%25x6WRakIGHTo3nGPaN7a13qSwVSRn%25gTARWGErYEOF7BScOSGe1ETARWGErYEjblXScOSLBNGTARWGErYE%25PrjScOSLBoZTARWGErYE%25PwnScOSLBWSTARWGErYE%25PUEScOSLB1ZTARWGErYE%25PlnScOSLB1WTARWGErYE%25PlUScOSLB1fTARWGErYE%25PlCScOSLBkBTARWGErYE%25P4PScOSLBk1TARWGErYE%25P4lScOSLBxJTARWGErYE%25PgfScOSLBLdTARWGErYE%25P%25NScOSLB58TARWGErYE%25PIvScOSLBTiTARWGErYE%25PSYScOSLBTvTARWGErYE%25PSeScOSLHfTTARWGErYE%25tCSScOSLHfQTARWGErYE%25tCkScOSLHsfTARWGErYE%25tQCScOSL4eSTARWGErYE%25RbEScOSL4%25MTARWGErYE%25R79ScOSL4ElTARWGErYE%25RXdScOSL4trTARWGErYE%25RyaScOSL4tNTARWGErYE%25RyrScOSL4JxTARWGErYE%25RfgScOSLv0dTARWGErYE%25eZNScOSLvLtTARWGErYE%25e%25yScOSLv5wTARWGErYE%25eImScOSLv5rTARWGErYE%25eIaScOSLv5xTARWGErYE%25eIgScOSLvEfTARWGErYE%25eXCScOSLvUoTARWGErYE%25e2wScOSLMNSTARWGErYE%259rEScOSLMNgTARWGErYE%259rBScOSLMeMTARWGErYE%259b9ScOSLMeBTARWGErYE%259bPScOSLMjiTARWGErYE%259hYScOSLuN8TARWGErYE%251rvScOSLuNPTARWGErYE%251rGScOSLu1ZTARWGErYE%251lnScOSLutTTARWGErYE%251ySScOSLustTARWGErYE%251QyScOSLuYoTARWGErYE%251LwScOSLzETTARWGErYE%250XSScOSLD%25dTARWGErYE%25o7NScOSLDLMTARWGErYE%25o%259ScOSLDLgTARWGErYE%25o%25BScOSLDIvTARWGErYE%25oWeScOSLDavTARWGErYE%25oAeScOSLyLWTARWGErYE%25u%25UScOSLyLlTARWGErYE%25u%25dScOSLyItTARWGErYE%25uWyScOSLyUlTARWGErYE%25u2dScOSLyUNTARWGErYE%25u2rScO%25ruvkbGOpOItpAt3tLa",
+            "crops": {}
+          },
+          "options": [
+            {
+              "name": "Polarized Grey Metallic",
+              "code": "P0C7T",
+              "isPaint": true,
+              "isUpholstery": false
+            },
+            {
+              "name": "Black Contemporary Interior Design",
+              "code": "FSFI6",
+              "isPaint": false,
+              "isUpholstery": true
+            },
+            {
+              "name": "19\" M Aero Polygon Bicolor 1061M Wheels with All Season Tires",
+              "code": "S03SN",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "M Sport",
+              "code": "S0ZMP",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "M Sport",
+              "code": "S0ZMP",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Parking Assistance Package",
+              "code": "S0ZPK",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Parking Assistant Plus",
+              "code": "S05DN",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Parking View with 3D View (SurroundView)",
+              "code": "S0ZX3",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Parking Assistance Package",
+              "code": "S0ZPK",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Comfort Package",
+              "code": "S0ZUC",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Heated Steering Wheel",
+              "code": "S0248",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Multi-Functional Seats",
+              "code": "S04FM",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Power Trunklid",
+              "code": "S0316",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Comfort Package",
+              "code": "S0ZUC",
+              "isPaint": false,
+              "isUpholstery": false
+            }
+          ],
+          "isAtPmaDealer": true
+        },
+        {
+          "vin": "WBA53JB02VFX77474",
+          "name": "i3 50 xDrive",
+          "modelYear": 2027,
+          "code": "273I",
+          "qualifiedModelCode": "273I",
+          "series": {
+            "code": "i3",
+            "name": "3 Series"
+          },
+          "bodyStyle": {
+            "name": "Sedan"
+          },
+          "engineDriveType": {
+            "name": "xDrive"
+          },
+          "totalMsrp": 74000,
+          "orderStatus": "3",
+          "orderType": "Priority Stock",
+          "sold": false,
+          "technicalText": "Dual all-electric motors",
+          "hybridFlag": "BEVE",
+          "sportsFlag": false,
+          "milesPerGallon": 0.0,
+          "milesPerGallonEqv": 0.0,
+          "dealerId": "21390",
+          "dealerLocation": "01",
+          "distanceToLocatorZip": 4.245023201923123,
+          "initialCOSYURL": "https://prod.cosy.bmw.cloud/vsr/cosySec?COSY-EU-100-3157XwfdCtX%25otuQURe4VtYM45jxdxRLlmVTXcWQCG1ZSCIjs98DiK19RIhg5NSlorCkPfxV6KlnEH21QnHbmFeAPn6Bu1llmFC2UsruiraAAVG6q0s9lmFC2Usru1gOyAVG61N4rlmFC2Usrua5vIAVG61NhtlmFC2Usrua57dAVG61N%25tlmFC2Usrua5XdAVG61NbZlmFC2Usrua5mBAVG61NstlmFC2Usrua5OdAVG61NsVlmFC2Usrua5ORAVG61NsPlmFC2Usrua5OYAVG61NFdlmFC2Usrua5GcAVG61NFblmFC2Usrua5GmAVG61NFzlmFC2Usrua5GxAVG61NFelmFC2Usrua5GwAVG61NUBlmFC2Usrua5qiAVG61NuDlmFC2Usrua5rfAVG61NuMlmFC2Usrua5rtAVG61NvElmFC2Usrua5onAVG61NdclmFC2Usrua5c2AVG61NdXlmFC2Usrua5cFAVG618E2lmFC2UsruaDnHAVG618EYlmFC2UsruaDnSAVG618EIlmFC2UsruaDn9AVG618ZPlmFC2UsruaDBYAVG617hMlmFC2Usruaz7tAVG617bVlmFC2UsruazmRAVG617uPlmFC2UsruazrYAVG617rplmFC2UsruazIJAVG617CwlmFC2Usruazk3AVG617ColmFC2UsruazkCAVG617S2lmFC2UsruazZHAVG61zcDlmFC2Usruax2fAVG61zu8lmFC2UsruaxrDAVG61zvxlmFC2UsruaxojAVG61zvwlmFC2Usruaxo3AVG61zv1lmFC2UsruaxoaAVG61zrPlmFC2UsruaxIYAVG61zpFlmFC2UsruaxJGAVG61zpwlmFC2UsruaxJ3AVG6144MlmFC2UsruavvtAVG6144llmFC2UsruavvAAVG614W2lmFC2Usruav6HAVG614hklmFC2Usruav78AVG614hdlmFC2Usruav7cAVG614qclmFC2Usruav12AVG614SFlmFC2UsruavZGAVG61b4ElmFC2UsruamvnAVG61b4NlmFC2Usruamv5AVG61bstlmFC2UsruamOdAVG61bC2lmFC2UsruamkHAVG61bC1lmFC2UsruamkaAVG61bZ8lmFC2UsruamBDAVG61byFlmFC2UsruamNGAVG61Hr2lmFC2UsrualIHAVG61F1DlmFC2UsruaGafAVG61FuklmFC2UsruaGr8AVG61FullmFC2UsruaGrAAVG61FeXlmFC2UsruaGwFAVG61FOXlmFC2UsruaGbFAVG61eu2lmFC2UsruawrHAVG61euVlmFC2UsruawrRAVG61euplmFC2UsruawrJAVG61ee8lmFC2UsruawwDAVG61epplmFC2UsruawJJAVG61ep1lmFC2UsruawJaAVG2ObjLhNxzFJwEQk%25QMv5QK3rIsiNxzLt",
+          "cosy": {
+            "panoramaViewUrlPart": "COSY-EU-100-2763QqH%259gb4lEErgNAyMns%25Igb4%25VyRgNAVsZnyMsgb4NBb1gNAkHn%25Igb4XYeBdgNAvHQqnygb47G713gNADHgb4G4jGPgNedGgu7G4jGPgNeGPJ6zgNedGgu7GPJ6zgNeGYLthgNedGgu7GYLthgNeGYL4FgNedGgu7GYL4FgNeGYL8FgNedGgu7GYL8FgNeGYLrogNedGgu7GYLrogNeGYL6FgNedGgu7GYL6FgNeGYL62gNedGgu7GYL62gNeGYL63gNedGgu7GYL63gNeGYLfGgNedGgu7GYLfGgNeGYLfdgNedGgu7GYLfdgNeGYLfpgNedGgu7GYLfpgNeGYLflgNedGgu7GYLflgNeGYLXCgNedGgu7GYLXCgNeGYLPrgNedGgu7GYLPrgNeGYLPXgNedGgu7GYLPXgNeGYLdegNedGgu7GYLdegNeGYLhLgNedGgu7GYLhLgNeGYLhbgNedGgu7GYLhbgNeGYNpEgNedGgu7GYNpEgNeGYNp4gNedGgu7GYNp4gNeGYNp7gNedGgu7GYNp7gNeGYNm3gNedGgu7GYNm3gNeGYb4XgNedGgu7GYb4XgNeGYbr2gNedGgu7GYbr2gNeGYbP3gNedGgu7GYbP3gNeGYbYNgNedGgu7GYbYNgNeGYb2AgNedGgu7GYb2AgNeGYb2agNedGgu7GYb2agNeGYbbEgNedGgu7GYbbEgNeGYm7rgNedGgu7GYm7rgNeGYmPugNedGgu7GYmPugNeGYmdJgNedGgu7GYmdJgNeGYmdAgNedGgu7GYmdAgNeGYmdBgNedGgu7GYmdBgNeGYmY3gNedGgu7GYmY3gNeGYmamgNedGgu7GYmamgNeGYmaAgNedGgu7GYmaAgNeGYutXgNedGgu7GYutXgNeGYutPgNedGgu7GYutPgNeGYuEEgNedGgu7GYuEEgNeGYu46gNedGgu7GYu46gNeGYu4GgNedGgu7GYu4GgNeGYuFLgNedGgu7GYuFLgNeGYubmgNedGgu7GYubmgNeGYAtegNedGgu7GYAtegNeGYAtjgNedGgu7GYAtjgNeGYA6FgNedGgu7GYA6FgNeGYA2EgNedGgu7GYA2EgNeGYA2BgNedGgu7GYA2BgNeGYAmugNedGgu7GYAmugNeGYABmgNedGgu7GYABmgNeGYBYEgNedGgu7GYBYEgNeGY3GrgNedGgu7GY3GrgNeGY3P6gNedGgu7GY3P6gNeGY3PPgNedGgu7GY3PPgNeGY3NbgNedGgu7GY3NbgNeGY3ubgNedGgu7GY3ubgNeGYaPEgNedGgu7GYaPEgNeGYaP2gNedGgu7GYaP2gNeGYaPNgNedGgu7GYaPNgNeGYaNugNedGgu7GYaNugNeGYaaNgNedGgu7GYaaNgNeGYaaBgNedGgu7GYaaBgNegNAkRVgb4ys%25IsqkH%25R",
+            "walkaround360DegViewUrlPart": "COSY-EU-100-3772S8OAf2GXoMW82ssbQ6x1KAnLAF3nAmmBx5AoRht%25xscnetKK0p1Im6iZuWXyO2ss0OG3IJAnLctlC%25NDDTfIgTNhy6UAmXvt2fqALlt9ICZNuzmNAmXvt2fqAdnCAICZNrdC9AmXvt2fqAcasHICZNrdxcAmXvt2fqAcaPWICZNrdGcAmXvt2fqAcaiWICZNrdRiAmXvt2fqAca8%25ICZNrdmcAmXvt2fqAcaCWICZNrdmeAmXvt2fqAcaCDICZNrdmSAmXvt2fqAcaCzICZNrdE2AmXvt2fqAca06ICZNrdEVAmXvt2fqAca0kICZNrdEjAmXvt2fqAca0YICZNrdE3AmXvt2fqAca0QICZNrdaTAmXvt2fqAca5XICZNrd9QAmXvt2fqAcaHRICZNrd9dAmXvt2fqAcaHaICZNrdkPAmXvt2fqAcaOhICZNrdHHAmXvt2fqAcauuICZNrdHGAmXvt2fqAcauiICZNrKYlAmXvt2fqAce7rICZNrKYZAmXvt2fqAce7xICZNrKYyAmXvt2fqAce7lICZNrKTSAmXvt2fqAceXzICZNr%25xdAmXvt2fqAcSPaICZNr%25ReAmXvt2fqAcS8DICZNr%259SAmXvt2fqAcSHzICZNr%25ysAmXvt2fqAcSl4ICZNr%25D4AmXvt2fqAcSmKICZNr%25DkAmXvt2fqAcSmOICZNr%25ilAmXvt2fqAcS%25rICZNrXlQAmXvt2fqAcZrRICZNrX9fAmXvt2fqAcZHVICZNrXk%25AmXvt2fqAcZOSICZNrXk4AmXvt2fqAcZOKICZNrXkWAmXvt2fqAcZOMICZNrXySAmXvt2fqAcZlzICZNrXOLAmXvt2fqAcZvTICZNrXO4AmXvt2fqAcZvKICZNrkCdAmXvt2fqAcOsaICZNrkCUAmXvt2fqAcOs9ICZNrkrlAmXvt2fqAcOcrICZNrkxDAmXvt2fqAcOPmICZNrkx2AmXvt2fqAcOP6ICZNrkWHAmXvt2fqAcOMuICZNrkiLAmXvt2fqAcO%25TICZNreCPAmXvt2fqAcDshICZNreCMAmXvt2fqAcDsqICZNremcAmXvt2fqAcDCWICZNreDlAmXvt2fqAcDmrICZNreDWAmXvt2fqAcDmMICZNreTfAmXvt2fqAcDXVICZNreMLAmXvt2fqAcDqTICZNrqylAmXvt2fqAcylrICZNrn6QAmXvt2fqAcgtRICZNrn9DAmXvt2fqAcgHmICZNrn9UAmXvt2fqAcgH9ICZNrn4GAmXvt2fqAcgKiICZNrnVGAmXvt2fqAcgkiICZNrv9lAmXvt2fqAcpHrICZNrv9eAmXvt2fqAcpHDICZNrv9sAmXvt2fqAcpH4ICZNrv4fAmXvt2fqAcpKVICZNrvOsAmXvt2fqAcpv4ICZNrvOWAmXvt2fqAcpvMICZ1eeFn7NzhjfbjvRiw1p",
+            "crops": {}
+          },
+          "options": [
+            {
+              "name": "Ocean Wave Blue Metallic",
+              "code": "P0C7U",
+              "isPaint": true,
+              "isUpholstery": false
+            },
+            {
+              "name": "Castanea Contemporary Interior Design",
+              "code": "FSFI8",
+              "isPaint": false,
+              "isUpholstery": true
+            },
+            {
+              "name": "20\" BMW Individual Aero Bicolor 1068i Wheels with Staggered Summer Tires",
+              "code": "S03T8",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Driving Assistance Professional Package",
+              "code": "S0ZDY",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Highway & Commuting Assistant (term limited)",
+              "code": "S05BB",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Partial Automated Driving",
+              "code": "S0ZOW",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Driving Assistance Professional Package",
+              "code": "S0ZDY",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Parking Assistance Package",
+              "code": "S0ZPK",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Parking Assistant Plus",
+              "code": "S05DN",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Parking View with 3D View (SurroundView)",
+              "code": "S0ZX3",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Parking Assistance Package",
+              "code": "S0ZPK",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Technology Package",
+              "code": "S0ZTP",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "BMW 3D Head-up Display",
+              "code": "S0617",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Harman Kardon surround sound system",
+              "code": "S0674",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Technology Package",
+              "code": "S0ZTP",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "M Sport Professional",
+              "code": "S0ZMQ",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "BMW Iconic Glow Kidney Grille",
+              "code": "S03DP",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "M Sport Professional",
+              "code": "S0ZMQ",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Comfort Package",
+              "code": "S0ZUC",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Heated Steering Wheel",
+              "code": "S0248",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Power Trunklid",
+              "code": "S0316",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Comfort Package",
+              "code": "S0ZUC",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "M Sport Brakes with Blue Calipers",
+              "code": "S03M1",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Multi-Functional Seats",
+              "code": "S04FM",
+              "isPaint": false,
+              "isUpholstery": false
+            }
+          ],
+          "isAtPmaDealer": true
+        },
+        {
+          "vin": "WBA53JB04VFX82756",
+          "name": "i3 50 xDrive",
+          "modelYear": 2027,
+          "code": "273I",
+          "qualifiedModelCode": "273I",
+          "series": {
+            "code": "i3",
+            "name": "3 Series"
+          },
+          "bodyStyle": {
+            "name": "Sedan"
+          },
+          "engineDriveType": {
+            "name": "xDrive"
+          },
+          "totalMsrp": 69900,
+          "orderStatus": "4",
+          "orderType": "Priority Stock",
+          "sold": false,
+          "technicalText": "Dual all-electric motors",
+          "hybridFlag": "BEVE",
+          "sportsFlag": false,
+          "milesPerGallon": 0.0,
+          "milesPerGallonEqv": 0.0,
+          "dealerId": "20268",
+          "dealerLocation": "01",
+          "distanceToLocatorZip": 4.710239643684261,
+          "initialCOSYURL": "https://prod.cosy.bmw.cloud/vsr/cosySec?COSY-EU-100-3072s2WxlhDktiG2haa6ALvXUxKfx8NKxuubvBxtIwTCvagK9TUURqXPuLmOEGkHKhaaRWDNP1xKfgTzdaZHHVlPeVZn0u9xukMThl%25xgFdHPdOZn0usxukMThl%25xgFd4PdOZn0QhxukMThl%25xgFRLPdOZn0QrxukMThl%25xgFRcPdOZn0FVxukMThl%25xgFBkPdOZn0YAxukMThl%25xgF7IPdOZn0Y0xukMThl%25xgF7FPdOZn0cpxukMThl%25xgFWwPdOZn077xukMThl%25xgFEEPdOZn07DxukMThl%25xgFEmPdOZnUJzxukMThl%25xg93nPdOZnUJOxukMThl%25xg93vPdOZnUVsxukMThl%25xg9k4PdOZnCv0xukMThl%25xgspFPdOZnCYDxukMThl%25xgs7mPdOZnCSaxukMThl%25xgsz5PdOZnCH5xukMThl%25xgsuUPdOZnCHcxukMThl%25xgsuWPdOZnCmGxukMThl%25xgsCiPdOZnkzAxukMThl%25xgOnIPdOZnkYlxukMThl%25xgO7rPdOZnkcCxukMThl%25xgOWsPdOZnkc5xukMThl%25xgOWUPdOZnkcGxukMThl%25xgOWiPdOZnkSsxukMThl%25xgOz4PdOZnkWfxukMThl%25xgOMVPdOZncd0xukMThl%25xgWaFPdOZncdjxukMThl%25xgWaYPdOZncvHxukMThl%25xgWpuPdOZncvhxukMThl%25xgWpLPdOZncG7xukMThl%25xgWiEPdOZn9dpxukMThl%25xgHawPdOZn9dixukMThl%25xgHa%25PdOZn9ugxukMThl%25xgHdGPdOZn9HzxukMThl%25xgHunPdOZn9HGxukMThl%25xgHuiPdOZn9VlxukMThl%25xgHkrPdOZn9ifxukMThl%25xgH%25VPdOZn%25SzxukMThl%25xgSznPdOZnKLAxukMThl%25xgeTIPdOZnKYHxukMThl%25xge7uPdOZnKYjxukMThl%25xge7YPdOZnK5DxukMThl%25xgeUmPdOZnKrDxukMThl%25xgecmPdOZnMY9xukMThl%25xgq7HPdOZnMYaxukMThl%25xgq75PdOZnM5lxukMThl%25xgqUrPdOZwSLjxukMThl%25xfzTYPdOZE4uZxukMThl%25x0KdxPdOZn0dYxukMThl%25xgFa7PdOZn0DgxukMThl%25xgFmGPdOZn0I0xukMThl%25xgF2FPdOZn0ugxukMThl%25xgFdGPdOZnMWaxukMThl%25xgqM5PdOZnMWcxukMThl%25xgqMWPdOX998K3Z4wol6oMImyXqxuucZZ6VZ4wkS",
+          "cosy": {
+            "panoramaViewUrlPart": "COSY-EU-100-3333VN90WiOvqZicEatuNnbLtFCs0JrVhtWo4%25xW9pgVk2xCtYu2ClSEdGkOhLVAvx2rJ9v2G9hR8GiPdtB9AQq%25vpgXj1chtoqiElBjnLrU%25lfgXj1whtoqiElBjnLrC%25lfgXjkFhtoqiElBjnLKP%25lfgXjkthtoqiElBjnLKl%25lfgXjxohtoqiElBjnLGf%25lfgXjLuhtoqiElBjnLSN%25lfgXjL%25htoqiElBjnLSE%25lfgXj5RhtoqiElBjnL2v%25lfgXjTGhtoqiElBjnLzY%25lfgXjTOhtoqiElBjnLze%25lfgXufLhtoqiElBjnNsS%25lfgXuf3htoqiElBjnNsk%25lfgXuswhtoqiElBjnNRC%25lfgXKe%25htoqiElBjnboE%25lfgXKLOhtoqiElBjnbSe%25lfgXKEyhtoqiElBjnbZd%25lfgXKtlhtoqiElBjnbla%25lfgXKt1htoqiElBjnblr%25lfgXKJZhtoqiElBjnbVg%25lfgXp0uhtoqiElBjnmxN%25lfgXpL6htoqiElBjnmSy%25lfgXp5phtoqiElBjnm2m%25lfgXp5lhtoqiElBjnm2a%25lfgXp5ZhtoqiElBjnm2g%25lfgXpEwhtoqiElBjnmZC%25lfgXpUbhtoqiElBjnm6w%25lfgXqN%25htoqiElBjnucE%25lfgXqNnhtoqiElBjnucB%25lfgXqeWhtoqiElBjnuo9%25lfgXqeFhtoqiElBjnuoP%25lfgXqjGhtoqiElBjnuLY%25lfgXdNRhtoqiElBjnAcv%25lfgXdNxhtoqiElBjnAcG%25lfgXd1XhtoqiElBjnArn%25lfgXdtLhtoqiElBjnAlS%25lfgXdtZhtoqiElBjnAlg%25lfgXds6htoqiElBjnARy%25lfgXdYbhtoqiElBjnATw%25lfgXnELhtoqiElBjnBZS%25lfgXm%25uhtoqiElBjn3EN%25lfgXmLWhtoqiElBjn3S9%25lfgXmLnhtoqiElBjn3SB%25lfgXmIOhtoqiElBjn3Me%25lfgXmaOhtoqiElBjn3Ie%25lfgXlLchtoqiElBjnaSU%25lfgXlLyhtoqiElBjnaSd%25lfgXlI6htoqiElBjnaMy%25lfgbg%25nhtoqiElBjwjEB%25lfg%25D17htoqiElBjEJrX%25lfgXjNghtoqiElBjnLcj%25lfgXjoXhtoqiElBjnLfn%25lfgXjW%25htoqiElBjnL9E%25lfgXj1XhtoqiElBjnLrn%25lfgXlUyhtoqiElBjna6d%25lfgXlU1htoqiElBjna6r%25lfnWdvVRzwfloT1QAkALo",
+            "walkaround360DegViewUrlPart": "COSY-EU-100-2065AmtJpxUzyJtuQmuPk%2595yJSpkxr29cg0kRcyGEFWXu4F6swyHOLOJ%251jgVLUaMAxGtroZLc8d6FpDuVotaR7lhTsN1L9c6khvC7e6iGKZ7nn8WcM19leSmRZJlE70GZjjwHJvc15JFQpGk5xWd7GTTsNkF9c6khvC7e6iHfZ7nn8Wi219leSmRZJlERzGZjjwHBXc15JFQpGk5xVD7GTTsNLO9c6khvC7e6iKuZ7nn8W6N19leSmRZJlEniGZjjwHjoc15JFQpGk5xkc7GTTsNTt9c6khvC7e6iegZ7nn8w4p19leSmRZJl5taGZjjwsbrc15JFQpGk56rY7GTTs8sA9c6khvC7e6l6%25Z7nn8ZJD19leSmRZJlmWAGZjjwGBUc15JFQpGk5QVX7GTTs7Ex9c6khvC7e6vpCZ7nn8Zr%2519leSmRZJlmY8GZjjwGUzc15JFQpGk5QXo7GTTs7Jo9c6khvC7e6vWcZ7nn8BPY19leSmRZJlVsOGZjjwLB%25c15JFQpGk5KV87GTTsz5N9c6khvC7e6oTiZ7nn8B6%2519leSmRZJlVn8GZjjwLlKc15JFQpGk5Kj17GTTszEA9c6khvC7e6op%25Z7nn8BtI19leSmRZJlVgSGZjjwfH3c15JFQpGk5UxM7GTTs4Nw9c6khvC7e6ti5Z7nn8bJn19leSmRZJlrWJGZjjwfkvc15JFQpGk5UHd7GTTs4jV9c6khvC7e6tk9Z7nn8fWN19leSmRZJlUEiGZjjw4Hec15JFQpGk5txN7GTTsb1b9c6khvC7e6rGrZ7nn8frp19leSmRZJlUYaGZjjw4UKc15JFQpGk5tX17GTTsbs09c6khvC7e6r6wZ7nn8fXI19leSmRZJlUDSGZjjwWiCc15JFQpGk5ER27GTTsF%25g9c6khvC7e6f83Z7nn8hzn19leSmRZJl4oJGZjjwSB8c15JFQpGk5bVl7GTTsFIt9c6khvC7e6fSgZ7nn8h2r19leSmRZJl4zYGZjjwkBBc15JFQpGk5HVV7GTTseLx9c6khvC7e6NKCZ7nn8JqP19leSmRZJlWFsGZjjAMP8c15JFQpGk%250sl7GTTJ01K9c6khvC7eWwG1Z7nn8WW419leSmRZJlEEtGZjjwHK4c15JFQpGk5x1t7GTTsNWO9c6khvC7e6iEuZ7nn8Wcf19leSmRZJlE7UGZjjwkrEc15JFQpGk5HYp7GTTseUB9c6khvC7e6NXVZ7nzLfmyjTdiw0CsX3eilH",
+            "crops": {}
+          },
+          "options": [
+            {
+              "name": "Vegas Red Metallic",
+              "code": "P0C68",
+              "isPaint": true,
+              "isUpholstery": false
+            },
+            {
+              "name": "Black Contemporary Interior Design",
+              "code": "FSFI6",
+              "isPaint": false,
+              "isUpholstery": true
+            },
+            {
+              "name": "20\" M Aero Cross-Spoke Bicolor 1066M Wheels with All Season Tires",
+              "code": "S03T3",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "M Sport",
+              "code": "S0ZMP",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "M Sport",
+              "code": "S0ZMP",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Parking Assistance Package",
+              "code": "S0ZPK",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Parking Assistant Plus",
+              "code": "S05DN",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Parking View with 3D View (SurroundView)",
+              "code": "S0ZX3",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Parking Assistance Package",
+              "code": "S0ZPK",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Technology Package",
+              "code": "S0ZTP",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "BMW 3D Head-up Display",
+              "code": "S0617",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "BMW Iconic Glow Kidney Grille",
+              "code": "S03DP",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Harman Kardon surround sound system",
+              "code": "S0674",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Technology Package",
+              "code": "S0ZTP",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Comfort Package",
+              "code": "S0ZUC",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Heated Steering Wheel",
+              "code": "S0248",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Multi-Functional Seats",
+              "code": "S04FM",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Power Trunklid",
+              "code": "S0316",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Comfort Package",
+              "code": "S0ZUC",
+              "isPaint": false,
+              "isUpholstery": false
+            }
+          ],
+          "isAtPmaDealer": true
+        },
+        {
+          "vin": "WBA53JB05VFX75122",
+          "name": "i3 50 xDrive",
+          "modelYear": 2027,
+          "code": "273I",
+          "qualifiedModelCode": "273I",
+          "series": {
+            "code": "i3",
+            "name": "3 Series"
+          },
+          "bodyStyle": {
+            "name": "Sedan"
+          },
+          "engineDriveType": {
+            "name": "xDrive"
+          },
+          "totalMsrp": 74000,
+          "orderStatus": "3",
+          "orderType": "Priority Stock",
+          "sold": false,
+          "technicalText": "Dual all-electric motors",
+          "hybridFlag": "BEVE",
+          "sportsFlag": false,
+          "milesPerGallon": 0.0,
+          "milesPerGallonEqv": 0.0,
+          "dealerId": "20268",
+          "dealerLocation": "01",
+          "distanceToLocatorZip": 4.710239643684261,
+          "initialCOSYURL": "https://prod.cosy.bmw.cloud/vsr/cosySec?COSY-EU-100-6613efYjkwo0YG5nFmYrDQwchBgynn7slPWEyL9E2%25CfxE0XnP3TDVOiVJmnfxTlXai9hYfRpl5cwaDLhdikzO4DpXk0LA7lPoVOSRVPUNbaOtEJ%25B%25l60Ko3hCo0rHrO3UiePzJQ5%25VKDFpK%25tW0BDrxk0LwulPoVOSRVPUNX4OtEJ%25BZq60Ko3hCo0rH2V3UiePz755%25VKDFpK%25tWaDDrxk0LM%25lPoVOSRVPUNfrOtEJ%25ib960Ko3hCo0rl7C3UiePxJd5%25VKDFpK%25t60KDrxk0EXDlPoVOSRVPU5ISOtEJ%25iYq60Ko3hCo0rldV3UiePxgj5%25VKDFpK%25t6quDrxk0EwmlPoVOSRVPU5XzOtEJ%25i7R60Ko3hCo0rlaj3UiePxGI5%25VKDFpK%25t6yoDrxk0Q%257lPoVOSRVPUBraOtEJ%25mPS60Ko3hCo0rztc3UiePvK05%25VKDFpK%25tLiUDrxk0QAUlPoVOSRVPUBbmOtEJ%25muE60Ko3hCo0rz453UiePvDT5%25VKDFpK%25tLSADrxk0QMplPoVOSRVPUBfTOtEJ%25QP360Ko3hCo0rBtF3UiePm0Y5%25VKDFpK%25tzUdDrxk0vizlPoVOSRVPULlWOtEJ%25QZP60Ko3hCo0rB2t3UiePm7j5%25VKDFpK%25tzauDrxk0vtqlPoVOSRVPULQVOtEJ%25QQR60Ko3hCo0rBBj3UiePls05%25VKDFpK%25tOgUDrxk0Zb1lPoVOSRVPU27ROtEJ%257kr60Ko3hCo0raPv3UiePGJh5%25VKDFpK%25ty01Drxk0ZzKlPoVOSRVPU2WiOtEJ%257jV60Ko3hCo0raux3UiePwJ05%25VKDFpK%25tX0UDrxk08e5lPoVOSRVPUY%25DOtEJ%25skM60Ko3hCo0rgPf3UiePwBd5%25VKDFpK%25tXHKDrxk08ZulPoVOSRVPUY24OtEJ%25s7T60Ko3hCo0rgaA3Uie3rfh5%25VKDFpK%25FvZ1DrxkTXiTlPoVOSRVPAIlAOtEJ%256Pz60Ko3hCo0r3tW3UieP5MB5%25VKDFpK%25tDfHDrxk0lWzlPoVOSRVPUOwWOtEJ%256%25k60Ko3hCo0r3rP3UieP5EB5%25VKDFpK%25tD5HDrxk0li5lPoVOSRVPUOlDOtEJ%256xv60Ko3hCo0r36L3UieP5Ai5%25VKDFpK%25tDblDrxk0luylPoVOSRVPUO4kOtEJ%256Ms60Ko3hCo0r3fg3UieP5Ar5%25VKDFpK%25tDbvDrxk0lswlPoVOSRVPUOgXOtEJ%256k960Ko3hCo0r3PC3UieP5JZ5%25VKDFpK%25tD02Drxk0lXOlPoVOSRVPUOIhOtEJ%256On60Ko3hCo0r3hM3UieP53o5%25VKDFpK%25tDFEDrxk0O9%25lPoVOSRVPUhCrOtEJ%253co60Ko3hCo0rFpE3UiePD1E5%25VKDFpK%25tSR5Drxk0OtmlPoVOSRVPUhQzOtEoaQywFv87HlpMIQUU9ZLRZ2IOqEQsGuh",
+          "cosy": {
+            "panoramaViewUrlPart": "COSY-EU-100-6962vXQZEt36vPeDThmW0yovVXATGHpVkfdyTXQwUl5easBM3B0OR7ISGMwWcSHXxo8MtQez6cJEoKdgUzSiJRgd4uABcS%25kfO7InLHBDPkVIN2ML949e4DZqjzNL3%25W%25qWyuz1u8Jb3GdTBWzO0z9dHaABcUykfO7InLHBDPiXIN2ML9p5e4DZqjzNL3%25tGqWyuz1C9Jb3GdTBWzO0r%25dHaABcFLkfO7InLHBDPe3IN2MLy1Ae4DZqjzNL3X0BqWyuzau5Jb3GdTBWzOgzGdHaAB2mpkfO7InLHBDYltIN2MLyQ5e4DZqjzNL3X5GqWyuzav7Jb3GdTBWzOg6sdHaAB2UwkfO7InLHBDYi1IN2MLyRfe4DZqjzNL3XUNqWyuzap6Jb3GdTBWzOgt7dHaABhb%25kfO7InLHBDJHVIN2MLSfje4DZqjzNL3kNmqWyuzFWBJb3GdTBWzOehDdHaABhSWkfO7InLHBDJkhIN2MLSFhe4DZqjzNL3keJqWyuzFqZJb3GdTBWzOeT8dHaABhFbkfO7InLHBDJeHIN2MLFfpe4DZqjzNL3eNtqWyuzh4EJb3GdTBWzOJW4dHaABS8XkfO7InLHBDk9RIN2MLFpze4DZqjzNL3etOqWyuzhC7Jb3GdTBWzOJrsdHaABSG6kfO7InLHBDkw7IN2MLF2fe4DZqjzNL3eYNqWyuzJrBJb3GdTBWzOdxDdHaABqcukfO7InLHBDTPzIN2MLdMHe4DZqjzNL3nLSqWyuzIuTJb3GdTBWzOjzQdHaABqJOkfO7InLHBDTd2IN2MLd3De4DZqjzNL3nayqWyuzjuBJb3GdTBWzOmzDdHaABTAckfO7InLHBDQBPIN2MLnMae4DZqjzNL3vLgqWyuzje5Jb3GdTBWzOmqGdHaABTCykfO7InLHBDQrXIN2MLnRGe4DZqjzNL3vUwqWyup31TJb3GdTBWzta0QdHaAZM87kfO7InLHB8L9sIN2MLJfYe4DZqjzNL3dNCqWyuzkhYJb3GdTBWzOIJCdHaABe0XkfO7InLHBDqKRIN2MLJ4me4DZqjzNL3dWlqWyuzksYJb3GdTBWzOIcCdHaABe8ckfO7InLHBDq9PIN2MLJwse4DZqjzNL3d1cqWyuzkFSJb3GdTBWzOIekdHaABehtkfO7InLHBDqJEIN2MLJSoe4DZqjzNL3dkuqWyuzkFWJb3GdTBWzOIehdHaABetokfO7InLHBDqEuIN2MLJMAe4DZqjzNL3dLBqWyuzkuPJb3GdTBWzOIzodHaABemRkfO7InLHBDqlUIN2MLJq7e4DZqjzNL3dTsqWyuzkd3Jb3GdTBWzOInadHaAB%25xLkfO7InLHBDVb3IN2ML0iOe4DZqjzNL3Kf2qWyuzPEFJb3GdTBWzOo4edHaAB%25GwkfO7InLHBDVw1IN2WrFnKr2oIVRVpOSBdQj",
+            "walkaround360DegViewUrlPart": "COSY-EU-100-5743DbTF8e3SXgq0YwZrkkOInjXdSPhKt%25cgHZMP2x3vBhFYBZ4iCJDG8w4ZKxBdhcFHFTpeKcr9pMbZj2io0fORwYK7El0t%25b84g4ePlrQcC1iVGijcUP4sfXfk06tq8p9xoZxp8r0fwbYbJ%255UYGRcEK7Eeat%25b84g4ePlrhOC1iVGiSlUP4sfXfk06tNQp9xoZxh9r0fwbYbJ%255UHwRcEK7E5zt%25b84g4ePlrvAC1iVGTOuUP4sfXfk06dBVp9xoZjp5r0fwbYbJ%255qYvRcEK7n%25Ct%25b84g4ePlI1XC1iVGTPlUP4sfXfk06d9Qp9xoZj07r0fwbYbJ%255qclRcEK7nest%25b84g4ePlIhZC1iVGThbUP4sfXfk06dHip9xoZjF6r0fwbYbJ%255qWmRcEK7Kj0t%25b84g4ePlPqcC1iVGVnnUP4sfXfk060IIp9xoZoQBr0fwbYbJ%255%25nMRcEK7KlHt%25b84g4ePlPQfC1iVGV6FUP4sfXfk060mWp9xoZo8Zr0fwbYbJ%255%25G5RcEK7K5ft%25b84g4ePlPvEC1iVGKnRUP4sfXfk06PIgp9xoZVTEr0fwbYbJ%2550drRcEK7oBgt%25b84g4ePl%25M2C1iVGKSLUP4sfXfk06PNup9xoZVh7r0fwbYbJ%2550HlRcEK7oMlt%25b84g4ePl%25oQC1iVGKfbUP4sfXfk06PEip9xoZAJBr0fwbYbJ%255KSMRcEK7BOAt%25b84g4ePlMBKC1iVGzCWUP4sfXfk06AXbp9xoZLpTr0fwbYbJ%255uYdRcEK7B7Dt%25b84g4ePlMlLC1iVGzxOUP4sfXfk06AUBp9xoZ3pBr0fwbYbJ%255zYMRcEK7DR9t%25b84g4ePlLgwC1iVGOCyUP4sfXfk06BX3p9xoZ3Z5r0fwbYbJ%255z5vRcEK7DSat%25b84g4ePlLNOC1iVGOhZUP4sfXfk06BH5p9xooIDTr0fwbYbJ%25%25eLdRcEKhFBZt%25b84g4ePHWM5C1iVGungUP4sfXfk06VI2p9xoZM5Yr0fwbYbJ%255ovyRcEK7Aagt%25b84g4ePlKO2C1iVGujvUP4sfXfk06Vqjp9xoZMLYr0fwbYbJ%255ouyRcEK7AB9t%25b84g4ePlKMwC1iVGuzwUP4sfXfk06VA7p9xoZMlSr0fwbYbJ%255oQNRcEK7A6rt%25b84g4ePlKmRC1iVGu5KUP4sfXfk06VvPp9xoZMlWr0fwbYbJ%255oQbRcEK7AJVt%25b84g4ePlKS0C1iVGuCuUP4sfXfk06VXVp9xoZMpPr0fwbYbJ%255oY9RcEK7A%25pt%25b84g4ePlK1YC1iVGusGUP4sfXfk06VZ6p9xoZMw3r0fwbYbJ%255o7zRcEK7bIzt%25b84g4ePlieAC1iVG4d3UP4sfXfk06xkzp9xoZfqFr0fwbYbJ%255EJWRcEK7bMst%25b84g4ePlioZC1ifuK9VzmRn6WbdID2dq%25",
+            "crops": {}
+          },
+          "options": [
+            {
+              "name": "Brooklyn Grey Metallic",
+              "code": "P0C4P",
+              "isPaint": true,
+              "isUpholstery": false
+            },
+            {
+              "name": "Agave Green Contemporary Interior Design",
+              "code": "FSFK3",
+              "isPaint": false,
+              "isUpholstery": true
+            },
+            {
+              "name": "20\" BMW Individual Aero Bicolor 1068i Wheels with Staggered Summer Tires",
+              "code": "S03T8",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Driving Assistance Professional Package",
+              "code": "S0ZDY",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Highway & Commuting Assistant (term limited)",
+              "code": "S05BB",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Partial Automated Driving",
+              "code": "S0ZOW",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Driving Assistance Professional Package",
+              "code": "S0ZDY",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Parking Assistance Package",
+              "code": "S0ZPK",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Parking Assistant Plus",
+              "code": "S05DN",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Parking View with 3D View (SurroundView)",
+              "code": "S0ZX3",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Parking Assistance Package",
+              "code": "S0ZPK",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Technology Package",
+              "code": "S0ZTP",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "BMW 3D Head-up Display",
+              "code": "S0617",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Harman Kardon surround sound system",
+              "code": "S0674",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Technology Package",
+              "code": "S0ZTP",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "M Sport Professional",
+              "code": "S0ZMQ",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "BMW Iconic Glow Kidney Grille",
+              "code": "S03DP",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "M Sport Professional",
+              "code": "S0ZMQ",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Comfort Package",
+              "code": "S0ZUC",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Heated Steering Wheel",
+              "code": "S0248",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Multi-Functional Seats",
+              "code": "S04FM",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Power Trunklid",
+              "code": "S0316",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Comfort Package",
+              "code": "S0ZUC",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "M Sport Brakes with Blue Calipers",
+              "code": "S03M1",
+              "isPaint": false,
+              "isUpholstery": false
+            }
+          ],
+          "isAtPmaDealer": true
+        },
+        {
+          "vin": "WBA53JB01VFX82679",
+          "name": "i3 50 xDrive",
+          "modelYear": 2027,
+          "code": "273I",
+          "qualifiedModelCode": "273I",
+          "series": {
+            "code": "i3",
+            "name": "3 Series"
+          },
+          "bodyStyle": {
+            "name": "Sedan"
+          },
+          "engineDriveType": {
+            "name": "xDrive"
+          },
+          "totalMsrp": 68700,
+          "orderStatus": "4",
+          "orderType": "Priority Stock",
+          "sold": false,
+          "technicalText": "Dual all-electric motors",
+          "hybridFlag": "BEVE",
+          "sportsFlag": false,
+          "milesPerGallon": 0.0,
+          "milesPerGallonEqv": 0.0,
+          "dealerId": "47724",
+          "dealerLocation": "01",
+          "distanceToLocatorZip": 5.849035766726757,
+          "initialCOSYURL": "https://prod.cosy.bmw.cloud/vsr/cosySec?COSY-EU-100-4966LOO5stTGRAaRUQ4mvN7Msd0L5PRhqKvZZccJeSAxSmN0eubDGs2db2hnd6gccrmfXOhk64q%25Bd613453sBeNZ%25NAAs6qKY46UCyU99vdNwzNAAsfqKY46UCyU99vRNwzNAAsxqKY46UCyU99vYNwzNAAFuqKY46UCyU99icNwzNAAF8qKY46UCyU99imNwzNAAUFqKY46UCyU99yiNwzNAAueqKY46UCyU99cfNwzNAAv7qKY46UCyU99JnNwzNAAdrqKY46UCyU99W2NwzNAAdTqKY46UCyU99WFNwzNAbEIqKY46UCyU9CgHNwzNAbEjqKY46UCyU9CgSNwzNAbZxqKY46UCyU9CjYNwzNAEhWqKY46UCyU9gEtNwzNAE1VqKY46UCyU9g58NwzNAErvqKY46UCyU9g2JNwzNAECpqKY46UCyU9gO3NwzNAECbqKY46UCyU9gOCNwzNAEStqKY46UCyU9gxaNwzNAnceqKY46UCyU9h6fNwzNAnuRqKY46UCyU9hcDNwzNAnvZqKY46UCyU9hJjNwzNAnvpqKY46UCyU9hJ3NwzNAnvtqKY46UCyU9hJaNwzNAnrxqKY46UCyU9h2YNwzNAnp0qKY46UCyU9h3GNwzNAK4WqKY46UCyU9wptNwzNAK4yqKY46UCyU9wpANwzNAKhVqKY46UCyU9wE8NwzNAKhuqKY46UCyU9wEcNwzNAKqrqKY46UCyU9wN2NwzNAo47qKY46UCyU9spnNwzNAo41qKY46UCyU9sp5NwzNAos6qKY46UCyU9svdNwzNAoCIqKY46UCyU9sOHNwzNAoZRqKY46UCyU9sjDNwzNAoy0qKY46UCyU9sAGNwzNAurIqKY46UCyU9c2HNwzNAB1eqKY46UCyU9%255fNwzNABuVqKY46UCyU9%25c8NwzNABuyqKY46UCyU9%25cANwzNABeTqKY46UCyU9%25fFNwzNABOTqKY46UCyU9%25oFNwzNADufqKY46UCyU9VcRNwzNADuvqKY46UCyU9VcJNwzNADeRqKY46UCyU9VfDNwzNADpvqKY46UCyU9V3JNwzNADpbqKY46UCyU9V3CNwzNYd1yqKY46UCyUzW5ANwzNlFsUqKY46UCyUIivyNwzNAA4lqKY46UCyU99pINwzNAA%256qKY46UCyU99ZdNwzNAAbWqKY46UCyU99CtNwz1pojhx6LgBJpYopzRMOdomRcICg6LgTt",
+          "cosy": {
+            "panoramaViewUrlPart": "COSY-EU-100-2972NGBKED6a%25obGDZZinmUsPKIuKWzIKTTMUvK%25gHC1UZ8IhCPPcYseTmt5Vba3fDZZcB6zeSKIu8CQXZ4LLdEe2d4RkT8KTajCDEJK8OXbeX54RkThKTajCDEJK8OXLeX54RkTNKTajCDEJK8OXAeX54RkrDKTajCDEJK8OcmeX54Rkr0KTajCDEJK8OcFeX54RkOdKTajCDEJK8OvaeX54RkwnKTajCDEJK8OfgeX54RkF9KTajCDEJK8OBHeX54RkffKTajCDEJK8OVVeX54Rkf6KTajCDEJK8OVteX54RPyQKTajCDEJK8hlReX54RPy5KTajCDEJK8hlUeX54RPdNKTajCDEJK8haAeX54R1UkKTajCDEJK8N9OeX54R1mLKTajCDEJK8NCTeX54R13ZKTajCDEJK8NQxeX54R1LxKTajCDEJK8NTPeX54R1LFKTajCDEJK8NTBeX54R1tbKTajCDEJK8N1oeX54RaQnKTajCDEJK85RgeX54RawEKTajCDEJK85f0eX54RaF1KTajCDEJK85BNeX54RaFxKTajCDEJK85BPeX54RaFbKTajCDEJK85BoeX54Ra3NKTajCDEJK85QAeX54RaBuKTajCDEJK85jdeX54RFXkKTajCDEJK8BZOeX54RFXpKTajCDEJK8BZweX54RFULKTajCDEJK8B9TeX54RFUDKTajCDEJK8B9meX54RFbfKTajCDEJK8BoVeX54RhX9KTajCDEJK8LZHeX54RhXoKTajCDEJK8LZJeX54RhT8KTajCDEJK8LXbeX54RhLQKTajCDEJK8LTReX54RhdEKTajCDEJK8La0eX54RhouKTajCDEJK8LJdeX54RJ3QKTajCDEJK83QReX54RImnKTajCDEJK82CgeX54RIwLKTajCDEJK82fTeX54RIwpKTajCDEJK82fweX54RIx6KTajCDEJK82PteX54RI06KTajCDEJK82FteX54RjwhKTajCDEJK8YfLeX54RjwZKTajCDEJK8YfxeX54RjxEKTajCDEJK8YP0eX54RjBZKTajCDEJK8YjxeX54RjBFKTajCDEJK8YjBeX54H3mpKTajCDEJKuQCweX54VAT4KTajCDEJKkIXKeX54RkXwKTajCDEJK8OZfeX54Rk68KTajCDEJK8OtbeX54RkgkKTajCDEJK8OGOeX5shhWIl4AHn5Cxugq0sI",
+            "walkaround360DegViewUrlPart": "COSY-EU-100-3122XFlq0jgqrtvArPcbTnYQ5ltQIAqLbuorJ9OMCNX7aqqU29SHxjY10%25h1BHaLUVIkdlEnBofoEOh9xcNBAFXx0UBc32tbuS0FtSjuwB3REKWz1Dao4Mh%25SUhnM8zD0iVNL9Oy%25fAFPhrFTAsLOcxoHBc3wdbuS0FtSjuwBZeEKWz1D844Mh%25SUhnM8z7iiVNL9OnLfAFPhrFTAsLqAxoHBc3xDbuS0FtSjuwBtzEKWz1DMi4Mh%25SUhnM8zVriVNL9O%259fAFPhrFTAsLcsxoHBc3PXbuS0FtSjuwB12EKWz1SQa4Mh%25SUhnM8WjDiVNL9hmXfAFPhrFTAsNn2xoHBcFDPbuS0FtSjuwHz1EKWz1WwA4Mh%25SUhnM8fZoiVNL9NYefAFPhrFTAsbaSxoHBcHjpbuS0FtSjuw4dXEKWz1Wd84Mh%25SUhnM8fe7iVNL9NqVfAFPhrFTAsbkPxoHBcH81buS0FtSjuw478EKWz16gO4Mh%25SUhnM8QyLiVNL95iwfAFPhrFTAsmrZxoHBcluxbuS0FtSjuwvKtEKWz16M84Mh%25SUhnM8QV7iVNL95AcfAFPhrFTAsmowxoHBcljPbuS0FtSjuwvd1EKWz16qS4Mh%25SUhnM8QkWiVNL9BlufAFPhrFTAsuvKxoHBcz6lbuS0FtSjuwMQvEKWz1LwJ4Mh%25SUhnM8AZFiVNL9B8IfAFPhrFTAsu7JxoHBcz0cbuS0FtSjuwM9wEKWz1z5i4Mh%25SUhnM8MmriVNL9LlWfAFPhrFTAsAvfxoHBcB2tbuS0FtSjuwu3REKWz1zda4Mh%25SUhnM8MeDiVNL9L3wfAFPhrFTAsABZxoHBcBFFbuS0FtSjuwuHHEKWz1Ona4Mh%25SUhnM8LqDiVNL92Y3fAFPhrFTAs3aBxoHBcaxkbuS0FtSjuwDthEKWz1yE64Mh%25SUhnM8OUQiVNL92cgfAFPhrFTAs3wyxoHBcaHXbuS0FtSjuwD42EKWz1XEo4Mh%25SUhnM82U0iVNL9YiCfAFPhrFTAsargxoHBcg18buS0FtSjuwy87EKWz1XqR4Mh%25SUhnM82kYiVNL9YIVfAFPhrFTAsaJPxoHBLmglbuS0FtSjuAnyvEKWzqqac4Mh%25SUhnMkkDwiVNL9OlUfAFPhrFTAsLvCxoHBc3RtbuS0FtSjuwBYREKWz1D6A4Mh%25SUhnM8zQoiVNh3LKz2Gx68eSmvXRQQM",
+            "crops": {}
+          },
+          "options": [
+            {
+              "name": "Polarized Grey Metallic",
+              "code": "P0C7T",
+              "isPaint": true,
+              "isUpholstery": false
+            },
+            {
+              "name": "Black Contemporary Interior Design",
+              "code": "FSFI6",
+              "isPaint": false,
+              "isUpholstery": true
+            },
+            {
+              "name": "19\" M Aero Polygon Bicolor 1061M Wheels with All Season Tires",
+              "code": "S03SN",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "M Sport",
+              "code": "S0ZMP",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "M Sport",
+              "code": "S0ZMP",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Parking Assistance Package",
+              "code": "S0ZPK",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Parking Assistant Plus",
+              "code": "S05DN",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Parking View with 3D View (SurroundView)",
+              "code": "S0ZX3",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Parking Assistance Package",
+              "code": "S0ZPK",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Comfort Package",
+              "code": "S0ZUC",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Heated Steering Wheel",
+              "code": "S0248",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Multi-Functional Seats",
+              "code": "S04FM",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Power Trunklid",
+              "code": "S0316",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Comfort Package",
+              "code": "S0ZUC",
+              "isPaint": false,
+              "isUpholstery": false
+            }
+          ],
+          "isAtPmaDealer": true
+        },
+        {
+          "vin": "WBA53JB00VFX75237",
+          "name": "i3 50 xDrive",
+          "modelYear": 2027,
+          "code": "273I",
+          "qualifiedModelCode": "273I",
+          "series": {
+            "code": "i3",
+            "name": "3 Series"
+          },
+          "bodyStyle": {
+            "name": "Sedan"
+          },
+          "engineDriveType": {
+            "name": "xDrive"
+          },
+          "totalMsrp": 74000,
+          "orderStatus": "3",
+          "orderType": "Priority Stock",
+          "sold": false,
+          "technicalText": "Dual all-electric motors",
+          "hybridFlag": "BEVE",
+          "sportsFlag": false,
+          "milesPerGallon": 0.0,
+          "milesPerGallonEqv": 0.0,
+          "dealerId": "47724",
+          "dealerLocation": "01",
+          "distanceToLocatorZip": 5.849035766726757,
+          "initialCOSYURL": "https://prod.cosy.bmw.cloud/vsr/cosySec?COSY-EU-100-3132XriA2mBp7I7PAWXkIb7z06OUMRjPzFC4HITE44ViJZdDGU6FYtmyu8X4bq3H2xGkfiG9DwLWjYfqRIquGBdk%253mS%25RqzFZA4MMVaK46zeopQM8Y6BhGMbuuK2StQXJVCvriZ2LS7ufAAoyGspTkKRmUE12zFZA4MMVa78xTeopQtxUyBhGMbuuK2Zw7nJVCvriGjLS7ufAAoyGsC3kKRmUEg2zFZA4MMVa78mTeopQtxYsBhGMbuuK2ZwQUJVCvriX7LS7ufAAoyGsvRkKRmUE9HzFZA4MMVa78E0eopQtx1pBhGMbuuK2ZwxlJVCvricPLS7ufAAoyGsifkKRmUE94zFZA4MMVa78E9eopQtxQPBhGMbuuK2Zw2fJVCvrifVLS7ufAAoyGscWkKRmUE4czFZA4MMVa789ieopQtxzXBhGMbuuK2ZwevJVCvriV6LS7ufAAoyGsWXkKRmUEKLzFZA4MMVa78HkeopQt66MBhGMbuuK2ZXXSJVCvrllzLS7ufAAoyGggekKRmU55NzFZA4MMVa7YYPeopQt6yGBhGMbuuK2ZXnCJVCvrv91LS7ufAAoyGyExkKRmUm7wzFZA4MMVa7aRreopQtQbGBhGMbuuK2Z21CJVCvrvQ3LS7ufAAoyGy2IkKRmUmnvzFZA4MMVa7aDyeopQtQjwBhGMbuuK2Z23rJVCvrv1uLS7ufAAoyGyxFkKRmUVpKzFZA4MMVa7WlHeopQtKbvBhGMbuuK2ZH1yJVCvroBYLS7ufAAoyGNJQkKRmUVLvzFZA4MMVa7WkyeopQtKzlBhGMbuuK2ZHegJVCvroQ7LS7ufAAoyGN2RkKRmUVTEzFZA4MMVa7WO8eopQtKnmBhGMbuuK2ZHDaJVCvrtZ1LS7ufAAoyGZpxkKRmUrGqzFZA4MMVa7GCzeopQtUsMBhGMbuuK2Z7USJVCvrt9bLS7ufAAoyGZE1kKRmUr1HzFZA4MMVa7Gx0eopQtUK5BhGMbuuK2Z7HYJVCvrt1iLS7ufAAoyGZxskKRmUUGYzFZA4MMVa77CQeopQtt7rBhGMbuuK2ZZRGJVCvrrXaLS7ufAAoyGGvjkKRmUUnAzFZA4MMVa77DheopQttjlBhGMbuuK2ZZ3gJVCvrramLS7ufAAoyGGjakKRmUUkEzFZA4MMVa77M8eopQtEmMBhGMbuuK2Z8aSJVCvrfCVLS7ufAAoyGc5WkKRmU44fzFZA4MMVa799ceopQtbbdBhGMbuuK2Z11BJVCvrfPBLS7ufAAoyGcfJkKRmU4hLzFZA4MMVa79VkeopQtHbMBhGMbuuK2Z01SJVCvrNf8LS7ufAAoyGPctkKRmUW4OzFZA4MMVa7%259qeopQtH0vBhGMbuuK2Z0byJVCvrNj3LS7ufAAoyGP3IkKRmUWT6zFZA4MMVa7%25OXeop3ktA%25sCjw5RMAwaACLX520kYKvvRTsrM",
+          "cosy": {
+            "panoramaViewUrlPart": "COSY-EU-100-6453GcPq6pTwiyEFqM7D2KxnSrvcd8gSnz8KMyX%25oKJ03E2mx1tzZ1p5d4GKKaQMlPxDVPEHv4TAX7oa8aadxTa3FQpBSsanziIVdqJ6eVrnOkwCdbGrjBEqKIdklz9pZDesR9%25ElTLxdoqIe5ifsX3J8p10HlnziIVdqJ6E4%25XOkwCcPc5jBEqKIdklxbxgDesR9%25xXTLxdoqIe5if8Q3J8p10ZlnziIVdqJ6E4RXOkwCcPGbjBEqKIdklxbp9DesR9%257xTLxdoqIe5ifC83J8p10WAnziIVdqJ6E4PFOkwCcPHsjBEqKIdklxb%25rDesR9%25NSTLxdoqIe5if0V3J8p10WonziIVdqJ6E4PHOkwCcPCSjBEqKIdklxblVDesR9%25oeTLxdoqIe5ifHM3J8p10VHnziIVdqJ6E4N%25OkwCcPTGjBEqKIdklxb3pDesR9%25JrTLxdoqIe5ifuZ3J8p10knnziIVdqJ6E4AOOkwCctUdjBEqKIdklx7GzDesR9rtjTLxdoqIe5iZ7D3J8p1UrMnziIVdqJ6EGZhOkwCct6EjBEqKIdklx7YsDesR9pWWTLxdoqIe5i6PP3J8p1Ci4nziIVdqJ6ElwcOkwCcRKEjBEqKIdklx5WsDesR9pCvTLxdoqIe5i6l23J8p1CXCnziIVdqJ6ElQlOkwCcRg4jBEqKIdklx5vcDesR9pHITLxdoqIe5i6%25B3J8p1k8JnziIVdqJ6EAUuOkwCceKCjBEqKIdklxMWlDesR9JnZTLxdoqIe5iuOR3J8p1kjCnziIVdqJ6EADlOkwCceTUjBEqKIdklxM3GDesR9JCxTLxdoqIe5iul83J8p1kYPnziIVdqJ6EAmbOkwCceXRjBEqKIdklxMQ5DesR91EWTLxdoqIe5iEsP3J8p1cxanziIVdqJ6Ex8nOkwCc9fdjBEqKIdklxi1zDesR91WVTLxdoqIe5iEPN3J8p1cHAnziIVdqJ6Ex%25FOkwCc9ktjBEqKIdklxiA7DesR91H0TLxdoqIe5iE%2543J8p19xZnziIVdqJ6Ei8ROkwCc1i9jBEqKIdklxEwiDesR9c76TLxdoqIe5ixCY3J8p19XqnziIVdqJ6EiQLOkwCc1gUjBEqKIdklxEvGDesR9clRTLxdoqIe5ixX53J8p193PnziIVdqJ6EidbOkwCc0pdjBEqKIdklx46zDesR9VweTLxdoqIe5iNtM3J8p1KVKnziIVdqJ6EWNWOkwCcoK2jBEqKIdklxHWjDesR9VFTTLxdoqIe5iNK33J8p1KBnnziIVdqJ6EWeOOkwCcuKdjBEqKIdklxSWzDesR9AofTLxdoqIe5iFH13J8p1MVmnziIVdqJ6EhNyOkwCcuSCjBEqKIdklxSVlDesR9AgvTLxdoqIe5iFv23J8p1MYrnziIVdqJ6EhmZOkwmD1dF4wXfiXSiG51oT2",
+            "walkaround360DegViewUrlPart": "COSY-EU-100-2033AF%25Khf26T8fP4gEzFvH3EercKdxAJEhuWVbh%25tpAIYbrECzYrZk4nwI2J3AlwbYxd%256Yw%25JU9wfoA5D%25B5TV6tpHpVvJEuTf4ZDm1m4DVZNpVy0sJEuTf4ZDm4dxRVZNpRmFpJEuTf4ZDmv3PmVZNpRmqRJEuTf4ZDmv3uvVZNpRmuRJEuTf4ZDmv3NvVZNpRmh6JEuTf4ZDmv3%25yVZNpRm0RJEuTf4ZDmv3xvVZNpRm0PJEuTf4ZDmv3xiVZNpRm01JEuTf4ZDmv3xrVZNpRmIeJEuTf4ZDmv3MoVZNpRmIEJEuTf4ZDmv3MZVZNpRmIMJEuTf4ZDmv3MHVZNpRmISJEuTf4ZDmv3M0VZNpRmbuJEuTf4ZDmv3wNVZNpRm3zJEuTf4ZDmv3kFVZNpRm3VJEuTf4ZDmv3k4VZNpRmGUJEuTf4ZDmv3Y6VZNpRmQwJEuTf4ZDmv3OCVZNpRmQ2JEuTf4ZDmv3OqVZNpRzN3JEuTf4ZDmvFckVZNpRzNaJEuTf4ZDmvFcIVZNpRzNJJEuTf4ZDmvFcVVZNpRzc1JEuTf4ZDmvFUrVZNpRMqVJEuTf4ZDmvHu4VZNpRMhPJEuTf4ZDmvH%25iVZNpRM31JEuTf4ZDmvHkrVZNpRM4XJEuTf4ZDmvH8nVZNpRMEZJEuTf4ZDmvHZgVZNpRME0JEuTf4ZDmvHZxVZNpRMd3JEuTf4ZDmvHAkVZNpRtKzJEuTf4ZDmvlbFVZNpRt37JEuTf4ZDmvlkXVZNpRtGtJEuTf4ZDmvlYlVZNpRtGZJEuTf4ZDmvlYgVZNpRtG8JEuTf4ZDmvlYpVZNpRt41JEuTf4ZDmvl8rVZNpRtiHJEuTf4ZDmvl71VZNpRtiZJEuTf4ZDmvl7gVZNpRTFVJEuTf4ZDmvzP4VZNpRTFvJEuTf4ZDmvzPDVZNpRTe3JEuTf4ZDmvzokVZNpRTqhJEuTf4ZDmvzu%25VZNpRTqeJEuTf4ZDmvzuoVZNpRTmwJEuTf4ZDmvz3CVZNpRTdHJEuTf4ZDmvzA1VZNpRnFUJEuTf4ZDmvBP6VZNpRnFbJEuTf4ZDmvBPwVZNpRn0RJEuTf4ZDmvBxvVZNpRnE3JEuTf4ZDmvBZkVZNpRnE8JEuTf4ZDmvBZpVZNpRnc7JEuTf4ZDmvBUXVZNpRnCHJEuTf4ZDmvBQ1VZNpRv43JEuTf4ZDmvD8kVZNpRlVzJEuTf4ZDmva4FVZNpRl3hJEuTf4ZDmvak%25VZNpRl3vJEuTf4ZDmvakDVZNpRlj2JEuTf4ZDmvaLqVZNpRlg2JEuTf4ZDmvajqVZNpRZ33JEuTf4ZDmvgkkVZNpRZ3PJEuTf4ZDmvgkiVZNpRZ3XJEuTf4ZDmvgknVZNpRZj7JEuTf4ZDmvgLXVZNpRZiXJEuTf4ZDmvg7nVZNpRZi8JEuTf4ZDmvg7pVZNvhn6AUO1N6j72EBU03n",
+            "crops": {}
+          },
+          "options": [
+            {
+              "name": "Brooklyn Grey Metallic",
+              "code": "P0C4P",
+              "isPaint": true,
+              "isUpholstery": false
+            },
+            {
+              "name": "Agave Green Contemporary Interior Design",
+              "code": "FSFK3",
+              "isPaint": false,
+              "isUpholstery": true
+            },
+            {
+              "name": "20\" BMW Individual Aero Bicolor 1068i Wheels with Staggered Summer Tires",
+              "code": "S03T8",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Driving Assistance Professional Package",
+              "code": "S0ZDY",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Highway & Commuting Assistant (term limited)",
+              "code": "S05BB",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Partial Automated Driving",
+              "code": "S0ZOW",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Driving Assistance Professional Package",
+              "code": "S0ZDY",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Parking Assistance Package",
+              "code": "S0ZPK",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Parking Assistant Plus",
+              "code": "S05DN",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Parking View with 3D View (SurroundView)",
+              "code": "S0ZX3",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Parking Assistance Package",
+              "code": "S0ZPK",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Technology Package",
+              "code": "S0ZTP",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "BMW 3D Head-up Display",
+              "code": "S0617",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Harman Kardon surround sound system",
+              "code": "S0674",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Technology Package",
+              "code": "S0ZTP",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "M Sport Professional",
+              "code": "S0ZMQ",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "BMW Iconic Glow Kidney Grille",
+              "code": "S03DP",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "M Sport Professional",
+              "code": "S0ZMQ",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Comfort Package",
+              "code": "S0ZUC",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Heated Steering Wheel",
+              "code": "S0248",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Multi-Functional Seats",
+              "code": "S04FM",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Power Trunklid",
+              "code": "S0316",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Comfort Package",
+              "code": "S0ZUC",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "M Sport Brakes with Blue Calipers",
+              "code": "S03M1",
+              "isPaint": false,
+              "isUpholstery": false
+            }
+          ],
+          "isAtPmaDealer": true
+        },
+        {
+          "vin": "WBA53JB02VFX82660",
+          "name": "i3 50 xDrive",
+          "modelYear": 2027,
+          "code": "273I",
+          "qualifiedModelCode": "273I",
+          "series": {
+            "code": "i3",
+            "name": "3 Series"
+          },
+          "bodyStyle": {
+            "name": "Sedan"
+          },
+          "engineDriveType": {
+            "name": "xDrive"
+          },
+          "totalMsrp": 66300,
+          "orderStatus": "4",
+          "orderType": "Priority Stock",
+          "sold": false,
+          "technicalText": "Dual all-electric motors",
+          "hybridFlag": "BEVE",
+          "sportsFlag": false,
+          "milesPerGallon": 0.0,
+          "milesPerGallonEqv": 0.0,
+          "dealerId": "54878",
+          "dealerLocation": "01",
+          "distanceToLocatorZip": 6.546461479030319,
+          "initialCOSYURL": "https://prod.cosy.bmw.cloud/vsr/cosySec?COSY-EU-100-6332bhkYEcCNK7K3YTb67dKpD0tSXHs3pmWqn78eqq2k5oGrVS0m4FcxgubqdZUogJV6IkVzrARTs4IZLbZgVCG6OUcS%25%25CpmoYqXX2iK445laN9F9NgCQVXdggyEoEPm52W1h19URvKgIYYaxVxE76yHcScwupmoYqXX2iKirFlaN9F9zPCQVXdggyEoEef52W1haIcRvKgIYYaxVjLi6yHcS2RbpmoYqXX2iKT61laN9FypcCQVXdggyEonli52W1haC%25RvKgIYYaxVj546yHcS21opmoYqXX2iKTxNlaN9FywJCQVXdggyEonrA52W1hFo7RvKgIYYaxVoNR6yHcSk1YpmoYqXX2iKMxQlaN9FnwrCQVXdggyEoDrG52W1hj3cRvKgIYYaxV3Ii6yHcSTqtpmoYqXX2iKOzZlaN9FndMCQVXdggyEoDBS52W1hImCRvKgIYYaxVLa56yHcSqORpmoYqXX2iKzq6laN9FddGCQVXdggyEoBBC52W1hIIdRvKgIYYaxVLLB6yHcSqHypmoYqXX2iKz0nlaN9FnwACQVXdggyEoDrh52W1hhicRvKgIYYaxVVsi6yHcSSwYpmoYqXX2iKKrQlaN9FF4xCQVXdggyEoo9w52W1hhoSRvKgIYYaxVVNK6yHcSSV4pmoYqXX2iKKW9laN9FSy%25CQVXdggyEoKn452W1hFzTRvKgIYYaxVoeO6yHcShBIpmoYqXX2iKVJLlaN9mDNGCQVXdggyEadPC52W1gAbPRvKgIYYaxmh1f6yHcSeVxpmoYqXX2iKuWwlaN9FJSxCQVXdggyEoAKw52W1hkVBRvKgIYYaxVMWJ6yHcSefEpmoYqXX2iKuc8laN9FJ4MCQVXdggyEoA9S52W1hkbKRvKgIYYaxVM1H6yHcSeznpmoYqXX2iKueDlaN9FJBNCQVXdggyEoAJP52W1hk1ORvKgIYYaxVMxq6yHcSeqypmoYqXX2iKuznlaN9FJa%25CQVXdggyEoAj452W1hk2CRvKgIYYaxVMT56yHcS%25%25YpmoYqXX2iK44QlaNU6FYOMWsA%25HXYAiYWRb%25ED64y11H8MhX",
+          "cosy": {
+            "panoramaViewUrlPart": "COSY-EU-100-7830OWljuZfsITBN7NHurxoSdjRvjO6pnUrvVinI9DPkKHhRa0Ide9hYtxV4jLs5XGHWklflXanCQFPx1HB65RuXwCLPI8bnU8UP7ugjFa4KXc4LPJxinU8UP7ugjFD0PXc4LPJGWnU8UP7ugjFDxAXc4LPJ52nU8UP7ugjFDr5Xc4LPJKLnU8UP7ugjFDkjXc4LPsFAnU8UP7ugjFfzdXc4LPsyknU8UP7ugjFf63Xc4LPsyMnU8UP7ugjFf6IXc4LPsyLnU8UP7ugjFf6jXc4LPsGOnU8UP7ugjFfxQXc4LPslQnU8UP7ugjFftCXc4LPa9%25nU8UP7ugjFlWhXc4LPYGxnU8UP7ugjFGx0Xc4LPUlWnU8UP7ugjFctAXc4LPUuAnU8UP7ugjFcqdXc4LPUFWnU8UP7ugjFczAXc4LPUFynU8UP7ugjFcz6Xc4LPRqfnU8UP7ugjFs2oXc4LPRufnU8UP7ugjFsqoXc4LPRF%25nU8UP7ugjFszhXc4LPRFlnU8UP7ugjFsztXc4LPRxUnU8UP7ugjFs0cXc4LPUl2nU8UP7ugjFct5Xc4LP2pAnU8UP7ugjF58dXc4LP25xnU8UP7ugjF5r0Xc4LP2UhnU8UP7ugjF5cBXc4LP29TnU8UP7ugjF5WYXc4LP29JnU8UP7ugjF5WDXc4LPazznU8UP7ugjFlTTXc4LPaV7nU8UP7ugjFlJiXc4LPaVlnU8UP7ugjFlJtXc4L37x%25nU8UP7ugjmi0hXc4LnQUBnU8UP7ugjXCcnXc4LPX9SnU8UP7ugjF7WLXc4LPX4hnU8UP7ugjF7VBXc4LPX1gnU8UP7ugjF7HZXc4LPXUhnU8UP7ugjF7cBXc4LPXUynU8UP7ugjF7c6Xc4LPXUOnU8UP7ugjF7cQXc4LPXo7nU8UP7ugjF7eiXc4LPXoInU8UP7ugjF7eaXc4LPX7RnU8UP7ugjF7isXc4LPXFUnU8UP7ugjF7zcXc4LPXBznU8UP7ugjF7nTXc4LPXBfnU8UP7ugjF7noXc4LPI8xnU8UP7ugjFa40Xc4hy23pfLvDtb%25uQcRISC",
+            "walkaround360DegViewUrlPart": "COSY-EU-100-6432G90qlRTsxyxSquGDyVxjhrm1dwXSjL8oAygPooe0Oi2QE1rLZcR5IfGoVaviI%25EDK0ENQ4nuXZKaHGaIET2DFvR1ttTjLiqodde6xZZO3kspcpsITzEdVIIJlilULOe8C9CpvnBxIKqqk5E5lyDJwR1RYfjLiqodde6x6Qc3kspcpNUTzEdVIIJlilP7Oe8C9kKRnBxIKqqk5EMH6DJwR1enGjLiqodde6xuDC3kspcJjRTzEdVIIJliA36Oe8C9kTtnBxIKqqk5EMOZDJwR1eCijLiqodde6xu5s3kspcJY%25TzEdVIIJliAQ4Oe8C9ciynBxIKqqk5EisnDJwR10CqjLiqodde6xb5z3kspcAYQTzEdVIIJlihQ2Oe8C9MSRnBxIKqqk5ESK6DJwR1uomjLiqodde6xFNa3kspcAVbTzEdVIIJlihW1Oe8C9KLTnBxIKqqk5EHkODJwR1oFnjLiqodde6xNoD3kspcVV2TzEdVIIJliWWTOe8C9KKVnBxIKqqk5EHHWDJwR1owJjLiqodde6xNrA3kspcAY4TzEdVIIJlihQ9Oe8C996RnBxIKqqk5EEX6DJwR11YqjLiqodde6xxQz3kspccZ5TzEdVIIJliipYOe8C99i1nBxIKqqk5EEsxDJwR11EZjLiqodde6xx8p3kspc1JtTzEdVIIJlixAZOe8C9cNunBxIKqqk5EiPFDJwR19WKjLiqodde6xE%25H3kspLhs2TzEdVIIJlkVUTOe8CI4GUnBxIKqqk5L9C7DJwR1PE5jLiqodde6xf8Y3kspc%2515TzEdVIIJli4xYOe8C90EWnBxIKqqk5Eb8%25DJwR1P7ljLiqodde6xfRg3kspc%25ZbTzEdVIIJli4p1Oe8C90GxnBxIKqqk5EbCwDJwR1PNAjLiqodde6xfPh3kspc%25WsTzEdVIIJli4%25UOe8C90CFnBxIKqqk5Eb5oDJwR1PoJjLiqodde6xfNA3kspc%25ktTzEdVIIJli4MZOe8C90eTnBxIKqqk5EbuODJwR1ttqjLiqodde6xZZz3ksvDcqFb8X4twdq46q8nG",
+            "crops": {}
+          },
+          "options": [
+            {
+              "name": "Space Silver Metallic",
+              "code": "P0C67",
+              "isPaint": true,
+              "isUpholstery": false
+            },
+            {
+              "name": "Black Contemporary Interior Design",
+              "code": "FSFI6",
+              "isPaint": false,
+              "isUpholstery": true
+            },
+            {
+              "name": "19\" M Aero Polygon Bicolor 1061M Wheels with Summer Tires",
+              "code": "S03SL",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "M Sport",
+              "code": "S0ZMP",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "M Sport",
+              "code": "S0ZMP",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Parking Assistance Package",
+              "code": "S0ZPK",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Parking Assistant Plus",
+              "code": "S05DN",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Parking View with 3D View (SurroundView)",
+              "code": "S0ZX3",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Parking Assistance Package",
+              "code": "S0ZPK",
+              "isPaint": false,
+              "isUpholstery": false
+            }
+          ],
+          "isAtPmaDealer": true
+        },
+        {
+          "vin": "WBA53JB03VFX74227",
+          "name": "i3 50 xDrive",
+          "modelYear": 2027,
+          "code": "273I",
+          "qualifiedModelCode": "273I",
+          "series": {
+            "code": "i3",
+            "name": "3 Series"
+          },
+          "bodyStyle": {
+            "name": "Sedan"
+          },
+          "engineDriveType": {
+            "name": "xDrive"
+          },
+          "totalMsrp": 70850,
+          "orderStatus": "3",
+          "orderType": "Priority Stock",
+          "sold": false,
+          "technicalText": "Dual all-electric motors",
+          "hybridFlag": "BEVE",
+          "sportsFlag": false,
+          "milesPerGallon": 0.0,
+          "milesPerGallonEqv": 0.0,
+          "dealerId": "54878",
+          "dealerLocation": "01",
+          "distanceToLocatorZip": 6.546461479030319,
+          "initialCOSYURL": "https://prod.cosy.bmw.cloud/vsr/cosySec?COSY-EU-100-722186IzMEJk9FSHidyr27KLlieJz3Ubxq23oPZUyVEJkqYeMidyvq7z5EJkiEwXaxq28I867rxke%2500uyidyCqEJk0ErtYxqml0iyP%25itUgEIv0ErtIxqml0iyP%25itUdEIv0Erqaxqml0iyP%25itIyEIv0ErzIxqml0iyP%25itLdEIv0Erztxqml0iyP%25itLUEIv0ErzFxqml0iyP%25itLSEIv0EC2Jxqml0iyP%25ipaeEIv0ECqJxqml0iyP%25ipIeEIv0ECzLxqml0iyP%25ipLBEIv0ECz1xqml0iyP%25ipL9EIv0EC0Wxqml0iyP%25ip%25NEIv0EgxFxqml0iyP%25iXESEIv0EaXsxqml0iyP%25iyYwEIv0Ea8axqml0iyP%25iysyEIv0EarYxqml0iyP%25iytgEIv0EarFxqml0iyP%25iytSEIv0Eacjxqml0iyP%25iy1nEIv0EaW7xqml0iyP%25iyNGEIv0EaWmxqml0iyP%25iyNvEIv0EyTXxqml0iyP%25i2jYEIv0EyJ%25xqml0iyP%25i2ePEIv0EyJ1xqml0iyP%25i2e9EIv0EyWLxqml0iyP%25i2NBEIv0EyWxxqml0iyP%25i2NEEIv0Ewtsxqml0iyP%25i8UwEIv0Ed8Rxqml0iyP%25iqsCEIv0EeJxxqml0iyP%25ikeEEIv0EeHtxqml0iyP%25ikWUEIv0Eevmxqml0iyP%25ikQvEIv0EexIxqml0iyP%25ikEdEIv0Eer2xqml0iyP%25iktaEIv0EerUxqml0iyP%25iktrEIv0EekFxqml0iyP%25ikJSEIv0EwPWxqml0iyP%25i80NEIv0EYH3xqml0iyP%25igWDEIv0EYVjxqml0iyP%25igonEIv0Ed4Fxqml0iyP%25iqfSEIv0EYWTxqml0iyP%25igNjEIv0Lmcgxqml0iyP%25Bv1XEIv0eG0Lxqml0iyP%25kZ%25BEIv0EYnJxqml0iyP%25igTeEIv0EYnXxqml0iyP%25igTYEIv0EY6mxqml0iyP%25ig5vEIv0EYzxxqml0iyP%25igLEEIv0EYzWxqml0iyP%25igLNEIv0EYi4xqml0iyP%25igxfEIv0EYe5xqml0iyP%25igklEIv0EYe%25xqml0iyP%25igkPEIv0EYcRxqml0iyP%25ig1CEIv0EYctxqml0iyP%25ig1UEIv0EYcjxqml0iyP%25ig1nEIv0EwxRxqml0iyP%25i8ECEIv0Ew6Yxqml0iyP%25i85gEIv0Ew62xqml0iyP%25i85aEIv0Ew6Qxqml0iyP%25i85mEIv0Ewzaxqml0iyP%25i8LyEIv0Ed4exqml0iyP%25iqfkEIvEIamb3EJkCd2Kd6fHLAidydLjyVEJk8E",
+          "cosy": {
+            "panoramaViewUrlPart": "COSY-EU-100-7471IJHoKEdjAQllQoqZmxd6N3EbVztNN6ixRRa6nh%25ygrKx9Ce25m0pVT1PZwiZGuUPjHlv7xHm5ygpbqwO59pzri7CRrRN61KYvJi4c9P9BEFZRpUnWlcoXmkEb91%25pLxhGpCqgH59VgQexf1cXwziS7CRBTN61KYvJi4c9mRBEFZRpLiWlcoXmkEb91QVLxhGpCzeH59VgQexf1cvyziS7CXyIN61KYvJi4c8ZYBEFZRgIqWlcoXmkEb9wYXLxhGpYz3H59VgQexf1sv5ziS7CXBPN61KYvJi4c8mJBEFZRg%25FWlcoXmkEb9wkDLxhGpaxeH59VgQexf1GoyziS7COg9N61KYvJi4c6wSBEFZRDsXWlcoXmkEb9lW8LxhGp3rCH59VgQexf15PcziS7COUJN61KYvJi4c6%25aBEFZRD1vWlcoXmkEb9lFtLxhGp3WsH59VgQexf15LWziS7COH5N61KYvJi4c6ziBEFZROjCWlcoXmkEb96CcLxhGpDJVH59VgQexf1laIziS7C3kPN61KYvJi4c52JBEFZRONDWlcoXmkEb96BlLxhGpDWbH59VgQexf1lLuziS7C7r9N61KYvJi4c4PSBEFZResrWlcoXmkEb9yWPLxhGpFJbH59VgQexf1DauziS7ChNxN61KYvJi4c3BoBEFZRSQ6WlcoXmkEb9OUELxhGpFxjH59VgQexf1DoCziS7ChUXN61KYvJi4c3%258BEFZRStxWlcoXmkEb9O0oLxhGpFkeH59VgQexf1D2yziS7C7%25SN61KYvJi4c4kOBEFZRaWyWlcoXmkEb9GLZLxhGp2VmH59VgQexf17IrziS7CkbJN61KYvJi4c2uaBEFZRaNmWlcoXmkEb9GBrLxhGKjcpH59VgQexfqCh1ziS7W6PON61KYvJi4LEJ6BEFZRaTqWlcoXmkEb9GRXLxhGp2nRH59VgQexf17p9ziS7Cyl5N61KYvJi4cZxiBEFZRaL4WlcoXmkEb9GQMLxhGp2zhH59VgQexf17v3ziS7CyEHN61KYvJi4cZKzBEFZRakZWlcoXmkEb9G2bLxhGp2eVH59VgQexf17yIziS7Cy9tN61KYvJi4cZS0BEFZRa1iWlcoXmkEb9GFVLxhGp2cmH59VgQexf17hrziS7C7itN61KYvJi4c4V0BEFZRZ5pWlcoXmkEb9bi1LxhGpG6YH59VgQexf1fEsziS7C7l6N61KYvJi4c4xEBEFZRZLXWlcoXmkEb9bQ8LxhGpJ4qH59VgQexf1aMXziSYFOQNYSlGdrHaHRpXlO",
+            "walkaround360DegViewUrlPart": "COSY-EU-100-5718D1qPlPKwASi2PuHN2TvTaTmkP81sT5aovFXItVXCOuSmuXU53cPLdLDVjSwzcPuHoqmNx6TmkGTSHHhduVyZsvPgMcnT5vqTPqgLiyMGZ9wPgMcuT5vqTPqgLiyMaZ9wPgMaqT5vqTPqgLiyUlZ9wPgMjuT5vqTPqgLiy7aZ9wPgMj5T5vqTPqgLiy79Z9wPgMj%25T5vqTPqgLiy7zZ9wPgKlKT5vqTPqgLiDcDZ9wPgKaKT5vqTPqgLiDUDZ9wPgKjFT5vqTPqgLiD7jZ9wPgKjUT5vqTPqgLiD7HZ9wPgKh1T5vqTPqgLiDTAZ9wPg%25%25%25T5vqTPqgLizzzZ9wPg9GpT5vqTPqgLiu%25fZ9wPg9fqT5vqTPqgLiuklZ9wPg99nT5vqTPqgLiuuGZ9wPg99%25T5vqTPqgLiuuzZ9wPg9HzT5vqTPqgLiudgZ9wPg9ugT5vqTPqgLiuaiZ9wPg9uOT5vqTPqgLiuapZ9wPgcgjT5vqTPqgLiMi7Z9wPgcOxT5vqTPqgLiMphZ9wPgcOUT5vqTPqgLiMpHZ9wPgcuFT5vqTPqgLiMajZ9wPgcu7T5vqTPqgLiMa0Z9wPgkcpT5vqTPqgLivMfZ9wPgUfmT5vqTPqgLiHksZ9wPgCO7T5vqTPqgLi4p0Z9wPgCA5T5vqTPqgLi429Z9wPgCCOT5vqTPqgLi44pZ9wPgC%25uT5vqTPqgLi4zaZ9wPgC9dT5vqTPqgLi4u5Z9wPgC9lT5vqTPqgLi4ucZ9wPgCD%25T5vqTPqgLi4CzZ9wPgkS1T5vqTPqgLivnAZ9wPg0AeT5vqTPqgLiB2mZ9wPg0ezT5vqTPqgLiBmgZ9wPgUo%25T5vqTPqgLiH3zZ9wPg0uBT5vqTPqgLiBaYZ9wP04HTT5vqTPqgLBedZZ9wPfShFT5vqTPqgLknTjZ9wPg0YKT5vqTPqgLiBEDZ9wPg0YjT5vqTPqgLiBE7Z9wPg0rOT5vqTPqgLiBWpZ9wPg0j7T5vqTPqgLiB70Z9wPg0j1T5vqTPqgLiB7AZ9wPg00wT5vqTPqgLiBBVZ9wPg03yT5vqTPqgLiBRrZ9wPg03xT5vqTPqgLiBRhZ9wPg0HmT5vqTPqgLiBdsZ9wPg0H5T5vqTPqgLiBd9Z9wPg0HzT5vqTPqgLiBdgZ9wPgk%25mT5vqTPqgLivzsZ9wPgkrnT5vqTPqgLivWGZ9wPgkrdT5vqTPqgLivW5Z9wPgkrDT5vqTPqgLivWCZ9wPgkjqT5vqTPqgLiv7lZ9wPgUoVT5vqTPqgLiH3OZ9wxH9RsbhefoyIRl6CyTW",
+            "crops": {}
+          },
+          "options": [
+            {
+              "name": "Black Sapphire Metallic",
+              "code": "P0475",
+              "isPaint": true,
+              "isUpholstery": false
+            },
+            {
+              "name": "Black Contemporary Interior Design",
+              "code": "FSFI6",
+              "isPaint": false,
+              "isUpholstery": true
+            },
+            {
+              "name": "20\" M Cross-Spoke Jet Black 1065M Wheels with Summer Tires",
+              "code": "S03RC",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Parking Assistance Package",
+              "code": "S0ZPK",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Parking Assistant Plus",
+              "code": "S05DN",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Parking View with 3D View (SurroundView)",
+              "code": "S0ZX3",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Parking Assistance Package",
+              "code": "S0ZPK",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Technology Package",
+              "code": "S0ZTP",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "BMW 3D Head-up Display",
+              "code": "S0617",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Harman Kardon surround sound system",
+              "code": "S0674",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Technology Package",
+              "code": "S0ZTP",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "M Sport Professional",
+              "code": "S0ZMQ",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "BMW Iconic Glow Kidney Grille",
+              "code": "S03DP",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "M Sport Professional",
+              "code": "S0ZMQ",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Comfort Package",
+              "code": "S0ZUC",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Heated Steering Wheel",
+              "code": "S0248",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Multi-Functional Seats",
+              "code": "S04FM",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Power Trunklid",
+              "code": "S0316",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Comfort Package",
+              "code": "S0ZUC",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "M Sport Brakes with Blue Calipers",
+              "code": "S03M1",
+              "isPaint": false,
+              "isUpholstery": false
+            }
+          ],
+          "isAtPmaDealer": true
+        },
+        {
+          "vin": "WBA53JB06VFX82242",
+          "name": "i3 50 xDrive",
+          "modelYear": 2027,
+          "code": "273I",
+          "qualifiedModelCode": "273I",
+          "series": {
+            "code": "i3",
+            "name": "3 Series"
+          },
+          "bodyStyle": {
+            "name": "Sedan"
+          },
+          "engineDriveType": {
+            "name": "xDrive"
+          },
+          "totalMsrp": 70550,
+          "orderStatus": "3",
+          "orderType": "Priority Stock",
+          "sold": false,
+          "technicalText": "Dual all-electric motors",
+          "hybridFlag": "BEVE",
+          "sportsFlag": false,
+          "milesPerGallon": 0.0,
+          "milesPerGallonEqv": 0.0,
+          "dealerId": "76837",
+          "dealerLocation": "01",
+          "distanceToLocatorZip": 9.274005925713178,
+          "initialCOSYURL": "https://prod.cosy.bmw.cloud/vsr/cosySec?COSY-EU-100-4252fD7zsVKZ0x2%25nQBAQ33uh%250lL00wdTAZWY1Y9FmQSEG%25gEfZOswP48wjpBonUtilg78kf6IqbI4YSHLDSbJD3%25OkqJSdTe4fTpwjB3zAOaL3zhhnqjkfbjR8nIuu23yBDEABBInJb4nCsTceqqD2zOiuqLdTe4fTpwj1k3dOaL3xMzZqjkfbjR8n9JIU3yBDEAFzInJb4nCsTceMID2zOiuSldTe4fTpwj1kAROaL3xMhQqjkfbjR8n9Jug3yBDEA2xInJb4nCsTcem9D2zOiua2dTe4fTpwj1kvmOaL3xMVsqjkfbjR8n9JFx3yBDEAQ1InJb4nCsTceg4D2zOiumGdTe4fTpwj1kXtOaL3xMEDqjkfbjR8n9JcT3yBDEARjInJb4nCsTceGyD2zOiuCVdTe4fTpwj1kZFOaL3xfM0qjkfbjR8n90JW3yBDEbAVInJb4nCsTc%25eFD2zOi4CtdTe4fTpwj1PZsOaL3xfHQqjkfbjR8n90Vg3yBDEEy7InJb4nCsTccQrD2zOiiBldTe4fTpwj11qROaL3xxeaqjkfbjR8n99Lv3yBDEEKuInJb4nCsTcchkD2zOii%25qdTe4fTpwj11N3OaL3xxP5qjkfbjR8n99Hp3yBDEEanInJb4nCsTccv2D2zOiTk9dTe4fTpwj1aBfOaL3xjvdqjkfbjR8n9yYO3yBDEniDInJb4nCsTc21TD2zOiTxqdTe4fTpwj1a93OaL3xjEjqjkfbjR8n9ycy3yBDEnKmInJb4nCsTc2hXD2zOiTPRdTe4fTpwj1aHGOaL3xoLZqjkfbjR8n9SdU3yBDEKBFInJb4nCsTchqMD2zOiV2rdTe4fTpwj1Fm8OaL3xoaiqjkfbjR8n9Sv13yBDEKCjInJb4nCsTchZyD2zOiKz3dTe4fTpwj1hInOaL3xVLYqjkfbjR8n9Fdl3yBDEoFzInJb4nCsTcSMID2zOiK%25PdTe4fTpwj1hNHOaL3xVPjqjkfbjR8n9FHy3yBDEoWqInJb4nCsTcSo3D2zOiKwRdTe4fTpwj1hEGOaL3xLecqjkfbjR8n9dLb3yBDEBQUInJb4nCsTcqgwD2zOizmSdTe4fTpwj1IXAOaL3xLXoqjkfbjR8n9d5S3yBDEBGKInJb4nCsTcqthD2zOiOmldTe4fTpwj1jXROaL3x3vAqjkfbjR8n9nYe3yBDEDYqInJb4nCsTcTl3D2zOiOPMdTe4fTpwj1jHJOaL3x305qjkfbjR8n9nWp3yBeIotsEbfYl9p1rRlIu7%25oEq1RdY4bgrn",
+          "cosy": {
+            "panoramaViewUrlPart": "COSY-EU-100-7669xJmHvrZLvIcOUsQDRyjAo9inH7pT1bpFncAwKLlXh86i35C3%25OqaDMhZ12emwt8vjmXble1Ejrq1TBamJ0kqLxM0Wcr1b7OqUfH5TaduqOhMWi8H1b7OqUfH5aBk2qOhM69bc1b7OqUfH5WIOdqOhM69011b7OqUfH5WITqqOhM69fq1b7OqUfH5WIDUqOhM69811b7OqUfH5WIkqqOhM698k1b7OqUfH5WIkCqOhM698h1b7OqUfH5WIkgqOhM69ha1b7OqUfH5WIg1qOhM69ho1b7OqUfH5WIgvqOhM69tj1b7OqUfH5WIMxqOhM69Am1b7OqUfH5WIlbqOhM69Aq1b7OqUfH5WIlUqOhM69m01b7OqUfH5WIbTqOhM69IW1b7OqUfH5WIraqOhM69IZ1b7OqUfH5WIrSqOhM6Cx61b7OqUfH5WozWqOhM6Cx71b7OqUfH5WozhqOhM6CI31b7OqUfH5WorwqOhM6CGh1b7OqUfH5WoFgqOhM6gSq1b7OqUfH5W0YUqOhM6gfk1b7OqUfH5W0DCqOhM6gco1b7OqUfH5W0dvqOhM6gUw1b7OqUfH5W0AeqOhM6gRf1b7OqUfH5W0VDqOhM6gRJ1b7OqUfH5W0VpqOhM6gFN1b7OqUfH5W0XyqOhM6h9m1b7OqUfH5WgIbqOhM6hAb1b7OqUfH5WglOqOhM6hmP1b7OqUfH5WgbnqOhM6hmf1b7OqUfH5WgbDqOhM6hmN1b7OqUfH5WgbyqOhM6hUh1b7OqUfH5WgAgqOhM6hCB1b7OqUfH5WgoZqOhM6wbq1b7OqUfH5WeOUqOhM6wbr1b7OqUfH5WeOuqOhM6wSO1b7OqUfH5WeYsqOhM6wSa1b7OqUfH5WeY1qOhM6wdW1b7OqUfH5WetaqOhM6sb01b7OqUfH5WJOTqOhM6sbA1b7OqUfH5WJOlqOhM6s811b7OqUfH5WJkqqOhM6sR61b7OqUfH5WJVWqOhM6sRN1b7OqUfH5WJVyqOhM6sGb1b7OqUfH5WJFOqOhM6saB1b7OqUfH5WJ1ZqOhM6%25cm1b7OqUfH5WjdbqOhM6%25AO1b7OqUfH5WjlsqOhM6%25Ar1b7OqUfH5WjluqOhM6%25JZ1b7OqUfH5WjpSqOhM6%25DZ1b7OqUfH5Wj8SqOhM6VAk1b7OqUfH5WmlCqOhM6VAw1b7OqUfH5WmleqOhM6VJb1b7OqUfH5WmpOqOhM6VCw1b7OqUfH5WmoeqOhM6VCJ1b7OqUfH5WmopqOhWVsTTjyTPV0tR78LRAj",
+            "walkaround360DegViewUrlPart": "COSY-EU-100-7526KGk%25ZMOMCGQJiSouZUf4KSqS01KKsKNUz%25vD1d1o18xdVXxspLyE0HeHaBzsqvwUckQFW9wPw3A0tEBYvv0IQIcbedjsKKPMEz6Tari4qll90NeG8oo%25uxBlnmYrkd551YK3gwVV0AiL5jKl9VI66cXoTgsKKPMEz6To5bVqll9gV3P8oo%25uxBlnV69Qd551YKJXwVV0AiL5jKlUoI66cXok9sKKPMEz6To5tnqll9gVe88oo%25uxBlnV6rdd551YKXFwVV0AiL5jKloCI66cXogrsKKPMEz6To5VLqll9gVuK8oo%25uxBlnV6Gld551YK6uwVV0AiL5jKlFGI66cXol0sKKPMEz6To5hmqll9gVfC8oo%25uxBlnV62Md551YKtGwVV0AiL5jKlBkI66cXorDsKKPMEz6To5Lcqll9gxBB8oo%25uxBlnV3ssd551YiL3wVV0AiL5jKO89I66cXErWsKKPMEz6ToDLXqll9gxh88oo%25uxBlnV3Rdd551Yrg%25wVV0AiL5jKLVvI66cXUD9sKKPMEz6Tozcnqll9gtIU8oo%25uxBlnVBEzd551YruywVV0AiL5jKLGPI66cXUV5sKKPMEz6Toz6Sqll9gtK98oo%25uxBlnVBlnd551YrYZwVV0AiL5jKLKJI66cXqIAsKKPMEz6ToxE7qll9gd558oo%25uxBlnViSSd551YI4pwVV0AiL5jKEyAI66cXqb5sKKPMEz6ToxaSqll9gdf78oo%25uxBlnVi2ed551YIuwwVV0AiL5jKEGII66cXqofsKKPMEz6Tox52qll9g0DP8oo%25uxBlnVmcQd551YP3nwVV0AiL5jKQ9fI66cX%25YHsKKPMEz6TovKgqll9g0XS8oo%25uxBlnVmopd551YPUGwVV0AiL5jKQzkI66cX0OpsKKPMEz6Tom1Aqll9gPDE8oo%25uxBlnVQcDd551Y%25JXwVV0AiL5jKvUoI66cX0VzsKKPMEz6Tom6wqll9gPK78oo%25uxBlnVQled551Y%25S6wVV0AiL5jKvpFI66cX01fsKKPMEz6Tomj2qll9gAIM8oo%25uxBlnV7EZd551YM6WwVV0AiL5jKZFXI66cXuljsKKPMEz6ToGh4qll9gAC38oo%25uxBlnV7M9d551YMsOwVV0AiL5jKZq1I66cXzl9sKKPMEz6Towhnqll9gB528oo%25uxBlnVsS0d551YLR6wVV0AiL5jK8uFI66cXzoasKKPMEz6Tow5%25qll9gBV98oo%25uxBlnVs6nd55tN%25xVI5s5EdBZtxPc4p",
+            "crops": {}
+          },
+          "options": [
+            {
+              "name": "Mineral White Metallic",
+              "code": "P0A96",
+              "isPaint": true,
+              "isUpholstery": false
+            },
+            {
+              "name": "Agave Green Contemporary Interior Design",
+              "code": "FSFK3",
+              "isPaint": false,
+              "isUpholstery": true
+            },
+            {
+              "name": "20\" M Cross-Spoke Bicolor 1065M Wheels with All Season Tires",
+              "code": "S03SU",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "M Sport",
+              "code": "S0ZMP",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "M Sport",
+              "code": "S0ZMP",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Parking Assistance Package",
+              "code": "S0ZPK",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Parking Assistant Plus",
+              "code": "S05DN",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Parking View with 3D View (SurroundView)",
+              "code": "S0ZX3",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Parking Assistance Package",
+              "code": "S0ZPK",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Technology Package",
+              "code": "S0ZTP",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "BMW 3D Head-up Display",
+              "code": "S0617",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "BMW Iconic Glow Kidney Grille",
+              "code": "S03DP",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Harman Kardon surround sound system",
+              "code": "S0674",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Technology Package",
+              "code": "S0ZTP",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Comfort Package",
+              "code": "S0ZUC",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Heated Steering Wheel",
+              "code": "S0248",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Multi-Functional Seats",
+              "code": "S04FM",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Power Trunklid",
+              "code": "S0316",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Comfort Package",
+              "code": "S0ZUC",
+              "isPaint": false,
+              "isUpholstery": false
+            }
+          ],
+          "isAtPmaDealer": false
+        },
+        {
+          "vin": "WBA53JB05VFX74987",
+          "name": "i3 50 xDrive",
+          "modelYear": 2027,
+          "code": "273I",
+          "qualifiedModelCode": "273I",
+          "series": {
+            "code": "i3",
+            "name": "3 Series"
+          },
+          "bodyStyle": {
+            "name": "Sedan"
+          },
+          "engineDriveType": {
+            "name": "xDrive"
+          },
+          "totalMsrp": 74000,
+          "orderStatus": "3",
+          "orderType": "Priority Stock",
+          "sold": false,
+          "technicalText": "Dual all-electric motors",
+          "hybridFlag": "BEVE",
+          "sportsFlag": false,
+          "milesPerGallon": 0.0,
+          "milesPerGallonEqv": 0.0,
+          "dealerId": "76837",
+          "dealerLocation": "01",
+          "distanceToLocatorZip": 9.274005925713178,
+          "initialCOSYURL": "https://prod.cosy.bmw.cloud/vsr/cosySec?COSY-EU-100-6739Pvf5e6Zn8tao58CCVNFWKHFx5TQTWeVZhrMbDGAL%25stFsu3e%25m69b1PGHtShclspZfhp2eWSEdNtnnUbs7KITS6YUtrWeF4N54M9iWHNIvn6lYCHWeF4N54M91ifqIvn6A6scWeF4N54M9a9VAIvn6A6P1WeF4N54M9a9BuIvn6A6i1WeF4N54M9a9huIvn6A68xWeF4N54M9a9KFIvn6A6C1WeF4N54M9a9fuIvn6A6CkWeF4N54M9a9fQIvn6A6ChWeF4N54M9a9fjIvn6A60aWeF4N54M9a9zrIvn6A60oWeF4N54M9a9zDIvn6A60nWeF4N54M9a9zZIvn6A60DWeF4N54M9a9zpIvn6A65jWeF4N54M9a9cGIvn6A6HmWeF4N54M9a9qwIvn6A6HqWeF4N54M9a9q6Ivn6A6O0WeF4N54M9a9RzIvn6A6uWWeF4N54M9a9yIIvn6A6uZWeF4N54M9a9y0Ivn6A376WeF4N54M9aC%259Ivn6A377WeF4N54M9aC%25%25Ivn6A372WeF4N54M9aC%25UIvn6A3XhWeF4N54M9aCEjIvn6ABPqWeF4N54M9agB6Ivn6AB8kWeF4N54M9agKQIvn6ABHhWeF4N54M9agqjIvn6ABlwWeF4N54M9ag1oIvn6ABmfWeF4N54M9agwJIvn6ABmJWeF4N54M9agwmIvn6AB%256WeF4N54M9agL9Ivn6AirmWeF4N54M9ahNwIvn6AiHbWeF4N54M9ahqeIvn6AiOPWeF4N54M9ahRBIvn6AiOfWeF4N54M9ahRJIvn6AiONWeF4N54M9ahRdIvn6AilhWeF4N54M9ah1jIvn6AivBWeF4N54M9ah8gIvn6AivfWeF4N54M9ah8JIvn6AmsqWeF4N54M9awV6Ivn6AmsrWeF4N54M9awVNIvn6Amc6WeF4N54M9awA9Ivn6AmPOWeF4N54M9awBRIvn6AmPaWeF4N54M9awBrIvn6AmMWWeF4N54M9aw2IIvn6Am%25BWeF4N54M9awLgIvn6AQs0WeF4N54M9asVzIvn6AQsAWeF4N54M9asVaIvn6AQC1WeF4N54M9asfuIvn6AQm6WeF4N54M9asw9Ivn6AQmNWeF4N54M9aswdIvn6AQXbWeF4N54M9asEeIvn6AQqBWeF4N54M9as6gIvn6A5l6WeF4N54M9ac19Ivn6A7tmWeF4N54M9a%25HwIvn6A7HOWeF4N54M9a%25qRIvn6A7HrWeF4N54M9a%25qNIvn6A7KZWeF4N54M9a%25O0Ivn6A7kZWeF4N54M9a%25Q0Ivn6AsH6WeF4N54M9aVq9Ivn6AsHkWeF4N54M9aVqQIvn6AsHwWeF4N54M9aVqoIvn6AsKbWeF4N54M9aVOeIvn6AsvwWeF4N54M9aV8oIvn6AsvNWeF4N54M9aV8dIvn2pQBTXtxg7ofBJkzoWpHJKRqA4ztxgx6",
+          "cosy": {
+            "panoramaViewUrlPart": "COSY-EU-100-3071sGvgXqwcC%25oo%25g8uPdwKmiqnYtemmKIdSSfK152bNJXdOhZ4VPyFY9DauBNngpkacvo0MdvPVbNFAYBEVOFtJIMQKaEmKDXW0GITUqGKrqluY1DSQo3gHP7qnsFlOUd5AF4Q%25vVOYN%25ZdjDMUktI6Mhb7%25mKDXW0GIT3u4krqluSfg0Qo3gHP7qnOAweUd5AF4vfvVOYN%25ZdjDMtAtI6MhbO%25mKDXW0GIT3u6krqluSfDIQo3gHP7qnOAlYUd5AF43kvVOYN%25ZdjDM52tI6MhbGXmKDXW0GIT3uf8rqluSf7uQo3gHP7qnOA4nUd5AF4ZmvVOYN%25ZdjDMbrtI6MhbG2mKDXW0GIT3uf7rqluSfdmQo3gHP7qnOAgrUd5AF4t5vVOYN%25ZdjDM0itI6MhbrjmKDXW0GIT3uPCrqluSfVKQo3gHP7qnOAIqUd5AF41SvVOYN%25ZdjDMFOtI6MhbcsmKDXW0GIT3uhWrqluSZj7Qo3gHP7qnObC4Ud5AFGT8vVOYN%25ZdjDfRHtI6Mh7ngmKDXW0GIT34pwrqluSZLJQo3gHP7qnObQaUd5AFlGnvVOYN%25ZdjDxfptI6Mh5mdmKDXW0GIT3irgrqluS6UJQo3gHP7qnOE%25aUd5AFldcvVOYN%25ZdjDxghtI6Mh5kHmKDXW0GIT3i2zrqluS6edQo3gHP7qnOEygUd5AFl7ZvVOYN%25ZdjDx4btI6MhM26mKDXW0GIT3T7ErqluSuUHQo3gHP7qnOn%25zUd5AFAKVvVOYN%25ZdjDjqItI6MhMoHmKDXW0GIT3TdzrqluSuVFQo3gHP7qnOnIDUd5AFAdkvVOYN%25ZdjDjg2tI6MhMJOmKDXW0GIT3Ta6rqluSukNQo3gHP7qnOn2BUd5AFxQnvVOYN%25ZdjDoUptI6MhivEmKDXW0GIT3VtKrqluSEl7Qo3gHP7qnOKx4Ud5AFxGyvVOYN%25ZdjDofZtI6Mhi7XmKDXW0GIT3V48rqluSEchQo3gHP7qnOKh3Ud5AFx73vVOYN%25ZdjDo45tI6MhEvVmKDXW0GIT3KtIrqluSxmBQo3gHP7qnOormUd5AFi3PvVOYN%25ZdjDV5JtI6MhEkGmKDXW0GIT3K2frqluSxeFQo3gHP7qnOoyDUd5AFizNvVOYN%25ZdjDVvBtI6MhENOmKDXW0GIT3KB6rqluSbq7Qo3gHP7qnOuX4Ud5AFWy5vVOYN%25ZdjDLZitI6MhHramKDXW0GIT3zPGrqluSNUxQo3gHP7qnOB%25oUd5AFW8wvVOYN%25ZdjDLHNtI6MhHbsmKDXW0GIT3zuWrqluSFU7Qo3gHP7qnOD%254Ud5AFhtqvVOYN%25ZdjD30XtI6MhSr9mKDXW0GIT3OPSrqluSFsHQo3gHP7qnODWzUd5AFhecvVOYN%25ZdjD3yhtI6MhSJSmKDXW0GIT3OaOrqlH5x0QHlVMskm4mFhNVx",
+            "walkaround360DegViewUrlPart": "COSY-EU-100-7133WPEb%25sqyzpsi8jZFPD1kZo5UbAGWVZ%25N94w%25ElmWMTw5ZQFT5gK8BCMqVkWaCwTGAEyTCEV6tCsfW2JEh2z4ylm1m4DVZNzs8gJ3r38J4gcm4dxRVZNzs8gJ38AGv4gcmv3PmVZNzs8gJ3Dki34gcmv3uvVZNzs8gJ3DkND4gcmv3NvVZNzs8gJ3DkcD4gcmv3%25yVZNzs8gJ3DkEd4gcmv3xvVZNzs8gJ3DkGD4gcmv3xiVZNzs8gJ3DkG74gcmv3xrVZNzs8gJ3DkG54gcmv3MoVZNzs8gJ3DkHf4gcmv3MZVZNzs8gJ3DkHg4gcmv3MHVZNzs8gJ3DkH14gcmv3M0VZNzs8gJ3DkHx4gcmv3wNVZNzs8gJ3DkCc4gcmv3kFVZNzs8gJ3DkKP4gcmv3k4VZNzs8gJ3DkK84gcmv3Y6VZNzs8gJ3DkTy4gcmv3OCVZNzs8gJ3DkeQ4gcmv3OqVZNzs8gJ3Dkeu4gcmvFckVZNzs8gJ3DPUK4gcmvFcIVZNzs8gJ3DPUM4gcmvFcVVZNzs8gJ3DPU44gcmvFUrVZNzs8gJ3DP654gcmvHu4VZNzs8gJ3D1N84gcmvH%25iVZNzs8gJ3D1E74gcmvHkrVZNzs8gJ3D1K54gcmvH8nVZNzs8gJ3D1pB4gcmvHZgVZNzs8gJ3D1gj4gcmvHZxVZNzs8gJ3D1gG4gcmvHAkVZNzs8gJ3D1WK4gcmvlbFVZNzs8gJ3DawP4gcmvlkXVZNzs8gJ3DaKn4gcmvlYlVZNzs8gJ3DaTa4gcmvlYgVZNzs8gJ3DaTj4gcmvlYpVZNzs8gJ3DaTm4gcmvl8rVZNzs8gJ3Dap54gcmvl71VZNzs8gJ3DaXr4gcmvl7gVZNzs8gJ3DaXj4gcmvzP4VZNzs8gJ3DFi84gcmvzPDVZNzs8gJ3DFiJ4gcmvzokVZNzs8gJ3DFfK4gcmvzu%25VZNzs8gJ3DFNE4gcmvzuoVZNzs8gJ3DFNf4gcmvz3CVZNzs8gJ3DFkQ4gcmvzA1VZNzs8gJ3DFWr4gcmvBP6VZNzs8gJ3Dhiy4gcmvBPwVZNzs8gJ3DhiC4gcmvBxvVZNzs8gJ3DhGD4gcmvBZkVZNzs8gJ3DhgK4gcmvBZpVZNzs8gJ3Dhgm4gcmvBUXVZNzs8gJ3Dh6n4gcmvBQ1VZNzs8gJ3DhOr4gcmvD8kVZNzs8gJ3DJpK4gcmva4FVZNzs8gJ3DI8P4gcmvak%25VZNzs8gJ3DIKE4gcmvakDVZNzs8gJ3DIKJ4gcmvaLqVZNzs8gJ3DISu4gcmvajqVZNzs8gJ3DILu4gcmvgkkVZNzs8gJ3DjKK4gcmvgkiVZNzs8gJ3DjK74gcmvgknVZNzs8gJ3DjKB4gcmvgLXVZNzs8gJ3DjSn4gcmvg7nVZNzs8gJ3DjXB4gcmvg7pVZNzs8gJ3DjXm4gcD%25ByW6ercyLXqZh6xkB",
+            "crops": {}
+          },
+          "options": [
+            {
+              "name": "Brooklyn Grey Metallic",
+              "code": "P0C4P",
+              "isPaint": true,
+              "isUpholstery": false
+            },
+            {
+              "name": "Agave Green Contemporary Interior Design",
+              "code": "FSFK3",
+              "isPaint": false,
+              "isUpholstery": true
+            },
+            {
+              "name": "20\" BMW Individual Aero Bicolor 1068i Wheels with Staggered Summer Tires",
+              "code": "S03T8",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Driving Assistance Professional Package",
+              "code": "S0ZDY",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Highway & Commuting Assistant (term limited)",
+              "code": "S05BB",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Partial Automated Driving",
+              "code": "S0ZOW",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Driving Assistance Professional Package",
+              "code": "S0ZDY",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Parking Assistance Package",
+              "code": "S0ZPK",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Parking Assistant Plus",
+              "code": "S05DN",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Parking View with 3D View (SurroundView)",
+              "code": "S0ZX3",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Parking Assistance Package",
+              "code": "S0ZPK",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Technology Package",
+              "code": "S0ZTP",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "BMW 3D Head-up Display",
+              "code": "S0617",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Harman Kardon surround sound system",
+              "code": "S0674",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Technology Package",
+              "code": "S0ZTP",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "M Sport Professional",
+              "code": "S0ZMQ",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "BMW Iconic Glow Kidney Grille",
+              "code": "S03DP",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "M Sport Professional",
+              "code": "S0ZMQ",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Comfort Package",
+              "code": "S0ZUC",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Heated Steering Wheel",
+              "code": "S0248",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Multi-Functional Seats",
+              "code": "S04FM",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Power Trunklid",
+              "code": "S0316",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Comfort Package",
+              "code": "S0ZUC",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "M Sport Brakes with Blue Calipers",
+              "code": "S03M1",
+              "isPaint": false,
+              "isUpholstery": false
+            }
+          ],
+          "isAtPmaDealer": false
+        },
+        {
+          "vin": "WBA53JB08VFX82257",
+          "name": "i3 50 xDrive",
+          "modelYear": 2027,
+          "code": "273I",
+          "qualifiedModelCode": "273I",
+          "series": {
+            "code": "i3",
+            "name": "3 Series"
+          },
+          "bodyStyle": {
+            "name": "Sedan"
+          },
+          "engineDriveType": {
+            "name": "xDrive"
+          },
+          "totalMsrp": 74050,
+          "orderStatus": "3",
+          "orderType": "Priority Stock",
+          "sold": false,
+          "technicalText": "Dual all-electric motors",
+          "hybridFlag": "BEVE",
+          "sportsFlag": false,
+          "milesPerGallon": 0.0,
+          "milesPerGallonEqv": 0.0,
+          "dealerId": "52685",
+          "dealerLocation": "01",
+          "distanceToLocatorZip": 12.16265470505191,
+          "initialCOSYURL": "https://prod.cosy.bmw.cloud/vsr/cosySec?COSY-EU-100-7314gHjWlbPCPcXSlUgmcwx7ZlCIHwxGBTJ8ArSxJQ40pnIRB6rXLr8HNf%25Rf5kpJzjeejYN8mzdPTKqT05tYTt40po0FVHBTzWo59KtR8r7bV4VHfPqLnBHV61or7lp%25fKbK50SMzjLNKlcVUBRsi4ofo6PqMBTzWo59KtLp%25ibV4Vl%25AuLnBHV61orzCxEfKbK50FhzjLNKlcVUBR8w4ofo6P0MBTzWo59KtLpRibV4Vl%25PQLnBHV61orzCpAfKbK50%25TzjLNKlcVUBRCV4ofo6PItBTzWo59KtLpPTbV4Vl%25qDLnBHV61orzC%25HfKbK50dGzjLNKlcVUBR0D4ofo6PIRBTzWo59KtLpPIbV4Vl%25fGLnBHV61orzClDfKbK50DszjLNKlcVUBRHa4ofo6P35BTzWo59KtLpNBbV4Vl%257zLnBHV61orzC34fKbK50mqzjLNKlcVUBRu%254ofo6PQ%25BTzWo59KtLpACbV4VlrW9LnBHV61orznGYfKbK5UH0zjLNKlcVUBj7R4ofo6tNrBTzWo59KtLTZnbV4Vlr9jLnBHV61orznYofKbK5CIlzjLNKlcVUBdPz4ofo6RhmBTzWo59KtLIwubV4VlpOeLnBHV61orzqW9fKbK5CfVzjLNKlcVUBdlr4ofo6REeBTzWo59KtLIQ9bV4VlpxmLnBHV61orzqvufKbK5Cq1zjLNKlcVUBd%25X4ofo6eK8BTzWo59KtL9U2bV4VlJOeLnBHV61orz1W9fKbK5kZLzjLNKlcVUBcOf4ofo6eGeBTzWo59KtL9D9bV4VlJ7dLnBHV61orz130fKbK5kfTzjLNKlcVUBclV4ofo6eiXBTzWo59KtL9mkbV4Vl1h6LnBHV61orzXwLfKbK5cSWzjLNKlcVUBgsG4ofo69ecBTzWo59KtLY9gbV4Vl1dRLnBHV61orzX0IfKbK5cIUzjLNKlcVUBgPj4ofo69mdBTzWo59KtLYu0bV4VlchzLnBHV61orzgw4fKbK59S2zjLNKlcVUBYsh4ofo610MBTzWo59KtLXRibV4Vlcx9LnBHV61orzgvYfKbK59iIzjLNKlcVUBYmP4ofo61ckBTzWo59KtLXgcbV4VlcRgLnBHV61orzgIefKbK5%25f1zjLNKlcVUBClX4ofo6oV8BTzWo59KtLtr2bV4VlVORLnBHV61orzrWIfKbK5KDWzjLNKlcVUBUHG4ofo6oj%25BTzWo59KtLtoCbV4VlVY0LnBHV61orzrJRfKbK5MD1zjLNKlcVUBiHX4ofo6u3mBTzWo59KtLENubV4VlAOoLnBHV61orzxWtfKbK5MnJzjLNKlcVUBiK14ofo6uiKBTzWo59KtLEmUbV4VlAEmLnBHV61orzxQufKb4o95Zwf%25RrK1uoWHw7BlUgoGvJQ40p16",
+          "cosy": {
+            "panoramaViewUrlPart": "COSY-EU-100-43527hyNXExar5etAzW4zSSf9tr3HrrYVu4a8qCqpcLz1l2tIl7aFXYUZgYMjW6PQm63Iyg07DKoGKZ1baHh1G%25hStF0o%251VuPZ7ujYMWSN4FkHSN99AoM07GMngAKffeSJWhl4WWKA%25GZATXuRPooheNF6feHVuPZ7ujYMC0LVFkHS5bKWoM07GMngAp%25hoSJWhl4HPKA%25GZATXuRPVHheNF6f1HVuPZ7ujYMC04VFkHS5b9DoM07GMngAp%25fTSJWhl4cLKA%25GZATXuRPbdheNF6fklVuPZ7ujYMC0BRFkHS5bJkoM07GMngAp%25zBSJWhl4egKA%25GZATXuRPL6heNF6fkvVuPZ7ujYMC0BYFkHS5bEXoM07GMngAp%25c5SJWhl4zCKA%25GZATXuRPIZheNF6fL2VuPZ7ujYMC0dmFkHS5blhoM07GMngAp%25RuSJWhl4nMKA%25GZATXuRP2JheNF6fTEVuPZ7ujYMC0acFkHS57broM07GMngApr%258SJWhlG4EKA%25GZATXuRtPcheNF6Zf5VuPZ7ujYMCU0pFkHS57wzoM07GMngAprEISJWhllJyKA%25GZATXuRRzQheNF66W3VuPZ7ujYMCConFkHS55BVoM07GMngAppqFSJWhllxfKA%25GZATXuRR90heNF66toVuPZ7ujYMCCsSFkHS55UOoM07GMngAppwjSJWhllktKA%25GZATXuRRBsheNF6u0pVuPZ7ujYMCkW7FkHS5MBVoM07GMngApJqFSJWhlA6hKA%25GZATXuReCuheNF6u5oVuPZ7ujYMCkpSFkHS5MlMoM07GMngApJRJSJWhlAxLKA%25GZATXuRe9dheNF6uUnVuPZ7ujYMCkw2FkHS5iHaoM07GMngAp1VvSJWhlxWcKA%25GZATXuR9obheNF6EFUVuPZ7ujYMCcMwFkHS5ikmoM07GMngAp1BXSJWhlxJ5KA%25GZATXuR9zpheNF6EjAVuPZ7ujYMCcyeFkHS5EHhoM07GMngApcVuSJWhliWIKA%25GZATXuR1oDheNF6x1HVuPZ7ujYMC94VFkHS5EUroM07GMngApcw8SJWhlirAKA%25GZATXuR18eheNF6xsKVuPZ7ujYMC9xhFkHS5EgToM07GMngApc6aSJWhlfxtKA%25GZATXuR09sheNF6N%25pVuPZ7ujYMCKN7FkHS5HBmoM07GMngApVqXSJWhlWzcKA%25GZATXuRoIbheNF6NIEVuPZ7ujYMCKDcFkHS5HyioM07GMngApVQ1SJWhlhztKA%25GZATXuRuIsheNF6FL3VuPZ7ujYMCMdnFkHS5SB4oM07GMngApAqPSJWhlhqoKA%25GZATXuRu3SheNF6FUbVuPZ7ujYMCMw%25FkHS5SrOoM07GMngApA8jSJWPKimXlG7q2TJMBnfDfe",
+            "walkaround360DegViewUrlPart": "COSY-EU-100-6031pon%25Q8snGXMZSk%251kKo1EGZIPZGvNF1ntBlz5xkJEgn7LYCjVQQZRmvh30YfyyXqBnQ4RIWNRWpi9jPoxRfVo7ofH4iNF4RRhDQFPK%25cou%25K%25iESHSfCCFOmSWc9MKMPVYc%250WhbppS3vh5fWHVA0og1uPNF4RRhDQFlbeNou%25KX9H0HSfCCFOmS64KHKMPVYc04WhbppS3vh5fH%25VA0og1xPNF4RRhDQFlb1Nou%25KX9EIHSfCCFOmS6493KMPVYcieWhbppS3vh5fczVA0og1MYNF4RRhDQFlbk5ou%25KX9AuHSfCCFOmS64JeKMPVYcuQWhbppS3vh5feYVA0og1MaNF4RRhDQFlbkmou%25KX98mHSfCCFOmS64EgKMPVYce6WhbppS3vh5fzRVA0og1knNF4RRhDQFlbLyou%25KX9gKHSfCCFOmS64lSKMPVYcDFWhbppS3vh5fnuVA0og1OwNF4RRhDQFlbTxou%25KXC17HSfCCFOmS6GbUKMPVYp9wWhbppS3vh5Z4xVA0ogRcXNF4RRhDQFl7f6ou%25KXCrJHSfCCFOmS6GwBKMPVYXAjWhbppS3vh56JaVA0ogY%25qNF4RRhDQFl5WOou%25KXgJHHSfCCFOmS6lBKKMPVYXw9WhbppS3vh56x4VA0ogYZWNF4RRhDQFl5tVou%25KXg7dHSfCCFOmS6lUDKMPVYXMGWhbppS3vh56krVA0ogSb5NF4RRhDQFlM0Cou%25KXhJHHSfCCFOmS6ABKKMPVYFXKWhbppS3vh5u6SVA0ogSYWNF4RRhDQFlM5Vou%25KXhgFHSfCCFOmS6AluKMPVYFweWhbppS3vh5uxzVA0ogS73NF4RRhDQFlMUjou%25KXw0THSfCCFOmS6xH2KMPVY8%25EWhbppS3vh5EW9VA0ogsoZNF4RRhDQFliFtou%25KXwM2HSfCCFOmS6xkQKMPVY8AXWhbppS3vh5EJ6VA0ogs3SNF4RRhDQFlijMou%25KXs0KHSfCCFOmS6iHSKMPVYw%25zWhbppS3vh5xWqVA0og8xPNF4RRhDQFlE1Nou%25KXs77HSfCCFOmS6iUUKMPVYwGSWhbppS3vh5xrMVA0og8UNNF4RRhDQFlEsoou%25KXsmDHSfCCFOmS6ignKMPVY1wGWhbppS3vh5bxrVA0og045NF4RRhDQFlH%25Cou%25KX%25J2HSfCCFOmS6WBQKMPVYPeEWhbppS3vh5Nz9VA0og0LwNF4RRhDQFlHIxou%25KX%25n8HSfCCFOmS6WyEKMPVYoeGWhbppS3vh5FzrVA0ogKkqNF4RRhDQFlSLOou%25KXVJ1HSfCCFOmS6hBbKMPVYozWWhbppS3vh5FqVVA0ogK7cNF4RRhDQFlSUfou%25KXVGdHSfCCFOmS6hrDKMPfNwamXCpLI5D5yOIN1n",
+            "crops": {}
+          },
+          "options": [
+            {
+              "name": "Black Sapphire Metallic",
+              "code": "P0475",
+              "isPaint": true,
+              "isUpholstery": false
+            },
+            {
+              "name": "Black BMW M Interior Design",
+              "code": "FSGSW",
+              "isPaint": false,
+              "isUpholstery": true
+            },
+            {
+              "name": "21\" M Aero Trigon Bicolor 1067M Wheels with Staggered Summer Tires",
+              "code": "S03T5",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Driving Assistance Professional Package",
+              "code": "S0ZDY",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Highway & Commuting Assistant (term limited)",
+              "code": "S05BB",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Partial Automated Driving",
+              "code": "S0ZOW",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Driving Assistance Professional Package",
+              "code": "S0ZDY",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Parking Assistance Package",
+              "code": "S0ZPK",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Parking Assistant Plus",
+              "code": "S05DN",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Parking View with 3D View (SurroundView)",
+              "code": "S0ZX3",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Parking Assistance Package",
+              "code": "S0ZPK",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Technology Package",
+              "code": "S0ZTP",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "BMW 3D Head-up Display",
+              "code": "S0617",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Harman Kardon surround sound system",
+              "code": "S0674",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Technology Package",
+              "code": "S0ZTP",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "M Sport Professional",
+              "code": "S0ZMQ",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "BMW Iconic Glow Kidney Grille",
+              "code": "S03DP",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "M Sport Professional",
+              "code": "S0ZMQ",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Comfort Package",
+              "code": "S0ZUC",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Heated Steering Wheel",
+              "code": "S0248",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Multi-Functional Seats",
+              "code": "S04FM",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Power Trunklid",
+              "code": "S0316",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Comfort Package",
+              "code": "S0ZUC",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "M Sport Brakes with Blue Calipers",
+              "code": "S03M1",
+              "isPaint": false,
+              "isUpholstery": false
+            }
+          ],
+          "isAtPmaDealer": false
+        },
+        {
+          "vin": "WBA53JB01VFX74498",
+          "name": "i3 50 xDrive",
+          "modelYear": 2027,
+          "code": "273I",
+          "qualifiedModelCode": "273I",
+          "series": {
+            "code": "i3",
+            "name": "3 Series"
+          },
+          "bodyStyle": {
+            "name": "Sedan"
+          },
+          "engineDriveType": {
+            "name": "xDrive"
+          },
+          "totalMsrp": 74750,
+          "orderStatus": "3",
+          "orderType": "Priority Stock",
+          "sold": false,
+          "technicalText": "Dual all-electric motors",
+          "hybridFlag": "BEVE",
+          "sportsFlag": false,
+          "milesPerGallon": 0.0,
+          "milesPerGallonEqv": 0.0,
+          "dealerId": "52685",
+          "dealerLocation": "01",
+          "distanceToLocatorZip": 12.16265470505191,
+          "initialCOSYURL": "https://prod.cosy.bmw.cloud/vsr/cosySec?COSY-EU-100-6255McvDMUHbvpY3KavZdytiKemjODprg4P8jJEwj461ww4v3bIDqWdwWMyD98pISj8iVv165XYEtjIJdvwMJI9I6vuqZcKg4HWdV6HbKyCEd78MDQsDXfWNqo5W4FLYFqGsAbYfJYbNHIKlNfZIGPIZwu4gSkg4HWdV6Hb7d9%25d78MfX%25JXfWNqo5W4GqUPqGsAbY4uYbNHIKlNfZI7bIZwu4g8kg4HWdV6Hb7dX%25d78MfXsXXfWNqo5W4GqYqqGsAbYwaYbNHIKlNfZIgJIZwu4gh8g4HWdV6Hb7dcXd78MfXFjXfWNqo5W4Gq1AqGsAbYStYbNHIKlNfZI9vIZwu4gh7g4HWdV6Hb7dc2d78MfXUUXfWNqo5W4GqQQqGsAbYMxYbNHIKlNfZI4lIZwu4gACg4HWdV6Hb7dfjd78MfXvdXfWNqo5W4GqzoqGsAbYq3YbNHIKlNfZIKhIZwu4gIWg4HWdV6Hb7dVsd78MfIEbXfWNqo5W4GV6ZqGsAbdiWYbNHIKlNfZo5sIZwu4qxwg4HWdV6Hb7Klgd78MfIZ2XfWNqo5W4GVykqGsAbeFRYbNHIKlNfZ01TIZwu4kfgg4HWdV6Hb7%25Gdd78MfJuBXfWNqo5W4GPbNqGsAbetFYbNHIKlNfZ0v1IZwu4kRzg4HWdV6Hb7%25THd78MfJCYXfWNqo5W4GPjIqGsAbeh4YbNHIKlNfZ0c7IZwu489Eg4HWdV6Hb7XR6d78MfsuBXfWNqo5W4GYbNqGsAbwQdYbNHIKlNfZgLoIZwu48mzg4HWdV6Hb7XBHd78Mfsv3XfWNqo5W4GYzhqGsAbwtaYbNHIKlNfZgvJIZwu48C6g4HWdV6Hb7XjOd78MfspLXfWNqo5W4GYnWqGsAbyfRYbNHIKlNfZeGTIZwu42bKg4HWdV6Hb7kZEd78MfaWbXfWNqo5W4GJsZqGsAbyF7YbNHIKlNfZe12IZwu42S8g4HWdV6Hb7k9Xd78MfaqOXfWNqo5W4GJKSqGsAbyhlYbNHIKlNfZecDIZwu4ybIg4HWdV6Hb7eZVd78Mf24QXfWNqo5W4Gk7LqGsAbaweYbNHIKlNfZJg0IZwu4yRfg4HWdV6Hb7eTGd78Mf2C3XfWNqo5W4GkjhqGsAba7zYbNHIKlNfZJ2HIZwu4ya6g4HWdV6Hb7eJOd78MfYrbXfWNqo5W4GImZqGsAbC9xYbNHIKlNfZjRlIZwu4pAGg4HWdV6Hb7nfad78MfRuVXfWNqo5W4GTbiqGsAbCkHYbNHIKlNfZj%258IZwu4pDWg4HWdV6Hb7nFsd78MfUubXfWNqo5W4GQbZqGsAbrMYYbNHIKlNfZm4IIZwu4tASg4HWdV6Hb7vf9d78MfUeBXfWNqo5W4GQ0NqGsAbrRFYbNHIKlNfZmT1IZwu4tCOg4HWdV6Hb7vjSd78Wn2jtoaURPXlFB2ZGECJ6CjLdL8yrCho",
+          "cosy": {
+            "panoramaViewUrlPart": "COSY-EU-100-36113gR0LIKyvFQs0iDNhrmKwjMXP2k8KfyUxFkprU9pNmSuQgTfDXIL0l3Urh2lcpQNrRv7A6VEe3UhGDh0QKFHwAIfsyhKfQPtP%259z9tjKN9yqP6Ojo4v%25r%2501B4gdOW1adXCmBVbm0U0PcLm62kHc2IgRGBKfQPtP%259zQlRkN9yqYpXLo4v%25r%2501Bv5meW1adXCQeVbm0U0PcLm6yAHc2IgR3BKfQPtP%259zQlqkN9yqYpOlo4v%25r%2501Bv5dYW1adXCDmVbm0U0PcLm6I2Hc2IgRZiKfQPtP%259zQlC8N9yqYpG2o4v%25r%2501Bv5RnW1adXC78Vbm0U0PcLm6prHc2IgRZrKfQPtP%259zQlC7N9yqYpq8o4v%25r%2501Bv5BrW1adXCU1Vbm0U0PcLm6ZiHc2IgRtZKfQPtP%259zQlGCN9yqYpo3o4v%25r%2501Bv5WqW1adXC9jVbm0U0PcLm6xOHc2IgR1oKfQPtP%259zQliWN9yqYTnPo4v%25r%2501BvD34W1adXnjVVbm0U0PcLm3OHHc2IgjTEKfQPtP%259zQODwN9yqYTBvo4v%25r%2501BvDkaW1adXqZ7Vbm0U0PcLmBCpHc2Igdv6KfQPtP%259zQLagN9yqYIrIo4v%25r%2501Bvz7zW1adXqquVbm0U0PcLmBBhHc2IgdJIKfQPtP%259zQLMzN9yqYIk6o4v%25r%2501BvzugW1adXqG%25Vbm0U0PcLmBRbHc2IgcacKfQPtP%259zQETEN9yqY9rIo4v%25r%2501Bvx7zW1adX1VDVbm0U0PcLmiHIHc2IgcKIKfQPtP%259zQENzN9yqY9oTo4v%25r%2501BvxWDW1adX1qmVbm0U0PcLmiB2Hc2IgceCKfQPtP%259zQEA6N9yqY9Jqo4v%25r%2501BvxMBW1adXXm7Vbm0U0PcLmm2pHc2IggQhKfQPtP%259zQQyKN9yqYY6Po4v%25r%2501Bvvg4W1adXXZUVbm0U0PcLmmCZHc2IggGiKfQPtP%259zQQR8N9yqYY1no4v%25r%2501Bvvi3W1adXXGpVbm0U0PcLmmR5Hc2IgYQDKfQPtP%259zQvyIN9yqYXvXo4v%25r%2501BvmamW1adXgDzVbm0U0PcLmQIJHc2IgYJ0KfQPtP%259zQvMfN9yqYXkTo4v%25r%2501BvmuDW1adXgLqVbm0U0PcLmQeBHc2IgYHCKfQPtP%259zQvP6N9yqYRIPo4v%25r%2501Bvlz4W1adXr21Vbm0U0PcLm7niHc2IgUttKfQPtP%259zQZGGN9yqYtrSo4v%25r%2501BvG7oW1adXrsKVbm0U0PcLm7tNHc2IgU4oKfQPtP%259zQZ1WN9yqYErPo4v%25r%2501Bvw74W1adXxU5Vbm0U0PcLmsZXHc2IgitAKfQPtP%259zQ8GSN9yqYEwIo4v%25r%2501BvwUzW1adXxkuVbm0U0PcLmsuhHc2IgiejKfQPtP%259zQ8AON9yMNX%25w52elvesv3BYrVF",
+            "walkaround360DegViewUrlPart": "COSY-EU-100-5121wlqBuxke1hFNEIaUyZoz5EJkBOtfidyOV%25GtaKxkedXJuEIamdZB6xkeExsg2idywqwlZUieJ0PPAaEIaRdxkePJ7PzidQ5PEa%250eG0LxqmPzQ9YidQ5PEa%250LmcgxqmPxXHnidQ5PEa%250EYWTxqmPxXkTidQ5PEa%250EYJjxqmPxXKTidQ5PEa%250EYVjxqmPxXNOidQ5PEa%250EYH3xqmPxX9TidQ5PEa%250EYcjxqmPxX9ridQ5PEa%250EYctxqmPxX9pidQ5PEa%250EYcRxqmPxXJ0idQ5PEa%250EYe%25xqmPxXJ6idQ5PEa%250EYe5xqmPxXJ4idQ5PEa%250EYefxqmPxXJ9idQ5PEa%250EYecxqmPxXEbidQ5PEa%250EYi4xqmPxXBHidQ5PEa%250EYzWxqmPxXBiidQ5PEa%250EYzxxqmPxXlQidQ5PEa%250EY6mxqmPxXjgidQ5PEa%250EYnXxqmPxXjkidQ5PEa%250EYnJxqmPxIbhidQ5PEa%250Ed4FxqmPxIbJidQ5PEa%250Ed4exqmPxIbPidQ5PEa%250Ed40xqmPxIwpidQ5PEa%250Ed8RxqmPxJkiidQ5PEa%250EeJxxqmPxJNridQ5PEa%250EeHtxqmPxJB2idQ5PEa%250EezaxqmPxJiqidQ5PEa%250EexIxqmPxJUyidQ5PEa%250Eer2xqmPxJUtidQ5PEa%250EerUxqmPxJehidQ5PEa%250EekFxqmPxs%25HidQ5PEa%250EwPWxqmPxsB2idQ5PEa%250EwzaxqmPxslvidQ5PEa%250Ew6QxqmPxslyidQ5PEa%250Ew62xqmPxslXidQ5PEa%250Ew6YxqmPxsipidQ5PEa%250EwxRxqmPxsr8idQ5PEa%250EwtsxqmPxsryidQ5PEa%250Ewt2xqmPxaHiidQ5PEa%250EyWxxqmPxaHzidQ5PEa%250EyWLxqmPxaShidQ5PEa%250EyhFxqmPxakcidQ5PEa%250EyJ1xqmPxak0idQ5PEa%250EyJ%25xqmPxangidQ5PEa%250EyTXxqmPxae8idQ5PEa%250EyksxqmPx2HQidQ5PEa%250EaWmxqmPx2HZidQ5PEa%250EaW7xqmPx29TidQ5PEa%250EacjxqmPx2UhidQ5PEa%250EarFxqmPx2UXidQ5PEa%250EarYxqmPx2w2idQ5PEa%250Ea8axqmPx2g8idQ5PEa%250EaXsxqmPxYihidQ5PEa%250EgxFxqmPxRPHidQ5PEa%250EC0WxqmPxRBcidQ5PEa%250ECz1xqmPxRBzidQ5PEa%250ECzLxqmPxRdkidQ5PEa%250ECqJxqmPxRykidQ5PEa%250EC2JxqmPxUBhidQ5PEa%250ErzFxqmPxUBridQ5PEa%250ErztxqmPxUBqidQ5PEa%250ErzIxqmPxUd2idQ5PEa%250ErqaxqmPxUrqidQ5PEa%250ErtIxqmPxUrXidQ5PEa%250ErtYxqmxq2QfOxkeRIyoIl4NzM",
+            "crops": {}
+          },
+          "options": [
+            {
+              "name": "Black Sapphire Metallic",
+              "code": "P0475",
+              "isPaint": true,
+              "isUpholstery": false
+            },
+            {
+              "name": "Black Contemporary Interior Design",
+              "code": "FSFI6",
+              "isPaint": false,
+              "isUpholstery": true
+            },
+            {
+              "name": "21\" M Aero Trigon Bicolor 1067M Wheels with Staggered Summer Tires",
+              "code": "S03T5",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Driving Assistance Professional Package",
+              "code": "S0ZDY",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Highway & Commuting Assistant (term limited)",
+              "code": "S05BB",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Partial Automated Driving",
+              "code": "S0ZOW",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Driving Assistance Professional Package",
+              "code": "S0ZDY",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Parking Assistance Package",
+              "code": "S0ZPK",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Parking Assistant Plus",
+              "code": "S05DN",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Parking View with 3D View (SurroundView)",
+              "code": "S0ZX3",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Parking Assistance Package",
+              "code": "S0ZPK",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Technology Package",
+              "code": "S0ZTP",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "BMW 3D Head-up Display",
+              "code": "S0617",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Harman Kardon surround sound system",
+              "code": "S0674",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Technology Package",
+              "code": "S0ZTP",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "M Sport Professional",
+              "code": "S0ZMQ",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "BMW Iconic Glow Kidney Grille",
+              "code": "S03DP",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "M Sport Professional",
+              "code": "S0ZMQ",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Comfort Package",
+              "code": "S0ZUC",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Heated Steering Wheel",
+              "code": "S0248",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Multi-Functional Seats",
+              "code": "S04FM",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Power Trunklid",
+              "code": "S0316",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Comfort Package",
+              "code": "S0ZUC",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "M Sport Brakes with Blue Calipers",
+              "code": "S03M1",
+              "isPaint": false,
+              "isUpholstery": false
+            }
+          ],
+          "isAtPmaDealer": false
+        }
+      ]
+    }
+  }
+}

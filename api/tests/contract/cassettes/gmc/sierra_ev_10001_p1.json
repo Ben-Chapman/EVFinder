@@ -1,0 +1,1418 @@
+{
+  "data": {
+    "count": 25,
+    "hits": [
+      {
+        "baseExteriorColor": "White",
+        "bodyStyle": "Crew Cab",
+        "boxType": "Short Box",
+        "dealer": {
+          "bac": "327666",
+          "distance": {
+            "unit": "MILES",
+            "value": 4
+          },
+          "name": "NORTH BERGEN BUICK GMC",
+          "postalCode": "070473933"
+        },
+        "driveType": "4WD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GT1ESEH2TU409999",
+        "images": [
+          {
+            "url": "https://cgi.gmc.com/mmgprod-us/dynres/prove/image.gen?i=2026%2FTT35843%2FTT35843__3SB%2FGAZ_0ST_1NF_1SZ_2NF_2ST_3SB_3ST_4ST_4TE_5FC_5ST_6X1_7X1_8X2_9X2_A2X_A68_A7E_AAC_AGG_AHV_AKO_AL0_AL9_AR9_ARU_AS2_ASV_AT8_ATH_AU3_AVI_AXK_AYH_B30_BOY_BTT_BTV_BVE_C49_C4M_C59_CA2_CE1_CGO_CJ2_CPL_CTB_CTT_D53_D75_DD8_DEH_DLF_DP6_E63_EBI_EF7_EH7_EMI_EN0_EN5_EPH_EWX_F46_FE2_FJP_GZ2_HS1_IKP_IVE_J26_JBV_JCF_JL1_JSV_K12_K28_K7A_KAM_KC9_KD4_KI3_KI6_KPB_KRV_KSG_KV9_KWP_LHD_LPA_MAH_MF1_N37_N5G_NAM_NCH_NE1_NF6_P8N_PCV_PSC_PZ8_Q8E_Q8G_QK2_QT5_QWJ_R7T_R9N_RIA_RSR_RYC_S80_SG8_SLM_SP9_T4L_T8Z_TAU_TDA_TGC_TQ5_TSQ_U05_U2K_U5G_U74_UBI_UBJ_UBK_UD5_UE1_UE4_UEN_UEU_UF2_UFB_UG1_UGN_UH5_UIT_UJN_UK3_UKI_UKK_UKM_UKT_UMN_UOW_UQF_URC_URG_URR_UTJ_UV2_UVX_UVZ_V8D_VK3_VRD_VRF_VRG_VRH_VRK_VRL_VRM_VRN_VRQ_VRR_VSX_VV4_WLM_WMI_WNO_XL8_XRJ_YM8_Z88_ZBDgmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "GMC",
+        "mileage": 11.0,
+        "model": "Sierra EV",
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "65390.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "65390.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "65390.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "65390.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "rearWheel": "Single",
+        "silhouetteImage": {
+          "url": "https://www.gmc.com/shopping/public-assets/aec-web/gmc/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "409999",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "471577",
+          "code": "TT35843_3SB",
+          "name": "Elevation Standard Range"
+        },
+        "vehicleType": "Truck",
+        "wishlisted": false,
+        "year": "2026"
+      },
+      {
+        "baseExteriorColor": "Brown",
+        "bodyStyle": "Crew Cab",
+        "boxType": "Short Box",
+        "dealer": {
+          "bac": "119249",
+          "distance": {
+            "unit": "MILES",
+            "value": 7
+          },
+          "name": "FRANK'S GMC",
+          "postalCode": "070712008"
+        },
+        "driveType": "4WD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GT1ETED1TU410287",
+        "images": [
+          {
+            "url": "https://cgi.gmc.com/mmgprod-us/dynres/prove/image.gen?i=2026%2FTT35843%2FTT35843__3SC%2FGXN_0ST_1NF_1SZ_2NF_2ST_3SC_3ST_4ST_4TE_5FC_5ST_6X1_7X1_8X2_9X2_A2X_A45_A7K_A8H_AAC_AGG_AHV_AKO_AL0_AR9_ARU_AS2_ASV_AT8_ATH_AU3_AVI_AVK_AVU_AXK_AYH_B30_BKG_BKL_BOY_BTT_BTV_BVE_C49_C59_C5F_CA3_CE1_CGN_CGO_CJ2_CPL_CTB_CTT_CWM_D53_D75_DEH_DNS_DP6_DRZ_DXR_E63_EBI_EF7_EH7_EMI_EN0_EN5_EPH_ESG_ETI_F46_FE2_FJP_G2G_HS1_IKP_IVE_J26_JBV_JCF_JL1_JSV_K12_K28_K7A_KAM_KC9_KCB_KD4_KI3_KI6_KPB_KRV_KSG_KU9_KV9_KWP_LHD_LPA_MAH_MF1_N38_N5G_NAM_NCH_NE1_NF6_P8N_PSC_PZ8_Q8E_Q8G_QK2_QT5_QWJ_R7T_R9N_RSR_S80_SG8_SLM_SP9_T3V_T4L_T8Z_TAU_TDA_TGC_TQ5_TRG_TSQ_U05_U2K_U5G_U74_UBI_UBJ_UBK_UD5_UE1_UE4_UEN_UET_UEU_UF2_UFB_UG1_UGN_UH5_UIT_UJN_UK3_UKK_UKM_UKT_UKW_UMN_UOW_UQA_URC_URG_URR_UTJ_UV2_UVN_UVX_UVZ_V8D_VBY_VK3_VRD_VRF_VRG_VRH_VRK_VRL_VRM_VRN_VRQ_VRR_VSX_VV4_WD9_WLM_WMI_WNO_XL8_XRJ_Z88_ZBD_ZL6_ZM9gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "GMC",
+        "mileage": 4435.0,
+        "model": "Sierra EV",
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "77440.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "69731.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "79440.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "70219.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "rearWheel": "Single",
+        "silhouetteImage": {
+          "url": "https://www.gmc.com/shopping/public-assets/aec-web/gmc/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "10511",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {
+            "disclosure": "<p><span style=\"font-size:14pxpx\">Courtesy Transportation and Demo vehicles may have higher mileage than standard new vehicle inventory. Contact dealership for more information.</span></p>",
+            "value": "COURTESY_VEHICLE"
+          }
+        ],
+        "variant": {
+          "chromeStyleId": "471578",
+          "code": "TT35843_3SC",
+          "name": "Elevation Extended Range"
+        },
+        "vehicleType": "Truck",
+        "wishlisted": false,
+        "year": "2026"
+      },
+      {
+        "baseExteriorColor": "White",
+        "bodyStyle": "Crew Cab",
+        "boxType": "Short Box",
+        "dealer": {
+          "bac": "119249",
+          "distance": {
+            "unit": "MILES",
+            "value": 7
+          },
+          "name": "FRANK'S GMC",
+          "postalCode": "070712008"
+        },
+        "driveType": "4WD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GT4EUEDXTU419721",
+        "images": [
+          {
+            "url": "https://cgi.gmc.com/mmgprod-us/dynres/prove/image.gen?i=2026%2FTT35843%2FTT35843__4SC%2FGAZ_0ST_1NF_1SZ_2NF_2ST_3ST_4SC_4SN_4ST_5A7_5FC_5ST_6X1_7X1_8X2_9L3_9X2_A2X_A45_A7K_A8H_AAC_AGG_AHV_AKO_AL0_AR9_ARU_AS2_AS3_ASV_AT8_ATH_AU3_AVI_AVK_AVU_AXK_AYH_B30_BKG_BKL_BOY_BTT_BTV_BVE_C49_C59_C7G_CA3_CE1_CGN_CJ2_CPL_CTB_CTT_CWM_D53_D75_DEH_DNS_DP6_DRZ_DX6_E63_EBI_EF7_EH9_EMI_EN0_EN5_EPH_ESG_ETI_F46_F89_FJP_G2B_GGC_HS1_IKP_IVE_J26_JBV_JCF_JL1_JSV_K12_K28_K7A_KAM_KCB_KD4_KI3_KI6_KPB_KRV_KSG_KTI_KU9_KV7_KWP_LHD_LPA_MAH_MF1_N38_N5G_NAM_NCH_NE1_NF6_NYS_P8N_PDM_PSC_PZ8_PZG_QK2_QT5_QTZ_R7T_R9M_R9N_R9Z_RRM_RSR_S80_SLL_SP9_T3V_T4L_T8Z_TAU_TDA_TGD_TQ5_TRG_TSQ_U05_U2K_U5G_U74_UBI_UBJ_UBK_UE1_UE4_UEN_UET_UEU_UF2_UFB_UG1_UGN_UH5_UJN_UK3_UKK_UKL_UKT_UKW_UKZ_ULM_UMN_UOW_UQA_URC_URG_URR_UTJ_UV2_UV6_UVN_UVX_UVZ_V8D_VBY_VJQ_VK3_VRD_VRF_VRG_VRH_VRK_VRL_VRM_VRN_VRQ_VRR_VSX_VV4_WD9_WLN_WMI_WNO_XL8_XRJ_Z7X_Z88_ZL6_ZM9gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "GMC",
+        "mileage": 9.0,
+        "model": "Sierra EV",
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "82095.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "82095.0"
+            },
+            "discounts": {
+              "oem": {
+                "prefix": "$",
+                "value": "2880.0"
+              }
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "82095.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "82583.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "rearWheel": "Single",
+        "silhouetteImage": {
+          "url": "https://www.gmc.com/shopping/public-assets/aec-web/gmc/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "11916",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "471579",
+          "code": "TT35843_4SC",
+          "name": "AT4 Extended Range"
+        },
+        "vehicleType": "Truck",
+        "wishlisted": false,
+        "year": "2026"
+      },
+      {
+        "baseExteriorColor": "Black",
+        "bodyStyle": "Crew Cab",
+        "boxType": "Short Box",
+        "dealer": {
+          "bac": "119249",
+          "distance": {
+            "unit": "MILES",
+            "value": 7
+          },
+          "name": "FRANK'S GMC",
+          "postalCode": "070712008"
+        },
+        "driveType": "4WD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GT4EUED1TU419705",
+        "images": [
+          {
+            "url": "https://cgi.gmc.com/mmgprod-us/dynres/prove/image.gen?i=2026%2FTT35843%2FTT35843__4SC%2FGBA_0ST_1NF_1SZ_2NF_2ST_3ST_4SC_4SN_4ST_5A7_5FC_5ST_6X1_7X1_8X2_9L3_9X2_A2X_A45_A7K_A8H_AAC_AGG_AHV_AKO_AL0_AR9_ARU_AS2_AS3_ASV_AT8_ATH_AU3_AVI_AVK_AVU_AXK_AYH_B30_BKG_BKL_BOY_BTT_BTV_BVE_C49_C59_C7G_CA3_CE1_CGN_CJ2_CPL_CTB_CTT_CWM_D53_D75_DEH_DNS_DP6_DRZ_DX6_E63_EBI_EF7_EH9_EMI_EN0_EN5_EPH_ESG_ETI_F46_F89_FJP_G2B_GGC_HS1_IKP_IVE_J26_JBV_JCF_JL1_JSV_K12_K28_K7A_KAM_KCB_KD4_KI3_KI6_KPB_KRV_KSG_KTI_KU9_KV7_KWP_LHD_LPA_MAH_MF1_N38_N5G_NAM_NCH_NE1_NF6_NYS_P8N_PDM_PSC_PZ8_PZG_QK2_QT5_QTZ_R7T_R9M_R9N_R9Z_RRM_RSR_S80_SLL_SP9_T3V_T4L_T8Z_TAU_TDA_TGD_TQ5_TRG_TSQ_U05_U2K_U5G_U74_UBI_UBJ_UBK_UE1_UE4_UEN_UET_UEU_UF2_UFB_UG1_UGN_UH5_UJN_UK3_UKK_UKL_UKT_UKW_UKZ_ULM_UMN_UOW_UQA_URC_URG_URR_UTJ_UV2_UV6_UVN_UVX_UVZ_V8D_VBY_VJQ_VK3_VRD_VRF_VRG_VRH_VRK_VRL_VRM_VRN_VRQ_VRR_VSX_VV4_WD9_WLN_WMI_WNO_XL8_XRJ_Z7X_Z88_ZL6_ZM9gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "GMC",
+        "mileage": 9108611.0,
+        "model": "Sierra EV",
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "82590.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "82590.0"
+            },
+            "discounts": {
+              "oem": {
+                "prefix": "$",
+                "value": "2880.0"
+              }
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "82590.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "83078.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "rearWheel": "Single",
+        "silhouetteImage": {
+          "url": "https://www.gmc.com/shopping/public-assets/aec-web/gmc/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "11915",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "471579",
+          "code": "TT35843_4SC",
+          "name": "AT4 Extended Range"
+        },
+        "vehicleType": "Truck",
+        "wishlisted": false,
+        "year": "2026"
+      },
+      {
+        "baseExteriorColor": "Gray",
+        "bodyStyle": "Crew Cab",
+        "boxType": "Short Box",
+        "dealer": {
+          "bac": "313713",
+          "distance": {
+            "unit": "MILES",
+            "value": 24
+          },
+          "name": "PERFORMANCE BUICK-GMC LLC",
+          "postalCode": "079270000"
+        },
+        "driveType": "4WD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GT4EVEL2TU405972",
+        "images": [
+          {
+            "url": "https://cgi.gmc.com/mmgprod-us/dynres/prove/image.gen?i=2026%2FTT35843%2FTT35843__4SD%2FGBL_0ST_1NF_1SZ_2NF_2ST_3ST_4SD_4SN_4ST_5A7_5CH_5FC_5ST_6X1_7X1_8X2_9L3_9X2_A2X_A45_A7K_A8H_AAC_AGG_AHV_AKO_AL0_AR9_ARU_AS2_AS3_ASV_AT8_ATH_AU3_AVI_AVK_AVU_AXK_AYH_B30_BOY_BTT_BTV_BVE_C49_C59_C7G_CA3_CE1_CFF_CGN_CJ2_CPL_CTB_CTT_CWM_D53_D75_DEH_DNS_DP6_DRZ_DX6_E63_EBI_EF7_EH9_EMI_EN0_EN5_EPH_ESG_ETN_F46_F89_FJP_G2D_GGC_HS1_IKP_IVE_J26_JBV_JCF_JL1_JSV_K12_K2O_K7A_KAM_KCB_KD4_KI3_KI6_KPB_KRV_KSG_KTI_KU9_KV7_KWP_LHD_LPA_MAH_MF1_N38_N5G_NAM_NCH_NE1_NF6_NYS_P8N_PCY_PDM_PSC_PZ8_PZG_QK2_QT5_QTZ_R7T_R9M_R9N_RIA_RRM_RSR_S80_SLM_SP9_T3V_T4L_T8Z_TAU_TDA_TGD_TQ5_TRG_TSQ_U05_U2K_U5G_U74_UBI_UBJ_UBK_UE1_UE4_UEN_UET_UEU_UF2_UFB_UG1_UGN_UH5_UJN_UK3_UKK_UKL_UKT_UKW_UKZ_ULM_UMN_UOW_UQA_URC_URG_URR_UTJ_UV2_UV6_UVN_UVX_UVZ_V8D_VBY_VJQ_VK3_VOZ_VRD_VRF_VRG_VRH_VRK_VRL_VRM_VRN_VRQ_VRR_VSX_VV4_WD9_WLN_WMI_WNO_XL8_XRJ_YM8_Z7X_Z88_ZL6_ZM9gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "GMC",
+        "mileage": 0.0,
+        "model": "Sierra EV",
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "0.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "0.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "98839.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "0.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "rearWheel": "Single",
+        "silhouetteImage": {
+          "url": "https://www.gmc.com/shopping/public-assets/aec-web/gmc/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "FJGM7M*O",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "471580",
+          "code": "TT35843_4SD",
+          "name": "AT4 Max Range"
+        },
+        "vehicleType": "Truck",
+        "wishlisted": false,
+        "year": "2026"
+      },
+      {
+        "baseExteriorColor": "White",
+        "bodyStyle": "Crew Cab",
+        "boxType": "Short Box",
+        "dealer": {
+          "bac": "118035",
+          "distance": {
+            "unit": "MILES",
+            "value": 33
+          },
+          "name": "MALOUF GMC INCORPORATED",
+          "postalCode": "089020000"
+        },
+        "driveType": "4WD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GT4EYEL3VU400574",
+        "images": [
+          {
+            "url": "https://cgi.gmc.com/mmgprod-us/dynres/prove/image.gen?i=2027%2FTT35843%2FTT35843__5SD%2FG4J_0ST_1NF_1SZ_2NF_2ST_3ST_4NK_4ST_5A7_5FC_5SD_5ST_6X1_7X1_8X2_9L3_9X2_A2X_A45_A7K_AAC_AGG_AHV_AKO_AL0_AR9_ARU_AS2_AS3_ASV_AT8_ATH_AU3_AVI_AVK_AVU_AXK_AYH_B30_BOY_BTT_BTV_BVE_C49_C59_C7G_CA3_CE1_CFF_CGN_CJ2_CPL_CTB_CTT_CWM_D53_D75_DEH_DNS_DP6_DRZ_DV0_DX6_E4V_E63_EBI_EF7_EMI_EN0_EN5_EPH_ESG_ETN_F45_F46_F47_FJP_GGC_GQF_HS1_I27_IKP_IVE_JBV_JCF_JL1_JSV_K12_K2O_K7A_KAM_KCB_KD4_KI3_KI6_KPB_KRV_KSG_KTI_KU9_KV7_KWP_LHD_LPA_MAH_MF1_N38_N5G_NAM_NCH_NE1_NF6_NKD_NYS_P8N_PCY_PSC_PZ8_QK2_QMP_QT5_R9M_R9N_REE_RIA_RSR_S80_SLM_SP9_SWS_T3U_T3V_T4L_T8Z_TAU_TDM_TGE_TQ5_TRG_TSQ_U05_U2K_U5G_UBI_UBJ_UBK_UCV_UE1_UE4_UED_UEN_UET_UEU_UF2_UFB_UG1_UGN_UH5_UJN_UK3_UKK_UKL_UKT_UKW_UKZ_ULM_UMN_UOW_UQA_URC_URG_URR_UTJ_UUQ_UV2_UV6_UVN_UVX_UVZ_V8D_VBY_VK3_VOZ_VRD_VRF_VRG_VRH_VRK_VRL_VRM_VRN_VRQ_VRR_VSX_VV4_WD9_WLN_WMI_WNS_XL8_XRJ_YDH_YM8_Z88_ZL6gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "GMC",
+        "mileage": 10.0,
+        "model": "Sierra EV",
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "103576.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "103576.0"
+            },
+            "discounts": {
+              "oem": {
+                "prefix": "$",
+                "value": "4200.0"
+              }
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "105689.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "100171.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "rearWheel": "Single",
+        "silhouetteImage": {
+          "url": "https://www.gmc.com/shopping/public-assets/aec-web/gmc/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "2365NC",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "488306",
+          "code": "TT35843_5SD",
+          "name": "Denali Max Range"
+        },
+        "vehicleType": "Truck",
+        "wishlisted": false,
+        "year": "2027"
+      },
+      {
+        "baseExteriorColor": "Black",
+        "bodyStyle": "Crew Cab",
+        "boxType": "Short Box",
+        "dealer": {
+          "bac": "313708",
+          "distance": {
+            "unit": "MILES",
+            "value": 42
+          },
+          "name": "JOHNSON CADILLAC",
+          "postalCode": "078280000"
+        },
+        "driveType": "4WD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GT1ESEH8TU413846",
+        "images": [
+          {
+            "url": "https://cgi.gmc.com/mmgprod-us/dynres/prove/image.gen?i=2026%2FTT35843%2FTT35843__3SB%2FGBA_0ST_1NF_1SZ_2NF_2ST_3SB_3ST_4ST_4TE_5FC_5ST_6X1_7X1_8X2_9X2_A2X_A68_A7E_AAC_AGG_AHV_AKO_AL0_AL9_AR9_ARU_AS2_ASV_AT8_ATH_AU3_AVI_AXK_AYH_B30_BKG_BKL_BOY_BTT_BTV_BVE_C49_C4M_C59_CA2_CE1_CGO_CJ2_CPL_CTB_CTT_D53_D75_DD8_DEH_DLF_DP6_E63_EBI_EF7_EH7_EMI_EN0_EN5_EPH_EWX_F46_FE2_FJP_GZ2_HS1_IKP_IVE_J26_JBV_JCF_JL1_JSV_K12_K28_K7A_KAM_KC9_KD4_KI3_KI6_KPB_KRV_KSG_KV9_KWP_LHD_LPA_MAH_MF1_N37_N5G_NAM_NC7_NCH_NE1_NF6_P8N_PSC_PZ8_Q8E_Q8G_QK2_QT5_QWJ_R7T_R9N_RSR_RYU_S80_SG8_SLM_SP9_T4L_T8Z_TAU_TDA_TGC_TQ5_TSQ_U05_U2K_U5G_U74_UBI_UBJ_UBK_UD5_UE1_UE4_UEN_UEU_UF2_UFB_UG1_UGN_UH5_UIT_UJN_UK3_UKI_UKK_UKM_UKT_UMN_UOW_UQF_URC_URG_URR_UTJ_UV2_UVX_UVZ_V8D_VK3_VRD_VRF_VRG_VRH_VRK_VRL_VRM_VRN_VRQ_VRR_VSX_VV4_WLM_WMI_WNO_XL8_XRJ_YM8_Z88_ZBDgmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "GMC",
+        "mileage": 12.0,
+        "model": "Sierra EV",
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "66262.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "66262.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "66265.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "66960.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "rearWheel": "Single",
+        "silhouetteImage": {
+          "url": "https://www.gmc.com/shopping/public-assets/aec-web/gmc/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "TU413846",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "471577",
+          "code": "TT35843_3SB",
+          "name": "Elevation Standard Range"
+        },
+        "vehicleType": "Truck",
+        "wishlisted": false,
+        "year": "2026"
+      },
+      {
+        "baseExteriorColor": "Black",
+        "bodyStyle": "Crew Cab",
+        "boxType": "Short Box",
+        "dealer": {
+          "bac": "181413",
+          "distance": {
+            "unit": "MILES",
+            "value": 44
+          },
+          "name": "ROYAL BUICK GMC, INC.",
+          "postalCode": "074613105"
+        },
+        "driveType": "4WD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GT1ESEH5TU403596",
+        "images": [
+          {
+            "url": "https://cgi.gmc.com/mmgprod-us/dynres/prove/image.gen?i=2026%2FTT35843%2FTT35843__3SB%2FGBA_0ST_1NF_1SZ_2NF_2ST_3SB_3ST_4ST_4TE_5FC_5ST_6X1_7X1_8X2_9X2_A2X_A68_A7E_AAC_AGG_AHV_AKO_AL0_AL9_AR9_ARU_AS2_ASV_AT8_ATH_AU3_AVI_AXK_AYH_B30_BKG_BKL_BOY_BTT_BTV_BVE_C49_C59_C9X_CA2_CE1_CGO_CJ2_CPL_CTB_CTT_D53_D75_DD8_DEH_DLF_DP6_E63_EBI_EF7_EH7_EMI_EN0_EN5_EPH_EWX_F46_FE2_FJP_GZ2_HS1_IKP_IVE_J26_JBV_JCF_JL1_JSV_K12_K28_K7A_KAM_KC9_KD4_KI3_KI6_KPB_KRV_KSG_KV9_KWP_LHD_LPA_MAH_MF1_N37_N5G_NAM_NCH_NE1_NF6_P8N_PDN_PJ6_PSC_PZ8_Q8E_QK2_QMN_QT5_R7T_R9N_RIK_RSR_S80_SES_SG8_SLM_SP9_T4L_T8Z_TAU_TDA_TGC_TQ5_TSQ_U05_U2K_U5G_U74_UBI_UBJ_UBK_UD5_UE1_UE4_UEN_UEU_UF2_UFB_UG1_UGN_UH5_UIT_UJN_UK3_UKI_UKK_UKM_UKT_UMN_UOW_UQF_URC_URG_URR_UTJ_UV2_UVX_UVZ_V8D_VK3_VRD_VRF_VRG_VRH_VRK_VRL_VRM_VRN_VRQ_VRR_VSX_VV4_WLM_WMI_WNO_XL8_XRJ_YM8_Z88_ZBDgmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "GMC",
+        "mileage": 4.0,
+        "model": "Sierra EV",
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "68185.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "60782.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "68185.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "61481.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "rearWheel": "Single",
+        "silhouetteImage": {
+          "url": "https://www.gmc.com/shopping/public-assets/aec-web/gmc/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "R15532",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {
+            "disclosure": "<p><span style=\"font-size:14pxpx\">Courtesy Transportation and Demo vehicles may have higher mileage than standard new vehicle inventory. Contact dealership for more information.</span></p>",
+            "value": "COURTESY_VEHICLE"
+          }
+        ],
+        "variant": {
+          "chromeStyleId": "471577",
+          "code": "TT35843_3SB",
+          "name": "Elevation Standard Range"
+        },
+        "vehicleType": "Truck",
+        "wishlisted": false,
+        "year": "2026"
+      },
+      {
+        "baseExteriorColor": "Brown",
+        "bodyStyle": "Crew Cab",
+        "boxType": "Short Box",
+        "dealer": {
+          "bac": "181413",
+          "distance": {
+            "unit": "MILES",
+            "value": 44
+          },
+          "name": "ROYAL BUICK GMC, INC.",
+          "postalCode": "074613105"
+        },
+        "driveType": "4WD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GT1ESEH0TU410231",
+        "images": [
+          {
+            "url": "https://cgi.gmc.com/mmgprod-us/dynres/prove/image.gen?i=2026%2FTT35843%2FTT35843__3SB%2FGXN_0ST_1NF_1SZ_2NF_2ST_3SB_3ST_4ST_4TE_5FC_5ST_6X1_7X1_8X2_9X2_A2X_A68_A7E_AAC_AGG_AHV_AKO_AL0_AL9_AR9_ARU_AS2_ASV_AT8_ATH_AU3_AVI_AXK_AYH_B30_BKG_BKL_BOY_BTT_BTV_BVE_C49_C59_C9X_CA2_CE1_CGO_CJ2_CPL_CTB_CTT_D53_D75_DD8_DEH_DLF_DP6_E63_EBI_EF7_EH7_EMI_EN0_EN5_EPH_EWX_F46_FE2_FJP_GZ2_HS1_IKP_IVE_J26_JBV_JCF_JL1_JSV_K12_K28_K7A_KAM_KC9_KD4_KI3_KI6_KPB_KRV_KSG_KV9_KWP_LHD_LPA_MAH_MF1_N37_N5G_NAM_NCH_NE1_NF6_P8N_PDN_PJ6_PSC_PZ8_Q8E_QK2_QMN_QT5_R7T_R9N_RIK_RSR_RYU_S80_SES_SG8_SLM_SP9_T4L_T8Z_TAU_TDA_TGC_TQ5_TSQ_U05_U2K_U5G_U74_UBI_UBJ_UBK_UD5_UE1_UE4_UEN_UEU_UF2_UFB_UG1_UGN_UH5_UIT_UJN_UK3_UKI_UKK_UKM_UKT_UMN_UOW_UQF_URC_URG_URR_UTJ_UV2_UVX_UVZ_V8D_VK3_VRD_VRF_VRG_VRH_VRK_VRL_VRM_VRN_VRQ_VRR_VSX_VV4_WLM_WMI_WNO_XL8_XRJ_YM8_Z88_ZBDgmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "GMC",
+        "mileage": 2198.0,
+        "model": "Sierra EV",
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "68460.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "61063.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "68460.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "61762.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "rearWheel": "Single",
+        "silhouetteImage": {
+          "url": "https://www.gmc.com/shopping/public-assets/aec-web/gmc/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "R15706",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {
+            "disclosure": "<p><span style=\"font-size:14pxpx\">Courtesy Transportation and Demo vehicles may have higher mileage than standard new vehicle inventory. Contact dealership for more information.</span></p>",
+            "value": "COURTESY_VEHICLE"
+          }
+        ],
+        "variant": {
+          "chromeStyleId": "471577",
+          "code": "TT35843_3SB",
+          "name": "Elevation Standard Range"
+        },
+        "vehicleType": "Truck",
+        "wishlisted": false,
+        "year": "2026"
+      },
+      {
+        "baseExteriorColor": "White",
+        "bodyStyle": "Crew Cab",
+        "boxType": "Short Box",
+        "dealer": {
+          "bac": "170745",
+          "distance": {
+            "unit": "MILES",
+            "value": 44
+          },
+          "name": "KING O'ROURKE BUICK GMC, LLC",
+          "postalCode": "117875023"
+        },
+        "driveType": "4WD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GT1ESEH5TU408636",
+        "images": [
+          {
+            "url": "https://cgi.gmc.com/mmgprod-us/dynres/prove/image.gen?i=2026%2FTT35843%2FTT35843__3SB%2FGAZ_0ST_1NF_1SZ_2NF_2ST_3SB_3ST_4ST_4TE_5AV_5FC_5ST_6X1_7X1_8X2_9X2_A2X_A68_A7E_AAC_AGG_AHV_AKO_AL0_AL9_AR9_ARU_AS2_ASV_AT8_ATH_AU3_AVI_AXK_AYH_B30_BKG_BKL_BOY_BTT_BTV_BVE_C49_C59_C9X_CA2_CE1_CGO_CJ2_CPL_CTB_CTT_D53_D75_DD8_DEH_DLF_DP6_E63_EBI_EF7_EH7_EMI_EN0_EN5_EPH_EWX_F46_FE2_FJP_GZ2_HS1_IKP_IVE_J26_JBV_JCF_JL1_JSV_K12_K28_K7A_KAM_KC9_KD4_KI3_KI6_KPB_KRV_KSG_KV9_KWP_LHD_LPA_MAH_MF1_N37_N5G_NAM_NCH_NE1_NF6_P8N_PJ6_PSC_PZ8_Q8E_QK2_QMN_QT5_R7T_R9N_R9W_RSR_S80_SEU_SG8_SLM_SP9_T4L_T8Z_TAU_TDA_TGC_TQ5_TSQ_U05_U2K_U5G_U74_UBI_UBJ_UBK_UD5_UE1_UE4_UEN_UEU_UF2_UFB_UG1_UGN_UH5_UIT_UJN_UK3_UKI_UKK_UKM_UKT_UMN_UOW_UQF_URC_URG_URR_UTJ_UV2_UVX_UVZ_V8D_VK3_VRD_VRF_VRG_VRH_VRK_VRL_VRM_VRN_VRQ_VRR_VSX_VV4_WLM_WMI_WNO_XL8_XRJ_YM8_Z88_ZBDgmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "GMC",
+        "mileage": 34.0,
+        "model": "Sierra EV",
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "69244.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "69244.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "69244.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "69429.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "rearWheel": "Single",
+        "silhouetteImage": {
+          "url": "https://www.gmc.com/shopping/public-assets/aec-web/gmc/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "G60332",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {
+            "disclosure": "<p><span style=\"font-size:14pxpx\">Courtesy Transportation and Demo vehicles may have higher mileage than standard new vehicle inventory. Contact dealership for more information.</span></p>",
+            "value": "COURTESY_VEHICLE"
+          }
+        ],
+        "variant": {
+          "chromeStyleId": "471577",
+          "code": "TT35843_3SB",
+          "name": "Elevation Standard Range"
+        },
+        "vehicleType": "Truck",
+        "wishlisted": false,
+        "year": "2026"
+      },
+      {
+        "baseExteriorColor": "Black",
+        "bodyStyle": "Crew Cab",
+        "boxType": "Short Box",
+        "dealer": {
+          "bac": "327666",
+          "distance": {
+            "unit": "MILES",
+            "value": 4
+          },
+          "name": "NORTH BERGEN BUICK GMC",
+          "postalCode": "070473933"
+        },
+        "driveType": "4WD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GT4EYELXTU400388",
+        "images": [
+          {
+            "url": "https://cgi.gmc.com/mmgprod-us/dynres/prove/image.gen?i=2026%2FTT35843%2FTT35843__5SD%2FGBA_0ST_1NF_1SZ_2NF_2ST_3ST_4NK_4ST_5A7_5FC_5SD_5ST_6X1_7X1_8X2_9L3_9X2_A2X_A45_A7K_AAC_AGG_AHV_AKO_AL0_AR9_ARU_AS2_AS3_ASV_AT8_ATH_AU3_AVI_AVK_AVU_AXK_AYH_B0D_B30_BKG_BKL_BOY_BTT_BTV_BVE_C49_C59_C7G_CA3_CE1_CFF_CGN_CJ2_CPL_CTB_CTT_CWM_D53_D75_DEH_DNS_DP6_DRZ_DX6_E4V_E63_EBI_EF7_EMI_EN0_EN5_EPH_ESG_ETN_F45_F46_F47_FJP_GGC_GQF_HS1_IKP_IVE_J26_JBV_JCF_JL1_JSV_K12_K2O_K7A_KAM_KCB_KD4_KI3_KI6_KPB_KRV_KSG_KTI_KU9_KV7_KWP_LHD_LPA_MAH_MF1_N38_N5G_NAM_NCH_NE1_NF6_NYS_P8N_PSC_PZ8_QK2_QMP_QT5_R6F_R6M_R7T_R9M_R9N_REE_RSR_RYO_S80_SLM_SP9_SWS_T3U_T3V_T4L_T8Z_TAU_TDA_TGE_TQ5_TRG_TSQ_U05_U2K_U5G_U74_UBI_UBJ_UBK_UE1_UE4_UEN_UET_UEU_UF2_UFB_UG1_UGN_UH5_UJN_UK3_UKK_UKL_UKT_UKW_UKZ_ULM_UMN_UOW_UQA_URC_URG_URR_UTJ_UV2_UV6_UVN_UVX_UVZ_V8D_VBY_VK3_VOZ_VRD_VRF_VRG_VRH_VRK_VRL_VRM_VRN_VRQ_VRR_VSX_VV4_WD9_WLN_WMI_WNO_XL8_XRJ_YDH_YM8_Z88_ZL6gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "GMC",
+        "mileage": 16303.0,
+        "model": "Sierra EV",
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "0.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "0.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "103190.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "0.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "rearWheel": "Single",
+        "silhouetteImage": {
+          "url": "https://www.gmc.com/shopping/public-assets/aec-web/gmc/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Ready To Ship To Dealer"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "400388",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {
+            "value": "READY TO SHIP TO DEALER"
+          }
+        ],
+        "variant": {
+          "chromeStyleId": "471575",
+          "code": "TT35843_5SD",
+          "name": "Denali Max Range"
+        },
+        "vehicleType": "Truck",
+        "wishlisted": false,
+        "year": "2026"
+      },
+      {
+        "baseExteriorColor": "Black",
+        "bodyStyle": "Crew Cab",
+        "boxType": "Short Box",
+        "dealer": {
+          "bac": "332007",
+          "distance": {
+            "unit": "MILES",
+            "value": 22
+          },
+          "name": "PLATINUM BUICK GMC OF WHITE PLAINS",
+          "postalCode": "106061210"
+        },
+        "driveType": "4WD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GT4EYELXTU414873",
+        "images": [
+          {
+            "url": "https://cgi.gmc.com/mmgprod-us/dynres/prove/image.gen?i=2026%2FTT35843%2FTT35843__5SD%2FGBA_0ST_1NF_1SZ_2NF_2ST_3ST_4NK_4ST_5A7_5FC_5SD_5ST_6X1_7X1_8X2_9L3_9X2_A2X_A45_A7K_AAC_AGG_AHV_AKO_AL0_AR9_ARU_AS2_AS3_ASV_AT8_ATH_AU3_AVI_AVK_AVU_AXK_AYH_B30_BOY_BTT_BTV_BVE_BZ4_C49_C59_C7G_CA3_CE1_CFF_CGN_CJ2_CPL_CTB_CTT_CWM_D53_D75_DEH_DNS_DP6_DRZ_DX6_E4V_E63_EBI_EF7_EMI_EN0_EN5_EPH_ESG_ETN_F45_F46_F47_FJP_GGC_GQF_HS1_IKP_IVE_J26_JBV_JCF_JL1_JSV_K12_K2O_K7A_KAM_KCB_KD4_KI3_KI6_KPB_KRV_KSG_KTI_KU9_KV7_KWP_LHD_LPA_MAH_MF1_N38_N5G_NAM_NCH_NE1_NF6_NYS_P8N_PSC_PZ8_QK2_QMP_QT5_R6F_R7T_R9M_R9N_REE_RIA_RSR_S80_SLM_SP9_SWS_T3U_T3V_T4L_T8Z_TAU_TDA_TGE_TQ5_TRG_TSQ_U05_U2K_U5G_U74_UBI_UBJ_UBK_UE1_UE4_UEN_UET_UEU_UF2_UFB_UG1_UGN_UH5_UJN_UK3_UKK_UKL_UKT_UKW_UKZ_ULM_UMN_UOW_UQA_URC_URG_URR_UTJ_UV2_UV6_UVN_UVX_UVZ_V8D_VBY_VK3_VPB_VRD_VRF_VRG_VRH_VRK_VRL_VRM_VRN_VRQ_VRR_VSX_VV4_WD9_WLN_WMI_WNO_XL8_XRJ_YDH_YM8_Z88_ZL6gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "GMC",
+        "mileage": 5.0,
+        "model": "Sierra EV",
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "0.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "0.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "102850.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "0.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "rearWheel": "Single",
+        "silhouetteImage": {
+          "url": "https://www.gmc.com/shopping/public-assets/aec-web/gmc/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Ready To Ship To Dealer"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "WN414873",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {
+            "value": "READY TO SHIP TO DEALER"
+          }
+        ],
+        "variant": {
+          "chromeStyleId": "471575",
+          "code": "TT35843_5SD",
+          "name": "Denali Max Range"
+        },
+        "vehicleType": "Truck",
+        "wishlisted": false,
+        "year": "2026"
+      },
+      {
+        "baseExteriorColor": "Black",
+        "bodyStyle": "Crew Cab",
+        "boxType": "Short Box",
+        "dealer": {
+          "bac": "318323",
+          "distance": {
+            "unit": "MILES",
+            "value": 4
+          },
+          "name": "EMPIRE BUICK GMC OF LONG ISLAND CITY",
+          "postalCode": "111011020"
+        },
+        "driveType": "4WD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GT4EXED0VU400910",
+        "images": [
+          {
+            "url": "https://cgi.gmc.com/mmgprod-us/dynres/prove/image.gen?i=2027%2FTT35843%2FTT35843__5SC%2FGBA_0ST_1NF_1SZ_2NF_2ST_3ST_4NK_4ST_5A7_5FC_5SC_5ST_6X1_7X1_8X2_9L3_9X2_A2X_A45_A7K_AAC_AGG_AHV_AKO_AL0_AR9_ARU_AS2_AS3_ASV_AT8_ATH_AU3_AVI_AVK_AVU_AXK_AYH_B30_BKG_BKL_BOY_BTT_BTV_BVE_C49_C59_C7G_CA3_CE1_CFF_CGN_CJ2_CPL_CTB_CTT_CWM_D53_D75_DEH_DNS_DP6_DRZ_DV0_DX6_E4V_E63_EBI_EF7_EMI_EN0_EN5_EPH_ESG_ETI_F45_F46_F47_FJP_GGC_GQE_HS1_I27_IKP_IVE_JBV_JCF_JL1_JSV_K12_K2O_K7A_KAM_KCB_KD4_KI3_KI6_KPB_KRV_KSG_KTI_KU9_KV7_KWP_LHD_LPA_MAH_MF1_N38_N5G_NAM_NCH_NE1_NF6_NKD_NYS_P8N_PSC_PZ8_QK2_QMP_QT5_R9M_R9N_R9Z_REE_RSR_S80_SLL_SP9_SWS_T3U_T3V_T4L_T8Z_TAU_TDM_TGE_TQ5_TRG_TSQ_U05_U2K_U5G_UBI_UBJ_UBK_UCV_UE1_UE4_UED_UEN_UET_UEU_UF2_UFB_UG1_UGN_UH5_UJN_UK3_UKK_UKL_UKT_UKW_UKZ_ULM_UMN_UOW_UQA_URC_URG_URR_UTJ_UUQ_UV2_UV6_UVN_UVX_UVZ_V8D_VBY_VK3_VOZ_VRD_VRF_VRG_VRH_VRK_VRL_VRM_VRN_VRQ_VRR_VSX_VV4_WD9_WLN_WMI_WNS_XL8_XRJ_YDH_YM8_Z88_ZL6gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "GMC",
+        "mileage": 0.0,
+        "model": "Sierra EV",
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "0.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "0.0"
+            },
+            "discounts": {
+              "oem": {
+                "prefix": "$",
+                "value": "2500.0"
+              }
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "93820.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "0.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "rearWheel": "Single",
+        "silhouetteImage": {
+          "url": "https://www.gmc.com/shopping/public-assets/aec-web/gmc/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "In Transit"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "270564",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {
+            "value": "IN TRANSIT"
+          }
+        ],
+        "variant": {
+          "chromeStyleId": "488305",
+          "code": "TT35843_5SC",
+          "name": "Denali Extended Range"
+        },
+        "vehicleType": "Truck",
+        "wishlisted": false,
+        "year": "2027"
+      },
+      {
+        "baseExteriorColor": "Black",
+        "bodyStyle": "Crew Cab",
+        "boxType": "Short Box",
+        "dealer": {
+          "bac": "117981",
+          "distance": {
+            "unit": "MILES",
+            "value": 32
+          },
+          "name": "MINCHIN GMC, LLC",
+          "postalCode": "069025991"
+        },
+        "driveType": "4WD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GT4EXED9VU400775",
+        "images": [
+          {
+            "url": "https://cgi.gmc.com/mmgprod-us/dynres/prove/image.gen?i=2027%2FTT35843%2FTT35843__5SC%2FGBA_0ST_1NF_1SZ_2NF_2ST_3ST_4PS_4ST_5A7_5FC_5SC_5ST_6X1_7X1_8X2_9L3_9X2_A2X_A45_A7K_AAC_AGG_AHV_AKO_AL0_AR9_ARU_AS2_AS3_ASV_AT8_ATH_AU3_AVI_AVK_AVU_AXK_AYH_B30_BKG_BKL_BOY_BTT_BTV_BVE_C49_C59_C7G_CA3_CE1_CFF_CGN_CJ2_CPL_CTB_CTT_CWM_D53_D75_DEH_DNS_DP6_DRZ_DV0_DX6_E63_EBI_EF7_EMI_EN0_EN5_EPH_ESG_ETI_EWA_F45_F46_F47_FJP_GGC_GQE_HS1_I27_IKP_IVE_JBV_JCF_JL1_JSV_K12_K2O_K7A_KAM_KCB_KD4_KI3_KI6_KPB_KRV_KSG_KTI_KU9_KV7_KWP_LHD_LPA_MAH_MF1_N38_N5G_NAM_NCH_NE1_NF6_NKD_NYS_P8N_PSC_PZ8_QK2_QMP_QT5_R9M_R9N_R9W_REE_RSR_S80_SLM_SP9_SWS_T3U_T3V_T4L_T8Z_TAU_TDM_TGE_TQ5_TRG_TSQ_U05_U2K_U5G_UBI_UBJ_UBK_UCV_UE1_UE4_UED_UEN_UET_UEU_UF2_UFB_UG1_UGN_UH5_UJN_UK3_UKK_UKL_UKT_UKW_UKZ_ULM_UMN_UOW_UQA_URC_URG_URR_UTJ_UUQ_UV2_UV6_UVN_UVX_UVZ_V8D_VBY_VK3_VRD_VRF_VRG_VRH_VRK_VRL_VRM_VRN_VRQ_VRR_VSX_VV4_WD9_WLN_WMI_WNS_XL8_XRJ_YDH_Z88_ZL6gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "GMC",
+        "mileage": 6.0,
+        "model": "Sierra EV",
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "91870.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "91870.0"
+            },
+            "discounts": {
+              "oem": {
+                "prefix": "$",
+                "value": "2500.0"
+              }
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "91870.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "92924.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "rearWheel": "Single",
+        "silhouetteImage": {
+          "url": "https://www.gmc.com/shopping/public-assets/aec-web/gmc/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "In Transit"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "G272451",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {
+            "value": "IN TRANSIT"
+          }
+        ],
+        "variant": {
+          "chromeStyleId": "488305",
+          "code": "TT35843_5SC",
+          "name": "Denali Extended Range"
+        },
+        "vehicleType": "Truck",
+        "wishlisted": false,
+        "year": "2027"
+      },
+      {
+        "baseExteriorColor": "White",
+        "bodyStyle": "Crew Cab",
+        "boxType": "Short Box",
+        "dealer": {
+          "bac": "331295",
+          "distance": {
+            "unit": "MILES",
+            "value": 42
+          },
+          "name": "T&T COAST GMC",
+          "postalCode": "085123149"
+        },
+        "driveType": "4WD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GT4EVEL2VU401276",
+        "images": [
+          {
+            "url": "https://cgi.gmc.com/mmgprod-us/dynres/prove/image.gen?i=2027%2FTT35843%2FTT35843__4SD%2FGAZ_0ST_1NF_1SZ_2NF_2ST_3ST_4SD_4SN_4ST_5A7_5FC_5ST_6X1_7X1_8X2_9L3_9X2_A2X_A45_A7K_A8H_AAC_AGG_AHV_AKO_AL0_AR9_ARU_AS2_AS3_ASV_AT8_ATH_AU3_AVI_AVK_AVU_AXK_AYH_B30_BKG_BKL_BOY_BTT_BTV_BVE_C49_C59_C7G_CA3_CE1_CFF_CGN_CJ2_CPL_CTB_CTT_CWM_D53_D75_DEH_DNS_DP6_DRZ_DV0_DX6_E63_EBI_EF7_EH9_EMI_EN0_EN5_EPH_ESG_ETN_F46_F89_FJP_G2D_GGC_HS1_I27_IKP_IVE_JBV_JCF_JL1_JSV_K12_K2O_K7A_KAM_KCB_KD4_KI3_KI6_KPB_KRV_KSG_KTI_KU9_KV7_KWP_LHD_LPA_MAH_MF1_N38_N5G_NAM_NCH_NE1_NF6_NKD_NYS_P8N_PDM_PSC_PZ8_PZG_QK2_QT5_QTZ_R9M_R9N_RRM_RSR_S80_SLM_SP9_T3V_T4L_T8Z_TAU_TDM_TGD_TQ5_TRG_TSQ_U05_U2K_U5G_UBI_UBJ_UBK_UCV_UE1_UE4_UED_UEN_UET_UEU_UF2_UFB_UG1_UGN_UH5_UJN_UK3_UKK_UKL_UKT_UKW_UKZ_ULM_UMN_UOW_UQA_URC_URG_URR_UTJ_UUQ_UV2_UV6_UVN_UVX_UVZ_V8D_VBY_VJQ_VK3_VRD_VRF_VRG_VRH_VRK_VRL_VRM_VRN_VRQ_VRR_VSX_VV4_WD9_WLN_WMI_WNS_XL8_XRJ_Z7X_Z88_ZL6_ZM9gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "GMC",
+        "mileage": 0.0,
+        "model": "Sierra EV",
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "93395.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "93395.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "93395.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "94194.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "rearWheel": "Single",
+        "silhouetteImage": {
+          "url": "https://www.gmc.com/shopping/public-assets/aec-web/gmc/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "In Transit"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {
+            "value": "IN TRANSIT"
+          }
+        ],
+        "variant": {
+          "chromeStyleId": "488303",
+          "code": "TT35843_4SD",
+          "name": "AT4 Max Range"
+        },
+        "vehicleType": "Truck",
+        "wishlisted": false,
+        "year": "2027"
+      },
+      {
+        "baseExteriorColor": "Tan",
+        "bodyStyle": "Crew Cab",
+        "boxType": "Short Box",
+        "dealer": {
+          "bac": "217438",
+          "distance": {
+            "unit": "MILES",
+            "value": 42
+          },
+          "name": "T&T COAST BUICK-GMC",
+          "postalCode": "087501006"
+        },
+        "driveType": "4WD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GT4EVEL1VU401253",
+        "images": [
+          {
+            "url": "https://cgi.gmc.com/mmgprod-us/dynres/prove/image.gen?i=2027%2FTT35843%2FTT35843__4SD%2FG42_0ST_1NF_1SZ_2NF_2ST_3ST_4SD_4SN_4ST_5A7_5FC_5ST_6X1_7X1_8X2_9L3_9X2_A2X_A45_A7K_A8H_AAC_AGG_AHV_AKO_AL0_AR9_ARU_AS2_AS3_ASV_AT8_ATH_AU3_AVI_AVK_AVU_AXK_AYH_B30_BKG_BKL_BOY_BTT_BTV_BVE_C49_C59_C7G_CA3_CE1_CFF_CGN_CJ2_CPL_CTB_CTT_CWM_D53_D75_DEH_DNS_DP6_DRZ_DV0_DX6_E63_EBI_EF7_EH9_EMI_EN0_EN5_EPH_ESG_ETN_F46_F89_FJP_G2D_GGC_HS1_I27_IKP_IVE_JBV_JCF_JL1_JSV_K12_K2O_K7A_KAM_KCB_KD4_KI3_KI6_KPB_KRV_KSG_KTI_KU9_KV7_KWP_LHD_LPA_MAH_MF1_N38_N5G_NAM_NCH_NE1_NF6_NKD_NYS_P8N_PDM_PSC_PZ8_PZG_QK2_QT5_QTZ_R6P_R9M_R9N_RRM_RSR_S80_SLM_SP9_T3V_T4L_T8Z_TAU_TDM_TGD_TQ5_TRG_TSQ_U05_U2K_U5G_UBI_UBJ_UBK_UCV_UE1_UE4_UED_UEN_UET_UEU_UF2_UFB_UG1_UGN_UH5_UJN_UK3_UKK_UKL_UKT_UKW_UKZ_ULM_UMN_UOW_UQA_URC_URG_URR_UTJ_UUQ_UV2_UV6_UVN_UVX_UVZ_V8D_VBY_VJQ_VK3_VRD_VRF_VRG_VRH_VRK_VRL_VRM_VRN_VRQ_VRR_VSX_VV4_WD9_WLN_WMI_WNS_XL8_XRJ_Z7X_Z88_ZL6_ZM9gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "GMC",
+        "mileage": 0.0,
+        "model": "Sierra EV",
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "94189.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "94189.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "94189.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "94988.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "rearWheel": "Single",
+        "silhouetteImage": {
+          "url": "https://www.gmc.com/shopping/public-assets/aec-web/gmc/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "In Transit"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {
+            "value": "IN TRANSIT"
+          }
+        ],
+        "variant": {
+          "chromeStyleId": "488303",
+          "code": "TT35843_4SD",
+          "name": "AT4 Max Range"
+        },
+        "vehicleType": "Truck",
+        "wishlisted": false,
+        "year": "2027"
+      },
+      {
+        "baseExteriorColor": "Black",
+        "bodyStyle": "Crew Cab",
+        "boxType": "Short Box",
+        "dealer": {
+          "bac": "181413",
+          "distance": {
+            "unit": "MILES",
+            "value": 44
+          },
+          "name": "ROYAL BUICK GMC, INC.",
+          "postalCode": "074613105"
+        },
+        "driveType": "4WD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GT4EYEL1VU400749",
+        "images": [
+          {
+            "url": "https://cgi.gmc.com/mmgprod-us/dynres/prove/image.gen?i=2027%2FTT35843%2FTT35843__5SD%2FGBA_0ST_1NF_1SZ_2NF_2ST_3ST_4NK_4ST_5A7_5FC_5SD_5ST_6X1_7X1_8X2_9L3_9X2_A2X_A45_A7K_AAC_AGG_AHV_AKO_AL0_AR9_ARU_AS2_AS3_ASV_AT8_ATH_AU3_AVI_AVK_AVU_AXK_AYH_B30_BOY_BTT_BTV_BVE_C49_C59_C7G_CA3_CE1_CFF_CGN_CJ2_CPL_CTB_CTT_CWM_D53_D75_DEH_DNS_DP6_DRZ_DV0_DX6_E4V_E63_EBI_EF7_EMI_EN0_EN5_EPH_ESG_ETN_F45_F46_F47_FJP_GGC_GQF_HS1_I27_IKP_IVE_JBV_JCF_JL1_JSV_K12_K2O_K7A_KAM_KCB_KD4_KI3_KI6_KPB_KRV_KSG_KTI_KU9_KV7_KWP_LHD_LPA_MAH_MF1_N38_N5G_NAM_NCH_NE1_NF6_NKD_NYS_P8N_PCV_PSC_PZ8_QK2_QMP_QT5_R9M_R9N_REE_RIA_RSR_RYC_S80_SLM_SP9_SWS_T3U_T3V_T4L_T8Z_TAU_TDM_TGE_TQ5_TRG_TSQ_U05_U2K_U5G_UBI_UBJ_UBK_UCV_UE1_UE4_UED_UEN_UET_UEU_UF2_UFB_UG1_UGN_UH5_UJN_UK3_UKK_UKL_UKT_UKW_UKZ_ULM_UMN_UOW_UQA_URC_URG_URR_UTJ_UUQ_UV2_UV6_UVN_UVX_UVZ_V8D_VBY_VK3_VRD_VRF_VRG_VRH_VRK_VRL_VRM_VRN_VRQ_VRR_VSX_VV4_WD9_WLN_WMI_WNS_XL8_XRJ_YDH_YM8_Z88_ZL6gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "GMC",
+        "mileage": 0.0,
+        "model": "Sierra EV",
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "103365.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "103365.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "103365.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "104064.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "rearWheel": "Single",
+        "silhouetteImage": {
+          "url": "https://www.gmc.com/shopping/public-assets/aec-web/gmc/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "In Transit"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "275151",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {
+            "value": "IN TRANSIT"
+          }
+        ],
+        "variant": {
+          "chromeStyleId": "488306",
+          "code": "TT35843_5SD",
+          "name": "Denali Max Range"
+        },
+        "vehicleType": "Truck",
+        "wishlisted": false,
+        "year": "2027"
+      },
+      {
+        "baseExteriorColor": "Brown",
+        "bodyStyle": "Crew Cab",
+        "boxType": "Short Box",
+        "dealer": {
+          "bac": "332007",
+          "distance": {
+            "unit": "MILES",
+            "value": 22
+          },
+          "name": "PLATINUM BUICK GMC OF WHITE PLAINS",
+          "postalCode": "106061210"
+        },
+        "driveType": "4WD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GT1ESEH0TU409161",
+        "images": [
+          {
+            "url": "https://cgi.gmc.com/mmgprod-us/dynres/prove/image.gen?i=2026%2FTT35843%2FTT35843__3SB%2FGXN_0ST_1NF_1SZ_2NF_2ST_3SB_3ST_4ST_4TE_5FC_5ST_6X1_7X1_8X2_9X2_A2X_A68_A7E_AAC_AGG_AHV_AKO_AL0_AL9_AR9_ARU_AS2_ASV_AT8_ATH_AU3_AVI_AXK_AYH_B30_BKG_BKL_BOY_BTT_BTV_BVE_C49_C59_C9X_CA2_CE1_CGO_CJ2_CPL_CTB_CTT_D53_D75_DD8_DEH_DLF_DP6_E63_EBI_EF7_EH7_EMI_EN0_EN5_EPH_EWX_F46_FE2_FJP_GZ2_HS1_IKP_IVE_J26_JBV_JCF_JL1_JSV_K12_K28_K7A_KAM_KC9_KD4_KI3_KI6_KPB_KRV_KSG_KV9_KWP_LHD_LPA_MAH_MF1_N37_N5G_NAM_NCH_NE1_NF6_P8N_PDN_PJ6_PSC_PZ8_Q8E_QK2_QMN_QT5_R7T_R9N_RIK_RSR_S80_SES_SG8_SLM_SP9_T4L_T8Z_TAU_TDA_TGC_TQ5_TSQ_U05_U2K_U5G_U74_UBI_UBJ_UBK_UD5_UE1_UE4_UEN_UEU_UF2_UFB_UG1_UGN_UH5_UIT_UJN_UK3_UKI_UKK_UKM_UKT_UMN_UOW_UQF_URC_URG_URR_UTJ_UV2_UVX_UVZ_V8D_VK3_VRD_VRF_VRG_VRH_VRK_VRL_VRM_VRN_VRQ_VRR_VSX_VV4_WLM_WMI_WNO_XL8_XRJ_YM8_Z88_ZBDgmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "GMC",
+        "mileage": 97.0,
+        "model": "Sierra EV",
+        "pricing": {
+          "cash": {},
+          "specialIncentive": {}
+        },
+        "rearWheel": "Single",
+        "recall": {
+          "description": "This vehicle is temporarily unavailable. <br>Please contact dealer for details.",
+          "isRecalled": true,
+          "value": "Temporarily Unavailable"
+        },
+        "silhouetteImage": {
+          "url": "https://www.gmc.com/shopping/public-assets/aec-web/gmc/images/common/vehicle-fallback.png"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "260101",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "471577",
+          "code": "TT35843_3SB",
+          "name": "Elevation Standard Range"
+        },
+        "vehicleType": "Truck",
+        "wishlisted": false,
+        "year": "2026"
+      },
+      {
+        "baseExteriorColor": "Gray",
+        "bodyStyle": "Crew Cab",
+        "boxType": "Short Box",
+        "dealer": {
+          "bac": "332007",
+          "distance": {
+            "unit": "MILES",
+            "value": 22
+          },
+          "name": "PLATINUM BUICK GMC OF WHITE PLAINS",
+          "postalCode": "106061210"
+        },
+        "driveType": "4WD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GT1ESEHXTU409300",
+        "images": [
+          {
+            "url": "https://cgi.gmc.com/mmgprod-us/dynres/prove/image.gen?i=2026%2FTT35843%2FTT35843__3SB%2FGNO_0ST_1NF_1SZ_2NF_2ST_3SB_3ST_4ST_4TE_5FC_5ST_6X1_7X1_8X2_9X2_A2X_A68_A7E_AAC_AGG_AHV_AKO_AL0_AL9_AR9_ARU_AS2_ASV_AT8_ATH_AU3_AVI_AXK_AYH_B30_BKG_BKL_BOY_BTT_BTV_BVE_C49_C59_C9X_CA2_CE1_CGO_CJ2_CPL_CTB_CTT_D53_D75_DD8_DEH_DLF_DP6_E63_EBI_EF7_EH7_EMI_EN0_EN5_EPH_EWX_F46_FE2_FJP_GZ2_HS1_IKP_IVE_J26_JBV_JCF_JL1_JSV_K12_K28_K7A_KAM_KC9_KD4_KI3_KI6_KPB_KRV_KSG_KV9_KWP_LHD_LPA_MAH_MF1_N37_N5G_NAM_NCH_NE1_NF6_P8N_PDN_PJ6_PSC_PZ8_Q8E_QK2_QMN_QT5_R7T_R9N_RIK_RSR_S80_SES_SG8_SLM_SP9_T4L_T8Z_TAU_TDA_TGC_TQ5_TSQ_U05_U2K_U5G_U74_UBI_UBJ_UBK_UD5_UE1_UE4_UEN_UEU_UF2_UFB_UG1_UGN_UH5_UIT_UJN_UK3_UKI_UKK_UKM_UKT_UMN_UOW_UQF_URC_URG_URR_UTJ_UV2_UVX_UVZ_V8D_VK3_VRD_VRF_VRG_VRH_VRK_VRL_VRM_VRN_VRQ_VRR_VSX_VV4_WLM_WMI_WNO_XL8_XRJ_YM8_Z88_ZBDgmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "GMC",
+        "mileage": 5.0,
+        "model": "Sierra EV",
+        "pricing": {
+          "cash": {},
+          "specialIncentive": {}
+        },
+        "rearWheel": "Single",
+        "recall": {
+          "description": "This vehicle is temporarily unavailable. <br>Please contact dealer for details.",
+          "isRecalled": true,
+          "value": "Temporarily Unavailable"
+        },
+        "silhouetteImage": {
+          "url": "https://www.gmc.com/shopping/public-assets/aec-web/gmc/images/common/vehicle-fallback.png"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "260102",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "471577",
+          "code": "TT35843_3SB",
+          "name": "Elevation Standard Range"
+        },
+        "vehicleType": "Truck",
+        "wishlisted": false,
+        "year": "2026"
+      },
+      {
+        "baseExteriorColor": "Tan",
+        "bodyStyle": "Crew Cab",
+        "boxType": "Short Box",
+        "dealer": {
+          "bac": "332007",
+          "distance": {
+            "unit": "MILES",
+            "value": 22
+          },
+          "name": "PLATINUM BUICK GMC OF WHITE PLAINS",
+          "postalCode": "106061210"
+        },
+        "driveType": "4WD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GT1ESEH4TU409292",
+        "images": [
+          {
+            "url": "https://cgi.gmc.com/mmgprod-us/dynres/prove/image.gen?i=2026%2FTT35843%2FTT35843__3SB%2FG42_0ST_1NF_1SZ_2NF_2ST_3SB_3ST_4ST_4TE_5FC_5ST_6X1_7X1_8X2_9X2_A2X_A68_A7E_AAC_AGG_AHV_AKO_AL0_AL9_AR9_ARU_AS2_ASV_AT8_ATH_AU3_AVI_AXK_AYH_B30_BKG_BKL_BOY_BTT_BTV_BVE_C49_C59_C9X_CA2_CE1_CGO_CJ2_CPL_CTB_CTT_D53_D75_DD8_DEH_DLF_DP6_E63_EBI_EF7_EH7_EMI_EN0_EN5_EPH_EWX_F46_FE2_FJP_GZ2_HS1_IKP_IVE_J26_JBV_JCF_JL1_JSV_K12_K28_K7A_KAM_KC9_KD4_KI3_KI6_KPB_KRV_KSG_KV9_KWP_LHD_LPA_MAH_MF1_N37_N5G_NAM_NCH_NE1_NF6_P8N_PDN_PJ6_PSC_PZ8_Q8E_QK2_QMN_QT5_R7T_R9N_RIK_RSR_S80_SES_SG8_SLM_SP9_T4L_T8Z_TAU_TDA_TGC_TQ5_TSQ_U05_U2K_U5G_U74_UBI_UBJ_UBK_UD5_UE1_UE4_UEN_UEU_UF2_UFB_UG1_UGN_UH5_UIT_UJN_UK3_UKI_UKK_UKM_UKT_UMN_UOW_UQF_URC_URG_URR_UTJ_UV2_UVX_UVZ_V8D_VK3_VRD_VRF_VRG_VRH_VRK_VRL_VRM_VRN_VRQ_VRR_VSX_VV4_WLM_WMI_WNO_XL8_XRJ_YM8_Z88_ZBDgmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "GMC",
+        "mileage": 5.0,
+        "model": "Sierra EV",
+        "pricing": {
+          "cash": {},
+          "specialIncentive": {}
+        },
+        "rearWheel": "Single",
+        "recall": {
+          "description": "This vehicle is temporarily unavailable. <br>Please contact dealer for details.",
+          "isRecalled": true,
+          "value": "Temporarily Unavailable"
+        },
+        "silhouetteImage": {
+          "url": "https://www.gmc.com/shopping/public-assets/aec-web/gmc/images/common/vehicle-fallback.png"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "260109",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "471577",
+          "code": "TT35843_3SB",
+          "name": "Elevation Standard Range"
+        },
+        "vehicleType": "Truck",
+        "wishlisted": false,
+        "year": "2026"
+      }
+    ],
+    "pagination": {
+      "nextPageToken": "WzkuMCw2MCwzNTgxMC4yODU4OTQwMDE4NCwtOTIyMzM3MjAzNjg1NDc3NTgwOCwwLjAsMTc1ODc5NzUzOTIyMSw5LjAsIjFHVDFFU0VINFRVNDA5MjkyIl0=",
+      "size": 20
+    }
+  },
+  "status": "success"
+}

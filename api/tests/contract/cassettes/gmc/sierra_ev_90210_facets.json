@@ -1,0 +1,835 @@
+{
+  "data": {
+    "baseExteriorColor": [
+      {
+        "count": 15,
+        "displayValue": "White",
+        "id": "-1630353041",
+        "values": [
+          "white"
+        ]
+      },
+      {
+        "count": 12,
+        "displayValue": "Black",
+        "id": "2066841689",
+        "values": [
+          "black"
+        ]
+      },
+      {
+        "count": 5,
+        "displayValue": "Tan",
+        "id": "87592887",
+        "values": [
+          "tan"
+        ]
+      },
+      {
+        "count": 4,
+        "displayValue": "Gray",
+        "id": "-1591098657",
+        "values": [
+          "gray"
+        ]
+      },
+      {
+        "count": 1,
+        "displayValue": "Blue",
+        "id": "-1595876408",
+        "values": [
+          "blue"
+        ]
+      }
+    ],
+    "baseInteriorColor": [
+      {
+        "count": 36,
+        "displayValue": "Black",
+        "id": "2066841689",
+        "values": [
+          "black"
+        ]
+      },
+      {
+        "count": 1,
+        "displayValue": "Brown",
+        "id": "2072819202",
+        "values": [
+          "brown"
+        ]
+      }
+    ],
+    "batteryRange": {
+      "range": {
+        "max": 410.0,
+        "min": 283.0
+      }
+    },
+    "bodyType": [
+      {
+        "count": 37,
+        "displayValue": "Crew Cab",
+        "id": "-1844236675",
+        "values": [
+          "Crew Cab"
+        ]
+      }
+    ],
+    "box": [
+      {
+        "count": 37,
+        "displayValue": "Short Box",
+        "id": "-1109004303",
+        "values": [
+          "Short Box"
+        ]
+      }
+    ],
+    "boxType": [
+      {
+        "count": 37,
+        "displayValue": "Short Box",
+        "id": "-1109004303",
+        "values": [
+          "Short Box"
+        ]
+      }
+    ],
+    "cab": [
+      {
+        "count": 37,
+        "displayValue": "Crew Cab",
+        "id": "-1844236675",
+        "values": [
+          "Crew Cab"
+        ]
+      }
+    ],
+    "cash": {
+      "range": {
+        "max": 110987.0,
+        "min": 0.0
+      }
+    },
+    "count": 37,
+    "driveType": [
+      {
+        "count": 37,
+        "displayValue": "Four Wheel Drive",
+        "id": "85675351",
+        "values": [
+          "4WD"
+        ]
+      }
+    ],
+    "driveTypeName": [
+      {
+        "count": 37,
+        "displayValue": "Four Wheel Drive",
+        "id": "394431063",
+        "values": [
+          "Four Wheel Drive"
+        ]
+      }
+    ],
+    "engine": [
+      {
+        "count": 37,
+        "displayValue": "Engine, none",
+        "id": "21868052",
+        "values": [
+          "Engine, none"
+        ]
+      }
+    ],
+    "exteriorColor": [
+      {
+        "count": 12,
+        "displayValue": "Summit White",
+        "id": "86220920",
+        "url": "https://cgi.gm.com/mmgprod-us/dynres/prove/singlelayer/pngs/optionImagery/US/gmc/2027/TT35843/gmds2/GAZ.jpg",
+        "values": [
+          "GAZ"
+        ]
+      },
+      {
+        "count": 12,
+        "displayValue": "Onyx Black",
+        "id": "86221106",
+        "url": "https://cgi.gm.com/mmgprod-us/dynres/prove/singlelayer/pngs/optionImagery/US/gmc/2027/TT35843/gmds2/GBA.jpg",
+        "values": [
+          "GBA"
+        ]
+      },
+      {
+        "count": 5,
+        "displayValue": "Coastal Dune",
+        "id": "86207187",
+        "url": "https://cgi.gm.com/mmgprod-us/dynres/prove/singlelayer/pngs/optionImagery/US/gmc/2026/TT35843/gmds2/G42.jpg",
+        "values": [
+          "G42"
+        ]
+      },
+      {
+        "count": 3,
+        "displayValue": "Glacier White Tricoat",
+        "id": "86207931",
+        "url": "https://cgi.gm.com/mmgprod-us/dynres/prove/singlelayer/pngs/optionImagery/US/gmc/2027/TT35843/gmds2/G4J.jpg",
+        "values": [
+          "G4J"
+        ]
+      },
+      {
+        "count": 2,
+        "displayValue": "Magnus Matte",
+        "id": "86221447",
+        "url": "https://cgi.gm.com/mmgprod-us/dynres/prove/singlelayer/pngs/optionImagery/US/gmc/2026/TT35843/gmds2/GBL.jpg",
+        "values": [
+          "GBL"
+        ]
+      },
+      {
+        "count": 2,
+        "displayValue": "Thunderstorm Gray",
+        "id": "86233072",
+        "url": "https://cgi.gm.com/mmgprod-us/dynres/prove/singlelayer/pngs/optionImagery/US/gmc/2026/TT35843/gmds2/GNO.jpg",
+        "values": [
+          "GNO"
+        ]
+      },
+      {
+        "count": 1,
+        "displayValue": "Deep Ocean Metallic",
+        "id": "86220393",
+        "url": "https://cgi.gm.com/mmgprod-us/dynres/prove/singlelayer/pngs/optionImagery/US/gmc/2026/TT35843/gmds2/GAI.jpg",
+        "values": [
+          "GAI"
+        ]
+      }
+    ],
+    "fuelEconomy": {
+      "range": {
+        "max": 68.0,
+        "min": 67.0
+      }
+    },
+    "fuelType": [
+      {
+        "count": 37,
+        "displayValue": "Electric Fuel System",
+        "id": "679485484",
+        "values": [
+          "Electric Fuel System"
+        ]
+      }
+    ],
+    "interiorColor": [
+      {
+        "count": 20,
+        "displayValue": "After Dark (Black), CoreTec seat trim",
+        "id": "86166980",
+        "url": "https://cgi.gm.com/mmgprod-us/dynres/prove/singlelayer/pngs/optionImagery/US/gmc/2026/TT35843/gmds2/EH7.jpg",
+        "values": [
+          "EH7"
+        ]
+      },
+      {
+        "count": 9,
+        "displayValue": "Forest Storm, CoreTec seat trim",
+        "id": "86167042",
+        "url": "https://cgi.gm.com/mmgprod-us/dynres/prove/singlelayer/pngs/optionImagery/US/gmc/2027/TT35843/gmds2/EH9.jpg",
+        "values": [
+          "EH9"
+        ]
+      },
+      {
+        "count": 7,
+        "displayValue": "After Dark (Black), Luxury Seating",
+        "id": "86148721",
+        "url": "https://cgi.gm.com/mmgprod-us/dynres/prove/singlelayer/pngs/optionImagery/US/gmc/2027/TT35843/gmds2/E4V.jpg",
+        "values": [
+          "E4V"
+        ]
+      },
+      {
+        "count": 1,
+        "displayValue": "Desert Dune, Luxury Seating",
+        "id": "86181705",
+        "url": "https://cgi.gm.com/mmgprod-us/dynres/prove/singlelayer/pngs/optionImagery/US/gmc/2027/TT35843/gmds2/EWA.jpg",
+        "values": [
+          "EWA"
+        ]
+      }
+    ],
+    "keyFeatures": [
+      {
+        "count": 37,
+        "displayValue": "Adaptive Cruise Control",
+        "id": "1384138588",
+        "values": [
+          "Adaptive Cruise Control"
+        ]
+      },
+      {
+        "count": 37,
+        "displayValue": "Automatic Emergency Braking",
+        "id": "866902068",
+        "values": [
+          "Automatic Emergency Braking"
+        ]
+      },
+      {
+        "count": 37,
+        "displayValue": "Forward Collision Alert",
+        "id": "793561829",
+        "values": [
+          "Forward Collision Alert"
+        ]
+      },
+      {
+        "count": 37,
+        "displayValue": "HD Surround Vision",
+        "id": "958685948",
+        "values": [
+          "HD Surround Vision"
+        ]
+      },
+      {
+        "count": 37,
+        "displayValue": "Heated Seats",
+        "id": "-959327931",
+        "values": [
+          "Heated Seats"
+        ]
+      },
+      {
+        "count": 37,
+        "displayValue": "Heated Steering Wheel",
+        "id": "986342811",
+        "values": [
+          "Heated Steering Wheel"
+        ]
+      },
+      {
+        "count": 37,
+        "displayValue": "Wireless Charging",
+        "id": "-27933275",
+        "values": [
+          "Wireless Charging"
+        ]
+      },
+      {
+        "count": 20,
+        "displayValue": "Rear Camera Mirror",
+        "id": "447203364",
+        "values": [
+          "Rear Camera Mirror"
+        ]
+      },
+      {
+        "count": 19,
+        "displayValue": "Super Cruise",
+        "id": "1268083144",
+        "values": [
+          "Super Cruise"
+        ]
+      },
+      {
+        "count": 18,
+        "displayValue": "Lane Keep Assist with Lane Departure Warning",
+        "id": "682479036",
+        "values": [
+          "Lane Keep Assist with Lane Departure Warning"
+        ]
+      },
+      {
+        "count": 17,
+        "displayValue": "Head-Up Display",
+        "id": "-1729996338",
+        "values": [
+          "Head-Up Display"
+        ]
+      },
+      {
+        "count": 16,
+        "displayValue": "Teen Driver",
+        "id": "-179434038",
+        "values": [
+          "Teen Driver"
+        ]
+      }
+    ],
+    "model": [
+      {
+        "count": 373,
+        "displayValue": "ACADIA",
+        "id": "-1497555035",
+        "values": [
+          "acadia"
+        ]
+      },
+      {
+        "count": 332,
+        "displayValue": "CANYON",
+        "id": "232831578",
+        "values": [
+          "canyon"
+        ]
+      },
+      {
+        "count": 57,
+        "displayValue": "HUMMER EV PICKUP",
+        "id": "-537048835",
+        "values": [
+          "hummer ev pickup"
+        ]
+      },
+      {
+        "count": 73,
+        "displayValue": "HUMMER EV SUV",
+        "id": "1858145901",
+        "values": [
+          "hummer ev suv"
+        ]
+      },
+      {
+        "count": 45,
+        "displayValue": "SAVANA CARGO",
+        "id": "-415388326",
+        "values": [
+          "savana cargo"
+        ]
+      },
+      {
+        "count": 11,
+        "displayValue": "SAVANA PASSENGER",
+        "id": "-972449860",
+        "values": [
+          "savana passenger"
+        ]
+      },
+      {
+        "count": 1399,
+        "displayValue": "SIERRA 1500",
+        "id": "1032441574",
+        "values": [
+          "sierra 1500"
+        ]
+      },
+      {
+        "count": 719,
+        "displayValue": "SIERRA 2500 HD",
+        "id": "-1347746697",
+        "values": [
+          "sierra 2500 hd"
+        ]
+      },
+      {
+        "count": 80,
+        "displayValue": "SIERRA 3500 HD",
+        "id": "395063638",
+        "values": [
+          "sierra 3500 hd"
+        ]
+      },
+      {
+        "count": 37,
+        "displayValue": "SIERRA EV",
+        "id": "-861442503",
+        "values": [
+          "sierra ev"
+        ]
+      },
+      {
+        "count": 195,
+        "displayValue": "TERRAIN",
+        "id": "1848494371",
+        "values": [
+          "terrain"
+        ]
+      },
+      {
+        "count": 230,
+        "displayValue": "YUKON",
+        "id": "-1561033910",
+        "values": [
+          "yukon"
+        ]
+      },
+      {
+        "count": 407,
+        "displayValue": "YUKON XL",
+        "id": "1142969788",
+        "values": [
+          "yukon xl"
+        ]
+      }
+    ],
+    "modelVariant": [
+      {
+        "count": 37,
+        "displayValue": "Sierra EV",
+        "id": "-861442503",
+        "values": [
+          "sierra ev"
+        ],
+        "yearVariant": [
+          {
+            "count": 11,
+            "displayValue": "Elevation Extended Range",
+            "id": "1822222197",
+            "values": [
+              "2027_TT35843_Elevation Extended Range",
+              "2026_TT35843_Elevation Extended Range"
+            ]
+          },
+          {
+            "count": 9,
+            "displayValue": "Elevation Standard Range",
+            "id": "942975639",
+            "values": [
+              "2026_TT35843_Elevation Standard Range",
+              "2027_TT35843_Elevation Standard Range"
+            ]
+          },
+          {
+            "count": 7,
+            "displayValue": "Denali Max Range",
+            "id": "637342357",
+            "values": [
+              "2027_TT35843_Denali Max Range",
+              "2026_TT35843_Denali Max Range"
+            ]
+          },
+          {
+            "count": 5,
+            "displayValue": "AT4 Extended Range",
+            "id": "-1154249667",
+            "values": [
+              "2027_TT35843_AT4 Extended Range"
+            ]
+          },
+          {
+            "count": 4,
+            "displayValue": "AT4 Max Range",
+            "id": "1563036183",
+            "values": [
+              "2027_TT35843_AT4 Max Range",
+              "2026_TT35843_AT4 Max Range"
+            ]
+          },
+          {
+            "count": 1,
+            "displayValue": "Denali Extended Range",
+            "id": "1327961955",
+            "values": [
+              "2027_TT35843_Denali Extended Range"
+            ]
+          }
+        ]
+      }
+    ],
+    "packages": [
+      {
+        "count": 3,
+        "description": "<ul><li>Super Cruise driver assistance technology<sup>1</sup></li><li>Enhanced Automatic Emergency Braking<sup>2</sup></li><li>Reverse Automatic Braking<sup>2</sup></li><li>Premier also includes Enhanced Display and Alert Package content, Adaptive Cruise Control<sup>2</sup> and Enhanced Automatic Emergency Braking<sup>2</sup> </li></ul>",
+        "disclosure": "<sup>1</sup> Always pay attention while driving and when using Super Cruise. Do not <br/>use a hand-held device. Requires active Super Cruise plan or trial. <br/>Terms apply. Visit <a href=\"https://www.chevrolet.com/electric/super-cruise\" target=\"_blank\">chevysupercruise</a>.com for compatible roads and full details.<br/><sup>2</sup> Safety or driver assistance features are no substitute for the driver's responsibility to operate the vehicle in a safe manner. Read the vehicle Owner's Manual for important feature limitations and information.",
+        "displayValue": "Advanced Technology Package",
+        "id": "86491550",
+        "values": [
+          "PDN"
+        ]
+      },
+      {
+        "count": 1,
+        "description": "<ul><li>Panoramic fixed glass roof</li><li>Technology Package</li><li>MultiPro Midgate</li><li>Rear 60/40 split seat with center armrest and cargo</li><li>Energy Transfer, 7.2 kw, split phase, AC power and 240-volt bed-mounted power outlet</li></ul>",
+        "displayValue": "Denali Premium",
+        "id": "86759638",
+        "values": [
+          "YDM"
+        ]
+      },
+      {
+        "count": 4,
+        "description": "<ul><li>Adaptive Cruise Control<sup>1</sup></li><li>Automatic Parking Assist<sup>1</sup></li><li>HD Surround Vision<sup>1</sup></li><li>Ventilated driver and front passenger seats</li><li>Heated rear outboard seats</li></ul>",
+        "disclosure": "<sup>1</sup> Safety or driver assistance features are no substitute for the driver's responsibility to operate the vehicle in a safe manner. Read the vehicle Owner's Manual for important feature limitations and information.",
+        "displayValue": "Denali Premium Package",
+        "id": "86490837",
+        "values": [
+          "PCV"
+        ]
+      },
+      {
+        "count": 4,
+        "description": "<ul><li>Power sunroof</li><li>22\" painted aluminum wheels with Chrome inserts</li><li>22\" all-season tires</li><li>Floor liners</li><li>May require additional optional equipment</li></ul>",
+        "displayValue": "High Country Premium Package",
+        "id": "86491519",
+        "values": [
+          "PDM"
+        ]
+      },
+      {
+        "count": 4,
+        "description": "<ul><li>Technology Package</li><li>Comfort and Convenience Package</li><li>Spray-on bedliner </li><li>MultiPro Midgate</li></ul>",
+        "displayValue": "Premium Package",
+        "id": "86032967",
+        "values": [
+          "A8H"
+        ]
+      },
+      {
+        "count": 2,
+        "description": "<ul><li>Convenience Package</li><li>Trailering Package</li></ul>",
+        "displayValue": "Pro Value Package",
+        "id": "86492139",
+        "values": [
+          "PEB"
+        ]
+      },
+      {
+        "count": 5,
+        "description": "<ul><li>Bucket seats</li><li>Center console</li><li>Heated and ventilated front seats</li><li>USB ports<sup>1</sup> in center console</li><li>Wireless Charging<sup>2</sup></li><li>Bose<sup>&reg;3</sup> Premium Sound System with Richbass<sup>&reg;</sup> woofer </li><li>Power Rake/ Telescoping steering column</li></ul>",
+        "disclosure": "<sup>1</sup> Not compatible with all devices.<br/><sup>2</sup> The system wirelessly charges one compatible mobile device. Some phones have built-in wireless charging technology and others require a special adapter/back cover. For a list of GM wireless charging-compatible mobile devices see <a href=\"https://www.gmc.com/support\" target=\"_blank\">www.gmc.com/support</a>. If your device is not on this list, please consult your carrier.<br/><sup>3</sup> Bose is a registered trademark of Bose Corporation.",
+        "displayValue": "SLT Convenience Package",
+        "id": "86490930",
+        "values": [
+          "PCY"
+        ]
+      },
+      {
+        "count": 1,
+        "description": "<ul><li>Rear Cross Traffic Alert<sup>1</sup></li><li>Lane Change Alert with Side Blind Zone <sup>1</sup></li></ul>",
+        "disclosure": "<sup>1</sup> Safety or driver assistance features are no substitute for the driver's responsibility to operate the vehicle in a safe manner. Read the vehicle's owner's manual for important feature limitations and information.",
+        "displayValue": "Safety Package II",
+        "id": "86490868",
+        "values": [
+          "PCW"
+        ]
+      },
+      {
+        "count": 2,
+        "description": "<ul><li>Super Cruise - a hands-free driver assistance technology for use on compatible roads<sup>1</sup></li><li>Driver Attention Assist<sup>2</sup></li><li>Enhanced Automatic Parking Assist<sup>3</sup></li></ul>",
+        "disclosure": "<sup>1</sup> Always pay attention while driving and when using Super Cruise. Always use Super Cruise in accordance with local laws. Do not use a hand-held device. Requires active Super Cruise plan or trial. Terms apply. Visit <a href=\"https://www.chevrolet.com/electric/super-cruise\" target=\"_blank\">chevysupercruise.com</a> for compatible roads and full details.<br/><sup>2</sup> Safety or driver assistance features are no substitute for the driver's responsibility to operate the vehicle in a safe manner. Read the vehicle Owner's Manual for important feature limitations and information. Driver Attention Assist may not always detect the driver's drowsiness or distraction status accurately. Driver Attention Assist is an assistance service and the driver should always pay attention to the road. The driver should take rest breaks when they're tired or drowsy. Since Driver Attention Assist is a camera-based system, keep hands off the camera and infrared LED banks to ensure the camera can see/detect/monitor the driver's face and function properly.<br/><sup>3</sup> Safety or driver assistance features are no substitute for the driver's responsibility to operate the vehicle in a safe manner. Read the vehicle Owner's Manual for important feature limitations and information.",
+        "displayValue": "Super Cruise<sup>&reg;</sup> Package",
+        "id": "86058263",
+        "values": [
+          "AS3"
+        ]
+      }
+    ],
+    "rearWheel": [
+      {
+        "count": 37,
+        "displayValue": "Single",
+        "id": "-853831622",
+        "values": [
+          "Single"
+        ]
+      }
+    ],
+    "rows": [
+      {
+        "count": 37,
+        "displayValue": "2",
+        "id": "89094",
+        "values": [
+          "2"
+        ]
+      }
+    ],
+    "seatsCount": [
+      {
+        "count": 37,
+        "displayValue": "5",
+        "id": "89187",
+        "values": [
+          "5"
+        ]
+      }
+    ],
+    "traileringCapacity": [
+      {
+        "count": 28,
+        "displayValue": "12500",
+        "id": "609087428",
+        "values": [
+          "12500"
+        ]
+      },
+      {
+        "count": 9,
+        "displayValue": "12300",
+        "id": "609027846",
+        "values": [
+          "12300"
+        ]
+      }
+    ],
+    "transmissionSpeed": [
+      {
+        "count": 37,
+        "displayValue": "Transmission, none",
+        "id": "-5010318",
+        "values": [
+          "Transmission, none"
+        ]
+      }
+    ],
+    "trim": [
+      {
+        "count": 11,
+        "displayValue": "Elevation Extended Range",
+        "id": "-360552535",
+        "values": [
+          "Elevation Extended Range"
+        ]
+      },
+      {
+        "count": 9,
+        "displayValue": "Elevation Standard Range",
+        "id": "-1203848795",
+        "values": [
+          "Elevation Standard Range"
+        ]
+      },
+      {
+        "count": 7,
+        "displayValue": "Denali Max Range",
+        "id": "1751333680",
+        "values": [
+          "Denali Max Range"
+        ]
+      },
+      {
+        "count": 5,
+        "displayValue": "AT4 Extended Range",
+        "id": "-2145519731",
+        "values": [
+          "AT4 Extended Range"
+        ]
+      },
+      {
+        "count": 4,
+        "displayValue": "AT4 Max Range",
+        "id": "1103784310",
+        "values": [
+          "AT4 Max Range"
+        ]
+      },
+      {
+        "count": 1,
+        "displayValue": "Denali Extended Range",
+        "id": "-1698354669",
+        "values": [
+          "Denali Extended Range"
+        ]
+      }
+    ],
+    "vehicleCategory": [
+      {
+        "count": 37,
+        "displayValue": "EV",
+        "id": "2780049",
+        "values": [
+          "EV"
+        ]
+      }
+    ],
+    "vehicleType": [
+      {
+        "count": 37,
+        "displayValue": "Truck",
+        "id": "1672170521",
+        "values": [
+          "Truck"
+        ]
+      }
+    ],
+    "wheel": [
+      {
+        "count": 13,
+        "displayValue": "Wheels, 18\" X 8.5\" aluminum Machine Face Wheel",
+        "id": "86509592",
+        "values": [
+          "Q8G"
+        ]
+      },
+      {
+        "count": 9,
+        "displayValue": "Wheels, 18\" X 8.5\" aluminum Machine Face Wheel",
+        "id": "86564555",
+        "values": [
+          "RRM"
+        ]
+      },
+      {
+        "count": 6,
+        "displayValue": "Wheels, 24\" X 9.0\" aluminum High Gloss Black 24\" Wheel",
+        "id": "86551814",
+        "values": [
+          "REE"
+        ]
+      },
+      {
+        "count": 4,
+        "displayValue": "Transit Wheel, 22\"",
+        "id": "86496572",
+        "values": [
+          "PJ6"
+        ]
+      },
+      {
+        "count": 2,
+        "displayValue": "Wheels, 22\" X 9.0\" (55.9 cm x 22.9 cm) aluminum Painted Deep Space Wheel",
+        "id": "86589417",
+        "values": [
+          "SMI"
+        ]
+      },
+      {
+        "count": 1,
+        "displayValue": "Wheels, 22\" transit steel wheels for LPO 22\" wheels and tires",
+        "id": "86549334",
+        "values": [
+          "RBR"
+        ]
+      },
+      {
+        "count": 1,
+        "displayValue": "Wheels, 24\" transit steel wheels for LPO 24\" wheels and tires",
+        "id": "86549985",
+        "values": [
+          "RCH"
+        ]
+      },
+      {
+        "count": 1,
+        "displayValue": "Wheels, 22\" X 9.0\" (55.9 cm x 22.9 cm) aluminum Wheel",
+        "id": "86586069",
+        "values": [
+          "SIY"
+        ]
+      }
+    ],
+    "year": [
+      {
+        "count": 21,
+        "displayValue": "2027",
+        "id": "-1642058689",
+        "values": [
+          "2027"
+        ]
+      },
+      {
+        "count": 16,
+        "displayValue": "2026",
+        "id": "-1642058720",
+        "values": [
+          "2026"
+        ]
+      }
+    ]
+  },
+  "status": "success"
+}

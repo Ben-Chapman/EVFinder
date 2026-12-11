@@ -1,11 +1,10 @@
 .DS_Store
 node_modules
-**dist/
-
 
 # local env files
-.env.local
-.env.*.local
+.env
+.env.*
+!.env.example
 
 # Log files
 npm-debug.log*
@@ -24,11 +23,20 @@ pnpm-debug.log*
 
 # Python
 __pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+coverage.xml
 *.ipynb
 
-# Cypress
-app/cypress/videos
-app/cypress/screenshots
+# Web build & tooling
+web/.svelte-kit/
+web/build/
+web/coverage/
+web/test-results/
+web/playwright-report/
 
-# Jest Code Coverage Reports
-app/coverage
+# Local harness config
+paseo.json

@@ -1,1 +1,32 @@
+# Exclude private docs, local state, tests and caches from Cloud Build uploads.
+.git
+.github
+.gitignore
+.env
+.env.*
+paseo.json
+docs/
+deploy/
+scripts/
+
+# Python caches, test suites and local virtual environments.
+api/.venv
+api/.pytest_cache
+api/.ruff_cache
+api/.coverage
+api/coverage.xml
+api/tests
+api/schema
+**/__pycache__
+**/*.pyc
+
+# Node modules, generated build artifacts and web tests.
 node_modules
+web/node_modules
+web/.svelte-kit
+web/build
+web/coverage
+web/tests
+web/test-results
+web/playwright-report
+web/.screenshots

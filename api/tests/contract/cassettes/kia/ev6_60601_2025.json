@@ -1,0 +1,134 @@
+{
+  "vehicleCount": 1,
+  "inventoryVehicleCount": 1,
+  "inTransitVehicleCount": 0,
+  "filterSet": {
+    "series": "NAE",
+    "seriesName": "EV6",
+    "year": "2025",
+    "zipCode": "60601",
+    "page": 1,
+    "pageSize": 210,
+    "sortOrder": "DISTANCE_ASC",
+    "status": [
+      "DS",
+      "IT"
+    ],
+    "selectedRange": 100,
+    "currentRange": 100,
+    "criteriaGroups": [
+      {
+        "groupName": "Colors",
+        "alwaysOpenAccordion": false,
+        "componentType": "colors",
+        "groupCriteria": [
+          {
+            "name": "Exterior",
+            "alwaysOpenAccordian": true,
+            "componentType": "colors",
+            "elements": [
+              {
+                "value": "Wolf Gray",
+                "active": true,
+                "selected": false,
+                "name": "Wolf Gray",
+                "useSwatch": false
+              },
+              {
+                "value": "Glacial White Pearl",
+                "active": true,
+                "selected": false,
+                "name": "Glacial White Pearl",
+                "useSwatch": false
+              },
+              {
+                "value": "Ebony Black",
+                "active": true,
+                "selected": false,
+                "name": "Ebony Black",
+                "useSwatch": false
+              },
+              {
+                "value": "Panthera Metal",
+                "active": true,
+                "selected": false,
+                "name": "Panthera Metal",
+                "useSwatch": false
+              }
+            ]
+          },
+          {
+            "name": "Interior",
+            "alwaysOpenAccordian": true,
+            "componentType": "colors",
+            "elements": [
+              {
+                "value": "Black",
+                "active": true,
+                "selected": false,
+                "name": "Black",
+                "useSwatch": false
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "dealers": [
+      {
+        "code": "IN036",
+        "name": "Michigan City Kia",
+        "url": "http://MICHIGANCITYKIA.COM",
+        "distance": "40.8",
+        "inventoryCount": 1,
+        "location": {
+          "street1": "710 Us - 20 ",
+          "street2": null,
+          "city": "Michigan City",
+          "state": "IN",
+          "zipCode": "46360",
+          "latitude": "41.68316",
+          "longitude": "-86.88222"
+        }
+      }
+    ]
+  },
+  "inventoryVehicles": [
+    {
+      "year": "2025",
+      "model": "EV6",
+      "modelCode": "NAE4365",
+      "trim": "GT-Line RWD",
+      "dealer": {
+        "code": "IN036",
+        "name": "Michigan City Kia",
+        "distance": "40.8",
+        "url": "http://MICHIGANCITYKIA.COM",
+        "vdp_URL": null
+      },
+      "vin": "5XYC44JA8SG014189",
+      "msrp": "55915",
+      "dealerPrice": "54518",
+      "seriesId": "NAE",
+      "edwTrim": "GTL RWD",
+      "status": "DS",
+      "extColor": "Wolf Gray",
+      "intColor": "Black",
+      "packageList": null,
+      "exteriorImages": null,
+      "transmission": {
+        "id": 1985164593,
+        "transmission": "Rwd Auto"
+      },
+      "drivetrain": {
+        "id": 1221589808,
+        "drivetrain": "Rear-Wheel Drive (RWD)",
+        "description": "RWD"
+      },
+      "engineCylinders": {
+        "id": -919945074,
+        "engineCylinders": "Electric Motor"
+      }
+    }
+  ]
+}

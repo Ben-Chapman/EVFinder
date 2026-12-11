@@ -1,0 +1,135 @@
+# Make catalog entry (CAT-001). Validated by catalog.schema.json.
+slug: audi
+name: "Audi"
+brandColor: "#bb0a30"
+adapter: audi
+availability:
+  enabled: true
+models:
+  - slug: "a6-sportback-etron"
+    displayName: "A6 Sportback e-tron®"
+    bodyStyle: "Sedan"
+    lifecycle: active
+    commercial: false
+    supportedYears: [2025, 2026, 2027]
+    showcase:
+      - {file: "2025-audi-a6-sportback-etron-1", focus: "48% 64%"}
+    upstream:
+      code: "a6etron"
+    capabilities: {hasDetail: true, hasWindowSticker: false, hasDealerVdp: true, needsGeo: true}
+  - slug: "s6-sportback-etron"
+    displayName: "S6 Sportback e-tron®"
+    bodyStyle: "Sedan"
+    lifecycle: active
+    commercial: false
+    supportedYears: [2025, 2026, 2027]
+    showcase:
+      - {file: "2025-audi-s6-sportback-etron-1", focus: "46% 74%"}
+    upstream:
+      code: "s6etron"
+    capabilities: {hasDetail: true, hasWindowSticker: false, hasDealerVdp: true, needsGeo: true}
+  - slug: "etron-gt"
+    displayName: "S e-tron® GT"
+    bodyStyle: "Sedan"
+    lifecycle: active
+    commercial: false
+    supportedYears: [2025, 2026, 2027]
+    aliases: ["etron gt"]
+    showcase:
+      - {file: "2025-audi-s-etron-gt-1", focus: "34% 64%"}
+    upstream:
+      code: "etrongt"
+    capabilities: {hasDetail: true, hasWindowSticker: false, hasDealerVdp: true, needsGeo: true}
+  - slug: "rs-etron-gt"
+    displayName: "RS e-tron® GT performance"
+    bodyStyle: "Sedan"
+    lifecycle: active
+    commercial: false
+    supportedYears: [2025, 2026, 2027]
+    showcase:
+      - {file: "2025-audi-rs-etron-gt-2", focus: "50% 64%"}
+      - {file: "2025-audi-rs-etron-gt-1", focus: "50% 60%"}
+    upstream:
+      code: "rsetrongt"
+    capabilities: {hasDetail: true, hasWindowSticker: false, hasDealerVdp: true, needsGeo: true}
+  - slug: "q4-etron"
+    displayName: "Q4 e-tron®"
+    bodyStyle: "SUV"
+    lifecycle: winding-down
+    commercial: false
+    supportedYears: [2025, 2026]
+    showcase:
+      - {file: "2023-audi-q4-etron-1", focus: "40% 74%"}
+    upstream:
+      code: "q4"
+    capabilities: {hasDetail: true, hasWindowSticker: false, hasDealerVdp: true, needsGeo: true}
+  - slug: "q6-etron"
+    displayName: "Q6 e-tron®"
+    bodyStyle: "SUV"
+    lifecycle: active
+    commercial: false
+    supportedYears: [2025, 2026, 2027]
+    showcase:
+      - {file: "2025-audi-q6-etron-3", focus: "50% 78%"}
+    upstream:
+      code: "q6etron"
+      carline: "q6etron"
+    capabilities: {hasDetail: true, hasWindowSticker: false, hasDealerVdp: true, needsGeo: true}
+  - slug: "q6-sportback-etron"
+    displayName: "Q6 Sportback e-tron®"
+    bodyStyle: "SUV"
+    lifecycle: active
+    commercial: false
+    supportedYears: [2025, 2026, 2027]
+    showcase:
+      - {file: "2027-audi-q6-sportback-etron-1", focus: "46% 58%"}
+    upstream:
+      code: "q6etron"
+      carline: "q6sbetron"
+    capabilities: {hasDetail: true, hasWindowSticker: false, hasDealerVdp: true, needsGeo: true}
+  - slug: "sq6-etron"
+    displayName: "SQ6 e-tron®"
+    bodyStyle: "SUV"
+    lifecycle: active
+    commercial: false
+    supportedYears: [2025, 2026, 2027]
+    showcase:
+      - {file: "2025-audi-sq6-etron-2", focus: "48% 76%"}
+    upstream:
+      code: "sq6etron"
+      carline: "sq6etron"
+    capabilities: {hasDetail: true, hasWindowSticker: false, hasDealerVdp: true, needsGeo: true}
+  - slug: "sq6-sportback-etron"
+    displayName: "SQ6 Sportback e-tron®"
+    bodyStyle: "SUV"
+    lifecycle: active
+    commercial: false
+    supportedYears: [2025, 2026, 2027]
+    showcase:
+      - {file: "2027-audi-sq6-sportback-etron-1", focus: "58% 56%"}
+    upstream:
+      code: "sq6etron"
+      carline: "sq6sbetron"
+    capabilities: {hasDetail: true, hasWindowSticker: false, hasDealerVdp: true, needsGeo: true}
+  - slug: "q8-etron"
+    displayName: "Q8 e-tron®"
+    bodyStyle: "SUV"
+    lifecycle: winding-down
+    commercial: false
+    supportedYears: [2025]
+    showcase:
+      - {file: "2024-audi-q8-1", focus: "50% 60%"}
+    upstream:
+      code: "q8etron"
+    capabilities: {hasDetail: true, hasWindowSticker: false, hasDealerVdp: true, needsGeo: true}
+  - slug: "sq8-etron"
+    displayName: "SQ8 e-tron®"
+    bodyStyle: "SUV"
+    lifecycle: winding-down
+    commercial: false
+    supportedYears: [2025]
+    showcase:
+      - {file: "2024-audi-sq8-1", focus: "50% 60%"}
+    upstream:
+      code: "sq8etron"
+    capabilities: {hasDetail: true, hasWindowSticker: false, hasDealerVdp: true, needsGeo: true}

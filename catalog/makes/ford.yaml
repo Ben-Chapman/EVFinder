@@ -1,0 +1,39 @@
+# Make catalog entry (CAT-001). Validated by catalog.schema.json.
+slug: ford
+name: "Ford"
+brandColor: "#003478"
+adapter: ford
+availability:
+  enabled: true
+models:
+  - slug: "mustang-mach-e"
+    displayName: "Mustang Mach-E®"
+    bodyStyle: "SUV"
+    lifecycle: active
+    commercial: false
+    supportedYears: [2026]
+    aliases: ["mach e", "mache", "mustang"]
+    showcase:
+      - {file: "2026-ford-mustang-mach-e-1", focus: "46% 68%"}
+      - {file: "2026-ford-mustang-mach-e-2", focus: "52% 76%"}
+    upstream:
+      code: "mach-e"
+    capabilities: {hasDetail: true, hasWindowSticker: true, hasDealerVdp: true, needsGeo: false}
+  - slug: "e-transit"
+    displayName: "E-Transit™"
+    bodyStyle: "Van"
+    lifecycle: active
+    commercial: true
+    supportedYears: [2026, 2027]
+    aliases: ["etransit", "e transit", "transit"]
+    showcase:
+      - {file: "2025-ford-e-transit-1", focus: "54% 72%"}
+    upstream:
+      code: "e-transit"
+    capabilities: {hasDetail: true, hasWindowSticker: true, hasDealerVdp: true, needsGeo: false}
+  - slug: "f-150-lightning"
+    displayName: "F-150® Lightning®"
+    bodyStyle: "Pickup"
+    lifecycle: retired
+    commercial: false
+    supportedYears: []

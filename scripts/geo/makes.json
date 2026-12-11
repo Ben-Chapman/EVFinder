@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "defaultRelease": "2026-11-18.0",
+  "categories": [
+    "auto_dealer",
+    "automotive_service",
+    "vehicle_parts_store"
+  ],
+  "excludedTaxonomies": [
+    "aircraft_dealer",
+    "boat_dealer",
+    "forklift_dealer",
+    "golf_cart_dealer",
+    "heavy_equipment_dealer",
+    "motorcycle_dealer",
+    "motorsport_vehicle_dealer",
+    "recreational_vehicle_dealer",
+    "trailer_dealer"
+  ],
+  "makes": [
+    {
+      "slug": "audi",
+      "include": true,
+      "brandPatterns": ["\\baudi\\b"],
+      "namePatterns": ["\\baudi\\b"],
+      "websitePatterns": ["audi"],
+      "excludeNamePatterns": ["\\baudiology\\b", "\\bauditorium\\b"],
+      "stopTokens": ["audi"]
+    },
+    {
+      "slug": "bmw",
+      "include": false,
+      "brandPatterns": ["\\bbmw\\b"],
+      "namePatterns": ["\\bbmw\\b"],
+      "websitePatterns": ["bmw"],
+      "excludeNamePatterns": ["\\bbmw\\s+motorrad\\b"],
+      "stopTokens": ["bmw"]
+    },
+    {
+      "slug": "cadillac",
+      "include": false,
+      "brandPatterns": ["\\bcadillac\\b"],
+      "namePatterns": ["\\bcadillac\\b"],
+      "websitePatterns": ["cadillac"],
+      "excludeNamePatterns": [],
+      "stopTokens": ["cadillac"]
+    },
+    {
+      "slug": "chevrolet",
+      "include": false,
+      "brandPatterns": ["\\bchevrolet\\b", "\\bchevy\\b"],
+      "namePatterns": ["\\bchevrolet\\b", "\\bchevy\\b"],
+      "websitePatterns": ["chevrolet", "chevy"],
+      "excludeNamePatterns": [],
+      "stopTokens": ["chevrolet", "chevy", "chev"]
+    },
+    {
+      "slug": "ford",
+      "include": true,
+      "note": "Included for independent Overture Maps Places geo registry only (UPS-010/UPS-011); never derived from Ford API.",
+      "brandPatterns": ["\\bford\\b"],
+      "namePatterns": ["\\bford\\b"],
+      "websitePatterns": [
+        "^(?:https?://)?(?:[a-z0-9-]+\\.)*ford\\.com(?:[:/]|$)",
+        "^(?:https?://)?(?:[a-z0-9-]+\\.)*ford(?:of|lincoln|mercury|inc|sales|direct|trucks?|cars?|dealer|fleet|parts|service|motors?|auto|stores?)[a-z0-9-]*\\.[a-z]{2,}(?:[:/]|$)",
+        "^(?:https?://)?(?:[a-z0-9-]+\\.)*ford-[a-z0-9-]*\\.[a-z]{2,}(?:[:/]|$)",
+        "^(?:https?://)?(?:[a-z0-9-]+\\.)*[a-z0-9]+-ford(?:-[a-z0-9-]*)?\\.[a-z]{2,}(?:[:/]|$)",
+        "^(?:https?://)?(?:[a-z0-9-]+\\.)*[a-z0-9-]*(?:auto|autos|automall|mall|motors?|cars?|trucks?|sales|group|center)ford\\.[a-z]{2,}(?:[:/]|$)",
+        "^(?:https?://)?(?:[a-z0-9-]+\\.)*(?:dealerconnection|fordestores)\\.com(?:[:/]|$)"
+      ],
+      "excludeNamePatterns": [
+        "\\bford\\s+(?:credit|foundation|hospital|museum|theatre|theater|tractor|park)\\b"
+      ],
+      "stopTokens": ["ford"]
+    },
+    {
+      "slug": "genesis",
+      "include": false,
+      "brandPatterns": ["\\bgenesis\\b"],
+      "namePatterns": ["\\bgenesis\\b"],
+      "websitePatterns": ["genesis"],
+      "excludeNamePatterns": [
+        "\\bgenesis\\s+(?:health|healthcare|medical|church|fitness|care|energy|salon|spa|dental)\\b"
+      ],
+      "stopTokens": ["genesis"]
+    },
+    {
+      "slug": "gmc",
+      "include": false,
+      "brandPatterns": ["\\bgmc\\b"],
+      "namePatterns": ["\\bgmc\\b"],
+      "websitePatterns": ["gmc"],
+      "excludeNamePatterns": [],
+      "stopTokens": ["gmc"]
+    },
+    {
+      "slug": "hyundai",
+      "include": true,
+      "brandPatterns": ["\\bhyundai\\b"],
+      "namePatterns": ["\\bhyundai\\b"],
+      "websitePatterns": ["hyundai"],
+      "excludeNamePatterns": [
+        "\\bhyundai\\s+(?:bio|capital|cement|construction|corp(?:oration)?|department|elevator|eng(?:ineering)?|forklift|glovis|heavy|home\\s+shopping|marine|merchant|mobis|pharm|robotics|steel|technology|transys)\\b"
+      ],
+      "stopTokens": ["hyundai", "hyu"]
+    },
+    {
+      "slug": "kia",
+      "include": false,
+      "brandPatterns": ["\\bkia\\b"],
+      "namePatterns": ["\\bkia\\b"],
+      "websitePatterns": ["kia"],
+      "excludeNamePatterns": ["\\bkia\\s+(?:finance|capital|america\\s+hq)\\b"],
+      "stopTokens": ["kia"]
+    },
+    {
+      "slug": "volkswagen",
+      "include": false,
+      "brandPatterns": ["\\bvolkswagen\\b", "\\bvw\\b"],
+      "namePatterns": ["\\bvolkswagen\\b", "\\bvw\\b"],
+      "websitePatterns": ["volkswagen", "vw"],
+      "excludeNamePatterns": [],
+      "stopTokens": ["volkswagen", "vw"]
+    }
+  ]
+}

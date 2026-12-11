@@ -1,0 +1,209 @@
+{
+  "status": "SUCCESS",
+  "data": [
+    {
+      "vehicle": [
+        {
+          "vin": "7YAKR4DA8VY083865",
+          "MAPPrice": 0.0,
+          "DI": {
+            "DealerVDPURL": "https://www.keyeshyundai.com/catcher.esl?vehicleId=bf63662aac1841cf32fa560533150b49"
+          },
+          "modelNm": "Ioniq 5",
+          "modelYear": 2027,
+          "modelGroupCd": "I560",
+          "modelCd": "I56ARZHZW5AZ",
+          "GERPModelCd": "I56ARZHZW5AZ",
+          "rbcSavings": 0,
+          "freight": 1650.0,
+          "msrp": 45225.0,
+          "dealerCd": "CA393",
+          "trimDesc": "LIMITED",
+          "colorDesc": "Teal",
+          "extColorDesc": "Digital Teal",
+          "intColorDesc": "Dark Green",
+          "classDesc": null,
+          "epaClassDesc": "TBD",
+          "cylinders": 0,
+          "doorCd": "W5",
+          "engineDesc": "",
+          "engineDisplacement": null,
+          "drivetrain": "RWD",
+          "drivetrainDesc": "REAR WHEEL DRIVE",
+          "transmissionDesc": "AUTO",
+          "horsepower": 225,
+          "cityMpg": 129,
+          "epaEstAvgMpg": 114,
+          "highwayMpg": 100,
+          "fuelDesc": null,
+          "mileage": "New",
+          "sortableMileage": 0,
+          "totalExtColorPrice": 0.0,
+          "totalIntColorPrice": 0.0,
+          "totalAccessoryPrice": 825.0,
+          "totalPackagePrice": 0.0,
+          "totalPackageOptionPrice": 0,
+          "totalPackages": 0,
+          "totalOptions": 0,
+          "packages": null,
+          "accessories": [
+            {
+              "accessoryCd": "LA",
+              "accessoryNm": "VEHICLE LOAD ADAPTER",
+              "accessoryDesc": "VEHICLE LOAD ADAPTER",
+              "accessoryPrice": 235.0
+            },
+            {
+              "accessoryCd": "CN",
+              "accessoryNm": "CARGO NET",
+              "accessoryDesc": "CARGO NET",
+              "accessoryPrice": 60.0
+            },
+            {
+              "accessoryCd": "CF",
+              "accessoryNm": "CARPETED FLOOR MATS",
+              "accessoryDesc": "CARPETED FLOOR MATS",
+              "accessoryPrice": 240.0
+            },
+            {
+              "accessoryCd": "SW",
+              "accessoryNm": "SEVERE WEATHER KIT",
+              "accessoryDesc": "SEVERE WEATHER KIT",
+              "accessoryPrice": 80.0
+            },
+            {
+              "accessoryCd": "FK",
+              "accessoryNm": "FIRST AID KIT",
+              "accessoryDesc": "FIRST AID KIT",
+              "accessoryPrice": 45.0
+            },
+            {
+              "accessoryCd": "CM",
+              "accessoryNm": "CARGO MAT, UP SEATBACK",
+              "accessoryDesc": "CARGO MAT, UP SEATBACK",
+              "accessoryPrice": 165.0
+            }
+          ],
+          "AccessoriesBlob": null,
+          "colors": [
+            {
+              "SAPExteriorColorCode": "M9U",
+              "ExtColorLongDesc": "Digital Teal",
+              "SwatchImagePaths": [
+                {
+                  "ImagePath": "/content/dam/hyundai/us/com/image/2027/ioniq-5/limited/exterior/swatch/base/digital-teal/",
+                  "PackageID": "P1"
+                }
+              ],
+              "360ImagePaths": [
+                {
+                  "ImagePath": "/content/dam/hyundai/us/com/image/2027/ioniq-5/limited/exterior/base/digital-teal/360/",
+                  "PackageID": "P1"
+                }
+              ],
+              "AngleImagePaths": [
+                {
+                  "ImagePath": "/content/dam/hyundai/us/com/image/2027/ioniq-5/limited/exterior/base/digital-teal/angle-image/",
+                  "PackageID": "P1"
+                }
+              ],
+              "SAPInteriorColorCode": [
+                {
+                  "SAPInteriorColorCode": "VKE",
+                  "SAPInteriorColorDescription": "Dark Green",
+                  "ShortID": "3T",
+                  "SwatchImagePaths": [
+                    {
+                      "ImagePath": "/content/dam/hyundai/us/com/image/2027/ioniq-5/limited/interior/swatch/base/dark-green/",
+                      "PackageID": "P1"
+                    }
+                  ],
+                  "360ImagePaths": [
+                    {
+                      "ImagePath": "/content/dam/hyundai/us/com/image/2027/Ioniq-5/limited/interior/base/dark-green/360/",
+                      "PackageID": "P1"
+                    }
+                  ],
+                  "AngleImagePaths": [
+                    {
+                      "ImagePath": "/content/dam/hyundai/us/com/image/2027/ioniq-5/limited/interior/base/dark-green/angle-image/",
+                      "PackageID": "P1"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "inventoryStatus": "DS",
+          "plannedDeliveryDate": "2026-11-30T08:00:00",
+          "DealerPrice": 47822.0,
+          "IRS_30D": 0,
+          "Recall": 0,
+          "DealerFeeAmount": 0.0,
+          "AdvertisedPriceExcludeDealerFees": 47822.0,
+          "WebDCSAccessories": [
+            {
+              "OemAccId": "4953",
+              "PioCode": "MG",
+              "Part": "Hyundai Mud Guard Kit Front",
+              "SAPModelCd": "I56ARZHZW5AZ",
+              "ModelDesc": "IONIQ 5",
+              "AccessoryWholesaleMsrp": 40.0,
+              "Remarks": "Available on: SE, SEL, LIMITED",
+              "PartDesc": "Splash guards that mount behind the front wheels to help protect the vehicle body from mud, stones, and road spray.",
+              "ImageUrl": "https://www.hyundaiaccessories.com/images/accessoryImages/full/ioniq5 front mud guards.jpg",
+              "TotalCost": 40.0,
+              "DealerCd": "CA393",
+              "PartPrice": 40.0,
+              "IsTaxable": "Y",
+              "IsTaxUpfront": "Y",
+              "IsUpfront": "Y",
+              "TransferDate": "2026-12-07T00:57:57.300",
+              "ModifiedDate": "2026-12-04T17:55:34",
+              "ModelYear": 2027,
+              "AccessoryType": "Exterior",
+              "Quantity": 0
+            },
+            {
+              "OemAccId": "4946",
+              "PioCode": "CO",
+              "Part": "Hyundai Cargo Organizer",
+              "SAPModelCd": "I56ARZHZW5AZ",
+              "ModelDesc": "IONIQ 5",
+              "AccessoryWholesaleMsrp": 168.0,
+              "Remarks": "",
+              "PartDesc": "A heavy-duty organizer customized to fit under the cargo area",
+              "ImageUrl": "https://www.hyundaiaccessories.com/images/accessoryImages/full/cwf12au000.jpg",
+              "TotalCost": 168.0,
+              "DealerCd": "CA393",
+              "PartPrice": 168.0,
+              "IsTaxable": "Y",
+              "IsTaxUpfront": "Y",
+              "IsUpfront": "Y",
+              "TransferDate": "2026-12-07T00:57:50.037",
+              "ModifiedDate": "2026-12-04T17:55:34",
+              "ModelYear": 2027,
+              "AccessoryType": "Cargo",
+              "Quantity": 0
+            }
+          ]
+        }
+      ],
+      "dealer": [
+        {
+          "address1": "5746 VAN NUYS BLVD",
+          "address2": "",
+          "city": "VAN NUYS",
+          "dealerCd": "CA393",
+          "dealerNm": "KEYES HYUNDAI OF VAN NUYS",
+          "dealerUrl": "www.keyeshyundai.com",
+          "latitude": 34.17426681518555,
+          "longitude": -118.4482116699219,
+          "phone": "7472337900",
+          "state": "CA",
+          "zipCd": "91401"
+        }
+      ]
+    }
+  ]
+}

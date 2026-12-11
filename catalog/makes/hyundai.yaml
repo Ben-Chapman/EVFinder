@@ -1,0 +1,73 @@
+# Make catalog entry (CAT-001). Validated by catalog.schema.json.
+slug: hyundai
+name: "Hyundai"
+brandColor: "#002c5f"
+adapter: hyundai
+availability:
+  enabled: true
+models:
+  - slug: "ioniq-5"
+    displayName: "IONIQ 5"
+    bodyStyle: "SUV"
+    lifecycle: active
+    commercial: false
+    supportedYears: [2025, 2026, 2027]
+    aliases: ["ioniq5", "ioniq"]
+    showcase:
+      - {file: "2027-hyundai-ioniq5-1", focus: "56% 72%"}
+      - {file: "2027-hyundai-ioniq5-2", focus: "50% 62%"}
+    upstream:
+      code: "5004"
+    capabilities: {hasDetail: true, hasWindowSticker: false, hasDealerVdp: true, needsGeo: false}
+  - slug: "ioniq-5n"
+    displayName: "IONIQ 5 N"
+    bodyStyle: "SUV"
+    lifecycle: active
+    commercial: false
+    supportedYears: [2025, 2026, 2027]
+    aliases: ["ioniq5n", "ioniq", "n"]
+    showcase:
+      - {file: "2025-hyundai-ioniq5n-1", focus: "52% 64%"}
+      - {file: "2025-hyundai-ioniq5n-2", focus: "50% 60%"}
+    upstream:
+      code: "5008"
+    capabilities: {hasDetail: true, hasWindowSticker: false, hasDealerVdp: true, needsGeo: false}
+  - slug: "ioniq-6"
+    displayName: "IONIQ 6"
+    bodyStyle: "Sedan"
+    lifecycle: winding-down
+    commercial: false
+    supportedYears: [2025]
+    aliases: ["ioniq6", "ioniq"]
+    showcase:
+      - {file: "2025-hyundai-ioniq6-1", focus: "45% 76%"}
+      - {file: "2025-hyundai-ioniq6-2", focus: "58% 74%"}
+    upstream:
+      code: "A004"
+    capabilities: {hasDetail: true, hasWindowSticker: false, hasDealerVdp: true, needsGeo: false}
+  - slug: "ioniq-9"
+    displayName: "IONIQ 9"
+    bodyStyle: "SUV"
+    lifecycle: active
+    commercial: false
+    supportedYears: [2026, 2027]
+    aliases: ["ioniq9", "ioniq"]
+    showcase:
+      - {file: "2026-hyundai-ioniq9-3", focus: "52% 64%"}
+      - {file: "2026-hyundai-ioniq9-1", focus: "58% 62%"}
+    upstream:
+      code: "7004"
+    capabilities: {hasDetail: true, hasWindowSticker: false, hasDealerVdp: true, needsGeo: false}
+  - slug: "kona-ev"
+    displayName: "Kona Electric"
+    bodyStyle: "SUV"
+    lifecycle: active
+    commercial: false
+    supportedYears: [2025, 2027]
+    aliases: ["kona"]
+    showcase:
+      - {file: "2025-hyundai-kona-ev-1", focus: "54% 76%"}
+      - {file: "2025-hyundai-kona-ev-2", focus: "46% 70%"}
+    upstream:
+      code: "Q004"
+    capabilities: {hasDetail: true, hasWindowSticker: false, hasDealerVdp: true, needsGeo: false}

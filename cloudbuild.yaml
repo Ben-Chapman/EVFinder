@@ -1,0 +1,68 @@
+# Tagged release build configuration (OPS-001, OPS-003, NFR-007).
+# Deploys tagged releases directly to the production Cloud Run service at 100% traffic.
+
+substitutions:
+  _REGION: "us-central1"
+  _ARTIFACT_REPO: "evfinder"
+  _PROD_SERVICE: "evfinder"
+  _SITE_ORIGIN: "https://theevfinder.com"
+  _CACHE_GCS_BUCKET: "evfinder-cache"
+  _PROD_AUTH_HEADER_SECRET: "evfinder-prod-edge-auth-header"
+  _PROD_AUTH_VALUE_SECRET: "evfinder-prod-edge-auth-secret"
+
+steps:
+  - id: "docker-build"
+    name: "gcr.io/cloud-builders/docker"
+    args:
+      - "build"
+      - "--build-arg"
+      - "APP_VERSION=${TAG_NAME}"
+      - "-t"
+      - "${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_ARTIFACT_REPO}/evfinder:${TAG_NAME}"
+      - "."
+    env:
+      - "DOCKER_BUILDKIT=1"
+
+  - id: "docker-push"
+    name: "gcr.io/cloud-builders/docker"
+    args:
+      - "push"
+      - "${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_ARTIFACT_REPO}/evfinder:${TAG_NAME}"
+    waitFor:
+      - "docker-build"
+
+  - id: "deploy-prod"
+    name: "gcr.io/google.com/cloudsdktool/cloud-sdk:slim"
+    args:
+      - "gcloud"
+      - "run"
+      - "deploy"
+      - "${_PROD_SERVICE}"
+      - "--image"
+      - "${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_ARTIFACT_REPO}/evfinder:${TAG_NAME}"
+      - "--region"
+      - "${_REGION}"
+      - "--platform"
+      - "managed"
+      - "--cpu-boost"
+      - "--min-instances"
+      - "0"
+      - "--max-instances"
+      - "10"
+      - "--memory"
+      - "512Mi"
+      - "--concurrency"
+      - "32"
+      - "--allow-unauthenticated"
+      - "--set-env-vars"
+      - "EVF_ENV=production,EVF_VERSION=${TAG_NAME},EVF_SITE_ORIGIN=${_SITE_ORIGIN},EVF_CACHE_GCS_BUCKET=${_CACHE_GCS_BUCKET},EVF_MAX_INSTANCES=10"
+      - "--set-secrets"
+      - "EVF_EDGE_AUTH_HEADER=${_PROD_AUTH_HEADER_SECRET}:latest,EVF_EDGE_AUTH_SECRET=${_PROD_AUTH_VALUE_SECRET}:latest"
+    waitFor:
+      - "docker-push"
+
+images:
+  - "${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_ARTIFACT_REPO}/evfinder:${TAG_NAME}"
+
+options:
+  logging: CLOUD_LOGGING_ONLY

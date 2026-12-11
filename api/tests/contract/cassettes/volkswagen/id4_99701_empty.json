@@ -1,0 +1,11 @@
+{
+  "cars": [],
+  "meta": {
+    "page": 0,
+    "pageItems": 12,
+    "pageMax": 0,
+    "resultNumber": 0,
+    "sort": "DISTANCE",
+    "sortDirection": "ASC"
+  }
+}

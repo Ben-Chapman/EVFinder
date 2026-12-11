@@ -1,0 +1,41 @@
+# Make catalog entry (CAT-001). Validated by catalog.schema.json.
+slug: gmc
+name: "GMC"
+brandColor: "#cc0000"
+adapter: gmc
+availability:
+  enabled: true
+models:
+  - slug: "hummer-ev-pickup"
+    displayName: "HUMMER EV Pickup"
+    bodyStyle: "Pickup"
+    lifecycle: active
+    commercial: false
+    supportedYears: [2025, 2026, 2027]
+    showcase:
+      - {file: "2025-gmc-hummer-ev-pickup-1", focus: "62% 60%"}
+    upstream:
+      model: "hummer ev pickup"
+    capabilities: {hasDetail: true, hasWindowSticker: false, hasDealerVdp: false, needsGeo: false}
+  - slug: "hummer-ev-suv"
+    displayName: "HUMMER EV SUV"
+    bodyStyle: "SUV"
+    lifecycle: active
+    commercial: false
+    supportedYears: [2025, 2026, 2027]
+    showcase:
+      - {file: "2025-gmc-hummer-ev-suv-1", focus: "50% 60%"}
+    upstream:
+      model: "hummer ev suv"
+    capabilities: {hasDetail: true, hasWindowSticker: false, hasDealerVdp: false, needsGeo: false}
+  - slug: "sierra-ev"
+    displayName: "Sierra EV"
+    bodyStyle: "Pickup"
+    lifecycle: active
+    commercial: false
+    supportedYears: [2025, 2026, 2027]
+    showcase:
+      - {file: "2025-gmc-sierra-ev-denali-1", focus: "50% 60%"}
+    upstream:
+      model: "sierra ev"
+    capabilities: {hasDetail: true, hasWindowSticker: false, hasDealerVdp: false, needsGeo: false}

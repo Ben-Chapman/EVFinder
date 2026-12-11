@@ -1,0 +1,562 @@
+{
+  "data": {
+    "baseExteriorColor": [
+      {
+        "count": 18,
+        "displayValue": "Black",
+        "id": "2066841689",
+        "values": [
+          "black"
+        ]
+      },
+      {
+        "count": 4,
+        "displayValue": "Silver",
+        "id": "1775075893",
+        "values": [
+          "silver"
+        ]
+      },
+      {
+        "count": 1,
+        "displayValue": "Blue",
+        "id": "-1595876408",
+        "values": [
+          "blue"
+        ]
+      },
+      {
+        "count": 1,
+        "displayValue": "Gray",
+        "id": "-1591098657",
+        "values": [
+          "gray"
+        ]
+      },
+      {
+        "count": 1,
+        "displayValue": "Green",
+        "id": "-2079317547",
+        "values": [
+          "green"
+        ]
+      },
+      {
+        "count": 1,
+        "displayValue": "Red",
+        "id": "87536839",
+        "values": [
+          "red"
+        ]
+      },
+      {
+        "count": 1,
+        "displayValue": "White",
+        "id": "-1630353041",
+        "values": [
+          "white"
+        ]
+      }
+    ],
+    "baseInteriorColor": [
+      {
+        "count": 27,
+        "displayValue": "Black",
+        "id": "2066841689",
+        "values": [
+          "black"
+        ]
+      }
+    ],
+    "bodyType": [
+      {
+        "count": 27,
+        "displayValue": "SUV",
+        "id": "86597508",
+        "values": [
+          "SUV"
+        ]
+      }
+    ],
+    "cab": [
+      {
+        "count": 27,
+        "displayValue": "SUV",
+        "id": "86597508",
+        "values": [
+          "SUV"
+        ]
+      }
+    ],
+    "cash": {
+      "range": {
+        "max": 96955.0,
+        "min": 0.0
+      }
+    },
+    "count": 27,
+    "driveType": [
+      {
+        "count": 27,
+        "displayValue": "All Wheel Drive",
+        "id": "86062634",
+        "values": [
+          "AWD"
+        ]
+      }
+    ],
+    "driveTypeName": [
+      {
+        "count": 27,
+        "displayValue": "All Wheel Drive",
+        "id": "-646509742",
+        "values": [
+          "All Wheel Drive"
+        ]
+      }
+    ],
+    "exteriorColor": [
+      {
+        "count": 9,
+        "displayValue": "Stellar Black Metallic",
+        "id": "86220827",
+        "url": "https://cgi.gm.com/mmgprod-us/dynres/prove/singlelayer/pngs/optionImagery/US/cadillac/2026/6MD26/gmds2/GB8.jpg",
+        "values": [
+          "GB8"
+        ]
+      },
+      {
+        "count": 9,
+        "displayValue": "Midnight Stone Frost",
+        "id": "86233320",
+        "url": "https://cgi.gm.com/mmgprod-us/dynres/prove/singlelayer/pngs/optionImagery/US/cadillac/2027/6MD26/gmds2/GNW.jpg",
+        "values": [
+          "GNW"
+        ]
+      },
+      {
+        "count": 4,
+        "displayValue": "Argent Silver Metallic",
+        "id": "86242341",
+        "url": "https://cgi.gm.com/mmgprod-us/dynres/prove/singlelayer/pngs/optionImagery/US/cadillac/2026/6MD26/gmds2/GXD.jpg",
+        "values": [
+          "GXD"
+        ]
+      },
+      {
+        "count": 1,
+        "displayValue": "Vibrant White Tricoat",
+        "id": "86207931",
+        "url": "https://cgi.gm.com/mmgprod-us/dynres/prove/singlelayer/pngs/optionImagery/US/cadillac/2026/6MD26/gmds2/G4J.jpg",
+        "values": [
+          "G4J"
+        ]
+      },
+      {
+        "count": 1,
+        "displayValue": "Emerald Lake Metallic",
+        "id": "86209822",
+        "url": "https://cgi.gm.com/mmgprod-us/dynres/prove/singlelayer/pngs/optionImagery/US/cadillac/2026/6MD26/gmds2/G6I.jpg",
+        "values": [
+          "G6I"
+        ]
+      },
+      {
+        "count": 1,
+        "displayValue": "Magnus Metal Frost (extremely Limited Availability)",
+        "id": "86221447",
+        "url": "https://cgi.gm.com/mmgprod-us/dynres/prove/singlelayer/pngs/optionImagery/US/cadillac/2026/6MD26/gmds2/GBL.jpg",
+        "values": [
+          "GBL"
+        ]
+      },
+      {
+        "count": 1,
+        "displayValue": "Radiant Red Tintcoat",
+        "id": "86233227",
+        "url": "https://cgi.gm.com/mmgprod-us/dynres/prove/singlelayer/pngs/optionImagery/US/cadillac/2026/6MD26/gmds2/GNT.jpg",
+        "values": [
+          "GNT"
+        ]
+      },
+      {
+        "count": 1,
+        "displayValue": "Blue Graphite Tricoat",
+        "id": "86242310",
+        "url": "https://cgi.gm.com/mmgprod-us/dynres/prove/singlelayer/pngs/optionImagery/US/cadillac/2027/6MD26/gmds2/GXC.jpg",
+        "values": [
+          "GXC"
+        ]
+      }
+    ],
+    "fuelEconomy": {
+      "range": {
+        "max": 80.0,
+        "min": 80.0
+      }
+    },
+    "fuelType": [
+      {
+        "count": 27,
+        "displayValue": "Electric Fuel System",
+        "id": "679485484",
+        "values": [
+          "Electric Fuel System"
+        ]
+      }
+    ],
+    "interiorColor": [
+      {
+        "count": 17,
+        "displayValue": "Black with Santorini Blue accents, Inteluxe seats with perforated inserts",
+        "id": "86240419",
+        "url": "https://cgi.gm.com/mmgprod-us/dynres/prove/singlelayer/pngs/optionImagery/US/cadillac/2027/6MD26/gmds2/H7D.jpg",
+        "values": [
+          "H7D"
+        ]
+      },
+      {
+        "count": 10,
+        "displayValue": "Black Nappa with Sky Cool Gray accents, Full Leather seats with perforated inserts",
+        "id": "86171444",
+        "url": "https://cgi.gm.com/mmgprod-us/dynres/prove/singlelayer/pngs/optionImagery/US/cadillac/2026/6MD26/gmds2/ELK.jpg",
+        "values": [
+          "ELK"
+        ]
+      }
+    ],
+    "keyFeatures": [
+      {
+        "count": 27,
+        "displayValue": "Adaptive Cruise Control",
+        "id": "1384138588",
+        "values": [
+          "Adaptive Cruise Control"
+        ]
+      },
+      {
+        "count": 27,
+        "displayValue": "Automatic Emergency Braking",
+        "id": "866902068",
+        "values": [
+          "Automatic Emergency Braking"
+        ]
+      },
+      {
+        "count": 27,
+        "displayValue": "Forward Collision Alert",
+        "id": "793561829",
+        "values": [
+          "Forward Collision Alert"
+        ]
+      },
+      {
+        "count": 27,
+        "displayValue": "HD Surround Vision",
+        "id": "958685948",
+        "values": [
+          "HD Surround Vision"
+        ]
+      },
+      {
+        "count": 27,
+        "displayValue": "Heated Seats",
+        "id": "-959327931",
+        "values": [
+          "Heated Seats"
+        ]
+      },
+      {
+        "count": 27,
+        "displayValue": "Heated Steering Wheel",
+        "id": "986342811",
+        "values": [
+          "Heated Steering Wheel"
+        ]
+      },
+      {
+        "count": 27,
+        "displayValue": "Rear Camera Mirror",
+        "id": "447203364",
+        "values": [
+          "Rear Camera Mirror"
+        ]
+      },
+      {
+        "count": 27,
+        "displayValue": "Super Cruise",
+        "id": "1268083144",
+        "values": [
+          "Super Cruise"
+        ]
+      },
+      {
+        "count": 27,
+        "displayValue": "Teen Driver",
+        "id": "-179434038",
+        "values": [
+          "Teen Driver"
+        ]
+      },
+      {
+        "count": 27,
+        "displayValue": "Wireless Charging",
+        "id": "-27933275",
+        "values": [
+          "Wireless Charging"
+        ]
+      },
+      {
+        "count": 14,
+        "displayValue": "Head-Up Display",
+        "id": "-1729996338",
+        "values": [
+          "Head-Up Display"
+        ]
+      },
+      {
+        "count": 5,
+        "displayValue": "Sunroof",
+        "id": "1371391160",
+        "values": [
+          "Sunroof"
+        ]
+      }
+    ],
+    "model": [
+      {
+        "count": 27,
+        "displayValue": "LYRIQ",
+        "id": "-1929315925",
+        "values": [
+          "lyriq"
+        ]
+      },
+      {
+        "count": 8,
+        "displayValue": "ESCALADE",
+        "id": "535866976",
+        "values": [
+          "escalade"
+        ]
+      },
+      {
+        "count": 10,
+        "displayValue": "ESCALADE ESV",
+        "id": "1040616568",
+        "values": [
+          "escalade esv"
+        ]
+      },
+      {
+        "count": 20,
+        "displayValue": "OPTIQ",
+        "id": "-1851680579",
+        "values": [
+          "optiq"
+        ]
+      },
+      {
+        "count": 10,
+        "displayValue": "CT5-V",
+        "id": "2101496651",
+        "values": [
+          "ct5-v"
+        ]
+      }
+    ],
+    "modelVariant": [
+      {
+        "count": 27,
+        "displayValue": "LYRIQ",
+        "id": "-1929315925",
+        "values": [
+          "lyriq"
+        ],
+        "yearVariant": [
+          {
+            "count": 17,
+            "displayValue": "V-Series",
+            "id": "-444296649",
+            "values": [
+              "2026_6MD26_V-Series",
+              "2027_6MD26_V-Series"
+            ]
+          },
+          {
+            "count": 10,
+            "displayValue": "V-Series Premium",
+            "id": "-968758155",
+            "values": [
+              "2027_6MD26_V-Series Premium",
+              "2026_6MD26_V-Series Premium"
+            ]
+          }
+        ]
+      }
+    ],
+    "packages": [
+      {
+        "count": 6,
+        "description": "<ul><li>Limited availability. Please check with your dealer for additional details.</li><li>Genuine Carbon Fiber front splitter, rocker inserts and rear lower valance inserts</li></ul>",
+        "displayValue": "Exterior Carbon Fiber Package",
+        "id": "86106561",
+        "values": [
+          "CFZ"
+        ]
+      },
+      {
+        "count": 8,
+        "description": "<ul><li>Integrated cargo liner</li><li>Contoured integrated floor liners for all rows, as well as cargo</li></ul>",
+        "displayValue": "Floor Liner Package",
+        "id": "86491302",
+        "values": [
+          "PDF"
+        ]
+      },
+      {
+        "count": 1,
+        "description": "<ul><li>All-weather floor mats</li><li>All-weather cargo mat</li><li>Dealer-installed accessory</li></ul>",
+        "displayValue": "Interior Protection Package",
+        "id": "86491364",
+        "values": [
+          "PDH"
+        ]
+      },
+      {
+        "count": 1,
+        "description": "<ul><li>GM J1772 AC Adapter</li><ul style=\"list-style-type:circle\"><li>Enables Level 2 charging at home and public J1772 chargers</li></ul><li>GM CCS1 DC Adapter</li><ul style=\"list-style-type:circle\"><li>Enables DC fast charging at non-NACS stations</li><li>Supports vehicle-to-home power transfer from a NACS-native GM EV during a blackout when paired with a GM Energy PowerShift Charger and GM Energy V2H Enablement Kit at a properly equipped home<sup>1</sup></li></ul></ul>",
+        "disclosure": "<sup>1</sup> The GM Energy PowerShift Charger and GM Energy V2H Enablement Kit requires an adequately charged V2H-capable GM EV, a properly equipped home, and proper grid interconnection. Weather conditions, life of the battery, vehicle variation and usage, and other external factors may impact the capability and duration of power supply. Power supply may be interrupted. It is not recommended that the following devices be powered with the GM Energy PowerShift Charger and V2H Enablement Kit: Medical Devices.",
+        "displayValue": "Level 2 and Fast Charging Adapter Package",
+        "id": "86492139",
+        "values": [
+          "PEB"
+        ]
+      },
+      {
+        "count": 5,
+        "description": "<ul><li>Obsidian chrome mirror caps with laser etching</li><li>Gloss Black nameplates</li></ul>",
+        "displayValue": "Onyx Lite Package",
+        "id": "86490651",
+        "values": [
+          "PCP"
+        ]
+      }
+    ],
+    "rows": [
+      {
+        "count": 27,
+        "displayValue": "2",
+        "id": "89094",
+        "values": [
+          "2"
+        ]
+      }
+    ],
+    "seatsCount": [
+      {
+        "count": 27,
+        "displayValue": "5",
+        "id": "89187",
+        "values": [
+          "5"
+        ]
+      }
+    ],
+    "series": [
+      {
+        "count": 27,
+        "displayValue": "V-Series",
+        "id": "-1054618572",
+        "values": [
+          "V-Series"
+        ]
+      }
+    ],
+    "transmissionType": [
+      {
+        "count": 27,
+        "displayValue": "N/A",
+        "id": "86411384",
+        "values": [
+          "N/A"
+        ]
+      }
+    ],
+    "trim": [
+      {
+        "count": 17,
+        "displayValue": "V-Series",
+        "id": "-1054618572",
+        "values": [
+          "V-Series"
+        ]
+      },
+      {
+        "count": 10,
+        "displayValue": "V-Series Premium",
+        "id": "-140556803",
+        "values": [
+          "V-Series Premium"
+        ]
+      }
+    ],
+    "vehicleCategory": [
+      {
+        "count": 27,
+        "displayValue": "EV",
+        "id": "2780049",
+        "values": [
+          "EV"
+        ]
+      }
+    ],
+    "vehicleType": [
+      {
+        "count": 27,
+        "displayValue": "Performance",
+        "id": "587045416",
+        "values": [
+          "Performance"
+        ]
+      }
+    ],
+    "wheel": [
+      {
+        "count": 26,
+        "displayValue": "Wheels, 22\" Triple 6-Spoke Reverse Rim alloy",
+        "id": "86495735",
+        "values": [
+          "PHY"
+        ]
+      },
+      {
+        "count": 1,
+        "displayValue": "Wheels, 22\" Transit",
+        "id": "86496572",
+        "values": [
+          "PJ6"
+        ]
+      }
+    ],
+    "year": [
+      {
+        "count": 14,
+        "displayValue": "2027",
+        "id": "-1642058689",
+        "values": [
+          "2027"
+        ]
+      },
+      {
+        "count": 13,
+        "displayValue": "2026",
+        "id": "-1642058720",
+        "values": [
+          "2026"
+        ]
+      }
+    ]
+  },
+  "status": "success"
+}

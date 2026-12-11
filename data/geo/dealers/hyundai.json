@@ -1,0 +1,122 @@
+{
+  "hyundai:CA01M": {
+    "dealerCode": "hyundai:CA01M",
+    "name": "Cardinaleway Hyundai Of El Monte",
+    "address": "3462 Peck Rd",
+    "city": "El Monte",
+    "state": "CA",
+    "zip": "91731",
+    "lat": 34.07038,
+    "lon": -118.0263
+  },
+  "hyundai:CA01O": {
+    "dealerCode": "hyundai:CA01O",
+    "name": "Hyundai Of Downtown Los Angeles",
+    "address": "800 W Martin Luther King Jr Blvd",
+    "city": "Los Angeles",
+    "state": "CA",
+    "zip": "90037",
+    "lat": 34.01098,
+    "lon": -118.28737
+  },
+  "hyundai:CA01P": {
+    "dealerCode": "hyundai:CA01P",
+    "name": "Hyundai Carson",
+    "address": "2205 E 223rd St",
+    "city": "Carson",
+    "state": "CA",
+    "zip": "90810",
+    "lat": 33.82485,
+    "lon": -118.23446
+  },
+  "hyundai:CA01R": {
+    "dealerCode": "hyundai:CA01R",
+    "name": "Autonation Hyundai Valencia",
+    "address": "24135 Creekside Rd",
+    "city": "Valencia",
+    "state": "CA",
+    "zip": "91355",
+    "lat": 34.42043,
+    "lon": -118.55801
+  },
+  "hyundai:CA01S": {
+    "dealerCode": "hyundai:CA01S",
+    "name": "Hyundai Santa Monica",
+    "address": "801 Santa Monica Blvd",
+    "city": "Santa Monica",
+    "state": "CA",
+    "zip": "90401",
+    "lat": 34.01547,
+    "lon": -118.49635
+  },
+  "hyundai:CA02K": {
+    "dealerCode": "hyundai:CA02K",
+    "name": "Hyundai Of Glendale",
+    "address": "411 S Brand Blvd",
+    "city": "Glendale",
+    "state": "CA",
+    "zip": "91204",
+    "lat": 34.14137,
+    "lon": -118.25481
+  },
+  "hyundai:CA296": {
+    "dealerCode": "hyundai:CA296",
+    "name": "Downey Hyundai",
+    "address": "7550 Firestone Blvd",
+    "city": "Downey",
+    "state": "CA",
+    "zip": "90241",
+    "lat": 33.94609,
+    "lon": -118.14523
+  },
+  "hyundai:CA323": {
+    "dealerCode": "hyundai:CA323",
+    "name": "Norm Reeves Hyu Superstore Cerritos",
+    "address": "10901 183rd St",
+    "city": "Cerritos",
+    "state": "CA",
+    "zip": "90703",
+    "lat": 33.86569,
+    "lon": -118.10182
+  },
+  "hyundai:CA335": {
+    "dealerCode": "hyundai:CA335",
+    "name": "South Bay Hyundai",
+    "address": "20433 Hawthorne Blvd",
+    "city": "Torrance",
+    "state": "CA",
+    "zip": "90503",
+    "lat": 33.84598,
+    "lon": -118.35413
+  },
+  "hyundai:CA393": {
+    "dealerCode": "hyundai:CA393",
+    "name": "Keyes Hyundai Of Van Nuys",
+    "address": "5746 Van Nuys Blvd",
+    "city": "Van Nuys",
+    "state": "CA",
+    "zip": "91401",
+    "lat": 34.17473,
+    "lon": -118.44861
+  },
+  "hyundai:CA400": {
+    "dealerCode": "hyundai:CA400",
+    "name": "Keyes Hyundai Of Mission Hills",
+    "address": "10919 Sepulveda Blvd",
+    "city": "Mission Hills",
+    "state": "CA",
+    "zip": "91345",
+    "lat": 34.26233,
+    "lon": -118.46723
+  },
+  "hyundai:IL098": {
+    "dealerCode": "hyundai:IL098",
+    "name": "Castle Hyundai Downers Grove",
+    "address": "1866 Ogden Ave",
+    "city": "Downers Grove",
+    "state": "IL",
+    "zip": "60515",
+    "lat": 41.80773,
+    "lon": -88.03403
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "colors": [
+    {
+      "code": "PN4A7",
+      "name": "Race Red"
+    },
+    {
+      "code": "PN4BZ",
+      "name": "Desert Sand"
+    },
+    {
+      "code": "PN4F2",
+      "name": "Adriatic Blue Metallic"
+    },
+    {
+      "code": "PN4GL",
+      "name": "Velocity Blue Metallic"
+    },
+    {
+      "code": "PN4HR",
+      "name": "Star White Metallic Tri-coat"
+    },
+    {
+      "code": "PN4JZ",
+      "name": "Eruption Green Metallic"
+    },
+    {
+      "code": "PN4LH",
+      "name": "Glacier Gray Metallic Tri-coat"
+    },
+    {
+      "code": "PNZAT",
+      "name": "Shadow Black"
+    }
+  ],
+  "nameplate": "mach-e"
+}

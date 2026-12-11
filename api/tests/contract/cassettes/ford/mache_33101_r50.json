@@ -1,0 +1,1712 @@
+{
+  "pagination": {
+    "nextCursor": null,
+    "pageSize": 50,
+    "totalResults": 50
+  },
+  "searchContext": {
+    "generatedAt": "2026-12-09T01:46:54.992Z",
+    "postalCode": "33101",
+    "radius": 50
+  },
+  "vehicles": [
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:54.992Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Miami",
+        "distanceMiles": 5.44,
+        "name": "Metro Ford, Inc.",
+        "state": "Florida"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "drivetrain": "rwd",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~D2VCM.~DR--B.~EN-EH.~PNZAT.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 48780,
+        "netPriceAfterIncentives": 44280
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3R76TMA00655/USA%7C04871%7CF24003%7CF/33150",
+      "vin": "3FMTK3R76TMA00655",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:54.992Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Miami",
+        "distanceMiles": 5.44,
+        "name": "Metro Ford, Inc.",
+        "state": "Florida"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "drivetrain": "rwd",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~CHABB.~D2VCM.~DBCAM.~DR--B.~EN-EH.~PN4A7.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 52945,
+        "netPriceAfterIncentives": 48445
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3R71TMA05004/USA%7C04871%7CF24003%7CF/33150",
+      "vin": "3FMTK3R71TMA05004",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:54.992Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Miami",
+        "distanceMiles": 5.44,
+        "name": "Metro Ford, Inc.",
+        "state": "Florida"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~ADQAB.~D2VCM.~DR--F.~EN-EN.~PN4LH.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 47785,
+        "netPriceAfterIncentives": 43285
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3S52TMA03500/USA%7C04871%7CF24003%7CF/33150",
+      "vin": "3FMTK3S52TMA03500",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:54.992Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Miami",
+        "distanceMiles": 5.44,
+        "name": "Metro Ford, Inc.",
+        "state": "Florida"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "drivetrain": "rwd",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~CHABB.~D2VCM.~DR--B.~EN-EH.~PN4BZ.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 50260,
+        "netPriceAfterIncentives": 45760
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3R77TMA18467/USA%7C04871%7CF24003%7CF/33150",
+      "vin": "3FMTK3R77TMA18467",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:54.992Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Miami",
+        "distanceMiles": 5.44,
+        "name": "Metro Ford, Inc.",
+        "state": "Florida"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "drivetrain": "rwd",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~ABFBR.~CHABB.~D2VCN.~DBCAM.~DR--B.~EN-EH.~PNZAT.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 54750,
+        "netPriceAfterIncentives": 50250
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3R7XTMA14378/USA%7C04871%7CF24003%7CF/33150",
+      "vin": "3FMTK3R7XTMA14378",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:54.992Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Miami",
+        "distanceMiles": 5.44,
+        "name": "Metro Ford, Inc.",
+        "state": "Florida"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "drivetrain": "rwd",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~D2VCM.~DBCAM.~DR--B.~EN-EH.~PN4BZ.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 49730,
+        "netPriceAfterIncentives": 45230
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3R71TMA16746/USA%7C04871%7CF24003%7CF/33150",
+      "vin": "3FMTK3R71TMA16746",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:54.992Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Miami",
+        "distanceMiles": 5.44,
+        "name": "Metro Ford, Inc.",
+        "state": "Florida"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "drivetrain": "rwd",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000Y0.~D2VCM.~DBCAM.~DR--B.~EN-EH.~PNZAT.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 49730,
+        "netPriceAfterIncentives": 45230
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3R7XTMA16678/USA%7C04871%7CF24003%7CF/33150",
+      "vin": "3FMTK3R7XTMA16678",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:54.992Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Miami",
+        "distanceMiles": 5.44,
+        "name": "Metro Ford, Inc.",
+        "state": "Florida"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "drivetrain": "rwd",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~ABFBR.~D2VCN.~DR--B.~EN-EH.~PN4JZ.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 52765,
+        "netPriceAfterIncentives": 48265
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3R79TMA21242/USA%7C04871%7CF24003%7CF/33150",
+      "vin": "3FMTK3R79TMA21242",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:54.992Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Miami",
+        "distanceMiles": 5.44,
+        "name": "Metro Ford, Inc.",
+        "state": "Florida"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "drivetrain": "rwd",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~ABFBR.~D2VCN.~DR--B.~EN-EH.~PNZAT.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 52270,
+        "netPriceAfterIncentives": 47770
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3R71TMA20750/USA%7C04871%7CF24003%7CF/33150",
+      "vin": "3FMTK3R71TMA20750",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:54.992Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Miami",
+        "distanceMiles": 5.44,
+        "name": "Metro Ford, Inc.",
+        "state": "Florida"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Select",
+      "drivetrain": "rwd",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~D2VCN.~DBCAM.~DR--B.~EN-EM.~PNZAT.~YZBAB]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 43215,
+        "netPriceAfterIncentives": 38715
+      },
+      "trim": "Select",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK1R43TMA25846/USA%7C04871%7CF24003%7CF/33150",
+      "vin": "3FMTK1R43TMA25846",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:54.992Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Miami",
+        "distanceMiles": 5.44,
+        "name": "Metro Ford, Inc.",
+        "state": "Florida"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "drivetrain": "rwd",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000Y0.~D2VCM.~DR--B.~EN-EH.~PN4F2.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 49770,
+        "netPriceAfterIncentives": 45270
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3R70TMA23087/USA%7C04871%7CF24003%7CF/33150",
+      "vin": "3FMTK3R70TMA23087",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:54.992Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Miami",
+        "distanceMiles": 5.44,
+        "name": "Metro Ford, Inc.",
+        "state": "Florida"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "drivetrain": "rwd",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~ABFBR.~D2VCN.~DR--B.~EN-EH.~PN4A7.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 52765,
+        "netPriceAfterIncentives": 48265
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3R74TMA21147/USA%7C04871%7CF24003%7CF/33150",
+      "vin": "3FMTK3R74TMA21147",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:54.992Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Miami",
+        "distanceMiles": 5.44,
+        "name": "Metro Ford, Inc.",
+        "state": "Florida"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Select",
+      "drivetrain": "rwd",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~D2VCN.~DBCAM.~DR--B.~EN-EM.~PNZAT.~YZBAB]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 43215,
+        "netPriceAfterIncentives": 38715
+      },
+      "trim": "Select",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK1R46TMA26425/USA%7C04871%7CF24003%7CF/33150",
+      "vin": "3FMTK1R46TMA26425",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:54.992Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Miami",
+        "distanceMiles": 5.44,
+        "name": "Metro Ford, Inc.",
+        "state": "Florida"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "drivetrain": "rwd",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~ABFBR.~D2VCN.~DBCAM.~DR--B.~EN-EH.~PNZAT.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 53765,
+        "netPriceAfterIncentives": 49265
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3R74TMA20130/USA%7C04871%7CF24003%7CF/33150",
+      "vin": "3FMTK3R74TMA20130",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:54.992Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Miami",
+        "distanceMiles": 5.44,
+        "name": "Metro Ford, Inc.",
+        "state": "Florida"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "drivetrain": "rwd",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~ABFBR.~D2VCN.~DR--B.~EN-EH.~PN4LH.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 53265,
+        "netPriceAfterIncentives": 48765
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3R76TMA20761/USA%7C04871%7CF24003%7CF/33150",
+      "vin": "3FMTK3R76TMA20761",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:54.992Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Miami",
+        "distanceMiles": 5.44,
+        "name": "Metro Ford, Inc.",
+        "state": "Florida"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Select",
+      "drivetrain": "rwd",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~D2VA4.~DR--B.~EN-EM.~PNZAT.~YZBAB]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 41280,
+        "netPriceAfterIncentives": 36780
+      },
+      "trim": "Select",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK1R41TMA27322/USA%7C04871%7CF24003%7CF/33150",
+      "vin": "3FMTK1R41TMA27322",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:54.992Z",
+        "status": "in_transit"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Miami",
+        "distanceMiles": 5.44,
+        "name": "Metro Ford, Inc.",
+        "state": "Florida"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Select",
+      "drivetrain": "rwd",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~CJDAS.~D2VCN.~DBCAM.~DR--B.~EN-EM.~PN4HR.~YZBAB]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 44710,
+        "netPriceAfterIncentives": 40210
+      },
+      "trim": "Select",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK1R43TMA28729/USA%7C04871%7CF24003%7CF/33150",
+      "vin": "3FMTK1R43TMA28729",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:54.992Z",
+        "status": "in_transit"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Miami",
+        "distanceMiles": 5.44,
+        "name": "Metro Ford, Inc.",
+        "state": "Florida"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "drivetrain": "rwd",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000Y0.~D2VCM.~DR--B.~EN-EH.~PN4HR.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 49725,
+        "netPriceAfterIncentives": 45225
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3R70TMA29357/USA%7C04871%7CF24003%7CF/33150",
+      "vin": "3FMTK3R70TMA29357",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:54.992Z",
+        "status": "in_transit"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Miami",
+        "distanceMiles": 5.44,
+        "name": "Metro Ford, Inc.",
+        "state": "Florida"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Select",
+      "drivetrain": "rwd",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~D2VA4.~DR--B.~EN-EM.~PN4JZ.~YZBAB]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 41775,
+        "netPriceAfterIncentives": 37275
+      },
+      "trim": "Select",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK1R45TMA28733/USA%7C04871%7CF24003%7CF/33150",
+      "vin": "3FMTK1R45TMA28733",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:54.992Z",
+        "status": "in_transit"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Miami",
+        "distanceMiles": 5.44,
+        "name": "Metro Ford, Inc.",
+        "state": "Florida"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Select",
+      "drivetrain": "rwd",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~D2VA4.~DR--B.~EN-EM.~PN4LH.~YZBAB]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 42275,
+        "netPriceAfterIncentives": 37775
+      },
+      "trim": "Select",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK1R4XTMA26802/USA%7C04871%7CF24003%7CF/33150",
+      "vin": "3FMTK1R4XTMA26802",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:54.992Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Miami",
+        "distanceMiles": 7.53,
+        "name": "Palmetto Ford of Miami",
+        "state": "Florida"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "drivetrain": "rwd",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~ABFBR.~D2VCN.~DBCAM.~DR--B.~EN-EH.~PN4LH.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 54320,
+        "netPriceAfterIncentives": 49820
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3R73TMA26792/USA%7C02159%7CF24901%7CF/33166",
+      "vin": "3FMTK3R73TMA26792",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:54.992Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Miami",
+        "distanceMiles": 8.06,
+        "name": "Midway Ford",
+        "state": "Florida"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "drivetrain": "rwd",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~D2VCM.~DBCAM.~DR--B.~EN-EH.~PN4BZ.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 50825,
+        "netPriceAfterIncentives": 46325
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3R73TMA06462/USA%7C04893%7CF24013%7CF/33144",
+      "vin": "3FMTK3R73TMA06462",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:54.992Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Miami",
+        "distanceMiles": 8.06,
+        "name": "Midway Ford",
+        "state": "Florida"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "drivetrain": "rwd",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~D2VCM.~DBCAM.~DR--B.~EN-EH.~PNZAT.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 50825,
+        "netPriceAfterIncentives": 46325
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3R77TMA12247/USA%7C04893%7CF24013%7CF/33144",
+      "vin": "3FMTK3R77TMA12247",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:54.992Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Miami",
+        "distanceMiles": 8.06,
+        "name": "Midway Ford",
+        "state": "Florida"
+      },
+      "displayName": "2026 Ford Mustang Mach-E GT",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000M5.~BY1AL.~CHABB.~D2FCC.~DBCAM.~DR--E.~EN-EL.~PN4HR.~YZCBA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 61690,
+        "netPriceAfterIncentives": 57190
+      },
+      "trim": "GT",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK4SX4TMA11721/USA%7C04893%7CF24013%7CF/33144",
+      "vin": "3FMTK4SX4TMA11721",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:54.992Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Miami",
+        "distanceMiles": 8.06,
+        "name": "Midway Ford",
+        "state": "Florida"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "drivetrain": "rwd",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~CHABB.~D2VCM.~DBCAM.~DR--B.~EN-EH.~PN4HR.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 53990,
+        "netPriceAfterIncentives": 49490
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3R73TMA17249/USA%7C04893%7CF24013%7CF/33144",
+      "vin": "3FMTK3R73TMA17249",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:54.992Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Miami",
+        "distanceMiles": 8.06,
+        "name": "Midway Ford",
+        "state": "Florida"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "drivetrain": "rwd",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~CHABB.~D2VCM.~DBCAM.~DR--B.~EN-EH.~PN4LH.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 53990,
+        "netPriceAfterIncentives": 49490
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3R79TMA17031/USA%7C04893%7CF24013%7CF/33144",
+      "vin": "3FMTK3R79TMA17031",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:54.992Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Miami",
+        "distanceMiles": 8.06,
+        "name": "Midway Ford",
+        "state": "Florida"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Select",
+      "drivetrain": "rwd",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~D2VA4.~DBCAM.~DR--B.~EN-EM.~PN4LH.~YZBAB]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 43915,
+        "netPriceAfterIncentives": 39415
+      },
+      "trim": "Select",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK1R42TMA16877/USA%7C04893%7CF24013%7CF/33144",
+      "vin": "3FMTK1R42TMA16877",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:54.992Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Miami",
+        "distanceMiles": 8.06,
+        "name": "Midway Ford",
+        "state": "Florida"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "drivetrain": "rwd",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~CHABB.~D2VCM.~DR--B.~EN-EH.~PN4HR.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 52495,
+        "netPriceAfterIncentives": 47995
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3R7XTMA21895/USA%7C04893%7CF24013%7CF/33144",
+      "vin": "3FMTK3R7XTMA21895",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:54.992Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Miami",
+        "distanceMiles": 8.06,
+        "name": "Midway Ford",
+        "state": "Florida"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Select",
+      "drivetrain": "rwd",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~CJDAS.~D2VCN.~DR--B.~EN-EM.~PN4LH.~YZBAB]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 43915,
+        "netPriceAfterIncentives": 39415
+      },
+      "trim": "Select",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK1R44TMA27430/USA%7C04893%7CF24013%7CF/33144",
+      "vin": "3FMTK1R44TMA27430",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:54.992Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Miami",
+        "distanceMiles": 8.06,
+        "name": "Midway Ford",
+        "state": "Florida"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Select",
+      "drivetrain": "rwd",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~CJDAS.~D2VCN.~DR--B.~EN-EM.~PN4F2.~YZBAB]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 43415,
+        "netPriceAfterIncentives": 38915
+      },
+      "trim": "Select",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK1R46TMA25906/USA%7C04893%7CF24013%7CF/33144",
+      "vin": "3FMTK1R46TMA25906",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:54.992Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Miami",
+        "distanceMiles": 8.06,
+        "name": "Midway Ford",
+        "state": "Florida"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Select",
+      "drivetrain": "rwd",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~CJDAS.~D2VCN.~DR--B.~EN-EM.~PN4HR.~YZBAB]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 43915,
+        "netPriceAfterIncentives": 39415
+      },
+      "trim": "Select",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK1R43TMA27418/USA%7C04893%7CF24013%7CF/33144",
+      "vin": "3FMTK1R43TMA27418",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:54.992Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Miami",
+        "distanceMiles": 8.06,
+        "name": "Midway Ford",
+        "state": "Florida"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Select",
+      "drivetrain": "rwd",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~D2VCN.~DR--B.~EN-EM.~PNZAT.~YZBAB]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 42420,
+        "netPriceAfterIncentives": 37920
+      },
+      "trim": "Select",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK1R44TMA25905/USA%7C04893%7CF24013%7CF/33144",
+      "vin": "3FMTK1R44TMA25905",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:54.992Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Miami",
+        "distanceMiles": 8.06,
+        "name": "Midway Ford",
+        "state": "Florida"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "drivetrain": "rwd",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~CJDAS.~D2VCM.~DBCAM.~DR--B.~EN-EH.~PN4BZ.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 51720,
+        "netPriceAfterIncentives": 47220
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3R71TMA23891/USA%7C04893%7CF24013%7CF/33144",
+      "vin": "3FMTK3R71TMA23891",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:54.992Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Miami",
+        "distanceMiles": 8.06,
+        "name": "Midway Ford",
+        "state": "Florida"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "drivetrain": "rwd",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~CJDAS.~D2VCM.~DBCAM.~DR--B.~EN-EH.~PN4LH.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 52715,
+        "netPriceAfterIncentives": 48215
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3R73TMA26856/USA%7C04893%7CF24013%7CF/33144",
+      "vin": "3FMTK3R73TMA26856",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:54.992Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Miami",
+        "distanceMiles": 8.06,
+        "name": "Midway Ford",
+        "state": "Florida"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "drivetrain": "rwd",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~CHABB.~D2VCM.~DBCAM.~DR--B.~EN-EH.~PNZAT.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 52995,
+        "netPriceAfterIncentives": 48495
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3R79TMA23945/USA%7C04893%7CF24013%7CF/33144",
+      "vin": "3FMTK3R79TMA23945",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:54.992Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Miami",
+        "distanceMiles": 8.06,
+        "name": "Midway Ford",
+        "state": "Florida"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Select",
+      "drivetrain": "rwd",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~CJDAS.~D2VCN.~DR--B.~EN-EM.~PN4LH.~YZBAB]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 43670,
+        "netPriceAfterIncentives": 39170
+      },
+      "trim": "Select",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK1R49TMA26371/USA%7C04893%7CF24013%7CF/33144",
+      "vin": "3FMTK1R49TMA26371",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:54.992Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Miami",
+        "distanceMiles": 8.06,
+        "name": "Midway Ford",
+        "state": "Florida"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Select",
+      "drivetrain": "rwd",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~CJDAS.~D2VCN.~DR--B.~EN-EM.~PN4HR.~YZBAB]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 43670,
+        "netPriceAfterIncentives": 39170
+      },
+      "trim": "Select",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK1R40TMA27327/USA%7C04893%7CF24013%7CF/33144",
+      "vin": "3FMTK1R40TMA27327",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:54.992Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Miami",
+        "distanceMiles": 8.06,
+        "name": "Midway Ford",
+        "state": "Florida"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "drivetrain": "rwd",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~CHABB.~D2VCM.~DBCAM.~DR--B.~EN-EM.~PN4LH.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 48740,
+        "netPriceAfterIncentives": 44240
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3R4XTMA25810/USA%7C04893%7CF24013%7CF/33144",
+      "vin": "3FMTK3R4XTMA25810",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:54.992Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Miami",
+        "distanceMiles": 8.06,
+        "name": "Midway Ford",
+        "state": "Florida"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "drivetrain": "rwd",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~D2VCM.~DBCAM.~DR--B.~EN-EH.~PN4HR.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 51965,
+        "netPriceAfterIncentives": 47465
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3R70TMA25809/USA%7C04893%7CF24013%7CF/33144",
+      "vin": "3FMTK3R70TMA25809",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:54.992Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Miami",
+        "distanceMiles": 8.06,
+        "name": "Midway Ford",
+        "state": "Florida"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "drivetrain": "rwd",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~D2VCM.~DBCAM.~DR--B.~EN-EH.~PNZAT.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 50970,
+        "netPriceAfterIncentives": 46470
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3R76TMA25779/USA%7C04893%7CF24013%7CF/33144",
+      "vin": "3FMTK3R76TMA25779",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:54.992Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Miami",
+        "distanceMiles": 8.06,
+        "name": "Midway Ford",
+        "state": "Florida"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "drivetrain": "rwd",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~CHABB.~D2VCM.~DBCAM.~DR--B.~EN-EH.~PN4HR.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 53990,
+        "netPriceAfterIncentives": 49490
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3R79TMA25808/USA%7C04893%7CF24013%7CF/33144",
+      "vin": "3FMTK3R79TMA25808",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:54.992Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Miami",
+        "distanceMiles": 8.06,
+        "name": "Midway Ford",
+        "state": "Florida"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "drivetrain": "rwd",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~CHABB.~D2VCM.~DBCAM.~DR--B.~EN-EH.~PN4LH.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 53990,
+        "netPriceAfterIncentives": 49490
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3R78TMA26755/USA%7C04893%7CF24013%7CF/33144",
+      "vin": "3FMTK3R78TMA26755",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:54.992Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Miami",
+        "distanceMiles": 8.06,
+        "name": "Midway Ford",
+        "state": "Florida"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "drivetrain": "rwd",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~CHABB.~D2VCM.~DBCAM.~DR--B.~EN-EH.~PN4LH.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 53245,
+        "netPriceAfterIncentives": 48745
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3R70TMA30511/USA%7C04893%7CF24013%7CF/33144",
+      "vin": "3FMTK3R70TMA30511",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:54.992Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Miami",
+        "distanceMiles": 8.06,
+        "name": "Midway Ford",
+        "state": "Florida"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "drivetrain": "rwd",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~D2VCM.~DBCAM.~DR--B.~EN-EH.~PN4BZ.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 50225,
+        "netPriceAfterIncentives": 45725
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3R72TMA30090/USA%7C04893%7CF24013%7CF/33144",
+      "vin": "3FMTK3R72TMA30090",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:54.992Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Miami",
+        "distanceMiles": 8.06,
+        "name": "Midway Ford",
+        "state": "Florida"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "drivetrain": "rwd",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~CHABB.~D2VCM.~DBCAM.~DR--B.~EN-EH.~PNZAT.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 52250,
+        "netPriceAfterIncentives": 47750
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3R71TMA29173/USA%7C04893%7CF24013%7CF/33144",
+      "vin": "3FMTK3R71TMA29173",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:54.992Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Miami",
+        "distanceMiles": 8.06,
+        "name": "Midway Ford",
+        "state": "Florida"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "drivetrain": "rwd",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~CHABB.~D2VCM.~DBCAM.~DR--B.~EN-EH.~PN4LH.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 53245,
+        "netPriceAfterIncentives": 48745
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3R74TMA30494/USA%7C04893%7CF24013%7CF/33144",
+      "vin": "3FMTK3R74TMA30494",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:54.992Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Miami",
+        "distanceMiles": 8.06,
+        "name": "Midway Ford",
+        "state": "Florida"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "drivetrain": "rwd",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~D2VCM.~DBCAM.~DR--B.~EN-EH.~PN4HR.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 51220,
+        "netPriceAfterIncentives": 46720
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3R74TMA30608/USA%7C04893%7CF24013%7CF/33144",
+      "vin": "3FMTK3R74TMA30608",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:54.992Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Miami",
+        "distanceMiles": 8.06,
+        "name": "Midway Ford",
+        "state": "Florida"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "drivetrain": "rwd",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~CHABB.~D2VCM.~DBCAM.~DR--B.~EN-EH.~PNZAT.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 52250,
+        "netPriceAfterIncentives": 47750
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3R75TMA28995/USA%7C04893%7CF24013%7CF/33144",
+      "vin": "3FMTK3R75TMA28995",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:54.992Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Miami",
+        "distanceMiles": 8.06,
+        "name": "Midway Ford",
+        "state": "Florida"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Select",
+      "drivetrain": "rwd",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~D2VA4.~DBCAM.~DR--B.~EN-EM.~PNZAT.~YZBAB]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 42175,
+        "netPriceAfterIncentives": 37675
+      },
+      "trim": "Select",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK1R41TMA30267/USA%7C04893%7CF24013%7CF/33144",
+      "vin": "3FMTK1R41TMA30267",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:46:54.992Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Miami",
+        "distanceMiles": 8.06,
+        "name": "Midway Ford",
+        "state": "Florida"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Select",
+      "drivetrain": "rwd",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~CJDAS.~D2VCN.~DBCAM.~DR--B.~EN-EM.~PN4LH.~YZBAB]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 44665,
+        "netPriceAfterIncentives": 40165
+      },
+      "trim": "Select",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK1R42TMA30844/USA%7C04893%7CF24013%7CF/33144",
+      "vin": "3FMTK1R42TMA30844",
+      "year": 2026
+    }
+  ]
+}

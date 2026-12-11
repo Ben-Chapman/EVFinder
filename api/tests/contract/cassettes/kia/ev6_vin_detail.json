@@ -1,0 +1,195 @@
+{
+  "statusCode": "200",
+  "vehicles": [
+    {
+      "id": null,
+      "dealerCode": "CA333",
+      "year": {
+        "id": 1537313,
+        "year": "2026"
+      },
+      "model": {
+        "id": 69060,
+        "model": "EV6"
+      },
+      "modelCode": "NAE5445",
+      "trim": {
+        "id": 846450686,
+        "name": "Light Long Range",
+        "longName": "Light Long Range",
+        "desc": "Light Long Range"
+      },
+      "vin": "5XYC3DJC6TG016805",
+      "msrp": "47440",
+      "dealerPrice": "46418",
+      "exteriorColor": {
+        "id": -878834249,
+        "code": "PML",
+        "name": "Panthera Metal",
+        "disclaimer": null,
+        "baseHex": "515357",
+        "fabricName": null,
+        "description": "Panthera Metal",
+        "useSwatch": false,
+        "swatchImgUrl": null,
+        "images": {
+          "exteriorProfile": "/us/content/dam/kia/us/en/vehicles/ev6/2026/trims/light-lr-awd/exterior/616161/360/05.png",
+          "exterior360": "/us/content/dam/kia/us/en/vehicles/ev6/2026/trims/light-lr-awd/exterior/616161/360"
+        },
+        "edwColorName": "PANTHERA METAL",
+        "processType": 2
+      },
+      "interiorColor": {
+        "id": -794600386,
+        "code": "WK",
+        "name": "Saturn Black Recycled Fabric W/ Syntex Seat Trim",
+        "disclaimer": null,
+        "baseHex": null,
+        "fabricName": "Recycled Fabric w/ Vegan SynTex Seat Trim",
+        "description": "Saturn Black Recycled Fabric W/ Syntex Seat Trim Recycled Fabric w/ Vegan SynTex Seat Trim",
+        "useSwatch": true,
+        "swatchImgUrl": "/us/content/dam/kia/us/en/vehicles/ev6/2026/swatches/kia-2026-ev6-interior-swatch-saturn-black-recycled-fabric-vegan-syntex-seat-trim-v2.jpg",
+        "images": {
+          "interiorProfile": "/us/content/dam/kia/us/en/vehicles/ev6/2026/trims/light-lr-rwd/interior/000000/syntex-seat-trim/ev6_2026_still_light_long_range_rwd_saturn_black_syntex.png",
+          "interiorPanorama": "/us/content/dam/kia/us/en/vehicles/ev6/2026/trims/light-lr-rwd/interior/000000/syntex-seat-trim/ev6_2026_pano_light_long_range_rwd_saturn_black_syntex.png"
+        },
+        "edwColorName": "BLACK",
+        "processType": 2
+      },
+      "transmission": {
+        "id": 1548169216,
+        "transmission": "Awd Auto"
+      },
+      "options": [
+        "Cargo Mat w/Luggage Board",
+        "Carpeted Floor Mats",
+        "Cargo Cover",
+        "NACS Charge Port DC Adapter",
+        "Mud Guards",
+        "Std. Package"
+      ],
+      "bodyDescription": "5dr Sport Utility",
+      "engineDisplacement": "239kw Electric Motor",
+      "engineCylinders": {
+        "id": 294088969,
+        "engineCylinders": "Electric Motor"
+      },
+      "drivetrain": {
+        "id": 1906432753,
+        "drivetrain": "All-Wheel Drive (AWD)",
+        "description": "AWD"
+      },
+      "mileage": "117 City 95 Highway",
+      "packs": null,
+      "features": [
+        {
+          "title": "TOP FEATURES",
+          "options": [
+            "84 kWh Lithium Ion Battery",
+            "Single Electric Motor (225hp)",
+            "NACS Charge Port",
+            "Electronic Parking Brake w/ Auto Hold",
+            "Dual Voltage Portable Charging Cable & AC Charging Adapter"
+          ]
+        },
+        {
+          "title": "ADVANCED DRIVER-ASSISTANCE SYSTEMS",
+          "options": [
+            "Forward Collision-Avoidance Assist - Cyclist/Jct Turning",
+            "Blind-Spot Collision-Avoidance Assist",
+            "Rear Cross-Traffic Collision-Avoidance Assist",
+            "Lane Keeping Assist & Lane Following Assist",
+            "Safe Exit Assist & Highway Driving Assist",
+            "Parking Distance Warning - Forward / Reverse",
+            "Smart Cruise Control w/Stop & Go"
+          ]
+        },
+        {
+          "title": "SAFETY",
+          "options": [
+            "Dual Front Advanced Airbags & Driver's Knee Airbag",
+            "Front and Rear Seat-Mounted Side Airbags",
+            "Full-Length Side Curtain Airbags"
+          ]
+        },
+        {
+          "title": "INTERIOR, COMFORT & CONVENIENCE",
+          "options": [
+            "Dual 12.3\" Screen Panoramic Display w/ Navigation",
+            "Wireless Android Auto & Apple CarPlay",
+            "Kia Connect w/Comp 3-Yr Ultimate.* Where Available**",
+            "SIRIUSXM(R) w/Free 3-Mo. Subscription*",
+            "Smart Key w/ Push Button & Remote Start",
+            "Wireless Phone Charger",
+            "Dual-Zone Automatic Climate Control w/ Rear Vents",
+            "Fabric & SynTex Seating Material",
+            "Power Driver's Seat",
+            "Heated Front Seats",
+            "Rear Occupant Alert"
+          ]
+        },
+        {
+          "title": "EXTERIOR",
+          "options": [
+            "19\" Alloy Wheels w/ Dark Gray Finish",
+            "LED Projector Headlights, Tail Lights & DRLs",
+            "Power Folding Heated Outside Mirrors w/ Turn Signals",
+            "Rear Privacy Glass and Rear Spoiler",
+            "Towing Package Pre-Wiring",
+            "Tire Mobility Kit (Spare Tire Not Included)"
+          ]
+        },
+        {
+          "title": "WARRANTY",
+          "options": [
+            "10 Year/100,000 Mile Limited Powertrain Warranty",
+            "10 Year/100,000 Mile Limited Battery Warranty",
+            "5 Year/60,000 Mile Limited Basic Warranty 5 Year/60,000 Mile Roadside Assistance/ - Dual-Motor e-AWD (320hp, 446 lb-ft Torque)",
+            "- Heat Pump",
+            "- Heated Steering Wheel",
+            "- Heated Rear Outboard Seats",
+            "Cargo Mat w/Luggage Board",
+            "Carpeted Floor Mats",
+            "Cargo Cover",
+            "NACS Charge Port DC Adapter",
+            "Mud Guards",
+            "Std. Package"
+          ]
+        }
+      ],
+      "optionPackageCode": "STD",
+      "clothLeather": null,
+      "seriesId": "NAE",
+      "edwTrim": "LT LR AWD",
+      "location": {
+        "longitude": -118.47563,
+        "latitude": 34.03193
+      },
+      "badge": null,
+      "status": "DS",
+      "range": null,
+      "sortKey": null,
+      "weight": null,
+      "vdp_URL": null,
+      "bnpactive": true
+    }
+  ],
+  "dealers": [
+    {
+      "code": "CA333",
+      "name": "Kia Santa Monica",
+      "url": "http://KIASANTAMONICA.COM",
+      "distance": "0.2975445415910503",
+      "inventoryCount": null,
+      "location": {
+        "street1": "2440 Santa Monica Blvd. ",
+        "street2": null,
+        "city": "Santa Monica",
+        "state": "CA",
+        "zipCode": "90404",
+        "latitude": "34.03193",
+        "longitude": "-118.47563"
+      }
+    }
+  ]
+}

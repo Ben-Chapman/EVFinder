@@ -1,0 +1,58 @@
+# Make catalog entry (CAT-001). Validated by catalog.schema.json.
+slug: kia
+name: "Kia"
+brandColor: "#05141f"
+adapter: kia
+availability:
+  enabled: true
+models:
+  - slug: "ev3"
+    displayName: "EV3"
+    bodyStyle: "SUV"
+    lifecycle: active
+    commercial: false
+    supportedYears: [2027]
+    showcase:
+      - {file: "2027-kia-ev3-1", focus: "49% 62%"}
+      - {file: "2027-kia-ev3-2", focus: "56% 62%"}
+    upstream:
+      series: "9AE"
+    capabilities: {hasDetail: true, hasWindowSticker: false, hasDealerVdp: false, needsGeo: false}
+  - slug: "ev6"
+    displayName: "EV6"
+    bodyStyle: "SUV"
+    lifecycle: active
+    commercial: false
+    supportedYears: [2025, 2026, 2027]
+    aliases: ["ev 6"]
+    showcase:
+      - {file: "2027-kia-ev6-1", focus: "45% 62%"}
+      - {file: "2027-kia-ev6-2", focus: "50% 62%"}
+    upstream:
+      series: "NAE"
+    capabilities: {hasDetail: true, hasWindowSticker: false, hasDealerVdp: false, needsGeo: false}
+  - slug: "ev9"
+    displayName: "EV9"
+    bodyStyle: "SUV"
+    lifecycle: active
+    commercial: false
+    supportedYears: [2025, 2026, 2027]
+    aliases: ["ev 9"]
+    showcase:
+      - {file: "2024-kia-ev9-2", focus: "52% 68%"}
+      - {file: "2027-kia-ev9-1", focus: "45% 66%"}
+    upstream:
+      series: "PAE"
+    capabilities: {hasDetail: true, hasWindowSticker: false, hasDealerVdp: false, needsGeo: false}
+  - slug: "niro-ev"
+    displayName: "Niro EV"
+    bodyStyle: "SUV"
+    lifecycle: winding-down
+    commercial: false
+    supportedYears: [2025, 2026]
+    aliases: ["niro"]
+    showcase:
+      - {file: "2026-kia-niro-ev-1", focus: "46% 66%"}
+    upstream:
+      series: "GAE"
+    capabilities: {hasDetail: true, hasWindowSticker: false, hasDealerVdp: false, needsGeo: false}

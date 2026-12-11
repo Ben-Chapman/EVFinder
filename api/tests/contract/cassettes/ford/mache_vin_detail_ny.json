@@ -1,0 +1,66 @@
+{
+  "availability": {
+    "asOf": "2026-12-09T01:47:33.720Z",
+    "status": "in_stock"
+  },
+  "bodyStyle": "suv",
+  "dealer": {
+    "address": "57-15 Northern Boulevard, Woodside, NY 113772222",
+    "city": "Woodside",
+    "distanceMiles": 0,
+    "name": "Starks Ford of Queens",
+    "state": "NY",
+    "websiteUrl": "https://www.fordofqueensboulevard.com"
+  },
+  "displayName": "2026 Ford Mustang Mach-E Premium",
+  "exteriorColor": "Desert Sand",
+  "images": [
+    {
+      "role": "primary",
+      "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~ABFBR.~ADQAB.~CHABB.~D2VCN.~DR--F.~EN-EJ.~PN4BZ.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+      "width": 768
+    },
+    {
+      "role": "exterior",
+      "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-FULL[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~ABFBR.~ADQAB.~CHABB.~D2VCN.~DR--F.~EN-EJ.~PN4BZ.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+      "width": 1920
+    },
+    {
+      "role": "interior",
+      "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-FULL[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~ABFBR.~ADQAB.~CHABB.~D2VCN.~DR--F.~EN-EJ.~PN4BZ.~VS-LE.~YZBCA]/INT/1/vehicle.png",
+      "width": 1920
+    }
+  ],
+  "nameplate": "mach-e",
+  "optionPackages": [
+    {
+      "name": "Comfort Package"
+    },
+    {
+      "name": "Ford Connectivity Package (One-Time Purchase – 7 Years)"
+    },
+    {
+      "name": "Ford Security Package (1-year included with activation)"
+    },
+    {
+      "name": "Interior Protection Package"
+    },
+    {
+      "name": "Panoramic Roof Package "
+    },
+    {
+      "name": "Sport Appearance Package"
+    }
+  ],
+  "powertrain": "ev",
+  "pricing": {
+    "currency": "USD",
+    "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+    "msrp": 57650,
+    "netPriceAfterIncentives": 0
+  },
+  "trim": "Premium",
+  "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU0TMA01882/USA%7C05173%7CF13033%7CF/11377",
+  "vin": "3FMTK3SU0TMA01882",
+  "year": 2026
+}

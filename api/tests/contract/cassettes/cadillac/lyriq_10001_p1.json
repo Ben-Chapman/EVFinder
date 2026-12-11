@@ -1,0 +1,1467 @@
+{
+  "data": {
+    "count": 292,
+    "hits": [
+      {
+        "baseExteriorColor": "Black",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "318297",
+          "distance": {
+            "unit": "MILES",
+            "value": 1
+          },
+          "name": "CADILLAC OF MANHATTAN",
+          "postalCode": "10036"
+        },
+        "driveType": "AWD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GYKPNRL2VZ303342",
+        "images": [
+          {
+            "url": "https://cgi.cadillac.com/mmgprod-us/dynres/prove/image.gen?i=2027%2F6MB26%2F6MB26__1SC%2FGB8_0ST_1NF_1SC_1SZ_2NF_2ST_3ST_4NK_4ST_5A7_5FC_5ST_6X1_7X1_8X2_9L3_9X2_A2X_A44_A7J_AAB_ACH_AGG_AII_AKO_AL0_AQP_AR9_ARU_ASV_AT8_ATH_AVK_AVU_AXP_AYG_AZ7_B37_B71_B7T_B85_BOY_C5W_C70_CAV_CE1_CFD_CJ2_CMO_CPL_CTB_CTT_D06_D67_DA5_DD8_DEG_DXR_E20_EC6_EF7_EN0_EPH_FE2_FJP_GGC_H7D_HD7_HS1_I27_IKP_IVE_JBO_JCF_JF5_JSW_K28_K3Z_K4C_K6J_KA1_KI3_KRV_KSG_LHD_MAH_MDE_MF1_N38_N53_NAM_NE1_NF6_NZN_P9C_PAN_PAP_PDF_PPW_PSC_PZ8_QHU_R9M_R9N_RIA_RSR_RYK_RYW_S76_SBK_SLM_SSH_T4Y_T8Z_TAU_TB5_TDM_TGE_TQ5_TR7_U05_U2K_U5G_UBD_UBI_UBK_UCV_UE1_UED_UEN_UEU_UFB_UG1_UGD_UGN_UH5_UIT_UKI_UKK_UKL_UKT_UKZ_ULM_UMN_UOW_UQG_URB_UTJ_UUA_UV2_UVX_UVZ_V07_V8D_V92_VFF_VGC_VK3_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_VV4_WNS_X0E_XFD_XL8_Y66_Y7C_YM8gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Cadillac",
+        "mileage": 10.0,
+        "model": "LYRIQ",
+        "packageOemCodes": [
+          "1SC",
+          "PDF"
+        ],
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "66126.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "66225.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "66126.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "66400.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "silhouetteImage": {
+          "url": "https://www.cadillac.com/shopping/public-assets/aec-web/cadillac/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "270035",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "485153",
+          "code": "6MB26_1SC",
+          "name": "Luxury"
+        },
+        "vehicleType": "SUV",
+        "wishlisted": false,
+        "year": "2027"
+      },
+      {
+        "baseExteriorColor": "Silver",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "318297",
+          "distance": {
+            "unit": "MILES",
+            "value": 1
+          },
+          "name": "CADILLAC OF MANHATTAN",
+          "postalCode": "10036"
+        },
+        "driveType": "AWD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GYKPURL0VZ302068",
+        "images": [
+          {
+            "url": "https://cgi.cadillac.com/mmgprod-us/dynres/prove/image.gen?i=2027%2F6MC26%2F6MC26__1SF%2FGXD_0ST_1NF_1SF_1SZ_2NF_2ST_3ST_41T_4NK_4ST_5A7_5FC_5ST_6X1_7X1_8X2_9L3_9X2_A2X_A44_A7J_AAB_ACH_AGG_AII_AKO_AL0_AQP_AR9_ARU_ASV_AT8_ATH_AVK_AVU_AXP_AYG_AZ7_B37_B71_B7T_B88_BOY_C5W_C70_CAV_CE1_CFD_CJ2_CMO_CPL_CTB_CTT_D06_D67_D75_DA5_DD8_DEG_DXR_EC6_EF7_EN0_EPH_FE2_FJP_GGC_H7D_HD7_HS1_I27_IKP_IVE_JBO_JCF_JF5_JSW_K28_K3Z_K4C_K6J_KA1_KI3_KRV_KSG_LHD_MAH_MDB_MF1_N38_N53_NAM_NE1_NF6_P9C_PAN_PAP_PDF_PPW_PSC_PZ8_QHU_R9M_R9N_RD4_RIA_RSR_RYK_RYW_S76_SBK_SLM_SSH_T4Y_T8Z_TAU_TB5_TDM_TGE_TQ5_TR7_U05_U2K_U5G_UBD_UBI_UBK_UCV_UE1_UED_UEN_UEU_UFB_UG1_UGD_UGN_UH5_UIT_UKI_UKK_UKL_UKT_UKZ_ULM_UMN_UOW_UQG_URB_UTJ_UUA_UV2_UVX_UVZ_V07_V8D_V92_VFF_VGC_VK3_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_VV4_WNS_X0E_XFD_XL8_Y66_Y7C_YM8gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Cadillac",
+        "mileage": 10.0,
+        "model": "LYRIQ",
+        "packageOemCodes": [
+          "1SF",
+          "PDF"
+        ],
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "66596.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "66695.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "66596.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "66870.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "silhouetteImage": {
+          "url": "https://www.cadillac.com/shopping/public-assets/aec-web/cadillac/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "270027",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "485162",
+          "code": "6MC26_1SF",
+          "name": "Sport"
+        },
+        "vehicleType": "SUV",
+        "wishlisted": false,
+        "year": "2027"
+      },
+      {
+        "baseExteriorColor": "Silver",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "318297",
+          "distance": {
+            "unit": "MILES",
+            "value": 1
+          },
+          "name": "CADILLAC OF MANHATTAN",
+          "postalCode": "10036"
+        },
+        "driveType": "AWD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GYKPURL9VZ302084",
+        "images": [
+          {
+            "url": "https://cgi.cadillac.com/mmgprod-us/dynres/prove/image.gen?i=2027%2F6MC26%2F6MC26__1SF%2FGXD_0ST_1NF_1SF_1SZ_2NF_2ST_3ST_41T_4NK_4ST_5A7_5FC_5ST_6X1_7X1_8X2_9L3_9X2_A2X_A44_A7J_AAB_ACH_AGG_AII_AKO_AL0_AQP_AR9_ARU_ASV_AT8_ATH_AVK_AVU_AXP_AYG_AZ7_B37_B71_B7T_B88_BOY_C5W_C70_CAV_CE1_CFD_CJ2_CMO_CPL_CTB_CTT_D06_D67_D75_DA5_DD8_DEG_DXR_EC6_EF7_EN0_EPH_FE2_FJP_GGC_H7D_HD7_HS1_I27_IKP_IVE_JBO_JCF_JF5_JSW_K28_K3Z_K4C_K6J_KA1_KI3_KRV_KSG_LHD_MAH_MDB_MF1_N38_N53_NAM_NE1_NF6_P9C_PAN_PAP_PDF_PPW_PSC_PZ8_QHU_R9M_R9N_RD4_RIA_RSR_RYK_RYW_S76_SBK_SLM_SSH_T4Y_T8Z_TAU_TB5_TDM_TGE_TQ5_TR7_U05_U2K_U5G_UBD_UBI_UBK_UCV_UE1_UED_UEN_UEU_UFB_UG1_UGD_UGN_UH5_UIT_UKI_UKK_UKL_UKT_UKZ_ULM_UMN_UOW_UQG_URB_UTJ_UUA_UV2_UVX_UVZ_V07_V8D_V92_VFF_VGC_VK3_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_VV4_WNS_X0E_XFD_XL8_Y66_Y7C_YM8gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Cadillac",
+        "mileage": 10.0,
+        "model": "LYRIQ",
+        "packageOemCodes": [
+          "1SF",
+          "PDF"
+        ],
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "66596.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "66695.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "66596.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "66870.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "silhouetteImage": {
+          "url": "https://www.cadillac.com/shopping/public-assets/aec-web/cadillac/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "270029",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "485162",
+          "code": "6MC26_1SF",
+          "name": "Sport"
+        },
+        "vehicleType": "SUV",
+        "wishlisted": false,
+        "year": "2027"
+      },
+      {
+        "baseExteriorColor": "Silver",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "318297",
+          "distance": {
+            "unit": "MILES",
+            "value": 1
+          },
+          "name": "CADILLAC OF MANHATTAN",
+          "postalCode": "10036"
+        },
+        "driveType": "AWD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GYKPURL4VZ302073",
+        "images": [
+          {
+            "url": "https://cgi.cadillac.com/mmgprod-us/dynres/prove/image.gen?i=2027%2F6MC26%2F6MC26__1SF%2FGXD_0ST_1NF_1SF_1SZ_2NF_2ST_3ST_41T_4NK_4ST_5A7_5FC_5ST_6X1_7X1_8X2_9L3_9X2_A2X_A44_A7J_AAB_ACH_AGG_AII_AKO_AL0_AQP_AR9_ARU_ASV_AT8_ATH_AVK_AVU_AXP_AYG_AZ7_B37_B71_B7T_B88_BOY_C5W_C70_CAV_CE1_CFD_CJ2_CMO_CPL_CTB_CTT_D06_D67_D75_DA5_DD8_DEG_DXR_EC6_EF7_EN0_EPH_FE2_FJP_GGC_H7D_HD7_HS1_I27_IKP_IVE_JBO_JCF_JF5_JSW_K28_K3Z_K4C_K6J_KA1_KI3_KRV_KSG_LHD_MAH_MDB_MF1_N38_N53_NAM_NE1_NF6_P9C_PAN_PAP_PDF_PPW_PSC_PZ8_QHU_R9M_R9N_RD4_RIA_RSR_RYK_RYW_S76_SBK_SLM_SSH_T4Y_T8Z_TAU_TB5_TDM_TGE_TQ5_TR7_U05_U2K_U5G_UBD_UBI_UBK_UCV_UE1_UED_UEN_UEU_UFB_UG1_UGD_UGN_UH5_UIT_UKI_UKK_UKL_UKT_UKZ_ULM_UMN_UOW_UQG_URB_UTJ_UUA_UV2_UVX_UVZ_V07_V8D_V92_VFF_VGC_VK3_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_VV4_WNS_X0E_XFD_XL8_Y66_Y7C_YM8gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Cadillac",
+        "mileage": 10.0,
+        "model": "LYRIQ",
+        "packageOemCodes": [
+          "1SF",
+          "PDF"
+        ],
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "66596.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "66695.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "66596.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "66870.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "silhouetteImage": {
+          "url": "https://www.cadillac.com/shopping/public-assets/aec-web/cadillac/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "270028",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "485162",
+          "code": "6MC26_1SF",
+          "name": "Sport"
+        },
+        "vehicleType": "SUV",
+        "wishlisted": false,
+        "year": "2027"
+      },
+      {
+        "baseExteriorColor": "Silver",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "318297",
+          "distance": {
+            "unit": "MILES",
+            "value": 1
+          },
+          "name": "CADILLAC OF MANHATTAN",
+          "postalCode": "10036"
+        },
+        "driveType": "AWD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GYKPURL5VZ302048",
+        "images": [
+          {
+            "url": "https://cgi.cadillac.com/mmgprod-us/dynres/prove/image.gen?i=2027%2F6MC26%2F6MC26__1SF%2FGXD_0ST_1NF_1SF_1SZ_2NF_2ST_3ST_41T_4NK_4ST_5A7_5FC_5ST_6X1_7X1_8X2_9L3_9X2_A2X_A44_A7J_AAB_ACH_AGG_AII_AKO_AL0_AQP_AR9_ARU_ASV_AT8_ATH_AVK_AVU_AXP_AYG_AZ7_B37_B71_B7T_B88_BOY_C5W_C70_CAV_CE1_CFD_CJ2_CMO_CPL_CTB_CTT_D06_D67_D75_DA5_DD8_DEG_DXR_EC6_EF7_EN0_EPH_FE2_FJP_GGC_H7D_HD7_HS1_I27_IKP_IVE_JBO_JCF_JF5_JSW_K28_K3Z_K4C_K6J_KA1_KI3_KRV_KSG_LHD_MAH_MDB_MF1_N38_N53_NAM_NE1_NF6_P9C_PAN_PAP_PDF_PPW_PSC_PZ8_QHU_R9M_R9N_RD4_RIA_RSR_RYK_RYW_S76_SBK_SLM_SSH_T4Y_T8Z_TAU_TB5_TDM_TGE_TQ5_TR7_U05_U2K_U5G_UBD_UBI_UBK_UCV_UE1_UED_UEN_UEU_UFB_UG1_UGD_UGN_UH5_UIT_UKI_UKK_UKL_UKT_UKZ_ULM_UMN_UOW_UQG_URB_UTJ_UUA_UV2_UVX_UVZ_V07_V8D_V92_VFF_VGC_VK3_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_VV4_WNS_X0E_XFD_XL8_Y66_Y7C_YM8gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Cadillac",
+        "mileage": 10.0,
+        "model": "LYRIQ",
+        "packageOemCodes": [
+          "1SF",
+          "PDF"
+        ],
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "66596.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "66695.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "66596.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "66870.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "silhouetteImage": {
+          "url": "https://www.cadillac.com/shopping/public-assets/aec-web/cadillac/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "270025",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "485162",
+          "code": "6MC26_1SF",
+          "name": "Sport"
+        },
+        "vehicleType": "SUV",
+        "wishlisted": false,
+        "year": "2027"
+      },
+      {
+        "baseExteriorColor": "Silver",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "318297",
+          "distance": {
+            "unit": "MILES",
+            "value": 1
+          },
+          "name": "CADILLAC OF MANHATTAN",
+          "postalCode": "10036"
+        },
+        "driveType": "AWD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GYKPURL4VZ302042",
+        "images": [
+          {
+            "url": "https://cgi.cadillac.com/mmgprod-us/dynres/prove/image.gen?i=2027%2F6MC26%2F6MC26__1SF%2FGXD_0ST_1NF_1SF_1SZ_2NF_2ST_3ST_41T_4NK_4ST_5A7_5FC_5ST_6X1_7X1_8X2_9L3_9X2_A2X_A44_A7J_AAB_ACH_AGG_AII_AKO_AL0_AQP_AR9_ARU_ASV_AT8_ATH_AVK_AVU_AXP_AYG_AZ7_B37_B71_B7T_B88_BOY_C5W_C70_CAV_CE1_CFD_CJ2_CMO_CPL_CTB_CTT_D06_D67_D75_DA5_DD8_DEG_DXR_EC6_EF7_EN0_EPH_FE2_FJP_GGC_H7D_HD7_HS1_I27_IKP_IVE_JBO_JCF_JF5_JSW_K28_K3Z_K4C_K6J_KA1_KI3_KRV_KSG_LHD_MAH_MDB_MF1_N38_N53_NAM_NE1_NF6_P9C_PAN_PAP_PDF_PPW_PSC_PZ8_QHU_R9M_R9N_RD4_RIA_RSR_RYK_RYW_S76_SBK_SLM_SSH_T4Y_T8Z_TAU_TB5_TDM_TGE_TQ5_TR7_U05_U2K_U5G_UBD_UBI_UBK_UCV_UE1_UED_UEN_UEU_UFB_UG1_UGD_UGN_UH5_UIT_UKI_UKK_UKL_UKT_UKZ_ULM_UMN_UOW_UQG_URB_UTJ_UUA_UV2_UVX_UVZ_V07_V8D_V92_VFF_VGC_VK3_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_VV4_WNS_X0E_XFD_XL8_Y66_Y7C_YM8gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Cadillac",
+        "mileage": 10.0,
+        "model": "LYRIQ",
+        "packageOemCodes": [
+          "1SF",
+          "PDF"
+        ],
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "66596.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "66695.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "66596.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "66870.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "silhouetteImage": {
+          "url": "https://www.cadillac.com/shopping/public-assets/aec-web/cadillac/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "270034",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "485162",
+          "code": "6MC26_1SF",
+          "name": "Sport"
+        },
+        "vehicleType": "SUV",
+        "wishlisted": false,
+        "year": "2027"
+      },
+      {
+        "baseExteriorColor": "White",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "318297",
+          "distance": {
+            "unit": "MILES",
+            "value": 1
+          },
+          "name": "CADILLAC OF MANHATTAN",
+          "postalCode": "10036"
+        },
+        "driveType": "AWD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GYKPNRLXTZ312304",
+        "images": [
+          {
+            "url": "https://cgi.cadillac.com/mmgprod-us/dynres/prove/image.gen?i=2026%2F6MB26%2F6MB26__1SC%2FG4J_0ST_1NF_1SC_1SZ_2NF_2ST_3ST_4NK_4ST_5A7_5FC_5ST_6X1_7X1_8X2_9L3_9X2_A2X_A44_A7J_AAB_ACH_AGG_AII_AKO_AL0_AQP_AR9_ARU_ASV_AT8_ATH_AVK_AVU_AXP_AYG_AZ7_B37_B71_B7T_B85_BOY_C5W_C70_CAV_CE1_CFD_CJ2_CMO_CPL_CTB_CTT_D06_D67_DA5_DD8_DEG_DXR_E20_EC6_EF7_EN0_EPH_FE2_FJP_GGC_H7D_HD7_HS1_IKP_IVE_J26_JBO_JCF_JSW_K28_K3Z_K4C_K6J_KA1_KI3_KRV_KSG_LHD_MAH_MDE_MF1_N38_N53_NAM_NC7_NE1_NF6_NZN_P9C_PAN_PAP_PDF_PPW_PSC_PZ8_QHM_R7T_R9M_R9N_RIA_RSR_S76_SBK_SLM_SSH_T4Y_T8Z_TAU_TB5_TDM_TGE_TQ5_TR7_U05_U2K_U5G_UBD_UBI_UBK_UCV_UE1_UEN_UEU_UFB_UG1_UGD_UGN_UH5_UIT_UKI_UKK_UKL_UKT_UKZ_ULM_UMN_UOW_UQG_URB_UTJ_UUA_UV2_UVZ_V07_V8D_V92_VFF_VGC_VK3_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_VV4_WNO_X0E_XFD_XL8_Y66_Y7C_YM8gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Cadillac",
+        "mileage": 10.0,
+        "model": "LYRIQ",
+        "packageOemCodes": [
+          "1SC",
+          "PDF"
+        ],
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "66745.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "66844.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "66745.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "67019.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "silhouetteImage": {
+          "url": "https://www.cadillac.com/shopping/public-assets/aec-web/cadillac/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "260344",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {
+            "disclosure": "<p>Courtesy Transportation and Demo vehicles may have higher mileage than standard new vehicle inventory. Contact dealership for more information.</p>",
+            "value": "COURTESY_VEHICLE"
+          }
+        ],
+        "variant": {
+          "chromeStyleId": "468063",
+          "code": "6MB26_1SC",
+          "name": "Luxury"
+        },
+        "vehicleType": "SUV",
+        "wishlisted": false,
+        "year": "2026"
+      },
+      {
+        "baseExteriorColor": "Red",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "318297",
+          "distance": {
+            "unit": "MILES",
+            "value": 1
+          },
+          "name": "CADILLAC OF MANHATTAN",
+          "postalCode": "10036"
+        },
+        "driveType": "AWD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GYKPNRL7TZ312227",
+        "images": [
+          {
+            "url": "https://cgi.cadillac.com/mmgprod-us/dynres/prove/image.gen?i=2026%2F6MB26%2F6MB26__1SC%2FGNT_0ST_1NF_1SC_1SZ_2NF_2ST_3ST_4NK_4ST_5A7_5FC_5ST_6X1_7X1_8X2_9L3_9X2_A2X_A44_A7J_AAB_ACH_AGG_AII_AKO_AL0_AQP_AR9_ARU_ASV_AT8_ATH_AVK_AVU_AXP_AYG_AZ7_B37_B71_B7T_B85_BOY_C5W_C70_CAV_CE1_CFD_CJ2_CMO_CPL_CTB_CTT_D06_D67_DA5_DD8_DEG_DXR_E20_EC6_EF7_EN0_EPH_FE2_FJP_GGC_H7D_HD7_HS1_IKP_IVE_J26_JBO_JCF_JSW_K28_K3Z_K4C_K6J_KA1_KI3_KRV_KSG_LHD_MAH_MDE_MF1_N38_N53_NAM_NC7_NE1_NF6_NZN_P9C_PAN_PAP_PDF_PPW_PSC_PZ8_QHM_R7T_R9M_R9N_RIA_RSR_S76_SBK_SLM_SSH_T4Y_T8Z_TAU_TB5_TDM_TGE_TQ5_TR7_U05_U2K_U5G_UBD_UBI_UBK_UCV_UE1_UEN_UEU_UFB_UG1_UGD_UGN_UH5_UIT_UKI_UKK_UKL_UKT_UKZ_ULM_UMN_UOW_UQG_URB_UTJ_UUA_UV2_UVZ_V07_V8D_V92_VFF_VGC_VK3_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_VV4_WNO_X0E_XFD_XL8_Y66_Y7C_YM8gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Cadillac",
+        "mileage": 10.0,
+        "model": "LYRIQ",
+        "packageOemCodes": [
+          "1SC",
+          "PDF"
+        ],
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "66745.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "66844.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "66745.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "67019.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "silhouetteImage": {
+          "url": "https://www.cadillac.com/shopping/public-assets/aec-web/cadillac/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "260343",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {
+            "disclosure": "<p>Courtesy Transportation and Demo vehicles may have higher mileage than standard new vehicle inventory. Contact dealership for more information.</p>",
+            "value": "COURTESY_VEHICLE"
+          }
+        ],
+        "variant": {
+          "chromeStyleId": "468063",
+          "code": "6MB26_1SC",
+          "name": "Luxury"
+        },
+        "vehicleType": "SUV",
+        "wishlisted": false,
+        "year": "2026"
+      },
+      {
+        "baseExteriorColor": "Blue",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "318297",
+          "distance": {
+            "unit": "MILES",
+            "value": 1
+          },
+          "name": "CADILLAC OF MANHATTAN",
+          "postalCode": "10036"
+        },
+        "driveType": "AWD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GYKPURL7VZ301113",
+        "images": [
+          {
+            "url": "https://cgi.cadillac.com/mmgprod-us/dynres/prove/image.gen?i=2027%2F6MC26%2F6MC26__1SF%2FGTR_0ST_1NF_1SF_1SZ_2NF_2ST_3ST_4NK_4ST_5A7_5FC_5ST_6X1_7X1_8X2_9L3_9X2_A2X_A44_A7J_AAB_ACH_AGG_AII_AKO_AL0_AQP_AR9_ARU_ASV_AT8_ATH_AVK_AVU_AXP_AYG_AZ7_B37_B71_B7T_B88_BOY_C5W_C70_CAV_CE1_CFD_CJ2_CMO_CPL_CTB_CTT_D06_D67_D75_DA5_DD8_DEG_DXR_EC6_EF7_EN0_EPH_FE2_FJP_GGC_H7D_HD7_HS1_I27_IKP_IVE_JBO_JCF_JF5_JSW_K28_K3Z_K4C_K6J_KA1_KI3_KRV_KSG_LHD_MAH_MDB_MF1_N38_N53_NAM_NE1_NF6_P9C_PAN_PAP_PDF_PPW_PSC_PZ8_QHU_R6P_R9M_R9N_RD4_RIA_RSR_RYK_RYW_S76_SBK_SLM_SSH_T4Y_T8Z_TAU_TB5_TDM_TGE_TQ5_TR7_U05_U2K_U5G_UBD_UBI_UBK_UCV_UE1_UED_UEN_UEU_UFB_UG1_UGD_UGN_UH5_UIT_UKI_UKK_UKL_UKT_UKZ_ULM_UMN_UOW_UQG_URB_UTJ_UUA_UV2_UVX_UVZ_V07_V8D_V92_VFF_VGC_VK3_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_VV4_WNS_X0E_XFD_XL8_Y66_Y7C_YM8gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Cadillac",
+        "mileage": 10.0,
+        "model": "LYRIQ",
+        "packageOemCodes": [
+          "1SF",
+          "PDF"
+        ],
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "66925.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "67024.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "66925.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "67199.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "silhouetteImage": {
+          "url": "https://www.cadillac.com/shopping/public-assets/aec-web/cadillac/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "270012",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "485162",
+          "code": "6MC26_1SF",
+          "name": "Sport"
+        },
+        "vehicleType": "SUV",
+        "wishlisted": false,
+        "year": "2027"
+      },
+      {
+        "baseExteriorColor": "Red",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "318297",
+          "distance": {
+            "unit": "MILES",
+            "value": 1
+          },
+          "name": "CADILLAC OF MANHATTAN",
+          "postalCode": "10036"
+        },
+        "driveType": "AWD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GYKPNRLXTZ310987",
+        "images": [
+          {
+            "url": "https://cgi.cadillac.com/mmgprod-us/dynres/prove/image.gen?i=2026%2F6MB26%2F6MB26__1SC%2FGNT_0ST_1NF_1SC_1SZ_2NF_2ST_3ST_4NK_4ST_5A7_5FC_5ST_6X1_7X1_8X2_9L3_9X2_A2X_A44_A7J_AAB_ACH_AGG_AII_AKO_AL0_AQP_AR9_ARU_ASV_AT8_ATH_AVK_AVU_AXP_AYG_AZ7_B37_B71_B7T_B85_BOY_C5W_C70_CAV_CE1_CFD_CJ2_CMO_CPL_CTB_CTT_D06_D67_DA5_DD8_DEG_DXR_E20_EC6_EF7_EN0_EPH_FE2_FJP_GGC_H7D_HD7_HS1_IKP_IVE_J26_JBO_JCF_JSW_K28_K3Z_K4C_K6J_KA1_KI3_KRV_KSG_LHD_MAH_MDE_MF1_N38_N53_NAM_NC7_NE1_NF6_NZN_P9C_PAN_PAP_PDF_PPW_PSC_PZ8_QHM_R6P_R7T_R9M_R9N_RIA_RSR_S76_SBK_SLM_SSH_T4Y_T8Z_TAU_TB5_TDM_TGE_TQ5_TR7_U05_U2K_U5G_UBD_UBI_UBK_UCV_UE1_UEN_UEU_UFB_UG1_UGD_UGN_UH5_UIT_UKI_UKK_UKL_UKT_UKZ_ULM_UMN_UOW_UQG_URB_UTJ_UUA_UV2_UVZ_V07_V8D_V92_VFF_VGC_VK3_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_VV4_WNO_X0E_XFD_XL8_Y66_Y7C_YM8gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Cadillac",
+        "mileage": 10.0,
+        "model": "LYRIQ",
+        "packageOemCodes": [
+          "1SC",
+          "PDF"
+        ],
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "67044.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "67143.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "67044.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "67318.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "silhouetteImage": {
+          "url": "https://www.cadillac.com/shopping/public-assets/aec-web/cadillac/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "260471",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "468063",
+          "code": "6MB26_1SC",
+          "name": "Luxury"
+        },
+        "vehicleType": "SUV",
+        "wishlisted": false,
+        "year": "2026"
+      },
+      {
+        "baseExteriorColor": "White",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "318297",
+          "distance": {
+            "unit": "MILES",
+            "value": 1
+          },
+          "name": "CADILLAC OF MANHATTAN",
+          "postalCode": "10036"
+        },
+        "driveType": "AWD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GYKPURL7VZ300916",
+        "images": [
+          {
+            "url": "https://cgi.cadillac.com/mmgprod-us/dynres/prove/image.gen?i=2027%2F6MC26%2F6MC26__1SF%2FG4J_0ST_1NF_1SF_1SZ_2NF_2ST_3ST_4NK_4ST_5A7_5FC_5ST_6X1_7X1_8X2_9L3_9X2_A2X_A44_A7J_AAB_ACH_AGG_AII_AKO_AL0_AQP_AR9_ARU_ASV_AT8_ATH_AVK_AVU_AXP_AYG_AZ7_B37_B71_B7T_B88_BOY_C5W_C70_CAV_CE1_CFD_CJ2_CMO_CPL_CTB_CTT_D06_D67_D75_DA5_DD8_DEG_DXR_EC6_EF7_EN0_EPH_FE2_FJP_GGC_H7D_HD7_HS1_I27_IKP_IVE_JBO_JCF_JF5_JSW_K28_K3Z_K4C_K6J_KA1_KI3_KRV_KSG_LHD_MAH_MDB_MF1_N38_N53_NAM_NE1_NF6_P9C_PAN_PAP_PDF_PPW_PSC_PZ8_QHU_R9M_R9N_RD4_RIA_RSR_RYK_RYW_S76_SBK_SLM_SSH_T4Y_T8Z_TAU_TB5_TDM_TGE_TQ5_TR7_U05_U2K_U5G_UBD_UBI_UBK_UCV_UE1_UED_UEN_UEU_UFB_UG1_UGD_UGN_UH5_UIT_UKI_UKK_UKL_UKT_UKZ_ULM_UMN_UOW_UQG_URB_UTJ_UUA_UV2_UVX_UVZ_V07_V8D_V92_VFF_VGC_VK3_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_VV4_WNS_X0E_XFD_XL8_Y66_Y7C_YM8gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Cadillac",
+        "mileage": 10.0,
+        "model": "LYRIQ",
+        "packageOemCodes": [
+          "1SF",
+          "PDF"
+        ],
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "67226.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "67325.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "67226.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "67500.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "silhouetteImage": {
+          "url": "https://www.cadillac.com/shopping/public-assets/aec-web/cadillac/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "270006",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "485162",
+          "code": "6MC26_1SF",
+          "name": "Sport"
+        },
+        "vehicleType": "SUV",
+        "wishlisted": false,
+        "year": "2027"
+      },
+      {
+        "baseExteriorColor": "Black",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "318297",
+          "distance": {
+            "unit": "MILES",
+            "value": 1
+          },
+          "name": "CADILLAC OF MANHATTAN",
+          "postalCode": "10036"
+        },
+        "driveType": "AWD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GYKPNRL4TZ311651",
+        "images": [
+          {
+            "url": "https://cgi.cadillac.com/mmgprod-us/dynres/prove/image.gen?i=2026%2F6MB26%2F6MB26__1SC%2FGB8_0ST_1NF_1SC_1SZ_2NF_2ST_3ST_4NK_4ST_5A7_5CH_5FC_5ST_6X1_7X1_8X2_9L3_9X2_A2X_A44_A7J_AAB_ACH_AGG_AII_AKO_AL0_AQP_AR9_ARU_ASV_AT8_ATH_AVK_AVU_AXP_AYG_AZ7_B37_B71_B7T_B85_BOY_C5W_C70_CAV_CE1_CFD_CJ2_CMO_CPL_CTB_CTT_D06_D67_DA5_DD8_DEG_DXR_E20_EC6_EF7_EN0_EPH_FE2_FJP_GGC_H7D_HD7_HS1_IKP_IVE_J26_JBO_JCF_JSW_K28_K3Z_K4C_K6J_KA1_KI3_KRV_KSG_LHD_MAH_MDE_MF1_N38_N53_NAM_NE1_NF6_NZN_P9C_PAN_PAP_PDF_PPW_PSC_PZ8_QHM_R7T_R9M_R9N_RIA_RSR_RYU_S76_SBK_SLM_SSH_T4Y_T8Z_TAU_TB5_TDM_TGE_TQ5_TR7_U05_U2K_U5G_UBD_UBI_UBK_UCV_UE1_UEN_UEU_UFB_UG1_UGD_UGN_UH5_UIT_UKI_UKK_UKL_UKT_UKZ_ULM_UMN_UOW_UQG_URB_UTJ_UUA_UV2_UVZ_V07_V8D_V92_VFF_VGC_VK3_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_VV4_WNO_X0E_XFD_XL8_Y66_Y7C_YM8gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Cadillac",
+        "mileage": 1220.0,
+        "model": "LYRIQ",
+        "packageOemCodes": [
+          "1SC",
+          "PDF"
+        ],
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "67319.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "67418.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "67319.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "67593.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "silhouetteImage": {
+          "url": "https://www.cadillac.com/shopping/public-assets/aec-web/cadillac/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "L292",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {
+            "disclosure": "<p>Courtesy Transportation and Demo vehicles may have higher mileage than standard new vehicle inventory. Contact dealership for more information.</p>",
+            "value": "COURTESY_VEHICLE"
+          }
+        ],
+        "variant": {
+          "chromeStyleId": "468063",
+          "code": "6MB26_1SC",
+          "name": "Luxury"
+        },
+        "vehicleType": "SUV",
+        "wishlisted": false,
+        "year": "2026"
+      },
+      {
+        "baseExteriorColor": "Silver",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "318297",
+          "distance": {
+            "unit": "MILES",
+            "value": 1
+          },
+          "name": "CADILLAC OF MANHATTAN",
+          "postalCode": "10036"
+        },
+        "driveType": "AWD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GYKPYRL2VZ301740",
+        "images": [
+          {
+            "url": "https://cgi.cadillac.com/mmgprod-us/dynres/prove/image.gen?i=2027%2F6MC26%2F6MC26__1SK%2FGXD_0ST_1NF_1SK_1SZ_2NF_2ST_3ST_41T_4NK_4ST_5A7_5FC_5JR_5ST_6X1_7X1_8X2_9L3_9T9_9X2_A2X_A44_A7K_A9U_AAB_ACH_AF6_AGG_AII_AKE_AKO_AL0_AQP_AR9_ARU_ASV_AT8_ATH_AVK_AVU_AXP_AYG_AZ7_B37_B71_B7G_B88_BOY_C5W_C70_C77_CAJ_CE1_CJ4_CMO_CPL_CTB_CTT_CWA_CWM_D06_D67_D75_DA5_DEG_DRZ_DXR_EC6_EF7_EN0_EPH_FE2_FJP_GGC_H9G_HD7_HS1_I27_IKP_IVE_JBO_JCF_JF5_JSW_K28_K3Z_K4C_K6J_KA1_KA6_KI3_KI6_KRV_KSG_KU9_LHD_MAH_MDB_MF1_N38_N53_NAM_NE1_NF6_NKR_NVS_P9C_PAN_PAP_PB4_PCH_PDB_PJ6_PPW_PSC_PZ8_QHN_R9M_R9N_RIK_RSR_RYJ_RYK_RYW_S3I_S76_SBK_SET_SLM_SSH_T4Y_T8Z_TAU_TC2_TDM_TGE_TQ5_TR7_U05_U2K_U5G_UAS_UBD_UBI_UBK_UCV_UE1_UED_UEN_UEU_UFB_UG1_UGD_UGN_UH5_UKI_UKK_UKL_UKT_UKZ_ULM_UMN_UOW_UQP_URB_USK_UTJ_UTR_UTU_UTV_UUA_UV2_UVX_UVZ_V07_V8D_V92_VFF_VGC_VK3_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_VV4_WNS_X0E_XFD_XL8_Y40_Y66_Y7C_YM8gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Cadillac",
+        "mileage": 10.0,
+        "model": "LYRIQ",
+        "packageOemCodes": [
+          "1SK",
+          "PCH",
+          "PDB"
+        ],
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "84886.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "84985.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "84886.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "85160.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "silhouetteImage": {
+          "url": "https://www.cadillac.com/shopping/public-assets/aec-web/cadillac/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "270015",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "485168",
+          "code": "6MC26_1SK",
+          "name": "Signature Sport"
+        },
+        "vehicleType": "SUV",
+        "wishlisted": false,
+        "year": "2027"
+      },
+      {
+        "baseExteriorColor": "Silver",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "318297",
+          "distance": {
+            "unit": "MILES",
+            "value": 1
+          },
+          "name": "CADILLAC OF MANHATTAN",
+          "postalCode": "10036"
+        },
+        "driveType": "AWD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GYKPYRL5VZ301750",
+        "images": [
+          {
+            "url": "https://cgi.cadillac.com/mmgprod-us/dynres/prove/image.gen?i=2027%2F6MC26%2F6MC26__1SK%2FGXD_0ST_1NF_1SK_1SZ_2NF_2ST_3ST_41T_4NK_4ST_5A7_5FC_5JR_5ST_6X1_7X1_8X2_9L3_9T9_9X2_A2X_A44_A7K_A9U_AAB_ACH_AF6_AGG_AII_AKE_AKO_AL0_AQP_AR9_ARU_ASV_AT8_ATH_AVK_AVU_AXP_AYG_AZ7_B37_B71_B7G_B88_BOY_C5W_C70_C77_CAJ_CE1_CJ4_CMO_CPL_CTB_CTT_CWA_CWM_D06_D67_D75_DA5_DEG_DRZ_DXR_EC6_EF7_EN0_EPH_FE2_FJP_GGC_H9G_HD7_HS1_I27_IKP_IVE_JBO_JCF_JF5_JSW_K28_K3Z_K4C_K6J_KA1_KA6_KI3_KI6_KRV_KSG_KU9_LHD_MAH_MDB_MF1_N38_N53_NAM_NE1_NF6_NKR_NVS_P9C_PAN_PAP_PB4_PCH_PDB_PJ6_PPW_PSC_PZ8_QHN_R9M_R9N_RIK_RSR_RYJ_RYK_RYW_S3I_S76_SBK_SET_SLM_SSH_T4Y_T8Z_TAU_TC2_TDM_TGE_TQ5_TR7_U05_U2K_U5G_UAS_UBD_UBI_UBK_UCV_UE1_UED_UEN_UEU_UFB_UG1_UGD_UGN_UH5_UKI_UKK_UKL_UKT_UKZ_ULM_UMN_UOW_UQP_URB_USK_UTJ_UTR_UTU_UTV_UUA_UV2_UVX_UVZ_V07_V8D_V92_VFF_VGC_VK3_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_VV4_WNS_X0E_XFD_XL8_Y40_Y66_Y7C_YM8gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Cadillac",
+        "mileage": 10.0,
+        "model": "LYRIQ",
+        "packageOemCodes": [
+          "1SK",
+          "PCH",
+          "PDB"
+        ],
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "84886.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "84985.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "84886.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "85160.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "silhouetteImage": {
+          "url": "https://www.cadillac.com/shopping/public-assets/aec-web/cadillac/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "270016",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "485168",
+          "code": "6MC26_1SK",
+          "name": "Signature Sport"
+        },
+        "vehicleType": "SUV",
+        "wishlisted": false,
+        "year": "2027"
+      },
+      {
+        "baseExteriorColor": "White",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "318297",
+          "distance": {
+            "unit": "MILES",
+            "value": 1
+          },
+          "name": "CADILLAC OF MANHATTAN",
+          "postalCode": "10036"
+        },
+        "driveType": "AWD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GYKPYRL4VZ301917",
+        "images": [
+          {
+            "url": "https://cgi.cadillac.com/mmgprod-us/dynres/prove/image.gen?i=2027%2F6MC26%2F6MC26__1SK%2FG4J_0ST_1NF_1SK_1SZ_2NF_2ST_3ST_41T_4FB_4ST_5A7_5FC_5JR_5ST_6X1_7X1_8X2_9L3_9T9_9X2_A2X_A44_A7K_A9U_AAB_ACH_AF6_AGG_AII_AKE_AKO_AL0_AQP_AR9_ARU_ASV_AT8_ATH_AVK_AVU_AXP_AYG_AZ7_B37_B71_B7G_B88_BOY_C5W_C70_C77_CAJ_CE1_CJ4_CMO_CPL_CTB_CTT_CWA_CWM_D06_D67_D75_DA5_DEG_DRZ_DXR_EC6_EF7_EN0_EPH_FE2_FJP_GGC_HD7_HKK_HS1_I27_IKP_IVE_JBO_JCF_JF5_JSW_K28_K3Z_K4C_K6J_KA1_KA6_KI3_KI6_KRV_KSG_KU9_LHD_MAH_MDB_MF1_N38_N53_NAM_NE1_NF6_NKR_NVS_P9C_PAN_PAP_PB4_PCH_PDB_PJ6_PPW_PSC_PZ8_QHN_R9M_R9N_RIK_RSR_RYJ_RYK_RYW_S3I_S76_SBK_SET_SLM_SSH_T4Y_T8Z_TAU_TC2_TDM_TGE_TQ5_TR7_U05_U2K_U5G_UAS_UBD_UBI_UBK_UCV_UE1_UED_UEN_UEU_UFB_UG1_UGD_UGN_UH5_UKI_UKK_UKL_UKT_UKZ_ULM_UMN_UOW_UQP_URB_USK_UTJ_UTR_UTU_UTV_UUA_UV2_UVX_UVZ_V07_V8D_V92_VFF_VGC_VK3_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_VV4_WNS_X0E_XFD_XL8_Y40_Y66_Y7C_YM8gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Cadillac",
+        "mileage": 10.0,
+        "model": "LYRIQ",
+        "packageOemCodes": [
+          "1SK",
+          "PCH",
+          "PDB"
+        ],
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "86211.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "86310.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "86211.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "86485.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "silhouetteImage": {
+          "url": "https://www.cadillac.com/shopping/public-assets/aec-web/cadillac/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "270018",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "485168",
+          "code": "6MC26_1SK",
+          "name": "Signature Sport"
+        },
+        "vehicleType": "SUV",
+        "wishlisted": false,
+        "year": "2027"
+      },
+      {
+        "baseExteriorColor": "White",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "318297",
+          "distance": {
+            "unit": "MILES",
+            "value": 1
+          },
+          "name": "CADILLAC OF MANHATTAN",
+          "postalCode": "10036"
+        },
+        "driveType": "AWD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GYKPYRL8VZ301922",
+        "images": [
+          {
+            "url": "https://cgi.cadillac.com/mmgprod-us/dynres/prove/image.gen?i=2027%2F6MC26%2F6MC26__1SK%2FG4J_0ST_1NF_1SK_1SZ_2NF_2ST_3ST_41T_4FB_4ST_5A7_5FC_5JR_5ST_6X1_7X1_8X2_9L3_9T9_9X2_A2X_A44_A7K_A9U_AAB_ACH_AF6_AGG_AII_AKE_AKO_AL0_AQP_AR9_ARU_ASV_AT8_ATH_AVK_AVU_AXP_AYG_AZ7_B37_B71_B7G_B88_BOY_C5W_C70_C77_CAJ_CE1_CJ4_CMO_CPL_CTB_CTT_CWA_CWM_D06_D67_D75_DA5_DEG_DRZ_DXR_EC6_EF7_EN0_EPH_FE2_FJP_GGC_HD7_HKK_HS1_I27_IKP_IVE_JBO_JCF_JF5_JSW_K28_K3Z_K4C_K6J_KA1_KA6_KI3_KI6_KRV_KSG_KU9_LHD_MAH_MDB_MF1_N38_N53_NAM_NE1_NF6_NKR_NVS_P9C_PAN_PAP_PB4_PCH_PDB_PJ6_PPW_PSC_PZ8_QHN_R9M_R9N_RIK_RSR_RYJ_RYK_RYW_S3I_S76_SBK_SET_SLM_SSH_T4Y_T8Z_TAU_TC2_TDM_TGE_TQ5_TR7_U05_U2K_U5G_UAS_UBD_UBI_UBK_UCV_UE1_UED_UEN_UEU_UFB_UG1_UGD_UGN_UH5_UKI_UKK_UKL_UKT_UKZ_ULM_UMN_UOW_UQP_URB_USK_UTJ_UTR_UTU_UTV_UUA_UV2_UVX_UVZ_V07_V8D_V92_VFF_VGC_VK3_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_VV4_WNS_X0E_XFD_XL8_Y40_Y66_Y7C_YM8gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Cadillac",
+        "mileage": 10.0,
+        "model": "LYRIQ",
+        "packageOemCodes": [
+          "1SK",
+          "PCH",
+          "PDB"
+        ],
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "86211.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "86310.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "86211.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "86485.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "silhouetteImage": {
+          "url": "https://www.cadillac.com/shopping/public-assets/aec-web/cadillac/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "270022",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "485168",
+          "code": "6MC26_1SK",
+          "name": "Signature Sport"
+        },
+        "vehicleType": "SUV",
+        "wishlisted": false,
+        "year": "2027"
+      },
+      {
+        "baseExteriorColor": "Silver",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "318324",
+          "distance": {
+            "unit": "MILES",
+            "value": 4
+          },
+          "name": "EMPIRE CADILLAC OF LONG ISLAND CITY",
+          "postalCode": "11101"
+        },
+        "driveType": "AWD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GYKPNRLXVZ306361",
+        "images": [
+          {
+            "url": "https://cgi.cadillac.com/mmgprod-us/dynres/prove/image.gen?i=2027%2F6MB26%2F6MB26__1SC%2FGXD_02P_0ST_1NF_1SC_1SZ_2NF_2ST_3ST_4CT_4ST_5A7_5FC_5ST_6X1_7X1_8X2_9L3_9X2_A2X_A44_A7J_AAB_ACH_AGG_AII_AKO_AL0_AQH_AQP_AR9_ARU_ASV_AT8_ATH_AVK_AVU_AXP_AYG_AZ7_B37_B71_B7T_B85_BOY_C5W_C70_CE1_CFD_CJ2_CMO_CPL_CTB_CTT_D06_D67_DA5_DD8_DEG_DXR_E20_EC6_EF7_EN0_EPH_FE2_FJP_GGC_H7E_HD7_HS1_I27_IKP_IVE_JBO_JCF_JF5_JSW_K28_K3Z_K4C_K6J_KA1_KI3_KRV_KSG_LHD_MAH_MDE_MF1_N38_N53_NAM_NE1_NF6_NZN_P9C_PAN_PAP_PEB_PPW_PSC_PZ8_QHU_R7X_R9M_R9N_RSR_RYK_RYN_RYW_S76_SBK_SLM_SSH_T4Y_T8Z_TAU_TB5_TDM_TGE_TQ5_TR7_U05_U2K_U5G_UBD_UBI_UBK_UCV_UE1_UED_UEN_UEU_UFB_UG1_UGD_UGN_UH5_UIT_UKI_UKK_UKL_UKT_UKZ_ULM_UMN_UOW_UQG_URB_UTJ_UUA_UV2_UVX_UVZ_V07_V8D_V92_VFF_VGC_VK3_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_VRV_VV4_W2D_WNS_X0E_XFD_XL8_Y66_Y7C_YM8gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Cadillac",
+        "mileage": 2.0,
+        "model": "LYRIQ",
+        "packageOemCodes": [
+          "1SC",
+          "PEB"
+        ],
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "65829.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "65829.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "65829.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "66004.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "silhouetteImage": {
+          "url": "https://www.cadillac.com/shopping/public-assets/aec-web/cadillac/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "C270040",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "485153",
+          "code": "6MB26_1SC",
+          "name": "Luxury"
+        },
+        "vehicleType": "SUV",
+        "wishlisted": false,
+        "year": "2027"
+      },
+      {
+        "baseExteriorColor": "Silver",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "318324",
+          "distance": {
+            "unit": "MILES",
+            "value": 4
+          },
+          "name": "EMPIRE CADILLAC OF LONG ISLAND CITY",
+          "postalCode": "11101"
+        },
+        "driveType": "AWD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GYKPNRL2VZ305687",
+        "images": [
+          {
+            "url": "https://cgi.cadillac.com/mmgprod-us/dynres/prove/image.gen?i=2027%2F6MB26%2F6MB26__1SC%2FGXD_02P_0ST_1NF_1SC_1SZ_2NF_2ST_3ST_41T_4NK_4ST_5A7_5FC_5ST_6X1_7X1_8X2_9L3_9X2_A2X_A44_A7J_AAB_ACH_AGG_AII_AKO_AL0_AQH_AQP_AR9_ARU_ASV_AT8_ATH_AVK_AVU_AXP_AYG_AZ7_B37_B71_B7T_B85_BOY_C5W_C70_CAV_CE1_CFD_CJ2_CMO_CPL_CTB_CTT_D06_D67_DA5_DD8_DEG_DXR_E20_EC6_EF7_EN0_EPH_FE2_FJP_GGC_H7D_HD7_HS1_I27_IKP_IVE_JBO_JCF_JF5_JSW_K28_K3Z_K4C_K6J_KA1_KI3_KRV_KSG_LHD_MAH_MDE_MF1_N38_N53_NAM_NE1_NF6_NZN_P9C_PAN_PAP_PDF_PPW_PSC_PZ8_QHU_R9M_R9N_RIA_RSR_RYK_RYN_RYW_S76_SBK_SLM_SSH_T4Y_T8Z_TAU_TB5_TDM_TGE_TQ5_TR7_U05_U2K_U5G_UBD_UBI_UBK_UCV_UE1_UED_UEN_UEU_UFB_UG1_UGD_UGN_UH5_UIT_UKI_UKK_UKL_UKT_UKZ_ULM_UMN_UOW_UQG_URB_UTJ_UUA_UV2_UVX_UVZ_V07_V8D_V92_VFF_VGC_VK3_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_VRV_VV4_W2D_WNS_X0E_XFD_XL8_Y66_Y7C_YM8gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Cadillac",
+        "mileage": 5.0,
+        "model": "LYRIQ",
+        "packageOemCodes": [
+          "1SC",
+          "PDF"
+        ],
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "66974.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "66974.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "66974.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "67149.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "silhouetteImage": {
+          "url": "https://www.cadillac.com/shopping/public-assets/aec-web/cadillac/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "C270034",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "485153",
+          "code": "6MB26_1SC",
+          "name": "Luxury"
+        },
+        "vehicleType": "SUV",
+        "wishlisted": false,
+        "year": "2027"
+      },
+      {
+        "baseExteriorColor": "Black",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "318324",
+          "distance": {
+            "unit": "MILES",
+            "value": 4
+          },
+          "name": "EMPIRE CADILLAC OF LONG ISLAND CITY",
+          "postalCode": "11101"
+        },
+        "driveType": "AWD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GYKPNRL9VZ307078",
+        "images": [
+          {
+            "url": "https://cgi.cadillac.com/mmgprod-us/dynres/prove/image.gen?i=2027%2F6MB26%2F6MB26__1SC%2FGB8_02P_0ST_1NF_1SC_1SZ_2NF_2ST_3ST_4NK_4ST_5A7_5FC_5ST_6X1_7X1_8X2_9L3_9X2_A2X_A44_A7J_AAB_ACH_AGG_AII_AKO_AL0_AQH_AQP_AR9_ARU_ASV_AT8_ATH_AVK_AVU_AXP_AYG_AZ7_B37_B71_B7T_B85_BOY_C5W_C70_CAV_CE1_CFD_CJ2_CMO_CPL_CTB_CTT_D06_D67_DA5_DD8_DEG_DXR_E20_EC6_EF7_EN0_EPH_FE2_FJP_GGC_H7D_HD7_HS1_I27_IKP_IVE_JBO_JCF_JF5_JSW_K28_K3Z_K4C_K6J_KA1_KI3_KRV_KSG_LHD_MAH_MDE_MF1_N38_N53_NAM_NE1_NF6_NZN_P9C_PAN_PAP_PDF_PEB_PPW_PSC_PZ8_QHU_R9M_R9N_RIA_RSR_RYK_RYN_RYW_S76_SBK_SLM_SSH_T4Y_T8Z_TAU_TB5_TDM_TGE_TQ5_TR7_U05_U2K_U5G_UBD_UBI_UBK_UCV_UE1_UED_UEN_UEU_UFB_UG1_UGD_UGN_UH5_UIT_UKI_UKK_UKL_UKT_UKZ_ULM_UMN_UOW_UQG_URB_UTJ_UUA_UV2_UVX_UVZ_V07_V8D_V92_VFF_VGC_VK3_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_VRV_VV4_W2D_WNS_X0E_XFD_XL8_Y66_Y7C_YM8gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Cadillac",
+        "mileage": 2.0,
+        "model": "LYRIQ",
+        "packageOemCodes": [
+          "1SC",
+          "PEB",
+          "PDF"
+        ],
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "67004.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "67004.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "67004.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "67179.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "silhouetteImage": {
+          "url": "https://www.cadillac.com/shopping/public-assets/aec-web/cadillac/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "C270049",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "485153",
+          "code": "6MB26_1SC",
+          "name": "Luxury"
+        },
+        "vehicleType": "SUV",
+        "wishlisted": false,
+        "year": "2027"
+      },
+      {
+        "baseExteriorColor": "Silver",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "318324",
+          "distance": {
+            "unit": "MILES",
+            "value": 4
+          },
+          "name": "EMPIRE CADILLAC OF LONG ISLAND CITY",
+          "postalCode": "11101"
+        },
+        "driveType": "AWD",
+        "fuelType": "Electric Fuel System",
+        "id": "1GYKPNRL9VZ306352",
+        "images": [
+          {
+            "url": "https://cgi.cadillac.com/mmgprod-us/dynres/prove/image.gen?i=2027%2F6MB26%2F6MB26__1SC%2FGXD_02P_0ST_1NF_1SC_1SZ_2NF_2ST_3ST_41T_4CT_4ST_5A7_5CH_5FC_5ST_6X1_7X1_8X2_9L3_9X2_A2X_A44_A7J_AAB_ACH_AGG_AII_AKO_AL0_AQH_AQP_AR9_ARU_ASV_AT8_ATH_AVK_AVU_AXP_AYG_AZ7_B37_B71_B7T_B85_BOY_C5W_C70_CAV_CE1_CFD_CJ2_CMO_CPL_CTB_CTT_D06_D67_DA5_DD8_DEG_DXR_E20_EC6_EF7_EN0_EPH_FE2_FJP_GGC_H7E_HD7_HS1_I27_IKP_IVE_JBO_JCF_JF5_JSW_K28_K3Z_K4C_K6J_KA1_KI3_KRV_KSG_LHD_MAH_MDE_MF1_N38_N53_NAM_NE1_NF6_NZN_P9C_PAN_PAP_PDF_PEC_PPW_PSC_PZ8_QHU_R7X_R9M_R9N_RIA_RSR_RYK_RYW_S76_SBK_SLM_SSH_T4Y_T8Z_TAU_TB5_TDM_TGE_TQ5_TR7_U05_U2K_U5G_UBD_UBI_UBK_UCV_UE1_UED_UEN_UEU_UFB_UG1_UGD_UGN_UH5_UIT_UKI_UKK_UKL_UKT_UKZ_ULM_UMN_UOW_UQG_URB_UTJ_UUA_UV2_UVX_UVZ_V07_V8D_V92_VFF_VGC_VK3_VRF_VRG_VRH_VRJ_VRK_VRL_VRM_VRN_VRR_VRV_VV4_W2D_WNS_X0E_XFD_XL8_Y66_Y7C_YM8gmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Cadillac",
+        "mileage": 2.0,
+        "model": "LYRIQ",
+        "packageOemCodes": [
+          "1SC",
+          "PEC",
+          "PDF"
+        ],
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "67757.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "67757.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "67757.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "67932.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "silhouetteImage": {
+          "url": "https://www.cadillac.com/shopping/public-assets/aec-web/cadillac/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "C270039",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "485153",
+          "code": "6MB26_1SC",
+          "name": "Luxury"
+        },
+        "vehicleType": "SUV",
+        "wishlisted": false,
+        "year": "2027"
+      }
+    ],
+    "pagination": {
+      "nextPageToken": "WzExLjAsMjAwLDY0NjMuNTM4NjczNzEyMjA5LDEsNjc5MzIuMCwxNzkyNjQzMzY0OTQ0LDExLjAsIjFHWUtQTlJMOVZaMzA2MzUyIl0=",
+      "size": 20
+    }
+  },
+  "status": "success"
+}

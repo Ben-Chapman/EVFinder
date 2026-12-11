@@ -1,0 +1,1392 @@
+{
+  "data": {
+    "count": 502,
+    "hits": [
+      {
+        "baseExteriorColor": "Gray",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "259910",
+          "distance": {
+            "unit": "MILES",
+            "value": 7
+          },
+          "name": "CHEVROLET VAN NUYS",
+          "postalCode": "914013319"
+        },
+        "driveType": "FWD",
+        "fuelType": "Electric Fuel System",
+        "id": "1G1FY6EV3VF127719",
+        "images": [
+          {
+            "url": "https://cgi.chevrolet.com/mmgprod-us/dynres/prove/image.gen?i=2027%2F1FF48%2F1FF48__2LT%2FGXD_0ST_1NF_1SZ_2LT_2NF_2ST_3ST_4AA_4ST_5A7_5FC_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2V_A64_A69_A70_A7H_AAL_AED_AEQ_AGJ_AII_AKP_AKX_AL0_AQP_AR7_ARS_ASV_AU3_AVJ_AXG_AXJ_AY0_B32_B33_B9U_BAG_BAH_BTT_BTV_C23_C25_C35_C49_C68_C74_C97_CBT_CTB_D06_D31_D75_D8M_DLF_DMR_DV0_E21_E22_E27_EF7_EJW_EN0_EPH_FAI_FE5_FJP_FJQ_FWD_FX3_GK8_H1N_HPB_HS1_I27_IVE_J67_J71_JM8_K12_K28_K5W_KRV_KSG_KTF_KTI_KWP_LHD_MAH_MF1_MM1_MUQ_N37_N52_NAM_NCH_NF6_NJ1_P3H_P9D_PSC_QBS_R9N_R9W_RSB_RSR_SBK_SLM_T4L_T7E_T83_T8Z_TDM_TQ5_TT9_TUI_TW5_U04_U25_U2K_U5G_UBI_UBJ_UC1_UC3_UD7_UE1_UED_UEU_UFA_UFB_UGM_UGN_UH5_UHG_UHH_UJM_UKI_UKM_UKT_UOW_UQ3_UQL_URF_URL_UTJ_UUQ_UUT_UVB_UVZ_V8D_VEE_VIX_VIY_VJQ_VJR_VK3_VNU_VRF_VRG_VRH_VRK_VRL_VRM_VRN_VRR_VV4_VWX_WNB_WNS_WU5_XL8_YF5_ZPNgmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Chevrolet",
+        "mileage": 0.0,
+        "model": "Bolt",
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "28995.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "28995.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "28995.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "29117.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "rearWheel": "Single",
+        "silhouetteImage": {
+          "url": "https://www.chevrolet.com/shopping/public-assets/aec-web/chevrolet/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "870176",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "481899",
+          "code": "1FF48_2LT",
+          "name": "LT"
+        },
+        "vehicleType": "SUV",
+        "wishlisted": false,
+        "year": "2027"
+      },
+      {
+        "baseExteriorColor": "Black",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "259910",
+          "distance": {
+            "unit": "MILES",
+            "value": 7
+          },
+          "name": "CHEVROLET VAN NUYS",
+          "postalCode": "914013319"
+        },
+        "driveType": "FWD",
+        "fuelType": "Electric Fuel System",
+        "id": "1G1FY6EV0VF129458",
+        "images": [
+          {
+            "url": "https://cgi.chevrolet.com/mmgprod-us/dynres/prove/image.gen?i=2027%2F1FF48%2F1FF48__2LT%2FGB8_0ST_1NF_1SZ_2LT_2NF_2ST_3ST_4AA_4ST_5A7_5FC_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2V_A64_A69_A70_A7H_AAL_AED_AEQ_AGJ_AII_AKP_AKX_AL0_AQP_AR7_ARS_ASV_AU3_AVJ_AXG_AXJ_AY0_B9U_BAG_BAH_BTT_BTV_C23_C25_C35_C49_C68_C74_C97_CBT_CTB_D06_D31_D75_D8M_DLF_DMR_DV0_E21_E22_E27_EF7_EJW_EN0_EPH_FAI_FE5_FJP_FJQ_FWD_FX3_GK8_H1N_HPB_HS1_I27_IVE_J67_J71_JM8_K12_K28_K5W_KRV_KSG_KTF_KTI_KWP_LHD_MAH_MF1_MM1_MUQ_N37_N52_NAM_NCH_NF6_NJ1_P3H_P9D_PEB_PSC_QBS_R9N_R9W_RSB_RSR_RYK_RYW_SBK_SLM_T4L_T7E_T83_T8Z_TDM_TQ5_TT9_TUI_TW5_U04_U25_U2K_U5G_UBI_UBJ_UC1_UC3_UD7_UE1_UED_UEU_UFA_UFB_UGM_UGN_UH5_UHG_UHH_UJM_UKI_UKM_UKT_UOW_UQ3_UQL_URF_URL_UTJ_UUQ_UUT_UVB_UVZ_V8D_VAV_VEE_VIX_VIY_VJQ_VJR_VK3_VLI_VNU_VRF_VRG_VRH_VRK_VRL_VRM_VRN_VRR_VV4_VWX_W0L_WNB_WNS_WU5_XL8_YF5_YM8_ZPNgmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Chevrolet",
+        "mileage": 0.0,
+        "model": "Bolt",
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "29953.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "29953.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "29953.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "30075.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "rearWheel": "Single",
+        "silhouetteImage": {
+          "url": "https://www.chevrolet.com/shopping/public-assets/aec-web/chevrolet/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "870215",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "481899",
+          "code": "1FF48_2LT",
+          "name": "LT"
+        },
+        "vehicleType": "SUV",
+        "wishlisted": false,
+        "year": "2027"
+      },
+      {
+        "baseExteriorColor": "Orange",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "259910",
+          "distance": {
+            "unit": "MILES",
+            "value": 7
+          },
+          "name": "CHEVROLET VAN NUYS",
+          "postalCode": "914013319"
+        },
+        "driveType": "FWD",
+        "fuelType": "Electric Fuel System",
+        "id": "1G1FY6EV2VF128716",
+        "images": [
+          {
+            "url": "https://cgi.chevrolet.com/mmgprod-us/dynres/prove/image.gen?i=2027%2F1FF48%2F1FF48__2LT%2FGAG_0ST_1NF_1SZ_2LT_2NF_2ST_3ST_4AA_4ST_5A7_5FC_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A64_A69_A70_A7H_AAL_AED_AEQ_AGJ_AII_AKP_AKX_AL0_AQP_AR7_ARS_ASV_AU3_AVJ_AXG_AXJ_AY0_B32_B33_B9U_BAG_BAH_BTT_BTV_C23_C25_C35_C49_C68_C74_C97_CBT_CTB_D06_D75_D8M_DD8_DLF_DMR_DV0_E21_E22_E27_EF7_EJW_EN0_EPH_FAI_FE5_FJP_FJQ_FWD_FX3_GK8_H1N_HPB_HS1_I27_IVE_J67_J71_JM8_K12_K28_K5W_KA1_KI3_KRV_KSG_KTF_KTI_KWP_LHD_MAH_MF1_MM1_MUQ_N37_N5E_NAM_NCH_NF6_NJ1_P3H_P9D_PEB_PSC_QBS_R9N_R9W_RSB_RSR_RYK_RYW_SBK_SLM_T4L_T7E_T83_T8Z_TDM_TQ5_TT9_TUI_TW5_U04_U25_U2K_U5G_UBI_UBJ_UC1_UC3_UD7_UE1_UED_UEU_UFA_UFB_UGM_UGN_UH5_UHG_UHH_UJM_UKI_UKM_UKT_UOW_UQ3_UQL_URF_URL_UTJ_UUQ_UUT_UVB_UVZ_V8D_VEE_VIX_VIY_VJQ_VJR_VK3_VNU_VRF_VRG_VRH_VRK_VRL_VRM_VRN_VRR_VV4_VWX_WNB_WNS_WU5_XL8_Y55_YF5_YM8_ZPNgmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Chevrolet",
+        "mileage": 0.0,
+        "model": "Bolt",
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "30388.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "30388.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "30388.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "30510.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "rearWheel": "Single",
+        "silhouetteImage": {
+          "url": "https://www.chevrolet.com/shopping/public-assets/aec-web/chevrolet/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "870197",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "481899",
+          "code": "1FF48_2LT",
+          "name": "LT"
+        },
+        "vehicleType": "SUV",
+        "wishlisted": false,
+        "year": "2027"
+      },
+      {
+        "baseExteriorColor": "Black",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "259910",
+          "distance": {
+            "unit": "MILES",
+            "value": 7
+          },
+          "name": "CHEVROLET VAN NUYS",
+          "postalCode": "914013319"
+        },
+        "driveType": "FWD",
+        "fuelType": "Electric Fuel System",
+        "id": "1G1FY6EV0VF102289",
+        "images": [
+          {
+            "url": "https://cgi.chevrolet.com/mmgprod-us/dynres/prove/image.gen?i=2027%2F1FF48%2F1FF48__2LT%2FGB8_0ST_1NF_1SZ_2LT_2NF_2ST_3ST_4AA_4ST_5A7_5FC_5ST_6X1_7X1_8X2_9L3_9X2_A2X_A64_A69_A70_A7H_AAL_AED_AEQ_AGJ_AII_AKP_AKX_AL0_AQP_AR7_ARS_ASV_AU3_AVJ_AXG_AXJ_AY0_B32_B33_B9U_BAG_BAH_BTT_BTV_C23_C25_C35_C49_C68_C74_C97_CBT_CTB_D06_D75_D8M_DD8_DLF_DMR_E21_E22_E27_EF7_EJW_EN0_EPH_FAI_FE5_FJP_FJQ_FWD_FX3_GK8_H1N_HPB_HS1_I27_IVE_J67_J71_JM8_K12_K28_K5W_KA1_KI3_KRV_KSG_KTF_KTI_KWP_LHD_MAH_MF1_MM1_MUQ_N37_N5E_NAM_NC7_NCH_NF6_NJ1_P3H_P9D_PSC_QBS_R9N_RSB_RSR_SBK_SLM_T4L_T7E_T83_T8Z_TDM_TQ5_TT9_TUI_TW5_U04_U25_U2K_U5G_UBI_UBJ_UC1_UC3_UD7_UE1_UED_UEU_UFA_UFB_UGM_UGN_UH5_UHG_UHH_UJM_UKI_UKM_UKT_UOW_UQ3_UQL_URF_URL_UTJ_UUQ_UUT_UVB_UVZ_V8D_VEE_VIX_VIY_VJQ_VJR_VNU_VRF_VRG_VRH_VRK_VRL_VRM_VRN_VRR_VV4_VWX_WNB_WNS_WU5_XL8_Y55_YF5_ZPNgmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Chevrolet",
+        "mileage": 0.0,
+        "model": "Bolt",
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "30490.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "30490.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "29990.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "30612.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "rearWheel": "Single",
+        "silhouetteImage": {
+          "url": "https://www.chevrolet.com/shopping/public-assets/aec-web/chevrolet/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "870002",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "481899",
+          "code": "1FF48_2LT",
+          "name": "LT"
+        },
+        "vehicleType": "SUV",
+        "wishlisted": false,
+        "year": "2027"
+      },
+      {
+        "baseExteriorColor": "Black",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "259910",
+          "distance": {
+            "unit": "MILES",
+            "value": 7
+          },
+          "name": "CHEVROLET VAN NUYS",
+          "postalCode": "914013319"
+        },
+        "driveType": "FWD",
+        "fuelType": "Electric Fuel System",
+        "id": "1G1FY6EVXVF123957",
+        "images": [
+          {
+            "url": "https://cgi.chevrolet.com/mmgprod-us/dynres/prove/image.gen?i=2027%2F1FF48%2F1FF48__2LT%2FGB8_0ST_1NF_1SZ_2LT_2NF_2ST_3ST_4AA_4ST_5A7_5FC_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A64_A69_A70_A7H_AAL_AED_AEQ_AGJ_AII_AKP_AKX_AL0_AQP_AR7_ARS_ASV_AU3_AVJ_AXG_AXJ_AY0_B32_B33_B9U_BAG_BAH_BTT_BTV_C23_C25_C35_C49_C68_C74_C97_CBT_CTB_D06_D75_D8M_DA5_DD8_DLF_DMR_DV0_E21_E22_E27_EF7_EJW_EN0_EPH_FAI_FE5_FJP_FJQ_FWD_FX3_GK8_H2G_HPB_HS1_I27_IVE_J67_J71_JM8_K12_K28_K5W_KA1_KI3_KRV_KSG_KTF_KTI_KU1_KU3_KWP_LHD_MAH_MF1_MM1_MUQ_N37_N5E_NAM_NCH_NF6_NJ1_P3H_P9D_PSC_QBS_R9N_R9W_RSB_RSR_SBK_SLM_T4L_T7E_T83_T8Z_TDM_TQ5_TT9_TUI_TW5_U04_U25_U2K_U5G_UBI_UBJ_UC1_UC3_UD7_UE1_UED_UEU_UFA_UFB_UGM_UGN_UH5_UHG_UHH_UJM_UKI_UKM_UKT_UOW_UQ3_UQL_URF_URL_UTJ_UUQ_UUT_UVB_UVZ_V8D_VEE_VIX_VIY_VJQ_VJR_VK3_VNU_VRF_VRG_VRH_VRK_VRL_VRM_VRN_VRR_VV4_VWX_WNB_WNS_WU5_XL8_Y55_YF5_YSE_ZPNgmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Chevrolet",
+        "mileage": 0.0,
+        "model": "Bolt",
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "30785.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "30785.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "30785.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "30907.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "rearWheel": "Single",
+        "silhouetteImage": {
+          "url": "https://www.chevrolet.com/shopping/public-assets/aec-web/chevrolet/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "870113",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "481899",
+          "code": "1FF48_2LT",
+          "name": "LT"
+        },
+        "vehicleType": "SUV",
+        "wishlisted": false,
+        "year": "2027"
+      },
+      {
+        "baseExteriorColor": "Gray",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "259910",
+          "distance": {
+            "unit": "MILES",
+            "value": 7
+          },
+          "name": "CHEVROLET VAN NUYS",
+          "postalCode": "914013319"
+        },
+        "driveType": "FWD",
+        "fuelType": "Electric Fuel System",
+        "id": "1G1FY6EV4VF123842",
+        "images": [
+          {
+            "url": "https://cgi.chevrolet.com/mmgprod-us/dynres/prove/image.gen?i=2027%2F1FF48%2F1FF48__2LT%2FGXD_0ST_1NF_1SZ_2LT_2NF_2ST_3ST_4AA_4ST_5A7_5FC_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A64_A69_A70_A7H_AAL_AED_AEQ_AGJ_AII_AKP_AKX_AL0_AQP_AR7_ARS_ASV_AU3_AVJ_AXG_AXJ_AY0_B32_B33_B9U_BAG_BAH_BTT_BTV_C23_C25_C35_C49_C68_C74_C97_CBT_CTB_D06_D75_D8M_DA5_DD8_DLF_DMR_DV0_E21_E22_E27_EF7_EJW_EN0_EPH_FAI_FE5_FJP_FJQ_FWD_FX3_GK8_H2G_HPB_HS1_I27_IVE_J67_J71_JM8_K12_K28_K5W_KA1_KI3_KRV_KSG_KTF_KTI_KU1_KU3_KWP_LHD_MAH_MF1_MM1_MUQ_N37_N5E_NAM_NCH_NF6_NJ1_P3H_P9D_PSC_QBS_R9N_R9W_RSB_RSR_SBK_SLM_T4L_T7E_T83_T8Z_TDM_TQ5_TT9_TUI_TW5_U04_U25_U2K_U5G_UBI_UBJ_UC1_UC3_UD7_UE1_UED_UEU_UFA_UFB_UGM_UGN_UH5_UHG_UHH_UJM_UKI_UKM_UKT_UOW_UQ3_UQL_URF_URL_UTJ_UUQ_UUT_UVB_UVZ_V8D_VEE_VIX_VIY_VJQ_VJR_VK3_VNU_VRF_VRG_VRH_VRK_VRL_VRM_VRN_VRR_VV4_VWX_WNB_WNS_WU5_XL8_Y55_YF5_YSE_ZPNgmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Chevrolet",
+        "mileage": 0.0,
+        "model": "Bolt",
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "30785.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "30785.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "30785.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "30907.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "rearWheel": "Single",
+        "silhouetteImage": {
+          "url": "https://www.chevrolet.com/shopping/public-assets/aec-web/chevrolet/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "870114",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "481899",
+          "code": "1FF48_2LT",
+          "name": "LT"
+        },
+        "vehicleType": "SUV",
+        "wishlisted": false,
+        "year": "2027"
+      },
+      {
+        "baseExteriorColor": "Black",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "259910",
+          "distance": {
+            "unit": "MILES",
+            "value": 7
+          },
+          "name": "CHEVROLET VAN NUYS",
+          "postalCode": "914013319"
+        },
+        "driveType": "FWD",
+        "fuelType": "Electric Fuel System",
+        "id": "1G1FY6EV0VF123952",
+        "images": [
+          {
+            "url": "https://cgi.chevrolet.com/mmgprod-us/dynres/prove/image.gen?i=2027%2F1FF48%2F1FF48__2LT%2FGB8_0ST_1NF_1SZ_2LT_2NF_2ST_3ST_4AA_4ST_5A7_5FC_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A64_A69_A70_A7H_AAL_AED_AEQ_AGJ_AII_AKP_AKX_AL0_AQP_AR7_ARS_ASV_AU3_AVJ_AXG_AXJ_AY0_B32_B33_B9U_BAG_BAH_BTT_BTV_C23_C25_C35_C49_C68_C74_C97_CBT_CTB_D06_D75_D8M_DA5_DD8_DLF_DMR_DV0_E21_E22_E27_EF7_EJW_EN0_EPH_FAI_FE5_FJP_FJQ_FWD_FX3_GK8_H2G_HPB_HS1_I27_IVE_J67_J71_JM8_K12_K28_K5W_KA1_KI3_KRV_KSG_KTF_KTI_KU1_KU3_KWP_LHD_MAH_MF1_MM1_MUQ_N37_N5E_NAM_NCH_NF6_NJ1_P3H_P9D_PSC_QBS_R9N_R9W_RSB_RSR_SBK_SLM_T4L_T7E_T83_T8Z_TDM_TQ5_TT9_TUI_TW5_U04_U25_U2K_U5G_UBI_UBJ_UC1_UC3_UD7_UE1_UED_UEU_UFA_UFB_UGM_UGN_UH5_UHG_UHH_UJM_UKI_UKM_UKT_UOW_UQ3_UQL_URF_URL_UTJ_UUQ_UUT_UVB_UVZ_V8D_VEE_VIX_VIY_VJQ_VJR_VK3_VNU_VRF_VRG_VRH_VRK_VRL_VRM_VRN_VRR_VV4_VWX_WNB_WNS_WU5_XL8_Y55_YF5_YSE_ZPNgmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Chevrolet",
+        "mileage": 0.0,
+        "model": "Bolt",
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "30785.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "30785.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "30785.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "30907.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "rearWheel": "Single",
+        "silhouetteImage": {
+          "url": "https://www.chevrolet.com/shopping/public-assets/aec-web/chevrolet/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "870111",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "481899",
+          "code": "1FF48_2LT",
+          "name": "LT"
+        },
+        "vehicleType": "SUV",
+        "wishlisted": false,
+        "year": "2027"
+      },
+      {
+        "baseExteriorColor": "White",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "259910",
+          "distance": {
+            "unit": "MILES",
+            "value": 7
+          },
+          "name": "CHEVROLET VAN NUYS",
+          "postalCode": "914013319"
+        },
+        "driveType": "FWD",
+        "fuelType": "Electric Fuel System",
+        "id": "1G1FY6EV7VF124516",
+        "images": [
+          {
+            "url": "https://cgi.chevrolet.com/mmgprod-us/dynres/prove/image.gen?i=2027%2F1FF48%2F1FF48__2LT%2FGAZ_0ST_1NF_1SZ_2LT_2NF_2ST_3ST_4AA_4ST_5A7_5FC_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A64_A69_A70_A7H_AAL_AED_AEQ_AGJ_AII_AKP_AKX_AL0_AQP_AR7_ARS_ASV_AU3_AVJ_AXG_AXJ_AY0_B32_B33_B9U_BAG_BAH_BTT_BTV_C23_C25_C35_C49_C68_C74_C97_CBT_CTB_D06_D75_D8M_DA5_DD8_DLF_DMR_DV0_E21_E22_E27_EF7_EJW_EN0_EPH_FAI_FE5_FJP_FJQ_FWD_FX3_GK8_H2G_HPB_HS1_I27_IVE_J67_J71_JM8_K12_K28_K5W_KA1_KI3_KRV_KSG_KTF_KTI_KU1_KU3_KWP_LHD_MAH_MF1_MM1_MUQ_N37_N5E_NAM_NCH_NF6_NJ1_P3H_P9D_PSC_QBS_R9N_R9W_RSB_RSR_SBK_SLM_T4L_T7E_T83_T8Z_TDM_TQ5_TT9_TUI_TW5_U04_U25_U2K_U5G_UBI_UBJ_UC1_UC3_UD7_UE1_UED_UEU_UFA_UFB_UGM_UGN_UH5_UHG_UHH_UJM_UKI_UKM_UKT_UOW_UQ3_UQL_URF_URL_UTJ_UUQ_UUT_UVB_UVZ_V8D_VEE_VIX_VIY_VJQ_VJR_VK3_VNU_VRF_VRG_VRH_VRK_VRL_VRM_VRN_VRR_VV4_VWX_WNB_WNS_WU5_XL8_Y55_YF5_YSE_ZPNgmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Chevrolet",
+        "mileage": 0.0,
+        "model": "Bolt",
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "30785.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "30785.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "30785.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "30907.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "rearWheel": "Single",
+        "silhouetteImage": {
+          "url": "https://www.chevrolet.com/shopping/public-assets/aec-web/chevrolet/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "870126",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "481899",
+          "code": "1FF48_2LT",
+          "name": "LT"
+        },
+        "vehicleType": "SUV",
+        "wishlisted": false,
+        "year": "2027"
+      },
+      {
+        "baseExteriorColor": "White",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "259910",
+          "distance": {
+            "unit": "MILES",
+            "value": 7
+          },
+          "name": "CHEVROLET VAN NUYS",
+          "postalCode": "914013319"
+        },
+        "driveType": "FWD",
+        "fuelType": "Electric Fuel System",
+        "id": "1G1FY6EVXVF124526",
+        "images": [
+          {
+            "url": "https://cgi.chevrolet.com/mmgprod-us/dynres/prove/image.gen?i=2027%2F1FF48%2F1FF48__2LT%2FGAZ_0ST_1NF_1SZ_2LT_2NF_2ST_3ST_4AA_4ST_5A7_5FC_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A64_A69_A70_A7H_AAL_AED_AEQ_AGJ_AII_AKP_AKX_AL0_AQP_AR7_ARS_ASV_AU3_AVJ_AXG_AXJ_AY0_B32_B33_B9U_BAG_BAH_BTT_BTV_C23_C25_C35_C49_C68_C74_C97_CBT_CTB_D06_D75_D8M_DA5_DD8_DLF_DMR_DV0_E21_E22_E27_EF7_EJW_EN0_EPH_F_FAI_FE5_FJP_FJQ_FWD_FX3_GK8_H2G_HPB_HS1_I27_IVE_J67_J71_JM8_K12_K28_K5W_KA1_KI3_KRV_KSG_KTF_KTI_KU1_KU3_KWP_LHD_MAH_MF1_MM1_MUQ_N37_N5E_NAM_NCH_NF6_NJ1_P3H_P9D_PSC_QBS_R9N_R9W_RSB_RSR_SBK_SLM_T4L_T7E_T83_T8Z_TDM_TQ5_TT9_TUI_TW5_U04_U25_U2K_U5G_UBI_UBJ_UC1_UC3_UD7_UE1_UED_UEU_UFA_UFB_UGM_UGN_UH5_UHG_UHH_UJM_UKI_UKM_UKT_UOW_UQ3_UQL_URF_URL_UTJ_UUQ_UUT_UVB_UVZ_V8D_VEE_VIX_VIY_VJQ_VJR_VK3_VNU_VRF_VRG_VRH_VRK_VRL_VRM_VRN_VRR_VV4_VWX_WNB_WNS_WU5_XL8_Y55_YF5_YSE_ZPNgmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Chevrolet",
+        "mileage": 0.0,
+        "model": "Bolt",
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "30785.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "30785.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "30785.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "30907.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "rearWheel": "Single",
+        "silhouetteImage": {
+          "url": "https://www.chevrolet.com/shopping/public-assets/aec-web/chevrolet/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "870128",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "481899",
+          "code": "1FF48_2LT",
+          "name": "LT"
+        },
+        "vehicleType": "SUV",
+        "wishlisted": false,
+        "year": "2027"
+      },
+      {
+        "baseExteriorColor": "Green",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "259910",
+          "distance": {
+            "unit": "MILES",
+            "value": 7
+          },
+          "name": "CHEVROLET VAN NUYS",
+          "postalCode": "914013319"
+        },
+        "driveType": "FWD",
+        "fuelType": "Electric Fuel System",
+        "id": "1G1FY6EV0VF126950",
+        "images": [
+          {
+            "url": "https://cgi.chevrolet.com/mmgprod-us/dynres/prove/image.gen?i=2027%2F1FF48%2F1FF48__2LT%2FG49_0ST_1NF_1SZ_2LT_2NF_2ST_3ST_4AA_4ST_5A7_5FC_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A64_A69_A70_A7H_AAL_AED_AEQ_AGJ_AII_AKP_AKX_AL0_AQP_AR7_ARS_ASV_AU3_AVJ_AXG_AXJ_AY0_B32_B33_B9U_BAG_BAH_BTT_BTV_C23_C25_C35_C49_C68_C74_C97_CBT_CTB_D06_D75_D8M_DA5_DD8_DLF_DMR_DV0_E21_E22_E27_EF7_EJW_EN0_EPH_FAI_FE5_FJP_FJQ_FWD_FX3_GK8_H2G_HPB_HS1_I27_IVE_J67_J71_JM8_K12_K28_K5W_KA1_KI3_KRV_KSG_KTF_KTI_KU1_KU3_KWP_LHD_MAH_MF1_MM1_MUQ_N37_N5E_NAM_NCH_NF6_NJ1_P3H_P9D_PSC_QBS_R9N_R9W_RSB_RSR_SBK_SLM_T4L_T7E_T83_T8Z_TDM_TQ5_TT9_TUI_TW5_U04_U25_U2K_U5G_UBI_UBJ_UC1_UC3_UD7_UE1_UED_UEU_UFA_UFB_UGM_UGN_UH5_UHG_UHH_UJM_UKI_UKM_UKT_UOW_UQ3_UQL_URF_URL_UTJ_UUQ_UUT_UVB_UVZ_V8D_VEE_VIX_VIY_VJQ_VJR_VK3_VNU_VRF_VRG_VRH_VRK_VRL_VRM_VRN_VRR_VV4_VWX_WNB_WNS_WU5_XL8_Y55_YF5_YSE_ZPNgmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Chevrolet",
+        "mileage": 0.0,
+        "model": "Bolt",
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "30785.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "30785.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "30785.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "30907.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "rearWheel": "Single",
+        "silhouetteImage": {
+          "url": "https://www.chevrolet.com/shopping/public-assets/aec-web/chevrolet/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "870158",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "481899",
+          "code": "1FF48_2LT",
+          "name": "LT"
+        },
+        "vehicleType": "SUV",
+        "wishlisted": false,
+        "year": "2027"
+      },
+      {
+        "baseExteriorColor": "Gray",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "259910",
+          "distance": {
+            "unit": "MILES",
+            "value": 7
+          },
+          "name": "CHEVROLET VAN NUYS",
+          "postalCode": "914013319"
+        },
+        "driveType": "FWD",
+        "fuelType": "Electric Fuel System",
+        "id": "1G1FY6EV1VF126049",
+        "images": [
+          {
+            "url": "https://cgi.chevrolet.com/mmgprod-us/dynres/prove/image.gen?i=2027%2F1FF48%2F1FF48__2LT%2FGXD_0ST_1NF_1SZ_2LT_2NF_2ST_3ST_4AA_4ST_5A7_5FC_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A64_A69_A70_A7H_AAL_AED_AEQ_AGJ_AII_AKP_AKX_AL0_AQP_AR7_ARS_ASV_AU3_AVJ_AXG_AXJ_AY0_B9U_BAG_BAH_BTT_BTV_C23_C25_C35_C49_C68_C74_C97_CBT_CTB_D06_D75_D8M_DA5_DD8_DLF_DMR_DV0_E21_E22_E27_EF7_EJW_EN0_EPH_FAI_FE5_FJP_FJQ_FWD_FX3_GK8_H2G_HPB_HS1_I27_IVE_J67_J71_JM8_K12_K28_K5W_KA1_KI3_KRV_KSG_KTF_KTI_KU1_KU3_KWP_LHD_MAH_MF1_MM1_MUQ_N37_N5E_NAM_NCH_NF6_NJ1_P3H_P9D_PSC_QBS_R9N_R9W_RIA_RSB_RSR_SBK_SLM_T4L_T7E_T83_T8Z_TDM_TQ5_TT9_TUI_TW5_U04_U25_U2K_U5G_UBI_UBJ_UC1_UC3_UD7_UE1_UED_UEU_UFA_UFB_UGM_UGN_UH5_UHG_UHH_UJM_UKI_UKM_UKT_UOW_UQ3_UQL_URF_URL_UTJ_UUQ_UUT_UVB_UVZ_V8D_VEE_VIX_VIY_VJQ_VJR_VK3_VNU_VRF_VRG_VRH_VRK_VRL_VRM_VRN_VRR_VV4_VWX_WNB_WNS_WU5_XL8_Y55_YF5_YM8_YSE_ZPNgmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Chevrolet",
+        "mileage": 0.0,
+        "model": "Bolt",
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "31050.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "31050.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "31050.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "31172.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "rearWheel": "Single",
+        "silhouetteImage": {
+          "url": "https://www.chevrolet.com/shopping/public-assets/aec-web/chevrolet/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "870155",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "481899",
+          "code": "1FF48_2LT",
+          "name": "LT"
+        },
+        "vehicleType": "SUV",
+        "wishlisted": false,
+        "year": "2027"
+      },
+      {
+        "baseExteriorColor": "White",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "259910",
+          "distance": {
+            "unit": "MILES",
+            "value": 7
+          },
+          "name": "CHEVROLET VAN NUYS",
+          "postalCode": "914013319"
+        },
+        "driveType": "FWD",
+        "fuelType": "Electric Fuel System",
+        "id": "1G1FY6EV6VF126354",
+        "images": [
+          {
+            "url": "https://cgi.chevrolet.com/mmgprod-us/dynres/prove/image.gen?i=2027%2F1FF48%2F1FF48__2LT%2FGAZ_0ST_1NF_1SZ_2LT_2NF_2ST_3ST_4AA_4ST_5A7_5FC_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A64_A69_A70_A7H_AAL_AED_AEQ_AGJ_AII_AKP_AKX_AL0_AQP_AR7_ARS_ASV_AU3_AVJ_AXG_AXJ_AY0_B9U_BAG_BAH_BTT_BTV_C23_C25_C35_C49_C68_C74_C97_CBT_CTB_D06_D75_D8M_DA5_DD8_DLF_DMR_DV0_E21_E22_E27_EF7_EJW_EN0_EPH_FAI_FE5_FJP_FJQ_FWD_FX3_GK8_H2G_HPB_HS1_I27_IVE_J67_J71_JM8_K12_K28_K5W_KA1_KI3_KRV_KSG_KTF_KTI_KU1_KU3_KWP_LHD_MAH_MF1_MM1_MUQ_N37_N5E_NAM_NCH_NF6_NJ1_P3H_P9D_PSC_QBS_R9N_R9W_RIA_RSB_RSR_SBK_SLM_T4L_T7E_T83_T8Z_TDM_TQ5_TT9_TUI_TW5_U04_U25_U2K_U5G_UBI_UBJ_UC1_UC3_UD7_UE1_UED_UEU_UFA_UFB_UGM_UGN_UH5_UHG_UHH_UJM_UKI_UKM_UKT_UOW_UQ3_UQL_URF_URL_UTJ_UUQ_UUT_UVB_UVZ_V8D_VEE_VIX_VIY_VJQ_VJR_VK3_VNU_VRF_VRG_VRH_VRK_VRL_VRM_VRN_VRR_VV4_VWX_WNB_WNS_WU5_XL8_Y55_YF5_YM8_YSE_ZPNgmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Chevrolet",
+        "mileage": 0.0,
+        "model": "Bolt",
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "31050.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "31050.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "31050.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "31172.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "rearWheel": "Single",
+        "silhouetteImage": {
+          "url": "https://www.chevrolet.com/shopping/public-assets/aec-web/chevrolet/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "870152",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "481899",
+          "code": "1FF48_2LT",
+          "name": "LT"
+        },
+        "vehicleType": "SUV",
+        "wishlisted": false,
+        "year": "2027"
+      },
+      {
+        "baseExteriorColor": "White",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "259910",
+          "distance": {
+            "unit": "MILES",
+            "value": 7
+          },
+          "name": "CHEVROLET VAN NUYS",
+          "postalCode": "914013319"
+        },
+        "driveType": "FWD",
+        "fuelType": "Electric Fuel System",
+        "id": "1G1FY6EV1VF126357",
+        "images": [
+          {
+            "url": "https://cgi.chevrolet.com/mmgprod-us/dynres/prove/image.gen?i=2027%2F1FF48%2F1FF48__2LT%2FGAZ_0ST_1NF_1SZ_2LT_2NF_2ST_3ST_4AA_4ST_5A7_5FC_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A64_A69_A70_A7H_AAL_AED_AEQ_AGJ_AII_AKP_AKX_AL0_AQP_AR7_ARS_ASV_AU3_AVJ_AXG_AXJ_AY0_B9U_BAG_BAH_BTT_BTV_C23_C25_C35_C49_C68_C74_C97_CBT_CTB_D06_D75_D8M_DA5_DD8_DLF_DMR_DV0_E21_E22_E27_EF7_EJW_EN0_EPH_FAI_FE5_FJP_FJQ_FWD_FX3_GK8_H2G_HPB_HS1_I27_IVE_J67_J71_JM8_K12_K28_K5W_KA1_KI3_KRV_KSG_KTF_KTI_KU1_KU3_KWP_LHD_MAH_MF1_MM1_MUQ_N37_N5E_NAM_NCH_NF6_NJ1_P3H_P9D_PSC_QBS_R9N_R9W_RIA_RSB_RSR_SBK_SLM_T4L_T7E_T83_T8Z_TDM_TQ5_TT9_TUI_TW5_U04_U25_U2K_U5G_UBI_UBJ_UC1_UC3_UD7_UE1_UED_UEU_UFA_UFB_UGM_UGN_UH5_UHG_UHH_UJM_UKI_UKM_UKT_UOW_UQ3_UQL_URF_URL_UTJ_UUQ_UUT_UVB_UVZ_V8D_VEE_VIX_VIY_VJQ_VJR_VK3_VNU_VRF_VRG_VRH_VRK_VRL_VRM_VRN_VRR_VV4_VWX_WNB_WNS_WU5_XL8_Y55_YF5_YM8_YSE_ZPNgmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Chevrolet",
+        "mileage": 0.0,
+        "model": "Bolt",
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "31050.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "31050.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "31050.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "31172.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "rearWheel": "Single",
+        "silhouetteImage": {
+          "url": "https://www.chevrolet.com/shopping/public-assets/aec-web/chevrolet/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "870151",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "481899",
+          "code": "1FF48_2LT",
+          "name": "LT"
+        },
+        "vehicleType": "SUV",
+        "wishlisted": false,
+        "year": "2027"
+      },
+      {
+        "baseExteriorColor": "Blue",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "259910",
+          "distance": {
+            "unit": "MILES",
+            "value": 7
+          },
+          "name": "CHEVROLET VAN NUYS",
+          "postalCode": "914013319"
+        },
+        "driveType": "FWD",
+        "fuelType": "Electric Fuel System",
+        "id": "1G1FY6EV0VF126785",
+        "images": [
+          {
+            "url": "https://cgi.chevrolet.com/mmgprod-us/dynres/prove/image.gen?i=2027%2F1FF48%2F1FF48__2LT%2FGBJ_0ST_1NF_1SZ_2LT_2NF_2ST_3ST_4AA_4ST_5A7_5FC_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A64_A69_A70_A7H_AAL_AED_AEQ_AGJ_AII_AKP_AKX_AL0_AQP_AR7_ARS_ASV_AU3_AVJ_AXG_AXJ_AY0_B9U_BAG_BAH_BTT_BTV_C23_C25_C35_C49_C68_C74_C97_CBT_CTB_D06_D75_D8M_DA5_DD8_DLF_DMR_DV0_E21_E22_E27_EF7_EJW_EN0_EPH_FAI_FE5_FJP_FJQ_FWD_FX3_GK8_H2G_HPB_HS1_I27_IVE_J67_J71_JM8_K12_K28_K5W_KA1_KI3_KRV_KSG_KTF_KTI_KU1_KU3_KWP_LHD_MAH_MF1_MM1_MUQ_N37_N5E_NAM_NCH_NF6_NJ1_P3H_P9D_PSC_QBS_R9N_R9W_RIA_RSB_RSR_SBK_SLM_T4L_T7E_T83_T8Z_TDM_TQ5_TT9_TUI_TW5_U04_U25_U2K_U5G_UBI_UBJ_UC1_UC3_UD7_UE1_UED_UEU_UFA_UFB_UGM_UGN_UH5_UHG_UHH_UJM_UKI_UKM_UKT_UOW_UQ3_UQL_URF_URL_UTJ_UUQ_UUT_UVB_UVZ_V8D_VEE_VIX_VIY_VJQ_VJR_VK3_VNU_VRF_VRG_VRH_VRK_VRL_VRM_VRN_VRR_VV4_VWX_WNB_WNS_WU5_XL8_Y55_YF5_YM8_YSE_ZPNgmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Chevrolet",
+        "mileage": 0.0,
+        "model": "Bolt",
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "31050.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "31050.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "31050.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "31172.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "rearWheel": "Single",
+        "silhouetteImage": {
+          "url": "https://www.chevrolet.com/shopping/public-assets/aec-web/chevrolet/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "870157",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "481899",
+          "code": "1FF48_2LT",
+          "name": "LT"
+        },
+        "vehicleType": "SUV",
+        "wishlisted": false,
+        "year": "2027"
+      },
+      {
+        "baseExteriorColor": "Blue",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "259910",
+          "distance": {
+            "unit": "MILES",
+            "value": 7
+          },
+          "name": "CHEVROLET VAN NUYS",
+          "postalCode": "914013319"
+        },
+        "driveType": "FWD",
+        "fuelType": "Electric Fuel System",
+        "id": "1G1FY6EV0VF126771",
+        "images": [
+          {
+            "url": "https://cgi.chevrolet.com/mmgprod-us/dynres/prove/image.gen?i=2027%2F1FF48%2F1FF48__2LT%2FGBJ_0ST_1NF_1SZ_2LT_2NF_2ST_3ST_4AA_4ST_5A7_5FC_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A64_A69_A70_A7H_AAL_AED_AEQ_AGJ_AII_AKP_AKX_AL0_AQP_AR7_ARS_ASV_AU3_AVJ_AXG_AXJ_AY0_B9U_BAG_BAH_BTT_BTV_C23_C25_C35_C49_C68_C74_C97_CBT_CTB_D06_D75_D8M_DA5_DD8_DLF_DMR_DV0_E21_E22_E27_EF7_EJW_EN0_EPH_FAI_FE5_FJP_FJQ_FWD_FX3_GK8_H2G_HPB_HS1_I27_IVE_J67_J71_JM8_K12_K28_K5W_KA1_KI3_KRV_KSG_KTF_KTI_KU1_KU3_KWP_LHD_MAH_MF1_MM1_MUQ_N37_N5E_NAM_NCH_NF6_NJ1_P3H_P9D_PSC_QBS_R9N_R9W_RIA_RSB_RSR_SBK_SLM_T4L_T7E_T83_T8Z_TDM_TQ5_TT9_TUI_TW5_U04_U25_U2K_U5G_UBI_UBJ_UC1_UC3_UD7_UE1_UED_UEU_UFA_UFB_UGM_UGN_UH5_UHG_UHH_UJM_UKI_UKM_UKT_UOW_UQ3_UQL_URF_URL_UTJ_UUQ_UUT_UVB_UVZ_V8D_VEE_VIX_VIY_VJQ_VJR_VK3_VNU_VRF_VRG_VRH_VRK_VRL_VRM_VRN_VRR_VV4_VWX_WNB_WNS_WU5_XL8_Y55_YF5_YM8_YSE_ZPNgmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Chevrolet",
+        "mileage": 0.0,
+        "model": "Bolt",
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "31050.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "31050.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "31050.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "31172.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "rearWheel": "Single",
+        "silhouetteImage": {
+          "url": "https://www.chevrolet.com/shopping/public-assets/aec-web/chevrolet/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "870156",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "481899",
+          "code": "1FF48_2LT",
+          "name": "LT"
+        },
+        "vehicleType": "SUV",
+        "wishlisted": false,
+        "year": "2027"
+      },
+      {
+        "baseExteriorColor": "Green",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "259910",
+          "distance": {
+            "unit": "MILES",
+            "value": 7
+          },
+          "name": "CHEVROLET VAN NUYS",
+          "postalCode": "914013319"
+        },
+        "driveType": "FWD",
+        "fuelType": "Electric Fuel System",
+        "id": "1G1FY6EV9VF126963",
+        "images": [
+          {
+            "url": "https://cgi.chevrolet.com/mmgprod-us/dynres/prove/image.gen?i=2027%2F1FF48%2F1FF48__2LT%2FG49_0ST_1NF_1SZ_2LT_2NF_2ST_3ST_4AA_4ST_5A7_5FC_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A64_A69_A70_A7H_AAL_AED_AEQ_AGJ_AII_AKP_AKX_AL0_AQP_AR7_ARS_ASV_AU3_AVJ_AXG_AXJ_AY0_B9U_BAG_BAH_BTT_BTV_C23_C25_C35_C49_C68_C74_C97_CBT_CTB_D06_D75_D8M_DA5_DD8_DLF_DMR_DV0_E21_E22_E27_EF7_EJW_EN0_EPH_FAI_FE5_FJP_FJQ_FWD_FX3_GK8_H2G_HPB_HS1_I27_IVE_J67_J71_JM8_K12_K28_K5W_KA1_KI3_KRV_KSG_KTF_KTI_KU1_KU3_KWP_LHD_MAH_MF1_MM1_MUQ_N37_N5E_NAM_NCH_NF6_NJ1_P3H_P9D_PSC_QBS_R9N_R9W_RIA_RSB_RSR_SBK_SLM_T4L_T7E_T83_T8Z_TDM_TQ5_TT9_TUI_TW5_U04_U25_U2K_U5G_UBI_UBJ_UC1_UC3_UD7_UE1_UED_UEU_UFA_UFB_UGM_UGN_UH5_UHG_UHH_UJM_UKI_UKM_UKT_UOW_UQ3_UQL_URF_URL_UTJ_UUQ_UUT_UVB_UVZ_V8D_VEE_VIX_VIY_VJQ_VJR_VK3_VNU_VRF_VRG_VRH_VRK_VRL_VRM_VRN_VRR_VV4_VWX_WNB_WNS_WU5_XL8_Y55_YF5_YM8_YSE_ZPNgmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Chevrolet",
+        "mileage": 0.0,
+        "model": "Bolt",
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "31050.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "31050.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "31050.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "31172.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "rearWheel": "Single",
+        "silhouetteImage": {
+          "url": "https://www.chevrolet.com/shopping/public-assets/aec-web/chevrolet/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "870163",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "481899",
+          "code": "1FF48_2LT",
+          "name": "LT"
+        },
+        "vehicleType": "SUV",
+        "wishlisted": false,
+        "year": "2027"
+      },
+      {
+        "baseExteriorColor": "Blue",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "259910",
+          "distance": {
+            "unit": "MILES",
+            "value": 7
+          },
+          "name": "CHEVROLET VAN NUYS",
+          "postalCode": "914013319"
+        },
+        "driveType": "FWD",
+        "fuelType": "Electric Fuel System",
+        "id": "1G1FY6EV1VF128125",
+        "images": [
+          {
+            "url": "https://cgi.chevrolet.com/mmgprod-us/dynres/prove/image.gen?i=2027%2F1FF48%2F1FF48__2LT%2FGBJ_0ST_1NF_1SZ_2LT_2NF_2ST_3ST_4AA_4ST_5A7_5FC_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A64_A69_A70_A7H_AAL_AED_AEQ_AGJ_AII_AKP_AKX_AL0_AQP_AR7_ARS_ASV_AU3_AVJ_AXG_AXJ_AY0_B9U_BAG_BAH_BTT_BTV_C23_C25_C35_C49_C68_C74_C97_CBT_CTB_D06_D75_D8M_DA5_DD8_DLF_DMR_DV0_E21_E22_E27_EF7_EJW_EN0_EPH_FAI_FE5_FJP_FJQ_FWD_FX3_GK8_H2G_HPB_HS1_I27_IVE_J67_J71_JM8_K12_K28_K5W_KA1_KI3_KRV_KSG_KTF_KTI_KU1_KU3_KWP_LHD_MAH_MF1_MM1_MUQ_N37_N5E_NAM_NCH_NF6_NJ1_P3H_P9D_PSC_QBS_R9N_R9W_RIA_RSB_RSR_SBK_SLM_T4L_T7E_T83_T8Z_TDM_TQ5_TT9_TUI_TW5_U04_U25_U2K_U5G_UBI_UBJ_UC1_UC3_UD7_UE1_UED_UEU_UFA_UFB_UGM_UGN_UH5_UHG_UHH_UJM_UKI_UKM_UKT_UOW_UQ3_UQL_URF_URL_UTJ_UUQ_UUT_UVB_UVZ_V8D_VEE_VIX_VIY_VJQ_VJR_VK3_VNU_VRF_VRG_VRH_VRK_VRL_VRM_VRN_VRR_VV4_VWX_WNB_WNS_WU5_XL8_Y55_YF5_YM8_YSE_ZPNgmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Chevrolet",
+        "mileage": 0.0,
+        "model": "Bolt",
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "31050.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "31050.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "31050.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "31172.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "rearWheel": "Single",
+        "silhouetteImage": {
+          "url": "https://www.chevrolet.com/shopping/public-assets/aec-web/chevrolet/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "870178",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "481899",
+          "code": "1FF48_2LT",
+          "name": "LT"
+        },
+        "vehicleType": "SUV",
+        "wishlisted": false,
+        "year": "2027"
+      },
+      {
+        "baseExteriorColor": "Black",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "259910",
+          "distance": {
+            "unit": "MILES",
+            "value": 7
+          },
+          "name": "CHEVROLET VAN NUYS",
+          "postalCode": "914013319"
+        },
+        "driveType": "FWD",
+        "fuelType": "Electric Fuel System",
+        "id": "1G1FY6EVXVF105281",
+        "images": [
+          {
+            "url": "https://cgi.chevrolet.com/mmgprod-us/dynres/prove/image.gen?i=2027%2F1FF48%2F1FF48__2LT%2FGB8_0ST_1NF_1SZ_2LT_2NF_2ST_3ST_4AA_4ST_5A7_5AV_5FC_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A64_A69_A70_A7H_AAL_AED_AEQ_AGJ_AII_AKP_AKX_AL0_AQP_AR7_ARS_ASV_AU3_AVJ_AXG_AXJ_AY0_B9U_BAG_BAH_BTT_BTV_C23_C25_C35_C49_C68_C74_C97_CBT_CTB_D06_D75_D8M_DD8_DLF_DMR_DV0_E21_E22_E27_EF7_EJW_EN0_EPH_FAI_FE5_FJP_FJQ_FWD_FX3_GK8_H1N_HPB_HS1_I27_IVE_J67_J71_JM8_K12_K28_K5W_KA1_KI3_KRV_KSG_KTF_KTI_KWP_LHD_MAH_MF1_MM1_MUQ_N37_N5E_NAM_NCH_NF6_NJ1_P3H_P9D_PED_PSC_QBS_R9N_R9W_RSB_RSR_RYK_RYN_RYW_SBK_SLM_T4L_T7E_T83_T8Z_TDM_TQ5_TT9_TUI_TW5_U04_U25_U2K_U5G_UBI_UBJ_UC1_UC3_UD7_UE1_UED_UEU_UFA_UFB_UGM_UGN_UH5_UHG_UHH_UJM_UKI_UKM_UKT_UOW_UQ3_UQL_URF_URL_UTJ_UUQ_UUT_UVB_UVZ_V8D_VAV_VEE_VIX_VIY_VJQ_VJR_VK3_VNU_VRF_VRG_VRH_VRK_VRL_VRM_VRN_VRR_VV4_VWX_WNB_WNS_WU5_XL8_Y55_YF5_YM8_ZPNgmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Chevrolet",
+        "mileage": 0.0,
+        "model": "Bolt",
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "32601.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "32601.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "32601.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "32723.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "rearWheel": "Single",
+        "silhouetteImage": {
+          "url": "https://www.chevrolet.com/shopping/public-assets/aec-web/chevrolet/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "870023",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "481899",
+          "code": "1FF48_2LT",
+          "name": "LT"
+        },
+        "vehicleType": "SUV",
+        "wishlisted": false,
+        "year": "2027"
+      },
+      {
+        "baseExteriorColor": "Blue",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "259910",
+          "distance": {
+            "unit": "MILES",
+            "value": 7
+          },
+          "name": "CHEVROLET VAN NUYS",
+          "postalCode": "914013319"
+        },
+        "driveType": "FWD",
+        "fuelType": "Electric Fuel System",
+        "id": "1G1FZ6EV0VF121115",
+        "images": [
+          {
+            "url": "https://cgi.chevrolet.com/mmgprod-us/dynres/prove/image.gen?i=2027%2F1FG48%2F1FG48__2RS%2FGBJ_0ST_1NF_1SZ_2NF_2RS_2ST_3ST_4AA_4ST_5A7_5FC_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A64_A69_A70_A7H_AAL_AED_AEQ_AGJ_AII_AKP_AKX_AL0_AQP_AR7_ARS_ASV_AU3_AVJ_AXG_AXJ_AY0_B32_B33_B9U_BAG_BAH_BTT_BTV_C23_C25_C35_C49_C68_C70_C74_C97_CBT_CTB_D06_D75_D8M_DA5_DD8_DLF_DMR_DV0_E21_E22_E27_E38_EF7_EJW_EN0_EPH_FAI_FE5_FJP_FJQ_FWD_FX3_GK8_HPB_HS1_HXR_I27_IVE_J67_J71_JM8_K12_K28_K5W_KA1_KI3_KRV_KSG_KTF_KTI_KU1_KU3_KWP_LHD_MAH_MF1_MM1_MUQ_N37_N5E_NAM_NCH_NF6_NJ1_P3H_P9D_PSC_QBS_R9N_R9W_RSR_RVF_SBK_SLM_T4L_T7E_T83_T8Z_TDM_TL7_TQ5_TT9_TUI_TW5_U04_U25_U2K_U5G_UBI_UBJ_UC1_UC3_UD7_UE1_UED_UEU_UFA_UFB_UGM_UGN_UH5_UHG_UHH_UJM_UKI_UKM_UKT_UOW_UQ3_UQL_URF_URL_UTJ_UUQ_UUT_UVB_UVZ_V5H_V8D_VEE_VIX_VIY_VJQ_VJR_VK3_VNU_VRF_VRG_VRH_VRK_VRL_VRM_VRN_VRR_VV4_WNB_WNS_WU5_XL8_Y55_YF5_YSE_ZPNgmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Chevrolet",
+        "mileage": 0.0,
+        "model": "Bolt",
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "32995.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "32995.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "32995.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "33117.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "rearWheel": "Single",
+        "silhouetteImage": {
+          "url": "https://www.chevrolet.com/shopping/public-assets/aec-web/chevrolet/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "870071",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "481900",
+          "code": "1FG48_2RS",
+          "name": "RS"
+        },
+        "vehicleType": "SUV",
+        "wishlisted": false,
+        "year": "2027"
+      },
+      {
+        "baseExteriorColor": "Black",
+        "bodyStyle": "SUV",
+        "dealer": {
+          "bac": "259910",
+          "distance": {
+            "unit": "MILES",
+            "value": 7
+          },
+          "name": "CHEVROLET VAN NUYS",
+          "postalCode": "914013319"
+        },
+        "driveType": "FWD",
+        "fuelType": "Electric Fuel System",
+        "id": "1G1FZ6EV6VF128389",
+        "images": [
+          {
+            "url": "https://cgi.chevrolet.com/mmgprod-us/dynres/prove/image.gen?i=2027%2F1FG48%2F1FG48__2RS%2FGB8_0ST_1NF_1SZ_2NF_2RS_2ST_3ST_4AA_4ST_5A7_5CH_5FC_5ST_65C_6X1_7X1_8X2_9L3_9X2_A2X_A64_A69_A70_A7H_AAL_AED_AEQ_AGJ_AII_AKP_AKX_AL0_AQP_AR7_ARS_ASV_AU3_AVJ_AXG_AXJ_AY0_B32_B33_B9U_BAG_BAH_BTT_BTV_C25_C35_C49_C68_C70_C74_C97_CBT_CE1_CTB_CWM_D06_D75_D8M_DA5_DLF_DMR_DRZ_DV0_E21_E22_E27_E38_EF7_EJW_EN0_EPH_FAI_FE5_FJP_FJQ_FWD_FX3_GK8_HPB_HS1_HXR_I27_IVE_J67_J71_JM8_K12_K28_K5W_K7A_KA1_KI3_KRV_KSG_KTF_KTI_KU1_KU3_KWP_LHD_MAH_MF1_MM1_MUQ_N37_N5E_NAM_NB8_NCH_NF6_NJ1_P3H_P9D_PSC_QBS_R9N_R9W_RSR_RVF_SBK_SLM_T4L_T7E_T83_T8Z_TDM_TL7_TQ5_TT9_TUI_TW5_U04_U25_U2K_U5G_UBI_UBJ_UC1_UC3_UD7_UE1_UED_UEU_UFA_UFB_UGM_UGN_UH5_UHG_UHH_UJM_UKI_UKK_UKM_UKT_UOW_UQ3_UQL_URF_URL_UTJ_UUQ_UUT_UV2_UVX_UVZ_V5H_V8D_VEE_VIX_VIY_VJQ_VJR_VK3_VNU_VRF_VRG_VRH_VRK_VRL_VRM_VRN_VRR_VV4_W0L_WNB_WNS_WU5_XL8_Y55_YF5_YM8_YSE_ZPNgmds4.jpg&v=deg43&std=true&country=US"
+          }
+        ],
+        "make": "Chevrolet",
+        "mileage": 0.0,
+        "model": "Bolt",
+        "pricing": {
+          "cash": {
+            "baseDealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "35284.0"
+            },
+            "dealerFeaturedPrice": {
+              "prefix": "$",
+              "value": "35284.0"
+            },
+            "msrp": {
+              "prefix": "$",
+              "value": "35284.0"
+            },
+            "netPrice": {
+              "prefix": "$",
+              "value": "35406.0"
+            }
+          },
+          "specialIncentive": {}
+        },
+        "rearWheel": "Single",
+        "silhouetteImage": {
+          "url": "https://www.chevrolet.com/shopping/public-assets/aec-web/chevrolet/images/common/vehicle-fallback.png"
+        },
+        "status": {
+          "deleted": false,
+          "value": "Available Now"
+        },
+        "stockDetails": {
+          "condition": "NEW",
+          "stockNumber": "870198",
+          "type": "DealerStock"
+        },
+        "tags": [
+          {}
+        ],
+        "variant": {
+          "chromeStyleId": "481900",
+          "code": "1FG48_2RS",
+          "name": "RS"
+        },
+        "vehicleType": "SUV",
+        "wishlisted": false,
+        "year": "2027"
+      }
+    ],
+    "pagination": {
+      "nextPageToken": "WzkuMCwyMDAsMTA3NjguMzgwNzAzMDY0NDg0LDEsMzU0MDYuMCwxNzkzMzU2MDA0NjUwLDkuMCwiMUcxRlo2RVY2VkYxMjgzODkiXQ==",
+      "size": 20
+    }
+  },
+  "status": "success"
+}

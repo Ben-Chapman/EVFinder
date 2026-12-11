@@ -1,0 +1,9 @@
+# Catalog-wide configuration (CAT-001, CAT-003). Validated by catalog.schema.json.
+modelYearWindow:
+  first: 2025
+  last: 2027
+radiusBuckets: [25, 50, 100, 250]
+maxRadius: 250
+
+# Landing page preselection. Empty when this model is not selectable; falls back to first selectable.
+defaultModel: {make: hyundai, model: ioniq-5}

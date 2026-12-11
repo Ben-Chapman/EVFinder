@@ -1,0 +1,152 @@
+# Make catalog entry (CAT-001). Validated by catalog.schema.json.
+slug: mercedes-benz
+name: "Mercedes-Benz"
+brandColor: "#222222"
+adapter: mercedes-benz
+availability:
+  enabled: true
+models:
+  - slug: "cla-electric"
+    displayName: "CLA Electric"
+    bodyStyle: "Sedan"
+    lifecycle: active
+    commercial: false
+    supportedYears: [2027]
+    aliases: ["cla", "cla 250+", "cla 350", "cla with eq technology"]
+    showcase:
+      - {file: "2027-mercedes-benz-cla-electric-1", focus: "49% 52%"}
+    upstream:
+      class: "CLA"
+      bodyStyle: "SDN"
+    capabilities: {hasDetail: true, hasWindowSticker: false, hasDealerVdp: true, needsGeo: false}
+  - slug: "eqb-suv"
+    displayName: "EQB SUV"
+    bodyStyle: "SUV"
+    lifecycle: winding-down
+    commercial: false
+    supportedYears: [2025]
+    aliases: ["eqb", "eqb 250+", "eqb 300", "eqb 350"]
+    showcase:
+      - {file: "2025-mercedes-benz-eqb-suv-1", focus: "49% 50%"}
+    upstream:
+      class: "EQB"
+      bodyStyle: "SUV"
+    capabilities: {hasDetail: true, hasWindowSticker: false, hasDealerVdp: true, needsGeo: false}
+  - slug: "glb-electric"
+    displayName: "GLB Electric"
+    bodyStyle: "SUV"
+    lifecycle: active
+    commercial: false
+    supportedYears: [2027]
+    aliases: ["glb", "glb with eq technology"]
+    showcase:
+      - {file: "2027-mercedes-benz-glb-electric-1", focus: "44% 55%"}
+    upstream:
+      class: "GLB"
+      bodyStyle: "SUV"
+    capabilities: {hasDetail: true, hasWindowSticker: false, hasDealerVdp: true, needsGeo: false}
+  - slug: "glc-electric"
+    displayName: "GLC Electric"
+    bodyStyle: "SUV"
+    lifecycle: active
+    commercial: false
+    supportedYears: [2027]
+    aliases: ["glc", "glc 400", "glc with eq technology"]
+    showcase:
+      - {file: "2027-mercedes-benz-glc-electric-1", focus: "46% 63%"}
+    upstream:
+      class: "GLC"
+      bodyStyle: "SUV"
+    capabilities: {hasDetail: true, hasWindowSticker: false, hasDealerVdp: true, needsGeo: false}
+  - slug: "eqe-sedan"
+    displayName: "EQE Sedan"
+    bodyStyle: "Sedan"
+    lifecycle: winding-down
+    commercial: false
+    supportedYears: [2025, 2026]
+    aliases: ["eqe", "amg eqe", "eqe 320", "eqe 350", "eqe 500"]
+    showcase:
+      - {file: "2026-mercedes-benz-eqe-sedan-1", focus: "52% 53%"}
+    upstream:
+      class: "EQE"
+      bodyStyle: "SDN"
+    capabilities: {hasDetail: true, hasWindowSticker: false, hasDealerVdp: true, needsGeo: false}
+  - slug: "eqe-suv"
+    displayName: "EQE SUV"
+    bodyStyle: "SUV"
+    lifecycle: active
+    commercial: false
+    supportedYears: [2025, 2026, 2027]
+    aliases: ["amg eqe suv", "eqe 320 suv", "eqe 350 suv"]
+    showcase:
+      - {file: "2027-mercedes-benz-eqe-suv-1", focus: "47% 59%"}
+    upstream:
+      class: "EQE"
+      bodyStyle: "SUV"
+    capabilities: {hasDetail: true, hasWindowSticker: false, hasDealerVdp: true, needsGeo: false}
+  - slug: "eqs-sedan"
+    displayName: "EQS Sedan"
+    bodyStyle: "Sedan"
+    lifecycle: active
+    commercial: false
+    supportedYears: [2025, 2026, 2027]
+    aliases: ["eqs", "eqs 450+", "eqs 450", "eqs 500", "eqs 580", "amg eqs"]
+    showcase:
+      - {file: "2027-mercedes-benz-eqs-sedan-1", focus: "49% 54%"}
+    upstream:
+      class: "EQS"
+      bodyStyle: "SDN"
+    capabilities: {hasDetail: true, hasWindowSticker: false, hasDealerVdp: true, needsGeo: false}
+  - slug: "eqs-suv"
+    displayName: "EQS SUV"
+    bodyStyle: "SUV"
+    lifecycle: active
+    commercial: false
+    supportedYears: [2025, 2026, 2027]
+    aliases: ["eqs 400 suv", "eqs 450 suv", "eqs 550 suv", "eqs 580 suv"]
+    showcase:
+      - {file: "2027-mercedes-benz-eqs-suv-1", focus: "52% 57%"}
+    upstream:
+      class: "EQS"
+      bodyStyle: "SUV"
+    capabilities: {hasDetail: true, hasWindowSticker: false, hasDealerVdp: true, needsGeo: false}
+  - slug: "maybach-eqs-suv"
+    displayName: "Mercedes-Maybach EQS SUV"
+    bodyStyle: "SUV"
+    lifecycle: winding-down
+    commercial: false
+    supportedYears: [2025, 2026]
+    aliases: ["maybach eqs", "maybach eqs 680", "eqs 680"]
+    showcase:
+      - {file: "2026-mercedes-benz-maybach-eqs-suv-1", focus: "56% 60%"}
+    upstream:
+      class: "EQS"
+      bodyStyle: "SUV"
+      brands: "MAYBACH"
+    capabilities: {hasDetail: true, hasWindowSticker: false, hasDealerVdp: true, needsGeo: false}
+  - slug: "g-580-eq"
+    displayName: "G 580 with EQ Technology"
+    bodyStyle: "SUV"
+    lifecycle: active
+    commercial: false
+    supportedYears: [2025, 2026, 2027]
+    aliases: ["g580", "g 580", "g-class electric", "electric g-wagon", "eqg"]
+    showcase:
+      - {file: "2027-mercedes-benz-g-580-eq-1", focus: "53% 50%"}
+    upstream:
+      class: "G"
+      bodyStyle: "SUV"
+    capabilities: {hasDetail: true, hasWindowSticker: false, hasDealerVdp: true, needsGeo: false}
+  - slug: "amg-gt-4-door-electric"
+    displayName: "AMG GT 4-Door Electric"
+    bodyStyle: "Coupe"
+    lifecycle: active
+    commercial: false
+    supportedYears: [2027]
+    aliases: ["amg gt 55", "amg gt electric", "gt 4-door", "gt55c4"]
+    showcase:
+      - {file: "2027-mercedes-benz-amg-gt-4-door-electric-1", focus: "48% 52%"}
+    upstream:
+      class: "AMGGT"
+      bodyStyle: "CPE"
+    capabilities: {hasDetail: true, hasWindowSticker: false, hasDealerVdp: true, needsGeo: false}

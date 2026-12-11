@@ -1,0 +1,9 @@
+{
+  "errorDetails": {
+    "context": {},
+    "errorCode": "IMS-API-GW-NULL-INVENTORY",
+    "key": "imsApiGateway.inventory.notFound",
+    "params": []
+  },
+  "status": "failed"
+}

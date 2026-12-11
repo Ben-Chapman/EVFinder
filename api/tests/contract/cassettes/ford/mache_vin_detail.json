@@ -1,0 +1,58 @@
+{
+  "availability": {
+    "asOf": "2026-12-09T01:47:30.846Z",
+    "status": "in_stock"
+  },
+  "bodyStyle": "suv",
+  "dealer": {
+    "address": "1402 Santa Monica Blvd., Santa Monica, CA 904041798",
+    "city": "Santa Monica",
+    "distanceMiles": 0,
+    "name": "Santa Monica Ford",
+    "state": "CA",
+    "websiteUrl": "https://www.santamonicaford.net"
+  },
+  "displayName": "2026 Ford Mustang Mach-E Premium",
+  "drivetrain": "rwd",
+  "exteriorColor": "Glacier Gray Metallic Tri-coat",
+  "images": [
+    {
+      "role": "primary",
+      "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~D2VCM.~DR--B.~EN-EH.~PN4LH.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+      "width": 768
+    },
+    {
+      "role": "exterior",
+      "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-FULL[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~D2VCM.~DR--B.~EN-EH.~PN4LH.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+      "width": 1920
+    },
+    {
+      "role": "interior",
+      "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-FULL[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~D2VCM.~DR--B.~EN-EH.~PN4LH.~VS-LE.~YZBCA]/INT/1/vehicle.png",
+      "width": 1920
+    }
+  ],
+  "nameplate": "mach-e",
+  "optionPackages": [
+    {
+      "name": "Comfort Package"
+    },
+    {
+      "name": "Ford Connectivity Package (One-Time Purchase – 7 Years)"
+    },
+    {
+      "name": "Ford Security Package (1-year included with activation)"
+    }
+  ],
+  "powertrain": "ev",
+  "pricing": {
+    "currency": "USD",
+    "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+    "msrp": 49975,
+    "netPriceAfterIncentives": 0
+  },
+  "trim": "Premium",
+  "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3R77TMA11633/USA%7C00969%7CF71026%7CF/90404",
+  "vin": "3FMTK3R77TMA11633",
+  "year": 2026
+}

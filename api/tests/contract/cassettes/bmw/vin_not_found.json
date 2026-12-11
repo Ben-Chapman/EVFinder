@@ -1,0 +1,19 @@
+{
+  "errors": [
+    {
+      "message": "INTERNAL_ERROR for 494580c5-4b92-ce77-36c3-e7153836602a",
+      "locations": [
+        {
+          "line": 2,
+          "column": 3
+        }
+      ],
+      "path": [
+        "getInventoryByIdentifier"
+      ],
+      "extensions": {
+        "classification": "INTERNAL_ERROR"
+      }
+    }
+  ]
+}

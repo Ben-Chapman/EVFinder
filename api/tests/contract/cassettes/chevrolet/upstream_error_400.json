@@ -1,0 +1,7 @@
+{
+  "error": "Bad Request",
+  "message": "Missing or Incorrect oemId in header.",
+  "path": "/aec-cp-discovery-api/p/v1/vehicles/search",
+  "status": 400,
+  "timestamp": 1796780913300
+}

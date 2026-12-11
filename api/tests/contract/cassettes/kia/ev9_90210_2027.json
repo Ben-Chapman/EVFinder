@@ -1,0 +1,509 @@
+{
+  "vehicleCount": 8,
+  "inventoryVehicleCount": 0,
+  "inTransitVehicleCount": 8,
+  "filterSet": {
+    "series": "PAE",
+    "seriesName": "EV9",
+    "year": "2027",
+    "zipCode": "90210",
+    "page": 1,
+    "pageSize": 210,
+    "sortOrder": "DISTANCE_ASC",
+    "status": [
+      "DS",
+      "IT"
+    ],
+    "selectedRange": 250,
+    "currentRange": 250,
+    "criteriaGroups": [
+      {
+        "groupName": "Colors",
+        "alwaysOpenAccordion": false,
+        "componentType": "colors",
+        "groupCriteria": [
+          {
+            "name": "Exterior",
+            "alwaysOpenAccordian": true,
+            "componentType": "colors",
+            "elements": [
+              {
+                "value": "Ebony Black",
+                "active": true,
+                "selected": false,
+                "name": "Ebony Black",
+                "baseHex": "0c0c0c",
+                "useSwatch": false
+              },
+              {
+                "value": "Panthera Metal Matte",
+                "active": true,
+                "selected": false,
+                "name": "Panthera Metal Matte",
+                "baseHex": "363636",
+                "useSwatch": false
+              },
+              {
+                "value": "Panthera Metal",
+                "active": true,
+                "selected": false,
+                "name": "Panthera Metal",
+                "baseHex": "585858",
+                "useSwatch": false
+              },
+              {
+                "value": "Ocean Blue",
+                "active": true,
+                "selected": false,
+                "name": "Ocean Blue",
+                "baseHex": "077fbe",
+                "useSwatch": false
+              },
+              {
+                "value": "Road Rider Brown",
+                "active": true,
+                "selected": false,
+                "name": "Road Rider Brown",
+                "baseHex": "96907B",
+                "useSwatch": false
+              },
+              {
+                "value": "Wolf Gray W/ Ebony Black Roof",
+                "active": true,
+                "selected": false,
+                "name": "Wolf Gray W/ Ebony Black Roof",
+                "baseHex": "adb4c0",
+                "useSwatch": true,
+                "swatchImage": "/us/content/dam/kia/us/en/vehicles/ev9/2026/swatches/my26-ev9-exterior-swatch-wolf-gray-w-ebony-black-roof.jpg"
+              },
+              {
+                "value": "Wolf Gray",
+                "active": true,
+                "selected": false,
+                "name": "Wolf Gray",
+                "baseHex": "adb4c0",
+                "useSwatch": false
+              },
+              {
+                "value": "Ivory Silver",
+                "active": true,
+                "selected": false,
+                "name": "Ivory Silver",
+                "baseHex": "Bfbfbf",
+                "useSwatch": false
+              },
+              {
+                "value": "Glacial White Pearl",
+                "active": true,
+                "selected": false,
+                "name": "Glacial White Pearl",
+                "baseHex": "e3e7ee",
+                "useSwatch": false
+              },
+              {
+                "value": "Glacial White Pearl W/ Ebony Black Roof",
+                "active": true,
+                "selected": false,
+                "name": "Glacial White Pearl W/ Ebony Black Roof",
+                "baseHex": "e3e7ee",
+                "useSwatch": true,
+                "swatchImage": "/us/content/dam/kia/us/en/vehicles/ev9/2026/swatches/my26-ev9-exterior-swatch-glacier-white-pearl-w-ebony-black-roof.jpg"
+              }
+            ]
+          },
+          {
+            "name": "Interior",
+            "alwaysOpenAccordian": true,
+            "componentType": "colors",
+            "elements": [
+              {
+                "value": "Black & Dark Gray Embossed Dot Syntex Seat Trim Syntex",
+                "active": true,
+                "selected": false,
+                "name": "Black & Dark Gray Embossed Dot Syntex Seat Trim Syntex",
+                "useSwatch": true,
+                "swatchImage": "/us/content/dam/kia/us/en/vehicles/ev9/2026/swatches/my26-ev9-int-swatch-black-dark-gray-embossed-dot-syntex.jpg"
+              },
+              {
+                "value": "Black & Brown Gt-line Awd Syntex Seat Trim Syntex",
+                "active": true,
+                "selected": false,
+                "name": "Black & Brown Gt-line Awd Syntex Seat Trim Syntex",
+                "useSwatch": true,
+                "swatchImage": "/us/content/dam/kia/us/en/vehicles/ev9/2027/swatrches/my27-ev9-int-swatch-black-brown-gt-line-syntex.jpg"
+              },
+              {
+                "value": "Black & Dark Gray Quilted Stripes Syntex Seat Trim Syntex",
+                "active": true,
+                "selected": false,
+                "name": "Black & Dark Gray Quilted Stripes Syntex Seat Trim Syntex",
+                "useSwatch": true,
+                "swatchImage": "/us/content/dam/kia/us/en/vehicles/ev9/2025/swatches/interior/my25-ev9-int-swatch-black-dark-gray-quilted-stripes-syntex.jpg"
+              },
+              {
+                "value": "Light Gray & Black Gt-line Awd Syntex Seat Trim Syntex",
+                "active": true,
+                "selected": false,
+                "name": "Light Gray & Black Gt-line Awd Syntex Seat Trim Syntex",
+                "useSwatch": true,
+                "swatchImage": "/us/content/dam/kia/us/en/vehicles/ev9/2025/swatches/interior/my25-ev9-int-swatch-light-gray-black-gt-line-syntex.jpg"
+              },
+              {
+                "value": "Black & Dark Gray Syntex Seat Trim Syntex",
+                "active": true,
+                "selected": false,
+                "name": "Black & Dark Gray Syntex Seat Trim Syntex",
+                "useSwatch": true,
+                "swatchImage": "/us/content/dam/kia/us/en/vehicles/ev9/2025/swatches/interior/my25-ev9-int-swatch-black-dark-gray-syntex.jpg"
+              },
+              {
+                "value": "Dark Gray & Light Gray Embossed Dot Syntex Seat Trim Syntex",
+                "active": true,
+                "selected": false,
+                "name": "Dark Gray & Light Gray Embossed Dot Syntex Seat Trim Syntex",
+                "useSwatch": true,
+                "swatchImage": "/us/content/dam/kia/us/en/vehicles/ev9/2026/swatches/my26-ev9-int-swatch-dark-gray-light-gray-embossed-dot-syntex.jpg"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "dealers": [
+      {
+        "code": "CA333",
+        "name": "Kia Santa Monica",
+        "url": "http://KIASANTAMONICA.COM",
+        "distance": "5.5",
+        "inventoryCount": 14,
+        "location": {
+          "street1": "2440 Santa Monica Blvd. ",
+          "street2": null,
+          "city": "Santa Monica",
+          "state": "CA",
+          "zipCode": "90404",
+          "latitude": "34.03193",
+          "longitude": "-118.47563"
+        }
+      }
+    ]
+  },
+  "inventoryVehicles": [
+    {
+      "year": "2027",
+      "model": "EV9",
+      "modelCode": "PAE4345",
+      "trim": "Light Long Range",
+      "dealer": {
+        "code": "CA333",
+        "name": "Kia Santa Monica",
+        "distance": "5.5",
+        "url": "http://KIASANTAMONICA.COM",
+        "vdp_URL": null
+      },
+      "vin": "5XYAB5S14VG032632",
+      "msrp": "60085",
+      "dealerPrice": "58847",
+      "seriesId": "PAE",
+      "edwTrim": "LT LR RWD",
+      "status": "IT",
+      "extColor": "Panthera Metal",
+      "intColor": "Black & Dark Gray Syntex Seat Trim Syntex",
+      "packageList": [
+        "Light Long Range Captain's Chairs Package"
+      ],
+      "exteriorImages": {
+        "exteriorProfile": "/us/content/dam/kia/us/en/vehicles/ev9/2027/trims/light-long-range-rwd/exterior/616161/360/04.png",
+        "exterior360": "/us/content/dam/kia/us/en/vehicles/ev9/2027/trims/light-long-range-rwd/exterior/616161/360"
+      },
+      "transmission": {
+        "id": 1985164593,
+        "transmission": "Rwd Auto"
+      },
+      "drivetrain": {
+        "id": 1221589808,
+        "drivetrain": "Rear-Wheel Drive (RWD)",
+        "description": "RWD"
+      },
+      "engineCylinders": {
+        "id": 2139297813,
+        "engineCylinders": "Electric Motor"
+      }
+    },
+    {
+      "year": "2027",
+      "model": "EV9",
+      "modelCode": "PAE4345",
+      "trim": "Light Long Range",
+      "dealer": {
+        "code": "CA333",
+        "name": "Kia Santa Monica",
+        "distance": "5.5",
+        "url": "http://KIASANTAMONICA.COM",
+        "vdp_URL": null
+      },
+      "vin": "5XYAB5S11VG032605",
+      "msrp": "60780",
+      "dealerPrice": "59495",
+      "seriesId": "PAE",
+      "edwTrim": "LT LR RWD",
+      "status": "IT",
+      "extColor": "Ebony Black",
+      "intColor": "Black & Dark Gray Syntex Seat Trim Syntex",
+      "packageList": [
+        "Light Long Range Captain's Chairs Package"
+      ],
+      "exteriorImages": {
+        "exteriorProfile": "/us/content/dam/kia/us/en/vehicles/ev9/2027/trims/light-long-range-rwd/exterior/101010/360/04.png",
+        "exterior360": "/us/content/dam/kia/us/en/vehicles/ev9/2027/trims/light-long-range-rwd/exterior/101010/360"
+      },
+      "transmission": {
+        "id": 1985164593,
+        "transmission": "Rwd Auto"
+      },
+      "drivetrain": {
+        "id": 1221589808,
+        "drivetrain": "Rear-Wheel Drive (RWD)",
+        "description": "RWD"
+      },
+      "engineCylinders": {
+        "id": 2139297813,
+        "engineCylinders": "Electric Motor"
+      }
+    },
+    {
+      "year": "2027",
+      "model": "EV9",
+      "modelCode": "PAE4345",
+      "trim": "Light Long Range",
+      "dealer": {
+        "code": "CA333",
+        "name": "Kia Santa Monica",
+        "distance": "5.5",
+        "url": "http://KIASANTAMONICA.COM",
+        "vdp_URL": null
+      },
+      "vin": "5XYAB5S19VG032156",
+      "msrp": "59885",
+      "dealerPrice": "58680",
+      "seriesId": "PAE",
+      "edwTrim": "LT LR RWD",
+      "status": "IT",
+      "extColor": "Panthera Metal",
+      "intColor": "Black & Dark Gray Syntex Seat Trim Syntex",
+      "packageList": null,
+      "exteriorImages": {
+        "exteriorProfile": "/us/content/dam/kia/us/en/vehicles/ev9/2027/trims/light-long-range-rwd/exterior/616161/360/04.png",
+        "exterior360": "/us/content/dam/kia/us/en/vehicles/ev9/2027/trims/light-long-range-rwd/exterior/616161/360"
+      },
+      "transmission": {
+        "id": 1985164593,
+        "transmission": "Rwd Auto"
+      },
+      "drivetrain": {
+        "id": 1221589808,
+        "drivetrain": "Rear-Wheel Drive (RWD)",
+        "description": "RWD"
+      },
+      "engineCylinders": {
+        "id": 2139297813,
+        "engineCylinders": "Electric Motor"
+      }
+    },
+    {
+      "year": "2027",
+      "model": "EV9",
+      "modelCode": "PAE4345",
+      "trim": "Light Long Range",
+      "dealer": {
+        "code": "CA333",
+        "name": "Kia Santa Monica",
+        "distance": "5.5",
+        "url": "http://KIASANTAMONICA.COM",
+        "vdp_URL": null
+      },
+      "vin": "5XYAB5S16VG032129",
+      "msrp": "59885",
+      "dealerPrice": "58680",
+      "seriesId": "PAE",
+      "edwTrim": "LT LR RWD",
+      "status": "IT",
+      "extColor": "Ivory Silver",
+      "intColor": "Black & Dark Gray Syntex Seat Trim Syntex",
+      "packageList": null,
+      "exteriorImages": {
+        "exteriorProfile": "/us/content/dam/kia/us/en/vehicles/ev9/2027/trims/light-long-range-rwd/exterior/bfbfbf/360/04.png",
+        "exterior360": "/us/content/dam/kia/us/en/vehicles/ev9/2027/trims/light-long-range-rwd/exterior/bfbfbf/360"
+      },
+      "transmission": {
+        "id": 1985164593,
+        "transmission": "Rwd Auto"
+      },
+      "drivetrain": {
+        "id": 1221589808,
+        "drivetrain": "Rear-Wheel Drive (RWD)",
+        "description": "RWD"
+      },
+      "engineCylinders": {
+        "id": 2139297813,
+        "engineCylinders": "Electric Motor"
+      }
+    },
+    {
+      "year": "2027",
+      "model": "EV9",
+      "modelCode": "PAE5455",
+      "trim": "Wind AWD",
+      "dealer": {
+        "code": "CA333",
+        "name": "Kia Santa Monica",
+        "distance": "5.5",
+        "url": "http://KIASANTAMONICA.COM",
+        "vdp_URL": null
+      },
+      "vin": "5XYAFFS59VG032297",
+      "msrp": "66185",
+      "dealerPrice": "64822",
+      "seriesId": "PAE",
+      "edwTrim": "WIND AWD",
+      "status": "IT",
+      "extColor": "Ivory Silver",
+      "intColor": "Dark Gray & Light Gray Embossed Dot Syntex Seat Trim Syntex",
+      "packageList": null,
+      "exteriorImages": {
+        "exteriorProfile": "/us/content/dam/kia/us/en/vehicles/ev9/2027/trims/wind-awd/exterior/bfbfbf/360/04.png",
+        "exterior360": "/us/content/dam/kia/us/en/vehicles/ev9/2027/trims/wind-awd/exterior/bfbfbf/360"
+      },
+      "transmission": {
+        "id": 1548169216,
+        "transmission": "Awd Auto"
+      },
+      "drivetrain": {
+        "id": 1906432753,
+        "drivetrain": "All-Wheel Drive (AWD)",
+        "description": "AWD"
+      },
+      "engineCylinders": {
+        "id": -491178412,
+        "engineCylinders": "Electric Motor"
+      }
+    },
+    {
+      "year": "2027",
+      "model": "EV9",
+      "modelCode": "PAE5455",
+      "trim": "Wind AWD",
+      "dealer": {
+        "code": "CA333",
+        "name": "Kia Santa Monica",
+        "distance": "5.5",
+        "url": "http://KIASANTAMONICA.COM",
+        "vdp_URL": null
+      },
+      "vin": "5XYAFFS54VG032451",
+      "msrp": "66880",
+      "dealerPrice": "65471",
+      "seriesId": "PAE",
+      "edwTrim": "WIND AWD",
+      "status": "IT",
+      "extColor": "Ebony Black",
+      "intColor": "Black & Dark Gray Embossed Dot Syntex Seat Trim Syntex",
+      "packageList": null,
+      "exteriorImages": {
+        "exteriorProfile": "/us/content/dam/kia/us/en/vehicles/ev9/2027/trims/wind-awd/exterior/101010/360/04.png",
+        "exterior360": "/us/content/dam/kia/us/en/vehicles/ev9/2027/trims/wind-awd/exterior/101010/360"
+      },
+      "transmission": {
+        "id": 1548169216,
+        "transmission": "Awd Auto"
+      },
+      "drivetrain": {
+        "id": 1906432753,
+        "drivetrain": "All-Wheel Drive (AWD)",
+        "description": "AWD"
+      },
+      "engineCylinders": {
+        "id": -491178412,
+        "engineCylinders": "Electric Motor"
+      }
+    },
+    {
+      "year": "2027",
+      "model": "EV9",
+      "modelCode": "PAE5465",
+      "trim": "Land AWD",
+      "dealer": {
+        "code": "CA333",
+        "name": "Kia Santa Monica",
+        "distance": "5.5",
+        "url": "http://KIASANTAMONICA.COM",
+        "vdp_URL": null
+      },
+      "vin": "5XYADFS50VG032856",
+      "msrp": "72085",
+      "dealerPrice": "70605",
+      "seriesId": "PAE",
+      "edwTrim": "LAND AWD",
+      "status": "IT",
+      "extColor": "Road Rider Brown",
+      "intColor": "Black & Dark Gray Quilted Stripes Syntex Seat Trim Syntex",
+      "packageList": null,
+      "exteriorImages": {
+        "exteriorProfile": "/us/content/dam/kia/us/en/vehicles/ev9/2027/trims/land-awd/exterior/625e57/360/04.png",
+        "exterior360": "/us/content/dam/kia/us/en/vehicles/ev9/2027/trims/land-awd/exterior/625e57/360"
+      },
+      "transmission": {
+        "id": 1548169216,
+        "transmission": "Awd Auto"
+      },
+      "drivetrain": {
+        "id": 1906432753,
+        "drivetrain": "All-Wheel Drive (AWD)",
+        "description": "AWD"
+      },
+      "engineCylinders": {
+        "id": -491178412,
+        "engineCylinders": "Electric Motor"
+      }
+    },
+    {
+      "year": "2027",
+      "model": "EV9",
+      "modelCode": "PAE5455",
+      "trim": "Wind AWD",
+      "dealer": {
+        "code": "CA333",
+        "name": "Kia Santa Monica",
+        "distance": "5.5",
+        "url": "http://KIASANTAMONICA.COM",
+        "vdp_URL": null
+      },
+      "vin": "5XYAFFS53VG032554",
+      "msrp": "66185",
+      "dealerPrice": "64822",
+      "seriesId": "PAE",
+      "edwTrim": "WIND AWD",
+      "status": "IT",
+      "extColor": "Panthera Metal",
+      "intColor": "Black & Dark Gray Embossed Dot Syntex Seat Trim Syntex",
+      "packageList": null,
+      "exteriorImages": {
+        "exteriorProfile": "/us/content/dam/kia/us/en/vehicles/ev9/2027/trims/wind-awd/exterior/616161/360/04.png",
+        "exterior360": "/us/content/dam/kia/us/en/vehicles/ev9/2027/trims/wind-awd/exterior/616161/360"
+      },
+      "transmission": {
+        "id": 1548169216,
+        "transmission": "Awd Auto"
+      },
+      "drivetrain": {
+        "id": 1906432753,
+        "drivetrain": "All-Wheel Drive (AWD)",
+        "description": "AWD"
+      },
+      "engineCylinders": {
+        "id": -491178412,
+        "engineCylinders": "Electric Motor"
+      }
+    }
+  ]
+}

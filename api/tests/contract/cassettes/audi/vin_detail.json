@@ -1,0 +1,1475 @@
+{
+  "data": {
+    "stockCarSearch": {
+      "resultNumber": 1,
+      "results": {
+        "cars": [
+          {
+            "stockCar": {
+              "id": "VVNBMjJBNTA1MjQyNDkzNTg=",
+              "vin": "WA1D4BGF1VA002329",
+              "weblink": "https://www.audiofbeverlyhills.com/en/inventory/vehicle/?isdealer&market=us&vehicleId=WA1D4BGF1VA002329",
+              "commissionNumber": "524249358",
+              "titleText": "2027 Audi Q6 Sportback e-tron",
+              "subtitleText": "Premium quattro®",
+              "cartypeText": "N",
+              "driveText": "All-wheel drive",
+              "gearText": null,
+              "carline": {
+                "id": "q6sbetron",
+                "name": "Q6 Sportback e-tron®"
+              },
+              "model": {
+                "id": {
+                  "year": 2026,
+                  "code": "GFNA48"
+                },
+                "name": "Audi Q6 Sportback e-tron Premium quattro®",
+                "salesModelyear": 2027
+              },
+              "modelInfo": {
+                "modelyear": 2026,
+                "genericModel": {
+                  "code": "AAFX",
+                  "text": "Q6 Sportback e-tron"
+                }
+              },
+              "dealer": {
+                "id": "USA22A50",
+                "name": "Audi Beverly Hills",
+                "region": null
+              },
+              "carPrices": [
+                {
+                  "label": null,
+                  "type": "dealerMarkup",
+                  "price": {
+                    "value": 122,
+                    "valueAsText": "122.00",
+                    "formattedValue": "$122.00"
+                  }
+                },
+                {
+                  "label": null,
+                  "type": "dealerPrice",
+                  "price": {
+                    "value": 73182,
+                    "valueAsText": "73,182.00",
+                    "formattedValue": "$73,182.00"
+                  }
+                },
+                {
+                  "label": null,
+                  "type": "final",
+                  "price": {
+                    "value": 73182,
+                    "valueAsText": "73,182.00",
+                    "formattedValue": "$73,182.00"
+                  }
+                },
+                {
+                  "label": null,
+                  "type": "list",
+                  "price": {
+                    "value": 73060,
+                    "valueAsText": "73,060.00",
+                    "formattedValue": "$73,060.00"
+                  }
+                },
+                {
+                  "label": null,
+                  "type": "sale",
+                  "price": {
+                    "value": 73060,
+                    "valueAsText": "73,060.00",
+                    "formattedValue": "$73,060.00"
+                  }
+                }
+              ],
+              "preUse": {
+                "text": "New car"
+              },
+              "descriptionByDealer": null,
+              "colorInfo": {
+                "exteriorColor": {
+                  "label": "Exterior",
+                  "colorInfo": {
+                    "text": "Magnet Gray",
+                    "code": "G5"
+                  },
+                  "baseColorInfo": {
+                    "text": "Gray",
+                    "code": "08"
+                  },
+                  "imageUrl": "https://mediaservice.audi.com/media/cdb/data/b2c241e8-0a02-4a2a-bf20-b9923d59db44.jpg"
+                },
+                "interiorColor": {
+                  "label": null,
+                  "colorInfo": {
+                    "text": "Black-Black-Steel Gray/Black-Black/Black/Rock Gray",
+                    "code": "FW"
+                  },
+                  "baseColorInfo": {
+                    "text": "Black",
+                    "code": "05"
+                  },
+                  "imageUrl": "https://mediaservice.audi.com/media/cdb/data/30fe8d19-022c-4ab4-a92e-ca34a0cc952d.jpg"
+                }
+              },
+              "images": [
+                {
+                  "id": {
+                    "group": "renderImagesPNG",
+                    "image": "sc5c01"
+                  },
+                  "type": "render",
+                  "mimeType": "image/png",
+                  "url": "https://mediaservice.audi.com/media/fast/v3_x2TXWhbdRiHT5-0nUtOkp3UpjnZMdlyzontIDaJ6ZcSWXvhRIsUUqswMPyTnqRp8-XJSVuxwm6GoAii4IWIMi0IYzpFL2R-lvlBZQwZXmgRHLKBsomosAni8MSbh_fr9_JevL8zv0kDXVvi-NyZv0b-Hrxt8TKStNmWJM-n0oDTtUutPkmSFvDWGqJqja-2rerImJhMWZtOSqy3x7Pp7GTqCTd37FYz1SmlZh-ZyGymKhN2StTrQWmfq5YGejs2XPQtuRi86qK__n8k9TpmD6leOyd5XD7upl_0dFIg0LXrbWGLxl1lu9VuKqOZyvLdpXK5Up6oWKKSq2SmMxO5mSkrPTUpZqYnKyIzPV0qT5VCrnpH8oiWkAY75YlyOiMNVitNkZuW-ns3c3ieO8oMv0C4QPh9VB_qLcb2iD5H9G2iH6K9Snyc-GniHxG_ROJHEjfQ-9BvR19F_53kYZLzSEfxevD68Z5EtpFfJ3iIyFNEznJwF62JVkI7geYQvxfjJYyLmA9g_oGURfmMkMLwOcIZwkeJVtFUtFEMD8YRjD3MRzHfw7sP7zbynciTyPcRyBFqEfqa4S9R11AvoP6JEcRIYBQxtjG-wczhm8N3A-UaoQihY4Tfwn8W_7eMucU8ShFFoJxHuUioQGgD9RO0h9G2OBIgtkfsJrF_iN0ivp_4ARK7JK6hq-gvozvoH2MsYdzEHMJUMR_EXMC8jLyN_xT-D_D_SrDFgafRZ4h0iLyC-ibRx4ieQ1smtkPsPLGr6J8jKwS_Z8gh_CzhHUbmiawSOYl5HHMXyYe0xf4reB_CW8C7ivcCvhK-LXxfIcvI08jv4JfxP4__OwJ-AhqBEwRnCRYIPkNonvD9qC8S_ZmDOtq7aJeI30PiX_RRlGOEgqiLqE-iyei_IP2EPIh8iMB1gtdR-lFeQ3kD5QrhH9yvOmU112vuszesppMvlLv1tmsTa0HYa8VF0WmIZk0U50R5rV0XjtVJbtSWnZV8ZiabTq5YteqKk8_kcumkqLdXRN6xu1ayLBqWLfIFp7tcaxVni9liOu0ONF3HObVWs5NfaHVqvWi-J092HMuya82qaFbrVj6TTjYsRywLR6xbdsedymeHPLNLC_8BFkZWQdkDAAA.png"
+                },
+                {
+                  "id": {
+                    "group": "renderImagesPNG",
+                    "image": "sc4c14"
+                  },
+                  "type": "render",
+                  "mimeType": "image/png",
+                  "url": "https://mediaservice.audi.com/media/fast/v3_x2TX2hbdRTHbz9pO5fcJLupTXOza7Ll3hvbQWySplmjRNY9uKFFCqlT2EP4Jblt0-afNzddxQp7GYIiDAUfRBS1IMjmFPcgU9EyVDrGkOGDFsEhE5RNRIVNEIs3vnw4_77nnIdzzv0mDfVsiZNHz_019vfwPQs3kKT1jiR5zktDTs-utAckSZrHW2-KJWtypWMtjU2IfMpad1JirTOZTWfzqadd37HbrVS3kpp9YjqznlqctlOi0QhKe1y1NNTv0XUxcMXF8K6Lwbz0P_uZah8X-z5Nj1u97k4_3tdJgUDPbnSELZoPVO12p6WMi3Q2t5irFNKFwuFaNZOvzFTy6VxaVAu1w_np3FS15i6UmcqGXPWW5BFtIQ13q7lqJicNLy22RG5GGuzvzME57qsyepZwifBHqD7UXSZ2iL5I9DzRj9FeJz5J_D3inxC_TuIHEnfQB9DvRV9B_53kQZJzSEfwevD68Z5BtpHfJHiAyLNELrB_G62FVkE7jeYQfwjjFYxrmMcx_0DKonxOSGH0EuEM4SNEl9BUtHEMD8YhjB3MJzE_xLsH7yby_ch55IcJ5Ai1CX3N6Jeoq6hXUf_ECGIkMMoYmxhXMHP4juK7g3KLUITQMcLv4r-A_xsm3GARpYwiUC6jXCNUInQK9TO0x9E2OBQgtkPsLrF_iO0S30t8H4ltErfQVfRX0R30TzFOYNzFHMFUMR_FnMe8gbyJ_y38F_H_SrDNvufQC0S6RF5DfYfoU0QvodWIbRG7TOxn9C-QFYLfMeIQfoHwFmNzRFaInME8ibmN5EPaYO9NvI_hLeFdwXsVXwXfBr6vkGXkGeT38cv4X8L_LQE_AY3AaYKzBEsEnyc0R_gR1JeJ_sR-He0DtOvEHyTxL_o4yjFCQdQF1GfQZPRfkH5EHkY-QOA2wdsogyhvoLyNcpPw9-5VnbVaa3X32JtWyymWqr1Gx30Ta17Yq-UF0W2KVl2Uj4rqaqchHKubPFWvOcvFTCGbTi5b9aVlp5jJ5dJJ0egsi6Jj96xkVTQtWxRLTq9Wb5dny1PldNotaLkf59TbrW5xvt2t9625vjzZtBxRE45Ys-yuGyxmRzyzJ-b_A4z2BCvIAwAA.png"
+                },
+                {
+                  "id": {
+                    "group": "renderImagesPNG",
+                    "image": "sc4c03"
+                  },
+                  "type": "render",
+                  "mimeType": "image/png",
+                  "url": "https://mediaservice.audi.com/media/fast/v3_x2Tb2gbdRjHr5-0nUsuyS61aS47ky13F9tBbJKmf6JE1gpuaJFC6hT2IvySXtO0-efl0lWsMIQhKIIo-ELEvwVBplMUkemYZahUxpDhCy2CQyYom4gKmyAOL7758jwP3-_zPC--39O_SQNdW-L43Om_Rv4evG3xCpK00ZYkzzlpwOna5VafJEkLeGsNUbXGV9tWdWRMTKWsDScl1tvj2XR2KvWY2zt2q5nqlFOzD09mNlLLk3ZK1OtBaY-rlgbcHX339SDnwmDWhf7z0v_YG270Tnzc63nK47I33OtHezopEOja9bawReOuit1qN5XR_OR0eskqL1dm8vm8sMpTyxMil53OTWUm0hlrOj2Tr-SWJ62ZkKveljyiJaTBTiVXSU9Ig9XlpsjNSP29nzk4zx0Vhp8nXCT8IaoP9RZju0SfJfou0U_QXiE-Tvwd4p8Sv0ziBxI30PvQb0dfRf-d5EGS80iH8Xrw-vGeQraRXyN4gMgTRM6wfwetiVZGO4nmEL8H40WMS5hHMf9AyqKcJ6QwfJZwhvBholU0FW0Uw4NxCGMX8xHMD_DuwbuFfCfyFPK9BHKEWoS-YvgL1DXUi6h_YgQxEhgljC2MrzFz-Obw3UC5RihC6Ajht_Gfwf8NY-6wgFJCESgXUC4RKhI6gXoO7SG0TQ4FiO0Su0nsH2K3iO8lvo_EDolr6Cr6S-gO-mcYxzBuYg5hqpgPYC5gXkHewv8G_o_w_0qwxb4n0fNEOkReRn2L6KNEz6ItEdsmdoHYz-ifIysEv2PIIfwM4W1G5omsEjmFeRxzB8mHtMneq3gfxFvEu4r3Ir4yvk18XyLLyDPI7-GX8T-H_1sCfgIagZMEZwkWCT5NaJ7w_agvEP2J_Tra-2iXid9N4l_0UZQjhIKoi6iPo8novyD9iDyIfIDAdYLXUfpRXkV5E-Uq4e9dV71uNddrrtkbVtMpFCvdetuNibUg7LXSoug0RLMmSnOistauC8fqJE_UlpyVQiafTSdXrFp1xSlkcrl0UtTbK6Lg2F0rWRENyxaFotNdqrVKs6VMKZ12CU03cU6t1ewUFlqdWq-a78mTHcey7FqzKprVulVIJxuWI5aEI9Ytu-OSCtkhz-yxhf8AhAdSa9gDAAA.png"
+                },
+                {
+                  "id": {
+                    "group": "renderImagesPNG",
+                    "image": "sc4c11"
+                  },
+                  "type": "render",
+                  "mimeType": "image/png",
+                  "url": "https://mediaservice.audi.com/media/fast/v3_x2TX2hbdRTHbz9pO5fcJLupTXOza7Ll5sZ2EJvb_LFRImsf3NAihdRN2EP4Jb1r0-afNzddxQp7GaIiDBUfRBS1IMjmFEVkKlqGSmUMGT5oERwyQd1EVNgEcXjjy5dzvny_55yH7znzmzTUsyWOzZ75a-zv4dsWriBJ6x1J8pyVhpyeXW0PSJI0j7feFEvW5ErHWhqbEIW0te6kxVpnciozVUg_6vaO3W6lu9X0zMN5cz19PG-nRaMRlHa5bmnInTFwtA-aC8NZFwZ_lf7HPvlCf8UH_Z6nPK563d1-uO-TAoGe3egIWzTvqtntTksZr5qLWWEV84VpYWZNs5bNipxZnM4XzHw1l7k7W8vWqqJYKIZc95bkEW0hDXdruZppSsNLx1siNy0N9m9m_xx31Bg9TbhM-D1UH-otJnaIPkP0LNEP0V4mPkn8LeIfEb9M4nsSN9AH0G9HX0H_ndR-UnNIB_F68PrxnkK2kV8luI_I40TOsXcbrYVWRTuJ5hC_l-TzJC9hHMb4A2kK5VNCCqPnCZuEDxJdQlPRxkl6SB4guYNxFONdvLvwbiLfiVxAvo9AjlCb0JeMfo66inoR9U-SQZIJkhWSmyS_wsjhm8V3A-UaoQihQ4TfxH8O_9dMuGQJpYIiUC6gXCJUJnQC9RO0h9A2OBAgtkPsJrF_iN0ivpv4HhLbJK6hq-gvojvoH5M8QvImxgiGivEAxjzGFeRN_K_hfx__LwTb7HkCvUikS-Ql1DeIPkL0PNoisS1iF4j9hP4ZskLwW0Ycwk8T3mJsjsgKkVMYxzC2kXxIG-y-ivdBvGW8K3gv4qvi28D3BbKMPI38Nn4Z_7P4vyHgJ6AROElwhmCZ4JOE5gjfj_oc0R_Zq6O9g3aZ-D0k_kUfRzlEKIi6gPoYmoz-M9IPyMPI-whcJ3gdZRDlFZTXUa4S_s5N1WmrtVZ3w960Wk6pXOs1Ou6bWPPCXq0siG5TtOqiMitqq52GcKxu6kR90VkumcWpTGrZqi8tOyUzl8ukRKOzLEqO3bNSNdG0bFEqO73FersyU8lXMhlX0HI_zqm3W93SfLtb71dzfXuqaTliUThizbK7LlmaGvHMHJn_D4HdZo3IAwAA.png"
+                }
+              ],
+              "salesInfo": {
+                "availableFromDateInfo": {
+                  "type": "timestamp",
+                  "value": "2090-01-01T00:00:00.00+01:00"
+                },
+                "orderStatusText": "Port Stock",
+                "saleOrderTypeText": "SHIP - Deliverable Inventory Order"
+              },
+              "dynamicAttributes": [
+                {
+                  "id": "NAICODE",
+                  "value": "false"
+                },
+                {
+                  "id": "URLAOA_AUDI",
+                  "value": "https://www.audiofbeverlyhills.com/en/inventory/vehicle/?isdealer&market=us&vehicleId=WA1D4BGF1VA002329"
+                },
+                {
+                  "id": "VEHICLE_ORDERSTATUS",
+                  "value": "Port Stock"
+                },
+                {
+                  "id": "SALE_ORDERTYPE",
+                  "value": "SHIP - Deliverable Inventory Order"
+                }
+              ],
+              "manufacturerSpecificItems": {
+                "cdbItems": [
+                  {
+                    "id": "badge",
+                    "value": "sportback",
+                    "textInfos": [
+                      {
+                        "id": "text",
+                        "value": "sportback"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "body-doors",
+                    "value": "5",
+                    "textInfos": [
+                      {
+                        "id": "text",
+                        "value": "5"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "body-type",
+                    "value": "sportback",
+                    "textInfos": [
+                      {
+                        "id": "text",
+                        "value": "sportback"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "drive",
+                    "value": "quattro",
+                    "textInfos": [
+                      {
+                        "id": "text",
+                        "value": "quattro"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "drive-train",
+                    "value": "BEV",
+                    "textInfos": [
+                      {
+                        "id": "text",
+                        "value": "BEV"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "engine-type",
+                    "value": "electrical",
+                    "textInfos": [
+                      {
+                        "id": "text",
+                        "value": "electrical"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "fuel-technology",
+                    "value": "etron",
+                    "textInfos": [
+                      {
+                        "id": "text",
+                        "value": "e-tron®"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "fuel-type",
+                    "value": "etron",
+                    "textInfos": [
+                      {
+                        "id": "text",
+                        "value": "etron"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "gear",
+                    "value": "automatic",
+                    "textInfos": [
+                      {
+                        "id": "text",
+                        "value": "automatic"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "gear-type",
+                    "value": "automatic",
+                    "textInfos": [
+                      {
+                        "id": "text",
+                        "value": "automatic"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "model-group-range",
+                    "value": "q6",
+                    "textInfos": [
+                      {
+                        "id": "text",
+                        "value": "q6"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "model-range",
+                    "value": "q6etron",
+                    "textInfos": [
+                      {
+                        "id": "text",
+                        "value": "q6etron"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "trimline",
+                    "value": "premium",
+                    "textInfos": [
+                      {
+                        "id": "teaser_text",
+                        "value": "<ul><li> Complimentary scheduled maintenance included, covering 3 years or 30k miles, whichever occurs first. <br/></li><li>19” 5-double-spoke-dynamic design wheels, bicolor<br/></li><li>S line exterior<br/></li><li>Adaptive cruise control<br/></li><li>Comfort suspension<br/></li><li> Tire pressure monitoring system (TPMS) - direct </li><li>Panoramic sunroof</li></ul>"
+                      },
+                      {
+                        "id": "text",
+                        "value": "Premium"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "vtp-drivetrain",
+                    "value": "electrical",
+                    "textInfos": [
+                      {
+                        "id": "text",
+                        "value": "electrical"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "modelVersion",
+                    "value": "0",
+                    "textInfos": []
+                  },
+                  {
+                    "id": "type",
+                    "value": "exterior-color",
+                    "textInfos": []
+                  },
+                  {
+                    "id": "color-type",
+                    "value": "uni",
+                    "textInfos": []
+                  },
+                  {
+                    "id": "exterior-color",
+                    "value": "gray",
+                    "textInfos": []
+                  },
+                  {
+                    "id": "symbolicCarline",
+                    "value": "q6sbetron",
+                    "textInfos": []
+                  },
+                  {
+                    "id": "symbolicCarlineGroup",
+                    "value": "q6",
+                    "textInfos": []
+                  },
+                  {
+                    "id": "modelVersion",
+                    "value": "0",
+                    "textInfos": []
+                  },
+                  {
+                    "id": "technology",
+                    "value": "fod",
+                    "textInfos": []
+                  },
+                  {
+                    "id": "assistance-system-type",
+                    "value": "park-assistant",
+                    "textInfos": []
+                  },
+                  {
+                    "id": "interface-type",
+                    "value": "connect",
+                    "textInfos": []
+                  },
+                  {
+                    "id": "type",
+                    "value": "interface",
+                    "textInfos": []
+                  },
+                  {
+                    "id": "interface-type",
+                    "value": "connect",
+                    "textInfos": []
+                  },
+                  {
+                    "id": "type",
+                    "value": "interface",
+                    "textInfos": []
+                  },
+                  {
+                    "id": "assistance-system-type",
+                    "value": "park-assist-camera",
+                    "textInfos": []
+                  },
+                  {
+                    "id": "leather",
+                    "value": "true",
+                    "textInfos": []
+                  },
+                  {
+                    "id": "leatherette",
+                    "value": "true",
+                    "textInfos": []
+                  },
+                  {
+                    "id": "material",
+                    "value": "combination",
+                    "textInfos": []
+                  },
+                  {
+                    "id": "type",
+                    "value": "material",
+                    "textInfos": []
+                  },
+                  {
+                    "id": "package-type",
+                    "value": "tray",
+                    "textInfos": []
+                  },
+                  {
+                    "id": "assistance-system-type",
+                    "value": "park-assist-camera",
+                    "textInfos": []
+                  },
+                  {
+                    "id": "convenience-type",
+                    "value": "privacy-glass",
+                    "textInfos": []
+                  },
+                  {
+                    "id": "assistance-system-type",
+                    "value": "drive-assist-camera",
+                    "textInfos": []
+                  },
+                  {
+                    "id": "interface-type",
+                    "value": "radio-digital",
+                    "textInfos": []
+                  },
+                  {
+                    "id": "type",
+                    "value": "interface",
+                    "textInfos": []
+                  },
+                  {
+                    "id": "interface-type",
+                    "value": "music",
+                    "textInfos": []
+                  },
+                  {
+                    "id": "type",
+                    "value": "interface",
+                    "textInfos": []
+                  },
+                  {
+                    "id": "chassis-type",
+                    "value": "dynamic",
+                    "textInfos": []
+                  },
+                  {
+                    "id": "type",
+                    "value": "chassis",
+                    "textInfos": []
+                  },
+                  {
+                    "id": "interface-type",
+                    "value": "connect",
+                    "textInfos": []
+                  },
+                  {
+                    "id": "type",
+                    "value": "interface",
+                    "textInfos": []
+                  },
+                  {
+                    "id": "assistance-system-type",
+                    "value": "drive-select",
+                    "textInfos": []
+                  },
+                  {
+                    "id": "sline",
+                    "value": "true",
+                    "textInfos": []
+                  },
+                  {
+                    "id": "leather",
+                    "value": "true",
+                    "textInfos": []
+                  },
+                  {
+                    "id": "type",
+                    "value": "steering-wheel",
+                    "textInfos": []
+                  },
+                  {
+                    "id": "steering-wheel-material",
+                    "value": "leather",
+                    "textInfos": []
+                  },
+                  {
+                    "id": "steering-wheel-type",
+                    "value": "multi-function",
+                    "textInfos": []
+                  },
+                  {
+                    "id": "convenience-type",
+                    "value": "child-seat-holder",
+                    "textInfos": []
+                  },
+                  {
+                    "id": "type",
+                    "value": "roof",
+                    "textInfos": []
+                  },
+                  {
+                    "id": "roof-type",
+                    "value": "panorama",
+                    "textInfos": []
+                  },
+                  {
+                    "id": "convenience-type",
+                    "value": "electric-seat-adjustment",
+                    "textInfos": []
+                  },
+                  {
+                    "id": "convenience-type",
+                    "value": "rear-seat-folding",
+                    "textInfos": []
+                  },
+                  {
+                    "id": "type",
+                    "value": "seat-heater",
+                    "textInfos": []
+                  },
+                  {
+                    "id": "convenience-type",
+                    "value": "electric-trunk-lid",
+                    "textInfos": []
+                  },
+                  {
+                    "id": "assistance-system-type",
+                    "value": "advanced-key",
+                    "textInfos": []
+                  },
+                  {
+                    "id": "locking-system-type",
+                    "value": "central-locking",
+                    "textInfos": []
+                  },
+                  {
+                    "id": "type",
+                    "value": "locking-system",
+                    "textInfos": []
+                  },
+                  {
+                    "id": "airbag-type",
+                    "value": "side-airbags-rear",
+                    "textInfos": []
+                  },
+                  {
+                    "id": "type",
+                    "value": "airbag",
+                    "textInfos": []
+                  },
+                  {
+                    "id": "wheel-size",
+                    "value": "20",
+                    "textInfos": []
+                  },
+                  {
+                    "id": "type",
+                    "value": "wheel",
+                    "textInfos": []
+                  },
+                  {
+                    "id": "tyre-season",
+                    "value": "summer",
+                    "textInfos": []
+                  },
+                  {
+                    "id": "wheel-material",
+                    "value": "light-metal",
+                    "textInfos": []
+                  },
+                  {
+                    "id": "Audi-Sport",
+                    "value": "false",
+                    "textInfos": []
+                  },
+                  {
+                    "id": "wheel-type",
+                    "value": "default",
+                    "textInfos": []
+                  },
+                  {
+                    "id": "convenience-type",
+                    "value": "armrest",
+                    "textInfos": []
+                  },
+                  {
+                    "id": "type",
+                    "value": "anti-theft",
+                    "textInfos": []
+                  },
+                  {
+                    "id": "anti-theft-type",
+                    "value": "alarm",
+                    "textInfos": []
+                  },
+                  {
+                    "id": "assistance-system-type",
+                    "value": "tire-pressure-control",
+                    "textInfos": []
+                  },
+                  {
+                    "id": "convenience-type",
+                    "value": "lumbar-support",
+                    "textInfos": []
+                  },
+                  {
+                    "id": "type",
+                    "value": "inlay",
+                    "textInfos": []
+                  },
+                  {
+                    "id": "assistance-system-type",
+                    "value": "side-assist",
+                    "textInfos": []
+                  },
+                  {
+                    "id": "assistance-system-type",
+                    "value": "high-beam-assist",
+                    "textInfos": []
+                  },
+                  {
+                    "id": "type",
+                    "value": "light",
+                    "textInfos": []
+                  },
+                  {
+                    "id": "light-type",
+                    "value": "led",
+                    "textInfos": []
+                  },
+                  {
+                    "id": "assistance-system-type",
+                    "value": "pre-sense",
+                    "textInfos": []
+                  },
+                  {
+                    "id": "assistance-system-type",
+                    "value": "adaptive-cruise-control",
+                    "textInfos": []
+                  },
+                  {
+                    "id": "tail-light-type",
+                    "value": "led",
+                    "textInfos": []
+                  },
+                  {
+                    "id": "type",
+                    "value": "tail-light",
+                    "textInfos": []
+                  },
+                  {
+                    "id": "type",
+                    "value": "air-condition",
+                    "textInfos": []
+                  },
+                  {
+                    "id": "air-condition-type",
+                    "value": "automatic",
+                    "textInfos": []
+                  },
+                  {
+                    "id": "type",
+                    "value": "pre-heating",
+                    "textInfos": []
+                  },
+                  {
+                    "id": "interface-type",
+                    "value": "virtual-cockpit",
+                    "textInfos": []
+                  },
+                  {
+                    "id": "type",
+                    "value": "interface",
+                    "textInfos": []
+                  },
+                  {
+                    "id": "sound-system-type",
+                    "value": "audi",
+                    "textInfos": []
+                  },
+                  {
+                    "id": "type",
+                    "value": "sound-system",
+                    "textInfos": []
+                  },
+                  {
+                    "id": "assistance-system-type",
+                    "value": "park-assist-front-rear",
+                    "textInfos": []
+                  },
+                  {
+                    "id": "interface-type",
+                    "value": "phone",
+                    "textInfos": []
+                  },
+                  {
+                    "id": "type",
+                    "value": "interface",
+                    "textInfos": []
+                  },
+                  {
+                    "id": "assistance-system-type",
+                    "value": "park-assist-rear",
+                    "textInfos": []
+                  }
+                ],
+                "cdbCategories": [
+                  {
+                    "id": "safety_security_shell",
+                    "label": "Safety and Security",
+                    "categories": [
+                      {
+                        "id": "safety_security_shell.safety_security",
+                        "label": "Safety and Security",
+                        "features": [
+                          {
+                            "text": "Garage door opener (Homelink®)",
+                            "featureType": "SERIES",
+                            "prNumber": {
+                              "class": "L"
+                            },
+                            "textInfos": {
+                              "name": null,
+                              "details": null,
+                              "benefits": []
+                            }
+                          },
+                          {
+                            "text": "ISOFIX child seat mounting and Top Tether anchorage point for outer rear seats",
+                            "featureType": "SERIES",
+                            "prNumber": {
+                              "class": "L"
+                            },
+                            "textInfos": {
+                              "name": "ISOFIX child seat mounting and Top Tether anchorage point for outer rear seats",
+                              "details": null,
+                              "benefits": []
+                            }
+                          },
+                          {
+                            "text": "Audi advanced key",
+                            "featureType": "SERIES",
+                            "prNumber": {
+                              "class": "L"
+                            },
+                            "textInfos": {
+                              "name": "Audi advanced key",
+                              "details": null,
+                              "benefits": []
+                            }
+                          },
+                          {
+                            "text": "Driver and front passenger airbag",
+                            "featureType": "SERIES",
+                            "prNumber": {
+                              "class": "L"
+                            },
+                            "textInfos": {
+                              "name": null,
+                              "details": null,
+                              "benefits": []
+                            }
+                          },
+                          {
+                            "text": "Rear-passenger thorax side airbags",
+                            "featureType": "SERIES",
+                            "prNumber": {
+                              "class": "L"
+                            },
+                            "textInfos": {
+                              "name": "Rear-passenger thorax side airbags",
+                              "details": null,
+                              "benefits": []
+                            }
+                          },
+                          {
+                            "text": "Tire pressure monitoring system",
+                            "featureType": "SERIES",
+                            "prNumber": {
+                              "class": "L"
+                            },
+                            "textInfos": {
+                              "name": "Tire pressure monitoring system",
+                              "details": null,
+                              "benefits": []
+                            }
+                          },
+                          {
+                            "text": "Active front assist",
+                            "featureType": "SERIES",
+                            "prNumber": {
+                              "class": "L"
+                            },
+                            "textInfos": {
+                              "name": null,
+                              "details": null,
+                              "benefits": []
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "exterior_shell",
+                    "label": "Exterior",
+                    "categories": [
+                      {
+                        "id": "exterior_shell.exterior",
+                        "label": "Exterior",
+                        "features": [
+                          {
+                            "text": "Dynamic suspension",
+                            "featureType": "SERIES",
+                            "prNumber": {
+                              "class": "L"
+                            },
+                            "textInfos": {
+                              "name": "Dynamic suspension",
+                              "details": null,
+                              "benefits": []
+                            }
+                          },
+                          {
+                            "text": "Trailer hitch provision",
+                            "featureType": "SERIES",
+                            "prNumber": {
+                              "class": "L"
+                            },
+                            "textInfos": {
+                              "name": null,
+                              "details": null,
+                              "benefits": []
+                            }
+                          },
+                          {
+                            "text": "Heat-insulating glass",
+                            "featureType": "SERIES",
+                            "prNumber": {
+                              "class": "L"
+                            },
+                            "textInfos": {
+                              "name": null,
+                              "details": null,
+                              "benefits": []
+                            }
+                          },
+                          {
+                            "text": "Heated, auto-dimming, power folding exterior mirrors",
+                            "featureType": "SERIES",
+                            "prNumber": {
+                              "class": "L"
+                            },
+                            "textInfos": {
+                              "name": null,
+                              "details": null,
+                              "benefits": []
+                            }
+                          },
+                          {
+                            "text": "Full LED headlights",
+                            "featureType": "SERIES",
+                            "prNumber": {
+                              "class": "L"
+                            },
+                            "textInfos": {
+                              "name": "Full LED headlights",
+                              "details": null,
+                              "benefits": []
+                            }
+                          },
+                          {
+                            "text": "LED taillights with dynamic turn signals",
+                            "featureType": "SERIES",
+                            "prNumber": {
+                              "class": "L"
+                            },
+                            "textInfos": {
+                              "name": "LED taillights with dynamic turn signals",
+                              "details": null,
+                              "benefits": []
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "exterior_shell.wheels",
+                        "label": "Wheels",
+                        "features": [
+                          {
+                            "text": "20&quot; 5-arm-structure design wheels, bicolor",
+                            "featureType": "SPECIAL",
+                            "prNumber": {
+                              "class": "E"
+                            },
+                            "textInfos": {
+                              "name": "20\" 5-arm structure design graphite gray wheels with 20\" all-season runflat tires",
+                              "details": null,
+                              "benefits": [
+                                "<ul><li/><li>255/50 R20 109H XL front / 285/45 R20 112H XL rear all-season run-flat tires </li></ul>"
+                              ]
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "interior_shell",
+                    "label": "Interior",
+                    "categories": [
+                      {
+                        "id": "interior_shell.interior",
+                        "label": "Interior",
+                        "features": [
+                          {
+                            "text": "Interior applications in aluminum look",
+                            "featureType": "SERIES",
+                            "prNumber": {
+                              "class": "L"
+                            },
+                            "textInfos": {
+                              "name": null,
+                              "details": null,
+                              "benefits": []
+                            }
+                          },
+                          {
+                            "text": "LED interior lighting package",
+                            "featureType": "SERIES",
+                            "prNumber": {
+                              "class": "L"
+                            },
+                            "textInfos": {
+                              "name": null,
+                              "details": null,
+                              "benefits": []
+                            }
+                          },
+                          {
+                            "text": "Aluminum front door sill inlays, illuminated",
+                            "featureType": "SERIES",
+                            "prNumber": {
+                              "class": "L"
+                            },
+                            "textInfos": {
+                              "name": null,
+                              "details": null,
+                              "benefits": []
+                            }
+                          },
+                          {
+                            "text": "Electric steering wheel adjustment",
+                            "featureType": "SERIES",
+                            "prNumber": {
+                              "class": "L"
+                            },
+                            "textInfos": {
+                              "name": null,
+                              "details": null,
+                              "benefits": []
+                            }
+                          },
+                          {
+                            "text": "Multifunction leather steering wheel with paddles for regenerative braking",
+                            "featureType": "SPECIAL",
+                            "prNumber": {
+                              "class": "P"
+                            },
+                            "textInfos": {
+                              "name": "Multifunction leather steering wheel with paddles for regenerative braking",
+                              "details": null,
+                              "benefits": []
+                            }
+                          },
+                          {
+                            "text": "Panoramic sunroof",
+                            "featureType": "SERIES",
+                            "prNumber": {
+                              "class": "L"
+                            },
+                            "textInfos": {
+                              "name": "Panoramic sunroof",
+                              "details": null,
+                              "benefits": []
+                            }
+                          },
+                          {
+                            "text": "Luggage compartment lid, electrically opening and closing",
+                            "featureType": "SERIES",
+                            "prNumber": {
+                              "class": "L"
+                            },
+                            "textInfos": {
+                              "name": "Luggage compartment lid, electrically opening and closing",
+                              "details": null,
+                              "benefits": []
+                            }
+                          },
+                          {
+                            "text": "Auto-dimming interior rear view mirror with digital compass",
+                            "featureType": "SERIES",
+                            "prNumber": {
+                              "class": "L"
+                            },
+                            "textInfos": {
+                              "name": null,
+                              "details": null,
+                              "benefits": []
+                            }
+                          },
+                          {
+                            "text": "Front center armrest",
+                            "featureType": "SERIES",
+                            "prNumber": {
+                              "class": "L"
+                            },
+                            "textInfos": {
+                              "name": "Front center armrest",
+                              "details": null,
+                              "benefits": []
+                            }
+                          },
+                          {
+                            "text": "Black cloth headliner",
+                            "featureType": "SERIES",
+                            "prNumber": {
+                              "class": "L"
+                            },
+                            "textInfos": {
+                              "name": null,
+                              "details": null,
+                              "benefits": []
+                            }
+                          },
+                          {
+                            "text": "Leather package",
+                            "featureType": "SERIES",
+                            "prNumber": {
+                              "class": "L"
+                            },
+                            "textInfos": {
+                              "name": null,
+                              "details": null,
+                              "benefits": []
+                            }
+                          },
+                          {
+                            "text": "Three-zone automatic climate control w/ heat pump and standard pre-conditioning",
+                            "featureType": "SERIES",
+                            "prNumber": {
+                              "class": "L"
+                            },
+                            "textInfos": {
+                              "name": "Three-zone automatic climate control",
+                              "details": null,
+                              "benefits": []
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "interior_shell.seating",
+                        "label": "Seating",
+                        "features": [
+                          {
+                            "text": "Leather seating surfaces",
+                            "featureType": "SERIES",
+                            "prNumber": {
+                              "class": "L"
+                            },
+                            "textInfos": {
+                              "name": "Leather seating surfaces",
+                              "details": null,
+                              "benefits": []
+                            }
+                          },
+                          {
+                            "text": "40/20/40 split-folding rear seat with center armrest &amp; cup holders",
+                            "featureType": "SERIES",
+                            "prNumber": {
+                              "class": "L"
+                            },
+                            "textInfos": {
+                              "name": "Split folding 40:20:40 rear seatbacks",
+                              "details": null,
+                              "benefits": []
+                            }
+                          },
+                          {
+                            "text": "Heated front and rear seats",
+                            "featureType": "SPECIAL",
+                            "prNumber": {
+                              "class": "P"
+                            },
+                            "textInfos": {
+                              "name": "Heated front and rear seats",
+                              "details": null,
+                              "benefits": []
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "interior_shell.inlays",
+                        "label": "Inlays",
+                        "features": [
+                          {
+                            "text": "Stone gray birch natural wood inlays",
+                            "featureType": "SERIES",
+                            "prNumber": {
+                              "class": "L"
+                            },
+                            "textInfos": {
+                              "name": "Linear Birch Natural Stone Grey inlays",
+                              "details": null,
+                              "benefits": []
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "infotainment_shell",
+                    "label": "Infotainment and Driver Assistance",
+                    "categories": [
+                      {
+                        "id": "infotainment_shell.infotainment_driver_assistance",
+                        "label": "Infotainment and Driver Assistance",
+                        "features": [
+                          {
+                            "text": "Audi connect® CARE with remote engine start",
+                            "featureType": "SERIES",
+                            "prNumber": {
+                              "class": "L"
+                            },
+                            "textInfos": {
+                              "name": "Audi connect®",
+                              "details": "limited time subscription",
+                              "benefits": []
+                            }
+                          },
+                          {
+                            "text": "Audi connect® emergency and service call",
+                            "featureType": "SERIES",
+                            "prNumber": {
+                              "class": "L"
+                            },
+                            "textInfos": {
+                              "name": "Audi connect® emergency and service call",
+                              "details": null,
+                              "benefits": []
+                            }
+                          },
+                          {
+                            "text": "Top view camera",
+                            "featureType": "SPECIAL",
+                            "prNumber": {
+                              "class": "P"
+                            },
+                            "textInfos": {
+                              "name": "Top view camera",
+                              "details": null,
+                              "benefits": []
+                            }
+                          },
+                          {
+                            "text": "Traffic sign recognition",
+                            "featureType": "SERIES",
+                            "prNumber": {
+                              "class": "L"
+                            },
+                            "textInfos": {
+                              "name": "Traffic sign recognition",
+                              "details": null,
+                              "benefits": []
+                            }
+                          },
+                          {
+                            "text": "SiriusXM® (3 mo. All Access plan trial subscription)",
+                            "featureType": "SERIES",
+                            "prNumber": {
+                              "class": "L"
+                            },
+                            "textInfos": {
+                              "name": "SiriusXM® Satellite Radio",
+                              "details": "SiriusXM* transforms your ride with the most extensive and personalized radio experience on the road. SiriusXM’s advanced in-car technology will guide you to the most SiriusXM channels, shows and exclusive content for a ride that&apos;s uniquely you, with personalization features to make discovering your perfect soundtrack easier than ever before. Click <a target=\"_blank\" href=\"https://www.siriusxm.com/trial-offer/Audi?utm_campaign=OEM_NA_BAU&amp;utm_source=NA_NA_Audi-Web&amp;utm_medium=Partner#zone2header-1550808603419\">here</a>  to learn more.",
+                              "benefits": []
+                            }
+                          },
+                          {
+                            "text": "Audi drive select",
+                            "featureType": "SERIES",
+                            "prNumber": {
+                              "class": "L"
+                            },
+                            "textInfos": {
+                              "name": "CHA:2H9",
+                              "details": null,
+                              "benefits": []
+                            }
+                          },
+                          {
+                            "text": "Audi lane departure warning with emergency assist",
+                            "featureType": "SERIES",
+                            "prNumber": {
+                              "class": "L"
+                            },
+                            "textInfos": {
+                              "name": null,
+                              "details": null,
+                              "benefits": []
+                            }
+                          },
+                          {
+                            "text": "High beam assistant",
+                            "featureType": "SERIES",
+                            "prNumber": {
+                              "class": "L"
+                            },
+                            "textInfos": {
+                              "name": "High beam assistant",
+                              "details": null,
+                              "benefits": []
+                            }
+                          },
+                          {
+                            "text": "Emergency brake assist front",
+                            "featureType": "SERIES",
+                            "prNumber": {
+                              "class": "L"
+                            },
+                            "textInfos": {
+                              "name": "Active front assist",
+                              "details": null,
+                              "benefits": []
+                            }
+                          },
+                          {
+                            "text": "Audi adaptive cruise control",
+                            "featureType": "SERIES",
+                            "prNumber": {
+                              "class": "L"
+                            },
+                            "textInfos": {
+                              "name": "Audi adaptive cruise control",
+                              "details": null,
+                              "benefits": []
+                            }
+                          },
+                          {
+                            "text": "Virtual cockpit",
+                            "featureType": "SERIES",
+                            "prNumber": {
+                              "class": "L"
+                            },
+                            "textInfos": {
+                              "name": "Virtual cockpit",
+                              "details": null,
+                              "benefits": []
+                            }
+                          },
+                          {
+                            "text": "Audi sound system",
+                            "featureType": "SERIES",
+                            "prNumber": {
+                              "class": "L"
+                            },
+                            "textInfos": {
+                              "name": "Audi sound system",
+                              "details": null,
+                              "benefits": []
+                            }
+                          },
+                          {
+                            "text": "Wireless phone charging pad",
+                            "featureType": "SERIES",
+                            "prNumber": {
+                              "class": "L"
+                            },
+                            "textInfos": {
+                              "name": "Wireless phone charging pad",
+                              "details": null,
+                              "benefits": []
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "packages",
+                    "label": "Packages",
+                    "categories": [
+                      {
+                        "id": "packages.packages_sub",
+                        "label": "Packages",
+                        "features": [
+                          {
+                            "text": "Convenience package",
+                            "featureType": "SPECIAL",
+                            "prNumber": {
+                              "class": "G"
+                            },
+                            "textInfos": {
+                              "name": "Convenience package",
+                              "details": null,
+                              "benefits": [
+                                "<ul><li>Comfort pre-conditioning </li><li>Dashcam</li><li>Heated steering wheel w/ regenerative braking</li><li>Heated rear seats</li><li>Top view camera system</li></ul>"
+                              ]
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "techDataGroups": [
+                {
+                  "id": "interior-dimensions",
+                  "label": "Interior measurements",
+                  "techDataList": [
+                    {
+                      "id": "seating_capacity",
+                      "text": "5",
+                      "label": "Seating capacity"
+                    }
+                  ]
+                },
+                {
+                  "id": "engine",
+                  "label": "Engineering | Performance",
+                  "techDataList": [
+                    {
+                      "id": "engine_type",
+                      "text": "Front Asynchronous & Rear PSM Motors",
+                      "label": "Engine type"
+                    },
+                    {
+                      "id": "max_output",
+                      "text": "456 hp HP",
+                      "label": "Max. output"
+                    },
+                    {
+                      "id": "max_torque",
+                      "text": "631 lb-ft@rpm",
+                      "label": "Torque"
+                    },
+                    {
+                      "id": "acceleration",
+                      "text": "4.9 seconds",
+                      "label": "Acceleration (0 - 60 mph)"
+                    },
+                    {
+                      "id": "top_speed",
+                      "text": "130 mph",
+                      "label": "Top track speed"
+                    }
+                  ]
+                },
+                {
+                  "id": "suspension",
+                  "label": "Suspension",
+                  "techDataList": [
+                    {
+                      "id": "rear_axle",
+                      "text": "Five-link",
+                      "label": "Rear axle"
+                    },
+                    {
+                      "id": "front_axle",
+                      "text": "Five-link",
+                      "label": "Front axle"
+                    }
+                  ]
+                },
+                {
+                  "id": "exterior-dimensions",
+                  "label": "Exterior Measurements",
+                  "techDataList": [
+                    {
+                      "id": "drag_coefficient",
+                      "text": "0.33 Cw",
+                      "label": "Drag coefficient"
+                    }
+                  ]
+                },
+                {
+                  "id": "electrical-system",
+                  "label": "Electrical system",
+                  "techDataList": [
+                    {
+                      "id": "battery",
+                      "text": "Lithium-ion",
+                      "label": "Battery"
+                    }
+                  ]
+                },
+                {
+                  "id": "brakes",
+                  "label": "Brakes",
+                  "techDataList": [
+                    {
+                      "id": "brakes_system",
+                      "text": "4 piston front and single piston rear calipers",
+                      "label": "Brakes system"
+                    },
+                    {
+                      "id": "brakes_parkin",
+                      "text": "Electromechanical",
+                      "label": "Parking brake"
+                    }
+                  ]
+                },
+                {
+                  "id": "drivetrain",
+                  "label": "Transmission | Drivetrain",
+                  "techDataList": [
+                    {
+                      "id": "drivetrain_type",
+                      "text": "quattro all-wheel drive",
+                      "label": "Drivetrain type"
+                    },
+                    {
+                      "id": "drivetrain_transmission",
+                      "text": "Single speed",
+                      "label": "Transmission"
+                    }
+                  ]
+                },
+                {
+                  "id": "steering",
+                  "label": "Steering",
+                  "techDataList": [
+                    {
+                      "id": "steering_type",
+                      "text": "Electromechanical progressive steering with speed-sensitive power assist",
+                      "label": "Steering type"
+                    }
+                  ]
+                }
+              ],
+              "engineInfo": {
+                "fuel": {
+                  "code": "E",
+                  "text": "Electric"
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

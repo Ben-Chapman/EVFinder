@@ -1,0 +1,590 @@
+{
+  "pagination": {
+    "nextCursor": null,
+    "pageSize": 50,
+    "totalResults": 18
+  },
+  "searchContext": {
+    "generatedAt": "2026-12-09T01:49:32.775Z",
+    "postalCode": "48124",
+    "radius": 250
+  },
+  "vehicles": [
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:49:32.775Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "truck",
+      "dealer": {
+        "city": "Taylor",
+        "distanceMiles": 6.63,
+        "name": "Taylor Ford",
+        "state": "MI"
+      },
+      "displayName": "2026 Ford E-Transit Cargo Van",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/E-Transit/2026/HD-TILE[INTBCK]/Image%5B%7CFord%7CE-Transit%7C2026%7C1%7C1.%7C101A...PYZ..88V.89K.HRL.92E.16C.90B.21M.21P.96K.CS1.64H.99M.91C.BS7.17F.541.VEL.%5D/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "e-transit",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 60715,
+        "netPriceAfterIncentives": 60215
+      },
+      "trim": "Cargo Van",
+      "vdpUrl": "https://www.ford.com/inventory/details/e-transit/vin/1FTBW3XM0TKB49938/04501/48180",
+      "vin": "1FTBW3XM0TKB49938",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:49:32.775Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "truck",
+      "dealer": {
+        "city": "Taylor",
+        "distanceMiles": 6.63,
+        "name": "Taylor Ford",
+        "state": "MI"
+      },
+      "displayName": "2026 Ford E-Transit Cargo Van",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/E-Transit/2026/HD-TILE[INTBCK]/Image%5B%7CFord%7CE-Transit%7C2026%7C1%7C1.%7C101A...PYZ..88V.89K.HRL.92E.16C.90B.21M.21P.96K.CS1.64H.99M.91C.BS7.17F.541.VEL.%5D/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "e-transit",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 60715,
+        "netPriceAfterIncentives": 60215
+      },
+      "trim": "Cargo Van",
+      "vdpUrl": "https://www.ford.com/inventory/details/e-transit/vin/1FTBW3XM0TKB49941/04501/48180",
+      "vin": "1FTBW3XM0TKB49941",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:49:32.775Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "truck",
+      "dealer": {
+        "city": "Taylor",
+        "distanceMiles": 6.63,
+        "name": "Taylor Ford",
+        "state": "MI"
+      },
+      "displayName": "2026 Ford E-Transit Cargo Van",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/E-Transit/2026/HD-TILE[INTBCK]/Image%5B%7CFord%7CE-Transit%7C2026%7C1%7C1.%7C101A...PYZ..88V.89K.HRL.92E.16C.90B.21M.21P.96K.CS1.64H.99M.91C.BS7.17F.541.VEL.%5D/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "e-transit",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 60715,
+        "netPriceAfterIncentives": 60215
+      },
+      "trim": "Cargo Van",
+      "vdpUrl": "https://www.ford.com/inventory/details/e-transit/vin/1FTBW3XM1TKB49933/04501/48180",
+      "vin": "1FTBW3XM1TKB49933",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:49:32.775Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "truck",
+      "dealer": {
+        "city": "Taylor",
+        "distanceMiles": 6.63,
+        "name": "Taylor Ford",
+        "state": "MI"
+      },
+      "displayName": "2026 Ford E-Transit Cargo Van",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/E-Transit/2026/HD-TILE[INTBCK]/Image%5B%7CFord%7CE-Transit%7C2026%7C1%7C1.%7C101A...PYZ..88V.89K.HRL.92E.16C.90B.21M.21P.96K.CS1.64H.99M.91C.BS7.17F.541.VEL.%5D/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "e-transit",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 60715,
+        "netPriceAfterIncentives": 60215
+      },
+      "trim": "Cargo Van",
+      "vdpUrl": "https://www.ford.com/inventory/details/e-transit/vin/1FTBW3XM2TKB49939/04501/48180",
+      "vin": "1FTBW3XM2TKB49939",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:49:32.775Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "truck",
+      "dealer": {
+        "city": "Taylor",
+        "distanceMiles": 6.63,
+        "name": "Taylor Ford",
+        "state": "MI"
+      },
+      "displayName": "2026 Ford E-Transit Cargo Van",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/E-Transit/2026/HD-TILE[INTBCK]/Image%5B%7CFord%7CE-Transit%7C2026%7C1%7C1.%7C101A...PYZ..88V.89K.HRL.92E.16C.90B.21M.21P.96K.CS1.64H.99M.91C.BS7.17F.541.VEL.%5D/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "e-transit",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 60715,
+        "netPriceAfterIncentives": 60215
+      },
+      "trim": "Cargo Van",
+      "vdpUrl": "https://www.ford.com/inventory/details/e-transit/vin/1FTBW3XM3TKB49934/04501/48180",
+      "vin": "1FTBW3XM3TKB49934",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:49:32.775Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "truck",
+      "dealer": {
+        "city": "Taylor",
+        "distanceMiles": 6.63,
+        "name": "Taylor Ford",
+        "state": "MI"
+      },
+      "displayName": "2026 Ford E-Transit Cargo Van",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/E-Transit/2026/HD-TILE[INTBCK]/Image%5B%7CFord%7CE-Transit%7C2026%7C1%7C1.%7C101A...PYZ..88V.89K.HRL.92E.16C.90B.21M.21P.96K.CS1.64H.99M.91C.BS7.17F.541.VEL.%5D/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "e-transit",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 60715,
+        "netPriceAfterIncentives": 60215
+      },
+      "trim": "Cargo Van",
+      "vdpUrl": "https://www.ford.com/inventory/details/e-transit/vin/1FTBW3XM5TKB49935/04501/48180",
+      "vin": "1FTBW3XM5TKB49935",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:49:32.775Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "truck",
+      "dealer": {
+        "city": "Taylor",
+        "distanceMiles": 6.63,
+        "name": "Taylor Ford",
+        "state": "MI"
+      },
+      "displayName": "2026 Ford E-Transit Cargo Van",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/E-Transit/2026/HD-TILE[INTBCK]/Image%5B%7CFord%7CE-Transit%7C2026%7C1%7C1.%7C101A...PYZ..88V.89K.HRL.92E.16C.90B.21M.21P.96K.CS1.64H.99M.91C.BS7.17F.541.VEL.%5D/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "e-transit",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 60715,
+        "netPriceAfterIncentives": 60215
+      },
+      "trim": "Cargo Van",
+      "vdpUrl": "https://www.ford.com/inventory/details/e-transit/vin/1FTBW3XM7TKB49936/04501/48180",
+      "vin": "1FTBW3XM7TKB49936",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:49:32.775Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "truck",
+      "dealer": {
+        "city": "Taylor",
+        "distanceMiles": 6.63,
+        "name": "Taylor Ford",
+        "state": "MI"
+      },
+      "displayName": "2026 Ford E-Transit Cargo Van",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/E-Transit/2026/HD-TILE[INTBCK]/Image%5B%7CFord%7CE-Transit%7C2026%7C1%7C1.%7C101A...PYZ..88V.89K.HRL.92E.16C.90B.21M.21P.96K.CS1.64H.99M.91C.BS7.17F.541.VEL.%5D/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "e-transit",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 60715,
+        "netPriceAfterIncentives": 60215
+      },
+      "trim": "Cargo Van",
+      "vdpUrl": "https://www.ford.com/inventory/details/e-transit/vin/1FTBW3XM9TKB49937/04501/48180",
+      "vin": "1FTBW3XM9TKB49937",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:49:32.775Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "truck",
+      "dealer": {
+        "city": "Taylor",
+        "distanceMiles": 6.63,
+        "name": "Taylor Ford",
+        "state": "MI"
+      },
+      "displayName": "2026 Ford E-Transit Cargo Van",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/E-Transit/2026/HD-TILE[INTBCK]/Image%5B%7CFord%7CE-Transit%7C2026%7C1%7C1.%7C101A...PYZ..88V.89K.HRL.92E.16C.90B.21M.21P.96K.CS1.64H.99M.91C.BS7.17F.541.VEL.%5D/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "e-transit",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 60715,
+        "netPriceAfterIncentives": 60215
+      },
+      "trim": "Cargo Van",
+      "vdpUrl": "https://www.ford.com/inventory/details/e-transit/vin/1FTBW3XM9TKB49940/04501/48180",
+      "vin": "1FTBW3XM9TKB49940",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:49:32.775Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "truck",
+      "dealer": {
+        "city": "Taylor",
+        "distanceMiles": 6.63,
+        "name": "Taylor Ford",
+        "state": "MI"
+      },
+      "displayName": "2026 Ford E-Transit Cargo Van",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/E-Transit/2026/HD-TILE[INTBCK]/Image%5B%7CFord%7CE-Transit%7C2026%7C1%7C1.%7C101A...PYZ..88V.89K.HRL.92E.16C.90B.21M.21P.96K.CS1.64H.99M.91C.BS7.17F.541.VEL.%5D/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "e-transit",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 60715,
+        "netPriceAfterIncentives": 60215
+      },
+      "trim": "Cargo Van",
+      "vdpUrl": "https://www.ford.com/inventory/details/e-transit/vin/1FTBW3XMXTKB49932/04501/48180",
+      "vin": "1FTBW3XMXTKB49932",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:49:32.775Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "truck",
+      "dealer": {
+        "city": "Woodhaven",
+        "distanceMiles": 10.75,
+        "name": "Gorno Bros Inc",
+        "state": "MI"
+      },
+      "displayName": "2027 Ford E-Transit E-Transit Cargo Van",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/E-Transit/2027/HD-TILE[INTBCK]/Image%5B%7CFord%7CE-Transit%7C2027%7C1%7C1.%7C101A...PYZ..88C.89K.MRL.66C.47T.96D.92E.16E.68H.21M.96K.64H.99M.IEVAQ.91C.BS5.17A.543.VLO.%5D/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "e-transit",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 63745,
+        "netPriceAfterIncentives": 63245
+      },
+      "trim": "E-Transit Cargo Van",
+      "vdpUrl": "https://www.ford.com/inventory/details/e-transit/vin/1FTBW9CM3VKA23097/02967/48183",
+      "vin": "1FTBW9CM3VKA23097",
+      "year": 2027
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:49:32.775Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "truck",
+      "dealer": {
+        "city": "Ann Arbor",
+        "distanceMiles": 28.16,
+        "name": "Varsity Ford",
+        "state": "MI"
+      },
+      "displayName": "2027 Ford E-Transit E-Transit Cargo Van",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/E-Transit/2027/HD-TILE[INTBCK]/Image%5B%7CFord%7CE-Transit%7C2027%7C1%7C1.%7C101A...PYZ..88V.89K.LRL.16C.21M.21P.96K.64H.99M.IEVAQ.91C.BS5.541.VLO.%5D/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "e-transit",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 58425,
+        "netPriceAfterIncentives": 57925
+      },
+      "trim": "E-Transit Cargo Van",
+      "vdpUrl": "https://www.ford.com/inventory/details/e-transit/vin/1FTBW1YM1VKA03263/02736/48103",
+      "vin": "1FTBW1YM1VKA03263",
+      "year": 2027
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:49:32.775Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "truck",
+      "dealer": {
+        "city": "Ann Arbor",
+        "distanceMiles": 28.16,
+        "name": "Varsity Ford",
+        "state": "MI"
+      },
+      "displayName": "2027 Ford E-Transit E-Transit Cargo Van",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/E-Transit/2027/HD-TILE[INTBCK]/Image%5B%7CFord%7CE-Transit%7C2027%7C1%7C1.%7C101A...PYZ..88V.89K.HRL.92E.16C.21M.21P.96K.64H.99M.IEVAQ.91C.BS7.541.VEL.%5D/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "e-transit",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 61840,
+        "netPriceAfterIncentives": 61340
+      },
+      "trim": "E-Transit Cargo Van",
+      "vdpUrl": "https://www.ford.com/inventory/details/e-transit/vin/1FTBW3XM5VKA11766/02736/48103",
+      "vin": "1FTBW3XM5VKA11766",
+      "year": 2027
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:49:32.775Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "truck",
+      "dealer": {
+        "city": "Dundee",
+        "distanceMiles": 32.04,
+        "name": "Spirit Ford, Inc.",
+        "state": "MI"
+      },
+      "displayName": "2027 Ford E-Transit E-Transit Cargo Van",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/E-Transit/2027/HD-TILE[INTBCK]/Image%5B%7CFord%7CE-Transit%7C2027%7C1%7C1.%7C101A...PYZ..88V.89K.LRL.16C.60B.21M.21P.96K.64H.99M.IEVAQ.91C.BS5.541.VLO.%5D/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "e-transit",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 59555,
+        "netPriceAfterIncentives": 59055
+      },
+      "trim": "E-Transit Cargo Van",
+      "vdpUrl": "https://www.ford.com/inventory/details/e-transit/vin/1FTBW1YM7VKA07589/02916/48131",
+      "vin": "1FTBW1YM7VKA07589",
+      "year": 2027
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:49:32.775Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "truck",
+      "dealer": {
+        "city": "Dundee",
+        "distanceMiles": 32.04,
+        "name": "Spirit Ford, Inc.",
+        "state": "MI"
+      },
+      "displayName": "2027 Ford E-Transit E-Transit Cargo Van",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/E-Transit/2027/HD-TILE[INTBCK]/Image%5B%7CFord%7CE-Transit%7C2027%7C1%7C1.%7C101A...PYZ..88V.89K.LRL.16C.60B.21M.21P.96K.64H.99M.IEVAQ.91C.BS5.541.VLO.%5D/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "e-transit",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 59555,
+        "netPriceAfterIncentives": 59055
+      },
+      "trim": "E-Transit Cargo Van",
+      "vdpUrl": "https://www.ford.com/inventory/details/e-transit/vin/1FTBW1YM9VKA07562/02916/48131",
+      "vin": "1FTBW1YM9VKA07562",
+      "year": 2027
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:49:32.775Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "truck",
+      "dealer": {
+        "city": "Dundee",
+        "distanceMiles": 32.04,
+        "name": "Spirit Ford, Inc.",
+        "state": "MI"
+      },
+      "displayName": "2027 Ford E-Transit E-Transit Cargo Van",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/E-Transit/2027/HD-TILE[INTBCK]/Image%5B%7CFord%7CE-Transit%7C2027%7C1%7C1.%7C101A...PYZ..88V.89K.LRL.16C.60B.21M.21P.96K.64H.99M.IEVAQ.91C.BS5.541.VLO.%5D/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "e-transit",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 59555,
+        "netPriceAfterIncentives": 59055
+      },
+      "trim": "E-Transit Cargo Van",
+      "vdpUrl": "https://www.ford.com/inventory/details/e-transit/vin/1FTBW1YM9VKA07576/02916/48131",
+      "vin": "1FTBW1YM9VKA07576",
+      "year": 2027
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:49:32.775Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "truck",
+      "dealer": {
+        "city": "Toledo",
+        "distanceMiles": 44.83,
+        "name": "Brondes Ford Inc.",
+        "state": "OH"
+      },
+      "displayName": "2027 Ford E-Transit E-Transit Cargo Van",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/E-Transit/2027/HD-TILE[INTBCK]/Image%5B%7CFord%7CE-Transit%7C2027%7C1%7C1.%7C101A...PYZ..88C.89K.LRL.16C.21M.96K.64H.99M.IEVAQ.91C.BS5.541.VLO.%5D/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "e-transit",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 57075,
+        "netPriceAfterIncentives": 56575
+      },
+      "trim": "E-Transit Cargo Van",
+      "vdpUrl": "https://www.ford.com/inventory/details/e-transit/vin/1FTBW1YM0VKA09605/03010/43623",
+      "vin": "1FTBW1YM0VKA09605",
+      "year": 2027
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:49:32.775Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "truck",
+      "dealer": {
+        "city": "Toledo",
+        "distanceMiles": 44.83,
+        "name": "Brondes Ford Inc.",
+        "state": "OH"
+      },
+      "displayName": "2027 Ford E-Transit E-Transit Cargo Van",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/E-Transit/2027/HD-TILE[INTBCK]/Image%5B%7CFord%7CE-Transit%7C2027%7C1%7C1.%7C101A...PUM..88C.89K.LRL.16C.21M.96K.64H.99M.IEVAQ.91C.BS5.541.VLO.%5D/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "e-transit",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 57375,
+        "netPriceAfterIncentives": 56875
+      },
+      "trim": "E-Transit Cargo Van",
+      "vdpUrl": "https://www.ford.com/inventory/details/e-transit/vin/1FTBW1YM7VKA10122/03010/43623",
+      "vin": "1FTBW1YM7VKA10122",
+      "year": 2027
+    }
+  ]
+}

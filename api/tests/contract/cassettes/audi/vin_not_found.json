@@ -1,0 +1,10 @@
+{
+  "data": {
+    "stockCarSearch": {
+      "resultNumber": 0,
+      "results": {
+        "cars": []
+      }
+    }
+  }
+}

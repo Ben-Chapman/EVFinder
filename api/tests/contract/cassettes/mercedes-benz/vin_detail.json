@@ -1,0 +1,1124 @@
+{
+  "messages": [],
+  "result": {
+    "vehicle": {
+      "ELink": "",
+      "EPriceEnabled": true,
+      "additionalPricingInformation": [
+        {
+          "type": "ADMIN_FEE",
+          "value": 0.0
+        },
+        {
+          "type": "IMPORT_FEE",
+          "value": 0.0
+        },
+        {
+          "type": "MBCAN_SUPPORT_LINE",
+          "value": 0.0
+        }
+      ],
+      "available": true,
+      "bodyStyleId": "SDN",
+      "classId": "CLA",
+      "className": "CLA",
+      "contactDealerForPrice": false,
+      "current": false,
+      "dealer": {
+        "activities": [
+          {
+            "name": "sales",
+            "url": ""
+          },
+          {
+            "name": "service",
+            "url": "http://www.bhbenz.com/service/schedule-service/"
+          }
+        ],
+        "address": [
+          {
+            "city": "Beverly Hills",
+            "country": "US",
+            "line1": "8825 Wilshire Blvd",
+            "line2": "",
+            "location": {
+              "dist": "",
+              "distunit": "miles",
+              "lat": "34.0674044",
+              "lng": "-118.3870344"
+            },
+            "region": "WESTERN",
+            "state": "CA",
+            "type": "primary",
+            "zip": "90211"
+          }
+        ],
+        "badges": [
+          "prmrexp",
+          "amgelite",
+          "maybach",
+          "zevst",
+          "eqready",
+          "mbdealer",
+          "sales",
+          "service"
+        ],
+        "contact": [
+          {
+            "type": "phone",
+            "value": "[REDACTED_PHONE]"
+          },
+          {
+            "type": "fax",
+            "value": "[REDACTED_PHONE]"
+          },
+          {
+            "type": "servicePhone",
+            "value": "[REDACTED_PHONE]"
+          },
+          {
+            "type": "partsPhone",
+            "value": "[REDACTED_PHONE]"
+          }
+        ],
+        "gssnOutletId": "GS00113615",
+        "id": "05421",
+        "languages": [
+          "en"
+        ],
+        "marketCode": "03",
+        "name": "Mercedes-Benz of Beverly Hills",
+        "placeId": "ChIJTcSYPQK8woAREL5H_VHnxZw",
+        "programs": [
+          "prmrexp",
+          "amgelite",
+          "maybach",
+          "zevst",
+          "eqready"
+        ],
+        "regionCode": "03",
+        "url": "http://www.bhbenz.com"
+      },
+      "dealerFees": [
+        {
+          "type": "ADMIN_FEE",
+          "value": 0.0
+        },
+        {
+          "type": "FREIGHT_PDI",
+          "value": 0.0
+        }
+      ],
+      "dealerId": "05421",
+      "detailedContent": false,
+      "digitalRetailing": false,
+      "driveTrain": {
+        "id": "A",
+        "name": "Two-speed"
+      },
+      "dseDealerNewCar": true,
+      "eLink": "",
+      "ePriceEnabled": true,
+      "engine": "Rear-mounted Permanently Excited Synchronous (PSM)",
+      "exteriorBaseImage": {
+        "desktop": {
+          "retinaUrl": null,
+          "url": "https://media.oneweb.mercedes-benz.com/images/dynamic/nafta/US/174313/807_057/iris.jpg?q=COSY-EU-100-1713d0VXqaWFng9jfZobxEnlqHI5QqqrQCPPnU2Geplxm7skt0uBuibB2rQC6ApnkhS5uomUtC3Mt3gzNTcvX7j6Xr6KVSJAmvqtOwtLRcbZGaxXI0yH1JQUs8wO%25pOiZbyun4FIY70g9QrXMPDknEIeWmolrsdhM4CUf%259vTGEyDE20lYWkTB2rdAJApnfiL5uoRukC3Mx9nzNT1fV7j6wUiKVSZv4vqtFLvLRc9Z6axXD00H1JL0c8wOaByiZbHja4FI8VDg9QifgPDk3joeWmNsesdhjzgUf%25ZvJGEyFES0lY9FtB2rDeBApnWsX5uodC4C3MfzOzNTER87j6lxqKVS21yvqtw0vLRcZG0a8L7hymvuB2r19BApnwDn5uoZPXC3MFeCzNT9YA7j6DreKVSWACvqtEkzNeUJm7jCyfhKVzYt%25vq7JdyLRKOXYaxvgdrH1pC%25n8wuV4oiZ4bXM4Fg4lTg9Pgn6PDe7pSeWsKMtsLV79MOuljcVL2PimWdhcfWF0FT3THuPsa28uKxvEOo7em&fb=1&BKGND=12&POV=BE040%2CPZM&IMGT=A27&im=Crop%2Crect%3D%280%2C150%2C1920%2C800%29%3BResize%2Cwidth%3D1440%2Cheight%3D600&cp=5bGZs3ZqvblYTH6ckO0W3A"
+        },
+        "mobile": {
+          "retinaUrl": null,
+          "url": "https://media.oneweb.mercedes-benz.com/images/dynamic/nafta/US/174313/807_057/iris.jpg?q=COSY-EU-100-1713d0VXqaWFng9jfZobxEnlqHI5QqqrQCPPnU2Geplxm7skt0uBuibB2rQC6ApnkhS5uomUtC3Mt3gzNTcvX7j6Xr6KVSJAmvqtOwtLRcbZGaxXI0yH1JQUs8wO%25pOiZbyun4FIY70g9QrXMPDknEIeWmolrsdhM4CUf%259vTGEyDE20lYWkTB2rdAJApnfiL5uoRukC3Mx9nzNT1fV7j6wUiKVSZv4vqtFLvLRc9Z6axXD00H1JL0c8wOaByiZbHja4FI8VDg9QifgPDk3joeWmNsesdhjzgUf%25ZvJGEyFES0lY9FtB2rDeBApnWsX5uodC4C3MfzOzNTER87j6lxqKVS21yvqtw0vLRcZG0a8L7hymvuB2r19BApnwDn5uoZPXC3MFeCzNT9YA7j6DreKVSWACvqtEkzNeUJm7jCyfhKVzYt%25vq7JdyLRKOXYaxvgdrH1pC%25n8wuV4oiZ4bXM4Fg4lTg9Pgn6PDe7pSeWsKMtsLV79MOuljcVL2PimWdhcfWF0FT3THuPsa28uKxvEOo7em&fb=1&BKGND=12&POV=BE040%2CPZM&IMGT=A27&im=Crop%2Crect%3D%280%2C60%2C1920%2C900%29%3BResize%2Cwidth%3D600%2Cheight%3D320&cp=5bGZs3ZqvblYTH6ckO0W3A"
+        },
+        "type": "IRIS"
+      },
+      "exteriorMetaColor": "BLK",
+      "exteriorTransparentImage": {
+        "desktop": {
+          "retinaUrl": null,
+          "url": "https://media.oneweb.mercedes-benz.com/images/dynamic/nafta/US/174313/807_057/iris.jpg?q=COSY-EU-100-1713d0VXqaWFng9jfZobxEnlqHI5QqqrQCPPnU2Geplxm7skt0uBuibB2rQC6ApnkhS5uomUtC3Mt3gzNTcvX7j6Xr6KVSJAmvqtOwtLRcbZGaxXI0yH1JQUs8wO%25pOiZbyun4FIY70g9QrXMPDknEIeWmolrsdhM4CUf%259vTGEyDE20lYWkTB2rdAJApnfiL5uoRukC3Mx9nzNT1fV7j6wUiKVSZv4vqtFLvLRc9Z6axXD00H1JL0c8wOaByiZbHja4FI8VDg9QifgPDk3joeWmNsesdhjzgUf%25ZvJGEyFES0lY9FtB2rDeBApnWsX5uodC4C3MfzOzNTER87j6lxqKVS21yvqtw0vLRcZG0a8L7hymvuB2r19BApnwDn5uoZPXC3MFeCzNT9YA7j6DreKVSWACvqtEkzNeUJm7jCyfhKVzYt%25vq7JdyLRKOXYaxvgdrH1pC%25n8wuV4oiZ4bXM4Fg4lTg9Pgn6PDe7pSeWsKMtsLV79MOuljcVL2PimWdhcfWF0FT3THuPsa28uKxvEOo7em&fb=1&BKGND=9&IMGT=P27&POV=BE040%2CPZM&im=Crop%2Crect%3D%280%2C150%2C1920%2C800%29%3BResize%2Cwidth%3D1440%2Cheight%3D600&cp=5bGZs3ZqvblYTH6ckO0W3A"
+        },
+        "mobile": {
+          "retinaUrl": null,
+          "url": "https://media.oneweb.mercedes-benz.com/images/dynamic/nafta/US/174313/807_057/iris.jpg?q=COSY-EU-100-1713d0VXqaWFng9jfZobxEnlqHI5QqqrQCPPnU2Geplxm7skt0uBuibB2rQC6ApnkhS5uomUtC3Mt3gzNTcvX7j6Xr6KVSJAmvqtOwtLRcbZGaxXI0yH1JQUs8wO%25pOiZbyun4FIY70g9QrXMPDknEIeWmolrsdhM4CUf%259vTGEyDE20lYWkTB2rdAJApnfiL5uoRukC3Mx9nzNT1fV7j6wUiKVSZv4vqtFLvLRc9Z6axXD00H1JL0c8wOaByiZbHja4FI8VDg9QifgPDk3joeWmNsesdhjzgUf%25ZvJGEyFES0lY9FtB2rDeBApnWsX5uodC4C3MfzOzNTER87j6lxqKVS21yvqtw0vLRcZG0a8L7hymvuB2r19BApnwDn5uoZPXC3MFeCzNT9YA7j6DreKVSWACvqtEkzNeUJm7jCyfhKVzYt%25vq7JdyLRKOXYaxvgdrH1pC%25n8wuV4oiZ4bXM4Fg4lTg9Pgn6PDe7pSeWsKMtsLV79MOuljcVL2PimWdhcfWF0FT3THuPsa28uKxvEOo7em&fb=1&BKGND=9&IMGT=P27&POV=BE040%2CPZM&im=Resize%2Cwidth%3D768%2Cheight%3D320&cp=5bGZs3ZqvblYTH6ckO0W3A"
+        },
+        "type": "IRIS"
+      },
+      "features": [
+        "Digital Extra: Wireless Apple CarPlay",
+        "Digital Extra: Wireless Android Auto",
+        "Selfie and video camera",
+        "Power front seats with 3-position memory",
+        "Mercedes-Benz Power Charger",
+        "Digital Extra: MBUX Navigation with Electric Intelligence (7 years)",
+        "Digital Extra: MBUX Live Traffic Information (7 years)",
+        "Fixed-glass Panorama roof"
+      ],
+      "fuelType": {
+        "id": "E",
+        "name": "Electric"
+      },
+      "hermesLess": false,
+      "interiorBaseImage": {
+        "desktop": {
+          "retinaUrl": null,
+          "url": "https://media.oneweb.mercedes-benz.com/images/dynamic/nafta/US/174313/807_057/iris.jpg?q=COSY-EU-100-1713d0VXqaWFng9jfZobxEnlqHI5QqqrQCPPnU2Geplxm7skt0uBuibB2rQC6ApnkhS5uomUtC3Mt3gzNTcvX7j6Xr6KVSJAmvqtOwtLRcbZGaxXI0yH1JQUs8wO%25pOiZbyun4FIY70g9QrXMPDknEIeWmolrsdhM4CUf%259vTGEyDE20lYWkTB2rdAJApnfiL5uoRukC3Mx9nzNT1fV7j6wUiKVSZv4vqtFLvLRc9Z6axXD00H1JL0c8wOaByiZbHja4FI8VDg9QifgPDk3joeWmNsesdhjzgUf%25ZvJGEyFES0lY9FtB2rDeBApnWsX5uodC4C3MfzOzNTER87j6lxqKVS21yvqtw0vLRcZG0a8L7hymvuB2r19BApnwDn5uoZPXC3MFeCzNT9YA7j6DreKVSWACvqtEkzNeUJm7jCyfhKVzYt%25vq7JdyLRKOXYaxvgdrH1pC%25n8wuV4oiZ4bXM4Fg4lTg9Pgn6PDe7pSeWsKMtsLV79MOuljcVL2PimWdhcfWF0FT3THuPsa28uKxvEOo7em&fb=1&BKGND=12&POV=Bi1%2CSZT&IMGT=A27&im=Crop%2Crect%3D%280%2C80%2C1920%2C800%29%3BResize%2Cwidth%3D1440%2Cheight%3D600&cp=5bGZs3ZqvblYTH6ckO0W3A"
+        },
+        "mobile": {
+          "retinaUrl": null,
+          "url": "https://media.oneweb.mercedes-benz.com/images/dynamic/nafta/US/174313/807_057/iris.jpg?q=COSY-EU-100-1713d0VXqaWFng9jfZobxEnlqHI5QqqrQCPPnU2Geplxm7skt0uBuibB2rQC6ApnkhS5uomUtC3Mt3gzNTcvX7j6Xr6KVSJAmvqtOwtLRcbZGaxXI0yH1JQUs8wO%25pOiZbyun4FIY70g9QrXMPDknEIeWmolrsdhM4CUf%259vTGEyDE20lYWkTB2rdAJApnfiL5uoRukC3Mx9nzNT1fV7j6wUiKVSZv4vqtFLvLRc9Z6axXD00H1JL0c8wOaByiZbHja4FI8VDg9QifgPDk3joeWmNsesdhjzgUf%25ZvJGEyFES0lY9FtB2rDeBApnWsX5uodC4C3MfzOzNTER87j6lxqKVS21yvqtw0vLRcZG0a8L7hymvuB2r19BApnwDn5uoZPXC3MFeCzNT9YA7j6DreKVSWACvqtEkzNeUJm7jCyfhKVzYt%25vq7JdyLRKOXYaxvgdrH1pC%25n8wuV4oiZ4bXM4Fg4lTg9Pgn6PDe7pSeWsKMtsLV79MOuljcVL2PimWdhcfWF0FT3THuPsa28uKxvEOo7em&fb=1&BKGND=12&POV=Bi1%2CSZT&IMGT=A27&im=Crop%2Crect%3D%280%2C60%2C1920%2C900%29%3BResize%2Cwidth%3D600%2Cheight%3D320&cp=5bGZs3ZqvblYTH6ckO0W3A"
+        },
+        "type": "IRIS"
+      },
+      "interiorMetaColor": "BLK",
+      "inventoryPrice": 53705.0,
+      "isHermesLess": false,
+      "isVehicleCurrentlyReserved": false,
+      "isVehicleReservable": true,
+      "modelId": "CLA250E",
+      "modelName": "CLA 250+ ELECTRIC Sedan",
+      "monthlyPaymentInfo": [
+        {
+          "apr": 8.49,
+          "downPaymentAmount": 12889.0,
+          "financingType": "FINANCE",
+          "monthlyPayment": 837.34,
+          "programEndDate": "2026-11-30",
+          "termLength": 72
+        },
+        {
+          "apr": 0.08,
+          "downPaymentAmount": 3759.0,
+          "financingType": "LEASE",
+          "mileageAllowance": 10000,
+          "monthlyPayment": 728.79,
+          "programEndDate": "2026-11-30",
+          "termLength": 36
+        }
+      ],
+      "msrp": 53705.0,
+      "options": [
+        {
+          "description": "<p>Wireless Apple CarPlay® brings its own interface and apps to your Mercedes-Benz. Integrating with your car's in-dash screen and cockpit controls, Apple CarPlay lets you enjoy a variety of apps via an interface that looks and works like your iPhone®. That's because it links your iPhone and Siri® to your car, without plugging in a cable, so you can make calls, hear or dictate text messages, navigate to a destination, stream music, podcasts and audiobooks from a variety of sources, and more.</p>",
+          "id": "0-16U",
+          "image": {
+            "altText": "Digital Extra: Wireless Apple CarPlay",
+            "type": "IRIS",
+            "url": "/content/dam/mb-nafta/us/myco/my27/cla-sedan/byo-options/2027-CLA-BEV-SEDAN-MP-129.jpg"
+          },
+          "includedOptionIds": [],
+          "isOption": true,
+          "name": "Digital Extra: Wireless Apple CarPlay",
+          "price": 0.0,
+          "tbdPrice": false
+        },
+        {
+          "description": "<p>Wireless Android Auto brings its own interface and exclusive apps to your car's in-dash screen and cockpit controls. Smartphone integration lets you enjoy a variety of audio, entertainment and communication apps via an interface that looks and works like your Android phone. Since it links your phone, including the power of Google voice recognition, to your car without plugging it in, you can make calls, hear or dictate text messages, navigate to a destination, stream music and more.</p>",
+          "id": "0-17U",
+          "image": {
+            "altText": "Digital Extra: Wireless Android Auto",
+            "type": "IRIS",
+            "url": "/content/dam/mb-nafta/us/myco/my27/cla-sedan/byo-options/2027-CLA-BEV-SEDAN-MP-130.jpg"
+          },
+          "includedOptionIds": [],
+          "isOption": true,
+          "name": "Digital Extra: Wireless Android Auto",
+          "price": 0.0,
+          "tbdPrice": false
+        },
+        {
+          "description": "<p>A built-in camera atop the dash that allows for videoconferencing and selfie-taking. With the Digital Extra: MBUX Entertainment Package, the driver can participate in online videoconferences when the vehicle is stationary via 3rd-party apps such Webex, Teams or Zoom. The driver can also take personal photos and videos.</p>",
+          "id": "0-219",
+          "image": {
+            "altText": "Selfie and video camera",
+            "type": "IRIS",
+            "url": "/content/dam/mb-nafta/us/myco/my27/cla-sedan/byo-options/2027-CLA-BEV-SEDAN-MP-116.jpg"
+          },
+          "includedOptionIds": [],
+          "isOption": true,
+          "name": "Selfie and video camera",
+          "price": 0.0,
+          "tbdPrice": false
+        },
+        {
+          "description": "<p>Intuitive, seat-shaped controls help you find your ideal position with 8-way power adjustment. A memory system for each seat can recall three stored seat positions with the touch of a button. The driver-seat memory also includes the power side mirror positions. Both seats also include 4-way power lumbar support and manual cushion length adjustment.</p>",
+          "id": "0-275",
+          "image": {
+            "altText": "Power front seats with 3-position memory",
+            "type": "IRIS",
+            "url": "/content/dam/mb-nafta/us/myco/my27/cla-sedan/byo-options/2027-CLA-BEV-SEDAN-MP-085.jpg"
+          },
+          "includedOptionIds": [],
+          "isOption": true,
+          "name": "Power front seats with 3-position memory",
+          "price": 0.0,
+          "tbdPrice": false
+        },
+        {
+          "description": "<p>A combination Level 1/Level 2 portable charging cable helps make home charging more convenient. It's designed to fit in your trunk and work with an ordinary household outlet for Level 1 charging. Plug it into a 240-volt outlet for Level 2 charging, and in a few hours you can fully charge the battery.</p>",
+          "id": "0-2K8",
+          "image": {
+            "altText": "Mercedes-Benz Power Charger",
+            "type": "IRIS",
+            "url": "/content/dam/mb-nafta/us/myco/my27/cla-sedan/byo-options/2027-CLA-BEV-SEDAN-MP-014.jpg"
+          },
+          "includedOptionIds": [],
+          "isOption": true,
+          "name": "Mercedes-Benz Power Charger",
+          "price": 0.0,
+          "tbdPrice": false
+        },
+        {
+          "description": "<p>MBUX Navigation offers intuitive operation via touch or the lifelike MBUX Virtual Assistant. Electric Intelligence helps optimize your route options, dynamically factoring traffic, topography and temperature, as well as charging needs and options. It can precondition the battery when you’re navigating to a charging station. Active Range Monitoring can help you maximize range along the way with info and suggestions. Seven years of services are standard.</p>",
+          "id": "0-365",
+          "image": {
+            "altText": "Digital Extra: MBUX Navigation with Electric Intelligence (7 years)",
+            "type": "IRIS",
+            "url": "/content/dam/mb-nafta/us/myco/my27/cla-sedan/byo-options/2027-CLA-BEV-SEDAN-MP-119.jpg"
+          },
+          "includedOptionIds": [],
+          "isOption": true,
+          "name": "Digital Extra: MBUX Navigation with Electric Intelligence (7 years)",
+          "price": 0.0,
+          "tbdPrice": false
+        },
+        {
+          "description": "<p>Integrated with the MBUX Navigation system, Live Traffic Information keeps you up to date on accidents, traffic, construction and road closures. It can even help the navigation system find the fastest route based on real-time traffic. The service is part of Mercedes-Benz Digital Extras, with seven years included as standard.</p>",
+          "id": "0-367",
+          "image": {
+            "altText": "Digital Extra: MBUX Live Traffic Information (7 years)",
+            "type": "IRIS",
+            "url": "/content/dam/mb-nafta/us/myco/my27/cla-sedan/byo-options/2027-CLA-BEV-SEDAN-MP-090.jpg"
+          },
+          "includedOptionIds": [],
+          "isOption": true,
+          "name": "Digital Extra: MBUX Live Traffic Information (7 years)",
+          "price": 0.0,
+          "tbdPrice": false
+        },
+        {
+          "description": "<p>A folding center armrest in the roomy 3-passenger rear seat includes can enhance comfort when only one or two passengers are riding along. Built-in cupholders are included.</p>",
+          "id": "0-400",
+          "image": {
+            "altText": "Rear center armrest with dual cupholders",
+            "type": "IRIS",
+            "url": "/content/dam/mb-nafta/us/myco/my27/cla-sedan/byo-options/2027-CLA-BEV-SEDAN-MP-089.jpg"
+          },
+          "includedOptionIds": [],
+          "isOption": true,
+          "name": "Rear center armrest with dual cupholders",
+          "price": 0.0,
+          "tbdPrice": false
+        },
+        {
+          "description": "<p>Offering all five passengers sweeping skyward views, this transparent roof treatment features a fixed panel of heat-insulating, infrared-reflecting tinted glass.</p>",
+          "id": "0-416",
+          "image": {
+            "altText": "Fixed-glass Panorama roof",
+            "type": "IRIS",
+            "url": "/content/dam/mb-nafta/us/myco/my27/cla-sedan/byo-options/2027-CLA-BEV-SEDAN-MP-094.jpg"
+          },
+          "includedOptionIds": [],
+          "isOption": true,
+          "name": "Fixed-glass Panorama roof",
+          "price": 0.0,
+          "tbdPrice": false
+        },
+        {
+          "description": "<p>A 10.25-inch high-resolution color display offers customizable instrumentation. Selectable designs include analog-style gauges with digital and graphical readouts tailored for electric driving, or a \"surround navigation\" design that can provide a 3D \"driver's eye\" view of your surroundings, including other road users.</p>",
+          "id": "0-458",
+          "image": {
+            "altText": "10.25-inch digital instrument cluster display",
+            "type": "IRIS",
+            "url": "/content/dam/mb-nafta/us/myco/my27/cla-sedan/byo-options/2027-CLA-BEV-SEDAN-MP-118.jpg"
+          },
+          "includedOptionIds": [],
+          "isOption": true,
+          "name": "10.25-inch digital instrument cluster display",
+          "price": 0.0,
+          "tbdPrice": false
+        },
+        {
+          "description": "<p>You can personalize hundreds of vehicle settings, from music programming to seat comfort, and save them in any of seven user profiles. Features can even be set up via the Mercedes-Benz app, when you're away from the car. Your Mercedes me PIN identifies your profile, or the system can recognize your face. Profiles can even be used in multiple cars.</p>",
+          "id": "0-46U",
+          "image": {
+            "altText": "Facial recognition",
+            "type": "IRIS",
+            "url": "/content/dam/mb-nafta/us/myco/my27/cla-sedan/byo-options/2027-CLA-BEV-SEDAN-MP-072.jpg"
+          },
+          "includedOptionIds": [],
+          "isOption": true,
+          "name": "Facial recognition",
+          "price": 0.0,
+          "tbdPrice": false
+        },
+        {
+          "description": "<p>The Mercedes-Benz app lets you stay connected to your car in a variety of convenient and reassuring ways. Available for Apple iPhone®, Apple Watch® and Android-based phones, connected services include such features as pre-entry climate control, MB.CHARGE Public, charging status, remote door locking/unlocking, vehicle monitoring, and a locator after you park. </p>",
+          "id": "0-4U1",
+          "image": {
+            "altText": "Digital Extra: Connected services",
+            "type": "IRIS",
+            "url": "/content/dam/mb-nafta/us/myco/my27/cla-sedan/byo-options/2027-CLA-BEV-SEDAN-MP-090.jpg"
+          },
+          "includedOptionIds": [],
+          "isOption": true,
+          "name": "Digital Extra: Connected services",
+          "price": 0.0,
+          "tbdPrice": false
+        },
+        {
+          "description": "<p>With a 6-month trial subscription to SiriusXM with 360L, get access to all of your favorite entertainment from SiriusXM to enjoy in your vehicle and on the SiriusXM app, including ad-free music, plus talk, sports, comedy, news, podcasts and more. Plus, unlock other exclusives on the SiriusXM app that bring you even closer to your favorite stars, artists, creators, hosts and athletes. For more trial subscription information, please click here.</p>",
+          "id": "0-536",
+          "image": {
+            "altText": "SiriusXM with 360L trial subscription",
+            "type": "IRIS",
+            "url": "/content/dam/mb-nafta/us/myco/my27/cla-sedan/byo-options/2027-CLA-BEV-SEDAN-MP-126.jpg"
+          },
+          "includedOptionIds": [],
+          "isOption": true,
+          "name": "SiriusXM with 360L trial subscription",
+          "price": 0.0,
+          "tbdPrice": false
+        },
+        {
+          "description": "<p>Separate left and right temperature controls allow the driver and front passenger to enjoy personalized comfort. In addition to the features of the standard system, an integrated charcoal/particle filter can help remove dust, pollen and even odors from the cabin air.</p>",
+          "id": "0-581",
+          "image": {
+            "altText": "Dual-zone automatic climate control",
+            "type": "IRIS",
+            "url": "/content/dam/mb-nafta/us/myco/my27/cla-sedan/byo-options/2027-CLA-BEV-SEDAN-MP-086.jpg"
+          },
+          "includedOptionIds": [],
+          "isOption": true,
+          "name": "Dual-zone automatic climate control",
+          "price": 0.0,
+          "tbdPrice": false
+        },
+        {
+          "description": "<p>Adaptive Highbeam Assist can automatically activate the high beams when camera technology detects there are no vehicles within range ahead of you.</p>",
+          "id": "0-608",
+          "image": {
+            "altText": "Digital Extra: Adaptive Highbeam Assist",
+            "type": "IRIS",
+            "url": "/content/dam/mb-nafta/us/myco/my27/cla-sedan/byo-options/2027-CLA-BEV-SEDAN-MP-062.jpg"
+          },
+          "includedOptionIds": [],
+          "isOption": true,
+          "name": "Digital Extra: Adaptive Highbeam Assist",
+          "price": 0.0,
+          "tbdPrice": false
+        },
+        {
+          "description": "<p>A total of four USB-C ports are provided, all with fast-charging capability up to 100W. Two ports at the front of the console are also suitable for data transfer with the vehicle. Two ports are included for the rear cabin as well.</p>",
+          "id": "0-72B",
+          "image": {
+            "altText": "Multiple USB-C ports",
+            "type": "IRIS",
+            "url": "/content/dam/mb-nafta/us/myco/my27/cla-sedan/byo-options/2027-CLA-BEV-SEDAN-MP-132.jpg"
+          },
+          "includedOptionIds": [],
+          "isOption": true,
+          "name": "Multiple USB-C ports",
+          "price": 0.0,
+          "tbdPrice": false
+        },
+        {
+          "description": "<p>The 14-inch central touchscreen offers clearer, faster-responding readouts, navigation maps, and illustrated and animated menus. Along with Zero Layer menu technology, permanent control panels keep climate control, seat adjustment and other key features constantly available in the lower center of the screen.</p>",
+          "id": "0-868",
+          "image": {
+            "altText": "14-inch touchscreen multimedia display",
+            "type": "IRIS",
+            "url": "/content/dam/mb-nafta/us/myco/my27/cla-sedan/byo-options/2027-CLA-BEV-SEDAN-MP-119.jpg"
+          },
+          "includedOptionIds": [],
+          "isOption": true,
+          "name": "14-inch touchscreen multimedia display",
+          "price": 0.0,
+          "tbdPrice": false
+        },
+        {
+          "description": "<p>Electric seat heating can quickly warm the cushion and backrest for added comfort in cooler weather. Three selectable levels of warming automatically step down after several minutes to the lowest setting.</p>",
+          "id": "0-873",
+          "image": {
+            "altText": "Heated front seats",
+            "type": "IRIS",
+            "url": "/content/dam/mb-nafta/us/myco/my27/cla-sedan/byo-options/2027-CLA-BEV-SEDAN-MP-086.jpg"
+          },
+          "includedOptionIds": [],
+          "isOption": true,
+          "name": "Heated front seats",
+          "price": 0.0,
+          "tbdPrice": false
+        },
+        {
+          "description": "<p>Seamless door handles retract flush with the bodywork, yet can extend to greet your hand as you approach. The handles can automatically deploy in special situations, such as after an accident.</p>",
+          "id": "0-87B",
+          "image": {
+            "altText": "Seamless door handles",
+            "type": "IRIS",
+            "url": "/content/dam/mb-nafta/us/myco/my27/cla-sedan/byo-options/2027-CLA-BEV-SEDAN-MP-109.jpg"
+          },
+          "includedOptionIds": [],
+          "isOption": true,
+          "name": "Seamless door handles",
+          "price": 0.0,
+          "tbdPrice": false
+        },
+        {
+          "description": "<p>A leap in ease and efficiency pioneered by Mercedes-Benz, KEYLESS-GO® lets you unlock, start and drive away without removing the SmartKey from your pocket or purse. New proximity sensing can unlock the doors as you approach, and lock the car after you walk away. The car switches on automatically as the driver’s door is closed, so you need only select Drive or Reverse to proceed.</p>",
+          "id": "0-889",
+          "image": {
+            "altText": "KEYLESS-GO",
+            "type": "IRIS",
+            "url": "/content/dam/mb-nafta/us/myco/my27/cla-sedan/byo-options/2027-CLA-BEV-SEDAN-MP-107.jpg"
+          },
+          "includedOptionIds": [],
+          "isOption": true,
+          "name": "KEYLESS-GO",
+          "price": 0.0,
+          "tbdPrice": false
+        },
+        {
+          "description": "<p>A network of LEDs can illuminate the dash, console, door trim and front footwells in 64 colors you can select or sequence in 10 multicolor motifs. Three dimming zones offer 20 levels of brightness. Key lighting elements can also offer visual support of climate control adjustments, Blind Spot and Exit Warning Assists, and more.</p>",
+          "id": "0-891",
+          "image": {
+            "altText": "64-color LED ambient lighting",
+            "type": "IRIS",
+            "url": "/content/dam/mb-nafta/us/myco/my27/cla-sedan/byo-options/2027-CLA-BEV-SEDAN-MP-100.jpg"
+          },
+          "includedOptionIds": [],
+          "isOption": true,
+          "name": "64-color LED ambient lighting",
+          "price": 0.0,
+          "tbdPrice": false
+        },
+        {
+          "description": "<p>This innovation lets you unlock, lock and drive your Mercedes-Benz using a compatible iPhone®, Apple Watch® or Android phone instead of the traditional SmartKey. Via your Mercedes-Benz account and app app, you can assign up to 32 devices to a vehicle, and specify access parameters for each, so, for example, your teenager can unlock the car but not drive it. You can also set the car to unlock automatically whenever the device is in proximity of it.</p>",
+          "id": "0-896",
+          "image": {
+            "altText": "Digital Extra: Digital Vehicle Key",
+            "type": "IRIS",
+            "url": "/content/dam/mb-nafta/us/myco/my27/cla-sedan/byo-options/2027-CLA-BEV-SEDAN-MP-072.jpg"
+          },
+          "includedOptionIds": [],
+          "isOption": true,
+          "name": "Digital Extra: Digital Vehicle Key",
+          "price": 0.0,
+          "tbdPrice": false
+        },
+        {
+          "description": "<p>Near-Field Communication (NFC) technology allows wireless charging of a compatible phone or other device that supports the Qi standard. An inductive charging tray in the front-cabin console lets you charge your device's battery while you drive without plugging it in.</p>",
+          "id": "0-897",
+          "image": {
+            "altText": "Front-cabin wireless charging",
+            "type": "IRIS",
+            "url": "/content/dam/mb-nafta/us/myco/my27/cla-sedan/byo-options/2027-CLA-BEV-SEDAN-MP-131.jpg"
+          },
+          "includedOptionIds": [],
+          "isOption": true,
+          "name": "Front-cabin wireless charging",
+          "price": 0.0,
+          "tbdPrice": false
+        },
+        {
+          "description": "<p>At speeds below approximately 20 mph, special sound generators in the front and rear of the vehicle emit a Mercedes-Benz-specific sound to help pedestrians and cyclists notice its approach. The sound changes volume and pitch as speed increases, starting to fade above 12 mph as natural rolling noises overtake the need. The system can also emit a widely recognized repeating tone when Reverse gear is selected at any speed.</p>",
+          "id": "0-B53",
+          "image": {
+            "altText": "Acoustic Vehicle Alert System",
+            "type": "IRIS",
+            "url": "/content/dam/mb-nafta/us/myco/my27/cla-sedan/byo-options/2027-CLA-BEV-SEDAN-MP-065.jpg"
+          },
+          "includedOptionIds": [],
+          "isOption": true,
+          "name": "Acoustic Vehicle Alert System",
+          "price": 0.0,
+          "tbdPrice": false
+        },
+        {
+          "description": "<p>A Mercedes-Benz innovation, Distance Assist DISTRONIC® cruise control uses radar-based technology to adapt your set speed in response to the flow of traffic ahead. If the vehicle ahead slows to a stop, it can brake to a full halt. When traffic moves, you can resume with just a tap of the accelerator or \"resume\" button, or it can resume automatically if the stop is sufficiently brief.</p>",
+          "id": "0-K50",
+          "image": {
+            "altText": "Digital Extra: Distance Assist DISTRONIC",
+            "type": "IRIS",
+            "url": "/content/dam/mb-nafta/us/myco/my27/cla-sedan/byo-options/2027-CLA-BEV-SEDAN-MP-046.jpg"
+          },
+          "includedOptionIds": [],
+          "isOption": true,
+          "name": "Digital Extra: Distance Assist DISTRONIC",
+          "price": 0.0,
+          "tbdPrice": false
+        },
+        {
+          "description": "<p>This function can help detect unintended drifting off-course, and alert you by vibrating the steering wheel plus an in-dash visual warning. It can also help guide the car back if it senses that you're crossing a lane marking, or getting dangerously close to the road edge or another vehicle. It won't intervene if you use a turn signal or steer deliberately.</p>",
+          "id": "0-K54",
+          "image": {
+            "altText": "Lane Keeping Function",
+            "type": "IRIS",
+            "url": "/content/dam/mb-nafta/us/myco/my27/cla-sedan/byo-options/2027-CLA-BEV-SEDAN-MP-049.jpg"
+          },
+          "includedOptionIds": [],
+          "isOption": true,
+          "name": "Lane Keeping Function",
+          "price": 0.0,
+          "tbdPrice": false
+        },
+        {
+          "description": "<p>This system can detect speed-limit signs and display the limit on the dash. It can also alert you when you exceed the limit.</p>",
+          "id": "0-K56",
+          "image": {
+            "altText": "Speed Limit Warning",
+            "type": "IRIS",
+            "url": "/content/dam/mb-nafta/us/myco/my27/cla-sedan/byo-options/2027-CLA-BEV-SEDAN-MP-047.jpg"
+          },
+          "includedOptionIds": [],
+          "isOption": true,
+          "name": "Speed Limit Warning",
+          "price": 0.0,
+          "tbdPrice": false
+        },
+        {
+          "description": "<p>This system can help you avoid collisions with road users in front of your vehicle, including moving or stationary vehicles in your lane, as well as moving pedestrians and cyclists. If you fail to brake in time, Brake Assist can initiate emergency braking.</p>",
+          "id": "0-K57",
+          "image": {
+            "altText": "Brake Assist",
+            "type": "IRIS",
+            "url": "/content/dam/mb-nafta/us/myco/my27/cla-sedan/byo-options/2027-CLA-BEV-SEDAN-MP-151.jpg"
+          },
+          "includedOptionIds": [],
+          "isOption": true,
+          "name": "Brake Assist",
+          "price": 0.0,
+          "tbdPrice": false
+        },
+        {
+          "description": "<p>If this system senses that you do not steer or operate either pedal for an extended period, it can provide visual and audible alerts, tighten the driver's seat belt, and apply abrupt braking intended to regain your attention. If you do not respond, the system can slow the vehicle to a halt in its lane, activate the hazard flashers, and initiate an Emergency Call.</p>",
+          "id": "0-K58",
+          "image": {
+            "altText": "Emergency Stop Function",
+            "type": "IRIS",
+            "url": "/content/dam/mb-nafta/us/myco/my27/cla-sedan/byo-options/2027-CLA-BEV-SEDAN-MP-053.jpg"
+          },
+          "includedOptionIds": [],
+          "isOption": true,
+          "name": "Emergency Stop Function",
+          "price": 0.0,
+          "tbdPrice": false
+        },
+        {
+          "description": "<p>This pioneering system can activate to support you when you initiate an evasive maneuver, especially if it recognizes a vehicle, cyclist or pedestrian in your path. The system can provide a calculated steering force to assist you in executing the maneuver and straightening the vehicle in the adjacent lane afterwards.</p>",
+          "id": "0-K59",
+          "image": {
+            "altText": "Evasive Steering Function",
+            "type": "IRIS",
+            "url": "/content/dam/mb-nafta/us/myco/my27/cla-sedan/byo-options/2027-CLA-BEV-SEDAN-MP-048.jpg"
+          },
+          "includedOptionIds": [],
+          "isOption": true,
+          "name": "Evasive Steering Function",
+          "price": 0.0,
+          "tbdPrice": false
+        },
+        {
+          "description": "<p>Using the technology of Blind Spot Assist for up to five minutes after you park, Exit Warning can watch for vehicles, cyclists or pedestrians that could be at risk if the door is opened. The system can illuminate an icon in the side mirror to alert passengers, and flash the icon plus sound a warning tone if passengers operate a door handle.</p>",
+          "id": "0-K60",
+          "image": {
+            "altText": "Exit Warning",
+            "type": "IRIS",
+            "url": "/content/dam/mb-nafta/us/myco/my27/cla-sedan/byo-options/2027-CLA-BEV-SEDAN-MP-051.jpg"
+          },
+          "includedOptionIds": [],
+          "isOption": true,
+          "name": "Exit Warning",
+          "price": 0.0,
+          "tbdPrice": false
+        },
+        {
+          "description": "<p>To help make backing up safer, as when exiting a parking space, this can apply the brakes if it detects a potential collision with an approaching vehicle or an obstacle behind you. A Driveaway Assist feature can also apply the brakes if it detects a nearby object in your path when you shift into Drive or Reverse.</p>",
+          "id": "0-K61",
+          "image": {
+            "altText": "Maneuvering Assist",
+            "type": "IRIS",
+            "url": "/content/dam/mb-nafta/us/myco/my27/cla-sedan/byo-options/2027-CLA-BEV-SEDAN-MP-052.jpg"
+          },
+          "includedOptionIds": [],
+          "isOption": true,
+          "name": "Maneuvering Assist",
+          "price": 0.0,
+          "tbdPrice": false
+        },
+        {
+          "description": "<p>For a better view of what's behind your vehicle when reversing, a high-resolution camera can display a live view on the central in-dash screen. Steering-dependent active guidelines on the screen can help you back into a parking space, and you can select between standard and wide-angle views.</p>",
+          "id": "0-K62",
+          "image": {
+            "altText": "Reversing camera",
+            "type": "IRIS",
+            "url": "/content/dam/mb-nafta/us/myco/my27/cla-sedan/byo-options/2027-CLA-BEV-SEDAN-MP-070.jpg"
+          },
+          "includedOptionIds": [],
+          "isOption": true,
+          "name": "Reversing camera",
+          "price": 0.0,
+          "tbdPrice": false
+        },
+        {
+          "description": "<p>At most driving speeds, sensors can alert you when a vehicle enters the blind-spot area on either side of you by illuminating an icon in the appropriate side mirror. If you activate a turn signal while a vehicle is detected, it can flash the icon and sound a warning tone. And if you begin to change lanes, active technology can help guide the car back. The system can even attempt to move your car out of the way if it detects another vehicle changing lanes into your path.</p>",
+          "id": "0-K64",
+          "image": {
+            "altText": "Blind Spot Assist Plus",
+            "type": "IRIS",
+            "url": "/content/dam/mb-nafta/us/myco/my27/cla-sedan/byo-options/2027-CLA-BEV-SEDAN-MP-050.jpg"
+          },
+          "includedOptionIds": [],
+          "isOption": true,
+          "name": "Blind Spot Assist Plus",
+          "price": 0.0,
+          "tbdPrice": false
+        },
+        {
+          "description": "<p>The vanes, bezels and adjusters for the stylish dash vents feature a dramatic dark shadow finish.</p>",
+          "id": "0-NC",
+          "image": {
+            "altText": "Dark shadow gloss dash vent trim",
+            "type": "IRIS",
+            "url": "/content/dam/mb-nafta/us/myco/my27/cla-sedan/byo-options/2027-CLA-BEV-SEDAN-MP-042.jpg"
+          },
+          "includedOptionIds": [],
+          "isOption": true,
+          "name": "Dark shadow gloss dash vent trim",
+          "price": 0.0,
+          "tbdPrice": false
+        },
+        {
+          "description": "<p>Parking Assist can search for suitable parallel or perpendicular parking spaces to either side as you drive by. Choose a space to pull or back into, and it can maneuver you into the space, and out when you leave. In any low-speed maneuver, sensors in the bumpers help detect nearby objects. Audible signals and illuminated displays in the cabin help you navigate tight spaces.</p>",
+          "id": "0-P44",
+          "image": {
+            "altText": "Digital Extra: MB.DRIVE PARKING ASSIST",
+            "type": "IRIS",
+            "url": "/content/dam/mb-nafta/us/myco/my27/cla-sedan/byo-options/2027-CLA-BEV-SEDAN-MP-071.jpg"
+          },
+          "includedOptionIds": [],
+          "isOption": true,
+          "name": "Digital Extra: MB.DRIVE PARKING ASSIST",
+          "price": 0.0,
+          "tbdPrice": false
+        },
+        {
+          "description": "<p>A deep gloss black finish transforms the trim for the lower bodywork, as well as the side mirrors and side-window trim. The dramatic effect is available with both the standard styling and as part of an expanded AMG Line option.</p>",
+          "id": "0-P55",
+          "image": {
+            "altText": "Gloss black exterior accents",
+            "type": "IRIS",
+            "url": "/content/dam/mb-nafta/us/myco/my27/cla-sedan/byo-options/2027-CLA-BEV-SEDAN-MP-154.jpg"
+          },
+          "includedOptionIds": [],
+          "isOption": true,
+          "name": "Gloss black exterior accents",
+          "price": 0.0,
+          "tbdPrice": false
+        },
+        {
+          "description": "<p>GUARD 360°® can detect if your parked vehicle experiences certain impact types likely to cause damage. It can push damage and theft notifications to your phone via the Mercedes-Benz app, and the exterior cameras can take time-stamped images around the car. It even offers a Stolen Vehicle Help feature. Connected features are included for one year.</p>",
+          "id": "0-PBK",
+          "image": {
+            "altText": "Digital Extra: GUARD 360° Vehicle Protection Plus",
+            "type": "IRIS",
+            "url": "/content/dam/mb-nafta/us/myco/my27/cla-sedan/byo-options/2027-CLA-BEV-SEDAN-MP-076.jpg"
+          },
+          "includedOptionIds": [],
+          "isOption": true,
+          "name": "Digital Extra: GUARD 360° Vehicle Protection Plus",
+          "price": 0.0,
+          "tbdPrice": false
+        },
+        {
+          "description": "<p>This enhancement of MB.DRIVE PARKING ASSIST adds the Surround View System, which uses cameras in all four directions to compose a single, live overhead view of your immediate surroundings. Displayed on the central in-dash screen during low-speed maneuvers, it can help you negotiate tight spaces, whether going forward or backing up.</p>",
+          "id": "9-P47",
+          "image": {
+            "altText": "Digital Extra: MB.DRIVE PARKING ASSIST 360",
+            "type": "IRIS",
+            "url": "/content/dam/mb-nafta/us/myco/my27/cla-sedan/byo-options/2027-CLA-BEV-SEDAN-MP-147.jpg"
+          },
+          "includedOptionIds": [],
+          "isOption": true,
+          "name": "Digital Extra: MB.DRIVE PARKING ASSIST 360",
+          "price": 0.0,
+          "tbdPrice": false
+        }
+      ],
+      "packages": [
+        {
+          "description": "",
+          "id": "9-DC1",
+          "image": {
+            "type": "IRIS"
+          },
+          "includedOptionIds": [
+            "0-NC",
+            "0-P55"
+          ],
+          "includedOptions": [
+            {
+              "description": "<p>The vanes, bezels and adjusters for the stylish dash vents feature a dramatic dark shadow finish.</p>",
+              "id": "0-NC",
+              "image": {
+                "altText": "Dark shadow gloss dash vent trim",
+                "type": "IRIS",
+                "url": "/content/dam/mb-nafta/us/myco/my27/cla-sedan/byo-options/2027-CLA-BEV-SEDAN-MP-042.jpg"
+              },
+              "includedOptionIds": [],
+              "isOption": true,
+              "name": "Dark shadow gloss dash vent trim",
+              "price": 0.0,
+              "tbdPrice": false
+            },
+            {
+              "description": "<p>A deep gloss black finish transforms the trim for the lower bodywork, as well as the side mirrors and side-window trim. The dramatic effect is available with both the standard styling and as part of an expanded AMG Line option.</p>",
+              "id": "0-P55",
+              "image": {
+                "altText": "Gloss black exterior accents",
+                "type": "IRIS",
+                "url": "/content/dam/mb-nafta/us/myco/my27/cla-sedan/byo-options/2027-CLA-BEV-SEDAN-MP-154.jpg"
+              },
+              "includedOptionIds": [],
+              "isOption": true,
+              "name": "Gloss black exterior accents",
+              "price": 0.0,
+              "tbdPrice": false
+            }
+          ],
+          "isOption": true,
+          "name": "Night Package",
+          "price": 0.0,
+          "tbdPrice": false
+        },
+        {
+          "description": "",
+          "id": "9-DX1",
+          "image": {
+            "type": "IRIS"
+          },
+          "includedOptionIds": [
+            "0-897",
+            "0-889",
+            "0-581",
+            "0-P44",
+            "0-891",
+            "0-400",
+            "0-87B"
+          ],
+          "includedOptions": [
+            {
+              "description": "<p>Near-Field Communication (NFC) technology allows wireless charging of a compatible phone or other device that supports the Qi standard. An inductive charging tray in the front-cabin console lets you charge your device's battery while you drive without plugging it in.</p>",
+              "id": "0-897",
+              "image": {
+                "altText": "Front-cabin wireless charging",
+                "type": "IRIS",
+                "url": "/content/dam/mb-nafta/us/myco/my27/cla-sedan/byo-options/2027-CLA-BEV-SEDAN-MP-131.jpg"
+              },
+              "includedOptionIds": [],
+              "isOption": true,
+              "name": "Front-cabin wireless charging",
+              "price": 0.0,
+              "tbdPrice": false
+            },
+            {
+              "description": "<p>A leap in ease and efficiency pioneered by Mercedes-Benz, KEYLESS-GO® lets you unlock, start and drive away without removing the SmartKey from your pocket or purse. New proximity sensing can unlock the doors as you approach, and lock the car after you walk away. The car switches on automatically as the driver’s door is closed, so you need only select Drive or Reverse to proceed.</p>",
+              "id": "0-889",
+              "image": {
+                "altText": "KEYLESS-GO",
+                "type": "IRIS",
+                "url": "/content/dam/mb-nafta/us/myco/my27/cla-sedan/byo-options/2027-CLA-BEV-SEDAN-MP-107.jpg"
+              },
+              "includedOptionIds": [],
+              "isOption": true,
+              "name": "KEYLESS-GO",
+              "price": 0.0,
+              "tbdPrice": false
+            },
+            {
+              "description": "<p>Separate left and right temperature controls allow the driver and front passenger to enjoy personalized comfort. In addition to the features of the standard system, an integrated charcoal/particle filter can help remove dust, pollen and even odors from the cabin air.</p>",
+              "id": "0-581",
+              "image": {
+                "altText": "Dual-zone automatic climate control",
+                "type": "IRIS",
+                "url": "/content/dam/mb-nafta/us/myco/my27/cla-sedan/byo-options/2027-CLA-BEV-SEDAN-MP-086.jpg"
+              },
+              "includedOptionIds": [],
+              "isOption": true,
+              "name": "Dual-zone automatic climate control",
+              "price": 0.0,
+              "tbdPrice": false
+            },
+            {
+              "description": "<p>Parking Assist can search for suitable parallel or perpendicular parking spaces to either side as you drive by. Choose a space to pull or back into, and it can maneuver you into the space, and out when you leave. In any low-speed maneuver, sensors in the bumpers help detect nearby objects. Audible signals and illuminated displays in the cabin help you navigate tight spaces.</p>",
+              "id": "0-P44",
+              "image": {
+                "altText": "Digital Extra: MB.DRIVE PARKING ASSIST",
+                "type": "IRIS",
+                "url": "/content/dam/mb-nafta/us/myco/my27/cla-sedan/byo-options/2027-CLA-BEV-SEDAN-MP-071.jpg"
+              },
+              "includedOptionIds": [],
+              "isOption": true,
+              "name": "Digital Extra: MB.DRIVE PARKING ASSIST",
+              "price": 0.0,
+              "tbdPrice": false
+            },
+            {
+              "description": "<p>A network of LEDs can illuminate the dash, console, door trim and front footwells in 64 colors you can select or sequence in 10 multicolor motifs. Three dimming zones offer 20 levels of brightness. Key lighting elements can also offer visual support of climate control adjustments, Blind Spot and Exit Warning Assists, and more.</p>",
+              "id": "0-891",
+              "image": {
+                "altText": "64-color LED ambient lighting",
+                "type": "IRIS",
+                "url": "/content/dam/mb-nafta/us/myco/my27/cla-sedan/byo-options/2027-CLA-BEV-SEDAN-MP-100.jpg"
+              },
+              "includedOptionIds": [],
+              "isOption": true,
+              "name": "64-color LED ambient lighting",
+              "price": 0.0,
+              "tbdPrice": false
+            },
+            {
+              "description": "<p>A folding center armrest in the roomy 3-passenger rear seat includes can enhance comfort when only one or two passengers are riding along. Built-in cupholders are included.</p>",
+              "id": "0-400",
+              "image": {
+                "altText": "Rear center armrest with dual cupholders",
+                "type": "IRIS",
+                "url": "/content/dam/mb-nafta/us/myco/my27/cla-sedan/byo-options/2027-CLA-BEV-SEDAN-MP-089.jpg"
+              },
+              "includedOptionIds": [],
+              "isOption": true,
+              "name": "Rear center armrest with dual cupholders",
+              "price": 0.0,
+              "tbdPrice": false
+            },
+            {
+              "description": "<p>Seamless door handles retract flush with the bodywork, yet can extend to greet your hand as you approach. The handles can automatically deploy in special situations, such as after an accident.</p>",
+              "id": "0-87B",
+              "image": {
+                "altText": "Seamless door handles",
+                "type": "IRIS",
+                "url": "/content/dam/mb-nafta/us/myco/my27/cla-sedan/byo-options/2027-CLA-BEV-SEDAN-MP-109.jpg"
+              },
+              "includedOptionIds": [],
+              "isOption": true,
+              "name": "Seamless door handles",
+              "price": 0.0,
+              "tbdPrice": false
+            }
+          ],
+          "isOption": true,
+          "name": "Exclusive Trim",
+          "price": 0.0,
+          "tbdPrice": false
+        }
+      ],
+      "paint": {
+        "id": "2-696",
+        "mapped": false,
+        "metaCode": "BLK",
+        "name": "Night Black",
+        "price": 0.0,
+        "swatch": {
+          "type": "IRIS",
+          "url": "/content/dam/mb-nafta/us/myco/my26/swatches/paints/BYO-PAINT-THUMBNAIL-696.jpg"
+        }
+      },
+      "partial": false,
+      "properties": [
+        {
+          "header": "Acceleration",
+          "name": "ACCELERATION",
+          "value": "6.6 sec"
+        },
+        {
+          "header": "Automatic transmission",
+          "name": "AUTOMATIC_TRANSMISSION",
+          "value": "Two-speed"
+        },
+        {
+          "header": "Cargo capacity",
+          "name": "CARGO_CAPACITY",
+          "value": "1.4/10.3 cu ft, front/rear"
+        },
+        {
+          "header": "Engine",
+          "name": "ENGINE",
+          "value": "Rear-mounted Permanently Excited Synchronous (PSM)"
+        },
+        {
+          "header": "Passenger capacity",
+          "name": "PASSENGER_CAPACITY",
+          "value": "5"
+        },
+        {
+          "header": "Power",
+          "name": "NET_POWER",
+          "value": "268 hp"
+        },
+        {
+          "header": "Torque",
+          "name": "NET_TORQUE",
+          "value": "247 lb-ft"
+        },
+        {
+          "header": "Exterior Color",
+          "name": "EXTERIOR_COLOR",
+          "value": "Night Black"
+        },
+        {
+          "header": "Interior Color",
+          "name": "INTERIOR_COLOR",
+          "value": "Black MB-Tex"
+        },
+        {
+          "header": "Model",
+          "name": "MODEL",
+          "value": "CLA250E"
+        },
+        {
+          "header": "Wheels",
+          "name": "WHEELS",
+          "value": "18-inch 5-spoke w/black accents"
+        },
+        {
+          "header": "Trim",
+          "name": "TRIM",
+          "value": "Anthracite anodized-look"
+        },
+        {
+          "header": "Year",
+          "name": "YEAR",
+          "value": "2027"
+        },
+        {
+          "header": "VIN",
+          "name": "VIN",
+          "value": "W1KFJ1DB4VJ094870"
+        }
+      ],
+      "relevance": 0,
+      "stockId": "N002297",
+      "trim": {
+        "id": "0-59H",
+        "mapped": false,
+        "name": "Anthracite anodized-look",
+        "price": 0.0,
+        "swatch": {
+          "type": "IRIS",
+          "url": "/content/dam/mb-nafta/us/myco/my27/glc-class/glc-suv/byo-options/2027-GLC-SUV-BEV-TRIM-THUMBNAIL-59H.jpg"
+        }
+      },
+      "type": "NEW",
+      "upholstery": {
+        "id": "4-101",
+        "mapped": false,
+        "metaCode": "BLK",
+        "name": "Black MB-Tex",
+        "price": 0.0,
+        "swatch": {
+          "type": "IRIS",
+          "url": "/content/dam/mb-nafta/us/myco/my27/cla-sedan/byo-options/2027-CLA-BEV-SEDAN-UPHOLSTERY-THUMBNAIL-101.jpg"
+        }
+      },
+      "vehicleAttributes": {
+        "dealer": {
+          "activities": [
+            {
+              "name": "sales",
+              "url": ""
+            },
+            {
+              "name": "service",
+              "url": "http://www.bhbenz.com/service/schedule-service/"
+            }
+          ],
+          "address": [
+            {
+              "city": "Beverly Hills",
+              "country": "US",
+              "line1": "8825 Wilshire Blvd",
+              "line2": "",
+              "location": {
+                "dist": "",
+                "distunit": "miles",
+                "lat": "34.0674044",
+                "lng": "-118.3870344"
+              },
+              "region": "WESTERN",
+              "state": "CA",
+              "type": "primary",
+              "zip": "90211"
+            }
+          ],
+          "badges": [
+            "prmrexp",
+            "amgelite",
+            "maybach",
+            "zevst",
+            "eqready",
+            "mbdealer",
+            "sales",
+            "service"
+          ],
+          "contact": [
+            {
+              "type": "phone",
+              "value": "[REDACTED_PHONE]"
+            },
+            {
+              "type": "fax",
+              "value": "[REDACTED_PHONE]"
+            },
+            {
+              "type": "servicePhone",
+              "value": "[REDACTED_PHONE]"
+            },
+            {
+              "type": "partsPhone",
+              "value": "[REDACTED_PHONE]"
+            }
+          ],
+          "gssnOutletId": "GS00113615",
+          "id": "05421",
+          "languages": [
+            "en"
+          ],
+          "marketCode": "03",
+          "name": "Mercedes-Benz of Beverly Hills",
+          "placeId": "ChIJTcSYPQK8woAREL5H_VHnxZw",
+          "programs": [
+            "prmrexp",
+            "amgelite",
+            "maybach",
+            "zevst",
+            "eqready"
+          ],
+          "regionCode": "03",
+          "url": "http://www.bhbenz.com"
+        },
+        "stockId": "N002297"
+      },
+      "vehicleCurrentlyReserved": false,
+      "vehicleReservable": true,
+      "vehicleReservationStatus": "RESERVABLE",
+      "vin": "W1KFJ1DB4VJ094870",
+      "wheels": {
+        "id": "0-R32",
+        "mapped": false,
+        "name": "18-inch 5-spoke w/black accents",
+        "price": 0.0,
+        "swatch": {
+          "type": "IRIS",
+          "url": "/content/dam/mb-nafta/us/my27-content-request/2027-CLA-BEV-SEDAN-WHEEL-THUMBNAIL-R32.jpg"
+        }
+      },
+      "year": "2027"
+    }
+  },
+  "status": {
+    "code": 200,
+    "ok": true,
+    "tmstmp": "1796935701117",
+    "traceId": "1796935701117"
+  },
+  "success": true
+}

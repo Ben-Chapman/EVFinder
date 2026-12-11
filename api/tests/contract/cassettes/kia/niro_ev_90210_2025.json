@@ -1,0 +1,157 @@
+{
+  "vehicleCount": 2,
+  "inventoryVehicleCount": 2,
+  "inTransitVehicleCount": 0,
+  "filterSet": {
+    "series": "GAE",
+    "seriesName": "Niro EV",
+    "year": "2025",
+    "zipCode": "90210",
+    "page": 1,
+    "pageSize": 210,
+    "sortOrder": "DISTANCE_ASC",
+    "status": [
+      "DS",
+      "IT"
+    ],
+    "selectedRange": 250,
+    "currentRange": 250,
+    "criteriaGroups": [
+      {
+        "groupName": "Colors",
+        "alwaysOpenAccordion": false,
+        "componentType": "colors",
+        "groupCriteria": [
+          {
+            "name": "Exterior",
+            "alwaysOpenAccordian": true,
+            "componentType": "colors",
+            "elements": [
+              {
+                "value": "Snow White Pearl",
+                "active": true,
+                "selected": false,
+                "name": "Snow White Pearl",
+                "useSwatch": false
+              }
+            ]
+          },
+          {
+            "name": "Interior",
+            "alwaysOpenAccordian": true,
+            "componentType": "colors",
+            "elements": [
+              {
+                "value": "Charcoal",
+                "active": true,
+                "selected": false,
+                "name": "Charcoal",
+                "useSwatch": false
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "dealers": [
+      {
+        "code": "CA300",
+        "name": "Hanlees Kia",
+        "url": "http://HANLEESDAVISKIA.COM",
+        "distance": "358.5290724634183",
+        "inventoryCount": 1,
+        "location": {
+          "street1": "4318 Chiles Road ",
+          "street2": null,
+          "city": "Davis",
+          "state": "CA",
+          "zipCode": "95618",
+          "latitude": "38.55039",
+          "longitude": "-121.69872"
+        }
+      },
+      {
+        "code": "MA055",
+        "name": "Quirk Kia South",
+        "url": "http://QUIRKKIASOUTH.COM",
+        "distance": "2620.9450435115787",
+        "inventoryCount": 1,
+        "location": {
+          "street1": "955 Plain Street ",
+          "street2": null,
+          "city": "Marshfield",
+          "state": "MA",
+          "zipCode": "02050",
+          "latitude": "42.10584",
+          "longitude": "-70.75602"
+        }
+      }
+    ]
+  },
+  "inventoryVehicles": [
+    {
+      "year": "2025",
+      "model": "Niro EV",
+      "modelCode": "GAE1285",
+      "trim": "Wave",
+      "dealer": {
+        "code": "CA300",
+        "name": "Hanlees Kia",
+        "distance": "358.5290724634183",
+        "url": "http://HANLEESDAVISKIA.COM",
+        "vdp_URL": null
+      },
+      "vin": "KNDCT3L11S5141031",
+      "msrp": "47005",
+      "dealerPrice": "45535",
+      "seriesId": "GAE",
+      "edwTrim": "WAVE",
+      "status": "DS",
+      "extColor": "Snow White Pearl",
+      "intColor": "Charcoal",
+      "packageList": null,
+      "exteriorImages": null,
+      "transmission": {
+        "id": 1424052133,
+        "transmission": "Fwd Auto"
+      },
+      "drivetrain": null,
+      "engineCylinders": {
+        "id": 2139297813,
+        "engineCylinders": "Electric Motor"
+      }
+    },
+    {
+      "year": "2025",
+      "model": "Niro EV",
+      "modelCode": "GAE1245",
+      "trim": "WIND",
+      "dealer": {
+        "code": "MA055",
+        "name": "Quirk Kia South",
+        "distance": "2620.9450435115787",
+        "url": "http://QUIRKKIASOUTH.COM",
+        "vdp_URL": null
+      },
+      "vin": "KNDCR3L1XS5143911",
+      "msrp": "42940",
+      "dealerPrice": "42232",
+      "seriesId": "GAE",
+      "edwTrim": "WIND",
+      "status": "DS",
+      "extColor": "Snow White Pearl",
+      "intColor": "Charcoal",
+      "packageList": null,
+      "exteriorImages": null,
+      "transmission": {
+        "id": 1424052133,
+        "transmission": "Fwd Auto"
+      },
+      "drivetrain": null,
+      "engineCylinders": {
+        "id": 2139297813,
+        "engineCylinders": "Electric Motor"
+      }
+    }
+  ]
+}

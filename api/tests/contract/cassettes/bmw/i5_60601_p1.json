@@ -1,0 +1,448 @@
+{
+  "data": {
+    "getInventory": {
+      "numberOfFilteredVehicles": 2,
+      "pageNumber": 1,
+      "totalPages": 1,
+      "dealerInfo": [
+        {
+          "centerID": "26792",
+          "newVehicleSales": [
+            {
+              "dealerName": "Bill Jacobs BMW",
+              "distance": "30.68687095447724",
+              "latitude": "41.763299",
+              "longitude": "-88.195886",
+              "locationID": "01",
+              "dealerURL": "https://www.billjacobsbmw.com",
+              "phoneNumber": null,
+              "address": [
+                {
+                  "lineOne": "2495 Aurora Ave",
+                  "lineTwo": "Bill Jacobs BMW",
+                  "city": "Naperville",
+                  "state": "IL",
+                  "zipcode": "60540-1023"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "result": [
+        {
+          "vin": "WBY43HG05TCY27541",
+          "name": "i5 M60",
+          "modelYear": 2026,
+          "code": "265U",
+          "qualifiedModelCode": "265U",
+          "series": {
+            "code": "i5",
+            "name": "5 Series"
+          },
+          "bodyStyle": {
+            "name": "Sedan"
+          },
+          "engineDriveType": {
+            "name": "xDrive"
+          },
+          "baseMsrp": 84100,
+          "totalMsrp": 99140,
+          "destinationAndHandling": 1175,
+          "orderStatus": "1",
+          "orderType": "Priority Stock",
+          "sold": false,
+          "dealerEstArrivalDate": "2026-06-17",
+          "marketingText": "",
+          "technicalText": "Dual all-electric motors",
+          "interiorGenericColor": "Black",
+          "exteriorGenericColor": "White",
+          "hybridFlag": "BEVE",
+          "sportsFlag": false,
+          "vehicleDetailsPage": "https://www.billjacobsbmw.com/inventory/new-2026-bmw-i5-m60-awd-sedan-wby43hg05tcy27541/",
+          "milesPerGallon": 0.0,
+          "milesPerGallonEqv": 99.0,
+          "dealerId": "26792",
+          "dealerLocation": "01",
+          "distanceToLocatorZip": 30.68687095447724,
+          "initialCOSYURL": "https://prod.cosy.bmw.cloud/vsr/cosySec?COSY-EU-100-38391TxmSQ6q7RD0m7ggPbHf%254HtmIjIfSP6NpVEzloAcGXzhKBScnQsE81l4RUV8vGX6xNX3SfWUe1fO0CEG5%25JIWQoQrEfSHibmiVsDsNSJTqQoQJ9fSHibmiVsDsmMJTqQoQ1FfSHibmiVsDsunJTqQoQSZfSHibmiVsDsT0JTqQoGTZfSHibmiVsDP70JTqQoG%25EfSHibmiVsDPLSJTqQoG4ZfSHibmiVsDPk0JTqQoG4hfSHibmiVsDPkjJTqQoG4QfSHibmiVsDPksJTqQo5h6fSHibmiVsDcj9JTqQo52EfSHibmiVsDcUSJTqQo52ZfSHibmiVsDcU0JTqQo5%256fSHibmiVsDcL9JTqQo5YnfSHibmiVsDciZJTqQo5Y9fSHibmiVsDciMJTqQo54pfSHibmiVsDckbJTqQo54LfSHibmiVsDckYJTqQo5RnfSHibmiVsDc4ZJTqQo5MFfSHibmiVsDc2nJTqQomkEfSHibmiVsDwQSJTqQomSJfSHibmiVsDwTmJTqQomhufSHibmiVsDwjyJTqQomnJfSHibmiVsDwZmJTqQom7FfSHibmiVsDw%25nJTqQomOzfSHibmiVsDwRXJTqQojhEfSHibmiVsDGjSJTqQoj2EfSHibmiVsDGUSJTqQojL6fSHibmiVsDGY9JTqQojmTfSHibmiVsDGw7JTqQojgwfSHibmiVsDGxoJTqQojpufSHibmiVsDGbyJTqQojAufSHibmiVsDGayJTqQojGdfSHibmiVsDGPlJTqQojGofSHibmiVsDGPDJTqQojG9fSHibmiVsDGPMJTqQonhZfSHibmiVsDZj0JTqQonVffSHibmiVsDZ3JJTqQon1DfSHibmiVsDZupJTqQon1LfSHibmiVsDZuYJTqQonGwfSHibmiVsDZPoJTqQonG0fSHibmiVsDZPzJTqQonGkfSHibmiVsDZPQJTqQorqNfSHibmiVsDN6dJTqQorhFfSHibmiVsDNjnJTqQorh6fSHibmiVsDNj9JTqQorckfSHibmiVsDNAQJTqQornxfSHibmiVsDNZFJTqQorvZfSHibmiVsDN80JTqQor5hfSHibmiVsDNcjJTqQorLFfSHibmiVsDNYnJTqQorLbfSHibmiVsDNYeJTqQorL1fSHibmiVsDNYuJTqQor46fSHibmiVsDNk9JTqQorg1fSHibmiVsDNxuJTqQorgQfSHibmiVsDNxsJTqQorXTfSHibmiVsDNE7JTqQorpvfSHibmiVsDNb8JTqQorGZfSHibmiVsDNP0JTqQoucQfSHibmiVsDyAsJTqQou%25ZfSHibmiVsDyL0JTqQounFfSHibmiVsDyZnJTqQounxfSHibmiVsDyZFJTqQouvZfSHibmiVsDy80JTqQou7ZfSHibmiVsDy%250JTqQou73fSHibmiVsDy%25CJTqQouJDfSHibmiVsDympJTqQou1kfSHibmiVsDyuQJTqQoB2NfSHibmiVsDgUdJTqQoB5zfSHibmiVsDgcXJTqQoB55fSHibmiVsDgccJTqQoB5QfSHibmiVsDgcsJTqQoQnTfSHibmiVsDsZ7JTqQoQeffSHibmiVsDsvJJTqQoQKEfSHibmiVsDsOSJTqQoQK6fSHibmiVsDsO9JTqQoQ4nfSHibmiVsDskZJTqQoQmwfSHibmiVsDswoJTqQoQ9zfSHibmiVsDsMXJTqQoQ9qfSHibmiVsDsM6JTqQoQ90fSHibmiVsDsMzJTqQoQ9pfSHibmiVsDsMbJTqQoQgufSHibmiVsDsxyJTqQoQg6fSHibmiVsDsx9JTqQoQghfSHibmiVsDsxjJTqQoQ7tfSHibmiVsDs%25HJTqQoQrffSHibmiVsDsNJJTqQoQr8fSHibmiVsDsNKJTqQoQ18fSHibmiVsDsuKJTqQoQ1BfSHibmiVsDsugJTqQoQGwfSHibmiVsDsPoJTqQvag4fSHibmiVs8rxkJTqQaCRpfSHibmiVsrf4bJTq3XjuI2Rty50xuFhM0fX4F%25YkoiMRtytQ",
+          "interiorCOSYURL": "https://prod.cosy.bmw.cloud/vsr/cosySec?COSY-EU-100-4568JxOFEqmIsEC30LJIE9KVeB2zhHeJfeMcnFRmWyNkHb9ZRG04sjlPSu3M5T6HiRf1NOpzMNbh4mLn4pTGpCS2paWGeXUfeJFqPTtgeUVByUtH7JN84Jkhd%25nrYJtXIatrNZkGWbkeSI0jUXkreg2rUWGef6feJFqPTtgeUyhyUtH7nkl4Jkhd%25nrYJ4rSatrNZj8rbkeSI0jUXkbIz2rUWGTr6feJFqPTtgefzhyUtH7nUW4Jkhd%25nrYJ4BgatrNZjtnbkeSI0jUXkbL42rUWGqbQfeJFqPTtgei2NyUtH7dLt4Jkhd%25nrYJEwLatrNZIz5bkeSI0jUXkxsF2rUWGqwQfeJFqPTtgeiqNyUtH7d3d4Jkhd%25nrYJE1EatrNZIOwbkeSI0jUXkxcq2rUWGqrXfeJFqPTtgeizVyUtH7dUM4Jkhd%25nrYJEBGatrNZIyIbkeSI0jUXkx%25x2rUWGqPHfeJFqPTtgeivYyUtH7eWt4Jkhd%25nrYJUgLatrNZJbSbkeSI0jUXkt2C2rUWGkbKfeJFqPTtger25yUtH7eeh4Jkhd%25nrYJUUpatrNZJvWbkeSI0jUXktWg2rUWGkAMfeJFqPTtgerZGyUtH7Fft4Jkhd%25nrYJRyLatrNZhzrbkeSI0jUXkpsz2rUWGSoQfeJFqPTtgeC6NyUtH7Fdq4Jkhd%25nrYJREiatrNZh37bkeSI0jUXkp1J2rUWGS2KfeJFqPTtgeCP5yUtH7FPo4Jkhd%25nrYJRv6atrNZhQkbkeSI0jUXkpNr2rUWGSv0feJFqPTtgeCWQyUtH7Fm84Jkhd%25nrYJRHIatrNZF45bkeSI0jUXkRaF2rUWGh1xfeJFqPTtgepTOyUtH7SZB4Jkhd%25nrYJCk8atrNZFGubkeSI0jUXkRe72rUWGhvZfeJFqPTtgepWkyUtH7Sm14Jkhd%25nrYJCHTatrNZFQFbkeSI0jUXkRNR2rUWG2hbfeJFqPTtgePp2yUtH7yfN4Jkhd%25nrYJ%25yXatrNZa4mbkeSI0jUXk0aH2rUWG2ZhfeJFqPTtgePkpyUtH7yer4Jkhd%25nrYJ%25UzatrNZad5bkeSI0jUXk0EF2rUWG2nNfeJFqPTtgeP4XyUtH7yVN4Jkhd%25nrYJ%25lXatrNZaKibkeSI0jUXk05D2rUWG2o8feJFqPTtgeP6IyUtH7yUv4Jkhd%25nrYJ%25BWatrNZa3sbkeSI0jUXk01d2rUWG2OjfeJFqPTtgePcbyUtH7yOq4Jkhd%25nrYJ%25ciatrNZaajbkeSI0jUXk00b2rUWG2v6feJFqPTtgePWhyUtH79GT4Jkhd%25nrYJjefatrNZ185bkeSI0jUXkTIF2rUWGckHfeJFqPTtgenrYyUtH79er4Jkhd%25nrYJjUzatrNZ1d5bkeSI0jUXkTEF2rUWGcm6feJFqPTtgenHhyUtH79QL4Jkhd%25nrYJjNwatrNZ1WLbkeSI0jUXkTgw2rUWGc7hfeJFqPTtgenJpyUtH70Lf4Jkhd%25nrYJQwyatrNZPTAbkeSI0jUXkvfZ2rUWG%25nmfeJFqPTtgem4HyUtH70jT4Jkhd%25nrYJQbfatrNZkJdbkeSI0jUXkrtE2rUWGeWxfeJFqPTtgeUgOyUtH7J9t4Jkhd%25nrYJtjLatrNZk1mbkeSI0jUXkrTH2rUWGerqfeJFqPTtgeUziyUtH7JdG4Jkhd%25nrYJtEeatrNZkZAbkeSI0jUXkrkZ2rUWGeGkfeJFqPTtgeUeryUtH7J714Jkhd%25nrYJtJTatrNZkZYbkeSI0jUXkrko2rUWGeOKfeJFqPTtgeUc5yUtH7JDv4Jkhd%25nrYJt9WatrNZk3HbkeSI0jUXkr1Y2rUWGemRfeJFqPTtgeUHAyUtH7Jgi4Jkhd%25nrYJtKDatrNZkYGbkeSI0jUXkroe2rUWGe77feJFqPTtgeUJJyUtH7JZA4Jkhd%25nrYJtkZatrNZkQ7bkeSI0jUXkrNJ2rUWFMOifeJFqPTtgRGcDyUtHKD2g4Jkhd%25nrY59PKatr1MhPeaUbroJe3p0GdVg",
+          "cosy": {
+            "exteriorFrontViewUrlPart": "COSY-EU-100-2645rExoLJcAFpfFJ%25n00QARz8ytoaFl8g%25uAD3776Rq6%25nZhRniuLb8nbl1sVrpfJ%25nHxl7oj8ytwNCREoiztZQM2QpCyh8gNToJhfJODMxQztQpCbA8gNToJhfJODR1QztQpC6T8gNToJhfJODIhQztQpCi%258gNToJhfJODgGQztQpxh%258gNToJhfJOXxGQztQpxGh8gNToJhfJOXnxQztQpxC%258gNToJhfJOXDGQztQpxCn8gNToJhfJOXDSQztQpxCw8gNToJhfJOXDvQztQprxc8gNToJhfJOyXlQztQprAh8gNToJhfJOy1xQztQprA%258gNToJhfJOy1GQztQprGc8gNToJhfJOynlQztQprB78gNToJhfJOy0jQztQprBA8gNToJhfJOy01QztQprC48gNToJhfJOyDCQztQprCg8gNToJhfJOyDzQztQpr378gNToJhfJOyojQztQprcT8gNToJhfJOylhQztQppfh8gNToJhfJOOpxQztQppiv8gNToJhfJOOgkQztQppx28gNToJhfJOOXAQztQppSv8gNToJhfJOOikQztQppjT8gNToJhfJOOFhQztQppVY8gNToJhfJOOwBQztQpgxh8gNToJhfJOzXxQztQpgAh8gNToJhfJOz1xQztQpgPc8gNToJhfJOzZlQztQpgeG8gNToJhfJOz4nQztQpgzK8gNToJhfJOz%25sQztQpgO28gNToJhfJOzVAQztQpg128gNToJhfJOz6AQztQpgn68gNToJhfJOzSIQztQpgnO8gNToJhfJOzSVQztQpgnA8gNToJhfJOzS1QztQpXx%258gNToJhfJOLXGQztQpXwe8gNToJhfJOLv4QztQpX6R8gNToJhfJOLI3QztQpX6g8gNToJhfJOLIzQztQpXnK8gNToJhfJOLSsQztQpXnL8gNToJhfJOLSPQztQpXnm8gNToJhfJOLSeQztQp1Wq8gNToJhfJO6rWQztQp1xT8gNToJhfJO6XhQztQp1xc8gNToJhfJO6XlQztQp1lm8gNToJhfJO6qeQztQp1SS8gNToJhfJO6iiQztQp1k%258gNToJhfJO6fGQztQp1dn8gNToJhfJO6HSQztQp1PT8gNToJhfJO6ZhQztQp1Pk8gNToJhfJO6ZfQztQp1PM8gNToJhfJO6ZcQztQp1Cc8gNToJhfJO6DlQztQp1zM8gNToJhfJO6%25cQztQp1zw8gNToJhfJO6%25vQztQp1LG8gNToJhfJO6PnQztQp1Os8gNToJhfJO6VmQztQp1n%258gNToJhfJO6SGQztQpqlw8gNToJhfJOWqvQztQpqG%258gNToJhfJOWnGQztQpqST8gNToJhfJOWihQztQpqSS8gNToJhfJOWiiQztQpqk%258gNToJhfJOWfGQztQpqj%258gNToJhfJOWFGQztQpqjp8gNToJhfJOWFOQztQpqbR8gNToJhfJOWR3QztQpq6m8gNToJhfJOWIeQztQpnAq8gNToJhfJOS1WQztQpndY8gNToJhfJOSHBQztQpnd18gNToJhfJOSH6QztQpndw8gNToJhfJOSHvQztQpCSG8gNToJhfJODinQztQpC4e8gNToJhfJODC4QztQpCsh8gNToJhfJODmxQztQpCsc8gNToJhfJODmlQztQpCC78gNToJhfJODDjQztQpCeK8gNToJhfJOD4sQztQpC5Y8gNToJhfJODdBQztQpC558gNToJhfJODddQztQpC5L8gNToJhfJODdPQztQpC548gNToJhfJODdCQztQpCz28gNToJhfJOD%25AQztQpCzc8gNToJhfJOD%25lQztQpCzn8gNToJhfJOD%25SQztQpCjW8gNToJhfJODFrQztQpCye8gNToJhfJODM4QztQpCyV8gNToJhfJODMwQztQpC6V8gNToJhfJODIwQztQpC6X8gNToJhfJODILQztQpCnK8gNToJhfJODSsQztQKlzJ8gNToJhfJsq%25bQztQNw348gNToJhfJtvoCQzt3Sg9ldorNUZFHXFrhRx8g%25h38FNorN1k",
+            "driverSideViewUrlPart": "COSY-EU-100-7659xlzANC0fYt7XIrxVtbBn71kuMJYZg0K452hFsDVn3TQyXUABBNDcu3ZCJMvoHPnvwzGamvXcEYyUjzM5GEafzJ4UjcJg0hAmqcOdF8z643vbtTOLYPSMQd9DIhwrpbOmfrnHmX%25FuvI13qSsj9fDQ4UjzVg0hAmqcOdF8Cy43vbt5gKYPSMQd9DIh04abOmfr6heX%25FuvI13qSPv5fDQ4UlKVg0hAmqcOdF%25ay43vbt5omYPSMQd9DIh029bOmfr6V9X%25FuvI13qSPyBfDQ4UmLPg0hAmqcOdF9pO43vbtQlkYPSMQd9DIh1%25lbOmfrv5oX%25FuvI13qSc02fDQ4UmSPg0hAmqcOdF9mO43vbtQZ8YPSMQd9DIh1VAbOmfrvGzX%25FuvI13qScKCfDQ4UmKWg0hAmqcOdF9an43vbtQoCYPSMQd9DIh12HbOmfrvswX%25FuvI13qScuMfDQ4UmqQg0hAmqcOdF9G143vbtjDkYPSMQd9DIh8UlbOmfrTL5X%25FuvI13qSwp0fDQ4UnLYg0hAmqcOdFspb43vbtjYlYPSMQd9DIh8b%25bOmfrTimX%25FuvI13qSwe9fDQ4UnvCg0hAmqcOdFscH43vbtIzkYPSMQd9DIhZClbOmfrq5eX%25FuvI13qSG05fDQ4UdTPg0hAmqcOdF7wO43vbtIRsYPSMQd9DIhZNubOmfrqZAX%25FuvI13qSGVXfDQ4UdwYg0hAmqcOdF7Mb43vbtIqXYPSMQd9DIhZGfbOmfrqxGX%25FuvI13qSGkKfDQ4Udi2g0hAmqcOdF7ex43vbtIELYPSMQd9DIhZJpbOmfrIBoX%25FuvI13qSZR2fDQ4Uqkqg0hAmqcOdFGlG43vbtdWtYPSMQd9DIh7nhbOmfrIHRX%25FuvI13qSZjNfDQ4UqiMg0hAmqcOdFGeg43vbtdEOYPSMQd9DIh7JrbOmfrIx6X%25FuvI13qSZkPfDQ4UpyTg0hAmqcOdFWiw43vbtCzvYPSMQd9DIhHCcbOmfrRB0X%25FuvI13qSNR3fDQ4UpWlg0hAmqcOdFWn%2543vbtCYeYPSMQd9DIhHb5bOmfrRRoX%25FuvI13qSNN2fDQ4UpUvg0hAmqcOdFWFc43vbtCnvYPSMQd9DIhHscbOmfrRjdX%25FuvI13qSN87fDQ4UpTLg0hAmqcOdFWwp43vbtCo%25YPSMQd9DIhH2DbOmfrRZBX%25FuvI13qSNVRfDQ4UpG1g0hAmqcOdFWKL43vbtCGsYPSMQd9DIhHKubOmfrR81X%25FuvI13qSNALfDQ4UpiVg0hAmqcOdFWey43vbtoHcYPSMQd9DIh2jzbOmfrVhoX%25FuvI13qSyv2fDQ4UKgQg0hAmqcOdFa4143vbtoYeYPSMQd9DIh2b5bOmfrVRoX%25FuvI13qSyN2fDQ4UKEVg0hAmqcOdFaJy43vbtoxrYPSMQd9DIh2kSbOmfrVDrX%25FuvI13qSyUSfDQ4UKNlg0hAmqcOdFaT%2543vbtAlnYPSMQd9DIhX%25sbOmfrMrpX%25FuvI13qSgSWfDQ4UuU0g0hAmqcOdFYF343vbtAtcYPSMQd9DIhXhzbOmfrnX8X%25FuvI13qSsfAfDQ4UjDqg0hAmqcOdF8UG43vbtTJkYPSMQd9DIhw6lbOmfrnk0X%25FuvI13qSsl3fDQ4UjKsg0hAmqcOdF8au43vbtTRuYPSMQd9DIhwNYbOmfrnWpX%25FuvI13qSsnWfDQ4UjHGg0hAmqcOdF8jK43vbtTNOYPSMQd9DIhwTrbOmfrnWNX%25FuvI13qSsnTfDQ4UjGYg0hAmqcOdF8Kb43vbtT7%25YPSMQd9DIhwoDbOmfrnZQX%25FuvI13qSsV1fDQ4UjEhg0hAmqcOdF8Jv43vbtT9dYPSMQd9DIhwB7bOmfrn1uX%25FuvI13qSsLYfDQ4UjNAg0hAmqcOdF8TX43vbtTWpYPSMQd9DIhwnWbOmfrnxAX%25FuvI13qSskXfDQ4ADGdg0hAmqcOdXUK743vbFYwHYPSMQd9DIQbMjbOmweqq7oQxsGoFrn1ThoZ",
+            "exteriorRearViewUrlPart": "COSY-EU-100-43497i1Annh22H35tYNC7L%25mMtasu5IEKcD6CcbIOdjSy1OZMrXWjgzuiTFanrajto93W1GxzCosSJQukyUgHgYjSygtsCDKcTigUZgcoS%25GnktXUwFTV1jxXr7X1KhatTJUYr8sRo9nEYtGY9VFS0jergtsHJKcTigUZgcoSDYnktXU0IeV1jxXr7X1KdRgTJUYr%2513o9nEYtGY9VqJ7jergtPEJKcTigUZgcoIuYnktXU0iCV1jxXr7X1KdM%25TJUYr%25xNo9nEYtGY9VqA3jergtcWFKcTigUZgcokOanktXU13OV1jxXr7X1KJ7ZTJUYr9Dko9nEYtGY9VeGXjergtc9FKcTigUZgcokeanktXU1abV1jxXr7X1KJsBTJUYr9yjo9nEYtGY9VewUjergtcEAKcTigUZgcokuQnktXU1isV1jxXr7X1KJMSTJUYr9g4o9nEYtGY9VeczjergtcKCKcTigUZgcokn%25nktXU8hOV1jxXr7X1KF2ZTJUYrsNto9nEYtGY9VS3ojergtwWGKcTigUZgcohOWnktXU8qrV1jxXr7X1KFpVTJUYrslRo9nEYtGY9VSf0jergtwzwKcTigUZgcohlhnktXUZNOV1jxXr7X1KN3ZTJUYr7D3o9nEYtGY9VHG7jergtGMFKcTigUZgcoWvanktXUZn4V1jxXr7X1KNrzTJUYr72qo9nEYtGY9VH8pjergtGgGKcTigUZgcoWcWnktXUZoZV1jxXr7X1KNjNTJUYr76Eo9nEYtGY9VHbujergtG55KcTigUZgcoW44nktXUZlTV1jxXr7X1KNftTJUYrGHko9nEYtGY9VWDXjergtZ%252KcTigUZgcoNq8nktXU781V1jxXr7X1KHFJTJUYrGswo9nEYtGY9VWShjergtZ5IKcTigUZgcoN4RnktXU7lvV1jxXr7X1KHfxTJUYrG6ro9nEYtGY9VWbVjergtNeYKcTigUZgco3g9nktXUHNpV1jxXr7X1KD3PTJUYrWHho9nEYtGY9VOD2jergtNstKcTigUZgco3SonktXUHqDV1jxXr7X1KDpGTJUYrWjko9nEYtGY9VOUXjergtNQRKcTigUZgco3E0nktXUHApV1jxXr7X1KDQPTJUYrWu2o9nEYtGY9VOm8jergtNMjKcTigUZgco3vUnktXUHiSV1jxXr7X1KDMyTJUYrW2To9nEYtGY9VO8tjergtNaHKcTigUZgco3sDnktXUH24V1jxXr7X1KD8zTJUYrWYWo9nEYtGY9VO9OjergtN5JKcTigUZgco34YnktXU2wWV1jxXr7X1K8hOTJUYra1ko9nEYtGY9VsJXjergtydCKcTigUZgcowC%25nktXU2qDV1jxXr7X1K8pGTJUYrajko9nEYtGY9VsUXjergty6JKcTigUZgcowbYnktXU25cV1jxXr7X1K84kTJUYraS9o9nEYtGY9VsyejergtywtKcTigUZgcowhonktXUX3gV1jxXr7X1K17cTJUYrYvso9nEYtGY9V9xSjergtgQSKcTigUZgcocEynktXUXmWV1jxXr7X1K1iOTJUYr8Ifo9nEYtGY9VFRLjergtsF2KcTigUZgcoSa8nktXUw%25OV1jxXr7X1KhqZTJUYr8Pho9nEYtGY9VFI2jergtsEfKcTigUZgcoSuLnktXUwndV1jxXr7X1KhrCTJUYr8wso9nEYtGY9VFhSjergts8xKcTigUZgcoSFAnktXUwsvV1jxXr7X1KhSxTJUYr8wMo9nEYtGY9VFhvjergtsaGKcTigUZgcoSsWnktXUwySV1jxXr7X1KhwyTJUYr82po9nEYtGY9VF8Pjergts6BKcTigUZgcoSb5nktXUwpaV1jxXr7X1KhPsTJUYr8RIo9nEYtGY9VF0RjergtswdKcTigUZgcoShCnktXUw8wV1jxXr7X1KhFhTJUYr86qo9nEYtGY9VFbpjergMrayKcTigUZgcvVswnktXSbYuV1jxXr7X1yB9mTJUje7Vx5TFauPgMYbr%25",
+            "dashboardViewUrlPart": "COSY-EU-100-7151WZBoiDly%25V4G37ZETmtwPoduoNzqVTnAUmV%25YWCcrZGgYR0P9gsJjmrlVfuRvOZG1BlLeFVIAs5sOSbBLIieyq4pJ6xVT2nC3iJosOr%25egl4pJK1VT2nC3iJosOJWegl4pJUhVT2nC3iJosO1zegl4pJPGVT2nC3iJosOSEegl4pnBGVT2nC3iJosYTEegl4pnxxVT2nC3iJosY%25%25egl4pnwGVT2nC3iJosY4Eegl4pnwSVT2nC3iJosY4Begl4pnwvVT2nC3iJosY4Cegl4pd0lVT2nC3iJos2hUegl4pddxVT2nC3iJos22%25egl4pddGVT2nC3iJos22Eegl4pdxlVT2nC3iJos2%25Uegl4pdnjVT2nC3iJos2YXegl4pdn1VT2nC3iJos2YWegl4pdwCVT2nC3iJos248egl4pdwzVT2nC3iJos24jegl4pdmjVT2nC3iJos2RXegl4pdNhVT2nC3iJos2Mzegl4peoxVT2nC3iJos3k%25egl4pePkVT2nC3iJos3SDegl4pe0AVT2nC3iJos3hqegl4peLkVT2nC3iJos3nDegl4peghVT2nC3iJos37zegl4peJBVT2nC3iJos3OTegl4pF0xVT2nC3iJosLh%25egl4pFdxVT2nC3iJosL2%25egl4pFFlVT2nC3iJosLLUegl4pFOnVT2nC3iJosLmYegl4pFTsVT2nC3iJosLgbegl4pFQAVT2nC3iJosLpqegl4pFHAVT2nC3iJosLAqegl4pFXIVT2nC3iJosLGyegl4pFXVVT2nC3iJosLGeegl4pFX1VT2nC3iJosLGWegl4pS0GVT2nC3iJosBhEegl4pSb4VT2nC3iJosBVoegl4pSU3VT2nC3iJosB1vegl4pSUzVT2nC3iJosB1jegl4pSXsVT2nC3iJosBGbegl4pSXPVT2nC3iJosBGSegl4pSXeVT2nC3iJosBG3egl4pyAWVT2nC3iJos5quegl4py0hVT2nC3iJos5hzegl4py0lVT2nC3iJos5hUegl4pyteVT2nC3iJos5c3egl4pyLiVT2nC3iJos5n0egl4py3GVT2nC3iJos5vEegl4pyySVT2nC3iJos55Begl4pyFhVT2nC3iJos5Lzegl4pyFfVT2nC3iJos5LKegl4pyFcVT2nC3iJos5LHegl4pywlVT2nC3iJos54Uegl4pyTcVT2nC3iJos5gHegl4pyTvVT2nC3iJos5gCegl4pyjnVT2nC3iJos5XYegl4pyQmVT2nC3iJos5pRegl4pyXGVT2nC3iJos5GEegl4p9tvVT2nC3iJosNcCegl4p9xGVT2nC3iJosN%25Eegl4p9LhVT2nC3iJosNnzegl4p9LiVT2nC3iJosNn0egl4p93GVT2nC3iJosNvEegl4p9gGVT2nC3iJosN7Eegl4p9gOVT2nC3iJosN7megl4p9K3VT2nC3iJosNJvegl4p9UeVT2nC3iJosN13egl4p0dWVT2nC3iJosh2uegl4p0yBVT2nC3iJosh5Tegl4p0y6VT2nC3iJosh5regl4p0yvVT2nC3iJosh5Cegl4pJLnVT2nC3iJosOnYegl4pJV4VT2nC3iJosOeoegl4pJfxVT2nC3iJosOK%25egl4pJflVT2nC3iJosOKUegl4pJwjVT2nC3iJosO4Xegl4pJOsVT2nC3iJosOmbegl4pJrBVT2nC3iJosO9Tegl4pJrdVT2nC3iJosO92egl4pJrPVT2nC3iJosO9Segl4pJrCVT2nC3iJosO98egl4pJTAVT2nC3iJosOgqegl4pJTlVT2nC3iJosOgUegl4pJTSVT2nC3iJosOgBegl4pJgrVT2nC3iJosO79egl4pJ64VT2nC3iJosOroegl4pJ6wVT2nC3iJosOr4egl4pJUwVT2nC3iJosO14egl4pJULVT2nC3iJosO1negl4pJXsVT2nC3iJosOGbegl4KuTbVT2nC3iJoJIgVegl4NDmCVT2nC3iJoMQR8eglsSFWq64MWExWkc9FBG",
+            "panoramaViewUrlPart": "COSY-EU-100-3051syNx5FDeUi7ah2y6MBvgrxobxwHKiMufQBiUIsjCmyadITtrRdYPABmDiGbTzSyapNDW01iVfY3YS9ZNWV50eK7nPOliMkujh5PxYSmU0dD7nPEpiMkujh5PxYSPs0dD7nPQciMkujh5PxYSpH0dD7nPraiMkujh5PxYS960dD7nuNaiMkujh5PxYIM60dD7nulliMkujh5PxYIUU0dD7nugaiMkujh5PxYI760dD7nug9iMkujh5PxYI7N0dD7nugziMkujh5PxYI7j0dD7notDiMkujh5PxYkcQ0dD7nooliMkujh5PxYkkU0dD7nooaiMkujh5PxYkk60dD7nolDiMkujh5PxYkUQ0dD7nouAiMkujh5PxYkIq0dD7noupiMkujh5PxYkIs0dD7nogjiMkujh5PxYk7X0dD7nogHiMkujh5PxYk7A0dD7noBAiMkujh5PxYkTq0dD7nowciMkujh5PxYk4H0dD7n0xliMkujh5PxYh%25U0dD7n0r%25iMkujh5PxYh9F0dD7n0tfiMkujh5PxYhcK0dD7n0W%25iMkujh5PxYhuF0dD7n0dciMkujh5PxYh2H0dD7n0PNiMkujh5PxYhSM0dD7n1tliMkujh5PxYWcU0dD7n1oliMkujh5PxYWkU0dD7n11DiMkujh5PxYWWQ0dD7n1SuiMkujh5PxYWBI0dD7n1MYiMkujh5PxYWdZ0dD7n1LfiMkujh5PxYWnK0dD7n18fiMkujh5PxYWfK0dD7n1qViMkujh5PxYWae0dD7n1qiiMkujh5PxYWa00dD7n1qpiMkujh5PxYWas0dD7n9taiMkujh5PxYNc60dD7n9Z7iMkujh5PxYNix0dD7n9QhiMkujh5PxYNpz0dD7n9QHiMkujh5PxYNpA0dD7n9qYiMkujh5PxYNaZ0dD7n9qriMkujh5PxYNa90dD7n9q0iMkujh5PxYNah0dD7nefsiMkujh5PxY3Kb0dD7netciMkujh5PxY3cH0dD7netDiMkujh5PxY3cQ0dD7nev0iMkujh5PxY3Ch0dD7neW5iMkujh5PxY3ut0dD7nehaiMkujh5PxY3z60dD7nee9iMkujh5PxY33N0dD7ne1ciMkujh5PxY3WH0dD7ne1GiMkujh5PxY3WE0dD7ne1CiMkujh5PxY3W80dD7negDiMkujh5PxY37Q0dD7neMCiMkujh5PxY3d80dD7neMziMkujh5PxY3dj0dD7neAuiMkujh5PxY3qI0dD7neLBiMkujh5PxY3nT0dD7neqaiMkujh5PxY3a60dD7nRvziMkujh5PxYwCj0dD7nRlaiMkujh5PxYwU60dD7nRWciMkujh5PxYwuH0dD7nRW5iMkujh5PxYwut0dD7nRhaiMkujh5PxYwz60dD7nRdaiMkujh5PxYw260dD7nRdSiMkujh5PxYw2B0dD7nREhiMkujh5PxYwPz0dD7nRQ0iMkujh5PxYwph0dD7ntosiMkujh5PxYckb0dD7nteNiMkujh5PxYc3M0dD7nteOiMkujh5PxYc3m0dD7nteziMkujh5PxYc3j0dD7nPWuiMkujh5PxYSuI0dD7nPi7iMkujh5PxYS0x0dD7nPGliMkujh5PxYSEU0dD7nPGDiMkujh5PxYSEQ0dD7nPgAiMkujh5PxYS7q0dD7nPSYiMkujh5PxYSBZ0dD7nPmNiMkujh5PxYSRM0dD7nPmoiMkujh5PxYSRk0dD7nPmriMkujh5PxYSR90dD7nPmjiMkujh5PxYSRX0dD7nPMfiMkujh5PxYSdK0dD7nPMDiMkujh5PxYSdQ0dD7nPM9iMkujh5PxYSdN0dD7nPdmiMkujh5PxYS2R0dD7nPO7iMkujh5PxYSmx0dD7nPOgiMkujh5PxYSm70dD7nPQgiMkujh5PxYSp70dD7nPQWiMkujh5PxYSpu0dD7nPqYiMkujh5PxYSaZ0dD7EbMZiMkujh5PxPVdi0dD7wFBjiMkujh5Px4LTX0dDY91sKO74suOnlfqKrgV",
+            "walkaround360DegViewUrlPart": "COSY-EU-100-4831mfBEOpRBYnHg0KErKbfrZYgMigYDcPrBlhaF2GKVZjA8XTQL4OOgv3D%25kxiK7dnuhBO8vM9cv9antLifGvs4fXfjrcccP8vv%25JOPawfffNEbntDb10sQQPe30y8n0bHi4TUWu9%25wmm0kD%252sVe4WxfjrzUcP8vv%25JOPawqsfNEbn4Yr10sQQPe30y%255wbHi4TfF99%25wmm0kD%252Pu44WxfjbKUcP8vv%25JOPa0SsfNEbn4VM10sQQPe30y%25hkbHi4TfoY9%25wmm0kD%252PF54WxfjxLCcP8vv%25JOPa1IGfNEbnE5110sQQPe30y9CbbHi4Tilt9%25wmm0kD%252cp84WxfjxSCcP8vv%25JOPa1MGfNEbnEGa10sQQPe30y9rmbHi4TiZ49%25wmm0kD%252ct%254WxfjxK7cP8vv%25JOPa1SUfNEbnEVq10sQQPe30y9hObHi4Tiwy9%25wmm0kD%252cxv4WxfjxqMcP8vv%25JOPa1OkfNEbnU3110sQQPe30ysjbbHi4TrBB9%25wmm0kD%252wdd4WxfjtLkcP8vv%25JOPa8ILfNEbnUXL10sQQPe30ys6IbHi4Trxu9%25wmm0kD%252w1e4WxfjtvIcP8vv%25JOPa8X3fNEbnRB110sQQPe30y7dbbHi4TCl99%25wmm0kD%252Gp44WxfjpTCcP8vv%25JOPaZ2GfNEbnRpy10sQQPe30y7ZvbHi4TC7x9%25wmm0kD%252GU14WxfjpwkcP8vv%25JOPaZxLfNEbnRdJ10sQQPe30y7DBbHi4TCED9%25wmm0kD%252G9n4WxfjpiScP8vv%25JOPaZcMfNEbnRxb10sQQPe30y710bHi4Tpzt9%25wmm0kD%252Zq84WxfjRk0cP8vv%25JOPa7LHfNEbnCHj10sQQPe30yGKabHi4TpWI9%25wmm0kD%252ZV34WxfjRiEcP8vv%25JOPa7c9fNEbnCxN10sQQPe30yG1obHi4TpEL9%25wmm0kD%252Z9I4Wxfj0yKcP8vv%25JOPaHvSfNEbn%25BA10sQQPe30yWdJbHi4TPzR9%25wmm0kD%252Nq74Wxfj0WBcP8vv%25JOPaHVdfNEbn%25Xc10sQQPe30yW6fbHi4TPCt9%25wmm0kD%252NG84Wxfj0UucP8vv%25JOPaHsefNEbn%25jA10sQQPe30yWaJbHi4TPn09%25wmm0kD%252NyH4Wxfj0T4cP8vv%25JOPaH2%25fNEbn%25Vp10sQQPe30yWhZbHi4TP7b9%25wmm0kD%252NU04Wxfj0GgcP8vv%25JOPaHrlfNEbn%257y10sQQPe30yWUvbHi4TPsX9%25wmm0kD%252Ni64Wxfj0iUcP8vv%25JOPaHcsfNEbnjNX10sQQPe30yao6bHi4TnFt9%25wmm0kD%252yu84WxfjTgMcP8vv%25JOPa2lkfNEbnjXc10sQQPe30ya6fbHi4TnCt9%25wmm0kD%252yG84WxfjTEUcP8vv%25JOPa29sfNEbnjiT10sQQPe30yac2bHi4TnOn9%25wmm0kD%252yTy4WxfjTNBcP8vv%25JOPa2odfNEbnQ5V10sQQPe30yYChbHi4Tmtq9%25wmm0kD%252g8O4WxfjvUpcP8vv%25JOPaXsZfNEbnQrX10sQQPe30yYw6bHi4TUY29%25wmm0kD%252s5Q4WxfjrD0cP8vv%25JOPawnHfNEbntk110sQQPe30y8LbbHi4TUJR9%25wmm0kD%252sB74WxfjrK2cP8vv%25JOPawSQfNEbntpi10sQQPe30y8ZcbHi4TUNq9%25wmm0kD%252soO4WxfjrH3cP8vv%25JOPawKjfNEbntWN10sQQPe30y8VobHi4TUNZ9%25wmm0kD%252sot4WxfjrGkcP8vv%25JOPawrLfNEbntZp10sQQPe30y8tZbHi4TU7A9%25wmm0kD%252sUJ4WxfjrEscP8vv%25JOPaw9ifNEbnt1%2510sQQPe30y8bWbHi4TU9E9%25wmm0kD%252s494WxfjrNicP8vv%25JOPawocfNEbntHI10sQQPe30y8K3bHi4TUEx9%25wmm0kD%252s914WxfxZGPcP8vv%25JOP1trNfNEbw9sG10sQQPe30x4irbHiscCI3nQmSM2J2deMcrB"
+          },
+          "options": [
+            {
+              "name": "Alpine White",
+              "code": "P0300",
+              "isPaint": true,
+              "isUpholstery": false
+            },
+            {
+              "name": "Black M Veganza/Alcantara",
+              "code": "FKTSW",
+              "isPaint": false,
+              "isUpholstery": true
+            },
+            {
+              "name": "Carbon Fiber Silver Thread High Gloss Trim with Dark Silver Accent",
+              "code": "S043P",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "20\" M Aero Bicolor Black/Grey 939M Wheels with Staggered All Season Tires",
+              "code": "S03GS",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Executive Package",
+              "code": "S0ZPX",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Glass Controls",
+              "code": "S04A2",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Heated Steering Wheel",
+              "code": "S0248",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Parking Assistant Plus",
+              "code": "S05DN",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Parking View with 3D View (SurroundView)",
+              "code": "S0ZX3",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Power rear sunshade & rear side window shades",
+              "code": "S0416",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Sky Lounge Panoramic Roof",
+              "code": "S0402",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Executive Package",
+              "code": "S0ZPX",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "M Sport Professional Package",
+              "code": "S0ZMQ",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "M Sport Professional Package",
+              "code": "S0ZMQ",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Driving Assistance Professional Package",
+              "code": "S0ZDY",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Driving Assistant Professional",
+              "code": "S05AU",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Highway Assistant",
+              "code": "S05AX",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Driving Assistance Professional Package",
+              "code": "S0ZDY",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Dynamic Handling Package",
+              "code": "S0ZDH",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Active Roll Stabilization",
+              "code": "S0ZX5",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Adaptive M Suspension Professional",
+              "code": "S02VW",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Dynamic Handling Package",
+              "code": "S0ZDH",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "BMW Iconic Glow Kidney Grille",
+              "code": "S03DP",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Extended Shadowline Trim",
+              "code": "S07M9",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Head-up Display",
+              "code": "S06U3",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Interior Camera",
+              "code": "S04NR",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "M Shadowline Lights",
+              "code": "S03MF",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "M Sport Brakes with Red Calipers",
+              "code": "S03M2",
+              "isPaint": false,
+              "isUpholstery": false
+            }
+          ],
+          "vehicleProcessingCenter": "MD",
+          "isAtPmaDealer": false
+        },
+        {
+          "vin": "WBY43HG04TCY34948",
+          "name": "i5 M60",
+          "modelYear": 2026,
+          "code": "265U",
+          "qualifiedModelCode": "265U",
+          "series": {
+            "code": "i5",
+            "name": "5 Series"
+          },
+          "bodyStyle": {
+            "name": "Sedan"
+          },
+          "engineDriveType": {
+            "name": "xDrive"
+          },
+          "baseMsrp": 84100,
+          "totalMsrp": 102600,
+          "destinationAndHandling": 1175,
+          "orderStatus": "1",
+          "orderType": "Priority Stock",
+          "sold": false,
+          "dealerEstArrivalDate": "2026-07-27",
+          "marketingText": "",
+          "technicalText": "Dual all-electric motors",
+          "interiorGenericColor": "Beige",
+          "exteriorGenericColor": "Black",
+          "hybridFlag": "BEVE",
+          "sportsFlag": false,
+          "vehicleDetailsPage": "https://www.billjacobsbmw.com/inventory/new-2026-bmw-i5-m60-awd-sedan-wby43hg04tcy34948/",
+          "milesPerGallon": 0.0,
+          "milesPerGallonEqv": 99.0,
+          "dealerId": "26792",
+          "dealerLocation": "01",
+          "distanceToLocatorZip": 30.68687095447724,
+          "initialCOSYURL": "https://prod.cosy.bmw.cloud/vsr/cosySec?COSY-EU-100-4020TaT6rpBmn1hBIHjfcD0j%252KqlfgPFie3q2nGCQQSO7od7uczYlkW6KZbsWkeD%25ZVCTSAvwSt0PsPs8WthY2JiVVudYOFiLlkqubuLTpakbDKAISvhEz5edAfAznJ5ef3oMqo3SxB6JIM4MBjMyJ4OVudVwFiLlkqubuLTu9kbDKAIKMhEz5edAfAznABef3oMezBSxB6JIM4MBI3OJ4OVuJ5QFiLlkqubuLqZlkbDKAk6DhEz5edAfAzdG2ef3oMeFBSxB6JIM4MBIkOJ4OVuJGKFiLlkqubuLq8AkbDKAk7XhEz5edAfAzdwCef3oMeoISxB6JIM4MBIMnJ4OVuJVfFiLlkqubuLquHkbDKAk8ohEz5edAfAzdcMef3oMedsSxB6JIM4MBIT1J4OVuF3vFiLlkqubuLky5kbDKAhzchEz5edAfAze30ef3oMSziSxB6JIM4MBJ3bJ4OVuFX1FiLlkqubuLkC%25kbDKAhEwhEz5edAfAzef9ef3oMSmfSxB6JIM4MBJ6HJ4OVuNBQFiLlkqubuLSOlkbDKAW6vhEz5edAfAzFG5ef3oMHnBSxB6JIM4MBhQOJ4OVuNpVFiLlkqubuLSUukbDKAWGahEz5edAfAzF8Xef3oMHsiSxB6JIM4MBh1bJ4OVuNdEFiLlkqubuLSTfkbDKAWiPhEz5edAfAzFbKef3oMHEUSxB6JIM4MBhfxJ4OVuNxYFiLlkqubuLS4pkbDKANLDhEz5edAfAzSD2ef3oMWe6SxB6JIM4MBFIGJ4OVuHHHFiLlkqubuLhhhkbDKANN4hEz5edAfAzSSNef3oMWE2SxB6JIM4MBFfgJ4OVuHxRFiLlkqubuLh4rkbDKANi9hEz5edAfAzSbPef3oMOzQSxB6JIM4MBa3lJ4OVuDBLFiLlkqubuL2ODkbDKA3WPhEz5edAfAzyFKef3oMOYQSxB6JIM4MBaplJ4OVuDROFiLlkqubuL2rakbDKA3UshEz5edAfAzyx1ef3oMOnsSxB6JIM4MBaQ1J4OVuDj6FiLlkqubuL2vGkbDKA3TghEz5edAfAzymRef3oMOoBSxB6JIM4MBaMOJ4OVuDZXFiLlkqubuL2sCkbDKA3GMhEz5edAfAzy8Bef3oMOGoSxB6JIM4MBa8MJ4OVuD8MFiLlkqubuL2cBkbDKA3iDhEz5edAfAzyb2ef3oMsHuSxB6JIM4MB1hLJ4OVu8hOFiLlkqubuLceakbDKAwgwhEz5edAfAz9R9ef3oMsYQSxB6JIM4MB1plJ4OVu8ROFiLlkqubuLcrakbDKAwEDhEz5edAfAz9f2ef3oMsxHSxB6JIM4MB14hJ4OVu8DcFiLlkqubuLc20kbDKAwN9hEz5edAfAz9SPef3oM9l7SxB6JIM4MBP7wJ4OVu1r4FiLlkqubuL%25ENkbDKAcULhEz5edAfAz0xDef3oM9tuSxB6JIM4MBPiLJ4OVuhXVFiLlkqubuLeCukbDKASD5hEz5edAfAzJ2Zef3oMFJmSxB6JIM4MBkq6J4OVuhkLFiLlkqubuLedDkbDKASKohEz5edAfAzJAMef3oMFR2SxB6JIM4MBkrgJ4OVuhW4FiLlkqubuLeFNkbDKASH0hEz5edAfAzJhVef3oMFNCSxB6JIM4MBkStJ4OVuhWqFiLlkqubuLeFjkbDKASGxhEz5edAfAzJ84ef3oMF7BSxB6JIM4MBkwOJ4OVuhZwFiLlkqubuLes9kbDKASEnhEz5edAfAzJfQef3oMF96SxB6JIM4MBkPGJ4OVuh12FiLlkqubuLe%25gkbDKASNyhEz5edAfAzJSYef3oMFW4SxB6JIM4MBkFNJ4OVuhxyFiLlkqubuLe4YkbDKlVG6hEz5edAfA7u8Gef3oXzwISxB6JIM4MC39nJ4OfRNqPC3%25k1sMWQHlfTgyAXREJQOO0eHI",
+          "interiorCOSYURL": "https://prod.cosy.bmw.cloud/vsr/cosySec?COSY-EU-100-2670r9beayuvQVTCs6oZtINYksQikR3cFfTpGbP3j3aAmbjrk8lVy5qk92MQy8Kunh4nKbtcqZhiALMa32w5K66aAmlsWOzFfa9lwrlbh376yBw6wNfjSbyc68t64FDBr2z858H1Bh4215sU5fSOelaLslsW9GFfa9lwrlbh3kNyBw6wNcoSbyc68t64FDJn2z858bKuh4215sU5fSzTvaLsls4TTFfa9lwrlbhLUUyBw6wfjLSbyc68t64FBr52z858bbuh4215sU5fSzzvaLsls4Q0Ffa9lwrlbhLiqyBw6wfmaSbyc68t64FBxw2z858b1Jh4215sU5fSzegaLsls49iFfa9lwrlbhLkAyBw6wf5%25Sbyc68t64FBfI2z858bFGh4215sU5fSzyNaLslsiMnFfa9lwrlbhAQtyBw6wxV8Sbyc68t64FujS2z858EKrh4215sU5fSMToaLslsiDwFfa9lwrlbhAZFyBw6wxC7Sbyc68t64FuPW2z858Edxh4215sU5fSMpuaLslsUVTFfa9lwrlbhVjUyBw6wrjjSbyc68t64Forr2z858teuh4215sU5fSKXvaLslsUa%25Ffa9lwrlbhVwIyBw6wrvOSbyc68t64FoE72z858t5rh4215sU5fSKfoaLslsUhtFfa9lwrlbhVaKyBw6wrp9Sbyc68t64Fo0k2z858tRCh4215sU5fSK%25PaLslsUC2Ffa9lwrlbhVPsyBw6wtoLSbyc68t64FKn52z858UHQh4215sU5fSVOiaLslsrxbFfa9lwrlbhouzyBw6wtExSbyc68t64FKMu2z858UR3h4215sU5fSV%25GaLslsrCXFfa9lwrlbhoP9yBw6wtpwSbyc68t64FK0F2z858KKjh4215sU5fSTTraLslsVVMFfa9lwrlbhjjQyBw6wox9Sbyc68t64Fnuk2z858K3jh4215sU5fSTGraLslsVyzFfa9lwrlbhj86yBw6wogZSbyc68t64Fn1H2z858KeGh4215sU5fSTXNaLslsVkvFfa9lwrlbhjYEyBw6woJ2Sbyc68t64Fngs2z858K1uh4215sU5fSTevaLslsVmyFfa9lwrlbhjx8yBw6wovoSbyc68t64FnEn2z858Km0h4215sU5fSTxqaLslsVlKFfa9lwrlbhjbTyBw6wopLSbyc68t64Fn052z858QEKh4215sU5fSiMTaLslsm4zFfa9lwrlbhxL6yBw6wvO7Sbyc68t64FE7W2z858Q3jh4215sU5fSiGraLslsmyzFfa9lwrlbhx86yBw6wvCLSbyc68t64FEP52z858Qp4h4215sU5fSi0LaLslsmAsFfa9lwrlbhxmhyBw6wvEwSbyc68t64FEMF2z8586n5h4215sU5fS4tfaLsls5YEFfa9lwrlbhfcMyBw6wlguSbyc68t64Fb1v2z8586XKh4215sU5fS49TaLslsED%25Ffa9lwrlbhMZIyBw6wiMvSbyc68t64FAQE2z858xNnh4215sU5fSuDtaLslsEHMFfa9lwrlbhMOQyBw6wic%25Sbyc68t64FAJI2z858x23h4215sU5fSusGaLslsEEEFfa9lwrlbhMMMyBw6wiicSbyc68t64FAAJ2z858xxgh4215sU5fSuu1aLslsEEeFfa9lwrlbhMMXyBw6wivUSbyc68t64FAEV2z858xQuh4215sU5fSuivaLslsEmGFfa9lwrlbhMxNyBw6wiCISbyc68t64FAPC2z858x7Qh4215sU5fSuWiaLslsEGOFfa9lwrlbhMN7yBw6wiE3Sbyc68t64FAMG2z858xiih4215sU5fSuAAaLslsECDFfa9lwrlbhMPZyBw6ewvmSbyc68t64XFEx2z85u0lJh4215sU5fvqbgaLsyBUFcCaAmOWXeN9SBgY",
+          "cosy": {
+            "exteriorFrontViewUrlPart": "COSY-EU-100-6972vutYIEVbaXTuEMMd90JByYwRYmUwYccCJ%25YaHQFOJMMNNFyyDNB7c0kogTJx6EMMDtVU75YwRLGQfgjrr8I7f8jh1tMYcb1FEIZYLN1q7Wojh1qIYcb1FEIZYLNy27Wojh1zMYcb1FEIZYLNnq7Wojh1zlYcb1FEIZYLNnr7Wojh1zPYcb1FEIZYLNnh7Wojhw2VYcb1FEIZYLf6k7Wojhw8IYcb1FEIZYLfb27Wojhw8MYcb1FEIZYLfbq7WojhwqVYcb1FEIZYLfyk7Wojhw99Ycb1FEIZYLfHH7Wojhw93Ycb1FEIZYLfHQ7WojhwzSYcb1FEIZYLfnz7WojhwzrYcb1FEIZYLfnc7Wojhw09Ycb1FEIZYLfFH7Wojhwv6Ycb1FEIZYLfpt7WojhZXqYcb1FEIZYLxZy7WojhZyZYcb1FEIZYLxlx7WojhZ2RYcb1FEIZYLx687WojhZrZYcb1FEIZYLxcx7WojhZH6Ycb1FEIZYLxut7WojhZZUYcb1FEIZYLxx97Wojhl2IYcb1FEIZYLr627Wojhl8IYcb1FEIZYLrb27Wojhl6VYcb1FEIZYLrtk7WojhlicYcb1FEIZYLr%25W7WojhlczYcb1FEIZYLrWn7WojhlPRYcb1FEIZYLrh87WojhlQRYcb1FEIZYLrR87WojhlW8Ycb1FEIZYLrMb7WojhlWXYcb1FEIZYLrMZ7WojhlW3Ycb1FEIZYLrMQ7Wojh62MYcb1FEIZYLt6q7Wojh6TnYcb1FEIZYLtXg7Wojh6JEYcb1FEIZYLt307Wojh6JrYcb1FEIZYLt3c7Wojh6WzYcb1FEIZYLtMn7Wojh6W2Ycb1FEIZYLtM67Wojh6WGYcb1FEIZYLtMi7Wojhb2qYcb1FEIZYLo6y7Wojhb2VYcb1FEIZYLo6k7Wojhbk8Ycb1FEIZYLoOb7WojhbrqYcb1FEIZYLocy7WojhbxMYcb1FEIZYLoPq7Wojhb4lYcb1FEIZYLoKr7Wojhb66Ycb1FEIZYLott7Wojhb6TYcb1FEIZYLotX7Wojhb6OYcb1FEIZYLotv7WojhbzVYcb1FEIZYLonk7WojhbcOYcb1FEIZYLoWv7WojhbcPYcb1FEIZYLoWh7Wojhb1cYcb1FEIZYLoNW7WojhbP%25Ycb1FEIZYLohS7WojhbWMYcb1FEIZYLoMq7WojhOkPYcb1FEIZYLvOh7WojhOqMYcb1FEIZYLvyq7WojhOr6Ycb1FEIZYLvct7WojhOrqYcb1FEIZYLvcy7WojhOxMYcb1FEIZYLvPq7WojhOHMYcb1FEIZYLvuq7WojhOHxYcb1FEIZYLvuP7WojhOYGYcb1FEIZYLv7i7WojhOJGYcb1FEIZYLv3i7Wojhy8vYcb1FEIZYLlbp7Wojhy4UYcb1FEIZYLlK97Wojhy4oYcb1FEIZYLlKJ7Wojhy4PYcb1FEIZYLlKh7WojhGrcYcb1FEIZYLicW7WojhGgnYcb1FEIZYLiGg7WojhGnIYcb1FEIZYLig27WojhGnVYcb1FEIZYLigk7WojhGz9Ycb1FEIZYLinH7WojhGizYcb1FEIZYLi%25n7WojhGeUYcb1FEIZYLiD97WojhGesYcb1FEIZYLiD47WojhGe2Ycb1FEIZYLiD67WojhGeSYcb1FEIZYLiDz7WojhGcRYcb1FEIZYLiW87WojhGcVYcb1FEIZYLiWk7WojhGclYcb1FEIZYLiWr7WojhGHkYcb1FEIZYLiuO7WojhGVnYcb1FEIZYLikg7WojhGVLYcb1FEIZYLikT7WojhGJLYcb1FEIZYLi3T7WojhGJtYcb1FEIZYLi317WojhGWzYcb1FEIZYLiMn7WojgpcjYcb1FEIZYGwWY7WojQx0SYcb1FEIZYRPFz7WoBllmwKjpQsIds1HkABNYcc6jjd8jpQbx",
+            "driverSideViewUrlPart": "COSY-EU-100-7313gL9UXhjd9W4rai9VGEhk25cwrrHSfIOuw6eu8q%25LAuJFAI7tGTZMTYirLANGmsMe29L0Pf4khsLFlBMXlZzGP1XdFNmfIjTZy0TIK98zZouYqS6Rbdnj72%25jdVc3j7KMgIhYQ4qTnGaPnqo1dBGVAXdFg4fIjTZy0TIK9qGZouYqSXIbdnj72%25jdVcIo7KMgIWrj4qTnGaPnqowvuGVAXdNopfIjTZy0TIK8ETZouYqHKvbdnj72%25jdVsiL7KMgIW5j4qTnGaPnqowDuGVAXdNuJfIjTZy0TIK840ZouYqHM7bdnj72%25jdVsfa7KMgIWY24qTnGaPnqowdJGVAXdNgKfIjTZy0TIK8qiZouYqHzebdnj72%25jdVsW%257KMgIWs44qTnGaPnqowgGGVAXdbxCfIjTZy0TIK76nZouYq4tNbdnj72%25jdVGQ87KMgIfr%254qTnGaPnqoZvrGVAXdbWWfIjTZy0TIK7wwZouYq4qbbdnj72%25jdVGV77KMgIf%25V4qTnGaPnqoZrxGVAXdxtpfIjTZy0TIK6QTZouYqEKRbdnj72%25jdV5ij7KMgIicj4qTnGaPnqolpuGVAXdxSefIjTZy0TIK6c%25ZouYqEAlbdnj72%25jdV5bO7KMgIiz%254qTnGaPnqolWrGVAXdx8PfIjTZy0TIK6YtZouYqEIFbdnj72%25jdV5o97KMgIid94qTnGaPnqolKCGVAXdxqZfIjTZy0TIK6V2ZouYqiUvbdnj72%25jdVlmL7KMgIxGt4qTnGaPnqo6yQGVAXdEQAfIjTZy0TIK5BbZouYqimVbdnj72%25jdVlzx7KMgIxd64qTnGaPnqo6K3GVAXdEqwfIjTZy0TIK5VXZouYqiIWbdnj72%25jdVlow7KMgIArR4qTnGaPnqobvjGVAXdutnfIjTZy0TIK4QMZouYqMQFbdnj72%25jdVfB97KMgIAHR4qTnGaPnqobsjGVAXduhmfIjTZy0TIK41zZouYqMkfbdnj72%25jdVfPZ7KMgIAc44qTnGaPnqobpGGVAXdu1rfIjTZy0TIK4RvZouYqM9Zbdnj72%25jdVfC27KMgIAYj4qTnGaPnqobduGVAXduMGfIjTZy0TIK4fyZouYqMAIbdnj72%25jdVfbo7KMgIAMJ4qTnGaPnqobf0GVAXduLdfIjTZy0TIK4NKZouYqMIvbdnj72%25jdVfoL7KMgIlmd4qTnGaPnqoOzKGVAXd6lmfIjTZy0TIK3OzZouYq5Nbbdnj72%25jdVD877KMgIlHR4qTnGaPnqoOsjGVAXd6hmfIjTZy0TIK31zZouYq5qvbdnj72%25jdVDVL7KMgIlIu4qTnGaPnqoOo4GVAXd6EHfIjTZy0TIK35sZouYq5mWbdnj72%25jdVDzw7KMgIGVE4qTnGaPnqoyx5GVAXdZeofIjTZy0TIK2%25EZouYq7kjbdnj72%25jdVaPu7KMgIGJd4qTnGaPnqoy0KGVAXdfWefIjTZy0TIKZw%25ZouYqbxrbdnj72%25jdV76v7KMgI47C4qTnGaPnqoGanGVAXdfGnfIjTZy0TIKZyMZouYqbXebdnj72%25jdV7I%257KMgI4F64qTnGaPnqoG93GVAXdfmofIjTZy0TIKZzEZouYqbvSbdnj72%25jdV7Lc7KMgI4Qs4qTnGaPnqoGBgGVAXdfmafIjTZy0TIKZzeZouYqbA0bdnj72%25jdV7bU7KMgI4uj4qTnGaPnqoG4uGVAXdfM4fIjTZy0TIKZfGZouYqbqXbdnj72%25jdV7VI7KMgI4Dt4qTnGaPnqoGSQGVAXdfOlfIjTZy0TIKZhOZouYqbm6bdnj72%25jdV7z37KMgI4vK4qTnGaPnqoGLiGVAXdfq5fIjTZy0TIKZVDZouYU9AUbdnj72%25jdmCbm7KMg7VL24qTnGaPnqaxNJGVAT8xsS2ihNckesTxdPc2",
+            "exteriorRearViewUrlPart": "COSY-EU-100-56716Qd3DF5728cc83lPsh51IRFJOgNII1ShbbU1GTzriWB3l4mt9sBfOZALPVSP%25aHL7dcw0hds9rT2F%25Vp9ufgWS04bWZI1ADEwQSeMuLbYFjPbf6xqcM3xsvFJuAEoXhT%25f4g7d9uOi8mhkAMw4gSn04bYhI1ADEwQSeMus3YFjPbfXvqcM3xsvFJuA8tXhT%25fEt5d9uOi8mhkAK0igSn04xVEI1ADEwQSeMoIKYFjPbiKGqcM3xsvFJuVqfXhT%25fEl5d9uOi8mhkAKxigSn04xAnI1ADEwQSeMojpYFjPbiM1qcM3xsvFJuVTFXhT%25fEgRd9uOi8mhkAKw9gSn04xYLI1ADEwQSeMosQYFjPbizjqcM3xsvFJuVvCXhT%25fEwSd9uOi8mhkAKNOgSn04tixI1ADEwQSeM0VoYFjPbrtkqcM3xsvFJuP02XhT%25fUtMd9uOi8mhkA%250TgSn04tHJI1ADEwQSeM0zaYFjPbrqhqcM3xsvFJuPX3XhT%25fUPLd9uOi8mhkA%25JQgSn04prEI1ADEwQSeM1PKYFjPbCKxqcM3xsvFJucqoXhT%25fR15d9uOi8mhkA9FigSn04pFTI1ADEwQSeM1DRYFjPbCAsqcM3xsvFJucjWXhT%25fRLMd9uOi8mhkA9QTgSn04pwuI1ADEwQSeM1NnYFjPbCIIqcM3xsvFJucYYXhT%25fRqKd9uOi8mhkA9XqgSn04pd9I1ADEwQSeM1gSYFjPbpUGqcM3xsvFJu1%25fXhT%25fCZbd9uOi8mhkAcbugSn04RvDI1ADEwQSeM9tlYFjPbpmzqcM3xsvFJu1rvXhT%25fCq8d9uOi8mhkAcXHgSn04Rd0I1ADEwQSeM9geYFjPbpIeqcM3xsvFJu1YyXhT%25f%25tEd9uOi8mhkAk0KgSn040r6I1ADEwQSeMePEYFjPbPQIqcM3xsvFJuJUYXhT%25f%25WEd9uOi8mhkAkLKgSn040SZI1ADEwQSeMeObYFjPbPkSqcM3xsvFJuJ2OXhT%25f%251Sd9uOi8mhkAkFOgSn040cbI1ADEwQSeMehuYFjPbP9cqcM3xsvFJuJShXhT%25f%25g5d9uOi8mhkAkwigSn040u1I1ADEwQSeMenFYFjPbPAvqcM3xsvFJuJjtXhT%25f%25Ajd9uOi8mhkAkjCgSn040zvI1ADEwQSeMevtYFjPbPIGqcM3xsvFJuJYfXhT%25fjvmd9uOi8mhkACtrgSn04T5ZI1ADEwQSeMRibYFjPbnNhqcM3xsvFJupB3XhT%25fjWEd9uOi8mhkACLKgSn04TSZI1ADEwQSeMRObYFjPbnqGqcM3xsvFJupXfXhT%25fjdDd9uOi8mhkACglgSn04TxkI1ADEwQSeMRo2YFjPbnmeqcM3xsvFJupryXhT%25fQoHd9uOi8mhkAUdzgSn04vJzI1ADEwQSeMtavYFjPbmk6qcM3xsvFJur2EXhT%25fQemd9uOi8mhkAUyrgSn04rHTI1ADEwQSeMPzRYFjPbUx4qcM3xsvFJu%25oMXhT%25ftGid9uOi8mhkA0fVgSn04r76I1ADEwQSeMP4EYFjPbUXjqcM3xsvFJu%258CXhT%25ftS8d9uOi8mhkA0OHgSn04rQzI1ADEwQSeMPUvYFjPbUvdqcM3xsvFJu%25tgXhT%25ftm%25d9uOi8mhkA0rkgSn04rQpI1ADEwQSeMPU1YFjPbUAAqcM3xsvFJu%25jjXhT%25ftM5d9uOi8mhkA0TigSn04ruhI1ADEwQSeMPn3YFjPbUqrqcM3xsvFJu%25XPXhT%25ftObd9uOi8mhkA06ugSn04rD8I1ADEwQSeMPlHYFjPbUmwqcM3xsvFJu%25rNXhT%25ftQzd9uOi8mhkA0UvgSn04rdwI1ADEwQSeMPgNYFjPOGAbqcM3xsvFJ6fjuXhT%25I9BRd9uOi8mhkYSm9gSnEjp8IEnc%25aW3t9N56",
+            "dashboardViewUrlPart": "COSY-EU-100-38471mN8vPu%25yQIHR49PvgUUcbSfwZc15ciYV8qMGF7cZ5YDdDplaVLp8iNEzVxnSq6XGNqbxZl85AgIGBV3Id8FqhZDK9L5c1wPpKje16TshjnG3oyT69cs%25CoTJcl04STj7OVjBl1980RVnk95fwFnTZDKTZ5c1wPpKje164ehjnG3onV69cs%25CoTJclb5STj7O%25lul1980RVnk9QFZFnTZD04j5c1wPpKje1v2fhjnG3Pbz69cs%25CoTJcmy8STj7O%25aul1980RVnk9QPZFnTZD0W%255c1wPpKje1vYQhjnG3PH269cs%25CoTJcmX%25STj7O%25jJl1980RVnk9QfrFnTZD0Tx5c1wPpKje1v4DhjnG3PF069cs%25CoTJcmpvSTj7O%25CGl1980RVnk9QAJFnTZD97T5c1wPpKje1Tk4hjnG31lw69cs%25CoTJcnFdSTj7Oclrl1980RVnk9jFBFnTZD9185c1wPpKje1TnqhjnG31uZ69cs%25CoTJcnZeSTj7Ocixl1980RVnk9j3DFnTZD85j5c1wPpKje1qhfhjnG3wbT69cs%25CoTJcdy4STj7Osrul1980RVnk9IBZFnTZD8PP5c1wPpKje1qmmhjnG3wWD69cs%25CoTJcdY1STj7OsSrl1980RVnk9IRBFnTZD8CU5c1wPpKje1qALhjnG3wM169cs%25CoTJcd7nSTj7OsuCl1980RVnk9IZAFnTZD8Aa5c1wPpKje1qGPhjnG386z69cs%25CoTJcqS8STj7OwgQl1980RVnk9doWFnTZDsD45c1wPpKje1I12hjnG383i69cs%25CoTJcqc3STj7Owu3l1980RVnk9dZcFnTZDsAY5c1wPpKje1IGVhjnG38Ms69cs%25CoTJcq7ISTj7Ohljl1980RVnk9CFfFnTZDS5A5c1wPpKje1RhGhjnG3FO169cs%25CoTJcp9nSTj7Oh9jl1980RVnk9CTfFnTZDS0L5c1wPpKje1RvshjnG3FKG69cs%25CoTJcp6JSTj7OhrGl1980RVnk9CBJFnTZDSUQ5c1wPpKje1RLWhjnG3Fty69cs%25CoTJcpz0STj7Ohjul1980RVnk9CfZFnTZDSN25c1wPpKje1Rg%25hjnG3FWV69cs%25CoTJcpY5STj7OhW0l1980RVnk9CYvFnTZDSFV5c1wPpKje1Rp5hjnG3FMz69cs%25CoTJcp78STj7OgDKl1980RVnk9o16FnTZDY2L5c1wPpKje1V%25shjnG3XcZ69cs%25CoTJcKjeSTj7Og9jl1980RVnk9oTfFnTZDY0L5c1wPpKje1VvshjnG3Xuz69cs%25CoTJcKZ8STj7OgA4l1980RVnk9oG2FnTZDYGw5c1wPpKje1VJdhjnG3X3s69cs%25CoTJcKcISTj7OCf5l1980RVnk9AahFnTZDRVi5c1wPpKje1M53hjnG3pKA69cs%25CoTJcu6GSTj7OCoKl1980RVnk9Al6FnTZD11P5c1wPpKje1nnmhjnG3cGm69cs%25CoTJcjJNSTj7O9Ynl1980RVnk9TVbFnTZD1XA5c1wPpKje1nKGhjnG3cn069cs%25CoTJcjbvSTj7O903l1980RVnk9TvcFnTZD1Oi5c1wPpKje1n93hjnG3cD969cs%25CoTJcj1TSTj7O93gl1980RVnk9TcoFnTZD1Ok5c1wPpKje1n9UhjnG3cWt69cs%25CoTJcjYzSTj7O9Hul1980RVnk9TXZFnTZD1NZ5c1wPpKje1ngehjnG3cuq69cs%25CoTJcjZESTj7O9eQl1980RVnk9TtWFnTZD1J35c1wPpKje1nrchjnG3c3O69cs%25CoTJcjc9STj7O9Oil1980RVnk9T93FnTZD1AO5c1wPpKje1nG9hjnGwxWQ69cs%25CoTJdDYWSTj7tWhJl1980RVnkzYCrFnTXE8p1SjlTMSzTNPABp",
+            "panoramaViewUrlPart": "COSY-EU-100-4421yz%25bEvc9Xw8ZQPFjSOt4BQ1cbWTlm0SWrCDTFUvc90SFzQPFu0ObLvc9Qvaehm0Sy%25yzOjm91RJAtQQPFI0vc9pvjn%25m0ABpQFCRQnTPv%25upvj0hm0ABpQFCRQn%25Fv%25upvjb%25m0ABpQFCRQn4Pv%25upvjbnm0ABpQFCRQn4Tv%25upvjbwm0ABpQFCRQn48v%25upvIScm0ABpQFCRQdh1v%25upvIyhm0ABpQFCRQd2Fv%25upvIy%25m0ABpQFCRQd2Pv%25upvI0cm0ABpQFCRQd%251v%25upvIX7m0ABpQFCRQdYGv%25upvIXAm0ABpQFCRQdYuv%25upvIb4m0ABpQFCRQd4fv%25upvIbgm0ABpQFCRQd4Xv%25upvIp7m0ABpQFCRQdRGv%25upvIuTm0ABpQFCRQdMjv%25upvJeSm0ABpQFCRQekhv%25upvJFvm0ABpQFCRQeSQv%25upvJS2m0ABpQFCRQehav%25upvJjvm0ABpQFCRQenQv%25upvJZTm0ABpQFCRQe7jv%25upvJDYm0ABpQFCRQeOgv%25upvhShm0ABpQFCRQFhFv%25upvhyhm0ABpQFCRQF2Fv%25upvhzcm0ABpQFCRQFL1v%25upvhQGm0ABpQFCRQFmZv%25upvhYKm0ABpQFCRQFgVv%25upvhC2m0ABpQFCRQFpav%25upvhM2m0ABpQFCRQFAav%25upvh76m0ABpQFCRQFG5v%25upvh7Om0ABpQFCRQFG3v%25upvh7Am0ABpQFCRQFGuv%25upvFS%25m0ABpQFCRQShPv%25upvFKem0ABpQFCRQSVkv%25upvFcRm0ABpQFCRQS1Cv%25upvFcgm0ABpQFCRQS1Xv%25upvF7Km0ABpQFCRQSGVv%25upvF7Lm0ABpQFCRQSGBv%25upvF7mm0ABpQFCRQSGvv%25upvaSSm0ABpQFCRQyhhv%25upvaScm0ABpQFCRQyh1v%25upva96m0ABpQFCRQyc5v%25upvajSm0ABpQFCRQynhv%25upvam%25m0ABpQFCRQyvPv%25upva6nm0ABpQFCRQy5Tv%25upvazTm0ABpQFCRQyLjv%25upvazkm0ABpQFCRQyLJv%25upvazMm0ABpQFCRQyLAv%25upvabcm0ABpQFCRQy41v%25upvaYMm0ABpQFCRQygAv%25upvaYwm0ABpQFCRQyg8v%25upvagGm0ABpQFCRQyXZv%25upvaCsm0ABpQFCRQypwv%25upva7%25m0ABpQFCRQyGPv%25upv19wm0ABpQFCRQ9c8v%25upv10%25m0ABpQFCRQ9%25Pv%25upv1jTm0ABpQFCRQ9njv%25upv1jSm0ABpQFCRQ9nhv%25upv1m%25m0ABpQFCRQ9vPv%25upv1Z%25m0ABpQFCRQ97Pv%25upv1Zpm0ABpQFCRQ97Rv%25upv1kmm0ABpQFCRQ9Jvv%25upv1cmm0ABpQFCRQ91vv%25upvPyqm0ABpQFCRQ02Iv%25upvP6Ym0ABpQFCRQ05gv%25upvP61m0ABpQFCRQ059v%25upvP6wm0ABpQFCRQ058v%25upvkjGm0ABpQFCRQJnZv%25upvkJem0ABpQFCRQJekv%25upvkohm0ABpQFCRQJKFv%25upvkocm0ABpQFCRQJK1v%25upvkb7m0ABpQFCRQJ4Gv%25upvkQKm0ABpQFCRQJmVv%25upvk1Ym0ABpQFCRQJ9gv%25upvk15m0ABpQFCRQJ9lv%25upvk1Lm0ABpQFCRQJ9Bv%25upvk14m0ABpQFCRQJ9fv%25upvkY2m0ABpQFCRQJgav%25upvkYcm0ABpQFCRQJg1v%25upvkYnm0ABpQFCRQJgTv%25upvkZWm0ABpQFCRQJ7Nv%25upvkUem0ABpQFCRQJrkv%25upvkUVm0ABpQFCRQJrov%25upvkcVm0ABpQFCRQJ1ov%25upvkcXm0ABpQFCRQJ1Yv%25upvk7Km0ABpQFCRQJGVv%25up4AYJm0ABpQFCRfugev%25up13p4m0ABpQFCR9DRfv%25uv%25hAlWvc9Tt4BtzAP45",
+            "walkaround360DegViewUrlPart": "COSY-EU-100-3532ls9kvYIGtOtWkKlzOPtdNpn8eZ2WdA70oOy100S9LrLCM8pA6wYmJxl0PDZxFcUz%259UbjiqK26Xci%25DJUI3zHTY8KyndArk0eeSQtHnDBhGXwoNgIMUePJJFvrNPmLS7gsV%25TqutJ%25kkhmUW4OzFZY8K0idArk0eeSQtHbsBhGXwoPeIMUePJJFvrNfuLS7gs%25AIqutJ%25kkhmU4hLzFZY80vXdArk0eeSQtbyvBhGXwPmjIMUePJJFvrfa3LS7gs%25WIqutJ%25kkhmU4%25LzFZY806FdArk0eeSQtbXoBhGXwPllIMUePJJFvrfggLS7gs%25%25OqutJ%25kkhmU44qzFZY800%25dArk0eeSQtbb4BhGXwPGhIMUePJJFvrfCVLS7gs%25kEqutJ%25kkhmU4M8zFZY89zgdArk0eeSQtEemBhGXw1A4IMUePJJFvrxh9LS7gscA9qutJ%25kkhmUihEzFZY89afdArk0eeSQtEjcBhGXw1riIMUePJJFvrxGsLS7gscT%25qutJ%25kkhmUiO4zFZY88MXdArk0eeSQttSvBhGXwwmgIMUePJJFvrramLS7gssIIqutJ%25kkhmUULLzFZY88YSdArk0eeSQttQKBhGXww6QIMUePJJFvrrX2LS7gssZ9qutJ%25kkhmUUpEzFZY88k1dArk0eeSQttMxBhGXwwtWIMUePJJFvrrZ%25LS7gssr8qutJ%25kkhmUUGtzFZY88U6dArk0eeSQtt7XBhGXw8ujIMUePJJFvrtF3LS7gswhpqutJ%25kkhmUrVlzFZY8sfodArk0eeSQtUcNBhGXw840IMUePJJFvrt9bLS7gswrvqutJ%25kkhmUrGyzFZY8sUZdArk0eeSQtU7pBhGXw8tbIMUePJJFvrtZ1LS7gshAXqutJ%25kkhmUVhvzFZY8SMqdArk0eeSQtKSzBhGXwFbWIMUePJJFvro1%25LS7gshyXqutJ%25kkhmUVnvzFZY8SgndArk0eeSQtKmDBhGXwFpEIMUePJJFvrol8LS7gshIEqutJ%25kkhmUVL8zFZY8SqpdArk0eeSQtKzlBhGXwFd5IMUePJJFvroBYLS7gsh%25IqutJ%25kkhmUV4LzFZY8S5ldArk0eeSQtKYgBhGXwF6eIMUePJJFvroXuLS7gsh6hqutJ%25kkhmUVXVzFZY8SGedArk0eeSQtKCuBhGXwFtjIMUePJJFvroZ3LS7gsgfJqutJ%25kkhmUmcAzFZY8YHndArk0eeSQtQ0DBhGXwX2iIMUePJJFvrvTsLS7gsgyXqutJ%25kkhmUmnvzFZY8YgndArk0eeSQtQmDBhGXwXrjIMUePJJFvrvG3LS7gsgUoqutJ%25kkhmUm7NzFZY8YL4dArk0eeSQtQk9BhGXwX4bIMUePJJFvrv91LS7gsCQtqutJ%25kkhmU52ZzFZY8RR0dArk0eeSQt66bBhGXwppqIMUePJJFvrllzLS7gsCCJqutJ%25kkhmU55AzFZY81aSdArk0eeSQtxjKBhGXwcLRIMUePJJFvrik6LS7gs9SYqutJ%25kkhmUEKQzFZY81FqdArk0eeSQtxozBhGXwcPhIMUePJJFvrifVLS7gs9gvqutJ%25kkhmUEmyzFZY81b0dArk0eeSQtx1bBhGXwcfNIMUePJJFvricPLS7gs947qutJ%25kkhmUE9RzFZY81bDdArk0eeSQtx1dBhGXwc6cIMUePJJFvriXiLS7gs9lIqutJ%25kkhmUEgLzFZY815idArk0eeSQtxYsBhGXwcraIMUePJJFvriGjLS7gs9wpqutJ%25kkhmUErlzFZY81svdArk0eeSQtxUyBhGXwc4mIMUePJJFvri9aLS7gs9b0qutJ%25kkhmUE1bzFZY81UmdArk0eeSQtx7aBhGXex6pIMUePJJFvuwXlLS7gMW7OqutJ%25kkhmS%25RqzFZjL8JWiGaxC7kJxmJGI6"
+          },
+          "options": [
+            {
+              "name": "Black Sapphire Metallic",
+              "code": "P0475",
+              "isPaint": true,
+              "isUpholstery": false
+            },
+            {
+              "name": "Taupe/Atlas Grey Merino Leather",
+              "code": "FZCJP",
+              "isPaint": false,
+              "isUpholstery": true
+            },
+            {
+              "name": "BMW Individual Fineline Open Pore Light Wood Trim with Silver Bronze Accent",
+              "code": "S043K",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "20\" M Star-Spoke Bicolor Black 938M Wheels with Staggered All Season Tires",
+              "code": "S03GP",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "M Sport Professional Package",
+              "code": "S0ZMQ",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Executive Package",
+              "code": "S0ZPX",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Dynamic Handling Package",
+              "code": "S0ZDH",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Driving Assistance Professional Package",
+              "code": "S0ZDY",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Active Roll Stabilization",
+              "code": "S0ZX5",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Adaptive M Suspension Professional",
+              "code": "S02VW",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "BMW Iconic Glow Kidney Grille",
+              "code": "S03DP",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Driving Assistant Professional",
+              "code": "S05AU",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Extended Shadowline Trim",
+              "code": "S07M9",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Glass Controls",
+              "code": "S04A2",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Head-up Display",
+              "code": "S06U3",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Heated Steering Wheel",
+              "code": "S0248",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Highway Assistant",
+              "code": "S05AX",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Interior Camera",
+              "code": "S04NR",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "M Shadowline Lights",
+              "code": "S03MF",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "M Sport Brakes with Red Calipers",
+              "code": "S03M2",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Parking Assistant Plus",
+              "code": "S05DN",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Parking View with 3D View (SurroundView)",
+              "code": "S0ZX3",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Power rear sunshade & rear side window shades",
+              "code": "S0416",
+              "isPaint": false,
+              "isUpholstery": false
+            },
+            {
+              "name": "Sky Lounge Panoramic Roof",
+              "code": "S0402",
+              "isPaint": false,
+              "isUpholstery": false
+            }
+          ],
+          "vehicleProcessingCenter": "MD",
+          "isAtPmaDealer": false
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "status": "SUCCESS",
+  "data": [
+    {
+      "Vehicle": [
+        {
+          "VIN": "KMUKCDSD8VU033753",
+          "MAPPrice": 71495.0,
+          "Model": "Gv60 Magma",
+          "ModelYear": "2027",
+          "ModelGroupCd": "6S6M",
+          "StockNumber": "KMUKCDSD8VU033753",
+          "SAPModelCd": "6SMAAYDZW5AZ",
+          "GERPModelCd": null,
+          "msrp": 69950.0,
+          "totalExtColorPrice": 650.0,
+          "totalIntColorPrice": 0.0,
+          "DealerVDPUrl": "https://www.genesissantamonica.com/catcher.esl?vehicleId=02b4b962ac1816bee9b0b4cff51e46d6",
+          "Freight": "$1,545",
+          "FormattedPrice": "$72,405",
+          "ModelTitle": "2027 GENESIS GV60 MAGMA AWD",
+          "TrimDesc": "MAGMA",
+          "ColorDesc": "Black",
+          "ExtColorDesc": "Vik Black",
+          "ExtColorCd": "Ph3",
+          "IntColor": "Obsidian Black/orange Accent",
+          "IntColorCd": "N5G",
+          "ClassDesc": null,
+          "EpaClassDesc": "TBD",
+          "Cylinders": 0,
+          "DoorCd": "W5",
+          "EngineDesc": "",
+          "Displacement": null,
+          "Seating": "NA",
+          "Drivetrain": "AWD",
+          "DrivetrainDesc": "ALL WHEEL DRIVE",
+          "Trans": "AUTO",
+          "HorsePower": 600,
+          "CityMPGRating": 84,
+          "EPAEstAvgMPGRating": 78,
+          "HighwayMPGRating": 72,
+          "FuelDesc": null,
+          "Mileage": "New",
+          "SortableMileage": 0,
+          "TotalAccessoryPrice": 260.0,
+          "Package": "",
+          "totalPackagePrice": 0.0,
+          "ExtColorSwatch": {
+            "URL": "/content/dam/genesis/us/com/2027/gv60-magma/magma/exterior/base/vik-black/swatch.png"
+          },
+          "IntColorSwatch": {
+            "URL": "/content/dam/genesis/us/com/2027/gv60-magma/magma/interior/base/obsidian-black/orange-accent/swatch.png"
+          },
+          "MainImage": {
+            "URL": "/content/dam/genesis/us/com/2027/gv60-magma/magma/exterior/360/base/vik-black/inventory-001.png"
+          },
+          "AllImage": [
+            {
+              "URL": "/content/dam/genesis/us/com/2027/gv60-magma/magma/exterior/360/base/vik-black/inventory-001.png"
+            },
+            {
+              "URL": "/content/dam/genesis/us/com/2027/gv60-magma/magma/exterior/360/base/vik-black/inventory-002.png"
+            },
+            {
+              "URL": "/content/dam/genesis/us/com/2027/gv60-magma/magma/exterior/360/base/vik-black/inventory-003.png"
+            },
+            {
+              "URL": "/content/dam/genesis/us/com/2027/gv60-magma/magma/exterior/360/base/vik-black/inventory-004.png"
+            }
+          ],
+          "Packages": null,
+          "Accessories": [
+            {
+              "AccessoryCd": "FK",
+              "AccessoryNm": "FIRST AID KIT",
+              "AccessoryDesc": "FIRST AID KIT",
+              "AccessoryPrice": 65.0
+            },
+            {
+              "AccessoryCd": "CT",
+              "AccessoryNm": "CARGO TRAY",
+              "AccessoryDesc": "CARGO TRAY",
+              "AccessoryPrice": 195.0
+            }
+          ],
+          "inventoryStatus": "DS",
+          "PlannedDeliveryDate": "2026-10-30T07:00:00",
+          "IsEV": 0,
+          "DDCSpecialProgam": null,
+          "Finance": null,
+          "Lease": null,
+          "Saving": [
+            {
+              "EndDate": "12/12/2022",
+              "SavingBonusCash": "0"
+            }
+          ],
+          "EVRange": null,
+          "EVMotor": null,
+          "DealerPrice": 77522.0,
+          "PackageDesc": "STANDARD",
+          "MaterialDesc": "GV60 MAGMA"
+        }
+      ],
+      "dealer": [
+        {
+          "DealerCd": "CA739",
+          "DlrName": "GENESIS SANTA MONICA",
+          "Address1": "2450 SANTA MONICA BLVD",
+          "Address2": "",
+          "City": "SANTA MONICA",
+          "State": "CA",
+          "DlrZipCode": "90404",
+          "DealerUrl": "www.genesissantamonica.com",
+          "Latitude": 34.03226852416992,
+          "Longitude": -118.4751281738281,
+          "distance": 0.38992968
+        }
+      ]
+    }
+  ]
+}

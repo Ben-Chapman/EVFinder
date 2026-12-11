@@ -1,0 +1,109 @@
+{
+  "status": "SUCCESS",
+  "data": [
+    {
+      "Vehicle": [
+        {
+          "VIN": "KMUMDET11VU014333",
+          "MAPPrice": 67845.0,
+          "Model": "Electrified Gv70",
+          "ModelYear": "2027",
+          "ModelGroupCd": "7S60",
+          "StockNumber": "KMUMDET11VU014333",
+          "SAPModelCd": "7SHAAYBZW5AZ",
+          "GERPModelCd": null,
+          "msrp": 66835.0,
+          "totalExtColorPrice": 650.0,
+          "totalIntColorPrice": 0.0,
+          "DealerVDPUrl": "https://www.genesissantamonica.com/catcher.esl?vehicleId=efdaa5b3ac184986bbe712654385ddc7",
+          "Freight": "$1,545",
+          "FormattedPrice": "$69,030",
+          "ModelTitle": "2027 GENESIS ELECTRIFIED GV70  AWD",
+          "TrimDesc": "ELECTRIFIED ADVANCED",
+          "ColorDesc": "Blue",
+          "ExtColorDesc": "Ceres Blue",
+          "ExtColorCd": "Asa",
+          "IntColor": "Frozen Gray/urban Brown",
+          "IntColorCd": "Fgy",
+          "ClassDesc": null,
+          "EpaClassDesc": "TBD",
+          "Cylinders": 0,
+          "DoorCd": "W5",
+          "EngineDesc": "",
+          "Displacement": null,
+          "Seating": "NA",
+          "Drivetrain": "AWD",
+          "DrivetrainDesc": "ALL WHEEL DRIVE",
+          "Trans": "AUTO",
+          "HorsePower": 429,
+          "CityMPGRating": 97,
+          "EPAEstAvgMPGRating": 90,
+          "HighwayMPGRating": 84,
+          "FuelDesc": null,
+          "Mileage": "New",
+          "SortableMileage": 0,
+          "TotalAccessoryPrice": 0.0,
+          "Package": "",
+          "totalPackagePrice": 0.0,
+          "ExtColorSwatch": {
+            "URL": "/content/dam/genesis/us/com/2027/electrified-gv70/electrified-advanced/exterior/base/ceres-blue/swatch.png"
+          },
+          "IntColorSwatch": {
+            "URL": "/content/dam/genesis/us/com/2027/electrified-gv70/electrified-advanced/interior/base/frozen-gray/urban-brown/swatch.png"
+          },
+          "MainImage": {
+            "URL": "/content/dam/genesis/us/com/2027/electrified-gv70/electrified-advanced/exterior/360/base/ceres-blue/inventory-001.png"
+          },
+          "AllImage": [
+            {
+              "URL": "/content/dam/genesis/us/com/2027/electrified-gv70/electrified-advanced/exterior/360/base/ceres-blue/inventory-001.png"
+            },
+            {
+              "URL": "/content/dam/genesis/us/com/2027/electrified-gv70/electrified-advanced/exterior/360/base/ceres-blue/inventory-002.png"
+            },
+            {
+              "URL": "/content/dam/genesis/us/com/2027/electrified-gv70/electrified-advanced/exterior/360/base/ceres-blue/inventory-003.png"
+            },
+            {
+              "URL": "/content/dam/genesis/us/com/2027/electrified-gv70/electrified-advanced/exterior/360/base/ceres-blue/inventory-004.png"
+            }
+          ],
+          "Packages": null,
+          "Accessories": null,
+          "inventoryStatus": "DS",
+          "PlannedDeliveryDate": "2026-12-20T08:00:00",
+          "IsEV": 0,
+          "DDCSpecialProgam": null,
+          "Finance": null,
+          "Lease": null,
+          "Saving": [
+            {
+              "EndDate": "12/12/2022",
+              "SavingBonusCash": "0"
+            }
+          ],
+          "EVRange": null,
+          "EVMotor": null,
+          "DealerPrice": 69152.0,
+          "PackageDesc": "STANDARD",
+          "MaterialDesc": "ELECTRIFIED GV70 ADVANCED 20 AWD"
+        }
+      ],
+      "dealer": [
+        {
+          "DealerCd": "CA739",
+          "DlrName": "GENESIS SANTA MONICA",
+          "Address1": "2450 SANTA MONICA BLVD",
+          "Address2": "",
+          "City": "SANTA MONICA",
+          "State": "CA",
+          "DlrZipCode": "90404",
+          "DealerUrl": "www.genesissantamonica.com",
+          "Latitude": 34.03226852416992,
+          "Longitude": -118.4751281738281,
+          "distance": 0.38992968
+        }
+      ]
+    }
+  ]
+}

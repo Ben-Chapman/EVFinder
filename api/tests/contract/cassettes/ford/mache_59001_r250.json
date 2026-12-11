@@ -1,0 +1,773 @@
+{
+  "pagination": {
+    "nextCursor": null,
+    "pageSize": 50,
+    "totalResults": 23
+  },
+  "searchContext": {
+    "generatedAt": "2026-12-09T01:47:01.170Z",
+    "postalCode": "59001",
+    "radius": 250
+  },
+  "vehicles": [
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:47:01.170Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Laurel",
+        "distanceMiles": 34.26,
+        "name": "Laurel Ford",
+        "state": "Montana"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~CHABB.~D2VCM.~DBCAM.~DR--F.~EN-EJ.~PN4LH.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 56990,
+        "netPriceAfterIncentives": 52490
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SUXTMA14848/USA%7C04003%7CF74632%7CF/59044",
+      "vin": "3FMTK3SUXTMA14848",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:47:01.170Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Billings",
+        "distanceMiles": 45.2,
+        "name": "Archie Cochrane Motors, Inc.",
+        "state": "Montana"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~ADQAB.~CHABB.~D2VCM.~DR--F.~EN-EJ.~PN4LH.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 55005,
+        "netPriceAfterIncentives": 50505
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SUXTMA20052/USA%7C08413%7CF74035%7CF/59102",
+      "vin": "3FMTK3SUXTMA20052",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:47:01.170Z",
+        "status": "in_transit"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Bozeman",
+        "distanceMiles": 79.46,
+        "name": "Kendall Ford of Bozeman",
+        "state": "Montana"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~CHABB.~D2VCM.~DBCAM.~DR--F.~EN-EJ.~PN4HR.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 56295,
+        "netPriceAfterIncentives": 51795
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU0TMA25678/USA%7C04207%7CF74622%7CF/59718",
+      "vin": "3FMTK3SU0TMA25678",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:47:01.170Z",
+        "status": "in_transit"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Bozeman",
+        "distanceMiles": 79.46,
+        "name": "Kendall Ford of Bozeman",
+        "state": "Montana"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~ADQAB.~CHABB.~D2VCM.~DBCAM.~DR--F.~EN-EJ.~PN4LH.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 56550,
+        "netPriceAfterIncentives": 52050
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU1TMA26662/USA%7C04207%7CF74622%7CF/59718",
+      "vin": "3FMTK3SU1TMA26662",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:47:01.170Z",
+        "status": "in_transit"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Bozeman",
+        "distanceMiles": 79.46,
+        "name": "Kendall Ford of Bozeman",
+        "state": "Montana"
+      },
+      "displayName": "2026 Ford Mustang Mach-E GT",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000M5.~BY1AL.~CHABB.~D2FDB.~DBCAM.~DR--E.~EN-EL.~PNZAT.~YZCBA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 62205,
+        "netPriceAfterIncentives": 57705
+      },
+      "trim": "GT",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK4SXXTMA31388/USA%7C04207%7CF74622%7CF/59718",
+      "vin": "3FMTK4SXXTMA31388",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:47:01.170Z",
+        "status": "in_transit"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Bozeman",
+        "distanceMiles": 79.46,
+        "name": "Kendall Ford of Bozeman",
+        "state": "Montana"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~ABFBR.~CHABB.~D2VCN.~DR--F.~EN-EJ.~PN4F2.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 56900,
+        "netPriceAfterIncentives": 52400
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU7TMA29372/USA%7C04207%7CF74622%7CF/59718",
+      "vin": "3FMTK3SU7TMA29372",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:47:01.170Z",
+        "status": "in_transit"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Bozeman",
+        "distanceMiles": 79.46,
+        "name": "Kendall Ford of Bozeman",
+        "state": "Montana"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000Y0.~CHABB.~D2VCM.~DBCAM.~DR--F.~EN-EJ.~PN4JZ.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 55400,
+        "netPriceAfterIncentives": 50900
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU3TMA28834/USA%7C04207%7CF74622%7CF/59718",
+      "vin": "3FMTK3SU3TMA28834",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:47:01.170Z",
+        "status": "in_transit"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Bozeman",
+        "distanceMiles": 79.46,
+        "name": "Kendall Ford of Bozeman",
+        "state": "Montana"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~ABFBR.~D2VCN.~DBCAM.~DR--F.~EN-EJ.~PN4BZ.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 55380,
+        "netPriceAfterIncentives": 50880
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU2TMA33104/USA%7C04207%7CF74622%7CF/59718",
+      "vin": "3FMTK3SU2TMA33104",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:47:01.170Z",
+        "status": "in_transit"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Bozeman",
+        "distanceMiles": 79.46,
+        "name": "Kendall Ford of Bozeman",
+        "state": "Montana"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~CHABB.~D2VCM.~DBCAM.~DR--F.~EN-EJ.~PNZAT.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 54410,
+        "netPriceAfterIncentives": 49910
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU8TMA32717/USA%7C04207%7CF74622%7CF/59718",
+      "vin": "3FMTK3SU8TMA32717",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:47:01.170Z",
+        "status": "in_transit"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Hardin",
+        "distanceMiles": 89.98,
+        "name": "Bob Smith Ford, Inc.",
+        "state": "Montana"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~CHABB.~D2VCM.~DBCAM.~DR--F.~EN-EJ.~PN4F2.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 56095,
+        "netPriceAfterIncentives": 51595
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU4TMA23075/USA%7C09290%7CF74627%7CF/59034",
+      "vin": "3FMTK3SU4TMA23075",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:47:01.170Z",
+        "status": "in_transit"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Great Falls",
+        "distanceMiles": 162.47,
+        "name": "Bison Ford",
+        "state": "Montana"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~ADQAB.~CHABB.~D2VCM.~DBCAM.~DR--F.~EN-EJ.~PN4LH.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 57790,
+        "netPriceAfterIncentives": 53290
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SUXTMA28054/USA%7C00948%7CF74671%7CF/59405",
+      "vin": "3FMTK3SUXTMA28054",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:47:01.170Z",
+        "status": "in_transit"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Great Falls",
+        "distanceMiles": 162.47,
+        "name": "Bison Ford",
+        "state": "Montana"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Select",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~ADQAB.~BY1AL.~D2VA4.~DBCAM.~DR--F.~EN-EJ.~J5XAF.~PNZAT.~YZBAB]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 51835,
+        "netPriceAfterIncentives": 47335
+      },
+      "trim": "Select",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK1SU0TMA25796/USA%7C00948%7CF74671%7CF/59405",
+      "vin": "3FMTK1SU0TMA25796",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:47:01.170Z",
+        "status": "in_transit"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Great Falls",
+        "distanceMiles": 162.47,
+        "name": "Bison Ford",
+        "state": "Montana"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~ADQAB.~CHABB.~D2VCM.~DBCAM.~DR--F.~EN-EJ.~PN4F2.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 57040,
+        "netPriceAfterIncentives": 52540
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU7TMA30649/USA%7C00948%7CF74671%7CF/59405",
+      "vin": "3FMTK3SU7TMA30649",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:47:01.170Z",
+        "status": "in_transit"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Great Falls",
+        "distanceMiles": 162.47,
+        "name": "Bison Ford",
+        "state": "Montana"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~ADQAB.~CHABB.~D2VCM.~DBCAM.~DR--F.~EN-EJ.~PN4JZ.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 56895,
+        "netPriceAfterIncentives": 52395
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SUXTMA33044/USA%7C00948%7CF74671%7CF/59405",
+      "vin": "3FMTK3SUXTMA33044",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:47:01.170Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Idaho Falls",
+        "distanceMiles": 189.87,
+        "name": "Lithia Ford Idaho Falls",
+        "state": "Idaho"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~CHABB.~D2VCM.~DBCAM.~DR--F.~EN-EJ.~PN4GL.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 55395,
+        "netPriceAfterIncentives": 50895
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU1TMA05830/USA%7C05573%7CF56078%7CF/83402",
+      "vin": "3FMTK3SU1TMA05830",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:47:01.170Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Idaho Falls",
+        "distanceMiles": 189.87,
+        "name": "Lithia Ford Idaho Falls",
+        "state": "Idaho"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Select",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~BY1AL.~D2VA4.~DR--F.~EN-EJ.~J5XAF.~PN4HR.~YZBAB]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 51085,
+        "netPriceAfterIncentives": 46585
+      },
+      "trim": "Select",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK1SU7TMA26377/USA%7C05573%7CF56078%7CF/83402",
+      "vin": "3FMTK1SU7TMA26377",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:47:01.170Z",
+        "status": "in_transit"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Idaho Falls",
+        "distanceMiles": 189.87,
+        "name": "Lithia Ford Idaho Falls",
+        "state": "Idaho"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~CHABB.~D2VCM.~DBCAM.~DR--F.~EN-EJ.~PN4LH.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 56045,
+        "netPriceAfterIncentives": 51545
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU0TMA31948/USA%7C05573%7CF56078%7CF/83402",
+      "vin": "3FMTK3SU0TMA31948",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:47:01.170Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Missoula",
+        "distanceMiles": 238.11,
+        "name": "Lithia Ford of Missoula",
+        "state": "Montana"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~CHABB.~D2VCM.~DBCAM.~DR--F.~EN-EJ.~PN4BZ.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 54900,
+        "netPriceAfterIncentives": 50400
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU7TMA05444/USA%7C06488%7CF74607%7CF/59804",
+      "vin": "3FMTK3SU7TMA05444",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:47:01.170Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Missoula",
+        "distanceMiles": 238.11,
+        "name": "Lithia Ford of Missoula",
+        "state": "Montana"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~CHABB.~D2VCM.~DBCAM.~DR--F.~EN-EJ.~PNZAT.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 55050,
+        "netPriceAfterIncentives": 50550
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU6TMA20288/USA%7C06488%7CF74607%7CF/59804",
+      "vin": "3FMTK3SU6TMA20288",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:47:01.170Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Missoula",
+        "distanceMiles": 238.11,
+        "name": "Lithia Ford of Missoula",
+        "state": "Montana"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~CHABB.~D2VCM.~DBCAM.~DR--F.~EN-EJ.~PN4HR.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 56045,
+        "netPriceAfterIncentives": 51545
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU6TMA23370/USA%7C06488%7CF74607%7CF/59804",
+      "vin": "3FMTK3SU6TMA23370",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:47:01.170Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Missoula",
+        "distanceMiles": 238.11,
+        "name": "Lithia Ford of Missoula",
+        "state": "Montana"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Select",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~ADQAB.~BY1AL.~D2VA4.~DR--F.~EN-EJ.~J5XAF.~PN4F2.~YZBAB]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 51335,
+        "netPriceAfterIncentives": 46835
+      },
+      "trim": "Select",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK1SUXTMA26115/USA%7C06488%7CF74607%7CF/59804",
+      "vin": "3FMTK1SUXTMA26115",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:47:01.170Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Casper",
+        "distanceMiles": 240.72,
+        "name": "Greiner Ford of Casper",
+        "state": "Wyoming"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~ADQAB.~CHABB.~D2VCM.~DBCAM.~DR--F.~EN-EJ.~PN4HR.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 56795,
+        "netPriceAfterIncentives": 52295
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU2TMA21891/USA%7C08865%7CF56402%7CF/82604",
+      "vin": "3FMTK3SU2TMA21891",
+      "year": 2026
+    },
+    {
+      "availability": {
+        "asOf": "2026-12-09T01:47:01.170Z",
+        "status": "in_stock"
+      },
+      "bodyStyle": "suv",
+      "dealer": {
+        "city": "Casper",
+        "distanceMiles": 240.72,
+        "name": "Greiner Ford of Casper",
+        "state": "Wyoming"
+      },
+      "displayName": "2026 Ford Mustang Mach-E Premium",
+      "images": [
+        {
+          "role": "primary",
+          "url": "https://build.ford.com/dig/Ford/Mache/2026/HD-TILE[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~000SJ.~ADQAB.~CHABB.~D2VCM.~DBCAM.~DR--F.~EN-EJ.~PN4LH.~VS-LE.~YZBCA]/EXT/1/vehicle.png",
+          "width": 768
+        }
+      ],
+      "nameplate": "mach-e",
+      "powertrain": "ev",
+      "pricing": {
+        "currency": "USD",
+        "disclaimer": "MSRP excludes destination/delivery charge, taxes, title, license, and dealer fees. Dealer sets actual price. See dealer for details.",
+        "msrp": 57045,
+        "netPriceAfterIncentives": 52545
+      },
+      "trim": "Premium",
+      "vdpUrl": "https://www.ford.com/inventory/details/mach-e/vin/3FMTK3SU1TMA27634/USA%7C08865%7CF56402%7CF/82604",
+      "vin": "3FMTK3SU1TMA27634",
+      "year": 2026
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "colors": [
+    {
+      "code": "PQ",
+      "name": "Race Red"
+    },
+    {
+      "code": "FT",
+      "name": "Blue Metallic"
+    },
+    {
+      "code": "UM",
+      "name": "Agate Black Metallic"
+    },
+    {
+      "code": "JS",
+      "name": "Silver Metallic"
+    },
+    {
+      "code": "M7",
+      "name": "Carbonized Gray Metallic"
+    },
+    {
+      "code": "YZ",
+      "name": "Oxford White"
+    },
+    {
+      "code": "UX",
+      "name": "Ingot Silver Metallic"
+    }
+  ],
+  "nameplate": "e-transit"
+}

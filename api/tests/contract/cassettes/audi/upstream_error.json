@@ -1,0 +1,29 @@
+{
+  "errors": [
+    {
+      "message": "An internal error occurred during communication with the VTP API.",
+      "locations": [
+        {
+          "line": 1,
+          "column": 134
+        }
+      ],
+      "path": [
+        "stockCarSearch"
+      ],
+      "extensions": {
+        "code": "VTP_API_ERROR",
+        "exception": {
+          "code": "SelectionWindowLimitOutOfBounds",
+          "message": "limit 500 is out of bounds. The limit must be >= 0 and <= configured max (200)"
+        },
+        "id": "00000000-0000-0000-0000-000000000000",
+        "service": "stockcar-graphql",
+        "subCode": 2000
+      }
+    }
+  ],
+  "data": {
+    "stockCarSearch": null
+  }
+}

@@ -1,0 +1,39 @@
+# Make catalog entry (CAT-001). Validated by catalog.schema.json.
+slug: genesis
+name: "Genesis"
+brandColor: "#6d4a35"
+adapter: genesis
+availability:
+  enabled: true
+models:
+  - slug: "gv60"
+    displayName: "GV60"
+    bodyStyle: "SUV"
+    lifecycle: active
+    commercial: false
+    supportedYears: [2025, 2026, 2027]
+    aliases: ["magma"]
+    showcase:
+      - {file: "2026-genesis-gv60-1", focus: "48% 74%"}
+    upstream:
+      code: "gv60"
+      extraCodes: "gv60-magma"
+    capabilities: {hasDetail: true, hasWindowSticker: true, hasDealerVdp: true, needsGeo: false}
+  - slug: "electrified-gv70"
+    displayName: "Electrified GV70"
+    bodyStyle: "SUV"
+    lifecycle: active
+    commercial: false
+    supportedYears: [2025, 2026, 2027]
+    aliases: ["gv70"]
+    showcase:
+      - {file: "2025-genesis-electrified-gv70-1", focus: "46% 76%"}
+    upstream:
+      code: "electrified-gv70"
+    capabilities: {hasDetail: true, hasWindowSticker: true, hasDealerVdp: true, needsGeo: false}
+  - slug: "electrified-g80"
+    displayName: "Electrified G80"
+    bodyStyle: "Sedan"
+    lifecycle: retired
+    commercial: false
+    supportedYears: []
