@@ -372,7 +372,7 @@ wheels = [
 
 [[package]]
 name = "evfinder"
-version = "0.0.0"
+version = "2.0.0"
 source = { editable = "." }
 dependencies = [
     { name = "fastapi" },

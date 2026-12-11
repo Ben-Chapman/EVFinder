@@ -1,6 +1,6 @@
 [project]
 name = "evfinder"
-version = "0.0.0"
+version = "2.0.0"
 description = "The EVFinder API and page server."
 requires-python = ">=3.14"
 license = { text = "GPL-3.0-or-later" }
