@@ -54,7 +54,9 @@ export const WMI_TABLE: WmiTable = Object.freeze({
 	'4JG': ['mercedes-benz'],
 	'55S': ['mercedes-benz'],
 	WDD: ['mercedes-benz'],
-	WDC: ['mercedes-benz']
+	WDC: ['mercedes-benz'],
+	// Subaru BEVs (Solterra, Trailseeker, Uncharted) are Toyota-built in Japan: all 450 recorded cassette VINs start JTM
+	JTM: ['subaru']
 });
 
 /** Normalize a VIN string: trim surrounding whitespace and uppercase (URL-008). */

@@ -2309,6 +2309,194 @@
         }
       }
     },
+    "2026-subaru-trailseeker-1": {
+      "sourceSha256": "e12c9ba763573b46ecff6056602902090d00a1b0f7acdeb5bba12f01653b0808",
+      "renditions": {
+        "480": {
+          "avif": {
+            "sha256": "81d1b0d7cc1f29120b3f605f916a38ab56b13d7c0664645da076a2a84821f97d",
+            "bytes": 9858,
+            "quality": 58,
+            "ssim2": 75.33
+          },
+          "webp": {
+            "sha256": "d18e8a848259c8b5140cb43dacb1c12c7575790681aa5ce324ee8b503b433697",
+            "bytes": 11922,
+            "quality": 78,
+            "ssim2": 73.35
+          }
+        },
+        "960": {
+          "avif": {
+            "sha256": "9a9197a50248b090bff44c2c199b609052d77f631f238a736975898d1286ffd4",
+            "bytes": 42515,
+            "quality": 60,
+            "ssim2": 75.54
+          },
+          "webp": {
+            "sha256": "f9992efe7627762809502cfeb53865a50f0c32b30873c4fe9f27845fa5ef097a",
+            "bytes": 52050,
+            "quality": 81,
+            "ssim2": 72.7
+          }
+        },
+        "1600": {
+          "avif": {
+            "sha256": "c04e3efb1941e72dc428d0488060db618fe321488cc2c721afc4afb1548c9c5d",
+            "bytes": 128117,
+            "quality": 63,
+            "ssim2": 75.67
+          },
+          "webp": {
+            "sha256": "da26b0801ab8f8b88a0fb5a09baabc75c5733aacf1e06b982676b8ac4d537448",
+            "bytes": 156060,
+            "quality": 83,
+            "ssim2": 72.5
+          }
+        }
+      }
+    },
+    "2026-subaru-trailseeker-2": {
+      "sourceSha256": "68cde52d7129cc16cc1bce9744cc326a91610faaf80fa75160e5436504553bd1",
+      "renditions": {
+        "480": {
+          "avif": {
+            "sha256": "4bd00f8089b2f333de2cafa1f9235e7de3facc2f85c48a0eae22b3d64adae39e",
+            "bytes": 10689,
+            "quality": 59,
+            "ssim2": 76.32
+          },
+          "webp": {
+            "sha256": "d0670d1cfb3bbd1c409204fbe5f8ef588017b49604d8dbe7a1b85a38e644bb55",
+            "bytes": 11930,
+            "quality": 78,
+            "ssim2": 73.15
+          }
+        },
+        "960": {
+          "avif": {
+            "sha256": "0b48f299fe227e6ba3b4ad48cc0b94a8250633777683e13158ee7ecd41a41f59",
+            "bytes": 38978,
+            "quality": 60,
+            "ssim2": 75.84
+          },
+          "webp": {
+            "sha256": "caccfa9cb9fd78c0e02ca519a12fc69c4b97fb902edbb7a05abe8a999c9c3492",
+            "bytes": 49836,
+            "quality": 82,
+            "ssim2": 73.04
+          }
+        },
+        "1600": {
+          "avif": {
+            "sha256": "a70e9cd4b3b99639853df6296f835cee1035f5b6a5522e61e50c733a400697fc",
+            "bytes": 108703,
+            "quality": 63,
+            "ssim2": 75.95
+          },
+          "webp": {
+            "sha256": "0e4a19d13e8c0bcce2ba22058222bc4dbf1d0b1840064d5b53f8c8512c54d398",
+            "bytes": 140420,
+            "quality": 84,
+            "ssim2": 73.01
+          }
+        }
+      }
+    },
+    "2026-subaru-uncharted-1": {
+      "sourceSha256": "90f9140f5d6709b7367ae667cf91c6c55e276709f309af656a5cc83553c30d7c",
+      "renditions": {
+        "480": {
+          "avif": {
+            "sha256": "151a7c69490c8d5d72a28f25c19304df838f3e64cad7ed422f687643d3b70cef",
+            "bytes": 13377,
+            "quality": 60,
+            "ssim2": 76.13
+          },
+          "webp": {
+            "sha256": "2fbf6b646f8479791ef170900a5103a4931bf16ab87313ae1f2261252d48fd1f",
+            "bytes": 15358,
+            "quality": 78,
+            "ssim2": 72.97
+          }
+        },
+        "960": {
+          "avif": {
+            "sha256": "1ed60a92a3cd174b6c19475835dd94b98f0d2251cd3f83cdd446851a3b57de9c",
+            "bytes": 53088,
+            "quality": 62,
+            "ssim2": 75.98
+          },
+          "webp": {
+            "sha256": "51877a0d5f86ddd7879325522bb8b2602a2207515b94aa8af136ad5b0649fb80",
+            "bytes": 63108,
+            "quality": 80,
+            "ssim2": 72.04
+          }
+        },
+        "1600": {
+          "avif": {
+            "sha256": "0d060cdfa06bfc5a1f0e8fb073346e8d1ac6ce40db7b088c6bf5cd91c2921bb1",
+            "bytes": 152634,
+            "quality": 63,
+            "ssim2": 75.98
+          },
+          "webp": {
+            "sha256": "a847510fc8835db87047fe65158d2be8f738b7a059b16a497f1bdb1e661da340",
+            "bytes": 181546,
+            "quality": 81,
+            "ssim2": 72.3
+          }
+        }
+      }
+    },
+    "2026-subaru-uncharted-2": {
+      "sourceSha256": "bfb164342b6bcf2fa544f652bae0615a300bdae5de115df6366804d3b1a44bce",
+      "renditions": {
+        "480": {
+          "avif": {
+            "sha256": "6aedfb7263c0c493737bc35827f08c58189f0a350fcca574bdb593868617e298",
+            "bytes": 10156,
+            "quality": 59,
+            "ssim2": 75.63
+          },
+          "webp": {
+            "sha256": "9ea2d5ece008fb2fbf1a33740d0d6596a1d054e327eef17bd9c5484ec83785d3",
+            "bytes": 12854,
+            "quality": 78,
+            "ssim2": 73.87
+          }
+        },
+        "960": {
+          "avif": {
+            "sha256": "640ecdc4762f467b04d9381ad660c738c4eaabb858d48f7ffcb73b488f04e04f",
+            "bytes": 35777,
+            "quality": 60,
+            "ssim2": 75.66
+          },
+          "webp": {
+            "sha256": "674d94ede844f750c879a2314ce4460ecbf78a294c824fa00f414644832db437",
+            "bytes": 43722,
+            "quality": 80,
+            "ssim2": 72.52
+          }
+        },
+        "1600": {
+          "avif": {
+            "sha256": "6389cf50867e18f0a2a26edc3d4df48b9ba37e447b5536cec7010f98502a29a3",
+            "bytes": 84910,
+            "quality": 60,
+            "ssim2": 75.55
+          },
+          "webp": {
+            "sha256": "effe6c82fc779430ce78afe93545799cf90fd41d70a8a7cdf748accecfa5165e",
+            "bytes": 113356,
+            "quality": 81,
+            "ssim2": 72.72
+          }
+        }
+      }
+    },
     "2027-audi-q6-sportback-etron-1": {
       "sourceSha256": "76dcbc1e5050f539c44c66527b32936c404ac8c6cf29fde38da729ff2c7289e8",
       "renditions": {
@@ -3574,6 +3762,53 @@
             "bytes": 203700,
             "quality": 78,
             "ssim2": 72.24
+          }
+        }
+      }
+    },
+    "2027-subaru-solterra-1": {
+      "sourceSha256": "ca3f6969d75b39aaeccafb2bb8d5fa04eec83b7f09c5a5075a2930fafc37fa42",
+      "renditions": {
+        "480": {
+          "avif": {
+            "sha256": "e382d6b40c05d7038524f17add39e6ceaeb37bfa67feec238efbcb0d824617d1",
+            "bytes": 16419,
+            "quality": 59,
+            "ssim2": 75.79
+          },
+          "webp": {
+            "sha256": "1a75395a25b2074ab243c29450459dec2e0111bb5bbb63a73ed4023fcdb3a6f8",
+            "bytes": 19380,
+            "quality": 75,
+            "ssim2": 72.41
+          }
+        },
+        "960": {
+          "avif": {
+            "sha256": "97900d49fa1de1940df27a7d58cf344b54e6d7c2988614e0d86ade3a3105a072",
+            "bytes": 75425,
+            "quality": 62,
+            "ssim2": 75.24
+          },
+          "webp": {
+            "sha256": "be4da7b0bc412a3ece05edff77a3b0ff7f4cd5d2e0ce3e8bed692c0cb5fcb705",
+            "bytes": 90938,
+            "quality": 77,
+            "ssim2": 72.96
+          }
+        },
+        "1600": {
+          "avif": {
+            "sha256": "a91b858c6711db8ba9559080f65def547d83732505d09d851b6f74b8de0e3c39",
+            "bytes": 225336,
+            "quality": 64,
+            "ssim2": 75.85
+          },
+          "webp": {
+            "sha256": "5b22c3c4727380fc9085060e40cbbae131725be85d0ae29751294f0f4fb90758",
+            "bytes": 274384,
+            "quality": 79,
+            "ssim2": 73.55
           }
         }
       }
