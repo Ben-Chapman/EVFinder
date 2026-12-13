@@ -196,9 +196,6 @@
 	}
 	body {
 		min-height: 100dvh;
-		/* Repeated from html: Percy's Chrome renderer does not inherit html's font-family, so text
-		   without its own font rule (inputs, labels, dealer names) rendered in the default serif. */
-		font-family: var(--font-sans);
 		overflow-x: clip;
 		font-size: 0.9375rem;
 		line-height: 1.45;
