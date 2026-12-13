@@ -279,6 +279,7 @@ def create_app(
                 settings=cfg,
                 clock=clk,
                 web_dir=cfg.web_dir,
+                vin_service=vin_detail_service,
             )
         )
 

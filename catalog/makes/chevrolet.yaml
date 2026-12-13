@@ -48,7 +48,7 @@ models:
     commercial: false
     supportedYears: [2025, 2026, 2027]
     showcase:
-      - {file: "2027-chevrolet-silverado-ev-1", focus: "44% 60%"}
+      - {file: "2027-chevrolet-silverado-ev-1", focus: "44% 60%", zoom: 1.8}
     upstream:
       model: "silverado ev"
     capabilities: {hasDetail: true, hasWindowSticker: false, hasDealerVdp: false, needsGeo: false}

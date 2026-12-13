@@ -1,6 +1,8 @@
 <script lang="ts">
 	import './layout.css';
 	import { onMount } from 'svelte';
+	import { page } from '$app/state';
+	import SeoShell from '#lib/components/seo/SeoShell.svelte';
 	import { initAnalytics } from '#lib/analytics/plausible.ts';
 	import { reportClientError } from '#lib/api/client.ts';
 	import Toaster from '#lib/components/ui/Toaster.svelte';
@@ -10,8 +12,10 @@
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
+	let mounted = $state(false);
 
 	onMount(() => {
+		mounted = true;
 		initAnalytics();
 		void catalog.load();
 		const onError = (event: ErrorEvent) => {
@@ -33,8 +37,9 @@
 	});
 </script>
 
+<!-- Prerendered pages get their head from FastAPI; emitting it here too would duplicate it. -->
 <svelte:head>
-	<meta name="description" content={DEFAULT_DESCRIPTION} />
+	{#if mounted}<meta name="description" content={DEFAULT_DESCRIPTION} />{/if}
 </svelte:head>
 
 <a href="#main" class="sr-only-focusable fixed top-2 left-2 z-[200] rounded-md bg-volt px-3 py-2 font-semibold text-volt-on">Skip to content</a>
@@ -52,6 +57,8 @@
 			Retry
 		</button>
 	</div>
+{:else if page.data.seo}
+	<SeoShell seo={page.data.seo} />
 {:else}
 	<div class="flex min-h-dvh flex-col bg-bg" aria-busy="true" aria-label="Loading The EVFinder"></div>
 {/if}

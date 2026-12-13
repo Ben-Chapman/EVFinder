@@ -5,6 +5,9 @@
 
 	// Real model photography thumbnail; typographic plate when the catalog has no photo yet.
 	let { model, class: klass = '', eager = false }: { model: CatalogModel; class?: string; eager?: boolean } = $props();
+	// Wide scenes leave the car small at thumbnail size: scale the photo up around its focus point.
+	// A catalog `zoom` on the photo overrides this (1 = none).
+	const THUMB_ZOOM = 1.3;
 	const photo = $derived(model.photos[0]);
 	const plate = $derived(plainName(model.model).split(' ')[0]);
 </script>
@@ -18,7 +21,7 @@
 				alt=""
 				loading={eager ? 'eager' : 'lazy'}
 				decoding="async"
-				style="object-position: {photo.focus}"
+				style="object-position: {photo.focus}; transform-origin: {photo.focus}; transform: scale({photo.zoom ?? THUMB_ZOOM})"
 				class="size-full object-cover"
 			/>
 		</picture>

@@ -246,6 +246,7 @@ class CatalogCapabilities(Wire):
 class CatalogPhoto(Wire):
     file: str
     focus: str
+    zoom: float | None = _omit()
 
 
 class CatalogModelOut(Wire):

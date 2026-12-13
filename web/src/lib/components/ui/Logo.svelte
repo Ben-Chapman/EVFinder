@@ -13,7 +13,7 @@
 		</g>
 	</svg>
 	{#if !compact}
-		<span class="display text-[1.75rem] leading-none font-semibold">The <span class="text-volt-ink uppercase">EV</span>Finder</span>
+		<span class="display text-[1.75rem] leading-none font-semibold">The <span class="ev uppercase">EV</span>Finder</span>
 	{/if}
 </span>
 
@@ -21,7 +21,13 @@
 	.mark {
 		fill: #45b20c;
 	}
+	.ev {
+		color: #45b20c;
+	}
 	:global([data-theme='dark']) .mark {
 		fill: #8ee81a;
+	}
+	:global([data-theme='dark']) .ev {
+		color: #8ee81a;
 	}
 </style>

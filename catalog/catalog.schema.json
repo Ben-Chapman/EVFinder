@@ -83,7 +83,11 @@
             "type": "object",
             "additionalProperties": false,
             "required": ["file", "focus"],
-            "properties": { "file": { "type": "string" }, "focus": { "type": "string" } }
+            "properties": {
+              "file": { "type": "string" },
+              "focus": { "type": "string" },
+              "zoom": { "type": "number", "minimum": 1, "maximum": 2 }
+            }
           }
         },
         "availability": { "$ref": "#/$defs/availability" },

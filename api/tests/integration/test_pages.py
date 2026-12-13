@@ -144,7 +144,7 @@ async def test_home_page_head_and_strict_csp(tmp_path: Path) -> None:
             line for line in res.text.splitlines() if '<meta name="description"' in line
         )
         assert html.escape(f"{make.name} {model.display_name}", quote=True) in description
-        assert res.headers["cache-control"] == "no-cache"
+        assert res.headers["cache-control"] == "public, max-age=0, s-maxage=3600"
         assert res.headers["x-content-type-options"] == "nosniff"
         assert res.headers["referrer-policy"] == "strict-origin-when-cross-origin"
         assert "strict-transport-security" not in res.headers
@@ -756,3 +756,104 @@ async def test_search_caps_at_five_models_and_serves_real_web_build_if_present(
             manifest = await client.get("/site.webmanifest")
             assert manifest.status_code == 200
             assert manifest.json()["name"] == "The EV Finder"
+
+
+async def test_single_vehicle_share_link_uses_vehicle_image_for_link_preview(
+    tmp_path: Path,
+) -> None:
+    from types import SimpleNamespace
+
+    web_dir = _make_web_dir(tmp_path)
+    app = create_app(
+        settings=_make_settings(web_dir),
+        clock=FixedClock(datetime(2026, 12, 7, 12, 0, tzinfo=UTC)),
+        transport=_NoopTransport(),
+    )
+    primary = SimpleNamespace(
+        url="https://img.example/small.png",
+        variants=[
+            SimpleNamespace(width=480, url="https://img.example/480.png"),
+            SimpleNamespace(width=1600, url="https://img.example/1600.png"),
+        ],
+    )
+    listing = SimpleNamespace(
+        model_year=2026,
+        make="Hyundai",
+        model="IONIQ 5",
+        trim="SEL",
+        exterior_color="Gravity Gray",
+        dealer=SimpleNamespace(name="Example Hyundai"),
+        media=SimpleNamespace(primary=None),
+    )
+    detail = SimpleNamespace(listing=listing, media=SimpleNamespace(primary=primary))
+    calls: list[dict] = []
+
+    async def fake_get_detail(**kwargs):
+        calls.append(kwargs)
+        return SimpleNamespace(response=detail)
+
+    app.state.container.vin_detail_service.get_detail = fake_get_detail
+    async with await _client(app) as client:
+        r = await client.get("/search?vin=KM8KRDDF0SU123456&make=hyundai&ref=opaque-secret-ref")
+        assert r.status_code == 200
+        assert '<meta property="og:image" content="https://img.example/1600.png" />' in r.text
+        assert '<meta name="twitter:image" content="https://img.example/1600.png" />' in r.text
+        assert "<title>2026 Hyundai IONIQ 5 SEL | The EV Finder</title>" in r.text
+        assert '<meta name="robots" content="noindex,follow" />' in r.text
+        assert "KM8KRDDF0SU123456" not in r.text
+        assert "opaque-secret-ref" not in r.text
+        assert calls[0]["make_slug"] == "hyundai"
+        assert calls[0]["raw_ref"] == "opaque-secret-ref"
+
+
+async def test_prerendered_pages_get_head_injection_and_their_own_csp_hash(
+    tmp_path: Path,
+) -> None:
+    import base64
+    import hashlib
+
+    web_dir = _make_web_dir(tmp_path)
+    page_script = 'window.__DATA__ = {"model":"ioniq-5"};'
+    (web_dir / "inventory" / "hyundai").mkdir(parents=True)
+    (web_dir / "inventory" / "hyundai" / "ioniq-5.html").write_text(
+        _SAMPLE_SHELL.replace('window.__BOOT__ = { base: "" };', page_script).replace(
+            "<body>", "<body><h1>IONIQ 5</h1>"
+        ),
+        encoding="utf-8",
+    )
+    app = create_app(
+        settings=_make_settings(web_dir),
+        clock=FixedClock(datetime(2026, 12, 7, 12, 0, tzinfo=UTC)),
+        transport=_NoopTransport(),
+    )
+    digest = base64.b64encode(hashlib.sha256(page_script.encode()).digest()).decode()
+    async with await _client(app) as client:
+        r = await client.get("/inventory/hyundai/ioniq-5")
+        assert r.status_code == 200
+        assert "<h1>IONIQ 5</h1>" in r.text
+        assert r.text.count("<title>") == 1
+        assert f"'sha256-{digest}'" in r.headers["content-security-policy"]
+
+        # Edge-cacheable only without a query string; results URLs and other pages stay no-cache.
+        assert r.headers["cache-control"] == "public, max-age=0, s-maxage=3600"
+        r_results = await client.get("/inventory/hyundai/ioniq-5?zip=90210&radius=25")
+        assert r_results.headers["cache-control"] == "no-cache"
+        assert (await client.get("/?utm_source=x")).headers["cache-control"] == "no-cache"
+        assert (await client.get("/inventory/hyundai/ioniq-9")).headers[
+            "cache-control"
+        ] == "no-cache"
+        assert (await client.get("/inventory/2026/hyundai/ioniq-5")).headers[
+            "cache-control"
+        ] == "no-cache"
+
+        # The year route and non-prerendered models keep the generic client-rendered shell.
+        r_year = await client.get("/inventory/2026/hyundai/ioniq-5")
+        assert "<h1>IONIQ 5</h1>" not in r_year.text
+        assert f"'sha256-{digest}'" not in r_year.headers["content-security-policy"]
+        r_other = await client.get("/inventory/hyundai/ioniq-9")
+        assert "<h1>" not in r_other.text
+
+        # Raw prerendered files are never served as static assets.
+        for raw in ("/inventory/hyundai/ioniq-5.html", "/index.html"):
+            r_raw = await client.get(raw, follow_redirects=False)
+            assert "<title>" not in r_raw.text or r_raw.status_code != 200

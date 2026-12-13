@@ -138,13 +138,13 @@
 	</div>
 {/if}
 
-<!-- Desktop width fits the label column plus 260px per vehicle, so 2 cars never sit in a 1120px void. -->
+<!-- Desktop width: at least 60vw, growing with 260px per vehicle (plus the label column), capped at 94vw. -->
 <Sheet
 	bind:open={shortlist.open}
 	title="Compare {list.length} of {SHORTLIST_MAX} VINs"
 	kicker="Comparator"
 	variant="center"
-	width={list.length ? `min(calc(116px + ${list.length} * 260px), 94vw)` : 'min(560px, 94vw)'}
+	width={list.length ? `min(max(60vw, calc(116px + ${list.length} * 260px)), 94vw)` : 'min(560px, 94vw)'}
 >
 	{#snippet actions()}
 		{#if list.length}<ShareButton url={shareUrl} message="Comparator link copied to clipboard" ariaLabel="Share Comparator link" />{/if}

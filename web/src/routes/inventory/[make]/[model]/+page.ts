@@ -15,6 +15,5 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-// Results are client-rendered (adapter-static SPA fallback); the landing page is prerendered.
-export const ssr = false;
-export const prerender = false;
+// Prerendered for crawlers (title/head come from FastAPI); the app takes over client-side once the catalog loads.
+export const prerender = true;

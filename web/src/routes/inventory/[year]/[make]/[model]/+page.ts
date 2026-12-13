@@ -15,6 +15,6 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-// Results are client-rendered (adapter-static SPA fallback); the landing page is prerendered.
+// Results are client-rendered (adapter-static SPA fallback).
 export const ssr = false;
 export const prerender = false;

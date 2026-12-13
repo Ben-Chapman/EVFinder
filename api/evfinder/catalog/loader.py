@@ -103,7 +103,9 @@ def load_catalog(directory: Path, *, validate: bool = True) -> Catalog:
                     commercial=m["commercial"],
                     supported_years=tuple(sorted(m["supportedYears"])),
                     aliases=tuple(m.get("aliases", ())),
-                    showcase=tuple(Photo(p["file"], p["focus"]) for p in m.get("showcase", ())),
+                    showcase=tuple(
+                        Photo(p["file"], p["focus"], p.get("zoom")) for p in m.get("showcase", ())
+                    ),
                     enabled=availability["enabled"],
                     notice=_notice(availability.get("notice")),
                     upstream=MappingProxyType(dict(m.get("upstream", {}))),

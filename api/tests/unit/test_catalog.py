@@ -211,3 +211,30 @@ def test_loader_rejects_default_model_that_is_missing_or_retired(
 
 def test_load_catalog_without_schema_validation_matches_validated_load() -> None:
     assert load_catalog(CATALOG_DIR, validate=False) == load_catalog(CATALOG_DIR, validate=True)
+
+
+def test_showcase_zoom_is_published_only_when_set() -> None:
+    catalog = load_catalog(CATALOG_DIR)
+    make = next(m for m in catalog.makes if m.slug == "hyundai")
+    model = next(m for m in make.models if m.slug == "ioniq-5")
+    zoomed = replace(
+        model, showcase=(replace(model.showcase[0], zoom=1.5), replace(model.showcase[0]))
+    )
+    patched = replace(
+        catalog,
+        makes=tuple(
+            replace(mk, models=tuple(zoomed if md is model else md for md in mk.models))
+            if mk is make
+            else mk
+            for mk in catalog.makes
+        ),
+    )
+    out = next(
+        m
+        for mk in serialize_catalog(patched).makes
+        if mk.slug == "hyundai"
+        for m in mk.models
+        if m.slug == "ioniq-5"
+    )
+    assert out.showcase[0].model_dump(by_alias=True)["zoom"] == 1.5
+    assert "zoom" not in out.showcase[1].model_dump(by_alias=True)

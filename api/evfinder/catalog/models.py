@@ -44,6 +44,7 @@ class Capabilities:
 class Photo:
     file: str
     focus: str
+    zoom: float | None = None
 
 
 @dataclass(frozen=True, slots=True)

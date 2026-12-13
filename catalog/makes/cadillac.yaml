@@ -59,7 +59,7 @@ models:
     commercial: false
     supportedYears: [2025, 2026, 2027]
     showcase:
-      - {file: "2025-cadillac-optiq-3", focus: "62% 62%"}
+      - {file: "2025-cadillac-optiq-3", focus: "62% 62%", zoom: 1.8}
     upstream:
       model: "optiq"
       vehicleType: "SUV"
@@ -83,7 +83,7 @@ models:
     commercial: false
     supportedYears: [2026, 2027]
     showcase:
-      - {file: "2026-cadillac-vistiq-1", focus: "50% 60%"}
+      - {file: "2026-cadillac-vistiq-1", focus: "50% 60%", zoom: 1.8}
     upstream:
       model: "vistiq"
     capabilities: {hasDetail: true, hasWindowSticker: false, hasDealerVdp: false, needsGeo: false}

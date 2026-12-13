@@ -20,9 +20,11 @@ Implements SEO-001, SEO-002, SRCH-008, URL-003, URL-006, URL-007, URL-008, OPS-0
 
 from __future__ import annotations
 
+import asyncio
 import base64
 import hashlib
 import html
+import logging
 import mimetypes
 import re
 from pathlib import Path
@@ -36,7 +38,13 @@ from evfinder.catalog.models import Catalog, CatalogMake, CatalogModel
 from evfinder.clock import Clock
 from evfinder.core.errors import ApiError
 from evfinder.core.validation import validate_radius, validate_vin, validate_zip
+from evfinder.schemas.models import MediaPrimary, VinDetailResponse
+from evfinder.services.vin_detail import VinDetailService
 from evfinder.settings import Settings, parse_map_style_origin
+
+_log = logging.getLogger(__name__)
+_VIN_PREVIEW_TIMEOUT_SECONDS = 3.0
+_OG_IMAGE_TARGET_WIDTH = 1200
 
 _HEAD_MARKER = "<!--evf:head-->"
 _INLINE_SCRIPT_RE = re.compile(r"<script(?:\s[^>]*)?>([\s\S]*?)</script>", re.IGNORECASE)
@@ -48,6 +56,11 @@ BRAND_NAME = "The EVFinder"
 _DEFAULT_TITLE = f"{SITE_TITLE} | Find Your New Electric Vehicle"
 _MAX_MODELS = 5
 _DEFAULT_RADIUS = 25
+# Prerendered pages requested without a query string are identical for every visitor, so Cloudflare
+# may cache them for an hour; cloudbuild.yaml purges the zone on release. Browsers always revalidate.
+# Query-string variants (results, legacy redirects) stay `no-cache` because they carry preload
+# hints and per-request handling.
+_EDGE_CACHE_CONTROL = "public, max-age=0, s-maxage=3600"
 
 _NOT_FOUND_HTML = f"""<!doctype html>
 <html lang="en">
@@ -276,6 +289,36 @@ def _build_head_markup(
     return "\n\t\t".join(lines)
 
 
+def _vehicle_preview(
+    detail: VinDetailResponse,
+) -> tuple[str, str, str | None]:
+    """Share-card title, description and image for a single VIN (link-preview unfurls)."""
+    listing = detail.listing
+    name = " ".join(
+        part
+        for part in (str(listing.model_year), listing.make, listing.model, listing.trim)
+        if part
+    )
+    color = listing.exterior_color
+    where = listing.dealer.name if listing.dealer is not None else None
+    description = f"{color} {name}" if color else name
+    if where:
+        description += f" at {where}"
+    description += ". See pricing, availability, window sticker and dealer details on The EVFinder."
+    primary: MediaPrimary | None = (detail.media.primary if detail.media else None) or (
+        listing.media.primary
+    )
+    image: str | None = None
+    if primary is not None:
+        image = primary.url
+        if primary.variants:
+            ordered = sorted(primary.variants, key=lambda v: v.width)
+            image = next((v for v in ordered if v.width >= _OG_IMAGE_TARGET_WIDTH), ordered[-1]).url
+    if image is not None and not image.startswith("https://"):
+        image = None
+    return f"{name} | {SITE_TITLE}", description, image
+
+
 def _inject_head(shell_html: str, head_markup: str) -> str:
     if _HEAD_MARKER in shell_html:
         return shell_html.replace(_HEAD_MARKER, head_markup, 1)
@@ -462,6 +505,7 @@ def build_pages_router(
     settings: Settings,
     clock: Clock,
     web_dir: Path,
+    vin_service: VinDetailService | None = None,
 ) -> APIRouter:
     """Mount static web bundle delivery, head injection, sitemap and 404 handling."""
     router = APIRouter()
@@ -489,6 +533,34 @@ def build_pages_router(
         allow_blob_images=has_map_style,
     )
     html_headers = _security_headers(csp=csp, is_production=is_production)
+
+    # Prerendered, crawlable pages (`/` and `/inventory/{make}/{model}`). Each embeds its own serialized
+    # page data in an inline script, so each needs its own CSP script hash.
+    prerendered: dict[str, tuple[str, dict[str, str]]] = {}
+
+    def _load_prerendered(route: str, file: Path) -> None:
+        if not file.is_file():
+            return
+        page_html = file.read_text(encoding="utf-8")
+        page_csp = build_csp_header(
+            analytics_host=settings.analytics_host,
+            image_hosts=image_hosts,
+            script_hashes=_extract_inline_script_hashes(page_html),
+            map_origins=map_origins,
+            allow_blob_images=has_map_style,
+        )
+        prerendered[route] = (
+            page_html,
+            _security_headers(csp=page_csp, is_production=is_production),
+        )
+
+    _load_prerendered("/", web_root / "index.html")
+    for _mk in catalog.makes:
+        for _md in _mk.models:
+            _load_prerendered(
+                f"/inventory/{_mk.slug}/{_md.slug}",
+                web_root / "inventory" / _mk.slug / f"{_md.slug}.html",
+            )
     not_found_csp = build_csp_header(
         analytics_host="",
         image_hosts=(),
@@ -504,6 +576,8 @@ def build_pages_router(
         robots: str | None = None,
         og_image: str | None = None,
         preload: list[str] | None = None,
+        route: str | None = None,
+        edge_cacheable: bool = False,
     ) -> HTMLResponse:
         markup = _build_head_markup(
             title=title,
@@ -512,8 +586,12 @@ def build_pages_router(
             robots=robots,
             og_image=og_image,
         )
-        body = _inject_head(shell_html, markup)
-        resp = HTMLResponse(content=body, status_code=200, headers=html_headers)
+        prerendered_page = prerendered.get(route or "")
+        page_html, page_headers = prerendered_page or (shell_html, html_headers)
+        if prerendered_page is not None and edge_cacheable:
+            page_headers = {**page_headers, "Cache-Control": _EDGE_CACHE_CONTROL}
+        body = _inject_head(page_html, markup)
+        resp = HTMLResponse(content=body, status_code=200, headers=page_headers)
         if preload:
             for link in preload:
                 resp.headers.append("Link", link)
@@ -576,6 +654,8 @@ def build_pages_router(
             title=_DEFAULT_TITLE,
             description=_home_description(catalog),
             canonical=f"{site_origin}/",
+            route="/",
+            edge_cacheable=not request.url.query,
         )
 
     @router.api_route("/{full_path:path}", methods=["GET", "HEAD"])
@@ -609,7 +689,8 @@ def build_pages_router(
             raise ApiError(404, "NOT_FOUND", "The requested resource was not found.")
 
         # 1. Static asset files from web_dir (never expose the raw SPA shell templates directly).
-        if full_path not in ("index.html", "200.html"):
+        # Prerendered `*.html` pages are only served through their routes, with head injection.
+        if not full_path.endswith(".html"):
             static_file = _resolve_static_file(web_root, full_path)
             if static_file is not None:
                 is_immutable = full_path.startswith("_app/immutable/")
@@ -662,6 +743,8 @@ def build_pages_router(
                 canonical=f"{site_origin}/inventory/{mk.slug}/{md.slug}",
                 og_image=_showcase_og_image(items, site_origin),
                 preload=_preload_links(request, items, max_radius=catalog.max_radius),
+                route=f"/inventory/{mk.slug}/{md.slug}",
+                edge_cacheable=not request.url.query,
             )
 
         if len(segments) == 4 and segments[0] == "inventory":
@@ -728,14 +811,35 @@ def build_pages_router(
             raw_vin = request.query_params.get("vin")
             if raw_vin is not None:
                 try:
-                    validate_vin(raw_vin)
+                    vin = validate_vin(raw_vin)
                 except ValueError, ApiError:
                     return _redirect_301("/")
+                title, description = _DEFAULT_TITLE, _home_description(catalog)
+                og_image: str | None = None
+                raw_make = (request.query_params.get("make") or "").strip().lower()
+                if vin_service is not None and raw_make:
+                    # Link-preview crawlers read only this HTML: put the vehicle's image in og:image.
+                    try:
+                        result = await asyncio.wait_for(
+                            vin_service.get_detail(
+                                make_slug=raw_make,
+                                vin=vin,
+                                raw_ref=request.query_params.get("ref"),
+                                request_id="share-preview",
+                            ),
+                            timeout=_VIN_PREVIEW_TIMEOUT_SECONDS,
+                        )
+                        title, description, og_image = _vehicle_preview(result.response)
+                    except ApiError, TimeoutError, ValueError:
+                        pass
+                    except Exception:  # noqa: BLE001 - preview is best-effort; never fail the page
+                        _log.warning("vin share preview failed", exc_info=True)
                 return _html_page(
-                    title=_DEFAULT_TITLE,
-                    description=_home_description(catalog),
+                    title=title,
+                    description=description,
                     canonical=f"{site_origin}/",
                     robots="noindex,follow",
+                    og_image=og_image,
                 )
 
             return _redirect_301("/")

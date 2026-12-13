@@ -106,7 +106,7 @@ models:
     commercial: false
     supportedYears: [2025, 2026, 2027]
     showcase:
-      - {file: "2027-audi-sq6-sportback-etron-1", focus: "58% 56%"}
+      - {file: "2027-audi-sq6-sportback-etron-1", focus: "58% 56%", zoom: 1.8}
     upstream:
       code: "sq6etron"
       carline: "sq6sbetron"
