@@ -55,7 +55,7 @@ export const WMI_TABLE: WmiTable = Object.freeze({
 	'55S': ['mercedes-benz'],
 	WDD: ['mercedes-benz'],
 	WDC: ['mercedes-benz'],
-	// Subaru BEVs (Solterra, Trailseeker, Uncharted) are Toyota-built in Japan: all 450 recorded cassette VINs start JTM.
+	// Subaru BEVs (Solterra, Trailseeker, Uncharted) are Toyota-built in Japan: recorded Subaru BEV VINs all start with JTM.
 	// JTM is also Toyota's WMI: a future Toyota adapter must list it as a candidate make too.
 	JTM: ['subaru']
 });

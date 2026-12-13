@@ -19,6 +19,7 @@ import { expect, test } from "@playwright/test";
 import {
   chooseModelOnLanding,
   installOfflineRoutes,
+  isWideLayout,
   openFirstVehicle,
   resultRows,
 } from "./helpers.ts";
@@ -173,7 +174,7 @@ test.describe("Subaru core E2E journeys", () => {
     await page.getByRole("tab", { name: "Compare" }).click();
     await expect(page).toHaveURL(/view=table/);
     // Row centre lands on the MSRP info button at this width; click the Vehicle cell button.
-    if (isDesktop) {
+    if (await isWideLayout(page)) {
       await page
         .locator("tbody tr")
         .first()
