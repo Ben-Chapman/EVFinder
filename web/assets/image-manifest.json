@@ -1416,6 +1416,53 @@
         }
       }
     },
+    "2025-mini-countryman-se-all4-1": {
+      "sourceSha256": "81d528d197d59469a5ac6ed9faa2df6b0325c963b3035ada0f37a6f1d82c8811",
+      "renditions": {
+        "480": {
+          "avif": {
+            "sha256": "a28bdf0f209cacda0ad54ff2692ea78768eca8dec3ae25e71185dfeed07b2b2c",
+            "bytes": 22890,
+            "quality": 60,
+            "ssim2": 76.53
+          },
+          "webp": {
+            "sha256": "e6c46b8f7e858f0909b04ff6cfc91f2ee01f53cb3c69a18c1456efd35ee58f74",
+            "bytes": 24358,
+            "quality": 62,
+            "ssim2": 72.14
+          }
+        },
+        "960": {
+          "avif": {
+            "sha256": "390a82d37f9337e8bff8e22d2395541a0fda7b5bc597a1b6bf1f204f07a0bb6d",
+            "bytes": 63532,
+            "quality": 59,
+            "ssim2": 75.73
+          },
+          "webp": {
+            "sha256": "ec47690f8639c6ac99f29a9f2f808ef8e0d26b1a9314ebe8ebd69b4ca6c7949b",
+            "bytes": 74136,
+            "quality": 68,
+            "ssim2": 72.04
+          }
+        },
+        "1600": {
+          "avif": {
+            "sha256": "6ffedc2c3cf10fddee0a7a8f402159b91caed4faa497cf5807c7add4562f9328",
+            "bytes": 136128,
+            "quality": 59,
+            "ssim2": 76.44
+          },
+          "webp": {
+            "sha256": "3ccc3b38c185ee6446860595d2ac822d691d022e5a74b9e364fb28cd5928f95f",
+            "bytes": 166202,
+            "quality": 75,
+            "ssim2": 72.01
+          }
+        }
+      }
+    },
     "2025-vw-id.4-1": {
       "sourceSha256": "10087dd0a58c5c11446ff8532bd6d167d25fb06f24358ba21f4f739b85b26e60",
       "renditions": {
