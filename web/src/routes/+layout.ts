@@ -15,5 +15,5 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-// SPA mode served by FastAPI (OPS-001, SEO-002).
-export const ssr = false;
+// Static bundle served by FastAPI (OPS-001, SEO-002). Only `/` and `/inventory/{make}/{model}` are prerendered
+// (crawlable shell); results routes opt out with `ssr = false`.
