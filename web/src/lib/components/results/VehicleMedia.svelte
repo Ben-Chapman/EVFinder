@@ -32,7 +32,6 @@
 <span class="media {size} {klass}">
 	{#if upstream && failedSrc !== upstream.key}
 		<span class="plinth absolute inset-0"></span>
-		<span class="horizon" aria-hidden="true"></span>
 		<img
 			src={upstream.src}
 			srcset={upstream.srcset}
@@ -57,7 +56,6 @@
 		<span class="rep label-micro">Representative photo</span>
 	{:else}
 		<span class="plinth absolute inset-0"></span>
-		<span class="horizon" aria-hidden="true"></span>
 		<span class="fallback" role="img" aria-label="{vehicle.make} {plainName(vehicle.model)} — image unavailable">
 			<span class="display fallback-name">{vehicle.make} {plainName(vehicle.model)}</span>
 			{#if size !== 'thumb'}
@@ -77,58 +75,23 @@
 		display: block;
 		position: relative;
 		overflow: hidden;
-		aspect-ratio: 16 / 10;
+		/* 16:9 matches studio renders (Hyundai Scene7 1600x900): zero crop, edge to edge in every size. */
+		aspect-ratio: 16 / 9;
 		background: var(--bg-sunken);
 		isolation: isolate;
 	}
-	.thumb {
-		aspect-ratio: 16 / 10;
-	}
-	.horizon {
-		position: absolute;
-		left: 6%;
-		right: 6%;
-		top: 74%;
-		height: 1px;
-		background: linear-gradient(90deg, transparent, var(--line-strong), transparent);
-		opacity: 0.6;
-	}
+	/* The render fills the whole frame (full bleed); the plinth shows only behind transparent cutouts. */
 	.render {
 		position: absolute;
-		left: 50%;
-		bottom: 9%;
-		width: 92%;
-		height: 80%;
-		object-fit: contain;
-		object-position: 50% 100%;
-		translate: -50% 0;
-		filter: drop-shadow(0 10px 14px rgb(0 0 0 / 0.18));
-		transition: transform 0.5s var(--ease-snap);
-	}
-	:global(.group:hover) .render {
-		transform: translateX(-1.5%) scale(1.015);
-	}
-	/* 16:9 matches studio renders (Hyundai Scene7 1600x900) with zero crop and keeps wider photos edge to edge. */
-	.hero {
-		aspect-ratio: 16 / 9;
-	}
-	/* Window Sticker carousel: the render fills the whole frame; the plinth shows only behind transparent cutouts. */
-	.hero .render {
 		inset: 0;
-		left: 0;
-		bottom: 0;
 		width: 100%;
 		height: 100%;
 		object-fit: cover;
 		object-position: center;
-		translate: none;
-		filter: none;
+		transition: transform 0.5s var(--ease-snap);
 	}
-	.hero .horizon {
-		display: none;
-	}
-	:global(.group:hover) .hero .render {
-		transform: none;
+	:global(.group:hover) .render {
+		transform: scale(1.02);
 	}
 	/* Model-level photo standing in for a VIN, in natural color: the "Representative photo" label and
 	   the listing's paint chip say which paint the actual car has. */
