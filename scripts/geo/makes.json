@@ -114,6 +114,16 @@
       "stopTokens": ["kia"]
     },
     {
+      "slug": "mini",
+      "include": false,
+      "note": "MINI USA reports exact dealer coordinates (UPS-011); no Overture registry needed.",
+      "brandPatterns": ["\\bmini\\b"],
+      "namePatterns": ["\\bmini\\s+(of|cooper)\\b", "^mini\\b"],
+      "websitePatterns": ["mini"],
+      "excludeNamePatterns": [],
+      "stopTokens": ["mini"]
+    },
+    {
       "slug": "volkswagen",
       "include": false,
       "brandPatterns": ["\\bvolkswagen\\b", "\\bvw\\b"],

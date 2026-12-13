@@ -1,0 +1,12 @@
+{
+  "data": {
+    "getInventory": {
+      "dealerInfo": [],
+      "errorCode": null,
+      "numberOfFilteredVehicles": 0,
+      "pageNumber": 1,
+      "result": [],
+      "totalPages": 0
+    }
+  }
+}

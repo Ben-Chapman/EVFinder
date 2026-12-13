@@ -249,6 +249,19 @@ ADAPTER_FIXTURE_SPECS: tuple[AdapterFixtureSpec, ...] = (
         detail_cassette=CASSETTES_ROOT / "mercedes-benz" / "vin_detail.json",
     ),
     AdapterFixtureSpec(
+        adapter_id="mini",
+        make_slug="mini",
+        model_slug="countryman-se-all4",
+        search_zip="90210",
+        radius_mi=25,
+        search_cassettes=tuple(
+            CASSETTES_ROOT / "mini" / f"countryman_se_all4_90210_p{n}.json" for n in (1, 2, 3, 4)
+        ),
+        empty_cassette=CASSETTES_ROOT / "mini" / "no_match_empty.json",
+        detail_vin="WMZ53GA09S7R64823",
+        detail_cassette=CASSETTES_ROOT / "mini" / "vin_detail.json",
+    ),
+    AdapterFixtureSpec(
         adapter_id="volkswagen",
         make_slug="volkswagen",
         model_slug="id.4",
