@@ -62,7 +62,9 @@ def serialize_catalog(
                 commercial=m.commercial,
                 supported_years=list(catalog.years_in_window(m)),
                 aliases=list(m.aliases),
-                showcase=[CatalogPhoto(file=p.file, focus=p.focus) for p in m.showcase],
+                showcase=[
+                    CatalogPhoto(file=p.file, focus=p.focus, zoom=p.zoom) for p in m.showcase
+                ],
                 capabilities=CatalogCapabilities(
                     has_detail=m.capabilities.has_detail,
                     has_window_sticker=m.capabilities.has_window_sticker,

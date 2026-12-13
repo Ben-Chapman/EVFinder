@@ -51,6 +51,7 @@ export interface CatalogNotice {
 export interface CatalogPhoto {
 	file: string;
 	focus: string;
+	zoom?: number | null;
 }
 
 export interface CatalogResponse {

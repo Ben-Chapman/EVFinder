@@ -269,6 +269,18 @@
         "focus": {
           "title": "Focus",
           "type": "string"
+        },
+        "zoom": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Zoom"
         }
       },
       "required": [
