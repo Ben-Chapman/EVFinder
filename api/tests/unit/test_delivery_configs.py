@@ -139,6 +139,23 @@ def test_cloudbuild_pr_never_touches_production_service_or_traffic() -> None:
             assert "--set-secrets" in args
 
 
+def test_cloudbuild_pr_purges_only_the_dev_hostname_after_deploy() -> None:
+    """Dev builds purge dev.theevfinder.com by hostname, never the whole zone (prod's cache)."""
+    cfg = _load_yaml(_REPO_ROOT / "cloudbuild-pr.yaml")
+    purge = next(step for step in cfg["steps"] if step["id"] == "purge-cdn")
+    script = purge["args"][-1]
+
+    assert purge["waitFor"] == ["deploy-dev"]
+    assert purge["secretEnv"] == ["CF_API_TOKEN"]
+    assert cfg["substitutions"]["_DEV_HOST"] == "dev.theevfinder.com"
+    assert '{"hosts":["${_DEV_HOST}"]}' in script
+    assert "purge_everything" not in script
+    assert {
+        "versionName": "projects/${PROJECT_ID}/secrets/CFPURGE/versions/latest",
+        "env": "CF_API_TOKEN",
+    } in cfg["availableSecrets"]["secretManager"]
+
+
 def test_cloudbuild_release_deploys_production_directly() -> None:
     """OPS-001 / OPS-003: tagged releases deploy directly to production at 100% traffic."""
     raw = (_REPO_ROOT / "cloudbuild.yaml").read_text(encoding="utf-8")
