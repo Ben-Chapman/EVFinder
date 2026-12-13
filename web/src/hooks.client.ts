@@ -17,6 +17,11 @@
 
 // Unhandled SvelteKit client error reporting (MSG-003).
 import { reportClientError } from '#lib/api/client.ts';
+import { printConsoleBanner } from '#lib/console-banner.ts';
+
+export function init(): void {
+	printConsoleBanner();
+}
 
 export function handleError({ error, message }: { error: unknown; message: string }): {
 	message: string;
