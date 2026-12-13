@@ -1,5 +1,20 @@
 # Changelog
 
+## [2.1.0](https://github.com/Ben-Chapman/EVFinder/compare/v2.0.0...v2.1.0) (2026-12-13)
+
+
+### Features
+
+* **catalog:** zoom model thumbnails around the photo focus point in the model selector thumbnail images ([bd35afb](https://github.com/Ben-Chapman/EVFinder/commit/bd35afbbd725deb18a62b4ec569311366f4c4280))
+* **seo:** prerender home and model pages and add share cards ([bd35afb](https://github.com/Ben-Chapman/EVFinder/commit/bd35afbbd725deb18a62b4ec569311366f4c4280))
+* **web:** share cards now show the vehicle being shared ([bd35afb](https://github.com/Ben-Chapman/EVFinder/commit/bd35afbbd725deb18a62b4ec569311366f4c4280))
+* **web:** widen the comparator on desktop ([bd35afb](https://github.com/Ben-Chapman/EVFinder/commit/bd35afbbd725deb18a62b4ec569311366f4c4280))
+
+
+### Bug Fixes
+
+* **web:** match the wordmark EV to the evfinder green ([bd35afb](https://github.com/Ben-Chapman/EVFinder/commit/bd35afbbd725deb18a62b4ec569311366f4c4280))
+
 ## [2.0.0](https://github.com/Ben-Chapman/EVFinder/compare/v1.30.7...v2.0.0) (2026-12-11)
 
 
