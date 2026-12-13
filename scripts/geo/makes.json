@@ -114,6 +114,15 @@
       "stopTokens": ["kia"]
     },
     {
+      "slug": "subaru",
+      "include": false,
+      "brandPatterns": ["\\bsubaru\\b"],
+      "namePatterns": ["\\bsubaru\\b"],
+      "websitePatterns": ["subaru"],
+      "excludeNamePatterns": [],
+      "stopTokens": ["subaru"]
+    },
+    {
       "slug": "volkswagen",
       "include": false,
       "brandPatterns": ["\\bvolkswagen\\b", "\\bvw\\b"],

@@ -84,18 +84,18 @@ async def test_probe_egress_all_pass_recommends_httpx2_default() -> None:
         sleep_fn=fake_sleep,
     )
 
-    # 3 UA profiles * 2 rounds * 2 endpoints = 12 Ford requests + 11 makes = 23 total.
-    assert len(transport.requests) == 23
-    assert len(sleeps) == 23
+    # 3 UA profiles * 2 rounds * 2 endpoints = 12 Ford requests + 12 makes = 24 total.
+    assert len(transport.requests) == 24
+    assert len(sleeps) == 24
     assert report["gate1_ford_ua"]["recommendation"] == "use_httpx2_default_ua"
     assert report["summary"]["fordGatePassed"] is True
-    assert report["summary"]["legacyMakesTotal"] == 11
-    assert report["summary"]["legacyMakesPassed"] == 11
+    assert report["summary"]["legacyMakesTotal"] == 12
+    assert report["summary"]["legacyMakesPassed"] == 12
     assert report["summary"]["legacyMakesFailed"] == []
 
     # Verify real Gate 2 upstream probe contracts across legacy makes (UPS-006).
     by_make = dict(probe_egress.build_legacy_make_probes())
-    assert len(by_make) == 11
+    assert len(by_make) == 12
 
     # Hyundai probe comes directly from HyundaiAdapter.build_requests (no duplicated payload).
     cfg = Settings(env="test", edge_auth_enabled=False)
@@ -170,6 +170,12 @@ async def test_probe_egress_all_pass_recommends_httpx2_default() -> None:
     assert mb_req.params["stockCategory"] == "new"
     assert mb_req.params["withFilters"] == "true"
     assert mb_req.headers == {"Accept": "application/json"}
+
+    # Subaru probes only the dealer-distance lookup (one GET, no inventory POST, no forged headers).
+    subaru_req = by_make["subaru"]
+    assert subaru_req.method == "GET"
+    assert subaru_req.url == "https://www.subaru.com/services/dealers/distances/by/zipcode"
+    assert subaru_req.headers == {"Accept": "application/json"}
 
 
 async def test_probe_egress_fallback_ua_recommendation_and_legacy_failure() -> None:

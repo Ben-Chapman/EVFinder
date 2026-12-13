@@ -496,3 +496,93 @@ def register_mercedes_benz_routes(
 def register_mercedes_benz_e2e_routes(transport: CassetteTransport) -> None:
     """E2E fixture-server registrar for Mercedes-Benz (see ``E2E_ROUTE_REGISTRARS``)."""
     register_mercedes_benz_routes(transport, synthesize_detail=True)
+
+
+# --------------------------------------------------------------------------------------------------
+# Subaru (www.subaru.com dealer distance lookup, retailerinventory/v2 and vehiclebyvin detail)
+# --------------------------------------------------------------------------------------------------
+
+SUBARU_HOST = "www.subaru.com"
+SUBARU_DETAIL_VIN = "JTMBEAGC6VA001543"
+
+_SUBARU_INVENTORY_CASSETTES: dict[str, str] = {
+    "SOL": "solterra_90210_r50_inventory.json",
+    "TSK": "trailseeker_90210_r50_inventory.json",
+    "UNC": "uncharted_90210_r50_inventory.json",
+}
+
+
+@lru_cache(maxsize=1)
+def _subaru_stock_by_vin() -> dict[str, dict[str, Any]]:
+    records: dict[str, dict[str, Any]] = {}
+    for name in _SUBARU_INVENTORY_CASSETTES.values():
+        doc = json.loads(read_cassette("subaru", name))
+        for rec in doc["pagedListWrapper"]["items"]:
+            vin = str(rec.get("vinNumber") or "").upper()
+            if vin:
+                records[vin] = rec
+    return records
+
+
+def _subaru_inventory_bytes(body: dict[str, Any]) -> bytes:
+    """Serve a recorded model page narrowed to the requested ``dealerCode`` list (like upstream)."""
+    cassette = _SUBARU_INVENTORY_CASSETTES.get(str(body.get("models") or "").upper())
+    if cassette is None:
+        raise ValueError(f"Unexpected Subaru model code: {body.get('models')!r}")
+    requested = {c.strip() for c in str(body.get("dealerCode") or "").split(",") if c.strip()}
+    doc = json.loads(read_cassette("subaru", cassette))
+    wrapper = doc["pagedListWrapper"]
+    wrapper["items"] = [i for i in wrapper["items"] if i.get("dealerCode") in requested]
+    wrapper["pager"]["totalItems"] = len(wrapper["items"])
+    wrapper["pager"]["totalPages"] = 1
+    return json.dumps(doc).encode("utf-8")
+
+
+def _synthesize_subaru_detail(vin: str) -> bytes | None:
+    """Overlay one searched Subaru record onto the scrubbed VIN-detail template (E2E only)."""
+    searched = _subaru_stock_by_vin().get(vin)
+    if searched is None:
+        return None
+    doc = json.loads(read_cassette("subaru", "vin_detail.json"))
+    doc.update({k: v for k, v in searched.items() if v is not None and k != "options"})
+    return json.dumps(doc).encode("utf-8")
+
+
+def register_subaru_routes(
+    transport: CassetteTransport, *, synthesize_detail: bool = False
+) -> None:
+    """Route ``www.subaru.com`` dealer lookup, inventory POST and VIN detail to scrubbed cassettes.
+
+    ``synthesize_detail`` (E2E only) answers VIN detail for any searched vehicle, not just the one
+    recorded detail cassette.
+    """
+
+    def handler(req: UpstreamRequest) -> UpstreamResponse:
+        path = urlsplit(req.url).path
+        if path.endswith("/services/dealers/distances/by/zipcode"):
+            zip_code = (req.params or {}).get("zipcode", "")
+            name = (
+                "dealers_90210_r50.json" if zip_code == "90210" else "dealers_99950_r25_empty.json"
+            )
+            return json_response(read_cassette("subaru", name))
+
+        if path.endswith("/services/graphql/retailerinventory/v2"):
+            return json_response(_subaru_inventory_bytes(req.json_body or {}))
+
+        if "/services/graphql/vehiclebyvin/details/" in path:
+            vin = path.rsplit("/", 1)[-1].upper()
+            if vin == SUBARU_DETAIL_VIN:
+                return json_response(read_cassette("subaru", "vin_detail.json"))
+            synthesized = _synthesize_subaru_detail(vin) if synthesize_detail else None
+            if synthesized is not None:
+                return json_response(synthesized)
+            return json_response(b"<html><body>AEM Cloud Service.</body></html>", status_code=500)
+
+        raise ValueError(f"Unexpected Subaru route: {path}")
+
+    transport.register_handler(SUBARU_HOST, handler, make="subaru")
+
+
+def register_subaru_e2e_routes(transport: CassetteTransport) -> None:
+    """E2E fixture-server registrar for Subaru (see ``E2E_ROUTE_REGISTRARS``)."""
+    register_subaru_routes(transport, synthesize_detail=True)

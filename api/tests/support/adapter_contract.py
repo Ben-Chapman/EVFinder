@@ -249,6 +249,21 @@ ADAPTER_FIXTURE_SPECS: tuple[AdapterFixtureSpec, ...] = (
         detail_cassette=CASSETTES_ROOT / "mercedes-benz" / "vin_detail.json",
     ),
     AdapterFixtureSpec(
+        adapter_id="subaru",
+        make_slug="subaru",
+        model_slug="solterra",
+        search_zip="90210",
+        radius_mi=50,
+        search_cassettes=(
+            CASSETTES_ROOT / "subaru" / "dealers_90210_r50.json",
+            CASSETTES_ROOT / "subaru" / "solterra_90210_r50_inventory.json",
+        ),
+        empty_cassette=CASSETTES_ROOT / "subaru" / "dealers_99950_r25_empty.json",
+        detail_vin="JTMBEAGC6VA001543",
+        detail_ref={"model_slug": "solterra", "model_year": 2027, "dealer_code": "406037"},
+        detail_cassette=CASSETTES_ROOT / "subaru" / "vin_detail.json",
+    ),
+    AdapterFixtureSpec(
         adapter_id="volkswagen",
         make_slug="volkswagen",
         model_slug="id.4",

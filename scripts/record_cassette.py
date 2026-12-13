@@ -412,6 +412,48 @@ async def record_cursor_pages(
     return written
 
 
+async def record_follow_up_requests(
+    *,
+    transport: UpstreamTransport,
+    adapter: Any,
+    make_obj: Any,
+    args: argparse.Namespace,
+    cat: Any,
+    first_path: Path,
+) -> list[Path]:
+    """Record the dependent second request of a two-step adapter (Subaru dealer lookup then inventory).
+
+    The follow-up is derived from the already scrubbed first cassette, never from the raw response,
+    so the recorded pair is exactly what offline replay will see.
+    """
+    model_obj = make_obj.model(args.model)
+    if model_obj is None:
+        raise RuntimeError(f"Unknown catalog model {args.model!r} for make {args.make!r}.")
+    query = AdapterQuery(
+        model=model_obj,
+        years=cat.years_in_window(model_obj),
+        zip=args.zip_code,
+        radius_mi=args.radius,
+        geo=None,
+    )
+    first = UpstreamResponse(status_code=200, headers={}, body=first_path.read_bytes())
+    follow_ups = adapter.next_requests(first, query, max_pages=1)
+    if not follow_ups:
+        return []
+    out_paths = [
+        first_path.with_name(f"{first_path.stem}_req{i + 2}{first_path.suffix}")
+        for i in range(len(follow_ups))
+    ]
+    return await record_requests(
+        transport=transport,
+        requests=follow_ups,
+        out_paths=out_paths,
+        spacing_seconds=args.spacing,
+        read_timeout=args.timeout,
+        state_file=args.state_file,
+    )
+
+
 def build_adapter_record_requests(
     *,
     adapter: Adapter,
@@ -623,6 +665,23 @@ async def _async_main(args: argparse.Namespace) -> int:
         )
         for path in written:
             print(f"Recorded scrubbed cassette: {path}")
+        if (
+            len(requests) == 1
+            and not args.url
+            and not args.detail_vin
+            and not isinstance(adapter, CursorPaginated)
+            and hasattr(adapter, "next_requests")
+        ):
+            written_more = await record_follow_up_requests(
+                transport=transport,
+                adapter=adapter,
+                make_obj=make_obj,
+                args=args,
+                cat=cat,
+                first_path=written[0],
+            )
+            for path in written_more:
+                print(f"Recorded scrubbed cassette: {path}")
         return 0
     except (
         ChallengeResponseError,
