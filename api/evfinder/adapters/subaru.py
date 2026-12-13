@@ -188,6 +188,8 @@ def _is_unknown_vin_500(resp: UpstreamResponse) -> bool:
     """
     if resp.status_code != 500:
         return False
+    if "html" not in (resp.headers.get("content-type") or "").lower():
+        return False
     body = resp.body[:8192].decode("utf-8", errors="ignore")
     return "adobeaemcloud.com" in body and 'status="500"' in body and 'healthy="1"' in body
 
@@ -420,9 +422,6 @@ class SubaruAdapter:
                 continue
             fuel = _clean_str(rec.get("fuel"))
             if fuel and "electric" not in fuel.lower():
-                continue
-            year = _int_or_none(rec.get("year"))
-            if year is not None and q.years and year not in q.years:
                 continue
             dealer_code = _clean_str(rec.get("dealerCode"))
             known = dealers.get(dealer_code) if dealer_code else None

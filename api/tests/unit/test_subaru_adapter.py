@@ -17,6 +17,7 @@
 from __future__ import annotations
 
 import json
+from datetime import UTC, datetime
 from typing import Any
 
 import pytest
@@ -29,6 +30,10 @@ from evfinder.adapters.subaru import (
     SubaruAdapter,
 )
 from evfinder.catalog.models import Catalog, CatalogModel
+from evfinder.clock import FixedClock
+from evfinder.core.observability import DriftTracker
+from evfinder.normalize.geo import GeoResolver
+from evfinder.normalize.pipeline import normalize_inventory
 from evfinder.upstream.types import (
     UpstreamPayloadError,
     UpstreamResponse,
@@ -290,15 +295,45 @@ def test_radius_compares_unrounded_distance(catalog: Catalog) -> None:
     assert adapter.next_requests(resp, _query(catalog, radius=26), max_pages=3)
 
 
-def test_model_years_outside_the_catalog_window_are_excluded(catalog: Catalog) -> None:
+def test_years_outside_the_supported_list_are_left_to_the_pipeline(catalog: Catalog) -> None:
+    model = _model(catalog, "solterra")
+    below = catalog.year_first - 1
+    unlisted = catalog.year_last + 1
+    assert unlisted not in model.supported_years
     doc: dict[str, Any] = json.loads(read_cassette("subaru", "solterra_90210_r50_inventory.json"))
     items = doc["pagedListWrapper"]["items"]
     doc["pagedListWrapper"]["items"] = [
-        {**items[0], "vinNumber": "JTMZZZZZ0VA000004", "year": 2024},
+        {**items[0], "vinNumber": "JTMZZZZZ0VA000004", "year": below},
+        {**items[0], "vinNumber": "JTMZZZZZ0VA000006", "year": unlisted},
         *items,
     ]
-    parsed = SubaruAdapter().parse([_dealers_resp(), json_upstream_response(doc)], _query(catalog))
-    assert "JTMZZZZZ0VA000004" not in {v.vin for v in parsed.vehicles}
+    query = _query(catalog)
+    adapter = SubaruAdapter()
+    parsed = adapter.parse([_dealers_resp(), json_upstream_response(doc)], query)
+    clock = FixedClock(datetime(2026, 12, 13, 15, 0, tzinfo=UTC))
+    drift = DriftTracker(clock=clock, version="test")
+    make = catalog.make("subaru")
+    assert make is not None
+    resp = normalize_inventory(
+        parsed=parsed,
+        catalog=catalog,
+        make=make,
+        model=model,
+        adapter=adapter,
+        query=query,
+        geo_resolver=GeoResolver(),
+        drift=drift,
+        fetched_at=clock.now(),
+        complete=True,
+        warnings=[],
+    )
+    vins = {v.vin for v in resp.vehicles}
+    assert "JTMZZZZZ0VA000004" not in vins
+    assert "JTMZZZZZ0VA000006" in vins
+    assert any(
+        e["driftKind"] == "UNLISTED_MODEL_YEAR" and e["driftValue"] == f"solterra:{unlisted}"
+        for e in drift.events
+    )
 
 
 def test_non_electric_rows_are_excluded(catalog: Catalog) -> None:
@@ -365,6 +400,7 @@ def test_detail_500_that_is_not_the_aem_unknown_vin_page_is_an_upstream_error() 
         (b"", "text/plain"),
         (b'{"error":"boom"}', "application/json"),
         (b"<html><body>Bad gateway</body></html>", "text/html"),
+        (AEM_UNKNOWN_VIN_HTML, "application/json"),
     ):
         resp = UpstreamResponse(status_code=500, headers={"content-type": ctype}, body=body)
         with pytest.raises(UpstreamStatusError):

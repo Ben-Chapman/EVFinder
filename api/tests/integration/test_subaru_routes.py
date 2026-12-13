@@ -186,7 +186,9 @@ async def test_inventory_post_failure_is_an_error_and_is_never_cached() -> None:
     slow.send = _timeout_post  # type: ignore[method-assign]
     async with asgi_client(_app(slow)) as client:
         res = await client.get(SOLTERRA_90210)
-        assert res.status_code in (502, 504)
+        # Extra requests swallow timeouts into a failed-page count, so the adapter sees a missing
+        # response and raises a payload error (502); only the first request maps to 504.
+        assert res.status_code == 502
         assert res.headers["cache-control"] == "no-store"
 
 
