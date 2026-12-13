@@ -40,6 +40,7 @@ from tests.support.adapter_contract import (
     assert_adapter_rejects_challenge_html,
 )
 from tests.support.cassettes import read_cassette
+from tests.support.euro_cassettes import AEM_UNKNOWN_VIN_HTML
 
 DETAIL_VIN = "JTMBEAGC6VA001543"
 
@@ -227,7 +228,9 @@ def test_parse_detail_unknown_vin_is_not_listed(catalog: Catalog) -> None:
     adapter = SubaruAdapter()
     for status in (404, 500):
         resp = UpstreamResponse(
-            status_code=status, headers={"content-type": "text/html"}, body=b"<html>AEM 500</html>"
+            status_code=status,
+            headers={"content-type": "text/html; charset=utf-8"},
+            body=AEM_UNKNOWN_VIN_HTML,
         )
         detail = adapter.parse_detail(DETAIL_VIN, resp, ref=None, model=None)
         assert detail is not None and detail.not_listed
@@ -239,3 +242,130 @@ def test_parse_detail_unknown_vin_is_not_listed(catalog: Catalog) -> None:
     assert other.not_listed
     with pytest.raises(UpstreamPayloadError):
         adapter.parse_detail(DETAIL_VIN, json_upstream_response([]), ref=None, model=None)
+
+
+def test_inventory_post_missing_with_dealers_in_radius_raises(catalog: Catalog) -> None:
+    with pytest.raises(UpstreamPayloadError):
+        SubaruAdapter().parse([_dealers_resp()], _query(catalog))
+
+
+def test_msrp_is_total_msrp_so_discounts_are_not_markups(catalog: Catalog) -> None:
+    doc = json.loads(read_cassette("subaru", "solterra_90210_r50_inventory.json"))
+    by_vin = {i["vinNumber"]: i for i in doc["pagedListWrapper"]["items"]}
+    parsed = SubaruAdapter().parse([_dealers_resp(), _inventory_resp()], _query(catalog))
+    discounted = [
+        v for v in parsed.vehicles if by_vin[v.vin]["internetPrice"] < by_vin[v.vin]["tsrp"]
+    ]
+    assert discounted, "cassette must include a vehicle priced below its total MSRP"
+    for v in discounted:
+        assert v.msrp == by_vin[v.vin]["tsrp"]
+        assert v.msrp is not None
+        assert v.advertised_price is not None and v.advertised_price < v.msrp
+
+
+def test_rows_from_dealers_outside_the_radius_are_dropped(catalog: Catalog) -> None:
+    doc: dict[str, Any] = json.loads(read_cassette("subaru", "solterra_90210_r50_inventory.json"))
+    dealers = json.loads(read_cassette("subaru", "dealers_90210_r50.json"))
+    far = next(e["dealer"]["id"] for e in dealers if e["distance"] > 30)
+    items = doc["pagedListWrapper"]["items"]
+    doc["pagedListWrapper"]["items"] = [
+        {**items[0], "vinNumber": "JTMZZZZZ0VA000002", "dealerCode": far},
+        {**items[0], "vinNumber": "JTMZZZZZ0VA000003", "dealerCode": "NOSUCH"},
+        *items,
+    ]
+    parsed = SubaruAdapter().parse(
+        [_dealers_resp(), json_upstream_response(doc)], _query(catalog, radius=10)
+    )
+    vins = {v.vin for v in parsed.vehicles}
+    assert not vins & {"JTMZZZZZ0VA000002", "JTMZZZZZ0VA000003"}
+    assert all(v.distance_miles is not None and v.distance_miles <= 10 for v in parsed.vehicles)
+
+
+def test_radius_compares_unrounded_distance(catalog: Catalog) -> None:
+    dealers = json.loads(read_cassette("subaru", "dealers_90210_r50.json"))[:1]
+    dealers[0]["distance"] = 25.004
+    resp = json_upstream_response(dealers)
+    adapter = SubaruAdapter()
+    assert adapter.next_requests(resp, _query(catalog, radius=25), max_pages=3) == []
+    assert adapter.next_requests(resp, _query(catalog, radius=26), max_pages=3)
+
+
+def test_model_years_outside_the_catalog_window_are_excluded(catalog: Catalog) -> None:
+    doc: dict[str, Any] = json.loads(read_cassette("subaru", "solterra_90210_r50_inventory.json"))
+    items = doc["pagedListWrapper"]["items"]
+    doc["pagedListWrapper"]["items"] = [
+        {**items[0], "vinNumber": "JTMZZZZZ0VA000004", "year": 2024},
+        *items,
+    ]
+    parsed = SubaruAdapter().parse([_dealers_resp(), json_upstream_response(doc)], _query(catalog))
+    assert "JTMZZZZZ0VA000004" not in {v.vin for v in parsed.vehicles}
+
+
+def test_non_electric_rows_are_excluded(catalog: Catalog) -> None:
+    doc: dict[str, Any] = json.loads(read_cassette("subaru", "solterra_90210_r50_inventory.json"))
+    items = doc["pagedListWrapper"]["items"]
+    doc["pagedListWrapper"]["items"] = [
+        {**items[0], "vinNumber": "JTMZZZZZ0VA000005", "fuel": "Gas"},
+        *items,
+    ]
+    parsed = SubaruAdapter().parse([_dealers_resp(), json_upstream_response(doc)], _query(catalog))
+    assert "JTMZZZZZ0VA000005" not in {v.vin for v in parsed.vehicles}
+
+
+def test_truncation_is_reported_once_through_window_cap(catalog: Catalog) -> None:
+    doc: dict[str, Any] = json.loads(read_cassette("subaru", "solterra_90210_r50_inventory.json"))
+    adapter = SubaruAdapter()
+    whole = adapter.parse([_dealers_resp(), json_upstream_response(doc)], _query(catalog))
+    assert whole.window_capped is False
+    doc["pagedListWrapper"]["pager"].update({"totalItems": 1200, "totalPages": 3})
+    capped = adapter.parse([_dealers_resp(), json_upstream_response(doc)], _query(catalog))
+    assert capped.window_capped is True
+    assert capped.total_pages == 1
+
+
+@pytest.mark.parametrize(
+    "mutation", [{"modelCode": "FOR"}, {"modelCode": ""}, {"fuel": "Gasoline"}]
+)
+def test_detail_rejects_non_bev_payloads_even_with_a_model_ref(
+    mutation: dict[str, str],
+) -> None:
+    doc = {**json.loads(read_cassette("subaru", "vin_detail.json")), **mutation}
+    detail = SubaruAdapter().parse_detail(
+        DETAIL_VIN,
+        json_upstream_response(doc),
+        ref={"model_slug": "solterra"},
+        model=None,
+    )
+    assert detail.not_listed and detail.vehicle is None
+
+
+def test_detail_rejects_model_mismatching_the_ref() -> None:
+    detail = SubaruAdapter().parse_detail(
+        DETAIL_VIN,
+        json_upstream_response(json.loads(read_cassette("subaru", "vin_detail.json"))),
+        ref={"model_slug": "uncharted"},
+    )
+    assert detail.not_listed
+
+
+def test_detail_names_the_dealer_from_the_payload() -> None:
+    detail = SubaruAdapter().parse_detail(
+        DETAIL_VIN,
+        json_upstream_response(json.loads(read_cassette("subaru", "vin_detail.json"))),
+    )
+    assert detail.vehicle is not None and detail.vehicle.dealer is not None
+    assert detail.vehicle.dealer.raw_code == "406037"
+    assert detail.vehicle.dealer.name == "Santa Monica Subaru"
+    assert not any(d.kind == "UNKNOWN_DEALER" for d in detail.drift)
+
+
+def test_detail_500_that_is_not_the_aem_unknown_vin_page_is_an_upstream_error() -> None:
+    adapter = SubaruAdapter()
+    for body, ctype in (
+        (b"", "text/plain"),
+        (b'{"error":"boom"}', "application/json"),
+        (b"<html><body>Bad gateway</body></html>", "text/html"),
+    ):
+        resp = UpstreamResponse(status_code=500, headers={"content-type": ctype}, body=body)
+        with pytest.raises(UpstreamStatusError):
+            adapter.parse_detail(DETAIL_VIN, resp)

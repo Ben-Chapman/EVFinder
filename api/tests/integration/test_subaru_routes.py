@@ -22,6 +22,7 @@ from typing import Any
 
 from evfinder.adapters.subaru import SubaruAdapter
 from evfinder.clock import FixedClock
+from evfinder.upstream.types import UpstreamRequest, UpstreamResponse, UpstreamTimeoutError
 from tests.support.cassettes import CassetteTransport, read_cassette
 from tests.support.euro_app import FIXED_NOW, asgi_client, build_app
 from tests.support.euro_cassettes import (
@@ -152,3 +153,55 @@ async def test_vin_detail_unlisted_and_invalid() -> None:
         calls = transport.call_count(host=SUBARU_HOST)
         assert (await client.get("/api/v1/vin/subaru/SHORTVIN")).status_code == 422
         assert transport.call_count(host=SUBARU_HOST) == calls
+
+
+async def test_inventory_post_failure_is_an_error_and_is_never_cached() -> None:
+    # 500 on the inventory POST (dealer lookup succeeded) -> 502, not an empty cached 200.
+    failing = _transport()
+    failing.inject_fault(
+        "status",
+        host=SUBARU_HOST,
+        status_code=500,
+        predicate=lambda r: r.method == "POST",
+    )
+    async with asgi_client(_app(failing)) as client:
+        res = await client.get(SOLTERRA_90210)
+        assert res.status_code == 502
+        assert res.headers["cache-control"] == "no-store"
+        # A retry hits upstream again: the failure was not stored.
+        await client.get(SOLTERRA_90210)
+    assert len(_inventory_posts(failing)) >= 2
+
+    # Timeout on the inventory POST -> 5xx error, no-store.
+    slow = _transport()
+    orig_send = slow.send
+
+    async def _timeout_post(
+        req: UpstreamRequest, *, read_timeout: float | None = None
+    ) -> UpstreamResponse:
+        if req.method == "POST":
+            raise UpstreamTimeoutError("Simulated inventory timeout")
+        return await orig_send(req, read_timeout=read_timeout)
+
+    slow.send = _timeout_post  # type: ignore[method-assign]
+    async with asgi_client(_app(slow)) as client:
+        res = await client.get(SOLTERRA_90210)
+        assert res.status_code in (502, 504)
+        assert res.headers["cache-control"] == "no-store"
+
+
+async def test_standalone_vin_detail_carries_the_dealer() -> None:
+    transport = _transport()
+    async with asgi_client(_app(transport)) as client:
+        body = (await client.get(f"/api/v1/vin/subaru/{SUBARU_DETAIL_VIN}")).json()
+    dealer = body["listing"]["dealer"]
+    assert dealer is not None
+    assert dealer["name"] == "Santa Monica Subaru"
+
+
+async def test_vin_detail_upstream_outage_is_502_not_unlisted() -> None:
+    transport = _transport()
+    transport.inject_fault("status", host=SUBARU_HOST, status_code=500)
+    async with asgi_client(_app(transport)) as client:
+        res = await client.get(f"/api/v1/vin/subaru/{SUBARU_DETAIL_VIN}")
+    assert res.status_code == 502

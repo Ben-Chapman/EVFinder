@@ -13,7 +13,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""Offline cassette routing for the European makes (Audi, BMW, Mercedes-Benz, Volkswagen).
+"""Offline cassette routing for the Audi, BMW, Mercedes-Benz, Subaru and Volkswagen adapters.
 
 One fake upstream per make, built on ``CassetteTransport`` and the scrubbed cassettes under
 ``api/tests/contract/cassettes/<make>/``. Shared by the integration tests and the offline E2E fixture
@@ -41,6 +41,13 @@ METRO_ZIPS: tuple[str, ...] = ("90210", "10001", "60601", "33101", "98101", "857
 _CENTROID_TOLERANCE_DEG = 0.02
 
 JSON_HEADERS = {"content-type": "application/json"}
+
+
+AEM_UNKNOWN_VIN_HTML = (
+    b'<!DOCTYPE html><html><head><link href="https://errors.adobeaemcloud.com/src.status.css">'
+    b"</head><body><noscript>AEM Cloud Service.</noscript>"
+    b'<div id="root" status="500" healthy="1"></div></body></html>'
+)
 
 
 def json_response(body: bytes, *, status_code: int = 200) -> UpstreamResponse:
@@ -576,7 +583,11 @@ def register_subaru_routes(
             synthesized = _synthesize_subaru_detail(vin) if synthesize_detail else None
             if synthesized is not None:
                 return json_response(synthesized)
-            return json_response(b"<html><body>AEM Cloud Service.</body></html>", status_code=500)
+            return UpstreamResponse(
+                status_code=500,
+                headers={"content-type": "text/html; charset=utf-8"},
+                body=AEM_UNKNOWN_VIN_HTML,
+            )
 
         raise ValueError(f"Unexpected Subaru route: {path}")
 

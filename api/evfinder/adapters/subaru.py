@@ -32,7 +32,6 @@ from typing import Any
 from urllib.parse import urlsplit
 
 from evfinder.adapters.base import (
-    MALFORMED_PAGE,
     AdapterCapabilities,
     AdapterQuery,
     DriftObservation,
@@ -94,6 +93,8 @@ _SUBARU_MSRP_DISCLAIMER = (
     "businesses free to sell at any price they choose."
 )
 
+_STICKER_TOKEN_RE = re.compile(r"[A-Za-z0-9_-]+")
+_MALFORMED_RECORD = "MALFORMED_RECORD"
 _HTML_TAG_RE = re.compile(r"<[^>]*>")
 _HTML_DOC_RE = re.compile(r"^\s*(?:<!doctype\s+html|<html\b|<head\b|<body\b)", re.IGNORECASE)
 _AWD_TOKENS_RE = re.compile(r"all[- ]wheel|\bawd\b|dual[- ]motor", re.IGNORECASE)
@@ -105,7 +106,10 @@ def _as_dict(val: Any) -> dict[str, Any]:
 
 
 def _clean_str(val: Any) -> str | None:
-    """Strip markup (Subaru embeds ``<sup>&reg;</sup>``), decode entities, collapse whitespace."""
+    """Strip markup (Subaru embeds ``<sup>&reg;</sup>``), decode entities, collapse whitespace.
+
+    Never use for URLs: unescaping would corrupt query parameters such as ``&reg=``.
+    """
     if not isinstance(val, str):
         return None
     s = " ".join(html.unescape(_HTML_TAG_RE.sub("", val)).split())
@@ -169,12 +173,28 @@ def _subaru_image_url(raw: Any) -> str | None:
 def _window_sticker_url(raw: Any) -> str | None:
     """Prefix Subaru's relative sticker path; only the documented sticker route is accepted."""
     path = raw.strip() if isinstance(raw, str) else ""
-    if not path.startswith(_WINDOW_STICKER_PATH_PREFIX) or "?" in path or "#" in path:
+    if not path.startswith(_WINDOW_STICKER_PATH_PREFIX):
         return None
-    return f"{SUBARU_ORIGIN}{path}"
+    if not _STICKER_TOKEN_RE.fullmatch(path[len(_WINDOW_STICKER_PATH_PREFIX) :]):
+        return None
+    return normalize_https_url(f"{SUBARU_ORIGIN}{path}")
 
 
-def _derive_drivetrain(rec: dict[str, Any]) -> tuple[Drivetrain, str]:
+def _is_unknown_vin_500(resp: UpstreamResponse) -> bool:
+    """True only for Subaru's AEM error page on an unlisted VIN (observed 2026-12-13).
+
+    Live: HTTP 500, ``text/html``, the AEM Cloud Service error shell with ``status="500"`` and a
+    healthy origin (``healthy="1"``). Anything else (empty body, JSON, other HTML) is an outage.
+    """
+    if resp.status_code != 500:
+        return False
+    body = resp.body[:8192].decode("utf-8", errors="ignore")
+    return "adobeaemcloud.com" in body and 'status="500"' in body and 'healthy="1"' in body
+
+
+def _derive_drivetrain(
+    rec: dict[str, Any], drift: list[DriftObservation] | None = None
+) -> tuple[Drivetrain, str]:
     """Drivetrain from the detail ``drivetrain`` field, else trim/feature text.
 
     Search rows carry no drivetrain field. Every current Subaru BEV trim is all-wheel drive except
@@ -186,6 +206,8 @@ def _derive_drivetrain(rec: dict[str, Any]) -> tuple[Drivetrain, str]:
         return "FWD", "Front-Wheel Drive"
     if explicit == "AWD":
         return "AWD", "Symmetrical All-Wheel Drive"
+    if explicit and drift is not None:
+        drift.append(DriftObservation(kind="UNMAPPED_DRIVETRAIN", value=explicit))
     texts = [_clean_str(rec.get("trimName")) or ""]
     features = rec.get("keyFeatures")
     if isinstance(features, list):
@@ -225,11 +247,12 @@ def _parse_dealer_lookup(resp: UpstreamResponse) -> dict[str, tuple[RawDealer, f
                 state=_clean_str(addr.get("state")),
                 zip=zip_digits[:5] if len(zip_digits) >= 5 else None,
                 phone=_clean_str(dealer.get("phoneNumber")),
-                website_url=normalize_https_url(_clean_str(dealer.get("siteUrl"))),
+                website_url=normalize_https_url(_str_or_none(dealer.get("siteUrl"))),
                 lat=_float_or_none(loc.get("latitude")),
                 lon=_float_or_none(loc.get("longitude")),
             ),
-            round(distance, 2),
+            # Unrounded: the radius comparison must not let 25.004 mi pass a 25 mi search.
+            distance,
         )
     return dealers
 
@@ -238,6 +261,13 @@ def _in_radius(
     dealers: dict[str, tuple[RawDealer, float]], radius_mi: int
 ) -> dict[str, tuple[RawDealer, float]]:
     return {code: entry for code, entry in dealers.items() if entry[1] <= radius_mi}
+
+
+def _str_or_none(val: Any) -> str | None:
+    """Stripped string for URLs (no markup or entity handling)."""
+    if not isinstance(val, str):
+        return None
+    return val.strip() or None
 
 
 def _row_media(rec: dict[str, Any]) -> Media:
@@ -289,8 +319,7 @@ class SubaruAdapter:
         notes=(
             "Read-only adapter that honours robots.txt (never requests /rawdata/), makes at most "
             "3 upstream requests per search, caches for 1 hour, hotlinks images and links out to "
-            "each retailer's own page. Approved by the owner on 2026-12-13 despite the Subaru "
-            "Online Conditions of Use 'Prohibited Uses' automated-tool clause (spec §9 Q40)."
+            "each retailer's own page (UPS-010)."
         ),
     )
 
@@ -359,8 +388,12 @@ class SubaruAdapter:
             return ParsedInventory(vehicles=(), total_reported=0, total_pages=0)
 
         dealers = _in_radius(_parse_dealer_lookup(responses[0]), self._radius(q))
-        if len(responses) < 2 or not dealers:
+        if not dealers:
+            # No retailer inside the radius: a genuine empty result, no inventory call was made.
             return ParsedInventory(vehicles=(), total_reported=0, total_pages=0)
+        if len(responses) < 2:
+            # The inventory POST failed or timed out: never turn that into a cached empty 200.
+            raise UpstreamPayloadError("Subaru inventory response is missing (request failed).")
 
         resp = responses[1]
         _check_not_challenge(resp)
@@ -381,27 +414,41 @@ class SubaruAdapter:
         model_code = q.model.upstream.get("modelCode")
         for idx, rec in enumerate(items):
             if not isinstance(rec, dict):
-                drift.append(DriftObservation(kind=MALFORMED_PAGE, value=f"item:{idx}"))
+                drift.append(DriftObservation(kind=_MALFORMED_RECORD, value=f"item:{idx}"))
                 continue
             if model_code and (_clean_str(rec.get("modelCode")) or "").upper() != model_code:
                 continue
+            fuel = _clean_str(rec.get("fuel"))
+            if fuel and "electric" not in fuel.lower():
+                continue
+            year = _int_or_none(rec.get("year"))
+            if year is not None and q.years and year not in q.years:
+                continue
             dealer_code = _clean_str(rec.get("dealerCode"))
             known = dealers.get(dealer_code) if dealer_code else None
+            if known is None:
+                # Not a retailer inside the searched radius (unknown or farther away): drop it.
+                continue
             vehicle = self._parse_vehicle_record(
                 rec,
                 expected_slug=q.model.slug,
-                dealer=known[0] if known else None,
-                distance=known[1] if known else None,
+                dealer=known[0],
+                distance=round(known[1], 2),
                 drift=drift,
             )
             if vehicle is not None:
                 vehicles.append(vehicle)
 
+        pager_pages = _int_or_none(pager.get("totalPages")) or 1
+        truncated = pager_pages > 1 or (
+            total_reported is not None and total_reported > INVENTORY_PAGE_SIZE
+        )
         return ParsedInventory(
             vehicles=tuple(vehicles),
             total_reported=total_reported,
-            total_pages=max(1, _int_or_none(pager.get("totalPages")) or 1),
-            window_capped=total_reported is not None and total_reported > len(items),
+            # Truncation is reported once, through window_capped (not also as a page cap).
+            total_pages=1,
+            window_capped=truncated,
             drift=tuple(drift),
         )
 
@@ -412,7 +459,6 @@ class SubaruAdapter:
         expected_slug: str | None,
         dealer: RawDealer | None,
         distance: float | None,
-        identify_unknown_dealer: bool = True,
         drift: list[DriftObservation],
     ) -> RawVehicle | None:
         vin = normalize_vin(rec.get("vinNumber") if isinstance(rec.get("vinNumber"), str) else None)
@@ -424,21 +470,18 @@ class SubaruAdapter:
             drift.append(DriftObservation(kind="MISSING_MODEL_YEAR", value=vin))
             return None
 
-        dt_code, dt_label = _derive_drivetrain(rec)
+        dt_code, dt_label = _derive_drivetrain(rec, drift)
         exterior = _as_dict(rec.get("exteriorColor"))
         interior = _as_dict(rec.get("interiorColor"))
         links = Links(
-            dealer_vehicle_page=normalize_https_url(_clean_str(rec.get("detailsUrl"))),
+            dealer_vehicle_page=normalize_https_url(_str_or_none(rec.get("detailsUrl"))),
             window_sticker=_window_sticker_url(rec.get("windowstickerUrl")),
         )
         dealer_code = _clean_str(rec.get("dealerCode"))
-        if dealer is None and dealer_code and identify_unknown_dealer:
-            # Not in the lookup (should not happen for a requested dealer): keep identity only.
-            dealer = RawDealer(
-                raw_code=dealer_code, name=_clean_str(rec.get("dealership")) or "Subaru Retailer"
-            )
-            drift.append(DriftObservation(kind="UNKNOWN_DEALER", value=dealer_code))
-        in_transit = rec.get("inTransit") is True
+        in_transit_raw = rec.get("inTransit")
+        if in_transit_raw is not None and not isinstance(in_transit_raw, bool):
+            drift.append(DriftObservation(kind="UNMAPPED_STATUS", value=str(in_transit_raw)))
+        in_transit = in_transit_raw is True
 
         return RawVehicle(
             vin=vin,
@@ -451,7 +494,8 @@ class SubaruAdapter:
             interior_color=_clean_str(interior.get("name")),
             drivetrain=dt_code,
             drivetrain_label=dt_label,
-            msrp=_positive_float(rec.get("msrp")),
+            # Total MSRP incl. destination (tsrp) is what internetPrice is compared against.
+            msrp=_positive_float(rec.get("tsrp")) or _positive_float(rec.get("msrp")),
             advertised_price=_positive_float(rec.get("internetPrice")),
             availability_status="IN_TRANSIT" if in_transit else "IN_STOCK",
             availability_label="In transit" if in_transit else "In stock",
@@ -515,7 +559,7 @@ class SubaruAdapter:
 
         # Subaru answers an unknown/sold VIN with an HTML AEM 500 (observed 2026-12-13), so a 500
         # on a well-formed VIN means "no longer listed"; other HTML errors stay failures.
-        if response.status_code in (404, 500):
+        if response.status_code == 404 or _is_unknown_vin_500(response):
             return not_listed()
         _check_not_challenge(response)
         if response.status_code != 200:
@@ -531,20 +575,31 @@ class SubaruAdapter:
             return not_listed()
 
         drift: list[DriftObservation] = []
-        slug = fallback_slug or _MODEL_SLUG_BY_CODE.get(
-            (_clean_str(payload.get("modelCode")) or "").upper()
+        # Every catalog model is a BEV: the payload's own model code and fuel decide, whatever
+        # ref/model the caller supplied.
+        slug = _MODEL_SLUG_BY_CODE.get((_clean_str(payload.get("modelCode")) or "").upper())
+        fuel = _clean_str(payload.get("fuel"))
+        if slug is None or (fuel and "electric" not in fuel.lower()):
+            return not_listed()
+        if fallback_slug and fallback_slug != slug:
+            return not_listed()
+        dealer_code = _clean_str(payload.get("dealerCode"))
+        dealer_name = _clean_str(payload.get("dealership"))
+        # Identity only: the VIN index (search time) supplies address and coordinates when present.
+        dealer = (
+            RawDealer(raw_code=dealer_code, name=dealer_name or "Subaru Retailer")
+            if dealer_code
+            else None
         )
         raw_vehicle = self._parse_vehicle_record(
             payload,
             expected_slug=slug,
-            dealer=None,
+            dealer=dealer,
             distance=None,
-            # The VIN index supplies the full dealer (address, coordinates) from search time.
-            identify_unknown_dealer=False,
             drift=drift,
         )
         if raw_vehicle is None:
-            return not_listed()
+            raise UpstreamPayloadError("Subaru VIN detail payload is missing required fields.")
         return ParsedDetail(
             vin=norm_vin,
             model_slug=slug,
@@ -604,14 +659,15 @@ class SubaruAdapter:
                 items.append(DetailItem(section=section, label=label, value="\n".join(kept)))
 
         # Pricing
-        if raw.msrp is not None:
-            add("Pricing", "MSRP", format_currency(raw.msrp))
+        base_msrp = _positive_float(rec.get("msrp"))
+        if base_msrp is not None:
+            add("Pricing", "Base MSRP", format_currency(base_msrp))
         destination = _positive_float(rec.get("destinationFee"))
         if destination is not None:
             add("Pricing", "Destination & Delivery", format_currency(destination))
         tsrp = _positive_float(rec.get("tsrp"))
         if tsrp is not None:
-            add("Pricing", "Total Suggested Retail", format_currency(tsrp))
+            add("Pricing", "Total MSRP", format_currency(tsrp))
         if raw.advertised_price is not None:
             add("Pricing", "Retailer Internet Price", format_currency(raw.advertised_price))
 
@@ -640,6 +696,7 @@ class SubaruAdapter:
                 _clean_str(_as_dict(f).get("consumername")) or _clean_str(_as_dict(f).get("name"))
                 for f in package_features
             ]
+        feature_lines = [line for line in feature_lines if line]
         if package_name:
             label = (
                 f"{package_name} ({format_currency(package_price)})"
@@ -656,6 +713,17 @@ class SubaruAdapter:
                 "Options & packages",
                 "Key Features",
                 [_clean_str(_as_dict(f).get("name")) for f in key_features],
+            )
+
+        accessories = rec.get("accessories")
+        if isinstance(accessories, list):
+            add_lines(
+                "Options & packages",
+                "Accessories",
+                [
+                    _clean_str(a) if isinstance(a, str) else _clean_str(_as_dict(a).get("name"))
+                    for a in accessories
+                ],
             )
 
         # Order & production

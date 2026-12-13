@@ -250,6 +250,7 @@ _GENERIC_DOMAINS: frozenset[str] = frozenset(
         "kia.com",
         "linkedin.com",
         "mapquest.com",
+        "subaru.com",
         "twitter.com",
         "vw.com",
         "x.com",
