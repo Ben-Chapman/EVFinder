@@ -28,7 +28,7 @@ export function consoleBanner(version: string = appVersion): string {
 The EVFinder release version ${version}
 
 ███████      Hey There!
-██           Found a bug? -> ${REPO_URL}/issues/new?template=bug_report.md
+██           Found a bug? -> ${REPO_URL}/issues/new
 █████
 ██           Are you good with the Internet, software development and whatnot?
 ███████      Come help out -> ${REPO_URL}
