@@ -296,3 +296,17 @@ def test_optimize_images_workflow_hardening_and_triggers() -> None:
         "git fetch --no-tags origin" in script and "refs/remotes/origin/${BASE_REF}" in script
         for script in run_blocks
     )
+
+
+def test_cloudbuild_release_purges_cloudflare_after_deploy() -> None:
+    """Edge-cached HTML references this build's bundles, so each release purges the CDN zone."""
+    cfg = _load_yaml(_REPO_ROOT / "cloudbuild.yaml")
+    purge = next(step for step in cfg["steps"] if step["id"] == "purge-cdn")
+
+    assert purge["waitFor"] == ["deploy-prod"]
+    assert purge["secretEnv"] == ["CF_API_TOKEN"]
+    assert '{"purge_everything":true}' in purge["args"][-1]
+    assert {
+        "versionName": "projects/${PROJECT_ID}/secrets/CFPURGE/versions/latest",
+        "env": "CF_API_TOKEN",
+    } in cfg["availableSecrets"]["secretManager"]

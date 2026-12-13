@@ -9,6 +9,7 @@ substitutions:
   _CACHE_GCS_BUCKET: "evfinder-cache"
   _PROD_AUTH_HEADER_SECRET: "evfinder-prod-edge-auth-header"
   _PROD_AUTH_VALUE_SECRET: "evfinder-prod-edge-auth-secret"
+  _CF_ZONE_ID: "2e37c62ea5fcb36c80deb11ec8c6e7be"
 
 steps:
   - id: "docker-build"
@@ -61,8 +62,32 @@ steps:
     waitFor:
       - "docker-push"
 
+  # Prerendered `/` and model pages are edge-cached by Cloudflare (s-maxage) and reference this
+  # build's hashed bundles: purge the zone once the new revision serves traffic.
+  - id: "purge-cdn"
+    name: "gcr.io/google.com/cloudsdktool/cloud-sdk:slim"
+    entrypoint: "bash"
+    secretEnv:
+      - "CF_API_TOKEN"
+    args:
+      - "-c"
+      - >-
+        test -n "${_CF_ZONE_ID}" || { echo "purge-cdn: _CF_ZONE_ID is not set" >&2; exit 1; };
+        curl -sS --fail-with-body --retry 3 -X POST
+        "https://api.cloudflare.com/client/v4/zones/${_CF_ZONE_ID}/purge_cache"
+        -H "Authorization: Bearer $$CF_API_TOKEN"
+        -H "Content-Type: application/json"
+        --data '{"purge_everything":true}'
+    waitFor:
+      - "deploy-prod"
+
 images:
   - "${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_ARTIFACT_REPO}/evfinder:${TAG_NAME}"
+
+availableSecrets:
+  secretManager:
+    - versionName: "projects/${PROJECT_ID}/secrets/CFPURGE/versions/latest"
+      env: "CF_API_TOKEN"
 
 options:
   logging: CLOUD_LOGGING_ONLY
