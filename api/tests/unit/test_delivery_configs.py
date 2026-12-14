@@ -24,6 +24,9 @@ from pathlib import Path
 from typing import Any
 
 import yaml
+from pydantic import SecretStr
+
+from evfinder.settings import Settings
 
 _REPO_ROOT = Path(__file__).resolve().parents[3]
 
@@ -221,6 +224,28 @@ def test_gcs_cache_lifecycle_and_bucket_env_vars() -> None:
         assert any(
             "EVF_CACHE_GCS_BUCKET=${_CACHE_GCS_BUCKET}" in str(a) for a in deploy_steps[0]["args"]
         )
+
+
+def test_both_deploys_send_gm_through_the_relay() -> None:
+    """§9 Q41: Cloud Run egress gets 403 from GM, so every deploy must configure the relay."""
+    for name in ("cloudbuild-pr.yaml", "cloudbuild.yaml"):
+        cfg = _load_yaml(_REPO_ROOT / name)
+        subs = cfg["substitutions"]
+        Settings(
+            env="test",
+            edge_auth_enabled=False,
+            gm_relay_url=subs["_GM_RELAY_URL"],
+            gm_relay_key=SecretStr("k"),
+        )
+        assert subs["_GM_RELAY_KEY_SECRET"] == "evfinder-gm-relay-key"
+        (deploy,) = [
+            s for s in cfg["steps"] if s.get("args", [])[:3] == ["gcloud", "run", "deploy"]
+        ]
+        args = deploy["args"]
+        env = args[args.index("--set-env-vars") + 1].split(",")
+        secrets = args[args.index("--set-secrets") + 1].split(",")
+        assert "EVF_GM_RELAY_URL=${_GM_RELAY_URL}" in env
+        assert "EVF_GM_RELAY_KEY=${_GM_RELAY_KEY_SECRET}:latest" in secrets
 
 
 def test_optimize_images_workflow_hardening_and_triggers() -> None:

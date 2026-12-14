@@ -79,6 +79,42 @@ def test_local_and_test_allow_disabling_edge_auth() -> None:
     assert s_test.env == "test"
 
 
+def test_gm_relay_settings_need_both_values_and_a_bare_https_origin(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setenv("EVF_GM_RELAY_URL", " ")
+    monkeypatch.setenv("EVF_GM_RELAY_KEY", "")
+    blank = Settings(env="test", edge_auth_enabled=False)
+    assert blank.gm_relay_url is None and blank.gm_relay_key is None
+    blank_secret = Settings(env="test", edge_auth_enabled=False, gm_relay_key=SecretStr("  "))
+    assert blank_secret.gm_relay_key is None
+
+    key = SecretStr("relay-k3y")
+    for url in ["https://gm-relay.example.workers.dev", "https://gm-relay.example.workers.dev/"]:
+        ok = Settings(env="test", edge_auth_enabled=False, gm_relay_url=url, gm_relay_key=key)
+        assert ok.gm_relay_url == url
+        assert "relay-k3y" not in repr(ok)
+    for url, k in [
+        ("https://gm-relay.example.workers.dev", SecretStr("k\n")),
+        ("https://gm-relay.example.workers.dev", SecretStr("a b")),
+        ("https://gm-relay.example.workers.dev?", key),
+        ("https://gm-relay.example.workers.dev/#", key),
+        ("https://@gm-relay.example.workers.dev", key),
+        ("https://gm-relay.example.workers.dev:99999", key),
+        ("https://gm-relay.example.workers.dev:", key),
+        ("https://gm-relay.example.workers.dev\n", key),
+        ("https://gm-relay.example.workers.dev", None),
+        (None, key),
+        ("http://gm-relay.example.workers.dev", key),
+        ("https://gm-relay.example.workers.dev/chevrolet", key),
+        ("https://gm-relay.example.workers.dev/?x=1", key),
+        ("https://user:pw@gm-relay.example.workers.dev", key),
+        ("https://", key),
+    ]:
+        with pytest.raises(SettingsError):
+            Settings(env="test", edge_auth_enabled=False, gm_relay_url=url, gm_relay_key=k)
+
+
 def test_load_settings_from_env(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("EVF_ENV", "production")
     monkeypatch.setenv("EVF_VERSION", "2.0.0")

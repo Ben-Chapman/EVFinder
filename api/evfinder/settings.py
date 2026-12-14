@@ -28,6 +28,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 _HEADER_TOKEN = re.compile(r"^[!#$%&'*+.^_`|~0-9A-Za-z-]+$")
 _DISALLOWED_URL_CHARS_RE = re.compile(r"[\s\x00-\x1f\x7f;,]")
+_DISALLOWED_HEADER_VALUE_RE = re.compile(r"[\s\x00-\x1f\x7f]")
 _HOSTNAME_RE = re.compile(
     r"^(?=.{1,253}$)[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)*$"
 )
@@ -160,6 +161,17 @@ class Settings(BaseSettings):
     vw_bff_api_key: SecretStr | None = None
     vw_config_ttl_seconds: int = Field(default=6 * 60 * 60, ge=60)
 
+    # §9 Q41: GM rejects Google Cloud egress, so GM AEC calls go through our Cloudflare Worker
+    # (relay/gm-relay) when both are set. Unset means GM is called directly.
+    gm_relay_url: str | None = None
+    gm_relay_key: SecretStr | None = None
+
+    @field_validator("gm_relay_url", "gm_relay_key", mode="before")
+    @classmethod
+    def _blank_is_unset(cls, value: object) -> object:
+        raw = value.get_secret_value() if isinstance(value, SecretStr) else value
+        return None if isinstance(raw, str) and not raw.strip() else value
+
     @field_validator("adapter_page_sizes", "adapter_read_timeouts", mode="before")
     @classmethod
     def _normalize_adapter_override_keys(cls, value: object) -> object:
@@ -219,6 +231,23 @@ class Settings(BaseSettings):
         for aid, timeout in self.adapter_read_timeouts.items():
             if not aid.strip() or timeout <= 0:
                 raise SettingsError(f"EVF_ADAPTER_READ_TIMEOUTS[{aid!r}] must be > 0.")
+        if (self.gm_relay_url is None) != (self.gm_relay_key is None):
+            raise SettingsError("EVF_GM_RELAY_URL and EVF_GM_RELAY_KEY must be set together.")
+        if self.gm_relay_url is not None:
+            bare = self.gm_relay_url.removesuffix("/")
+            try:
+                origin = parse_map_style_origin(bare)
+            except ValueError as exc:
+                raise SettingsError(f"EVF_GM_RELAY_URL {exc}.") from exc
+            # The parsed origin drops any path, '?' or '#', so a mismatch means one was present.
+            if origin is None or not origin.startswith("https://") or origin != bare.lower():
+                raise SettingsError("EVF_GM_RELAY_URL must be a bare https:// origin.")
+        if self.gm_relay_key is not None and _DISALLOWED_HEADER_VALUE_RE.search(
+            self.gm_relay_key.get_secret_value()
+        ):
+            raise SettingsError(
+                "EVF_GM_RELAY_KEY must not contain whitespace or control characters."
+            )
         return self
 
 
