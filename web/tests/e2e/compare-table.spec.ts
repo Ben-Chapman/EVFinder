@@ -32,37 +32,34 @@ import { assertZeroHorizontalOverflow, installOfflineRoutes } from './helpers.ts
  *   and persists open/closed strictly in sessionStorage (evf.filters.open.v1), never localStorage.
  */
 
+// Page width the table leaves to padding (closed) or padding plus the Filters sidebar (open). Measured
+// from the page's client width, so classic and overlay scrollbars give the same result.
 const DESKTOP_WIDTH_BASELINES = [
 	{
 		width: 1024,
 		height: 800,
-		closedChromium: 983,
-		closedWebkit: 998,
+		closedGutter: 26,
 		openScrolls: true
 	},
 	{
 		width: 1280,
 		height: 800,
-		closedChromium: 1231,
-		closedWebkit: 1246,
+		closedGutter: 34,
 		openScrolls: true
 	},
 	{
 		width: 1440,
 		height: 900,
-		closedChromium: 1391,
-		closedWebkit: 1406,
+		closedGutter: 34,
 		openScrolls: false,
-		openChromium: 1087,
-		openWebkit: 1102
+		openGutter: 338
 	}
 ] as const;
 
 test.describe('CompareTable VIN column, narrow Drive, and default-closed Filters (Q36)', () => {
 	for (const vp of DESKTOP_WIDTH_BASELINES) {
 		test(`${vp.width}x${vp.height}: single-line 14px headings (all 7 sort states), full VIN visible, zero overflow (closed & open Filters)`, async ({
-			page,
-			browserName
+			page
 		}) => {
 			await installOfflineRoutes(page);
 			await page.setViewportSize({ width: vp.width, height: vp.height });
@@ -117,6 +114,7 @@ test.describe('CompareTable VIN column, narrow Drive, and default-closed Filters
 					const vinCs = getComputedStyle(vinEl);
 					const priceSub = firstRow.querySelector('td.col-price .mt-0\\.5') as HTMLElement | null;
 					return {
+						pageClientWidth: document.documentElement.clientWidth,
 						wrapClientWidth: wrap.clientWidth,
 						wrapScrollWidth: wrap.scrollWidth,
 						tableClientWidth: tbl.clientWidth,
@@ -133,14 +131,7 @@ test.describe('CompareTable VIN column, narrow Drive, and default-closed Filters
 				expect(metrics.tableScrollWidth).toBe(metrics.tableClientWidth);
 				expect(metrics.tableClientWidth).toBe(metrics.wrapClientWidth);
 				expect(metrics.wrapScrollWidth).toBe(metrics.wrapClientWidth);
-				if (browserName === 'chromium') {
-					expect(metrics.tableClientWidth).toBe(vp.closedChromium);
-				} else if (browserName === 'webkit') {
-					expect(metrics.tableClientWidth).toBe(vp.closedWebkit);
-				} else {
-					expect(metrics.tableClientWidth).toBeLessThanOrEqual(vp.closedWebkit);
-					expect(metrics.tableClientWidth).toBeGreaterThanOrEqual(vp.closedChromium);
-				}
+				expect(metrics.tableClientWidth).toBe(metrics.pageClientWidth - vp.closedGutter);
 
 				expect(metrics.vinFullyVisible, `VIN fully visible @${vp.width}`).toBe(true);
 				expect(metrics.vinClipped, `VIN not clipped @${vp.width}`).toBe(false);
@@ -197,6 +188,7 @@ test.describe('CompareTable VIN column, narrow Drive, and default-closed Filters
 				const wrapR = wrap.getBoundingClientRect();
 				const vinR = vinEl.getBoundingClientRect();
 				return {
+					pageCW: document.documentElement.clientWidth,
 					wrapCW: wrap.clientWidth,
 					wrapSW: wrap.scrollWidth,
 					tblCW: tbl.clientWidth,
@@ -219,11 +211,7 @@ test.describe('CompareTable VIN column, narrow Drive, and default-closed Filters
 				expect(openMetrics.wrapSW).toBe(openMetrics.wrapCW);
 				expect(openMetrics.stickyPos).toBe('static');
 				expect(openMetrics.vinInWrapAfterScroll).toBe(true);
-				if (browserName === 'chromium') {
-					expect(openMetrics.tblCW).toBe(vp.openChromium);
-				} else if (browserName === 'webkit') {
-					expect(openMetrics.tblCW).toBe(vp.openWebkit);
-				}
+				expect(openMetrics.tblCW).toBe(openMetrics.pageCW - vp.openGutter);
 			}
 		});
 	}
