@@ -36,6 +36,7 @@ const MINI_IMAGE_HOST = 'mini.assets.shiftdigitalinventory.com';
 const ALLOWED_EXTERNAL_HOSTS = ['plausible.io', 'cartocdn.com', MINI_IMAGE_HOST];
 const PHONE_WIDTHS = [320, 390] as const;
 const SEARCH_PATH = '/inventory/mini/countryman-se-all4';
+const MINI_DETAIL_VIN = 'WMZ53GA09S7R64823';
 
 test.describe('MINI core E2E journeys', () => {
 	test('landing picker -> Countryman SE ALL4 search -> Builds, Map, Compare -> Window Sticker -> dealer listing', async ({
@@ -143,6 +144,36 @@ test.describe('MINI core E2E journeys', () => {
 				`MINI journey: unexpected third-party host ${host}`
 			).toBe(true);
 		}
+	});
+
+	test('bare standalone VIN link resolves to MINI via the WMZ WMI without an inventory search', async ({
+		page
+	}) => {
+		await installOfflineRoutes(page);
+		const consoleErrors: string[] = [];
+		const inventoryRequests: string[] = [];
+		const vinRequests: string[] = [];
+		page.on('console', (msg) => {
+			if (msg.type() === 'error') consoleErrors.push(msg.text());
+		});
+		page.on('request', (req) => {
+			if (req.url().includes('/api/v1/inventory/')) inventoryRequests.push(req.url());
+			if (req.url().includes('/api/v1/vin/')) vinRequests.push(new URL(req.url()).pathname);
+		});
+
+		await page.goto(`/search?vin=${MINI_DETAIL_VIN}`);
+		const dialog = page.getByRole('dialog');
+		await expect(dialog).toBeVisible();
+		await expect(dialog).toContainText(MINI_DETAIL_VIN);
+		await expect(dialog).toContainText('Countryman SE ALL4');
+		await expect(dialog).toContainText(/MINI of Universal City/i);
+		await expect(dialog.locator('.media.hero img').first()).toHaveAttribute(
+			'src',
+			new RegExp(`^https://${MINI_IMAGE_HOST}/`)
+		);
+		expect(vinRequests).toEqual([`/api/v1/vin/mini/${MINI_DETAIL_VIN}`]);
+		expect(inventoryRequests).toEqual([]);
+		expect(consoleErrors).toEqual([]);
 	});
 
 	test('no-inventory ZIP shows the empty state and widens the radius action', async ({ page }) => {
