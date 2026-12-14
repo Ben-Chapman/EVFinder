@@ -46,6 +46,8 @@ def test_catalog_loads_all_wave1_makes_in_alphabetical_order(catalog: Catalog) -
         "hyundai",
         "kia",
         "mercedes-benz",
+        "mini",
+        "subaru",
         "volkswagen",
     ]
 

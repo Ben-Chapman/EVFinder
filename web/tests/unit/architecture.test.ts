@@ -52,7 +52,7 @@ describe('web architecture boundaries (CAT-004, TST-001)', () => {
 		const uiFiles = allSrcFiles.filter(
 			(f) => f.includes('/components/') || f.includes('/routes/')
 		);
-		const makePattern = /\b(hyundai|kia|ford|bmw|chevrolet|audi|cadillac|genesis|gmc|volkswagen)\b/i;
+		const makePattern = /\b(hyundai|kia|ford|bmw|chevrolet|audi|cadillac|genesis|gmc|mini|volkswagen)\b/i;
 
 		for (const file of uiFiles) {
 			// Strip comments before checking executable/template text

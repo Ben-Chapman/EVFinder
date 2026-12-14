@@ -361,10 +361,21 @@ class VinDetailService:
         fetched_at = self._clock.now()
         dealer_code: str | None = None
         dealer_obj: Dealer | None = None
-        if parsed.vehicle.dealer is not None:
+        raw_dealer = parsed.vehicle.dealer
+        # A detail payload that names the retailer without an address or coordinates must not
+        # shadow the richer dealer captured at search time.
+        if (
+            raw_dealer is not None
+            and raw_dealer.address is None
+            and raw_dealer.lat is None
+            and index_entry is not None
+            and index_entry.dealer is not None
+        ):
+            raw_dealer = None
+        if raw_dealer is not None:
             dealer_code, dealer_obj = normalize_dealer(
                 make_slug=make.slug,
-                raw=parsed.vehicle.dealer,
+                raw=raw_dealer,
                 geo_resolver=self._geo_resolver,
                 geo_registry_allowed=adapter.policy.geo_registry_allowed,
                 drift=self._drift,

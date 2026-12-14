@@ -1,0 +1,46 @@
+# Make catalog entry (CAT-001). Validated by catalog.schema.json.
+slug: subaru
+name: "Subaru"
+brandColor: "#013c74"
+adapter: subaru
+availability:
+  enabled: true
+models:
+  - slug: "solterra"
+    displayName: "Solterra"
+    bodyStyle: "SUV"
+    lifecycle: active
+    commercial: false
+    supportedYears: [2025, 2026, 2027]
+    aliases: ["solterra", "subaru solterra"]
+    showcase:
+      - {file: "2027-subaru-solterra-1", focus: "74% 62%"}
+    upstream:
+      modelCode: "SOL"
+    capabilities: {hasDetail: true, hasWindowSticker: true, hasDealerVdp: true, needsGeo: false}
+  - slug: "trailseeker"
+    displayName: "Trailseeker"
+    bodyStyle: "SUV"
+    lifecycle: active
+    commercial: false
+    supportedYears: [2026, 2027]
+    aliases: ["trailseeker", "subaru trailseeker"]
+    showcase:
+      - {file: "2026-subaru-trailseeker-1", focus: "55% 62%"}
+      - {file: "2026-subaru-trailseeker-2", focus: "43% 62%"}
+    upstream:
+      modelCode: "TSK"
+    capabilities: {hasDetail: true, hasWindowSticker: true, hasDealerVdp: true, needsGeo: false}
+  - slug: "uncharted"
+    displayName: "Uncharted"
+    bodyStyle: "SUV"
+    lifecycle: active
+    commercial: false
+    supportedYears: [2026, 2027]
+    aliases: ["uncharted", "subaru uncharted"]
+    showcase:
+      - {file: "2026-subaru-uncharted-1", focus: "57% 62%"}
+      - {file: "2026-subaru-uncharted-2", focus: "61% 62%"}
+    upstream:
+      modelCode: "UNC"
+    capabilities: {hasDetail: true, hasWindowSticker: true, hasDealerVdp: true, needsGeo: false}
