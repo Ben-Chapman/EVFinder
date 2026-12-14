@@ -171,6 +171,18 @@ async def test_probe_egress_all_pass_recommends_httpx2_default() -> None:
     assert mb_req.params["withFilters"] == "true"
     assert mb_req.headers == {"Accept": "application/json"}
 
+    # MINI shares the BMW Group gateway: typed variables, BEV-only model codes, no forged origin.
+    mini_req = by_make["mini"]
+    assert mini_req.url == (
+        "https://www.miniusa.com/bin/services/gateway.inventory.json/v1/"
+        "inventory-search-service/graphql"
+    )
+    assert not {"referer", "origin"} & {h.lower() for h in mini_req.headers}
+    assert mini_req.json_body is not None
+    assert "brand: MI" in mini_req.json_body["query"]
+    assert mini_req.json_body["variables"]["filter"]["fuelTypes"] == ["E"]
+    assert "pagination" in mini_req.json_body["variables"]
+
     # Subaru probes only the dealer-distance lookup (one GET, no inventory POST, no forged headers).
     subaru_req = by_make["subaru"]
     assert subaru_req.method == "GET"
