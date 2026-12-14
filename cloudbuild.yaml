@@ -10,6 +10,9 @@ substitutions:
   _PROD_AUTH_HEADER_SECRET: "evfinder-prod-edge-auth-header"
   _PROD_AUTH_VALUE_SECRET: "evfinder-prod-edge-auth-secret"
   _CF_ZONE_ID: "2e37c62ea5fcb36c80deb11ec8c6e7be"
+  # §9 Q41: GM refuses Google Cloud egress, so GM calls go through the relay/gm-relay Worker.
+  _GM_RELAY_URL: "https://evfinder-gm-relay.evfinder-gm-relay.workers.dev"
+  _GM_RELAY_KEY_SECRET: "evfinder-gm-relay-key"
 
 steps:
   - id: "docker-build"
@@ -56,9 +59,9 @@ steps:
       - "32"
       - "--allow-unauthenticated"
       - "--set-env-vars"
-      - "EVF_ENV=production,EVF_VERSION=${TAG_NAME},EVF_SITE_ORIGIN=${_SITE_ORIGIN},EVF_CACHE_GCS_BUCKET=${_CACHE_GCS_BUCKET},EVF_MAX_INSTANCES=10"
+      - "EVF_ENV=production,EVF_VERSION=${TAG_NAME},EVF_SITE_ORIGIN=${_SITE_ORIGIN},EVF_CACHE_GCS_BUCKET=${_CACHE_GCS_BUCKET},EVF_MAX_INSTANCES=10,EVF_GM_RELAY_URL=${_GM_RELAY_URL}"
       - "--set-secrets"
-      - "EVF_EDGE_AUTH_HEADER=${_PROD_AUTH_HEADER_SECRET}:latest,EVF_EDGE_AUTH_SECRET=${_PROD_AUTH_VALUE_SECRET}:latest"
+      - "EVF_EDGE_AUTH_HEADER=${_PROD_AUTH_HEADER_SECRET}:latest,EVF_EDGE_AUTH_SECRET=${_PROD_AUTH_VALUE_SECRET}:latest,EVF_GM_RELAY_KEY=${_GM_RELAY_KEY_SECRET}:latest"
     waitFor:
       - "docker-push"
 
