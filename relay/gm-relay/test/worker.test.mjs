@@ -88,13 +88,21 @@ test("forwards an AEC search to the brand host with only the adapter's headers",
   });
 });
 
-test("relays the detail endpoint for each GM brand", async () => {
+test("relays search, facets and detail for each GM brand, uncached", async () => {
   for (const brand of ["chevrolet", "gmc", "cadillac"]) {
-    const path = `/${brand}/shopping/api/aec-cp-ims-apigateway/p/v1/vehicles/detail`;
-    const res = await worker.fetch(relayRequest(path), ENV);
-    assert.equal(res.status, 200);
-    assert.equal(calls.at(-1).url, `https://www.${brand}.com${path}`);
+    for (const endpoint of [
+      "aec-cp-discovery-api/p/v1/vehicles/search",
+      "aec-cp-discovery-api/p/v1/vehicles/facets",
+      "aec-cp-ims-apigateway/p/v1/vehicles/detail",
+    ]) {
+      const path = `/${brand}/shopping/api/${endpoint}`;
+      const res = await worker.fetch(relayRequest(path), ENV);
+      assert.equal(res.status, 200, path);
+      assert.equal(res.headers.get("cache-control"), "no-store");
+      assert.equal(calls.at(-1).url, `https://www.${brand}.com${path}`);
+    }
   }
+  assert.equal(calls.length, 9);
 });
 
 test("passes upstream errors through unchanged", async () => {
@@ -103,6 +111,24 @@ test("passes upstream errors through unchanged", async () => {
   assert.equal(res.status, 403);
   assert.equal(res.headers.get("retry-after"), "60");
   assert.equal(await res.text(), "denied");
+});
+
+test("returns a GM redirect as-is without its Location", async () => {
+  globalThis.fetch = async () =>
+    new Response(null, { status: 302, headers: { location: "https://evil.example/" } });
+  const res = await worker.fetch(relayRequest(SEARCH), ENV);
+  assert.equal(res.status, 302);
+  assert.equal(res.headers.get("location"), null);
+});
+
+test("answers a JSON 502 when GM cannot be reached", async () => {
+  globalThis.fetch = async () => {
+    throw new TypeError("network down");
+  };
+  const res = await worker.fetch(relayRequest(SEARCH), ENV);
+  assert.equal(res.status, 502);
+  assert.equal(res.headers.get("x-evf-relay"), "gm");
+  assert.deepEqual(await res.json(), { error: { code: "UPSTREAM_FETCH_FAILED" } });
 });
 
 test("rejects a missing or wrong key without calling GM", async () => {
@@ -114,8 +140,10 @@ test("rejects a missing or wrong key without calling GM", async () => {
 });
 
 test("refuses to run without a configured key", async () => {
-  const res = await worker.fetch(relayRequest(SEARCH, { key: "" }), {});
-  assert.equal(res.status, 503);
+  for (const env of [{}, { RELAY_KEY: "" }, { RELAY_KEY: "  " }]) {
+    const res = await worker.fetch(relayRequest(SEARCH, { key: env.RELAY_KEY ?? "" }), env);
+    assert.equal(res.status, 503);
+  }
   assert.equal(calls.length, 0);
 });
 
@@ -126,6 +154,8 @@ test("relays nothing outside the three AEC endpoints of the three GM brands", as
     SEARCH + "/extra",
     "/chevrolet/aec-cp-discovery-api/p/v1/vehicles/search",
     "/",
+    "/" + SEARCH,
+    SEARCH + "/",
     SEARCH + "?redirect=https://example.com",
   ]) {
     const res = await worker.fetch(relayRequest(path), ENV);
@@ -138,5 +168,34 @@ test("rejects other methods and oversized bodies", async () => {
   assert.equal((await worker.fetch(relayRequest(SEARCH, { method: "GET" }), ENV)).status, 405);
   const big = "x".repeat(MAX_BODY_BYTES + 1);
   assert.equal((await worker.fetch(relayRequest(SEARCH, { body: big }), ENV)).status, 413);
+  assert.equal(calls.length, 0);
+
+  const declared = relayRequest(SEARCH, { headers: { "content-length": String(MAX_BODY_BYTES + 1) } });
+  assert.equal((await worker.fetch(declared, ENV)).status, 413);
+  assert.equal(calls.length, 0);
+
+  const exact = "x".repeat(MAX_BODY_BYTES);
+  assert.equal((await worker.fetch(relayRequest(SEARCH, { body: exact }), ENV)).status, 200);
+});
+
+test("stops reading a chunked body once it passes the limit", async () => {
+  let pulled = 0;
+  const chunk = new Uint8Array(4096);
+  const stream = new ReadableStream({
+    pull(controller) {
+      pulled += 1;
+      controller.enqueue(chunk);
+    },
+  });
+  const request = new Request(`https://relay.example.workers.dev${SEARCH}`, {
+    method: "POST",
+    headers: { [RELAY_KEY_HEADER]: KEY },
+    body: stream,
+    duplex: "half",
+  });
+  assert.equal(request.headers.get("content-length"), null);
+  const res = await worker.fetch(request, ENV);
+  assert.equal(res.status, 413);
+  assert.ok(pulled <= MAX_BODY_BYTES / chunk.byteLength + 2, `pulled ${pulled} chunks`);
   assert.equal(calls.length, 0);
 });

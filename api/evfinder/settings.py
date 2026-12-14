@@ -28,6 +28,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 _HEADER_TOKEN = re.compile(r"^[!#$%&'*+.^_`|~0-9A-Za-z-]+$")
 _DISALLOWED_URL_CHARS_RE = re.compile(r"[\s\x00-\x1f\x7f;,]")
+_DISALLOWED_HEADER_VALUE_RE = re.compile(r"[\s\x00-\x1f\x7f]")
 _HOSTNAME_RE = re.compile(
     r"^(?=.{1,253}$)[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)*$"
 )
@@ -168,7 +169,8 @@ class Settings(BaseSettings):
     @field_validator("gm_relay_url", "gm_relay_key", mode="before")
     @classmethod
     def _blank_is_unset(cls, value: object) -> object:
-        return None if isinstance(value, str) and not value.strip() else value
+        raw = value.get_secret_value() if isinstance(value, SecretStr) else value
+        return None if isinstance(raw, str) and not raw.strip() else value
 
     @field_validator("adapter_page_sizes", "adapter_read_timeouts", mode="before")
     @classmethod
@@ -232,17 +234,20 @@ class Settings(BaseSettings):
         if (self.gm_relay_url is None) != (self.gm_relay_key is None):
             raise SettingsError("EVF_GM_RELAY_URL and EVF_GM_RELAY_KEY must be set together.")
         if self.gm_relay_url is not None:
-            parts = urlsplit(self.gm_relay_url)
-            if (
-                parts.scheme != "https"
-                or not _is_valid_host(parts.hostname or "")
-                or parts.path not in ("", "/")
-                or parts.query
-                or parts.fragment
-                or parts.username
-                or parts.password
-            ):
+            bare = self.gm_relay_url.removesuffix("/")
+            try:
+                origin = parse_map_style_origin(bare)
+            except ValueError as exc:
+                raise SettingsError(f"EVF_GM_RELAY_URL {exc}.") from exc
+            # The parsed origin drops any path, '?' or '#', so a mismatch means one was present.
+            if origin is None or not origin.startswith("https://") or origin != bare.lower():
                 raise SettingsError("EVF_GM_RELAY_URL must be a bare https:// origin.")
+        if self.gm_relay_key is not None and _DISALLOWED_HEADER_VALUE_RE.search(
+            self.gm_relay_key.get_secret_value()
+        ):
+            raise SettingsError(
+                "EVF_GM_RELAY_KEY must not contain whitespace or control characters."
+            )
         return self
 
 

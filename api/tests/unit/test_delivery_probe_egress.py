@@ -225,6 +225,24 @@ async def test_probe_egress_all_ford_blocked_recommends_dedicated_egress() -> No
     assert report["summary"]["fordGatePassed"] is False
 
 
+def test_gate2_probes_send_gm_through_the_relay_from_env(monkeypatch: pytest.MonkeyPatch) -> None:
+    """§9 Q41: the Cloud Run probe job reaches GM through the relay when its env vars are set."""
+    direct = dict(probe_egress.build_gate2_probes())
+    monkeypatch.setenv("EVF_GM_RELAY_URL", "https://gm-relay.example.workers.dev")
+    monkeypatch.setenv("EVF_GM_RELAY_KEY", "relay-k3y")
+    relayed = dict(probe_egress.build_gate2_probes())
+
+    assert relayed.keys() == direct.keys()
+    for make, req in relayed.items():
+        if make in ("chevrolet", "gmc", "cadillac"):
+            assert req.url == direct[make].url.replace(
+                f"https://www.{make}.com", "https://gm-relay.example.workers.dev"
+            )
+            assert req.headers["X-EVF-Relay-Key"] == "relay-k3y"
+        else:
+            assert req == direct[make]
+
+
 def test_percentile_50_edge_cases() -> None:
     assert probe_egress._percentile_50([]) is None
     assert probe_egress._percentile_50([12.5]) == 12.5
