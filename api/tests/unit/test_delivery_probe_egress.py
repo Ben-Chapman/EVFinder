@@ -84,18 +84,18 @@ async def test_probe_egress_all_pass_recommends_httpx2_default() -> None:
         sleep_fn=fake_sleep,
     )
 
-    # 3 UA profiles * 2 rounds * 2 endpoints = 12 Ford requests + 12 makes = 24 total.
-    assert len(transport.requests) == 24
-    assert len(sleeps) == 24
+    # 3 UA profiles * 2 rounds * 2 endpoints = 12 Ford requests + 13 makes = 25 total.
+    assert len(transport.requests) == 25
+    assert len(sleeps) == 25
     assert report["gate1_ford_ua"]["recommendation"] == "use_httpx2_default_ua"
     assert report["summary"]["fordGatePassed"] is True
-    assert report["summary"]["legacyMakesTotal"] == 12
-    assert report["summary"]["legacyMakesPassed"] == 12
+    assert report["summary"]["legacyMakesTotal"] == 13
+    assert report["summary"]["legacyMakesPassed"] == 13
     assert report["summary"]["legacyMakesFailed"] == []
 
     # Verify real Gate 2 upstream probe contracts across legacy makes (UPS-006).
     by_make = dict(probe_egress.build_legacy_make_probes())
-    assert len(by_make) == 12
+    assert len(by_make) == 13
 
     # Hyundai probe comes directly from HyundaiAdapter.build_requests (no duplicated payload).
     cfg = Settings(env="test", edge_auth_enabled=False)
