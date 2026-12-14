@@ -160,6 +160,16 @@ class Settings(BaseSettings):
     vw_bff_api_key: SecretStr | None = None
     vw_config_ttl_seconds: int = Field(default=6 * 60 * 60, ge=60)
 
+    # §9 Q41: GM rejects Google Cloud egress, so GM AEC calls go through our Cloudflare Worker
+    # (relay/gm-relay) when both are set. Unset means GM is called directly.
+    gm_relay_url: str | None = None
+    gm_relay_key: SecretStr | None = None
+
+    @field_validator("gm_relay_url", "gm_relay_key", mode="before")
+    @classmethod
+    def _blank_is_unset(cls, value: object) -> object:
+        return None if isinstance(value, str) and not value.strip() else value
+
     @field_validator("adapter_page_sizes", "adapter_read_timeouts", mode="before")
     @classmethod
     def _normalize_adapter_override_keys(cls, value: object) -> object:
@@ -219,6 +229,20 @@ class Settings(BaseSettings):
         for aid, timeout in self.adapter_read_timeouts.items():
             if not aid.strip() or timeout <= 0:
                 raise SettingsError(f"EVF_ADAPTER_READ_TIMEOUTS[{aid!r}] must be > 0.")
+        if (self.gm_relay_url is None) != (self.gm_relay_key is None):
+            raise SettingsError("EVF_GM_RELAY_URL and EVF_GM_RELAY_KEY must be set together.")
+        if self.gm_relay_url is not None:
+            parts = urlsplit(self.gm_relay_url)
+            if (
+                parts.scheme != "https"
+                or not _is_valid_host(parts.hostname or "")
+                or parts.path not in ("", "/")
+                or parts.query
+                or parts.fragment
+                or parts.username
+                or parts.password
+            ):
+                raise SettingsError("EVF_GM_RELAY_URL must be a bare https:// origin.")
         return self
 
 

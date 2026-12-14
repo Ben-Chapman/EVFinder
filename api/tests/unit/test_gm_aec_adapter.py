@@ -22,9 +22,11 @@ from datetime import date
 from typing import Any
 
 import pytest
+from pydantic import SecretStr
 
 from evfinder.adapters.base import Adapter, AdapterQuery
 from evfinder.adapters.gm_aec import (
+    GM_RELAY_KEY_HEADER,
     CadillacAdapter,
     ChevroletAdapter,
     GmAecAdapter,
@@ -35,6 +37,7 @@ from evfinder.clock import FixedClock
 from evfinder.core.observability import DriftTracker
 from evfinder.normalize.geo import GeoResolver
 from evfinder.normalize.pipeline import normalize_inventory
+from evfinder.settings import Settings
 from evfinder.upstream.types import (
     UpstreamPayloadError,
     UpstreamResponse,
@@ -165,6 +168,43 @@ def test_gm_adapters_satisfy_protocol_capabilities_and_honest_headers(catalog: C
         assert body["filters"]["geo"] == {"zipCode": "90210", "radius": 250}
         assert "stockType" not in body["filters"]
         assert body["filters"]["year"] == {"values": [str(y) for y in q.years]}
+
+
+@pytest.mark.parametrize("adapter_cls", [ChevroletAdapter, GmcAdapter, CadillacAdapter])
+def test_gm_relay_routes_every_call_through_the_worker_with_its_key(
+    catalog: Catalog,
+    adapter_cls: type[ChevroletAdapter | GmcAdapter | CadillacAdapter],
+) -> None:
+    """§9 Q41: with a relay configured, search, facets and detail go to the Worker on GM's path."""
+    direct = adapter_cls.from_settings(Settings(env="test", edge_auth_enabled=False))
+    relayed = adapter_cls.from_settings(
+        Settings(
+            env="test",
+            edge_auth_enabled=False,
+            gm_relay_url="https://gm-relay.example.workers.dev/",
+            gm_relay_key=SecretStr("k3y"),
+        )
+    )
+    make = catalog.make(relayed.id)
+    assert make is not None
+    model = next(m for m in make.models if m.lifecycle != "retired" and m.enabled)
+    q = AdapterQuery(model=model, years=catalog.years_in_window(model), zip="90210", radius_mi=50)
+
+    def calls(adapter: GmAecAdapter) -> list[Any]:
+        detail = adapter.build_detail_request("1GT4EADD1TU603414", None, model=model)
+        assert detail is not None
+        return [adapter.build_requests(q)[0], adapter._facets_request(q), detail]
+
+    brand_path = f"/{relayed.id}/shopping/api/"
+    for d, r in zip(calls(direct), calls(relayed), strict=True):
+        assert d.url.startswith(f"https://www.{relayed.id}.com{brand_path}")
+        assert GM_RELAY_KEY_HEADER not in d.headers
+        assert r.url == d.url.replace(
+            f"https://www.{relayed.id}.com", "https://gm-relay.example.workers.dev"
+        )
+        assert r.headers == {**d.headers, GM_RELAY_KEY_HEADER: "k3y"}
+        assert r.json_body == d.json_body
+    assert "k3y" not in repr(relayed._relay)
 
 
 def test_gm_request_builder_handles_cadillac_v_series_bolt_and_missing_upstream(

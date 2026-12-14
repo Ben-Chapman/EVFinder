@@ -1,0 +1,7 @@
+# GM AEC relay Worker (§9 Q41). Deploy: CLOUDFLARE_API_TOKEN=... npx wrangler deploy
+# The relay key comes from Secret Manager `evfinder-gm-relay-key`: npx wrangler secret put RELAY_KEY
+name = "evfinder-gm-relay"
+main = "src/worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+preview_urls = false
