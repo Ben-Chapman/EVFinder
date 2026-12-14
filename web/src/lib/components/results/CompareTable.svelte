@@ -101,7 +101,7 @@
 									>
 										<span class="num text-ink-3">{v.modelYear}</span>{#if multi}&nbsp;<span class="text-ink-2">{v.make}</span>{/if} {plainName(v.model)}
 									</span>
-									<span class="block truncate text-ink-2" title={v.trim ?? 'N/A'}>{v.trim ?? 'N/A'}</span>
+									{#if v.trim}<span class="block truncate text-ink-2" title={v.trim}>{v.trim}</span>{/if}
 								</button>
 							</td>
 							<td class="col-color">
