@@ -1,5 +1,22 @@
 # Changelog
 
+## [2.2.0](https://github.com/Ben-Chapman/EVFinder/compare/v2.1.0...v2.2.0) (2026-12-14)
+
+
+### Features
+
+* **catalog:** search new MINI Countryman SE ALL4 inventory ([b9f838f](https://github.com/Ben-Chapman/EVFinder/commit/b9f838f3b5b7cc8e315fb247aea143a2a2f119d2))
+* **catalog:** search new Subaru Solterra, Trailseeker and Uncharted inventory ([b9f838f](https://github.com/Ben-Chapman/EVFinder/commit/b9f838f3b5b7cc8e315fb247aea143a2a2f119d2))
+* **web:** add showcase photos for Subaru and MINI models ([b9f838f](https://github.com/Ben-Chapman/EVFinder/commit/b9f838f3b5b7cc8e315fb247aea143a2a2f119d2))
+* **web:** recognise Subaru and MINI VINs in VIN search ([b9f838f](https://github.com/Ben-Chapman/EVFinder/commit/b9f838f3b5b7cc8e315fb247aea143a2a2f119d2))
+
+
+### Bug Fixes
+
+* **api:** Chevrolet, GMC and Cadillac searches return results again ([ac15a80](https://github.com/Ben-Chapman/EVFinder/commit/ac15a80469c2eb4f953bf3f6c542517e0ab0aaf8))
+* **web:** hide N/A in the comparator when a vehicle has no model name ([c8564ae](https://github.com/Ben-Chapman/EVFinder/commit/c8564aec547fceada5168cdc1c5dc0ce727a54de))
+* **web:** retired and disabled model pages no longer show an error page ([c8564ae](https://github.com/Ben-Chapman/EVFinder/commit/c8564aec547fceada5168cdc1c5dc0ce727a54de))
+
 ## [2.1.0](https://github.com/Ben-Chapman/EVFinder/compare/v2.0.0...v2.1.0) (2026-12-13)
 
 
