@@ -255,9 +255,9 @@ ADAPTER_FIXTURE_SPECS: tuple[AdapterFixtureSpec, ...] = (
         search_zip="90210",
         radius_mi=25,
         search_cassettes=tuple(
-            CASSETTES_ROOT / "mini" / f"countryman_se_all4_90210_p{n}.json" for n in (1, 2, 3, 4)
+            CASSETTES_ROOT / "mini" / f"countryman_se_all4_90210_p{n}.json" for n in (1, 2)
         ),
-        empty_cassette=CASSETTES_ROOT / "mini" / "no_match_empty.json",
+        empty_cassette=CASSETTES_ROOT / "mini" / "countryman_se_all4_99701_empty.json",
         detail_vin="WMZ53GA09S7R64823",
         detail_cassette=CASSETTES_ROOT / "mini" / "vin_detail.json",
     ),

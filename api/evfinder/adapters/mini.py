@@ -32,16 +32,22 @@ from evfinder.adapters.base import (
     DriftObservation,
     TermsPolicy,
 )
-from evfinder.adapters.bmw_group import BmwGroupAdapter, clean_str, positive_float
+from evfinder.adapters.bmw_group import (
+    DEALER_INFO_FIELDS,
+    BmwGroupAdapter,
+    clean_str,
+    positive_float,
+)
 from evfinder.catalog.models import CatalogModel
 from evfinder.normalize.formatters import normalize_https_url
 from evfinder.schemas.models import DetailMedia, Media, MediaPrimary
 
 MINI_GRAPHQL_URL = "https://www.miniusa.com/bin/services/gateway.inventory.json/v1/inventory-search-service/graphql"
-#: BMW Group "MINI Terms" (clause-identical to the BMW Terms).
+#: BMW Group "MINI Terms" PDF (clause-identical to the BMW Terms) exactly as the miniusa.com
+#: footer links it; ``KeyId`` is the public document-service key in that link (401 without it).
 MINI_TERMS_URL = (
     "https://login.bmwusa.com/pm2/pm-document-service/api/v1link/documents/policyName/"
-    "MINI_APP_TAC/US/PDF?language=en"
+    "MINI_APP_TAC/US/PDF?KeyId=dbf0a542-ebd1-4ff0-a9a7-55172fbfce35&language=en"
 )
 MINI_IMAGE_HOST = "https://mini.assets.shiftdigitalinventory.com"
 
@@ -51,6 +57,10 @@ _BEV_FUEL_TYPE = "E"
 #: Two-letter model-code suffix (after the two-digit model year) -> catalog slug. ``MP`` is the
 #: Countryman SE ALL4; ``MM``/``MR``/``MU``/``MO`` are gas Countryman variants (never mapped).
 _MODEL_SUFFIX_TO_SLUG: dict[str, str] = {"MP": "countryman-se-all4"}
+
+#: ``priorityCode`` values of unsold new stock, as MINI's own inventory client filters them
+#: (``2`` = dealer ``Center Own Use``, ``3`` = ``Priority Stock``); ``1`` is a customer-sold order.
+_NEW_STOCK_PRIORITIES: tuple[str, ...] = ("2", "3", "4", "5")
 
 _SEARCH_FIELDS = """
       vin
@@ -72,6 +82,9 @@ _SEARCH_FIELDS = """
       internetPrice
       orderStatus
       orderType
+      priorityCode
+      used
+      serviceloaner
       dealerEstArrivalDate
       productionNumber
       technicalText
@@ -96,22 +109,6 @@ _DETAIL_FIELDS = (
 """
 )
 
-_DEALER_INFO_FIELDS = """
-    dealerInfo {
-      centerID
-      newVehicleSales {
-        dealerName
-        distance
-        latitude
-        longitude
-        locationID
-        dealerURL
-        phoneNumber
-        address { lineOne lineTwo city state zipcode }
-      }
-    }
-"""
-
 _GET_INVENTORY_QUERY = f"""
 query GetInventory(
   $zip: String!,
@@ -131,7 +128,7 @@ query GetInventory(
     pageNumber
     totalPages
     errorCode
-{_DEALER_INFO_FIELDS}
+{DEALER_INFO_FIELDS}
     result {{
 {_SEARCH_FIELDS}
     }}
@@ -142,7 +139,7 @@ query GetInventory(
 _GET_INVENTORY_BY_IDENTIFIER_QUERY = f"""
 query GetInventoryByIdentifier($identifier: String!) {{
   getInventoryByIdentifier(identifier: $identifier) {{
-{_DEALER_INFO_FIELDS}
+{DEALER_INFO_FIELDS}
     result {{
 {_DETAIL_FIELDS}
     }}
@@ -157,6 +154,14 @@ def _model_suffix(code: Any) -> str | None:
     if cleaned is None or len(cleaned) != 4 or not cleaned[:2].isdigit():
         return None
     return cleaned[2:].upper()
+
+
+def _is_new_stock(item: dict[str, Any]) -> bool:
+    """Return whether a row is new, unsold stock (not used, not a loaner, not customer-sold)."""
+    if item.get("used") is True or item.get("serviceloaner") is True:
+        return False
+    priority = clean_str(item.get("priorityCode"))
+    return priority is None or priority in _NEW_STOCK_PRIORITIES
 
 
 def _image_urls(item: dict[str, Any]) -> list[str]:
@@ -176,7 +181,6 @@ class MiniAdapter(BmwGroupAdapter):
     """MINI USA: ``filter.models`` keyed search, dealer photos, advertised ``internetPrice``."""
 
     id = "mini"
-    requirement_id: ClassVar[str] = "MFR-MINI"
     brand_label: ClassVar[str] = "MINI"
     fallback_dealer_name: ClassVar[str] = "MINI Dealer"
     graphql_url: ClassVar[str] = MINI_GRAPHQL_URL
@@ -222,9 +226,17 @@ class MiniAdapter(BmwGroupAdapter):
         suffix = q.model.upstream.get("modelCode")
         if not suffix:
             raise ValueError(f"Catalog model {q.model.slug!r} has no MINI upstream modelCode.")
+        # New, unsold stock only, as MINI's own client asks: without these MINI also returns used
+        # cars, service loaners, and customer-sold orders. ``sold`` is deliberately not sent: MINI
+        # flags almost all unsold dealer stock ``sold: true``, so ``sold: false`` empties results.
+        # ``excludeStopSale`` stays off as for BMW (UPS-008).
         return {
             "models": [f"{year % 100:02d}{suffix}" for year in sorted(q.years)],
             "fuelTypes": [_BEV_FUEL_TYPE],
+            "excludeStopSale": False,
+            "used": False,
+            "serviceLoaner": False,
+            "priorities": list(_NEW_STOCK_PRIORITIES),
         }
 
     def accept_row(
@@ -234,31 +246,34 @@ class MiniAdapter(BmwGroupAdapter):
         model: CatalogModel | None,
         drift: list[DriftObservation],
     ) -> bool:
-        """Drop any non-BEV row: ``fuelType`` decides; the model code decides when it is absent."""
+        """Keep only new, unsold Countryman SE rows (search rows and standalone VIN detail alike).
+
+        A row must carry a known SE model code (and the queried model's, when one is given) and,
+        when reported, ``fuelType`` ``E``; VIN detail has no upstream filter, so used, loaner, and
+        customer-sold vehicles are dropped here too.
+        """
+        code = clean_str(item.get("code")) or "unknown"
         fuel = clean_str(item.get("fuelType"))
         suffix = _model_suffix(item.get("code"))
-        is_bev = fuel == _BEV_FUEL_TYPE if fuel else suffix in _MODEL_SUFFIX_TO_SLUG
-        if model is not None and is_bev:
-            expected = model.upstream.get("modelCode")
-            is_bev = suffix is None or expected is None or suffix == expected.upper()
-        if not is_bev:
-            drift.append(
-                DriftObservation(
-                    kind="NON_BEV_ROW",
-                    value=clean_str(item.get("code")) or "unknown",
-                    detail=f"fuelType={fuel}" if fuel else None,
-                )
-            )
-        return is_bev
+        slug = _MODEL_SUFFIX_TO_SLUG.get(suffix) if suffix else None
+        fuel_is_bev = fuel is None or fuel.upper() == _BEV_FUEL_TYPE
+
+        kind: str | None = None
+        if not fuel_is_bev or (slug is None and fuel is None):
+            kind = "NON_BEV_ROW"
+        elif slug is None or (model is not None and slug != model.slug):
+            kind = "WRONG_MODEL_ROW"
+        elif not _is_new_stock(item):
+            kind = "NOT_NEW_STOCK_ROW"
+        if kind is None:
+            return True
+        drift.append(
+            DriftObservation(kind=kind, value=code, detail=f"fuelType={fuel}" if fuel else None)
+        )
+        return False
 
     def advertised_price(self, item: dict[str, Any]) -> float | None:
         return positive_float(item.get("internetPrice"))
-
-    def extract_trim(self, item: dict[str, Any]) -> str | None:
-        # MINI's ``name`` is the model designation itself (``Countryman SE ALL4``), so echoing it
-        # as a trim would print the model twice; MINI reports no separate trim field.
-        del item
-        return None
 
     def extract_media(self, item: dict[str, Any]) -> Media:
         urls = _image_urls(item)

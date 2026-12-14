@@ -16,12 +16,11 @@
 """Offline cassette routing for MINI USA (``www.miniusa.com`` BMW Group GraphQL gateway).
 
 Shared by the integration tests and the offline E2E fixture server. The 90210 Countryman SE ALL4
-stock (10 mi) was recorded as four 24-row pages; the handler re-paginates the recorded rows to
-whatever page size the adapter asks for, so production's single 2000-row page replays too.
+stock (10 mi, new-stock filter) was recorded as two 24-row pages; the handler re-paginates the
+recorded rows to whatever page size the adapter asks for, so production's single 2000-row page
+replays too.
 
-Any other ZIP replays the recorded 99701 (Fairbanks, 50 mi) answer: with no dealer inside the
-radius MINI ignores ``locatorRange`` and returns the nearest dealer's stock (MINI of Anchorage,
-259 mi), which the shared pipeline must drop by distance.
+Any other ZIP replays the recorded empty 99701 (Fairbanks, 50 mi) answer.
 """
 
 from __future__ import annotations
@@ -39,11 +38,9 @@ MINI_HOST = "www.miniusa.com"
 MINI_DETAIL_VIN = "WMZ53GA09S7R64823"
 MINI_UNLISTED_VIN = "WMZ53GA00S7R00000"
 MINI_PAGE_SIZE = 24  # page size the 90210 multi-page cassettes were recorded with
-MINI_90210_PAGES: tuple[str, ...] = tuple(
-    f"countryman_se_all4_90210_p{n}.json" for n in (1, 2, 3, 4)
-)
+MINI_90210_PAGES: tuple[str, ...] = tuple(f"countryman_se_all4_90210_p{n}.json" for n in (1, 2))
 _ZIP_SOURCES: dict[str, tuple[str, ...]] = {"90210": MINI_90210_PAGES}
-_NEAREST_DEALER = "countryman_se_all4_99701_nearest_dealer.json"
+_EMPTY = "countryman_se_all4_99701_empty.json"
 _NO_MATCH = "no_match_empty.json"
 #: Model codes the recorded stock answers (``filter.models`` carries ``<yy>MP``).
 _RECORDED_MODEL_SUFFIX = "MP"
@@ -75,7 +72,7 @@ def _search_response(variables: dict[str, Any]) -> bytes:
         return read_cassette("mini", "upstream_error.json")  # MINI rejects unpaginated searches
     rows, dealers = _recorded_stock(str(variables.get("zip", "")))
     if not rows:
-        return read_cassette("mini", _NEAREST_DEALER)
+        return read_cassette("mini", _EMPTY)
 
     page_size = max(1, int(paging.get("pageSize", MINI_PAGE_SIZE)))
     page_index = max(1, int(paging.get("pageIndex", 1)))

@@ -25,6 +25,7 @@ from typing import Any, ClassVar
 
 from evfinder.adapters.base import AdapterCapabilities, AdapterQuery, TermsPolicy
 from evfinder.adapters.bmw_group import (
+    DEALER_INFO_FIELDS,
     ORDER_STATUSES,
     BmwGroupAdapter,
     as_dict,
@@ -35,10 +36,11 @@ from evfinder.schemas.models import DetailMedia, Media, MediaPrimary
 
 BMW_GRAPHQL_URL = "https://www.bmwusa.com/inventory/graphql"
 COSY_BASE_URL = "https://prod.cosy.bmw.cloud/vsr/cosySec"
-#: BMW Group "BMW Terms" (the old bmwusa.com HTML terms page now 404s).
+#: BMW Group "BMW Terms" PDF exactly as the bmwusa.com footer links it; ``KeyId`` is the public
+#: document-service key in that link (the URL without it answers 401).
 BMW_TERMS_URL = (
     "https://login.bmwusa.com/pm2/pm-document-service/api/v1link/documents/policyName/"
-    "MY_BMW_APP_TAC/US/PDF?language=en"
+    "MY_BMW_APP_TAC/US/PDF?KeyId=0ff35533-1794-499b-90bb-1a80ddc24e20&language=en"
 )
 
 _SERIES_CODE_TO_SLUG: dict[str, str] = {
@@ -51,7 +53,8 @@ _SERIES_CODE_TO_SLUG: dict[str, str] = {
     "ix3": "ix3",
 }
 
-_GET_INVENTORY_QUERY = """
+_GET_INVENTORY_QUERY = (
+    """
 query GetInventory(
   $zip: String!,
   $filter: FilterInput,
@@ -69,19 +72,9 @@ query GetInventory(
     pageNumber
     totalPages
     errorCode
-    dealerInfo {
-      centerID
-      newVehicleSales {
-        dealerName
-        distance
-        latitude
-        longitude
-        locationID
-        dealerURL
-        phoneNumber
-        address { lineOne lineTwo city state zipcode }
-      }
-    }
+"""
+    + DEALER_INFO_FIELDS
+    + """
     result {
       vin
       name
@@ -127,24 +120,16 @@ query GetInventory(
     }
   }
 }
-""".strip()
+"""
+).strip()
 
-_GET_INVENTORY_BY_IDENTIFIER_QUERY = """
+_GET_INVENTORY_BY_IDENTIFIER_QUERY = (
+    """
 query GetInventoryByIdentifier($identifier: String!) {
   getInventoryByIdentifier(identifier: $identifier) {
-    dealerInfo {
-      centerID
-      newVehicleSales {
-        dealerName
-        distance
-        latitude
-        longitude
-        locationID
-        dealerURL
-        phoneNumber
-        address { lineOne lineTwo city state zipcode }
-      }
-    }
+"""
+    + DEALER_INFO_FIELDS
+    + """
     result {
       code
       id
@@ -217,7 +202,8 @@ query GetInventoryByIdentifier($identifier: String!) {
     }
   }
 }
-""".strip()
+"""
+).strip()
 
 
 def _cosy_part_url(part: Any) -> str | None:
@@ -233,7 +219,6 @@ class BmwAdapter(BmwGroupAdapter):
     """BMW USA: ``filter.series`` keyed search, COSY render media, no advertised price."""
 
     id = "bmw"
-    requirement_id: ClassVar[str] = "MFR-BMW"
     brand_label: ClassVar[str] = "BMW"
     fallback_dealer_name: ClassVar[str] = "BMW Center"
     graphql_url: ClassVar[str] = BMW_GRAPHQL_URL
@@ -285,6 +270,10 @@ class BmwAdapter(BmwGroupAdapter):
             "maxModelYear": max(q.years),
             "statuses": list(ORDER_STATUSES),
         }
+
+    def extract_trim(self, item: dict[str, Any]) -> str | None:
+        # BMW's ``name`` is the trim designation (``i5 eDrive40``).
+        return clean_str(item.get("name"))
 
     def extract_media(self, item: dict[str, Any]) -> Media:
         cosy = as_dict(item.get("cosy"))

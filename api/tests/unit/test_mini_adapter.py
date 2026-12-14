@@ -124,18 +124,75 @@ def test_mini_request_uses_typed_variables_model_codes_and_mandatory_pagination(
     assert variables["filter"]["models"] == ["25MP", "27MP"]
     assert variables["filter"]["fuelTypes"] == ["E"]
     assert variables["filter"]["locatorRange"] == 25
+    # New, unsold stock only, as MINI's own client asks (MFR-MINI); ``sold`` is never sent.
+    assert variables["filter"]["used"] is False
+    assert variables["filter"]["serviceLoaner"] is False
+    assert variables["filter"]["excludeStopSale"] is False
+    assert variables["filter"]["priorities"] == ["2", "3", "4", "5"]
+    assert "sold" not in variables["filter"]
     assert variables["pagination"]["pageIndex"] == 1
 
 
-def test_mini_parse_drops_gas_countryman_rows_and_reports_drift(catalog: Catalog) -> None:
-    gas_s = _car(vin="WMZ23GA01S7R00001", code="25GA", fuelType="O")
-    jcw = _car(vin="WMZ33GA02S7R00002", code="25JW", fuelType=None)
-    wrong_bev = _car(vin="WMZ53GA03S7R00003", code="25XX")  # BEV, but not the queried model
-    parsed = MiniAdapter().parse([_response([_car(), gas_s, jcw, wrong_bev])], _query(catalog))
+def test_mini_parse_keeps_only_new_countryman_se_rows_and_reports_drift_by_kind(
+    catalog: Catalog,
+) -> None:
+    rows = [
+        _car(),
+        _car(vin="WMZ53GA04S7R00004", fuelType="e"),  # fuel compared case-insensitively
+        _car(vin="WMZ23GA01S7R00001", code="25GA", fuelType="O"),  # gas Countryman S
+        _car(vin="WMZ33GA02S7R00002", code="25JW", fuelType=None),  # JCW, no fuel reported
+        _car(vin="WMZ53GA03S7R00003", code="25XX"),  # BEV, unknown model code
+        _car(vin="WMZ53GA05S7R00005", code=None),  # BEV, no model code
+        _car(vin="WMZ53GA06S7R00006", used=True),
+        _car(vin="WMZ53GA07S7R00007", serviceloaner=True),
+        _car(vin="WMZ53GA08S7R00008", priorityCode="1"),  # customer-sold order
+    ]
+    parsed = MiniAdapter().parse([_response(rows)], _query(catalog))
 
-    assert [v.vin for v in parsed.vehicles] == ["WMZ53GA09S7R64823"]
-    non_bev = sorted(d.value for d in parsed.drift if d.kind == "NON_BEV_ROW")
-    assert non_bev == ["25GA", "25JW", "25XX"]
+    assert [v.vin for v in parsed.vehicles] == ["WMZ53GA09S7R64823", "WMZ53GA04S7R00004"]
+    kinds = sorted((d.kind, d.value) for d in parsed.drift if d.kind.endswith("_ROW"))
+    assert kinds == [
+        ("NON_BEV_ROW", "25GA"),
+        ("NON_BEV_ROW", "25JW"),
+        ("NOT_NEW_STOCK_ROW", "25MP"),
+        ("NOT_NEW_STOCK_ROW", "25MP"),
+        ("NOT_NEW_STOCK_ROW", "25MP"),
+        ("WRONG_MODEL_ROW", "25XX"),
+        ("WRONG_MODEL_ROW", "unknown"),
+    ]
+
+
+def _detail_response(item: dict[str, Any]) -> UpstreamResponse:
+    return json_upstream_response(
+        {"data": {"getInventoryByIdentifier": {"result": [item], "dealerInfo": [_dealer()]}}}
+    )
+
+
+@pytest.mark.parametrize(
+    ("item", "kind"),
+    [
+        ({"code": "25GA", "fuelType": "O"}, "NON_BEV_ROW"),  # gas Countryman S
+        ({"code": "25JW", "fuelType": None}, "NON_BEV_ROW"),  # JCW
+        ({"code": "275T", "fuelType": "E"}, "WRONG_MODEL_ROW"),  # a BMW i5 code
+        ({"code": None, "fuelType": "E"}, "WRONG_MODEL_ROW"),
+        ({"used": True}, "NOT_NEW_STOCK_ROW"),
+    ],
+)
+@pytest.mark.parametrize("with_model", [True, False])
+def test_mini_vin_detail_lists_only_new_countryman_se(
+    catalog: Catalog, item: dict[str, Any], kind: str, with_model: bool
+) -> None:
+    vin = "WMZ23GA01S7R00001"
+    model = _countryman(catalog) if with_model else None
+    parsed = MiniAdapter().parse_detail(vin, _detail_response(_car(vin=vin, **item)), model=model)
+    assert parsed.not_listed is True
+    assert parsed.vehicle is None
+    assert [d.kind for d in parsed.drift] == [kind]
+
+
+def test_mini_reports_no_days_on_lot_even_when_upstream_sends_one(catalog: Catalog) -> None:
+    (vehicle,) = MiniAdapter().parse([_response([_car(daysOnLot=12)])], _query(catalog)).vehicles
+    assert vehicle.upstream_days_on_lot is None
 
 
 def test_mini_row_maps_advertised_price_photos_dealer_coordinates_and_vdp(
@@ -159,6 +216,14 @@ def test_mini_row_maps_advertised_price_photos_dealer_coordinates_and_vdp(
     assert vehicle.dealer.name == "MINI of Universal City"
     assert vehicle.dealer.lat == pytest.approx(34.1490663)
     assert vehicle.dealer.lon == pytest.approx(-118.348)
+
+
+def test_mini_internet_price_equal_to_msrp_is_still_the_advertised_price(
+    catalog: Catalog,
+) -> None:
+    row = _car(internetPrice="46195.0")
+    (vehicle,) = MiniAdapter().parse([_response([row])], _query(catalog)).vehicles
+    assert vehicle.advertised_price == vehicle.msrp == 46195
 
 
 @pytest.mark.parametrize("price", ["0.0", None, "", "-1"])

@@ -96,6 +96,21 @@ _ORDER_STATUS_MAP: dict[str, tuple[AvailabilityStatus, str]] = {
     "5": ("IN_PRODUCTION", "In Production"),
 }
 
+#: ``dealerInfo`` selection set every brand query requests; ``_index_dealer_info`` parses it.
+DEALER_INFO_FIELDS = """    dealerInfo {
+      centerID
+      newVehicleSales {
+        dealerName
+        distance
+        latitude
+        longitude
+        locationID
+        dealerURL
+        phoneNumber
+        address { lineOne lineTwo city state zipcode }
+      }
+    }"""
+
 _PLACEHOLDER_TOKENS = frozenset({"null", "none", "undefined", "n/a", "tbd", "—", "-", "--", "$nan"})
 
 
@@ -283,8 +298,6 @@ class BmwGroupAdapter(ABC):
     capabilities: AdapterCapabilities
     policy: TermsPolicy
 
-    #: Requirement tag quoted in configuration errors (e.g. ``"MFR-BMW"``).
-    requirement_id: ClassVar[str]
     #: Brand name used in upstream error messages and fallback dealer names.
     brand_label: ClassVar[str]
     #: Dealer name used when a row's dealer is missing from ``dealerInfo`` and has no city.
@@ -297,7 +310,7 @@ class BmwGroupAdapter(ABC):
         if not 1 <= page_size <= MAX_PAGE_SIZE:
             raise ValueError(
                 f"{self.brand_label} getInventory page_size must be between 1 and {MAX_PAGE_SIZE}"
-                f" ({self.requirement_id})."
+                " (UPS-001)."
             )
         self._page_size = page_size
 
@@ -341,8 +354,9 @@ class BmwGroupAdapter(ABC):
         return None
 
     def extract_trim(self, item: dict[str, Any]) -> str | None:
-        """Return the vehicle trim; BMW's ``name`` carries it (``i5 eDrive40``)."""
-        return clean_str(item.get("name"))
+        """Return the vehicle trim when the brand reports one apart from the model name."""
+        del item
+        return None
 
     # ------------------------------------------------------------------------- inventory search
 
@@ -549,7 +563,11 @@ class BmwGroupAdapter(ABC):
             seller_type="DEALER",
             dealer=dealer,
             distance_miles=distance,
-            upstream_days_on_lot=_nonneg_int_or_none(item.get("daysOnLot")),
+            upstream_days_on_lot=(
+                _nonneg_int_or_none(item.get("daysOnLot"))
+                if self.capabilities.provides_days_on_lot
+                else None
+            ),
             media=self.extract_media(item),
             links=Links(dealer_vehicle_page=vdp_url),
             detail_ref=detail_ref,

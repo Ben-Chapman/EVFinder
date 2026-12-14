@@ -515,10 +515,13 @@
           "orderStatus": "1",
           "orderType": "Center Own Use",
           "powertrain": "ALL",
+          "priorityCode": "2",
           "productionNumber": "6971422",
           "qualifiedModelCode": null,
+          "serviceloaner": false,
           "technicalText": null,
           "totalMsrp": 46195,
+          "used": false,
           "vehicleDetailsPage": "https://www.miniuniversalcity.com/inventory/new-2025-mini-countryman-signature-plus-all4-sport-utility-vehicle-wmz53ga09s7r64823",
           "vin": "WMZ53GA09S7R64823"
         }
