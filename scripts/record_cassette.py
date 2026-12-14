@@ -52,6 +52,7 @@ if str(_API_DIR) not in sys.path:
 from evfinder.adapters.base import Adapter, AdapterQuery, CursorPaginated
 from evfinder.adapters.registry import build_default_registry
 from evfinder.catalog.loader import load_catalog
+from evfinder.catalog.models import Catalog, CatalogMake
 from evfinder.clock import SystemClock
 from evfinder.normalize.geo import GeoResolver
 from evfinder.settings import Settings, SettingsError
@@ -412,6 +413,53 @@ async def record_cursor_pages(
     return written
 
 
+async def record_follow_up_requests(
+    *,
+    transport: UpstreamTransport,
+    adapter: Adapter,
+    make_obj: CatalogMake,
+    args: argparse.Namespace,
+    cat: Catalog,
+    geo_dir: Path | None,
+    first_path: Path,
+) -> list[Path]:
+    """Record the dependent second request of a two-step adapter (Subaru dealer lookup then inventory).
+
+    The follow-up is derived from the already scrubbed first cassette, never from the raw response,
+    so the recorded pair is exactly what offline replay will see.
+    """
+    model_obj = make_obj.model(args.model)
+    if model_obj is None:
+        raise RuntimeError(f"Unknown catalog model {args.model!r} for make {args.make!r}.")
+    query = AdapterQuery(
+        model=model_obj,
+        years=cat.years_in_window(model_obj),
+        zip=args.zip_code,
+        radius_mi=args.radius,
+        geo=(
+            GeoResolver.from_dir(geo_dir or (_REPO_ROOT / "data" / "geo")).lookup_zip(args.zip_code)
+            if adapter.capabilities.needs_geo
+            else None
+        ),
+    )
+    first = UpstreamResponse(status_code=200, headers={}, body=await asyncio.to_thread(first_path.read_bytes))
+    follow_ups = adapter.next_requests(first, query, max_pages=1)
+    if not follow_ups:
+        return []
+    out_paths = [
+        first_path.with_name(f"{first_path.stem}_req{i + 2}{first_path.suffix}")
+        for i in range(len(follow_ups))
+    ]
+    return await record_requests(
+        transport=transport,
+        requests=follow_ups,
+        out_paths=out_paths,
+        spacing_seconds=args.spacing,
+        read_timeout=args.timeout,
+        state_file=args.state_file,
+    )
+
+
 def build_adapter_record_requests(
     *,
     adapter: Adapter,
@@ -490,6 +538,11 @@ def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         default=1,
         help="Pages to record in adapter mode for cursor-paginated adapters (default 1).",
     )
+    parser.add_argument(
+        "--follow-up",
+        action="store_true",
+        help="Also record the dependent second request of a TwoStepSearch adapter (e.g. Subaru).",
+    )
     parser.add_argument("--timeout", type=float, default=30.0, help="Read timeout in seconds.")
     parser.add_argument(
         "--state-file",
@@ -516,6 +569,7 @@ async def _async_main(args: argparse.Namespace) -> int:
         budgets=HostBudgetRegistry(default_rate_per_minute=20, clock=clock),
     )
 
+    follow_up_ctx: tuple[Adapter, CatalogMake, Catalog] | None = None
     try:
         if args.url:
             headers: dict[str, str] = {"Accept": "application/json"}
@@ -569,6 +623,14 @@ async def _async_main(args: argparse.Namespace) -> int:
                 catalog_dir=cfg.catalog_dir,
                 geo_dir=cfg.geo_dir,
             )
+            if args.follow_up:
+                if args.detail_vin or len(requests) != 1:
+                    print(
+                        "ERROR: --follow-up needs a single-request adapter search (no --detail-vin).",
+                        file=sys.stderr,
+                    )
+                    return 2
+                follow_up_ctx = (adapter, make_obj, cat)
             if (
                 args.max_pages > 1
                 and not args.detail_vin
@@ -623,6 +685,19 @@ async def _async_main(args: argparse.Namespace) -> int:
         )
         for path in written:
             print(f"Recorded scrubbed cassette: {path}")
+        if follow_up_ctx is not None:
+            fu_adapter, fu_make, fu_cat = follow_up_ctx
+            written_more = await record_follow_up_requests(
+                transport=transport,
+                adapter=fu_adapter,
+                make_obj=fu_make,
+                args=args,
+                cat=fu_cat,
+                geo_dir=cfg.geo_dir,
+                first_path=written[0],
+            )
+            for path in written_more:
+                print(f"Recorded scrubbed cassette: {path}")
         return 0
     except (
         ChallengeResponseError,

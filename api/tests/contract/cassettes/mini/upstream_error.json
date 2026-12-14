@@ -1,0 +1,16 @@
+{
+  "data": null,
+  "errors": [
+    {
+      "extensions": {
+        "errorType": "INTERNAL",
+        "httpStatus": 500
+      },
+      "locations": [],
+      "message": "OpenSearch exception [type=illegal_argument_exception, reason=[from] parameter cannot be negative, found [-24]]",
+      "path": [
+        "getInventory"
+      ]
+    }
+  ]
+}

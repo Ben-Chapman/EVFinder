@@ -54,7 +54,13 @@ export const WMI_TABLE: WmiTable = Object.freeze({
 	'4JG': ['mercedes-benz'],
 	'55S': ['mercedes-benz'],
 	WDD: ['mercedes-benz'],
-	WDC: ['mercedes-benz']
+	WDC: ['mercedes-benz'],
+	// MINI: Leipzig/Born (WMZ, Countryman U25 and Aceman), Oxford UK (WMW)
+	WMZ: ['mini'],
+	WMW: ['mini'],
+	// Subaru BEVs (Solterra, Trailseeker, Uncharted) are Toyota-built in Japan: recorded Subaru BEV VINs all start with JTM.
+	// JTM is also Toyota's WMI: a future Toyota adapter must list it as a candidate make too.
+	JTM: ['subaru']
 });
 
 /** Normalize a VIN string: trim surrounding whitespace and uppercase (URL-008). */

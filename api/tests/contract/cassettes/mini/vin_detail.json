@@ -1,0 +1,531 @@
+{
+  "data": {
+    "getInventoryByIdentifier": {
+      "dealerInfo": [
+        {
+          "centerID": "20268",
+          "newVehicleSales": [
+            {
+              "address": [
+                {
+                  "city": "North Hollywood",
+                  "lineOne": "4338 Lankershim Boulevard",
+                  "lineTwo": "MINI of Universal City",
+                  "state": "CA",
+                  "zipcode": "91602-2802"
+                }
+              ],
+              "dealerName": "MINI of Universal City",
+              "dealerURL": "www.miniuniversalcity.com",
+              "distance": null,
+              "latitude": "34.1490663",
+              "locationID": "03",
+              "longitude": "-118.36491"
+            }
+          ]
+        }
+      ],
+      "result": [
+        {
+          "acceleration": 5.4,
+          "baseMsrp": 45200,
+          "bodyStyle": {
+            "code": "13",
+            "name": "Sport Utility Vehicle"
+          },
+          "code": "25MP",
+          "dealerEstArrivalDate": "2024-10-30",
+          "dealerId": "20268",
+          "dealerLocation": "03",
+          "destinationAndHandling": null,
+          "distanceToLocatorZip": null,
+          "engineDriveType": {
+            "code": "AR",
+            "name": "xDrive"
+          },
+          "exteriorColorCode": "P0C4R",
+          "exteriorColorDescription": "Midnight Black II",
+          "exteriorGenericColor": null,
+          "fuelType": "E",
+          "horsepower": 308.0,
+          "images": "https://mini.assets.shiftdigitalinventory.com/largeimages/WMZ53GA09S7R64823_1.jpg|https://mini.assets.shiftdigitalinventory.com/largeimages/WMZ53GA09S7R64823_2.jpg|https://mini.assets.shiftdigitalinventory.com/largeimages/WMZ53GA09S7R64823_3.jpg|https://mini.assets.shiftdigitalinventory.com/largeimages/WMZ53GA09S7R64823_4.jpg|https://mini.assets.shiftdigitalinventory.com/largeimages/WMZ53GA09S7R64823_5.jpg|https://mini.assets.shiftdigitalinventory.com/largeimages/WMZ53GA09S7R64823_6.jpg|https://mini.assets.shiftdigitalinventory.com/largeimages/WMZ53GA09S7R64823_7.jpg|https://mini.assets.shiftdigitalinventory.com/largeimages/WMZ53GA09S7R64823_8.jpg|https://mini.assets.shiftdigitalinventory.com/largeimages/WMZ53GA09S7R64823_9.jpg|https://mini.assets.shiftdigitalinventory.com/largeimages/WMZ53GA09S7R64823_10.jpg|https://mini.assets.shiftdigitalinventory.com/largeimages/WMZ53GA09S7R64823_11.jpg|https://mini.assets.shiftdigitalinventory.com/largeimages/WMZ53GA09S7R64823_12.jpg|https://mini.assets.shiftdigitalinventory.com/largeimages/WMZ53GA09S7R64823_13.jpg|https://mini.assets.shiftdigitalinventory.com/largeimages/WMZ53GA09S7R64823_14.jpg|https://mini.assets.shiftdigitalinventory.com/largeimages/WMZ53GA09S7R64823_15.jpg|https://mini.assets.shiftdigitalinventory.com/largeimages/WMZ53GA09S7R64823_16.jpg|https://mini.assets.shiftdigitalinventory.com/largeimages/WMZ53GA09S7R64823_17.jpg|https://mini.assets.shiftdigitalinventory.com/largeimages/WMZ53GA09S7R64823_18.jpg",
+          "interiorColorCode": "FTCB2",
+          "interiorColorDescription": "Vescin/cloth combination  Black/Blue",
+          "interiorGenericColor": null,
+          "internetPrice": "46195.0",
+          "milesPerGallonEqv": 212.0,
+          "modelRange": {
+            "code": "U25",
+            "name": "Countryman"
+          },
+          "modelYear": 2025,
+          "name": "Countryman SE ALL4",
+          "options": [
+            {
+              "code": "P0C4R",
+              "isAccessory": false,
+              "isPackage": false,
+              "isPaint": true,
+              "isUpholstery": false,
+              "name": "Midnight Black II",
+              "price": 0.0
+            },
+            {
+              "code": "SDEST",
+              "isAccessory": false,
+              "isPackage": false,
+              "isPaint": false,
+              "isUpholstery": false,
+              "name": "Destination Charge",
+              "price": 995.0
+            },
+            {
+              "code": "SGASG",
+              "isAccessory": false,
+              "isPackage": false,
+              "isPaint": false,
+              "isUpholstery": false,
+              "name": "Gas Guzzler Tax",
+              "price": 0.0
+            },
+            {
+              "code": "STRNG",
+              "isAccessory": false,
+              "isPackage": false,
+              "isPaint": false,
+              "isUpholstery": false,
+              "name": "Training/Service Fee",
+              "price": 0.0
+            },
+            {
+              "code": "S0ZHL",
+              "isAccessory": false,
+              "isPackage": false,
+              "isPaint": false,
+              "isUpholstery": false,
+              "name": "Headliner in Grey",
+              "price": 0.0
+            },
+            {
+              "code": "S0Z0S",
+              "isAccessory": false,
+              "isPackage": true,
+              "isPaint": false,
+              "isUpholstery": false,
+              "name": "Signature Plus Trim",
+              "price": 0.0
+            },
+            {
+              "code": "S01K3",
+              "isAccessory": false,
+              "isPackage": false,
+              "isPaint": false,
+              "isUpholstery": false,
+              "name": "18\" Asteroid with All-Season Tires",
+              "price": 0.0
+            },
+            {
+              "code": "S02VB",
+              "isAccessory": false,
+              "isPackage": false,
+              "isPaint": false,
+              "isUpholstery": false,
+              "name": "Tire pressure monitor",
+              "price": 0.0
+            },
+            {
+              "code": "S02VC",
+              "isAccessory": false,
+              "isPackage": false,
+              "isPaint": false,
+              "isUpholstery": false,
+              "name": "Mobility Kit",
+              "price": 0.0
+            },
+            {
+              "code": "S02XH",
+              "isAccessory": false,
+              "isPackage": false,
+              "isPaint": false,
+              "isUpholstery": false,
+              "name": "Sports Steering Wheel",
+              "price": 0.0
+            },
+            {
+              "code": "S0248",
+              "isAccessory": false,
+              "isPackage": false,
+              "isPaint": false,
+              "isUpholstery": false,
+              "name": "Heated Steering Wheel",
+              "price": 0.0
+            },
+            {
+              "code": "S0302",
+              "isAccessory": false,
+              "isPackage": false,
+              "isPaint": false,
+              "isUpholstery": false,
+              "name": "Alarm System",
+              "price": 0.0
+            },
+            {
+              "code": "S0322",
+              "isAccessory": false,
+              "isPackage": false,
+              "isPaint": false,
+              "isUpholstery": false,
+              "name": "Comfort Access keyless entry",
+              "price": 0.0
+            },
+            {
+              "code": "S0381",
+              "isAccessory": false,
+              "isPackage": false,
+              "isPaint": false,
+              "isUpholstery": false,
+              "name": "Roof in body color",
+              "price": 0.0
+            },
+            {
+              "code": "S0386",
+              "isAccessory": false,
+              "isPackage": false,
+              "isPaint": false,
+              "isUpholstery": false,
+              "name": "Roof rails",
+              "price": 0.0
+            },
+            {
+              "code": "S04T3",
+              "isAccessory": false,
+              "isPackage": false,
+              "isPaint": false,
+              "isUpholstery": false,
+              "name": "Flexible Fast Charger",
+              "price": 0.0
+            },
+            {
+              "code": "S04U9",
+              "isAccessory": false,
+              "isPackage": false,
+              "isPaint": false,
+              "isUpholstery": false,
+              "name": "Acoustic protection for pedest",
+              "price": 0.0
+            },
+            {
+              "code": "S04VF",
+              "isAccessory": false,
+              "isPackage": false,
+              "isPaint": false,
+              "isUpholstery": false,
+              "name": "MINI Experience Modes",
+              "price": 0.0
+            },
+            {
+              "code": "S0402",
+              "isAccessory": false,
+              "isPackage": false,
+              "isPaint": false,
+              "isUpholstery": false,
+              "name": "Panoramic moonroof",
+              "price": 0.0
+            },
+            {
+              "code": "S0430",
+              "isAccessory": false,
+              "isPackage": false,
+              "isPaint": false,
+              "isUpholstery": false,
+              "name": "Auto-dimming interior and exte",
+              "price": 0.0
+            },
+            {
+              "code": "S0431",
+              "isAccessory": false,
+              "isPackage": false,
+              "isPaint": false,
+              "isUpholstery": false,
+              "name": "Auto-dimming rearview mirror",
+              "price": 0.0
+            },
+            {
+              "code": "S0494",
+              "isAccessory": false,
+              "isPackage": false,
+              "isPaint": false,
+              "isUpholstery": false,
+              "name": "Heated front seats",
+              "price": 0.0
+            },
+            {
+              "code": "S05AC",
+              "isAccessory": false,
+              "isPackage": false,
+              "isPaint": false,
+              "isUpholstery": false,
+              "name": "Automatic High Beams",
+              "price": 0.0
+            },
+            {
+              "code": "S05AS",
+              "isAccessory": false,
+              "isPackage": false,
+              "isPaint": false,
+              "isUpholstery": false,
+              "name": "Active Driving Assistant",
+              "price": 0.0
+            },
+            {
+              "code": "S05AT",
+              "isAccessory": false,
+              "isPackage": false,
+              "isPaint": false,
+              "isUpholstery": false,
+              "name": "ACC Stop & Go + Active Driving",
+              "price": 0.0
+            },
+            {
+              "code": "S05A4",
+              "isAccessory": false,
+              "isPackage": false,
+              "isPaint": false,
+              "isUpholstery": false,
+              "name": "LED Headlights with Cornering",
+              "price": 0.0
+            },
+            {
+              "code": "S05DM",
+              "isAccessory": false,
+              "isPackage": false,
+              "isPaint": false,
+              "isUpholstery": false,
+              "name": "Parking Assistant",
+              "price": 0.0
+            },
+            {
+              "code": "S05YN",
+              "isAccessory": false,
+              "isPackage": false,
+              "isPaint": false,
+              "isUpholstery": false,
+              "name": "NEMA 5-15 10A Charging Adapter",
+              "price": 0.0
+            },
+            {
+              "code": "S06AC",
+              "isAccessory": false,
+              "isPackage": false,
+              "isPaint": false,
+              "isUpholstery": false,
+              "name": "BMW Assist eCall",
+              "price": 0.0
+            },
+            {
+              "code": "S06AD",
+              "isAccessory": false,
+              "isPackage": false,
+              "isPaint": false,
+              "isUpholstery": false,
+              "name": "MINI Head-Up Display",
+              "price": 0.0
+            },
+            {
+              "code": "S06AE",
+              "isAccessory": false,
+              "isPackage": false,
+              "isPaint": false,
+              "isUpholstery": false,
+              "name": "BMW TeleServices",
+              "price": 0.0
+            },
+            {
+              "code": "S06NX",
+              "isAccessory": false,
+              "isPackage": false,
+              "isPaint": false,
+              "isUpholstery": false,
+              "name": "Wireless Device Charging",
+              "price": 0.0
+            },
+            {
+              "code": "S06PA",
+              "isAccessory": false,
+              "isPackage": false,
+              "isPaint": false,
+              "isUpholstery": false,
+              "name": "Personal eSIM prep & 5G",
+              "price": 0.0
+            },
+            {
+              "code": "S06WE",
+              "isAccessory": false,
+              "isPackage": false,
+              "isPaint": false,
+              "isUpholstery": false,
+              "name": "MINI Interaction Unit",
+              "price": 0.0
+            },
+            {
+              "code": "S0645",
+              "isAccessory": false,
+              "isPackage": false,
+              "isPaint": false,
+              "isUpholstery": false,
+              "name": "Radio control US",
+              "price": 0.0
+            },
+            {
+              "code": "S0655",
+              "isAccessory": false,
+              "isPackage": false,
+              "isPaint": false,
+              "isUpholstery": false,
+              "name": "SiriusXM Satellite Radio with",
+              "price": 0.0
+            },
+            {
+              "code": "S07EA",
+              "isAccessory": false,
+              "isPackage": true,
+              "isPaint": false,
+              "isUpholstery": false,
+              "name": "Classic Style",
+              "price": 0.0
+            },
+            {
+              "code": "S07RS",
+              "isAccessory": false,
+              "isPackage": true,
+              "isPaint": false,
+              "isUpholstery": false,
+              "name": "Comfort package",
+              "price": 0.0
+            },
+            {
+              "code": "S08BK",
+              "isAccessory": false,
+              "isPackage": false,
+              "isPaint": false,
+              "isUpholstery": false,
+              "name": "US Charging socket",
+              "price": 0.0
+            },
+            {
+              "code": "S08R9",
+              "isAccessory": false,
+              "isPackage": false,
+              "isPaint": false,
+              "isUpholstery": false,
+              "name": "Refrigerant",
+              "price": 0.0
+            },
+            {
+              "code": "S08SM",
+              "isAccessory": false,
+              "isPackage": false,
+              "isPaint": false,
+              "isUpholstery": false,
+              "name": "Visible chassis number",
+              "price": 0.0
+            },
+            {
+              "code": "S08TN",
+              "isAccessory": false,
+              "isPackage": false,
+              "isPaint": false,
+              "isUpholstery": false,
+              "name": "Daytime driving lights",
+              "price": 0.0
+            },
+            {
+              "code": "S08WN",
+              "isAccessory": false,
+              "isPackage": false,
+              "isPaint": false,
+              "isUpholstery": false,
+              "name": "Control E",
+              "price": 0.0
+            },
+            {
+              "code": "S0823",
+              "isAccessory": false,
+              "isPackage": false,
+              "isPaint": false,
+              "isUpholstery": false,
+              "name": "Hot climate version",
+              "price": 0.0
+            },
+            {
+              "code": "S0845",
+              "isAccessory": false,
+              "isPackage": false,
+              "isPaint": false,
+              "isUpholstery": false,
+              "name": "Acoustic belt warning",
+              "price": 0.0
+            },
+            {
+              "code": "S0853",
+              "isAccessory": false,
+              "isPackage": false,
+              "isPaint": false,
+              "isUpholstery": false,
+              "name": "Language Version English",
+              "price": 0.0
+            },
+            {
+              "code": "S09T3",
+              "isAccessory": false,
+              "isPackage": false,
+              "isPaint": false,
+              "isUpholstery": false,
+              "name": "Classic Trim specific additional content",
+              "price": 0.0
+            },
+            {
+              "code": "S0925",
+              "isAccessory": false,
+              "isPackage": false,
+              "isPaint": false,
+              "isUpholstery": false,
+              "name": "Shipping package",
+              "price": 0.0
+            },
+            {
+              "code": "S0992",
+              "isAccessory": false,
+              "isPackage": false,
+              "isPaint": false,
+              "isUpholstery": false,
+              "name": "characteristic control attachm",
+              "price": 0.0
+            },
+            {
+              "code": "FTCB2",
+              "isAccessory": false,
+              "isPackage": false,
+              "isPaint": false,
+              "isUpholstery": true,
+              "name": "Vescin/cloth combination  Black/Blue",
+              "price": 0.0
+            }
+          ],
+          "orderStatus": "1",
+          "orderType": "Center Own Use",
+          "powertrain": "ALL",
+          "priorityCode": "2",
+          "productionNumber": "6971422",
+          "qualifiedModelCode": null,
+          "serviceloaner": false,
+          "technicalText": null,
+          "totalMsrp": 46195,
+          "used": false,
+          "vehicleDetailsPage": "https://www.miniuniversalcity.com/inventory/new-2025-mini-countryman-signature-plus-all4-sport-utility-vehicle-wmz53ga09s7r64823",
+          "vin": "WMZ53GA09S7R64823"
+        }
+      ]
+    }
+  }
+}

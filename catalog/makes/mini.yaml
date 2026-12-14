@@ -1,0 +1,20 @@
+# Make catalog entry (CAT-001). Validated by catalog.schema.json.
+slug: mini
+name: "MINI"
+brandColor: "#000000"
+adapter: mini
+availability:
+  enabled: true
+models:
+  - slug: "countryman-se-all4"
+    displayName: "Countryman SE ALL4"
+    bodyStyle: "SUV"
+    lifecycle: active
+    commercial: false
+    supportedYears: [2025, 2026, 2027]
+    aliases: ["countryman", "countryman se", "countryman electric", "countryman ev"]
+    showcase:
+      - {file: "2025-mini-countryman-se-all4-1", focus: "48% 64%"}
+    upstream:
+      modelCode: "MP"
+    capabilities: {hasDetail: true, hasWindowSticker: false, hasDealerVdp: true, needsGeo: false}
