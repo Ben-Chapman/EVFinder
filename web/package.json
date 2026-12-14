@@ -53,5 +53,19 @@
 		"vite": "^8.4.2",
 		"vitest": "^5.1.2",
 		"yaml": "^2.9.1"
+	},
+	"overrides": {
+		"@nrs-binding/ssimulacra2": {
+			"sharp": "$sharp"
+		},
+		"runed": {
+			"@sveltejs/kit": "$@sveltejs/kit"
+		},
+		"get-uri": {
+			"basic-ftp": "^6.2.4"
+		},
+		"@percy/core": {
+			"fast-xml-parser": "^5.12.0"
+		}
 	}
 }
