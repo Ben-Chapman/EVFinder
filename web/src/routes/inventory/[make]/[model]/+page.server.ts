@@ -15,17 +15,17 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { error } from '@sveltejs/kit';
-import { loadSeoCatalog } from '#lib/seo/catalog.server.ts';
+import { catalogModelPaths, loadSeoCatalog } from '#lib/seo/catalog.server.ts';
 import type { EntryGenerator, PageServerLoad } from './$types';
 
-export const entries: EntryGenerator = () =>
-	loadSeoCatalog().makes.flatMap((make) => make.models.map((model) => ({ make: make.slug, model: model.slug })));
+// Every catalog model gets a `__data.json`, because the client fetches it on every visit to this route.
+// Without one, the API's redirect to `/` reaches the client as HTML, which fails to parse and shows a 500.
+export const entries: EntryGenerator = catalogModelPaths;
 
+// Only searchable models get the crawlable shell; retired and disabled ones render client-side.
 export const load: PageServerLoad = ({ params }) => {
 	const catalog = loadSeoCatalog();
 	const make = catalog.makes.find((m) => m.slug === params.make);
 	const model = make?.models.find((m) => m.slug === params.model);
-	if (!make || !model) error(404, 'Unknown model');
-	return { seo: { catalog, focus: { make, model } } };
+	return { seo: make && model ? { catalog, focus: { make, model } } : undefined };
 };

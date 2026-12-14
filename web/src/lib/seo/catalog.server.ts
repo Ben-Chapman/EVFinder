@@ -35,14 +35,27 @@ type RawModel = {
 };
 type RawMake = { slug: string; name: string; availability: { enabled: boolean }; models: RawModel[] };
 
+let rawMakes: RawMake[] | undefined;
 let cached: SeoCatalog | undefined;
+
+function readMakes(): RawMake[] {
+	rawMakes ??= readdirSync(`${CATALOG_DIR}/makes`)
+		.filter((f) => f.endsWith('.yaml'))
+		.sort()
+		.map((file) => parse(readFileSync(`${CATALOG_DIR}/makes/${file}`, 'utf8')) as RawMake);
+	return rawMakes;
+}
+
+/** Every catalog model, including retired and disabled ones the API still answers for. */
+export function catalogModelPaths(): { make: string; model: string }[] {
+	return readMakes().flatMap((make) => make.models.map((model) => ({ make: make.slug, model: model.slug })));
+}
 
 /** Enabled makes and non-retired, searchable models, ordered like the picker (makes A–Z). */
 export function loadSeoCatalog(): SeoCatalog {
 	if (cached) return cached;
 	const makes: SeoMake[] = [];
-	for (const file of readdirSync(`${CATALOG_DIR}/makes`).filter((f) => f.endsWith('.yaml')).sort()) {
-		const raw = parse(readFileSync(`${CATALOG_DIR}/makes/${file}`, 'utf8')) as RawMake;
+	for (const raw of readMakes()) {
 		if (!raw.availability.enabled) continue;
 		const models = raw.models
 			.filter((m) => m.lifecycle !== 'retired' && (m.availability?.enabled ?? true))

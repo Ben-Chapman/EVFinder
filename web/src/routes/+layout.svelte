@@ -60,7 +60,7 @@
 {:else if page.data.seo}
 	<SeoShell seo={page.data.seo} />
 {:else}
-	<div class="flex min-h-dvh flex-col bg-bg" aria-busy="true" aria-label="Loading The EVFinder"></div>
+	<div id="main" class="flex min-h-dvh flex-col bg-bg" aria-busy="true" aria-label="Loading The EVFinder"></div>
 {/if}
 
 <Toaster />
