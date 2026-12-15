@@ -13,7 +13,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""Central adapter registry wiring (UPS-001).
+"""Central adapter registry wiring.
 
 Every manufacturer adapter registers in ``REGISTERED_ADAPTERS`` below (one line per adapter class
 or brand factory). ``app.py``, ``probe_egress.py``, ``scripts/record_cassette.py``, and the
@@ -45,7 +45,7 @@ from evfinder.settings import Settings
 
 AdapterFactory = type[Adapter] | Callable[[Settings], Adapter]
 
-# Wave 1 lanes append their adapter class (or Settings -> Adapter factory) here in one line.
+# Registered adapter classes (or Settings -> Adapter factories).
 REGISTERED_ADAPTERS: tuple[AdapterFactory, ...] = (
     AudiAdapter,
     BmwAdapter,

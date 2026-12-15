@@ -13,14 +13,14 @@
 // You should have received a copy of the GNU General Public License
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-// Upstream relay (§9 Q41, Q43): GM, Honda and Nissan reject requests from Google Cloud egress, so
+// Upstream relay: GM, Honda and Nissan reject requests from Google Cloud egress, so
 // the API sends those calls here and this Worker forwards them unchanged from Cloudflare's
 // network. It forwards only the fixed endpoints below, only for callers holding the relay key,
 // and adds no identity of its own: the User-Agent is whatever the API sent.
 
 import { MAX_BODY_BYTES, MAX_QUERY_VALUE_LENGTH, RELAY_KEY_HEADER } from "./limits.js";
 
-// The adapters' own headers (UPS-002); everything else the caller sends is dropped.
+// The adapters' own headers; everything else the caller sends is dropped.
 const BASE_HEADERS = ["accept", "content-type", "user-agent"];
 const GM_HEADERS = [...BASE_HEADERS, "oemid", "programid", "tenantid", "dealerid", "client"];
 

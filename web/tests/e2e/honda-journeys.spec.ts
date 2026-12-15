@@ -25,7 +25,7 @@ import {
 } from "./helpers.ts";
 
 /**
- * Honda E2E journeys (UPS-001, one request per model year) on the offline fixture server:
+ * Honda E2E journeys (one request per model year) on the offline fixture server:
  * - Picker lists Honda alphabetically with its single model, Prologue
  * - Prologue search at 90210 -> rows, Builds (hotlinked renders), Map pins, Compare, VIN dialog
  * - A ZIP with no Honda dealer inside the radius renders the clean no-inventory empty state

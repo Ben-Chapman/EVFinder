@@ -19,8 +19,8 @@ import { describe, expect, it } from 'vitest';
 import vectors from '../../../catalog/validation-vectors.json';
 import { WMI_TABLE, candidateMakes, isVin, normalizeVin, type WmiTable } from '#lib/vin/wmi.ts';
 
-describe('vin/wmi (URL-008, TST-002)', () => {
-	it('validates every shared TST-007 VIN vector', () => {
+describe('vin/wmi', () => {
+	it('validates every shared VIN vector', () => {
 		for (const v of vectors.vin) {
 			const expected = v.ui === 'valid';
 			expect(isVin(v.value), `VIN=${JSON.stringify(v.value)}`).toBe(expected);

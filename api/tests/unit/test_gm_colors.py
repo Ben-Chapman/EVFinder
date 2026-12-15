@@ -13,10 +13,9 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""Unit tests for GM RPO paint/trim color resolution ([MFR-CHE], [MFR-GMC], [MFR-CAD], [RES-001], [UPS-007]).
+"""Unit tests for GM RPO paint/trim color resolution.
 
-Ports all pinned color behaviors from legacy ``cadillacMappings.test.js`` and ``gmc.test.js``
-to canonical server-side color resolution (``None`` instead of ``"N/A"`` or raw option codes).
+Covers canonical server-side color resolution (``None`` instead of ``"N/A"`` or raw option codes).
 """
 
 from __future__ import annotations
@@ -65,7 +64,7 @@ def test_extract_gm_image_codes_handles_long_short_and_empty_urls() -> None:
     short_codes = extract_gm_image_codes("https://example.com/image/6T35726_1SC_GBA_H7D_test.jpg")
     assert short_codes == ("6T35726", "1SC", "GBA", "H7D", "test")
 
-    # Single-character tokens are filtered out (ported cadillacMappings.test.js).
+    # Single-character tokens are filtered out.
     filtered = extract_gm_image_codes("https://example.com/test_A_BC_DEF_GHIJ.jpg")
     assert "A" not in filtered
     assert filtered == ("test", "BC", "DEF", "GHIJ")
@@ -142,7 +141,7 @@ def test_gm_color_facets_supports_alternate_shapes_and_strips_material_suffixes(
 
 
 def test_cadillac_color_resolution_ports_all_legacy_mapping_cases() -> None:
-    # Verify static tables retain all pinned legacy codes.
+    # Verify static tables retain all pinned color codes.
     for ext_code in ("GBA", "GAB", "GAI", "GB8", "GXD"):
         assert ext_code in CADILLAC_EXTERIOR_COLORS
     for int_code in ("1SC", "1SF", "1SD", "EMY", "ENK", "H7D"):

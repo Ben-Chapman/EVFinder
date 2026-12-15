@@ -15,11 +15,11 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-// Builds the prototype's static canonical inventory fixtures (RES-001 shape + prototype media/spec fields).
+// Builds static canonical inventory fixtures (inventory + detail media/specs fields).
 //   node scripts/build-fixtures.mjs
 // Inputs: scripts/raw/*.json (live captures + geocodes). Output: static/data/90210-25/*.json, one VIN detail
 // file per vehicle under static/data/90210-25/vin/{make}/, and static/data/00501-10/*.json: the same models
-// answering a search that has no stock in range (RES-007 state 1).
+// answering a search that has no stock in range.
 // Real records: Hyundai IONIQ 5 (BSI) and Kia EV6 (kia.com) captured live at 90210 / 25 mi.
 // Synthetic records (flagged `synthetic: true`): MY2025 IONIQ 5 clearance units, Ford Mustang Mach-E,
 // BMW iX and Chevrolet Equinox EV, generated at real LA-area dealers with valid-format VINs.
@@ -109,7 +109,7 @@ const HY_STATUS = {
 };
 const HY_FINISH = { 'ECOTRONIC GRAY MATTE': 'matte', 'ATLAS WHITE': 'solid', 'ULTIMATE RED': 'metallic' };
 const INTERIOR_HEX = { BLACK: '#1c1d20', GRAY: '#8d9094', 'DARK GREEN': '#2f3d34', 'DARK TEAL': '#24464a', 'DARK GRAY': '#4a4d52' };
-// Trims keep Hyundai's marketing casing (RES-003 never title-cases trims).
+// Trims keep Hyundai's marketing casing (trims are never title-cased).
 const HY_TRIM = { SE: 'SE', SEL: 'SEL', LIMITED: 'Limited', XRT: 'XRT', 'SE STD RANGE': 'SE Standard Range' };
 const scene7 = (u, w = 800) => (u ? `https:${u}?wid=${w}&fmt=webp-alpha` : null);
 
@@ -463,7 +463,7 @@ const fordDealers = [
 	synthDealer('ford:91343', 'Galpin Ford', null, 'North Hills', '91343'),
 	synthDealer('ford:91801', 'Wondries Ford', null, 'Alhambra', '91801')
 ];
-// Paint codes and names from the agent API `/colors` (upstream-research/ford.md §4.4); swatches sampled from
+// Paint codes and names from Ford's `/colors` endpoint; swatches sampled from
 // the renders. Every Mach-E image is a real build.ford.com render keyed on that paint code (HTTP 200, CORS *).
 // Trim tokens don't change the render, so URLs keep the token set observed on a live 2026 search row.
 const fordImage = (paint, view) =>
@@ -501,7 +501,7 @@ const ford = synthesize({
 	],
 	vinFor: (b, rng) => `3FMTK${b.drive === 'AWD' ? '4' : '3'}${b.trim === 'GT' || b.trim === 'Rally' ? 'SS' : 'R7'}0TMA${String(10000 + Math.floor(rng() * 89999))}`,
 	extra: (v, b, rng) => ({
-		// Ford search rows often omit drivetrain (upstream-research/ford.md §4.2).
+		// Ford search rows often omit drivetrain.
 		drivetrain: rng() < 0.3 ? 'UNKNOWN' : v.drivetrain,
 		drivetrainLabel: null,
 		links: { windowSticker: `https://www.windowsticker.forddirect.com/windowsticker.pdf?vin=${v.vin}` },
@@ -686,7 +686,7 @@ const files = [
 	}
 ];
 
-// ---------- per-VIN manufacturer detail (DET-001) ----------
+// ---------- per-VIN manufacturer detail ----------
 // One JSON per VIN, so opening a vehicle issues its own GET (stands in for /api/v1/vin/{make}/{vin}).
 // Each make's payload differs the way its upstream VIN endpoint does: sections a make doesn't return are
 // omitted (and named in `notReported`), never shipped as empty placeholders.
@@ -772,7 +772,7 @@ function hyundaiDetail(v) {
 }
 
 // Kia: search rows carry no options, features or EPA efficiency; vinInfo adds codes, installed options and
-// headline features. Kia returns no MPGe. Codes and options below are prototype values in vinInfo's shape.
+// headline features. Kia returns no MPGe. Codes and options below are synthetic values in vinInfo's shape.
 const KIA_PAINT_CODE = {
 	'Glacial White Pearl': 'GLB',
 	'Glacial White Pearl w/ Ebony Black Roof': 'GL2',
@@ -889,7 +889,7 @@ function fordDetail(v) {
 }
 
 // BMW: getInventoryByIdentifier adds production number, order type, days on lot, acceleration, efficiency,
-// destination and itemized factory packages. Prototype values in that response's shape.
+// destination and itemized factory packages. Synthetic values in that response's shape.
 const IX_SPECS = {
 	xDrive45: { model: '21CF', zero60: '5.1', kwh: '94.8', mpge: [89, 92, 86] },
 	xDrive50: { model: '21CF', zero60: '4.4', kwh: '105.2', mpge: [86, 86, 87] },
@@ -953,7 +953,7 @@ function bmwDetail(v) {
 }
 
 // Chevrolet: the GM VIN endpoint adds dealer BAC, RPO paint/trim codes, installed options, warranty,
-// capacities and categorized key features. Prototype values in that response's shape.
+// capacities and categorized key features. Synthetic values in that response's shape.
 const EQ_PAINT_CODE = {
 	'Summit White': 'GAZ',
 	'Mosaic Black Metallic': 'GB8',
@@ -1036,7 +1036,7 @@ for (const f of files) {
 	console.log(name, vehicles.length, `vehicles + VIN detail in vin/${make}/`);
 }
 
-// Zero-result search (RES-007 state 1): ZIP 00501 (Holtsville, NY) within 10 mi. Every bundled model answers
+// Zero-result search: ZIP 00501 (Holtsville, NY) within 10 mi. Every bundled model answers
 // with a complete, normal response and no vehicles; meta keeps each make's attribution and capabilities.
 const EMPTY = { zip: '00501', radius: 10 };
 const emptyCenter = geo[`search:${EMPTY.zip}`];

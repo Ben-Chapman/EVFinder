@@ -17,7 +17,7 @@
 
 One :class:`GmMakeCassettes` bundle per brand (Chevrolet, GMC, Cadillac) maps recorded AEC search,
 facets and detail cassettes to requests by model/series filter, ZIP and pagination mode, so the same
-replay serves `CassetteTransport` call-budget assertions and Playwright journeys (MFR-CHE/GMC/CAD).
+replay serves `CassetteTransport` call-budget assertions and Playwright journeys.
 
 Pagination replay mirrors the adapter contract: page 1 has no cursor, page 2 carries
 ``pagination.nextPageToken`` and pages 3..N carry ``pagination.from`` (``(page - 1) * size``).

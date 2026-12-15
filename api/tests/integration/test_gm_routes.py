@@ -13,7 +13,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""Shared GM AEC route scenarios per brand over offline cassettes ([MFR-CHE], [MFR-GMC], [MFR-CAD], [UPS-002], [UPS-003], [UPS-004], [UPS-008], [UPS-011], [RES-009], [CAT-005], [CAT-006], [NFR-003])."""
+"""Shared GM AEC route scenarios per brand over offline cassettes."""
 
 from __future__ import annotations
 
@@ -72,7 +72,7 @@ class GmCase:
     detail_vin: str
     detail_slug: str
     detail_inventory_slug: str
-    # (model slug, HTTP status, error code) with zero upstream calls (CAT-005/006).
+    # (model slug, HTTP status, error code) with zero upstream calls.
     no_call_models: tuple[tuple[str, int, str], ...] = field(default=())
 
     @property
@@ -175,7 +175,7 @@ async def test_multi_page_sequence_budget_request_contract_and_geo_precision(
         assert_inventory_wire(data, validator, image_hosts=case.config.image_hosts, geo=GEO)
 
         meta = data["meta"]
-        # RES-009: every reported vehicle is returned exactly once (len == count, no duplicate VINs).
+        # Every reported vehicle is returned exactly once (len == count, no duplicate VINs).
         assert (
             meta["totalReported"] == case.multi_count == meta["returned"] == len(data["vehicles"])
         )
@@ -208,7 +208,7 @@ async def test_multi_page_sequence_budget_request_contract_and_geo_precision(
                 case.multi_filters
             )
             assert filters["year"] == {"values": list(case.multi_years)}
-            assert "stockType" not in filters  # UPS-008: in-transit vehicles stay included
+            assert "stockType" not in filters  # in-transit vehicles stay included
             assert body["sort"] == {"name": "distance", "order": "ASC"}  # distanceOrdered
         [facets_req] = facets
         assert_aec_request_contract(facets_req, program_id=case.program_id, client="T1_VSR")
@@ -310,8 +310,7 @@ async def test_disabled_retired_and_unknown_models_make_zero_upstream_calls(case
         assert h.transport.calls == ()
 
 
-#: Models whose showcase photography landed on v2: their CAT-005 gate lifted, so they now search
-#: the recorded 90210 inventory (one search + one facets call) instead of returning 503.
+#: Enabled models that search the recorded 90210 inventory (one search + one facets call).
 SHOWCASE_ENABLED_CASES = (
     pytest.param(CHEVROLET_CASE, "bolt", 20, id="chevrolet-bolt"),
     pytest.param(CADILLAC_CASE, "optiq-v", 20, id="cadillac-optiq-v"),
@@ -424,7 +423,7 @@ async def test_vin_detail_agrees_with_inventory_costs_one_call_and_hides_challen
         assert missing.headers["cache-control"] == "no-store"
 
     # Standalone lookup (no ref, no prior inventory) resolves the catalog model from the payload,
-    # and a malformed ref is ignored rather than rejected (API-004).
+    # and a malformed ref is ignored rather than rejected.
     for ref in (None, "!!!", "not-base64-json"):
         async with gm_harness(case.bundle) as h:
             standalone = await h.client.get(

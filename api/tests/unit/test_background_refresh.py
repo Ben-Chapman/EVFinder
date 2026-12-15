@@ -13,7 +13,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""Out-of-band adapter cache warming ([MFR-FRD] /colors never on the request path, [UPS-003])."""
+"""Out-of-band adapter cache warming (Ford /colors stays off the request path)."""
 
 from __future__ import annotations
 

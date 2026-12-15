@@ -20,7 +20,7 @@
 #   "duckdb>=1.2.0",
 # ]
 # ///
-"""Offline Overture Maps Places dealer location registry builder (UPS-011).
+"""Offline Overture Maps Places dealer location registry builder.
 
 Queries Overture Maps Places GeoParquet anonymously on public S3 (or a local Parquet/CSV/JSON
 fixture for offline CI tests), filters US dealer candidates per make from `scripts/geo/makes.json`,
@@ -872,7 +872,7 @@ def write_deterministic_gzip_json(path: Path, payload: dict[str, Any]) -> bytes:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="Build offline Overture Maps Places dealer registries (UPS-011)."
+        description="Build offline Overture Maps Places dealer registries."
     )
     parser.add_argument("--config", type=Path, default=DEFAULT_CONFIG)
     parser.add_argument(

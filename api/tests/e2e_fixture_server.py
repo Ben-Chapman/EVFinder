@@ -13,11 +13,11 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""Deterministic offline fixture-backed EVFinder server for Playwright E2E tests (TST-005, TST-006).
+"""Deterministic offline fixture-backed EVFinder server for Playwright E2E tests.
 
 Runs the real FastAPI app (serving the built web bundle + real catalog + registered adapters) backed
 by the shared ``CassetteTransport`` and a fixed UTC clock, with zero live upstream requests.
-Wave 1 lanes plug their offline cassette handlers into ``E2E_ROUTE_REGISTRARS`` in one line.
+Each make plugs its offline cassette handler into ``E2E_ROUTE_REGISTRARS`` in one line.
 """
 
 from __future__ import annotations
@@ -244,7 +244,7 @@ def register_hyundai_e2e_routes(transport: CassetteTransport) -> None:
     )
 
 
-# Wave 1 lanes append their `register_<make>_e2e_routes` function here in one line.
+# Each make appends its `register_<make>_e2e_routes` function here.
 E2E_ROUTE_REGISTRARS: tuple[Callable[[CassetteTransport], None], ...] = (
     register_audi_e2e_routes,
     register_bmw_e2e_routes,
@@ -304,7 +304,7 @@ def main() -> None:
     args = parser.parse_args()
     app = build_fixture_app(host=args.host, port=args.port)
     # Pre-cache the cold standalone Window Sticker VIN before any parallel worker runs an inventory
-    # search, keeping visual.spec.ts deterministic regardless of Playwright worker ordering (TST-006).
+    # search, keeping visual.spec.ts deterministic regardless of Playwright worker ordering.
     standalone_ref = encode_detail_ref(model_slug="ioniq-5", model_year=2027, dealer_code="CA393")
     asyncio.run(
         app.state.container.vin_detail_service.get_detail(

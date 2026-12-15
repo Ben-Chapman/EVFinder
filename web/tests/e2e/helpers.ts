@@ -78,7 +78,7 @@ export async function pinLandingModel(page: Page, modelKey = 'hyundai/ioniq-5'):
 
 /**
  * Intercepts external manufacturer CDN images, configured basemap hosts, and analytics so Playwright
- * runs 100% offline while still exercising real browser CSP enforcement (TST-005, TST-006, NFR-004).
+ * runs 100% offline while still exercising real browser CSP enforcement.
  * Also pins the random landing model to Hyundai IONIQ 5 (see {@link pinLandingModel}) unless
  * `pinLanding` is false, which leaves the real `Math.random` in place for specs that seed it.
  */
@@ -130,7 +130,7 @@ export async function installOfflineRoutes(
 			}
 			return;
 		}
-		// Any other unexpected third-party request fails immediately (NFR-004).
+		// Any other unexpected third-party request fails immediately.
 		await route.abort('blockedbyclient');
 	});
 
@@ -147,7 +147,7 @@ export interface OverflowOffender {
 }
 
 /**
- * NFR-005 zero-horizontal-overflow check that cannot be bypassed by `overflow-x: clip/hidden`:
+ * Zero-horizontal-overflow check that cannot be bypassed by `overflow-x: clip/hidden`:
  * 1. Injects `html, body { overflow-x: visible !important }` and checks document/body scrollWidth.
  * 2. Walks every rendered element (including `position: fixed`, `position: sticky`, and portals)
  *    and asserts `left >= -0.5` and `right <= visualViewport.width + 0.5`.
@@ -162,7 +162,7 @@ export async function findHorizontalOverflow(page: Page): Promise<{
 }> {
 	return page.evaluate(() => {
 		const style = document.createElement('style');
-		style.id = 'evf-nfr005-overflow-check';
+		style.id = 'evf-overflow-check';
 		style.textContent = 'html, body { overflow-x: visible !important; }';
 		document.head.appendChild(style);
 
@@ -243,7 +243,7 @@ export async function assertZeroHorizontalOverflow(page: Page, context: string):
 }
 
 /**
- * NFR-005 no-focus-zoom and WCAG 1.4.4 viewport meta checks:
+ * No-focus-zoom and WCAG 1.4.4 viewport meta checks:
  * - Viewport meta never disables user zoom (`maximum-scale`, `user-scalable=no`).
  * - Every visible text-entry control computes `font-size >= 16px`.
  * - Focusing each visible text-entry control keeps `visualViewport.scale === 1` and `scrollX === 0`.

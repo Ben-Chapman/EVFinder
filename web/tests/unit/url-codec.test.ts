@@ -203,14 +203,14 @@ const SAMPLE_CATALOG_RESPONSE: CatalogResponse = {
 
 const catalog = mapCatalogResponse(SAMPLE_CATALOG_RESPONSE);
 
-describe('url/codec (TST-007 shared vectors)', () => {
-	it('matches every shared ZIP vector (SRCH-002)', () => {
+describe('url/codec (shared vectors)', () => {
+	it('matches every shared ZIP vector', () => {
 		for (const vec of vectors.zip) {
 			expect(isZip(vec.value), `zip=${JSON.stringify(vec.value)}`).toBe(vec.ui === 'valid');
 		}
 	});
 
-	it('matches every shared radius vector (SRCH-003)', () => {
+	it('matches every shared radius vector', () => {
 		for (const vec of vectors.radius) {
 			const parsed = parseRadius(vec.value);
 			expect(parsed.state, `radius=${JSON.stringify(vec.value)}`).toBe(vec.ui);
@@ -230,7 +230,7 @@ describe('url/codec (TST-007 shared vectors)', () => {
 		}
 	});
 
-	it('matches every shared models list vector (URL-001)', () => {
+	it('matches every shared models list vector', () => {
 		for (const vec of vectors.models) {
 			const url = new URL(`https://theevfinder.com/search?models=${encodeURIComponent(vec.raw)}&zip=90210`);
 			const q = parseSearch(url, {}, catalog);
@@ -247,7 +247,7 @@ describe('url/codec (TST-007 shared vectors)', () => {
 		}
 	});
 
-	it('matches every shared legacyYearSegment vector and invalidates non-year 3-segment paths (URL-003)', () => {
+	it('matches every shared legacyYearSegment vector and invalidates non-year 3-segment paths', () => {
 		for (const vec of vectors.legacyYearSegment) {
 			const res = parseLegacyYear(vec.value, catalog.modelYearWindow);
 			expect(res.outcome, `year=${vec.value}`).toBe(vec.outcome);
@@ -275,7 +275,7 @@ describe('url/codec (TST-007 shared vectors)', () => {
 		expect(oldPath.legacyYearPath).toBe(true);
 	});
 
-	it('matches every shared view vector and respects preferredView fallback (VIEW-001)', () => {
+	it('matches every shared view vector and respects preferredView fallback', () => {
 		for (const vec of vectors.view) {
 			expect(parseView(vec.value)).toBe(vec.resolved);
 		}
@@ -285,7 +285,7 @@ describe('url/codec (TST-007 shared vectors)', () => {
 	});
 });
 
-describe('url/codec builders & titles (URL-001, URL-005, URL-008, SRCH-008)', () => {
+describe('url/codec builders & titles', () => {
 	it('builds canonical single-model and multi-model results URLs always emitting view and never emitting zipcode', () => {
 		expect(resultsHref({ models: ['hyundai/ioniq-5'], zip: '00501', radius: 25 })).toBe(
 			'/inventory/hyundai/ioniq-5?zip=00501&radius=25&view=table'
@@ -298,7 +298,7 @@ describe('url/codec builders & titles (URL-001, URL-005, URL-008, SRCH-008)', ()
 		).toContain('view=table');
 	});
 
-	it('builds vehicle-only Share Window Sticker links carrying zero search or filter keys (URL-008)', () => {
+	it('builds vehicle-only Share Window Sticker links carrying zero search or filter keys', () => {
 		const matrix = [
 			{ vin: 'km8krddf0su123456', modelKey: 'hyundai/ioniq-5', makeSlug: 'hyundai', detailRef: 'opaque-ref-1' },
 			{ vin: '7YAKR4DA8VY083865', modelKey: 'hyundai/ioniq-5', makeSlug: 'hyundai', detailRef: null },
@@ -376,7 +376,7 @@ describe('url/codec builders & titles (URL-001, URL-005, URL-008, SRCH-008)', ()
 		);
 	});
 
-	it('produces exact SRCH-008 / Q34 titles (SITE_TITLE) and descriptions (BRAND_NAME) for 0, 1, 2, and 3-5 models', () => {
+	it('produces exact titles (SITE_TITLE) and descriptions (BRAND_NAME) for 0, 1, 2, and 3-5 models', () => {
 		expect(SITE_TITLE).toBe('The EV Finder');
 		expect(BRAND_NAME).toBe('The EVFinder');
 		expect(DEFAULT_TITLE).toBe('The EV Finder | Find Your New Electric Vehicle');
@@ -403,7 +403,7 @@ describe('url/codec builders & titles (URL-001, URL-005, URL-008, SRCH-008)', ()
 		);
 	});
 
-	it('round-trips filter values containing commas, ampersands, and percent signs using single %2C (URL-005)', () => {
+	it('round-trips filter values containing commas, ampersands, and percent signs using single %2C', () => {
 		const filters = {
 			...emptyFilters(),
 			years: [2026, 2027],
@@ -445,7 +445,7 @@ describe('url/codec builders & titles (URL-001, URL-005, URL-008, SRCH-008)', ()
 		expect(decoded.focusModel).toBe('hyundai/ioniq-5');
 	});
 
-	it('decodes legacy filter aliases, ORANGE_YELLOW, and exact ext color names into canonical keys (URL-005)', () => {
+	it('decodes legacy filter aliases, ORANGE_YELLOW, and exact ext color names into canonical keys', () => {
 		const raw =
 			'?ext=Blue,Atlas+White&color=ORANGE_YELLOW&pri=55000&instock=1&dri=awd&tri=Limited&dea=Smith%2C+Jones&veh=hyundai/ioniq-5&blw=1&intu=1&grp=0&sort=savings';
 		const decoded = decodeFilterParams(raw, ['hyundai/ioniq-5'], 2026);

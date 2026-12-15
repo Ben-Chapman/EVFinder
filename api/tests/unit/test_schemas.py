@@ -13,7 +13,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""Unit tests for schemas and JSON Schema export ([RES-001], [API-003], [API-004], [API-005])."""
+"""Unit tests for schemas and JSON Schema export."""
 
 from __future__ import annotations
 

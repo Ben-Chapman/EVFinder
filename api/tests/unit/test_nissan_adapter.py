@@ -13,7 +13,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""Unit tests for the Nissan USA GraphQL inventory and VIN-detail adapter ([UPS-001], [UPS-002], [UPS-010], [UPS-011])."""
+"""Unit tests for the Nissan USA GraphQL inventory and VIN-detail adapter."""
 
 from __future__ import annotations
 

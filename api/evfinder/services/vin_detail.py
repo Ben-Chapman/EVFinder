@@ -13,7 +13,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""VIN detail orchestration following the API-004 resolution order and caching rules."""
+"""VIN detail orchestration, resolution order, and caching."""
 
 from __future__ import annotations
 
@@ -64,7 +64,7 @@ class VinDetailResult:
 
 
 class VinDetailService:
-    """Resolves VIN details in strict API-004 order: ref -> adapter VIN-only -> VIN index."""
+    """Resolves VIN details in order: ref -> adapter VIN-only -> VIN index."""
 
     def __init__(
         self,
@@ -196,7 +196,7 @@ class VinDetailService:
         make_slug: str,
         tier: CacheTierStatus,
     ) -> VinDetailResponse | None:
-        """Fail-open deserialization of cached VIN-detail payloads (API-006, NFR-002)."""
+        """Fail-open deserialization of cached VIN-detail payloads."""
         try:
             return VinDetailResponse.model_validate_json(entry.payload)
         except (ValidationError, ValueError) as exc:
@@ -245,7 +245,7 @@ class VinDetailService:
 
         breaker = self._breaker_for(make.slug)
 
-        # Invalid ref is treated as absent (API-004).
+        # Invalid ref is treated as absent.
         decoded_ref = decode_detail_ref(raw_ref, make=make)
         index_entry = self._vin_index.get(make.slug, vin)
 
@@ -254,7 +254,7 @@ class VinDetailService:
         effective_ref: dict[str, Any] | None = None
         model: CatalogModel | None = None
 
-        # Resolution order (API-004): (1) ref, (2) adapter VIN-only, (3) fresh VIN index.
+        # Resolution order: (1) ref, (2) adapter VIN-only, (3) fresh VIN index.
         if decoded_ref is not None:
             step = "ref"
             effective_ref = decoded_ref
@@ -320,7 +320,7 @@ class VinDetailService:
 
         # Ford's /vehicles/{vin} 404s for in-stock E-Transit vans. For models the adapter declares, a
         # fresh search-row snapshot (within the adapter's cache TTL) proves the VIN is listed; every
-        # other model keeps the upstream's "not listed" answer (API-004).
+        # other model keeps the upstream's "not listed" answer.
         if parsed.not_listed or parsed.vehicle is None:
             snapshot = self._vin_index.get(make.slug, vin)
             if (

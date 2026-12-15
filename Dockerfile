@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1.7
-# Multi-stage container build: static SvelteKit bundle + FastAPI runtime (OPS-001, OPS-004).
+# Multi-stage container build: static SvelteKit bundle + FastAPI runtime.
 
 FROM node:22-slim AS web-builder
 

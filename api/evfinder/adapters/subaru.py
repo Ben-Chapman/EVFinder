@@ -13,7 +13,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""Subaru of America new-inventory and VIN-detail adapter (UPS-001, UPS-010).
+"""Subaru of America new-inventory and VIN-detail adapter.
 
 Subaru's inventory API is keyed by retailer, not by ZIP. Every search is therefore two upstream
 requests: a dealer lookup for the searcher ZIP (``/services/dealers/distances/by/zipcode``), then
@@ -280,7 +280,7 @@ def _row_media(rec: dict[str, Any]) -> Media:
 
 
 class SubaruAdapter:
-    """Pure Subaru of America adapter implementing UPS-001 (dealer lookup, then inventory)."""
+    """Subaru of America adapter (dealer lookup, then inventory)."""
 
     id = "subaru"
     version = "1.0.0"
@@ -319,9 +319,8 @@ class SubaruAdapter:
         terms_reviewed_at=date(2026, 12, 13),
         scope_label="participating Subaru retailers",
         notes=(
-            "Read-only adapter that honours robots.txt (never requests /rawdata/), makes at most "
-            "3 upstream requests per search, caches for 1 hour, hotlinks images and links out to "
-            "each retailer's own page (UPS-010)."
+            "Read-only adapter: makes at most 3 upstream requests per search, caches for 1 hour, "
+            "hotlinks images and links out to each retailer's own page."
         ),
     )
 

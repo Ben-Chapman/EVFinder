@@ -13,7 +13,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""Offline Genesis cassette contract tests validated against api.schema.json ([TST-003], [MFR-GEN], [RES-001], [API-003], [API-004])."""
+"""Offline Genesis cassette contract tests validated against api.schema.json."""
 
 from __future__ import annotations
 
@@ -99,7 +99,7 @@ async def test_genesis_multiyear_magma_empty_error_and_vin_cassettes_validate_ag
         referenced = {v["dealerCode"] for v in inv_data["vehicles"] if v["dealerCode"]}
         assert set(inv_data["dealers"].keys()) == referenced
 
-        # Same vehicle across different search radius has identical detailRef (API-004).
+        # Same vehicle across different search radius has identical detailRef.
         inv_25 = await client.get("/api/v1/inventory/genesis/gv60?zip=90210&radius=25")
         assert inv_25.status_code == 200
         v_25 = next(v for v in inv_25.json()["vehicles"] if v["vin"] == "KMUKB4SA8VU034801")
@@ -135,7 +135,7 @@ async def test_genesis_multiyear_magma_empty_error_and_vin_cassettes_validate_ag
         inv_validator.validate(gv70_nyc_data)
         assert {v["modelYear"] for v in gv70_nyc_data["vehicles"]} == {2025, 2026, 2027}
 
-        # 5. Retired Electrified G80 returns 404 UNKNOWN_MODEL with zero upstream calls (CAT-006).
+        # 5. Retired Electrified G80 returns 404 UNKNOWN_MODEL with zero upstream calls.
         before = len(transport.calls)
         g80_res = await client.get("/api/v1/inventory/genesis/electrified-g80?zip=90210&radius=100")
         assert g80_res.status_code == 404

@@ -1,4 +1,4 @@
-# Make catalog entry (CAT-001). Validated by catalog.schema.json.
+# Make catalog entry. Validated by catalog.schema.json.
 slug: genesis
 name: "Genesis"
 brandColor: "#6d4a35"

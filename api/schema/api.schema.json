@@ -860,7 +860,7 @@
     },
     "Listing": {
       "additionalProperties": false,
-      "description": "API-004 snapshot: the record without search-relative fields, plus its dealer.",
+      "description": "Vehicle snapshot without search-relative fields, plus its dealer.",
       "properties": {
         "attribution": {
           "anyOf": [
@@ -1270,7 +1270,7 @@
     },
     "SearchOrigin": {
       "additionalProperties": false,
-      "description": "Server-resolved ZIP centroid for map framing (VIEW-004, SRCH-007).",
+      "description": "Server-resolved ZIP centroid for map framing.",
       "properties": {
         "lat": {
           "title": "Lat",
@@ -1313,7 +1313,7 @@
     },
     "Vehicle": {
       "additionalProperties": false,
-      "description": "RES-001 record as delivered inside an inventory response.",
+      "description": "Vehicle record as delivered inside an inventory response.",
       "properties": {
         "attribution": {
           "anyOf": [

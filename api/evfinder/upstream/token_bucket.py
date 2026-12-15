@@ -13,7 +13,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""Per-host priority token bucket with 429 Retry-After pausing (UPS-009)."""
+"""Per-host priority token bucket with 429 Retry-After pausing."""
 
 from __future__ import annotations
 
@@ -127,7 +127,7 @@ class HostTokenBucket:
 
 
 class HostBudgetRegistry:
-    """Holds one ``HostTokenBucket`` per upstream hostname (UPS-009)."""
+    """Holds one ``HostTokenBucket`` per upstream hostname."""
 
     def __init__(
         self,

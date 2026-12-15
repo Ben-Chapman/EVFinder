@@ -13,7 +13,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""Non-production fault-injection route (API-010)."""
+"""Non-production fault-injection route."""
 
 from __future__ import annotations
 

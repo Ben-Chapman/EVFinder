@@ -57,7 +57,7 @@
     {
       "slug": "ford",
       "include": true,
-      "note": "Included for independent Overture Maps Places geo registry only (UPS-010/UPS-011); never derived from Ford API.",
+      "note": "Included for independent Overture Maps Places geo registry only; never derived from Ford API.",
       "brandPatterns": ["\\bford\\b"],
       "namePatterns": ["\\bford\\b"],
       "websitePatterns": [
@@ -96,7 +96,7 @@
     {
       "slug": "honda",
       "include": false,
-      "note": "Honda reports exact dealer coordinates (UPS-011); no Overture registry needed.",
+      "note": "Honda reports exact dealer coordinates; no Overture registry needed.",
       "brandPatterns": ["\\bhonda\\b"],
       "namePatterns": ["\\bhonda\\b"],
       "websitePatterns": ["honda"],
@@ -126,7 +126,7 @@
     {
       "slug": "mini",
       "include": false,
-      "note": "MINI USA reports exact dealer coordinates (UPS-011); no Overture registry needed.",
+      "note": "MINI USA reports exact dealer coordinates; no Overture registry needed.",
       "brandPatterns": ["\\bmini\\b"],
       "namePatterns": ["\\bmini\\s+(of|cooper)\\b", "^mini\\b"],
       "websitePatterns": ["mini"],
@@ -136,7 +136,7 @@
     {
       "slug": "nissan",
       "include": false,
-      "note": "Nissan USA reports exact dealer coordinates (UPS-011); no Overture registry needed.",
+      "note": "Nissan USA reports exact dealer coordinates; no Overture registry needed.",
       "brandPatterns": ["\\bnissan\\b"],
       "namePatterns": ["\\bnissan\\b"],
       "websitePatterns": ["nissan"],

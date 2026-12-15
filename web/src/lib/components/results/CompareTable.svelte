@@ -13,7 +13,7 @@
 	import EmptyState from './EmptyState.svelte';
 	import StarButton from './StarButton.svelte';
 
-	// Desktop Compare: dense, sortable (RES-005, aria-sort), sticky header, tabular numerals.
+	// Desktop Compare: dense, sortable (aria-sort), sticky header, tabular numerals.
 	const results = useResults();
 	let limit = $state(120);
 	// Cross-shopping: name the make so rows from different brands read apart without color codes.

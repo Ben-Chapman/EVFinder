@@ -15,7 +15,7 @@
 
 """ASGI + ``CassetteTransport`` harness and wire assertions for GM AEC integration tests.
 
-Shared by the Chevrolet, GMC and Cadillac route tests (MFR-CHE, MFR-GMC, MFR-CAD, UPS-002/003/011).
+Shared by the Chevrolet, GMC and Cadillac route tests.
 The app is built through ``create_app`` with the default registry, so the tests also prove that the
 adapters are wired into ``REGISTERED_ADAPTERS`` and that the catalog enables each make.
 """
@@ -49,7 +49,7 @@ INVENTORY = "/api/v1/inventory"
 VIN = "/api/v1/vin"
 
 # No GM brand has an Overture/override dealer registry yet (scripts/geo/makes.json include=false),
-# so AEC dealers (which carry only a ZIP+4) resolve at ZIP-centroid precision (UPS-011).
+# so AEC dealers (which carry only a ZIP+4) resolve at ZIP-centroid precision.
 GM_DEALER_PRECISION = "ZIP"
 
 _FIVE_DIGITS = re.compile(r"\d{5}")
@@ -116,7 +116,7 @@ def make_web_dir(tmp_path: Path) -> Path:
 
 
 def assert_aec_request_contract(req: UpstreamRequest, *, program_id: str, client: str) -> None:
-    """UPS-002: GM AEC needs its five custom headers and nothing browser-forged."""
+    """GM AEC needs its five custom headers and nothing browser-forged."""
     assert req.method == "POST"
     assert urlsplit(req.url).scheme == "https"
     assert req.headers["oemId"] == "GM"

@@ -13,7 +13,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""GET /api/v1/inventory/{make}/{model} route (API-001, API-002, API-003, API-006)."""
+"""GET /api/v1/inventory/{make}/{model} route."""
 
 from __future__ import annotations
 
@@ -33,7 +33,7 @@ def build_inventory_router(
 
     @router.get("/api/v1/inventory/{make}/{model}")
     async def get_inventory(request: Request, make: str, model: str) -> Response:
-        # API-002: reject unknown/cross-make/retired models with 404 before query validation.
+        # Reject unknown/cross-make/retired models with 404 before query validation.
         service.lookup_make_model(make, model)
         raw_zip = request.query_params.get("zip")
         raw_radius = request.query_params.get("radius")

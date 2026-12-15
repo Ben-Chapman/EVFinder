@@ -7,8 +7,8 @@
 	import { ApiError, cachedVinDetail, isAbortError, loadVinDetail, reportClientError } from '#lib/api/client.ts';
 	import { isPdfUrl, safeHttpUrl, vehicleDisclaimer, vehicleDisclaimerSource } from '#lib/api/mappers.ts';
 	import {
-		DET003_LEFT_SECTIONS,
-		DET003_RIGHT_SECTIONS,
+		DETAIL_LEFT_SECTIONS,
+		DETAIL_RIGHT_SECTIONS,
 		type DetailItem,
 		type DetailSection,
 		type MediaVariant,
@@ -27,7 +27,7 @@
 	import StarButton from './StarButton.svelte';
 	import VehicleMedia from './VehicleMedia.svelte';
 
-	// Window Sticker (DET-001..005, URL-008). Opens immediately with the inventory record when launched from
+	// Window Sticker. Opens immediately with the inventory record when launched from
 	// a search, then fills in GET /api/v1/vin/{make}/{vin}. In standalone mode, renders from `listing`.
 	let {
 		vin,
@@ -104,7 +104,7 @@
 	/** The listing: the search's row, else the detail's own snapshot. */
 	const v = $derived(searchRow ?? info?.listing ?? null);
 
-	// Gallery: VIN detail media takes precedence over inventory media (RES-001).
+	// Gallery: VIN detail media takes precedence over inventory media.
 	const views = $derived.by(() => {
 		const out: { label: string; url: string; variants?: readonly MediaVariant[] }[] = [];
 		if (!v) return out;
@@ -174,7 +174,7 @@
 	}
 
 	/** Newline-separated option lists (e.g. Audi categories) render one option per line. */
-	/** One multi-line item makes the whole section a subheading + list layout (CAT-004: same shape for 1-option categories). */
+	/** One multi-line item makes the whole section a subheading + list layout (same shape for 1-option categories). */
 	const hasOptionLists = (items: DetailItem[]): boolean => items.some((x) => x.value.includes("\n"));
 	const optionLines = (value: string): string[] =>
 		value.split('\n').map((l) => l.trim()).filter(Boolean);
@@ -187,7 +187,7 @@
 
 	const rightSections = $derived.by(() => {
 		if (!info) return [] as { name: DetailSection; items: DetailItem[] }[];
-		return DET003_RIGHT_SECTIONS.map((name) => ({
+		return DETAIL_RIGHT_SECTIONS.map((name) => ({
 			name,
 			items: info.sections[name] ?? []
 		})).filter((s) => s.items.length > 0);
@@ -195,7 +195,7 @@
 
 	const leftSections = $derived.by(() => {
 		if (!info) return [] as { name: DetailSection; items: DetailItem[] }[];
-		return DET003_LEFT_SECTIONS.filter((name) => name !== 'Dealer')
+		return DETAIL_LEFT_SECTIONS.filter((name) => name !== 'Dealer')
 			.map((name) => ({
 				name,
 				items: info.sections[name] ?? []
@@ -243,7 +243,7 @@
 	);
 	const windowStickerIsPdf = $derived(isPdfUrl(windowStickerUrl));
 
-	// Distance is relative to the search's ZIP, so a vehicle-only link shows none (URL-008).
+	// Distance is relative to the search's ZIP, so a vehicle-only link shows none.
 	const distanceFrom = $derived(!standalone && results ? results.query.zip : null);
 	const capturedAt = $derived.by(() => {
 		if (!v) return null;
@@ -428,7 +428,7 @@
 			</div>
 
 			{#if info}
-				<!-- Mobile/tablet (<1024px): single column in closed DET-003 order (Pricing, Performance, Drivetrain & range first).
+				<!-- Mobile/tablet (<1024px): single column in fixed section order (Pricing, Performance, Drivetrain & range first).
 				     Desktop (>=1024px): two independent columns (left: Options..Dealer; right: Pricing..Drivetrain & range). -->
 				<div class="sections" class:single-col={!hasRightCol || !hasLeftCol}>
 					{#if hasRightCol}

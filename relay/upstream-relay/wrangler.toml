@@ -1,4 +1,4 @@
-# Upstream relay Worker for GM, Honda and Nissan (§9 Q41, Q43).
+# Upstream relay Worker for GM, Honda and Nissan.
 # Deploy: CLOUDFLARE_API_TOKEN=... npx wrangler deploy
 # The relay key comes from Secret Manager `evfinder-gm-relay-key`: npx wrangler secret put RELAY_KEY
 # Kept from the GM-only relay: renaming would deploy a new Worker at a new URL and orphan the old.

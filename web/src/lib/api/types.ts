@@ -108,8 +108,8 @@ export type SortDir = 1 | -1;
 
 export type DetailSection = NonNullable<DetailItem['section']>;
 
-/** Closed DET-003 section order (single-column mobile order). */
-export const DET003_SECTION_ORDER: readonly DetailSection[] = [
+/** Fixed detail section order (single-column mobile order). */
+export const DETAIL_SECTION_ORDER: readonly DetailSection[] = [
 	'Pricing',
 	'Performance',
 	'Drivetrain & range',
@@ -120,13 +120,13 @@ export const DET003_SECTION_ORDER: readonly DetailSection[] = [
 	'Dealer'
 ];
 
-/** Desktop two-column Window Sticker layout (DET-001). */
-export const DET003_RIGHT_SECTIONS: readonly DetailSection[] = [
+/** Desktop two-column Window Sticker layout. */
+export const DETAIL_RIGHT_SECTIONS: readonly DetailSection[] = [
 	'Pricing',
 	'Performance',
 	'Drivetrain & range'
 ];
-export const DET003_LEFT_SECTIONS: readonly DetailSection[] = [
+export const DETAIL_LEFT_SECTIONS: readonly DetailSection[] = [
 	'Options & packages',
 	'Order & production',
 	'Logistics',

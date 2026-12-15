@@ -13,7 +13,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""Adapter interface, capability declarations and terms policy (UPS-001, UPS-010)."""
+"""Adapter interface, capability declarations and request policy."""
 
 from __future__ import annotations
 
@@ -42,7 +42,7 @@ if TYPE_CHECKING:
 
 @dataclass(frozen=True, slots=True)
 class HeaderException:
-    """Typed per-adapter header exception required for an upstream lookup (UPS-002)."""
+    """Typed per-adapter header exception required for an upstream lookup."""
 
     name: str
     value: str
@@ -74,7 +74,7 @@ class HeaderException:
 
 @dataclass(frozen=True, slots=True)
 class TermsPolicy:
-    """UPS-010 machine-readable upstream terms compliance policy."""
+    """Machine-readable upstream request and caching policy."""
 
     max_cache_ttl: int
     history_allowed: bool
@@ -91,7 +91,7 @@ class TermsPolicy:
     extra_headers: tuple[HeaderException, ...] = ()
     scope_label: str | None = None
     notes: str | None = None
-    # UPS-002 / §9 Q42: the adapter's requests carry the visitor's User-Agent
+    # The adapter's requests carry the visitor's User-Agent
     # (``UpstreamRequest.forward_user_agent``); ``notes`` must say why the upstream needs it.
     forward_user_agent: bool = False
 
@@ -115,7 +115,7 @@ class TermsPolicy:
 
 @dataclass(frozen=True, slots=True)
 class AdapterCapabilities:
-    """UPS-001 declared adapter capabilities."""
+    """Declared adapter capabilities."""
 
     needs_geo: bool = False
     has_detail: bool = False
@@ -135,7 +135,7 @@ class AdapterCapabilities:
     image_hosts: tuple[str, ...] = ()
     # Model slugs whose VIN-detail endpoint is known to 404 for vehicles the inventory search still
     # lists (Ford E-Transit). For those models only, a detail 404 is answered from the fresh
-    # search-row snapshot instead of "no longer listed" (API-004 step 3, within max_cache_ttl).
+    # search-row snapshot instead of "no longer listed" (within max_cache_ttl).
     detail_404_snapshot_models: tuple[str, ...] = ()
 
 
@@ -152,7 +152,7 @@ class AdapterQuery:
 
 @dataclass(frozen=True, slots=True)
 class RawDealer:
-    """Dealer data emitted by an adapter prior to UPS-011 geo resolution."""
+    """Dealer data emitted by an adapter prior to geo resolution."""
 
     raw_code: str | None
     name: str
@@ -201,7 +201,7 @@ MALFORMED_PAGE = "MALFORMED_PAGE"
 
 @dataclass(frozen=True, slots=True)
 class DriftObservation:
-    """Structured drift signal emitted by a pure adapter ``parse`` method (UPS-007)."""
+    """Structured drift signal emitted by a pure adapter ``parse`` method."""
 
     kind: str
     value: str
@@ -235,7 +235,7 @@ class ParsedDetail:
 
 @runtime_checkable
 class Adapter(Protocol):
-    """Pure make-adapter contract (UPS-001)."""
+    """Pure make-adapter contract."""
 
     id: str
     version: str
@@ -277,7 +277,7 @@ class Adapter(Protocol):
 
 @runtime_checkable
 class CursorPaginated(Protocol):
-    """Optional adapter hook for sequential opaque-cursor pagination (UPS-003).
+    """Optional adapter hook for sequential opaque-cursor pagination.
 
     Adapters whose upstream issues a signed/opaque cursor per page (e.g. ``nextPageToken``)
     implement ``next_page_request`` so ``InventoryService`` can walk pages sequentially up to
@@ -295,7 +295,7 @@ class CursorPaginated(Protocol):
 
 @runtime_checkable
 class RequestPreparer(Protocol):
-    """Optional adapter hook: resolve runtime configuration before requests are built (UPS-005).
+    """Optional adapter hook: resolve runtime configuration before requests are built.
 
     Implementations must absorb upstream failures by falling back to last-known-good or configured
     values and reporting drift; only cancellation may propagate.
@@ -313,7 +313,7 @@ class RequestPreparer(Protocol):
 
 @runtime_checkable
 class BackgroundRefreshable(Protocol):
-    """Optional adapter hook: warm adapter-owned caches outside any user request (MFR-FRD /colors)."""
+    """Optional adapter hook: warm adapter-owned caches outside any user request."""
 
     refresh_interval_seconds: float
 
@@ -344,7 +344,7 @@ class AdapterRegistry:
         return list(self._by_id.values())
 
     def image_hosts(self) -> tuple[str, ...]:
-        """Deduplicated, sorted manufacturer image CDN origins for CSP img-src (NFR-003, NFR-004)."""
+        """Deduplicated, sorted manufacturer image CDN origins for CSP img-src."""
         hosts: set[str] = set()
         for adapter in self._by_id.values():
             for host in adapter.capabilities.image_hosts:

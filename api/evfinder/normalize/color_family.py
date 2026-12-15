@@ -13,7 +13,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""Canonical exterior color-family classifier and swatch tables (RES-001)."""
+"""Canonical exterior color-family classifier and swatch tables."""
 
 from __future__ import annotations
 
@@ -121,7 +121,7 @@ _NAME_RULES: tuple[tuple[re.Pattern[str], ColorFamily], ...] = (
 def classify_color_family(
     exterior_color: str | None, *, generic_color: str | None = None
 ) -> ColorFamily | None:
-    """Classify an exterior paint color into one of the 10 canonical RES-001 families.
+    """Classify an exterior paint color into one of the 10 canonical color families.
 
     Returns ``None`` when ``exterior_color`` is ``None`` or blank. Prefers the upstream's
     coarse ``generic_color`` when provided, then falls back to marketing-name keyword matching,
@@ -146,7 +146,7 @@ def classify_color_family(
     return "OTHER"
 
 
-# Representative upholstery swatch hexes keyed on interior color names (RES-001).
+# Representative upholstery swatch hexes keyed on interior color names.
 # Ordered from distinctive hues and compound tones down to generic grays and black so
 # two-tone names (e.g. "Saturn Black / Off-White" or "Black / Dark Green") resolve to
 # their distinctive upholstery tone while truly unknown strings return None.
@@ -216,7 +216,7 @@ def resolve_interior_swatch_hex(
     return None
 
 
-# Exterior paint swatch hexes, scoped strictly per canonical ColorFamily (RES-001). A
+# Exterior paint swatch hexes, scoped strictly per canonical ColorFamily. A
 # WHITE-family color can only resolve to a white shade, BLACK only to a black shade, and so
 # on: modifiers such as "midnight", "bright", "glacier", "pearl" or "electric" refine the
 # shade *within* the color's own family and can never leak another family's hue.

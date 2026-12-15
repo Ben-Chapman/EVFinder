@@ -13,7 +13,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""BMW USA GraphQL inventory and VIN-detail adapter (MFR-BMW, NFR-003, UPS-001, UPS-010).
+"""BMW USA GraphQL inventory and VIN-detail adapter.
 
 Thin brand configuration over the shared BMW Group core in ``bmw_group``.
 """
@@ -36,8 +36,7 @@ from evfinder.schemas.models import DetailMedia, Media, MediaPrimary
 
 BMW_GRAPHQL_URL = "https://www.bmwusa.com/inventory/graphql"
 COSY_BASE_URL = "https://prod.cosy.bmw.cloud/vsr/cosySec"
-#: BMW Group "BMW Terms" PDF exactly as the bmwusa.com footer links it; ``KeyId`` is the public
-#: document-service key in that link (the URL without it answers 401).
+#: Public document-service link from bmwusa.com; ``KeyId`` is required (401 without it).
 BMW_TERMS_URL = (
     "https://login.bmwusa.com/pm2/pm-document-service/api/v1link/documents/policyName/"
     "MY_BMW_APP_TAC/US/PDF?KeyId=0ff35533-1794-499b-90bb-1a80ddc24e20&language=en"

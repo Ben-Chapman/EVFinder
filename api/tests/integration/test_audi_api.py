@@ -15,10 +15,9 @@
 
 """Audi ASGI integration tests: default-registry wiring over the offline cassette transport.
 
-Covers the Wave 1 test matrix for MFR-AUD: inventory + VIN routes, request budget, cache TTL,
-partial failure (UPS-004), challenge HTML handling, CSP image hosts, the showcase-enabled Sportback
-models now reaching upstream, a synthetic-disabled CAT-005 model, the search deadline (UPS-003), and
-dealer geo precision (UPS-011).
+Covers inventory + VIN routes, request budget, cache TTL, partial failure, challenge HTML handling,
+CSP image hosts, enabled Sportback models reaching upstream, a synthetic-disabled model, the search
+deadline, and dealer geo precision.
 """
 
 from __future__ import annotations
@@ -105,7 +104,7 @@ async def test_page_two_failure_returns_partial_results_with_short_ttl() -> None
         assert body["meta"]["returned"] == 48 + 11  # pages 1 and 3 survive
         warning = next(w for w in body["meta"]["warnings"] if w["code"] == "PARTIAL_RESULTS")
         assert warning["params"]["failedPages"] == 1
-        # Partial results are cached for 5 minutes, not the full hour (UPS-004).
+        # Partial results are cached for 5 minutes, not the full hour.
         assert res.headers["cache-control"] == "public, max-age=300"
         assert (await client.get(Q6_90210)).status_code == 200
         assert transport.call_count(host=AUDI_HOST) == 3
@@ -233,7 +232,7 @@ async def test_dealers_resolve_to_registry_coordinates_not_ungeocoded() -> None:
 
     dealers = body["dealers"]
     assert dealers, "fixture search must reference dealers"
-    # Audi's upstream reports no coordinates, so pins come from the offline registry (UPS-011).
+    # Audi's upstream reports no coordinates, so pins come from the offline registry.
     precisions = {code: d["geo"]["precision"] for code, d in dealers.items()}
     resolved = [code for code, p in precisions.items() if p == "ADDRESS"]
     assert len(resolved) / len(precisions) >= 0.7, precisions

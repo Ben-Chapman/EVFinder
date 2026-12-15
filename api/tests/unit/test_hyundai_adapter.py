@@ -13,7 +13,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""Unit tests for HyundaiAdapter and detailRef codec ([MFR-HYU], [DET-003], [UPS-001], [UPS-007], [API-004], [URL-008])."""
+"""Unit tests for HyundaiAdapter and detailRef codec."""
 
 from __future__ import annotations
 
@@ -236,7 +236,7 @@ def test_hyundai_vin_detail_parsing_and_det003_invariants(catalog: Catalog) -> N
     assert model is not None
     adapter = HyundaiAdapter()
 
-    # Legacy pinned VIN detail shape (accessories=None -> falls back to WebDCSAccessories).
+    # VIN detail fallback shape (accessories=None -> falls back to WebDCSAccessories).
     payload = {
         "status": "SUCCESS",
         "data": [
@@ -306,11 +306,11 @@ def test_hyundai_vin_detail_parsing_and_det003_invariants(catalog: Catalog) -> N
     assert parsed.vehicle is not None
     assert parsed.links.dealer_vehicle_page == "https://dealer.example.com/vdp/1"
 
-    # Closed section order invariant (DET-003).
+    # Closed section order invariant.
     section_indices = [CLOSED_SECTION_ORDER.index(it.section) for it in parsed.items if it.section]
     assert section_indices == sorted(section_indices)
 
-    # Generic DET-003 cleanliness validator: no empty labels, NaN, undefined, or null substrings.
+    # Generic detail cleanliness validator: no empty labels, NaN, undefined, or null substrings.
     for it in parsed.items:
         assert it.label.strip() != ""
         assert it.value.strip() != ""
@@ -799,7 +799,7 @@ def test_hyundai_scene7_media_variants_and_interior_swatch(catalog: Catalog) -> 
 
 
 def test_hyundai_header_exception_and_from_settings_contract(catalog: Catalog) -> None:
-    """UPS-002 / §9 Q39: BSI sends no Origin/Referer; VIN detail matches its declared Referer prefix."""
+    """BSI sends no Origin/Referer; VIN detail matches its declared Referer prefix."""
     from evfinder.settings import Settings
     from tests.support.adapter_contract import assert_adapter_headers_compliant
 

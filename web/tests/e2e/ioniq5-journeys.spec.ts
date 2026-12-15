@@ -61,7 +61,7 @@ test.describe('Hyundai IONIQ 5 core E2E journeys', () => {
 			});
 		});
 
-		// Track inventory API calls and external request URLs (URL-004, VIEW-001, VIEW-004, NFR-004).
+		// Track inventory API calls and external request URLs.
 		const inventoryRequests: string[] = [];
 		const externalUrls: string[] = [];
 		page.on('request', (req) => {
@@ -86,7 +86,7 @@ test.describe('Hyundai IONIQ 5 core E2E journeys', () => {
 		expect(initialRows).toBeGreaterThan(0);
 		expect(inventoryRequests.length).toBe(1);
 
-		// Model chip toggle label: literal uppercase "ONLY" with sensible accessible name (SRCH-006).
+		// Model chip toggle label: literal uppercase "ONLY" with sensible accessible name.
 		const onlyBtn = page.getByRole('button', { name: 'Show only Hyundai IONIQ 5' });
 		await onlyBtn.click();
 		await expect(page.getByRole('button', { name: 'Show all models' })).toHaveAttribute(
@@ -148,7 +148,7 @@ test.describe('Hyundai IONIQ 5 core E2E journeys', () => {
 			).toBeVisible();
 		}
 		if (await mapCanvas.isVisible()) {
-			// VIEW-004 / UPS-011: origin marker labelled 90210 AND >= 1 geolocated dealer marker are visible,
+			// Origin marker labelled 90210 AND >= 1 geolocated dealer marker are visible,
 			// and the map center fits pins + origin within the search radius of 90210 centroid.
 			const originMarker = page.locator('[data-origin-zip="90210"]');
 			await expect(originMarker).toBeVisible();
@@ -174,7 +174,7 @@ test.describe('Hyundai IONIQ 5 core E2E journeys', () => {
 				25
 			);
 		}
-		// SRCH-007 / VIEW-004: ZIP code is never sent to external tile/style hosts.
+		// ZIP code is never sent to external tile/style hosts.
 		for (const extUrl of externalUrls) {
 			expect(extUrl, `External request leaked ZIP 90210: ${extUrl}`).not.toContain('90210');
 		}
@@ -188,7 +188,7 @@ test.describe('Hyundai IONIQ 5 core E2E journeys', () => {
 		await expect(page).toHaveURL(/view=table/);
 		expect(inventoryRequests.length).toBe(1);
 
-		// Sort by Price (desktop table column header or mobile rail Sort control) and verify unified sort state (RES-005).
+		// Sort by Price (desktop table column header or mobile rail Sort control) and verify unified sort state.
 		if (await isWideLayout(page)) {
 			await page.getByRole('table').getByRole('button', { name: 'Price' }).click();
 			await expect(page.getByLabel('Sort by')).toHaveValue('price:1');
@@ -241,7 +241,7 @@ test.describe('Hyundai IONIQ 5 core E2E journeys', () => {
 			await expect(current).toHaveAttribute('aria-label', /^Photo 1 of /);
 		}
 
-		// Capture Share Window Sticker URL via clipboard stub (DET-004, URL-008: vehicle-only, zero zip/models).
+		// Capture Share Window Sticker URL via clipboard stub (vehicle-only, zero zip/models).
 		await page.evaluate(() => {
 			(window as unknown as { __copied?: string }).__copied = '';
 			Object.defineProperty(navigator, 'clipboard', {
@@ -261,12 +261,12 @@ test.describe('Hyundai IONIQ 5 core E2E journeys', () => {
 		expect(sharedUrl).not.toContain('models=');
 		expect(sharedUrl).not.toContain('view=');
 
-		// Browser Back closes the Window Sticker and keeps the results (URL-004).
+		// Browser Back closes the Window Sticker and keeps the results.
 		await page.goBack();
 		await expect(dialog).toBeHidden();
 		await expect((await resultRows(page)).first()).toBeVisible();
 
-		// NFR-004: no unexpected third-party hosts contacted (only analytics, adapter images, configured basemap).
+		// No unexpected third-party hosts contacted (only analytics, adapter images, configured basemap).
 		for (const host of externalHosts) {
 			expect(
 				host.includes('scene7.com') ||
@@ -289,7 +289,7 @@ test.describe('Hyundai IONIQ 5 core E2E journeys', () => {
 			if (req.url().includes('/api/v1/inventory/')) inventoryCalls.push(req.url());
 		});
 
-		// Pre-seed evf.pins.v1 to confirm standalone mode hides floating Comparator bar (URL-008).
+		// Pre-seed evf.pins.v1 to confirm standalone mode hides floating Comparator bar.
 		await page.addInitScript(() => {
 			localStorage.setItem(
 				'evf.pins.v1',
@@ -314,7 +314,7 @@ test.describe('Hyundai IONIQ 5 core E2E journeys', () => {
 		await expect(page.getByRole('button', { name: /Comparator \(/ })).toHaveCount(0);
 		expect(inventoryCalls).toEqual([]);
 
-		// A11Y-001 / URL-008: initial focus lands on the dialog container (tabindex="-1"), not a button.
+		// Initial focus lands on the dialog container (tabindex="-1"), not a button.
 		const activeInfo = await page.evaluate(() => ({
 			role: document.activeElement?.getAttribute('role'),
 			tabIndex: document.activeElement?.getAttribute('tabindex')
@@ -337,7 +337,7 @@ test.describe('Hyundai IONIQ 5 core E2E journeys', () => {
 		);
 		expect(inventoryCalls).toEqual([]);
 
-		// 3. Upstream 503 on VIN detail shows retryable error, NEVER "no longer listed" (URL-008, DET-005).
+		// 3. Upstream 503 on VIN detail shows retryable error, NEVER "no longer listed".
 		await page.goto(`/search?vin=KM8KRDDF0SU000503&make=hyundai&ref=${ref}`);
 		await expect(page.getByRole('dialog')).toBeVisible();
 		await expect(page.getByRole('dialog').getByRole('button', { name: 'Retry' })).toBeVisible();
@@ -353,7 +353,7 @@ test.describe('Hyundai IONIQ 5 core E2E journeys', () => {
 	}) => {
 		await installOfflineRoutes(page);
 
-		// 1. No-inventory state (RES-007): ZIP 00501 returns empty fixture -> radius action buttons.
+		// 1. No-inventory state: ZIP 00501 returns empty fixture -> radius action buttons.
 		await page.goto('/inventory/hyundai/ioniq-5?zip=00501&radius=25');
 		await expect(page.getByRole('heading', { name: /No Inventory Available/i })).toBeVisible();
 		const radiusGroup = page.getByRole('group', { name: 'Search radius in miles' });
@@ -363,14 +363,14 @@ test.describe('Hyundai IONIQ 5 core E2E journeys', () => {
 		await expect(radiusGroup.getByRole('button', { name: '100', exact: true })).toBeEnabled();
 		await expect(radiusGroup.getByRole('button', { name: '250', exact: true })).toBeEnabled();
 
-		// Pressing 100 runs search at radius=100 and pushes history; Back returns to radius=25 (RES-007, URL-004).
+		// Pressing 100 runs search at radius=100 and pushes history; Back returns to radius=25.
 		await radiusGroup.getByRole('button', { name: '100', exact: true }).click();
 		await expect(page).toHaveURL(/zip=00501&radius=100/);
 		await expect(radiusGroup.getByRole('button', { name: '100', exact: true })).toBeDisabled();
 		await page.goBack();
 		await expect(page).toHaveURL(/zip=00501&radius=25/);
 
-		// 2. Invalid zip & radius in link (URL-002): shows both messages, makes 0 requests, keeps URL.
+		// 2. Invalid zip & radius in link: shows both messages, makes 0 requests, keeps URL.
 		const badRequests: string[] = [];
 		page.on('request', (req) => {
 			if (req.url().includes('/api/v1/inventory/')) badRequests.push(req.url());
@@ -381,13 +381,13 @@ test.describe('Hyundai IONIQ 5 core E2E journeys', () => {
 		expect(badRequests).toEqual([]);
 		expect(page.url()).toContain('zip=abc&radius=300');
 
-		// 3. Legacy in-window year URL with matching vehicles (2027) keeps years=2027 in canonical URL (URL-003).
+		// 3. Legacy in-window year URL with matching vehicles (2027) keeps years=2027 in canonical URL.
 		await page.goto('/inventory/2027/hyundai/ioniq-5?zipcode=90210&radius=25');
 		await expect((await resultRows(page)).first()).toBeVisible();
 		await expect(page).toHaveURL(/\/inventory\/hyundai\/ioniq-5\?zip=90210&radius=25.*years=2027/);
 		await expect(page).toHaveTitle('Hyundai IONIQ 5 Inventory | The EV Finder');
 
-		// 3b. Legacy in-window year URL with 0 matching vehicles (2026) prunes years=2026 with notice (FLT-006).
+		// 3b. Legacy in-window year URL with 0 matching vehicles (2026) prunes years=2026 with notice.
 		await page.goto('/inventory/2026/hyundai/ioniq-5?zipcode=90210&radius=25');
 		await expect(page.getByText('No 2026 listings were found; showing all model years.')).toBeVisible();
 		await expect(page).toHaveURL(/\/inventory\/hyundai\/ioniq-5\?zip=90210&radius=25/);
@@ -397,12 +397,12 @@ test.describe('Hyundai IONIQ 5 core E2E journeys', () => {
 		await expect(page).toHaveURL(/\/inventory\/hyundai\/ioniq-5\?zip=90210&radius=25/);
 		expect(page.url()).not.toContain('years=2023');
 
-		// 5. Legacy pre-path query URL (URL-006) redirects to canonical yearless URL.
+		// 5. Legacy pre-path query URL redirects to canonical yearless URL.
 		await page.goto('/?y=2027&m=Ioniq%25205&z=90210&r=25');
 		await expect((await resultRows(page)).first()).toBeVisible();
 		await expect(page).toHaveURL(/\/inventory\/hyundai\/ioniq-5\?zip=90210&radius=25.*years=2027/);
 
-		// 6. Branded 404 returns real HTTP 404 (URL-007).
+		// 6. Branded 404 returns real HTTP 404.
 		const res404 = await page.goto('/does-not-exist');
 		expect(res404?.status()).toBe(404);
 		await expect(page.getByText(/wrong turn/i)).toBeVisible();
@@ -425,7 +425,7 @@ test.describe('Hyundai IONIQ 5 core E2E journeys', () => {
 		await expect(floatingCompBtn).toBeVisible();
 		await expect(page).toHaveURL(/pins=/);
 
-		// Verify NFR-004 / VIEW-006: localStorage evf.pins.v1 has ONLY 4 keys and ZERO ZIP anywhere.
+		// Verify localStorage evf.pins.v1 has ONLY 4 keys and ZERO ZIP anywhere.
 		const storageAudit = await page.evaluate(() => {
 			const pinsRaw = localStorage.getItem('evf.pins.v1');
 			const allValues = Object.entries(localStorage)
@@ -450,7 +450,7 @@ test.describe('Hyundai IONIQ 5 core E2E journeys', () => {
 		const floatingCompBtn3 = page.locator('button.btn-volt', { hasText: 'Comparator (3)' });
 		await expect(floatingCompBtn3).toBeVisible();
 
-		// Open Comparator modal and verify side-by-side table, URL-004 Back close, Share link, and Clear all.
+		// Open Comparator modal and verify side-by-side table, Back close, Share link, and Clear all.
 		await floatingCompBtn3.click();
 		const dialog = page.getByRole('dialog');
 		await expect(dialog).toBeVisible();
@@ -458,7 +458,7 @@ test.describe('Hyundai IONIQ 5 core E2E journeys', () => {
 		await expect(page).toHaveURL(/compare=1/);
 		await expect(dialog.getByRole('button', { name: 'Share Comparator link' })).toBeVisible();
 
-		// VIEW-006: VIN row uses site sans font at table size (not monospace), 17 contiguous chars,
+		// VIN row uses site sans font at table size (not monospace), 17 contiguous chars,
 		// per-VIN Copy button copies raw VIN, equal column widths, identical 16:10 media boxes,
 		// responsive thumb srcset (480/960), and interior color swatches (no hatched disc).
 		const thumbImg = dialog.locator('.media.thumb img.render').first();
@@ -534,7 +534,7 @@ test.describe('Hyundai IONIQ 5 core E2E journeys', () => {
 		);
 		expect(copiedVin).toBe(firstVinText);
 
-		// URL-004: Browser Back closes the Comparator and keeps the results + starred vehicles.
+		// Browser Back closes the Comparator and keeps the results + starred vehicles.
 		await page.goBack();
 		await expect(dialog).toBeHidden();
 		await expect((await resultRows(page)).first()).toBeVisible();
@@ -547,7 +547,7 @@ test.describe('Hyundai IONIQ 5 core E2E journeys', () => {
 		await expect(page.locator('button.btn-volt', { hasText: /Comparator \(/ })).toHaveCount(0);
 	});
 
-	test('native-viewport NFR-005 zero overflow & no focus zoom (real-device safe, no setViewportSize)', async ({
+	test('native-viewport zero overflow & no focus zoom (real-device safe, no setViewportSize)', async ({
 		page
 	}) => {
 		await installOfflineRoutes(page);
@@ -750,7 +750,7 @@ test.describe('Hyundai IONIQ 5 core E2E journeys', () => {
 			await expect(page.locator('.maplibregl-ctrl-attrib')).toContainText('Overture Maps');
 		}
 
-		// SRCH-007: search ZIP 10001 never sent to external tile/style/CDN hosts.
+		// Search ZIP 10001 never sent to external tile/style/CDN hosts.
 		for (const extUrl of externalUrls) {
 			expect(extUrl, `External request leaked ZIP 10001: ${extUrl}`).not.toContain('10001');
 		}

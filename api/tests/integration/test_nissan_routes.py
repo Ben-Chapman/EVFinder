@@ -12,7 +12,7 @@
 #
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
-"""Nissan ASGI integration tests over offline scrubbed cassettes (UPS-001, UPS-002, UPS-010, UPS-011)."""
+"""Nissan ASGI integration tests over offline scrubbed cassettes."""
 
 from __future__ import annotations
 

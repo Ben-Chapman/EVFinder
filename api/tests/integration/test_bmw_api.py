@@ -15,10 +15,9 @@
 
 """BMW ASGI integration tests: default-registry wiring over the offline cassette transport.
 
-Covers the Wave 1 test matrix for MFR-BMW: inventory + VIN routes, request budget, cache TTL,
-partial failure (UPS-004), upstream error and challenge handling, GraphQL variables-only requests
-(no ZIP/VIN interpolation), CSP image hosts, the showcase-enabled i3/iX3 now searching real
-inventory, a synthetic-disabled CAT-005 model, and exact upstream dealer coordinates (UPS-011).
+Covers inventory + VIN routes, request budget, cache TTL, partial failure, upstream error and
+challenge handling, GraphQL variables-only requests (no ZIP/VIN interpolation), CSP image hosts,
+enabled i3/iX3 inventory, a synthetic-disabled model, and exact upstream dealer coordinates.
 """
 
 from __future__ import annotations

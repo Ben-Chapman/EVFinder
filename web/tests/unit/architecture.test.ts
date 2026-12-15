@@ -19,11 +19,19 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
-const WEB_SRC = resolve(__dirname, '../../src');
+const WEB_ROOT = resolve(__dirname, '../..');
+const WEB_SRC = join(WEB_ROOT, 'src');
+
+// Requirement IDs, decision-log section marks and narrative about who decided
+// what belong in the private docs, never in public sources.
+const PRIVATE_DOC_CITATION =
+	/(?<![\w-])(?:MFR-[A-Z0-9]{2,3}|(?:UPS|API|RES|NFR|UX|URL|SRCH|TST|FLT|CAT|VIEW|OPS|HIST|DET|MSG|SEO|DOC|A11Y|ANL|SEC|PERF|CMP|BL)-\d{2,3})\b|\u00a7|\bowner[- ](?:approved|decision|directed|accepted)\b/i;
+const SKIP_DIRS = new Set(['node_modules', '__screenshots__', 'raw']);
 
 function walk(dir: string): string[] {
 	const out: string[] = [];
 	for (const entry of readdirSync(dir)) {
+		if (SKIP_DIRS.has(entry)) continue;
 		const full = join(dir, entry);
 		const st = statSync(full);
 		if (st.isDirectory()) out.push(...walk(full));
@@ -32,10 +40,10 @@ function walk(dir: string): string[] {
 	return out;
 }
 
-describe('web architecture boundaries (CAT-004, TST-001)', () => {
+describe('web architecture boundaries', () => {
 	const allSrcFiles = walk(WEB_SRC).filter((f) => /\.(ts|svelte|js)$/.test(f));
 
-	it('never imports from the Python api/ tree, ships static /data/ loads, or cites private spec docs', () => {
+	it('never imports from the Python api/ tree, ships static /data/ loads, or cites private docs', () => {
 		for (const file of allSrcFiles) {
 			const text = readFileSync(file, 'utf8');
 			expect(text, file).not.toMatch(/from\s+['"][^'"]*\/api\/evfinder/);
@@ -48,7 +56,26 @@ describe('web architecture boundaries (CAT-004, TST-001)', () => {
 		}
 	});
 
-	it('holds no hardcoded make names or make slugs inside UI components (CAT-004)', () => {
+	it('carries no requirement IDs or decision citations in sources, tests, scripts or configs', () => {
+		const configFiles = readdirSync(WEB_ROOT)
+			.filter((f) => /\.(ts|js|mjs|json|ya?ml)$/.test(f) && f !== 'package-lock.json')
+			.map((f) => join(WEB_ROOT, f));
+		const files = [
+			...['src', 'tests', 'scripts'].flatMap((d) => walk(join(WEB_ROOT, d))),
+			...configFiles
+		].filter((f) => /\.(ts|svelte|js|mjs|css|html|json|ya?ml)$/.test(f));
+		const leaks = files.flatMap((file) =>
+			readFileSync(file, 'utf8')
+				.split('\n')
+				.flatMap((line, i) => {
+					const m = PRIVATE_DOC_CITATION.exec(line);
+					return m ? [`${file.slice(WEB_ROOT.length + 1)}:${i + 1}: ${m[0]}`] : [];
+				})
+		);
+		expect(leaks).toEqual([]);
+	});
+
+	it('holds no hardcoded make names or make slugs inside UI components', () => {
 		const uiFiles = allSrcFiles.filter(
 			(f) => f.includes('/components/') || f.includes('/routes/')
 		);
@@ -64,14 +91,14 @@ describe('web architecture boundaries (CAT-004, TST-001)', () => {
 		}
 	});
 
-	it('enforces NFR-005 viewport zoom accessibility, Percy dev-only usage, and env-only secrets', () => {
+	it('enforces viewport zoom accessibility, Percy dev-only usage, and env-only secrets', () => {
 		const webRoot = resolve(__dirname, '../..');
 		const appHtml = readFileSync(join(webRoot, 'src/app.html'), 'utf8');
 		expect(appHtml).toContain('width=device-width');
 		expect(appHtml).not.toMatch(/maximum-scale/i);
 		expect(appHtml).not.toMatch(/user-scalable\s*=\s*no/i);
 
-		// Owner-approved Percy PR visual testing (TST-006): devDependencies only, never shipped, and its
+		// Percy PR visual testing: devDependencies only, never shipped, and its
 		// token comes from the CI environment (PERCY_TOKEN), never from a committed file.
 		const approvedPercyDevDeps = ['@percy/cli', '@percy/playwright'];
 		const pkg = JSON.parse(readFileSync(join(webRoot, 'package.json'), 'utf8')) as {
@@ -81,7 +108,7 @@ describe('web architecture boundaries (CAT-004, TST-001)', () => {
 		const percyDevDeps = Object.keys(pkg.devDependencies ?? {}).filter((name) => /percy/i.test(name));
 		expect(percyDevDeps.length).toBeGreaterThan(0);
 		for (const name of percyDevDeps) {
-			expect(approvedPercyDevDeps, `${name} is not an owner-approved Percy package`).toContain(name);
+			expect(approvedPercyDevDeps, `${name} is not an approved Percy package`).toContain(name);
 		}
 		expect(Object.keys(pkg.dependencies ?? {}).filter((name) => /percy/i.test(name))).toEqual([]);
 

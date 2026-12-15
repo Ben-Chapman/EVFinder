@@ -13,7 +13,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""Mercedes-Benz USA NAFTA inventory and VIN-detail adapter (CAT-007, UPS-001, UPS-010)."""
+"""Mercedes-Benz USA NAFTA inventory and VIN-detail adapter."""
 
 from __future__ import annotations
 
@@ -511,7 +511,7 @@ def _is_unlisted_vin_error(payload: Any) -> bool:
 
 
 class MercedesBenzAdapter:
-    """Pure Mercedes-Benz USA NAFTA adapter implementing UPS-001 and CursorPaginated."""
+    """Mercedes-Benz USA NAFTA adapter implementing ``CursorPaginated``."""
 
     id = "mercedes-benz"
     version = "1.0.0"
@@ -553,7 +553,7 @@ class MercedesBenzAdapter:
     def __init__(self, *, page_size: int = DEFAULT_MB_PAGE_SIZE) -> None:
         if not 1 <= page_size <= MAX_MB_PAGE_SIZE:
             raise ValueError(
-                f"Mercedes-Benz search page_size must be between 1 and {MAX_MB_PAGE_SIZE} (UPS-001)."
+                f"Mercedes-Benz search page_size must be between 1 and {MAX_MB_PAGE_SIZE}."
             )
         self._page_size = page_size
 
@@ -929,7 +929,7 @@ class MercedesBenzAdapter:
         )
 
     def _build_detail_items(self, veh: dict[str, Any], raw_vehicle: RawVehicle) -> list[DetailItem]:
-        """Build DET-003 items in closed section order with newline-separated package/option lists."""
+        """Build detail items in closed section order with newline-separated package/option lists."""
         items: list[DetailItem] = []
 
         def add(section: Any, label: str, value: str | None) -> None:

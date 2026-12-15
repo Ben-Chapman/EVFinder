@@ -13,7 +13,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""Shared GM AEC inventory and VIN-detail adapter for Chevrolet, GMC, and Cadillac (MFR-CHE, MFR-GMC, MFR-CAD, UPS-001, UPS-010)."""
+"""Shared GM AEC inventory and VIN-detail adapter for Chevrolet, GMC, and Cadillac."""
 
 from __future__ import annotations
 
@@ -254,7 +254,7 @@ def _parse_gm_date(raw: Any) -> date | None:
 
 
 def _is_bev(item: dict[str, Any]) -> bool:
-    """Exclude any non-BEV vehicle returned by an upstream search (CAT-001)."""
+    """Exclude any non-BEV vehicle returned by an upstream search."""
     raw_fuel = item.get("fuelType")
     if isinstance(raw_fuel, str) and raw_fuel.strip():
         low = raw_fuel.strip().lower()
@@ -313,7 +313,7 @@ def _parse_availability(
     stock_details: Any,
     drift: list[DriftObservation],
 ) -> tuple[AvailabilityStatus, str, date | None]:
-    """Normalize GM status & delivery date while keeping recalled vehicles unlabelled (UPS-008)."""
+    """Normalize GM status & delivery date while keeping recalled vehicles unlabelled."""
     sd = stock_details if isinstance(stock_details, dict) else {}
     est_date = _parse_gm_date(sd.get("estimatedDeliveryDate"))
     stock_type = (_clean_str(sd.get("type")) or "").lower()
@@ -427,7 +427,7 @@ class GmAecAdapter:
         self._config = config
         self._page_size = page_size
         self._relay = relay
-        # §9 Q41: the relay keeps GM's path (/<brand>/shopping/api/...) and swaps only the origin.
+        # The relay keeps GM's path (/<brand>/shopping/api/...) and swaps only the origin.
         self._base_url = (
             config.base_url if relay is None else f"{relay.url}{urlsplit(config.base_url).path}"
         )
@@ -546,7 +546,7 @@ class GmAecAdapter:
         if not hits or (count is not None and count <= 0):
             return []
 
-        # Always fetch year-less color facets whenever >= 1 vehicle exists (fixes MFR-CAD <= 20 defect).
+        # Always fetch year-less color facets whenever >= 1 vehicle exists.
         follow_ups: list[UpstreamRequest] = [self._facets_request(q)]
 
         pag = data.get("pagination")
@@ -567,7 +567,7 @@ class GmAecAdapter:
             return follow_ups
 
         # Page 2 uses nextPageToken directly; pages 3..N use GM AEC's Elasticsearch `from` offset
-        # so InventoryService can fan out all pages concurrently within UPS-003 limits.
+        # so InventoryService can fan out all pages concurrently within page limits.
         follow_ups.append(
             self._search_request(q, pagination={"size": self._page_size, "nextPageToken": token})
         )
@@ -1044,7 +1044,7 @@ class GmAecAdapter:
         dealer_code: str | None,
         dealer_zip: str | None,
     ) -> list[DetailItem]:
-        """Build DET-003 items in closed section order without empty or placeholder entries."""
+        """Build detail items in closed section order without empty or placeholder entries."""
         items: list[DetailItem] = []
 
         def add(section: Any, label: str, value: str | None) -> None:
@@ -1236,7 +1236,7 @@ class GmAecAdapter:
 
 
 class ChevroletAdapter(GmAecAdapter):
-    """Chevrolet GM AEC adapter configuration (MFR-CHE)."""
+    """Chevrolet GM AEC adapter configuration."""
 
     def __init__(
         self, *, page_size: int = MAX_GM_PAGE_SIZE, relay: UpstreamRelay | None = None
@@ -1252,7 +1252,7 @@ class ChevroletAdapter(GmAecAdapter):
 
 
 class GmcAdapter(GmAecAdapter):
-    """GMC GM AEC adapter configuration (MFR-GMC)."""
+    """GMC GM AEC adapter configuration."""
 
     def __init__(
         self, *, page_size: int = MAX_GM_PAGE_SIZE, relay: UpstreamRelay | None = None
@@ -1268,7 +1268,7 @@ class GmcAdapter(GmAecAdapter):
 
 
 class CadillacAdapter(GmAecAdapter):
-    """Cadillac GM AEC adapter configuration (MFR-CAD)."""
+    """Cadillac GM AEC adapter configuration."""
 
     def __init__(
         self, *, page_size: int = MAX_GM_PAGE_SIZE, relay: UpstreamRelay | None = None

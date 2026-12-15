@@ -13,7 +13,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""Inventory search orchestration: cache, single-flight, pagination, partial failure (API-003/006, UPS-003/004)."""
+"""Inventory search orchestration: cache, single-flight, pagination, partial failure."""
 
 from __future__ import annotations
 
@@ -127,7 +127,7 @@ class InventoryService:
 
     def _resolve_model(self, make_slug: str, model_slug: str) -> tuple[CatalogMake, CatalogModel]:
         make, model = self.lookup_make_model(make_slug, model_slug)
-        # CAT-005: disabled make or model -> 503 with zero upstream calls.
+        # Disabled make or model -> 503 with zero upstream calls.
         if not make.enabled:
             msg = (
                 make.notice.body
@@ -163,7 +163,7 @@ class InventoryService:
         years = self._catalog.years_in_window(model)
         now = self._clock.now()
         if not years:
-            # CAT-003 / API-002: empty intersection yields 200 empty with zero upstream calls.
+            # Empty year intersection yields 200 empty with zero upstream calls.
             ttl = min(self._settings.cache_ttl_seconds, adapter.policy.max_cache_ttl)
             empty = InventoryResponse(
                 query=InventoryQuery(make=make.slug, model=model.slug, zip=zip_code, radius=radius),
@@ -290,7 +290,7 @@ class InventoryService:
         make_slug: str,
         tier: CacheTierStatus,
     ) -> InventoryResponse | None:
-        """Fail-open deserialization of cached inventory payloads (API-006, NFR-002, NFR-004)."""
+        """Fail-open deserialization of cached inventory payloads."""
         try:
             return InventoryResponse.model_validate_json(entry.payload)
         except (ValidationError, ValueError) as exc:
@@ -397,7 +397,7 @@ class InventoryService:
         max_pages = min(self._settings.max_pages_per_search, adapter.policy.max_requests_per_search)
 
         if isinstance(adapter, RequestPreparer):
-            # UPS-005: refresh runtime upstream config (cached, absorbs its own failures) before building.
+            # Refresh runtime upstream config (cached, absorbs its own failures) before building.
             prepare_timeout = min(
                 max(0.05, deadline_mono - loop.time()), self._settings.read_timeout_for(adapter.id)
             )
@@ -594,7 +594,7 @@ class InventoryService:
         warnings: list[Warning] = []
         complete = True
 
-        # UPS-003: page cap warning when upstream has more pages than cap.
+        # Page cap warning when upstream has more pages than cap.
         if parsed.total_pages > max_pages:
             complete = False
             self._metrics.adapter_window_caps[make.slug] += 1
@@ -628,7 +628,7 @@ class InventoryService:
                 )
             )
 
-        # UPS-004: partial failure warning when follow-up pages failed or timed out.
+        # Partial failure warning when follow-up pages failed or timed out.
         if failed_pages > 0 or unfetched_pages > 0:
             complete = False
             params: dict[str, int] = {"failedPages": failed_pages}
@@ -664,7 +664,7 @@ class InventoryService:
         )
         expires_at = fetched_at + timedelta(seconds=ttl_seconds)
 
-        # Populate in-process VIN index with adapter's freshness window (API-004).
+        # Populate in-process VIN index with adapter's freshness window.
         self._index_inventory_vehicles(
             make_slug=make.slug,
             normalized=normalized,
@@ -708,7 +708,7 @@ class InventoryService:
         make_slug: str,
         request_id: str,
     ) -> tuple[list[UpstreamResponse], int, int]:
-        """Walk sequential cursor pages up to ``max_pages`` within the shared deadline (UPS-003/004)."""
+        """Walk sequential cursor pages up to ``max_pages`` within the shared deadline."""
         if max_pages <= 1:
             return [], 0, 0
 
@@ -802,7 +802,7 @@ class InventoryService:
         make_slug: str,
         request_id: str,
     ) -> tuple[list[UpstreamResponse], int, int]:
-        """Fetch follow-up pages with bounded concurrency and an overall deadline (UPS-003/004)."""
+        """Fetch follow-up pages with bounded concurrency and an overall deadline."""
         loop = asyncio.get_running_loop()
         sem = asyncio.Semaphore(self._settings.upstream_concurrency)
         results: list[UpstreamResponse | None] = [None] * len(requests)

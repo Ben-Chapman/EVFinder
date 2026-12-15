@@ -1,4 +1,4 @@
-# BrowserStack release-tag real-device configuration (TST-005, OPS-002).
+# BrowserStack release-tag real-device configuration.
 # Runs on release tags (vX.Y.Z), not per PR. Credentials are supplied strictly via environment variables.
 userName: ${BROWSERSTACK_USERNAME}
 accessKey: ${BROWSERSTACK_ACCESS_KEY}

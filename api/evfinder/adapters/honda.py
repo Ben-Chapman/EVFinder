@@ -13,7 +13,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""Honda Prologue new-inventory adapter (UPS-001, UPS-010, Q43).
+"""Honda Prologue new-inventory adapter.
 
 One GET per model year against ``/platform/api/v3/inventoryAndDealers``. The response carries the
 nearest dealers (with exact coordinates and driving distance) and ``inventory[]`` rows grouped by
@@ -214,17 +214,14 @@ class HondaAdapter:
         notes=(
             "Read-only adapter: one GET per model year (at most 3 per search), cached for 1 hour, "
             "images hotlinked from automobiles.honda.com, links out to each dealer's own page. "
-            "Honda's Terms (last updated 2025-02-20) bar automated crawling and bypassing access "
-            "restrictions; the owner directed the integration with that on record (§9 Q43). "
             "Akamai refuses Google Cloud egress, so requests go through our Cloudflare Worker "
-            "relay (§9 Q41, Q43) and carry the searcher's own User-Agent (§9 Q42); the edge "
-            "answers 403 to a non-browser UA."
+            "relay and carry the searcher's own User-Agent; the edge answers 403 to a non-browser UA."
         ),
     )
 
     def __init__(self, *, relay: UpstreamRelay | None = None) -> None:
         self._relay = relay
-        # §9 Q43: with a relay only the origin changes; Honda's path is kept under ``/honda``.
+        # With a relay only the origin changes; Honda's path is kept under ``/honda``.
         self._url = (
             f"{HONDA_ORIGIN}{HONDA_INVENTORY_PATH}"
             if relay is None
@@ -305,7 +302,7 @@ class HondaAdapter:
                         "Honda inventory response lacks dealers or inventory."
                     )
             except UpstreamStatusError, UpstreamPayloadError:
-                # UPS-004: only the first (newest) year is mandatory; later years degrade.
+                # Only the first (newest) year is mandatory; later years degrade.
                 if idx == 0:
                     raise
                 dropped_year = True
@@ -321,7 +318,7 @@ class HondaAdapter:
                     continue
                 code, dealer, miles = parsed_dealer
                 if miles is None:
-                    # Keep it: the pipeline's haversine fallback places it (UPS-008, RES-005).
+                    # Keep it: the pipeline's haversine fallback places it.
                     drift.append(DriftObservation(kind="MISSING_DEALER_DISTANCE", value=code))
                 elif miles > radius:
                     far_dealer = True

@@ -15,13 +15,13 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-// VIN → candidate makes for bare `/search?vin=…` links without `make` (URL-008).
+// VIN → candidate makes for bare `/search?vin=…` links without `make`.
 // The WMI (first 3 characters) identifies the manufacturer, but plants can build multiple brands
 // (e.g. 5XY builds Kia and Hyundai), so each WMI maps to an ordered list of candidate make slugs.
 
 export type WmiTable = Readonly<Record<string, readonly string[]>>;
 
-/** Seed WMI table (URL-008), most likely make first per WMI. */
+/** Seed WMI table, most likely make first per WMI. */
 export const WMI_TABLE: WmiTable = Object.freeze({
 	// Hyundai: Korea (KM8 SUVs, KMH cars), Alabama (5NM, 5NP), Metaplant America Georgia (7YA)
 	KM8: ['hyundai'],
@@ -70,10 +70,10 @@ export const WMI_TABLE: WmiTable = Object.freeze({
 	JTM: ['subaru']
 });
 
-/** Normalize a VIN string: trim surrounding whitespace and uppercase (URL-008). */
+/** Normalize a VIN string: trim surrounding whitespace and uppercase. */
 export const normalizeVin = (vin: string): string => vin.trim().toUpperCase();
 
-/** 17 characters, digits and letters excluding I, O and Q (ISO 3779; accepts lowercase per URL-008). */
+/** 17 characters, digits and letters excluding I, O and Q (ISO 3779; accepts lowercase). */
 export const isVin = (vin: string): boolean => /^[A-HJ-NPR-Z0-9]{17}$/.test(normalizeVin(vin));
 
 /** Ordered candidate make slugs for a VIN; empty for malformed VINs or unmapped WMIs. */

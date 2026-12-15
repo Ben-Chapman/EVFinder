@@ -1,4 +1,4 @@
-# Tagged release build configuration (OPS-001, OPS-003, NFR-007).
+# Tagged release build configuration.
 # Deploys tagged releases directly to the production Cloud Run service at 100% traffic.
 
 substitutions:
@@ -10,7 +10,7 @@ substitutions:
   _PROD_AUTH_HEADER_SECRET: "evfinder-prod-edge-auth-header"
   _PROD_AUTH_VALUE_SECRET: "evfinder-prod-edge-auth-secret"
   _CF_ZONE_ID: "2e37c62ea5fcb36c80deb11ec8c6e7be"
-  # §9 Q41, Q43: GM, Honda and Nissan refuse Google Cloud egress, so their calls go through the
+  # GM, Honda and Nissan refuse Google Cloud egress, so their calls go through the
   # relay/upstream-relay Worker (still deployed as evfinder-gm-relay; same URL and key secret).
   _RELAY_URL: "https://evfinder-gm-relay.evfinder-gm-relay.workers.dev"
   _RELAY_KEY_SECRET: "evfinder-gm-relay-key"

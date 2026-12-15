@@ -18,7 +18,7 @@
 	let models = $state<string[]>([]);
 	let zip = $state('');
 	let radius = $state(25);
-	// Phone sheet ZIP guidance (SRCH-004), as in the search console: shown once the field is left or Update pressed.
+	// Phone sheet ZIP guidance, as in the search console: shown once the field is left or Update pressed.
 	let touched = $state(false);
 	let zipInput: HTMLInputElement | undefined = $state();
 	let submitted = $state(false);

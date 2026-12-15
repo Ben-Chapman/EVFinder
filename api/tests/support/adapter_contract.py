@@ -13,11 +13,11 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""Shared parametrized adapter conformance assertions (UPS-001, UPS-002, UPS-010, TST-003).
+"""Shared parametrized adapter conformance assertions.
 
 Every adapter registered in ``evfinder.adapters.registry.REGISTERED_ADAPTERS`` is verified by
-``api/tests/contract/test_adapter_conformance.py`` using the helpers below. Wave 1 lanes append an
-``AdapterFixtureSpec`` to ``ADAPTER_FIXTURE_SPECS`` so their recorded cassettes automatically run
+``api/tests/contract/test_adapter_conformance.py`` using the helpers below. Each adapter appends an
+``AdapterFixtureSpec`` to ``ADAPTER_FIXTURE_SPECS`` so its recorded cassettes automatically run
 through schema, normalization, empty-response, detail, and challenge-rejection checks.
 """
 
@@ -81,7 +81,7 @@ class AdapterFixtureSpec:
     detail_cassette: Path | None = None
 
 
-# Wave 1 lanes append their AdapterFixtureSpec here when merging each make.
+# Each registered adapter appends its AdapterFixtureSpec here.
 ADAPTER_FIXTURE_SPECS: tuple[AdapterFixtureSpec, ...] = (
     AdapterFixtureSpec(
         adapter_id="audi",
@@ -333,7 +333,7 @@ def sample_make_and_model(
 
 
 def assert_adapter_protocol_and_metadata(adapter: Adapter) -> None:
-    """Verify UPS-001 protocol shape, version, capabilities, image_hosts, and TermsPolicy."""
+    """Verify adapter protocol shape, version, capabilities, image_hosts, and TermsPolicy."""
     assert isinstance(adapter, Adapter), f"{adapter!r} does not satisfy Adapter protocol"
     assert isinstance(adapter.id, str) and _VALID_SLUG_RE.fullmatch(adapter.id), (
         f"Invalid adapter.id: {adapter.id!r}"
@@ -371,7 +371,7 @@ def assert_adapter_protocol_and_metadata(adapter: Adapter) -> None:
 
 
 def validate_adapter_headers(adapter: Adapter, requests: Sequence[UpstreamRequest]) -> list[str]:
-    """Return a list of UPS-002 outbound header policy violations for ``requests``."""
+    """Return a list of outbound header policy violations for ``requests``."""
     violations: list[str] = []
     declared: dict[str, list[HeaderException]] = {}
     for exc in adapter.policy.extra_headers:
@@ -428,7 +428,7 @@ def validate_adapter_headers(adapter: Adapter, requests: Sequence[UpstreamReques
 
 
 def assert_adapter_headers_compliant(adapter: Adapter, requests: Sequence[UpstreamRequest]) -> None:
-    """Assert every built request satisfies the UPS-002 / §9 Q39 outbound headers policy."""
+    """Assert every built request satisfies the outbound headers policy."""
     violations = validate_adapter_headers(adapter, requests)
     assert not violations, "Outbound header policy violations:\n" + "\n".join(violations)
 

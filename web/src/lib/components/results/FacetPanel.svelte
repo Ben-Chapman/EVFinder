@@ -13,7 +13,7 @@
 	import PaintChip from '../ui/PaintChip.svelte';
 	import StatusIcon from '../ui/StatusIcon.svelte';
 
-	// Full facet set (FLT-001..005, FLT-007): OR within a facet, AND across facets, live per-option counts,
+	// Full facet set: OR within a facet, AND across facets, live per-option counts,
 	// and collapsible sections persisted in sessionStorage (`evf.facets.collapsed.v1`).
 	const results = useResults();
 	const panelId = $props.id();
