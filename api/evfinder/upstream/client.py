@@ -105,20 +105,25 @@ class Httpx2Transport:
             return None
         return ua
 
-    def _build_headers(self, request: UpstreamRequest, *, host: str) -> tuple[dict[str, str], bool]:
+    def _build_headers(
+        self, request: UpstreamRequest, *, host: str, visitor_refused: bool = False
+    ) -> tuple[dict[str, str], bool, bool]:
+        """Return ``(headers, using_fallback, sent_visitor_ua)``."""
         headers = {k: v for k, v in request.headers.items() if v is not None}
         if request.forward_user_agent:
-            # §9 Q42: the visitor's UA replaces any adapter UA; no visitor means the configured one.
+            # §9 Q42: the visitor's UA replaces any adapter UA; no visitor (or one the upstream
+            # already refused for this request) means the configured browser UA.
             headers = {k: v for k, v in headers.items() if k.lower() != "user-agent"}
-            headers["User-Agent"] = visitor_user_agent() or self._browser_user_agent
-            return headers, False
+            visitor = None if visitor_refused else visitor_user_agent()
+            headers["User-Agent"] = visitor or self._browser_user_agent
+            return headers, False, visitor is not None
         has_explicit_ua = any(k.lower() == "user-agent" for k in headers)
         sticky = self._active_fallback_ua(host)
         using_fallback = False
         if not has_explicit_ua and sticky:
             headers["User-Agent"] = sticky
             using_fallback = True
-        return headers, using_fallback
+        return headers, using_fallback, False
 
     async def send(
         self, request: UpstreamRequest, *, read_timeout: float | None = None
@@ -130,6 +135,7 @@ class Httpx2Transport:
         bucket = self._budgets.for_host(host)
         max_retries = max(0, request.max_retries) if request.idempotent else 0
         retries_used = 0
+        visitor_refused = False
         req_timeout = (
             httpx2.Timeout(
                 connect=min(self._connect_timeout, read_timeout),
@@ -143,7 +149,9 @@ class Httpx2Transport:
 
         while True:
             await bucket.acquire(request.priority)
-            headers, using_fallback = self._build_headers(request, host=host)
+            headers, using_fallback, sent_visitor_ua = self._build_headers(
+                request, host=host, visitor_refused=visitor_refused
+            )
             start = self._clock.now().timestamp()
             try:
                 response = await self._send_once(request, headers=headers, req_timeout=req_timeout)
@@ -170,9 +178,23 @@ class Httpx2Transport:
                 if delay is not None:
                     bucket.pause_for(delay)
 
-            # UPS-002 automatic UA fallback on 403 when configured.
+            # §9 Q42: a 403 to the visitor's UA (a non-browser client, say) gets exactly one more
+            # attempt with the configured browser UA, outside the retry budget, so one visitor's
+            # UA cannot fail the make, or trip its shared circuit breaker, for everyone else.
+            if response.status_code == 403 and sent_visitor_ua:
+                visitor_refused = True
+                emit_event(
+                    "upstream_visitor_ua_refused",
+                    version=self._version,
+                    severity="INFO",
+                    host=host,
+                )
+                continue
+
+            # UPS-002 automatic UA fallback on 403 when configured (genuine-UA requests only).
             if (
                 response.status_code == 403
+                and not request.forward_user_agent
                 and not using_fallback
                 and request.fallback_user_agent
                 and retries_used < max_retries
