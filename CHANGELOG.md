@@ -1,5 +1,14 @@
 # Changelog
 
+## [2.3.0](https://github.com/Ben-Chapman/EVFinder/compare/v2.2.0...v2.3.0) (2026-12-15)
+
+
+### Features
+
+* **api:** refuse to start a deploy that has GM, Honda or Nissan enabled without the inventory relay ([00c7e43](https://github.com/Ben-Chapman/EVFinder/commit/00c7e4390eacadc6fb0c56fbe29f48e762a13af8))
+* **catalog:** add Honda Prologue inventory ([5a8c8e2](https://github.com/Ben-Chapman/EVFinder/commit/5a8c8e2a3cbbcb7e0de1815285fcdceb6a50de23))
+* **catalog:** add Nissan LEAF and ARIYA inventory ([5a8c8e2](https://github.com/Ben-Chapman/EVFinder/commit/5a8c8e2a3cbbcb7e0de1815285fcdceb6a50de23))
+
 ## [2.2.0](https://github.com/Ben-Chapman/EVFinder/compare/v2.1.0...v2.2.0) (2026-12-14)
 
 
