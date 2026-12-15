@@ -1,0 +1,245 @@
+# Copyright (C) 2023 - 2026 Ben Chapman
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+from __future__ import annotations
+
+import json
+from datetime import UTC, datetime
+from typing import Any
+
+import pytest
+
+from evfinder.adapters.base import Adapter, AdapterQuery
+from evfinder.adapters.honda import HONDA_INVENTORY_PATH, HondaAdapter
+from evfinder.catalog.models import Catalog
+from evfinder.clock import FixedClock
+from evfinder.core.observability import DriftTracker
+from evfinder.normalize.geo import GeoResolver
+from evfinder.normalize.pipeline import normalize_inventory
+from evfinder.upstream.types import UpstreamPayloadError, UpstreamResponse, UpstreamStatusError
+from tests.conftest import json_upstream_response
+from tests.support.adapter_contract import (
+    assert_adapter_protocol_and_metadata,
+    assert_adapter_rejects_challenge_html,
+)
+from tests.support.cassettes import read_cassette
+
+
+def _query(catalog: Catalog, *, radius: int = 50, zip_code: str = "90210") -> AdapterQuery:
+    make = catalog.make("honda")
+    assert make is not None
+    model = make.model("prologue")
+    assert model is not None
+    return AdapterQuery(
+        model=model, years=catalog.years_in_window(model), zip=zip_code, radius_mi=radius
+    )
+
+
+def _resp(name: str) -> UpstreamResponse:
+    return UpstreamResponse(
+        status_code=200,
+        headers={"content-type": "application/json"},
+        body=read_cassette("honda", name),
+    )
+
+
+def _doc(name: str) -> dict[str, Any]:
+    return json.loads(read_cassette("honda", name))
+
+
+def test_protocol_capabilities_and_policy() -> None:
+    adapter = HondaAdapter()
+    assert isinstance(adapter, Adapter)
+    assert_adapter_protocol_and_metadata(adapter)
+    assert adapter.capabilities.has_detail is False
+    assert adapter.capabilities.needs_geo is False
+    assert adapter.capabilities.provides_dealer_coordinates is True
+    assert adapter.policy.history_allowed is False
+    assert adapter.policy.panel_allowed is False
+    assert adapter.policy.max_cache_ttl == 3600
+    assert adapter.policy.max_requests_per_search == 3
+
+
+def test_one_request_per_model_year_newest_first(catalog: Catalog) -> None:
+    reqs = HondaAdapter().build_requests(_query(catalog, zip_code="1001"))
+    assert [r.params["modelYear"] for r in reqs if r.params] == ["2026", "2025"]
+    for req in reqs:
+        assert req.method == "GET"
+        assert req.url.endswith(HONDA_INVENTORY_PATH)
+        assert req.params is not None
+        assert req.params["zipCode"] == "01001"
+        assert req.params["modelGroup"] == "prologue"
+        assert req.params["productDivisionCode"] == "A"
+        assert req.params["maxDealers"] == "50"
+        assert set(req.headers) == {"Accept"}
+
+
+def test_parse_filters_dealers_by_driving_distance_and_sorts_nearest_first(
+    catalog: Catalog,
+) -> None:
+    adapter = HondaAdapter()
+    all_miles = sorted(
+        d["DrivingDistanceMiles"] for d in _doc("prologue_2026_90210.json")["dealers"]
+    )
+    for radius in (10, 25, 50):
+        parsed = adapter.parse([_resp("prologue_2026_90210.json")], _query(catalog, radius=radius))
+        assert parsed.vehicles
+        miles = [v.distance_miles for v in parsed.vehicles]
+        assert all(m is not None and m <= radius for m in miles)
+        assert miles == sorted(m for m in miles if m is not None)
+        dealers = {v.dealer.raw_code for v in parsed.vehicles if v.dealer}
+        assert len(dealers) <= sum(1 for m in all_miles if m <= radius)
+
+
+def test_parse_maps_a_vehicle_end_to_end(catalog: Catalog) -> None:
+    parsed = HondaAdapter().parse([_resp("prologue_2026_90210.json")], _query(catalog))
+    vins = {v.vin for v in parsed.vehicles}
+    assert len(vins) == len(parsed.vehicles)
+    assert all(v.vin.startswith("3GP") and len(v.vin) == 17 for v in parsed.vehicles)
+    v = parsed.vehicles[0]
+    assert v.model_year == 2026
+    assert v.drivetrain in {"AWD", "FWD"}
+    assert v.msrp is not None and v.msrp > 40_000
+    assert v.advertised_price is None
+    assert v.media.hotlink_only is True
+    assert v.dealer is not None and v.dealer.lat is not None and v.dealer.lon is not None
+    assert v.links.dealer_vehicle_page is not None
+    assert v.links.dealer_vehicle_page.startswith("https://")
+    assert v.detail_ref is None
+
+
+def test_msrp_includes_destination_charge(catalog: Catalog) -> None:
+    doc = _doc("prologue_2026_90210.json")
+    rec = doc["inventory"][0]
+    expected = float(rec["ModelMSRP"]) + float(rec["DHCost"])
+    parsed = HondaAdapter().parse([_resp("prologue_2026_90210.json")], _query(catalog, radius=250))
+    vin = rec["VINs"][0]["VIN"]
+    got = next(v for v in parsed.vehicles if v.vin == vin)
+    assert got.msrp == pytest.approx(expected)
+
+
+def test_drivetrain_comes_from_marketing_name(catalog: Catalog) -> None:
+    parsed = HondaAdapter().parse([_resp("prologue_2026_90210.json")], _query(catalog, radius=250))
+    by_trim = {(v.trim, v.drivetrain) for v in parsed.vehicles}
+    assert ("Touring", "FWD") in by_trim
+    assert ("Touring", "AWD") in by_trim
+    assert not any(v.drivetrain == "UNKNOWN" for v in parsed.vehicles)
+
+
+def test_availability_follows_on_site_and_in_transit_counts(catalog: Catalog) -> None:
+    doc = _doc("prologue_2026_90210.json")
+    in_transit_only = [
+        g for g in doc["inventory"] if g["NumberInTransit"] > 0 and g["NumberOnSite"] == 0
+    ]
+    on_site_only = [
+        g for g in doc["inventory"] if g["NumberOnSite"] > 0 and g["NumberInTransit"] == 0
+    ]
+    assert in_transit_only
+    assert on_site_only
+    parsed = HondaAdapter().parse([_resp("prologue_2026_90210.json")], _query(catalog, radius=250))
+    by_vin = {v.vin: v for v in parsed.vehicles}
+    assert by_vin[in_transit_only[0]["VINs"][0]["VIN"]].availability_status == "IN_TRANSIT"
+    assert by_vin[on_site_only[0]["VINs"][0]["VIN"]].availability_status == "IN_STOCK"
+
+
+def test_window_is_capped_when_every_returned_dealer_is_inside_the_radius(
+    catalog: Catalog,
+) -> None:
+    adapter = HondaAdapter()
+    wide = adapter.parse([_resp("prologue_2026_90210.json")], _query(catalog, radius=100))
+    narrow = adapter.parse([_resp("prologue_2026_90210.json")], _query(catalog, radius=25))
+    assert wide.window_capped is True
+    assert narrow.window_capped is False
+
+
+def test_empty_and_invalid_zip_answers_yield_no_vehicles(catalog: Catalog) -> None:
+    adapter = HondaAdapter()
+    parsed = adapter.parse([_resp("prologue_2026_99950_empty.json")], _query(catalog, radius=25))
+    assert parsed.vehicles == ()
+    invalid = json_upstream_response({"IsValidZip": False, "dealers": [], "inventory": []})
+    assert adapter.parse([invalid], _query(catalog)).vehicles == ()
+
+
+def test_duplicate_vins_across_model_year_responses_collapse(catalog: Catalog) -> None:
+    resp = _resp("prologue_2026_90210.json")
+    one = HondaAdapter().parse([resp], _query(catalog, radius=250))
+    two = HondaAdapter().parse([resp, resp], _query(catalog, radius=250))
+    assert len(two.vehicles) == len(one.vehicles)
+
+
+def test_other_model_groups_are_ignored(catalog: Catalog) -> None:
+    doc = _doc("prologue_2026_90210.json")
+    for g in doc["inventory"]:
+        g["ModelGroupName"] = "Passport"
+    parsed = HondaAdapter().parse([json_upstream_response(doc)], _query(catalog, radius=250))
+    assert parsed.vehicles == ()
+
+
+def test_malformed_dealers_and_vins_are_dropped_with_drift(catalog: Catalog) -> None:
+    doc = _doc("prologue_2026_90210.json")
+    doc["dealers"].insert(0, {"DealerNumber": "", "Name": ""})
+    doc["inventory"][0]["VINs"][0]["VIN"] = "NOT-A-VIN"
+    parsed = HondaAdapter().parse([json_upstream_response(doc)], _query(catalog, radius=250))
+    kinds = {d.kind for d in parsed.drift}
+    assert {"INVALID_VIN", "MALFORMED_RECORD"} <= kinds
+
+
+def test_challenge_html_and_bad_shapes_are_rejected(catalog: Catalog) -> None:
+    adapter = HondaAdapter()
+    assert_adapter_rejects_challenge_html(adapter, _query(catalog))
+    denied = UpstreamResponse(
+        status_code=403,
+        headers={"content-type": "text/html"},
+        body=b"<HTML><HEAD><TITLE>Access Denied</TITLE></HEAD></HTML>",
+    )
+    with pytest.raises(UpstreamStatusError):
+        adapter.parse([denied], _query(catalog))
+    with pytest.raises(UpstreamPayloadError):
+        adapter.parse([json_upstream_response([1, 2])], _query(catalog))
+    with pytest.raises(UpstreamPayloadError):
+        adapter.parse([json_upstream_response({"dealers": {}, "inventory": []})], _query(catalog))
+    with pytest.raises(UpstreamStatusError):
+        adapter.parse([json_upstream_response({}, status_code=500)], _query(catalog))
+
+
+def test_pipeline_normalizes_the_search_end_to_end(catalog: Catalog) -> None:
+    make = catalog.make("honda")
+    assert make is not None
+    model = make.model("prologue")
+    assert model is not None
+    adapter = HondaAdapter()
+    query = _query(catalog)
+    parsed = adapter.parse(
+        [_resp("prologue_2026_90210.json"), _resp("prologue_2025_90210.json")], query
+    )
+    clock = FixedClock(datetime(2026, 12, 14, 15, 0, tzinfo=UTC))
+    resp = normalize_inventory(
+        parsed=parsed,
+        catalog=catalog,
+        make=make,
+        model=model,
+        adapter=adapter,
+        query=query,
+        geo_resolver=GeoResolver(),
+        drift=DriftTracker(clock=clock, version="test"),
+        fetched_at=clock.now(),
+        complete=True,
+        warnings=[],
+    )
+    assert resp.vehicles
+    assert {v.model_year for v in resp.vehicles} <= {2025, 2026}
+    assert all(v.make_slug == "honda" and v.model_slug == "prologue" for v in resp.vehicles)
+    assert resp.meta.totals_allowed is True
+    assert resp.meta.disclaimers

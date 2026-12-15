@@ -54,6 +54,7 @@ from tests.support.euro_cassettes import (
     register_volkswagen_e2e_routes,
 )
 from tests.support.ford_fixture import register_ford_e2e_routes
+from tests.support.honda_cassettes import register_honda_e2e_routes
 from tests.support.gm_cassettes import (
     register_cadillac_e2e_routes,
     register_chevrolet_e2e_routes,
@@ -251,6 +252,7 @@ E2E_ROUTE_REGISTRARS: tuple[Callable[[CassetteTransport], None], ...] = (
     register_ford_e2e_routes,
     register_genesis_e2e_routes,
     register_gmc_e2e_routes,
+    register_honda_e2e_routes,
     register_hyundai_e2e_routes,
     register_kia_e2e_routes,
     register_mercedes_benz_e2e_routes,

@@ -189,6 +189,18 @@ ADAPTER_FIXTURE_SPECS: tuple[AdapterFixtureSpec, ...] = (
         detail_cassette=CASSETTES_ROOT / "gmc" / "hummer_ev_pickup_vin_detail.json",
     ),
     AdapterFixtureSpec(
+        adapter_id="honda",
+        make_slug="honda",
+        model_slug="prologue",
+        search_zip="90210",
+        radius_mi=50,
+        search_cassettes=(
+            CASSETTES_ROOT / "honda" / "prologue_2026_90210.json",
+            CASSETTES_ROOT / "honda" / "prologue_2025_90210.json",
+        ),
+        empty_cassette=CASSETTES_ROOT / "honda" / "prologue_2026_99950_empty.json",
+    ),
+    AdapterFixtureSpec(
         adapter_id="hyundai",
         make_slug="hyundai",
         model_slug="ioniq-5",
