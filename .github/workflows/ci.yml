@@ -1,0 +1,254 @@
+name: CI
+
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  api:
+    name: API
+    # Release-please PRs and their merge commits only bump versions and the changelog.
+    if: >-
+      ${{
+        !(github.event_name == 'pull_request' && startsWith(github.head_ref, 'release-please--'))
+        && !(github.event_name == 'push' && startsWith(github.event.head_commit.message, 'chore(main): release '))
+      }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up uv and Python
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: '3.14'
+          enable-cache: true
+          cache-dependency-glob: api/uv.lock
+
+      - name: Sync API dependencies
+        working-directory: api
+        run: uv sync --frozen
+
+      - name: Ruff lint
+        working-directory: api
+        run: uv run ruff check .
+
+      - name: Ruff format check
+        working-directory: api
+        run: uv run ruff format --check .
+
+      - name: Pyright type check
+        working-directory: api
+        run: uv run pyright
+
+      - name: Run unit, contract, and integration tests
+        working-directory: api
+        run: uv run pytest tests/unit tests/contract tests/integration -q --junitxml="${RUNNER_TEMP}/api-junit.xml"
+
+      - name: Upload JUnit report on failure
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: api-junit-report
+          path: ${{ runner.temp }}/api-junit.xml
+          if-no-files-found: ignore
+          retention-days: 14
+
+  web:
+    name: Web
+    if: >-
+      ${{
+        !(github.event_name == 'pull_request' && startsWith(github.head_ref, 'release-please--'))
+        && !(github.event_name == 'push' && startsWith(github.event.head_commit.message, 'chore(main): release '))
+      }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Install web dependencies
+        working-directory: web
+        run: npm ci
+
+      - name: Run svelte-check
+        working-directory: web
+        run: npm run check
+
+      - name: Verify generated API types
+        working-directory: web
+        run: npm run gen:types:check
+
+      - name: Run web unit tests
+        working-directory: web
+        run: npm test
+
+      - name: Build production bundle
+        working-directory: web
+        run: npm run build
+
+  e2e:
+    name: E2E
+    if: >-
+      ${{
+        !(github.event_name == 'pull_request' && startsWith(github.head_ref, 'release-please--'))
+        && !(github.event_name == 'push' && startsWith(github.event.head_commit.message, 'chore(main): release '))
+      }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Set up uv and Python
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: '3.14'
+          enable-cache: true
+          cache-dependency-glob: api/uv.lock
+
+      - name: Sync API dependencies for offline fixture server
+        run: uv sync --project api --frozen
+
+      - name: Install web dependencies and build production bundle
+        working-directory: web
+        run: |
+          npm ci
+          npm run build
+
+      - name: Install Playwright Chromium
+        working-directory: web
+        run: npx playwright install --with-deps chromium
+
+      - name: Run Playwright E2E journeys (excluding visual.spec.ts)
+        working-directory: web
+        shell: bash
+        env:
+          EVF_E2E_PORT: '18765'
+        run: |
+          set -euo pipefail
+          mapfile -t specs < <(find tests/e2e -type f -name '*.spec.ts' ! -name 'visual.spec.ts' | sort)
+          if [ "${#specs[@]}" -eq 0 ]; then
+            echo "::error::No Playwright E2E spec files found."
+            exit 1
+          fi
+          npx playwright test --project=chromium "${specs[@]}"
+
+      - name: Upload Playwright report on failure
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: e2e-playwright-report
+          path: |
+            web/playwright-report/
+            web/test-results/
+          if-no-files-found: ignore
+          retention-days: 14
+
+  relay:
+    name: Relay
+    if: >-
+      ${{
+        !(github.event_name == 'pull_request' && startsWith(github.head_ref, 'release-please--'))
+        && !(github.event_name == 'push' && startsWith(github.event.head_commit.message, 'chore(main): release '))
+      }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+
+      - name: Install relay dependencies
+        working-directory: relay/upstream-relay
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -f package-lock.json ]; then
+            npm ci
+          else
+            npm install --no-audit --no-fund
+          fi
+
+      - name: Run relay tests
+        working-directory: relay/upstream-relay
+        run: npm test
+
+  ci-ok:
+    name: ci-ok
+    needs: [api, web, e2e, relay]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify all required CI jobs passed
+        shell: bash
+        env:
+          IS_RELEASE_PLEASE: >-
+            ${{
+              (github.event_name == 'pull_request' && startsWith(github.head_ref, 'release-please--'))
+              || (github.event_name == 'push' && startsWith(github.event.head_commit.message, 'chore(main): release '))
+            }}
+          API_RESULT: ${{ needs.api.result }}
+          WEB_RESULT: ${{ needs.web.result }}
+          E2E_RESULT: ${{ needs.e2e.result }}
+          RELAY_RESULT: ${{ needs.relay.result }}
+        run: |
+          set -euo pipefail
+          echo "api=${API_RESULT} web=${WEB_RESULT} e2e=${E2E_RESULT} relay=${RELAY_RESULT} release_please=${IS_RELEASE_PLEASE}"
+
+          for result in "${API_RESULT}" "${WEB_RESULT}" "${E2E_RESULT}" "${RELAY_RESULT}"; do
+            if [ "${IS_RELEASE_PLEASE}" = "true" ]; then
+              case "${result}" in
+                success|skipped) ;;
+                *)
+                  echo "::error::One or more CI jobs failed or were cancelled on a release-please run."
+                  exit 1
+                  ;;
+              esac
+            else
+              if [ "${result}" != "success" ]; then
+                echo "::error::One or more CI jobs did not succeed (api=${API_RESULT}, web=${WEB_RESULT}, e2e=${E2E_RESULT}, relay=${RELAY_RESULT})."
+                exit 1
+              fi
+            fi
+          done
