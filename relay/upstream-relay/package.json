@@ -1,5 +1,5 @@
 {
-  "name": "evfinder-gm-relay",
+  "name": "evfinder-upstream-relay",
   "private": true,
   "type": "module",
   "scripts": {
