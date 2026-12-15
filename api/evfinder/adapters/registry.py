@@ -114,7 +114,7 @@ def require_relay_for_enabled_makes(
 ) -> None:
     """Refuse to start a deployed env when an enabled make needs the relay and none is configured.
 
-    Adapters opt in with ``requires_relay = True``. ``local`` and ``test`` call makers directly.
+    Adapters opt in with ``capabilities.requires_relay``. ``local`` and ``test`` call makers directly.
     """
     if cfg.env not in ("dev", "production") or cfg.relay_url:
         return
@@ -123,7 +123,7 @@ def require_relay_for_enabled_makes(
         for make in catalog.makes
         if make.enabled
         and (adapter := registry.get(make.adapter)) is not None
-        and getattr(adapter, "requires_relay", False)
+        and adapter.capabilities.requires_relay
     ]
     if needing:
         raise SettingsError(

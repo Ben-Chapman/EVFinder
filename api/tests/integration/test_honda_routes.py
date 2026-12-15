@@ -20,7 +20,11 @@ from typing import Any
 
 from evfinder.adapters.honda import HondaAdapter
 from evfinder.upstream.types import UpstreamRequest
-from tests.support.cassettes import CassetteTransport
+from tests.support.cassettes import (
+    AKAMAI_DENIED_HEADERS,
+    AKAMAI_DENIED_HTML,
+    CassetteTransport,
+)
 from tests.support.euro_app import asgi_client, build_app
 from tests.support.honda_cassettes import HONDA_HOST, register_honda_routes
 
@@ -140,12 +144,8 @@ async def test_akamai_block_page_is_a_502_and_is_not_cached() -> None:
     transport.inject_fault(
         "challenge_403",
         host=HONDA_HOST,
-        body=(
-            b"<HTML><HEAD>\n<TITLE>Access Denied</TITLE>\n</HEAD><BODY>\n<H1>Access Denied</H1>\n \n"
-            b"You don't have permission to access the requested URL on this server.\n<P>\n"
-            b"Reference&#32;&#35;18&#46;1a2b3c4d&#46;1700000000&#46;abcdef\n</BODY>\n</HTML>\n"
-        ),
-        headers={"server": "AkamaiGHost", "content-type": "text/html"},
+        body=AKAMAI_DENIED_HTML,
+        headers=AKAMAI_DENIED_HEADERS,
     )
     async with asgi_client(_app(transport)) as client:
         res = await client.get(PROLOGUE_25)

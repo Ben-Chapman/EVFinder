@@ -20,9 +20,11 @@ from __future__ import annotations
 import pytest
 
 from evfinder.app import create_app
+from evfinder.catalog.loader import load_catalog
 from evfinder.settings import SettingsError
-from tests.conftest import make_test_settings
+from tests.conftest import CATALOG_DIR, FAKE_RELAY_SETTINGS, make_test_settings
 from tests.support.cassettes import CassetteTransport
+from tests.support.catalog_overrides import with_make_disabled
 
 _PROD = {
     "env": "production",
@@ -30,7 +32,6 @@ _PROD = {
     "edge_auth_header": "X-Test-Edge",
     "edge_auth_secret": "synthetic-test-value",
 }
-_RELAY = {"relay_url": "https://relay.example.com", "relay_key": "synthetic-relay-key"}
 
 
 @pytest.mark.parametrize("env", ["production", "dev"])
@@ -45,8 +46,17 @@ def test_deployed_env_without_relay_fails_naming_makes_and_env_vars(env: str) ->
     assert "EVF_RELAY_KEY" in message
 
 
-def test_deployed_env_with_relay_starts() -> None:
-    create_app(settings=make_test_settings(**_PROD, **_RELAY), transport=CassetteTransport())
+@pytest.mark.parametrize("env", ["production", "dev"])
+def test_deployed_env_with_relay_starts(env: str) -> None:
+    cfg = make_test_settings(**{**_PROD, "env": env}, **FAKE_RELAY_SETTINGS)
+    create_app(settings=cfg, transport=CassetteTransport())
+
+
+def test_deployed_env_without_relay_starts_when_relay_only_makes_are_disabled() -> None:
+    catalog = load_catalog(CATALOG_DIR)
+    for make in ("honda", "nissan", "chevrolet", "gmc", "cadillac"):
+        catalog = with_make_disabled(catalog, make)
+    create_app(settings=make_test_settings(**_PROD), catalog=catalog, transport=CassetteTransport())
 
 
 @pytest.mark.parametrize("env", ["test", "local"])

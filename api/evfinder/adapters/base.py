@@ -137,6 +137,9 @@ class AdapterCapabilities:
     # lists (Ford E-Transit). For those models only, a detail 404 is answered from the fresh
     # search-row snapshot instead of "no longer listed" (API-004 step 3, within max_cache_ttl).
     detail_404_snapshot_models: tuple[str, ...] = ()
+    # Calls from cloud egress are blocked by the maker (§9 Q41, Q43), so deployed envs must configure
+    # the Cloudflare relay; app start-up refuses otherwise.
+    requires_relay: bool = False
 
 
 @dataclass(frozen=True, slots=True)
