@@ -133,3 +133,27 @@ async def test_vin_page_is_answered_only_from_the_search_snapshot() -> None:
 
         assert (await client.get("/api/v1/vin/honda/SHORTVIN")).status_code == 422
         assert transport.call_count(host=HONDA_HOST) == calls
+
+
+async def test_akamai_block_page_is_a_502_and_is_not_cached() -> None:
+    transport = _transport()
+    transport.inject_fault(
+        "challenge_403",
+        host=HONDA_HOST,
+        body=(
+            b"<HTML><HEAD>\n<TITLE>Access Denied</TITLE>\n</HEAD><BODY>\n<H1>Access Denied</H1>\n \n"
+            b"You don't have permission to access the requested URL on this server.\n<P>\n"
+            b"Reference&#32;&#35;18&#46;1a2b3c4d&#46;1700000000&#46;abcdef\n</BODY>\n</HTML>\n"
+        ),
+        headers={"server": "AkamaiGHost", "content-type": "text/html"},
+    )
+    async with asgi_client(_app(transport)) as client:
+        res = await client.get(PROLOGUE_25)
+        assert res.status_code == 502
+        assert res.headers["cache-control"] == "no-store"
+        body = res.json()
+        assert body["error"]["code"] == "UPSTREAM_ERROR"
+        assert "vehicles" not in body
+        calls = transport.call_count(host=HONDA_HOST)
+        assert (await client.get(PROLOGUE_25)).status_code == 502
+    assert transport.call_count(host=HONDA_HOST) > calls
