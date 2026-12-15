@@ -33,6 +33,8 @@ import {
  *   Map (EXACT dealer coordinates), Compare sorting, Window Sticker with options & disclaimer
  * - Bare standalone VIN link resolves to Nissan via the JN1 WMI without inventory search calls
  * - Fairbanks 99701 (widened nationwide fallback) renders the clean no-inventory empty state
+ * - Upstream search outage (ZIP 99929) renders the retryable error with Retry, never no-inventory
+ * - Car-page VIN detail outage renders Retry and never claims "no longer listed"
  * - Phone-width overflow check
  */
 
@@ -40,6 +42,8 @@ const NISSAN_IMAGE_HOST = 'www.nissanusa.com';
 const ALLOWED_EXTERNAL_HOSTS = ['plausible.io', 'cartocdn.com', NISSAN_IMAGE_HOST];
 const PHONE_WIDTHS = [320, 390] as const;
 const DETAIL_VIN = 'JN1AZ2CA8TM302856';
+const OUTAGE_ZIP = '99929';
+const DETAIL_OUTAGE_VIN = 'JN1AZ2CA0TM000503';
 const DISCLAIMER_FRAGMENT = 'subject to change without notice';
 const EXPECTED_MODELS = ['LEAF', 'ARIYA'] as const;
 
@@ -248,6 +252,114 @@ test.describe('Nissan core E2E journeys', () => {
 
 		await page.goto('/inventory/nissan/leaf?zip=99701&radius=25');
 		await expect(page.getByRole('heading', { name: /No Inventory Available/i })).toBeVisible();
+		expect(consoleErrors).toEqual([]);
+	});
+
+	test('upstream outage shows a retryable error with Retry, never no-inventory', async ({
+		page
+	}) => {
+		await installOfflineRoutes(page);
+		const consoleErrors: string[] = [];
+		const pageErrors: string[] = [];
+		page.on('console', (msg) => {
+			if (msg.type() !== 'error') return;
+			const locUrl = msg.location().url;
+			if (
+				/^Failed to load resource: the server responded with a status of 502\b/.test(msg.text()) &&
+				locUrl.includes('/api/v1/inventory/nissan/leaf') &&
+				locUrl.includes(`zip=${OUTAGE_ZIP}`)
+			) {
+				return;
+			}
+			consoleErrors.push(msg.text());
+		});
+		page.on('pageerror', (err) => pageErrors.push(err.message));
+
+		const firstOutage = page.waitForResponse(
+			(res) =>
+				res.url().includes('/api/v1/inventory/nissan/leaf') && res.url().includes(`zip=${OUTAGE_ZIP}`)
+		);
+		await page.goto(`/inventory/nissan/leaf?zip=${OUTAGE_ZIP}&radius=25`);
+		expect((await firstOutage).status()).toBe(502);
+
+		const alert = page.getByRole('alert').filter({ hasText: "Hmm, There's Been an Error" });
+		await expect(alert).toBeVisible();
+		await expect(alert).toContainText('Nissan inventory');
+		const retryBtn = alert.getByRole('button', { name: 'Retry' });
+		await expect(retryBtn).toBeVisible();
+		await expect(page.getByRole('heading', { name: /No Inventory Available/i })).toHaveCount(0);
+
+		const retriedOutage = page.waitForResponse(
+			(res) =>
+				res.url().includes('/api/v1/inventory/nissan/leaf') && res.url().includes(`zip=${OUTAGE_ZIP}`)
+		);
+		await retryBtn.click();
+		expect((await retriedOutage).status()).toBe(502);
+		await expect(alert).toBeVisible();
+		await expect(retryBtn).toBeVisible();
+		await expect(page.getByRole('heading', { name: /No Inventory Available/i })).toHaveCount(0);
+
+		expect(pageErrors).toEqual([]);
+		expect(consoleErrors).toEqual([]);
+	});
+
+	test('car-page outage shows Retry and never claims the vehicle is no longer listed', async ({
+		page
+	}) => {
+		await installOfflineRoutes(page);
+		const consoleErrors: string[] = [];
+		const pageErrors: string[] = [];
+		const inventoryRequests: string[] = [];
+		page.on('console', (msg) => {
+			if (msg.type() !== 'error') return;
+			if (
+				/^Failed to load resource: the server responded with a status of 502\b/.test(msg.text()) &&
+				msg.location().url.includes(`/api/v1/vin/nissan/${DETAIL_OUTAGE_VIN}`)
+			) {
+				return;
+			}
+			consoleErrors.push(msg.text());
+		});
+		page.on('pageerror', (err) => pageErrors.push(err.message));
+		page.on('request', (req) => {
+			if (req.url().includes('/api/v1/inventory/')) inventoryRequests.push(req.url());
+		});
+
+		for (const url of [
+			`/search?vin=${DETAIL_OUTAGE_VIN}&make=nissan`,
+			`/search?vin=${DETAIL_OUTAGE_VIN}`
+		]) {
+			inventoryRequests.length = 0;
+			const vinResPromise = page.waitForResponse((res) =>
+				res.url().includes(`/api/v1/vin/nissan/${DETAIL_OUTAGE_VIN}`)
+			);
+			await page.goto(url);
+			expect((await vinResPromise).status(), url).toBe(502);
+
+			const dialog = page.getByRole('dialog');
+			await expect(dialog, url).toBeVisible();
+			await expect(dialog, url).toContainText(DETAIL_OUTAGE_VIN);
+			const alert = dialog.getByRole('alert');
+			await expect(alert, url).toBeVisible();
+			await expect(alert, url).toContainText('Nissan vehicle detail service returned an error.');
+			const retryBtn = alert.getByRole('button', { name: 'Retry' });
+			await expect(retryBtn, url).toBeVisible();
+			await expect(dialog, url).not.toContainText('no longer listed');
+			expect(inventoryRequests, `${url} should not trigger inventory search`).toEqual([]);
+
+			if (url.includes('make=nissan')) {
+				const retriedVin = page.waitForResponse((res) =>
+					res.url().includes(`/api/v1/vin/nissan/${DETAIL_OUTAGE_VIN}`)
+				);
+				await retryBtn.click();
+				expect((await retriedVin).status(), `${url} retry`).toBe(502);
+				await expect(alert, `${url} retry`).toBeVisible();
+				await expect(retryBtn, `${url} retry`).toBeVisible();
+				await expect(dialog, `${url} retry`).not.toContainText('no longer listed');
+			}
+		}
+
+		expect(pageErrors).toEqual([]);
 		expect(consoleErrors).toEqual([]);
 	});
 

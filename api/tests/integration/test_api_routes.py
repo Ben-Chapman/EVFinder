@@ -33,6 +33,7 @@ from evfinder.clock import FixedClock
 from evfinder.upstream.types import UpstreamRequest, UpstreamResponse, UpstreamTimeoutError
 from tests.conftest import (
     CATALOG_DIR,
+    FAKE_RELAY_SETTINGS,
     RecordingTransport,
     json_upstream_response,
     load_cassette_bytes,
@@ -656,6 +657,7 @@ async def test_security_edge_auth_sec_fetch_site_cf_ip_rate_limit_and_cors(
 ) -> None:
     prod_settings = make_test_settings(
         env="production",
+        **FAKE_RELAY_SETTINGS,
         edge_auth_enabled=True,
         edge_auth_header=TEST_AUTH_HEADER,
         edge_auth_secret=TEST_AUTH_TOKEN,

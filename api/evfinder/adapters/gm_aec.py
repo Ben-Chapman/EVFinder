@@ -433,6 +433,7 @@ class GmAecAdapter:
         )
         self.id = config.make_slug
         self.capabilities = AdapterCapabilities(
+            requires_relay=True,
             needs_geo=False,
             has_detail=True,
             has_window_sticker=False,

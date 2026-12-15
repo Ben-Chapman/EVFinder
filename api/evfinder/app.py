@@ -26,7 +26,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
 
 from evfinder.adapters.base import AdapterRegistry
-from evfinder.adapters.registry import build_default_registry
+from evfinder.adapters.registry import build_default_registry, require_relay_for_enabled_makes
 from evfinder.catalog.loader import load_catalog
 from evfinder.catalog.models import Catalog
 from evfinder.clock import Clock, SystemClock
@@ -148,6 +148,7 @@ def create_app(
         lazy=True,
     )
     active_registry = registry or build_default_registry(cfg, clock=clk)
+    require_relay_for_enabled_makes(active_registry, cat, cfg)
 
     breakers: dict[str, CircuitBreaker] = {}
     rate_limiter = RateLimiter(

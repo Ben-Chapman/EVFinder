@@ -21,7 +21,11 @@ from typing import Any
 
 from evfinder.adapters.nissan import MAX_NISSAN_PAGES, NissanAdapter
 from evfinder.clock import FixedClock
-from tests.support.cassettes import CassetteTransport
+from tests.support.cassettes import (
+    AKAMAI_DENIED_HEADERS,
+    AKAMAI_DENIED_HTML,
+    CassetteTransport,
+)
 from tests.support.euro_app import FIXED_NOW, asgi_client, build_app
 from tests.support.nissan_cassettes import (
     NISSAN_DETAIL_VIN,
@@ -140,3 +144,45 @@ async def test_vin_detail_listed_unlisted_invalid_and_outage() -> None:
     async with asgi_client(_app(outage)) as client:
         err = await client.get(f"/api/v1/vin/nissan/{NISSAN_DETAIL_VIN}")
     assert err.status_code == 502
+
+
+async def test_search_upstream_500_is_a_502_and_is_not_cached() -> None:
+    transport = _transport()
+    transport.inject_fault("status", host=NISSAN_HOST, status_code=500, as_response=True)
+    async with asgi_client(_app(transport)) as client:
+        res = await client.get(LEAF_90210)
+        assert res.status_code == 502
+        assert res.headers["cache-control"] == "no-store"
+        assert res.json()["error"]["code"] == "UPSTREAM_ERROR"
+        first_calls = transport.call_count(host=NISSAN_HOST)
+        assert first_calls == 1
+        assert (await client.get(LEAF_90210)).status_code == 502
+    assert transport.call_count(host=NISSAN_HOST) == 2
+
+
+async def test_a_failing_follow_up_page_is_a_partial_result() -> None:
+    transport = _transport()
+    transport.inject_fault("status", host=NISSAN_HOST, status_code=500, as_response=True, on_call=2)
+    async with asgi_client(_app(transport)) as client:
+        res = await client.get(LEAF_90210)
+    assert res.status_code == 200
+    body = res.json()
+    assert body["vehicles"]
+    assert body["meta"]["complete"] is False
+    assert "PARTIAL_RESULTS" in [w["code"] for w in body["meta"]["warnings"]]
+
+
+async def test_akamai_block_page_is_a_502_and_is_not_cached() -> None:
+    transport = _transport()
+    transport.inject_fault(
+        "challenge_403", host=NISSAN_HOST, body=AKAMAI_DENIED_HTML, headers=AKAMAI_DENIED_HEADERS
+    )
+    async with asgi_client(_app(transport)) as client:
+        res = await client.get(LEAF_90210)
+        assert res.status_code == 502
+        assert res.headers["cache-control"] == "no-store"
+        body = res.json()
+        assert body["error"]["code"] == "UPSTREAM_ERROR"
+        assert "vehicles" not in body
+        assert (await client.get(LEAF_90210)).status_code == 502
+    assert transport.call_count(host=NISSAN_HOST) == 2

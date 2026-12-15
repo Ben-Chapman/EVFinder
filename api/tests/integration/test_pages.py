@@ -38,6 +38,7 @@ from evfinder.routes.pages import (
 )
 from evfinder.settings import Settings
 from evfinder.upstream.types import UpstreamRequest, UpstreamResponse
+from tests.conftest import FAKE_RELAY_SETTINGS
 
 _REPO_ROOT = Path(__file__).resolve().parents[3]
 _CATALOG_DIR = _REPO_ROOT / "catalog"
@@ -111,6 +112,7 @@ def _make_settings(
         edge_auth_secret=SecretStr(edge_auth_secret) if edge_auth_secret else None,
         site_origin="https://theevfinder.com",
         analytics_host="https://plausible.io",
+        **FAKE_RELAY_SETTINGS,  # type: ignore[arg-type]
         **extra,  # type: ignore[arg-type]
     )
 

@@ -682,6 +682,7 @@ class NissanAdapter:
     version = "1.0.0"
 
     capabilities = AdapterCapabilities(
+        requires_relay=True,
         needs_geo=True,
         has_detail=True,
         has_window_sticker=True,

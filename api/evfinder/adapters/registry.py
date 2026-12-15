@@ -40,8 +40,9 @@ from evfinder.adapters.mini import MiniAdapter
 from evfinder.adapters.nissan import NissanAdapter
 from evfinder.adapters.subaru import SubaruAdapter
 from evfinder.adapters.volkswagen import VolkswagenAdapter
+from evfinder.catalog.models import Catalog
 from evfinder.clock import Clock
-from evfinder.settings import Settings
+from evfinder.settings import Settings, SettingsError
 
 AdapterFactory = type[Adapter] | Callable[[Settings], Adapter]
 
@@ -106,3 +107,26 @@ def build_default_adapters(cfg: Settings, *, clock: Clock | None = None) -> list
 def build_default_registry(cfg: Settings, *, clock: Clock | None = None) -> AdapterRegistry:
     """Build the default ``AdapterRegistry`` from ``REGISTERED_ADAPTERS`` and ``Settings``."""
     return AdapterRegistry(build_default_adapters(cfg, clock=clock))
+
+
+def require_relay_for_enabled_makes(
+    registry: AdapterRegistry, catalog: Catalog, cfg: Settings
+) -> None:
+    """Refuse to start a deployed env when an enabled make needs the relay and none is configured.
+
+    Adapters opt in with ``capabilities.requires_relay``. ``local`` and ``test`` call makers directly.
+    """
+    if cfg.env not in ("dev", "production") or cfg.relay_url:
+        return
+    needing = [
+        make.slug
+        for make in catalog.makes
+        if make.enabled
+        and (adapter := registry.get(make.adapter)) is not None
+        and adapter.capabilities.requires_relay
+    ]
+    if needing:
+        raise SettingsError(
+            f"EVF_ENV={cfg.env} needs the Cloudflare relay for {', '.join(needing)}: those makes "
+            "are blocked from cloud egress. Set EVF_RELAY_URL and EVF_RELAY_KEY."
+        )

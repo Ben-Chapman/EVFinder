@@ -178,6 +178,7 @@ class HondaAdapter:
     version = "1.0.0"
 
     capabilities = AdapterCapabilities(
+        requires_relay=True,
         needs_geo=False,
         has_detail=False,
         has_window_sticker=False,

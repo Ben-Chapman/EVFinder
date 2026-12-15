@@ -122,3 +122,11 @@ def json_upstream_response(
         headers=headers or {"content-type": "application/json"},
         body=json.dumps(payload).encode("utf-8"),
     )
+
+
+# Fake relay pair for tests that build a deployed-env (dev/production) app, which refuses to start
+# without a relay for relay-only makes.
+FAKE_RELAY_SETTINGS: dict[str, str] = {
+    "relay_url": "https://relay.example.com",
+    "relay_key": "synthetic-relay-key",
+}
