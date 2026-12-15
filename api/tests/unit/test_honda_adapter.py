@@ -28,6 +28,7 @@ from evfinder.clock import FixedClock
 from evfinder.core.observability import DriftTracker
 from evfinder.normalize.geo import GeoResolver
 from evfinder.normalize.pipeline import normalize_inventory
+from evfinder.upstream.relay import RELAY_KEY_HEADER, UpstreamRelay
 from evfinder.upstream.types import UpstreamPayloadError, UpstreamResponse, UpstreamStatusError
 from tests.conftest import json_upstream_response
 from tests.support.adapter_contract import (
@@ -243,3 +244,18 @@ def test_pipeline_normalizes_the_search_end_to_end(catalog: Catalog) -> None:
     assert all(v.make_slug == "honda" and v.model_slug == "prologue" for v in resp.vehicles)
     assert resp.meta.totals_allowed is True
     assert resp.meta.disclaimers
+
+
+def test_relay_swaps_origin_adds_key_and_opts_into_visitor_user_agent(catalog: Catalog) -> None:
+    relay = UpstreamRelay(url="https://relay.example.workers.dev", key="k-123")
+    reqs = HondaAdapter(relay=relay).build_requests(_query(catalog))
+    assert reqs
+    for req in reqs:
+        assert req.url == f"https://relay.example.workers.dev/honda{HONDA_INVENTORY_PATH}"
+        assert req.headers[RELAY_KEY_HEADER] == "k-123"
+        assert not any(k.lower() == "user-agent" for k in req.headers)
+        assert req.forward_user_agent is True
+    direct = HondaAdapter().build_requests(_query(catalog))
+    assert all(r.url.startswith("https://automobiles.honda.com/") for r in direct)
+    assert all(RELAY_KEY_HEADER not in r.headers for r in direct)
+    assert HondaAdapter.policy.forward_user_agent is True

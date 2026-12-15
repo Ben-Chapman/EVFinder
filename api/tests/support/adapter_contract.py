@@ -404,6 +404,11 @@ def validate_adapter_headers(adapter: Adapter, requests: Sequence[UpstreamReques
             violations.append(
                 f"{adapter.id}: fallback_user_agent must never be browser-like ({req.fallback_user_agent!r})"
             )
+        if req.forward_user_agent and not adapter.policy.forward_user_agent:
+            violations.append(
+                f"{adapter.id}: forwards the visitor User-Agent without declaring "
+                "TermsPolicy.forward_user_agent"
+            )
 
     return violations
 

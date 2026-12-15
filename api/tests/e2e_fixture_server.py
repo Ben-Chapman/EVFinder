@@ -54,12 +54,12 @@ from tests.support.euro_cassettes import (
     register_volkswagen_e2e_routes,
 )
 from tests.support.ford_fixture import register_ford_e2e_routes
-from tests.support.honda_cassettes import register_honda_e2e_routes
 from tests.support.gm_cassettes import (
     register_cadillac_e2e_routes,
     register_chevrolet_e2e_routes,
     register_gmc_e2e_routes,
 )
+from tests.support.honda_cassettes import register_honda_e2e_routes
 from tests.support.mini_cassettes import register_mini_e2e_routes
 
 _REPO_ROOT = _API_DIR.parent

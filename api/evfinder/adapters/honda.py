@@ -46,6 +46,7 @@ from evfinder.core.validation import normalize_vin
 from evfinder.normalize.formatters import normalize_https_url
 from evfinder.schemas.models import Drivetrain, Links, Media, MediaPrimary
 from evfinder.settings import Settings
+from evfinder.upstream.relay import RELAY_KEY_HEADER, UpstreamRelay
 from evfinder.upstream.types import (
     UpstreamPayloadError,
     UpstreamRequest,
@@ -201,6 +202,7 @@ class HondaAdapter:
         max_requests_per_search=3,
         max_retries=1,
         required_disclaimers=(_HONDA_MSRP_DISCLAIMER,),
+        forward_user_agent=True,
         link_policy="unchanged",
         image_policy="hotlink_only",
         geo_registry_allowed=True,
@@ -211,17 +213,25 @@ class HondaAdapter:
         notes=(
             "Read-only adapter: one GET per model year (at most 3 per search), cached for 1 hour, "
             "images hotlinked from automobiles.honda.com, links out to each dealer's own page. "
-            "Honda's Terms page was unreadable from every egress available (Akamai 403)."
+            "Honda's Terms page was unreadable from every egress available (Akamai 403). "
+            "Akamai refuses Google Cloud egress, so requests go through our Cloudflare Worker "
+            "relay (§9 Q41, Q43) and carry the searcher's own User-Agent (§9 Q42); the edge "
+            "answers 403 to a non-browser UA."
         ),
     )
 
-    def __init__(self, *, base_url: str = HONDA_ORIGIN) -> None:
-        self._base_url = base_url.rstrip("/")
+    def __init__(self, *, relay: UpstreamRelay | None = None) -> None:
+        self._relay = relay
+        # §9 Q43: with a relay only the origin changes; Honda's path is kept under ``/honda``.
+        self._url = (
+            f"{HONDA_ORIGIN}{HONDA_INVENTORY_PATH}"
+            if relay is None
+            else f"{relay.url}/honda{HONDA_INVENTORY_PATH}"
+        )
 
     @classmethod
     def from_settings(cls, cfg: Settings) -> HondaAdapter:
-        del cfg
-        return cls()
+        return cls(relay=UpstreamRelay.from_settings(cfg))
 
     # -- search ------------------------------------------------------------------------------
 
@@ -232,10 +242,13 @@ class HondaAdapter:
         group = q.model.upstream.get("modelGroup")
         if not group:
             raise ValueError(f"Catalog model {q.model.slug!r} has no Honda upstream 'modelGroup'.")
+        headers = {"Accept": "application/json"}
+        if self._relay is not None:
+            headers[RELAY_KEY_HEADER] = self._relay.key
         return UpstreamRequest(
             method="GET",
-            url=f"{self._base_url}{HONDA_INVENTORY_PATH}",
-            headers={"Accept": "application/json"},
+            url=self._url,
+            headers=headers,
             params={
                 "productDivisionCode": "A",
                 "modelYear": str(int(year)),
@@ -246,6 +259,7 @@ class HondaAdapter:
                 "showOnlineRetailingURL": "true",
             },
             idempotent=True,
+            forward_user_agent=True,
             max_retries=self.policy.max_retries,
         )
 
@@ -375,7 +389,7 @@ class HondaAdapter:
 
         media = self._media(model_rec, rec)
         out: list[RawVehicle] = []
-        for v_idx, vrec in enumerate(vins):
+        for vrec in vins:
             item = _as_dict(vrec)
             vin = normalize_vin(item.get("VIN") if isinstance(item.get("VIN"), str) else None)
             if vin is None:

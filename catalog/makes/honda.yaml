@@ -12,6 +12,8 @@ models:
     lifecycle: winding-down
     commercial: false
     supportedYears: [2025, 2026]
+    showcase:
+      - {file: "2025-honda-prologue-1", focus: "50% 60%"}
     aliases: ["prologue", "honda prologue"]
     upstream:
       modelGroup: "prologue"

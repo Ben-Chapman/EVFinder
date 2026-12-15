@@ -52,6 +52,7 @@ describe('vin/wmi (URL-008, TST-002)', () => {
 			'1GC': ['chevrolet'],
 			'1GN': ['chevrolet'],
 			'3GN': ['chevrolet'],
+			'3GP': ['honda'],
 			W1K: ['mercedes-benz'],
 			W1N: ['mercedes-benz'],
 			'4JG': ['mercedes-benz'],
@@ -78,6 +79,11 @@ describe('vin/wmi (URL-008, TST-002)', () => {
 
 	it('resolves a MINI Countryman SE ALL4 VIN to mini, not bmw', () => {
 		expect(candidateMakes('WMZ53GA09S7R64823')).toEqual(['mini']);
+	});
+
+	it('resolves a GM-built Honda Prologue VIN (3GP) to honda and keeps 3GN on chevrolet', () => {
+		expect(candidateMakes('3GPKHWRM6TS516580')).toEqual(['honda']);
+		expect(candidateMakes('3GN7DMRP0TS193541')).toEqual(['chevrolet']);
 	});
 
 	it('resolves representative Subaru BEV VINs to subaru', () => {
