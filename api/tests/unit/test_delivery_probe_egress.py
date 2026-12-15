@@ -373,7 +373,7 @@ class _SyntheticProbeAdapter:
         return None
 
 
-async def test_probe_egress_flags_nissan_unknown_or_empty_model_code() -> None:
+async def test_probe_egress_flags_nissan_empty_or_widened_result() -> None:
     def empty_nissan_handler(req: UpstreamRequest) -> UpstreamResponse:
         if "nissanusa.com" in req.url:
             body = json.dumps(
@@ -399,11 +399,38 @@ async def test_probe_egress_flags_nissan_unknown_or_empty_model_code() -> None:
     assert report["summary"]["legacyMakesFailed"] == ["nissan"]
     nissan_entry = next(r for r in report["gate2_legacy_makes"] if r["make"] == "nissan")
     assert nissan_entry["ok"] is False
-    assert nissan_entry["error"] == "NISSAN_EMPTY_OR_UNKNOWN_MODEL_CODE"
+    assert nissan_entry["error"] == "NISSAN_EMPTY_OR_WIDENED_RESULT"
+
+    def widened_nissan_handler(req: UpstreamRequest) -> UpstreamResponse:
+        if "nissanusa.com" in req.url:
+            body = json.dumps(
+                {
+                    "data": {
+                        "Inventory": {
+                            "getInventory": {
+                                "searchRadius": 0,
+                                "totalMatches": 498,
+                                "models": [{"vin": "1N4CZ1CV2SC567513"}],
+                            }
+                        }
+                    }
+                }
+            ).encode("utf-8")
+            return UpstreamResponse(status_code=200, headers={}, body=body)
+        return UpstreamResponse(status_code=200, headers={}, body=b'{"ok":true}')
+
+    widened_report = await probe_egress.run_probe_egress(
+        transport=_StubTransport(widened_nissan_handler),
+        clock=FixedClock(datetime(2026, 12, 14, 15, 0, tzinfo=UTC)),
+        ford_rounds=1,
+    )
+    assert widened_report["summary"]["legacyMakesFailed"] == ["nissan"]
+    widened_entry = next(r for r in widened_report["gate2_legacy_makes"] if r["make"] == "nissan")
+    assert widened_entry["error"] == "NISSAN_EMPTY_OR_WIDENED_RESULT"
 
     def gql_error_nissan_handler(req: UpstreamRequest) -> UpstreamResponse:
         if "nissanusa.com" in req.url:
-            body = json.dumps({"errors": [{"message": "Invalid modelCode"}]}).encode("utf-8")
+            body = json.dumps({"errors": [{"message": "Invalid modelNames"}]}).encode("utf-8")
             return UpstreamResponse(status_code=200, headers={}, body=body)
         return UpstreamResponse(status_code=200, headers={}, body=b'{"ok":true}')
 

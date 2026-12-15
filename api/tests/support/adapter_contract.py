@@ -283,7 +283,7 @@ ADAPTER_FIXTURE_SPECS: tuple[AdapterFixtureSpec, ...] = (
             CASSETTES_ROOT / "nissan" / "leaf_90210_p1.json",
             CASSETTES_ROOT / "nissan" / "leaf_90210_p2.json",
         ),
-        empty_cassette=CASSETTES_ROOT / "nissan" / "leaf_99701_empty.json",
+        empty_cassette=CASSETTES_ROOT / "nissan" / "leaf_99701_widened.json",
         detail_vin="JN1AZ2CA8TM302856",
         detail_cassette=CASSETTES_ROOT / "nissan" / "vin_detail.json",
     ),

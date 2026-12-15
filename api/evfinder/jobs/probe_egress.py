@@ -352,7 +352,7 @@ class MakeProbeResult:
 
 
 def _validate_nissan_probe_body(body: bytes) -> str | None:
-    """Flag GraphQL errors or empty 90210 matches so rotated Nissan modelCodes trigger an alert."""
+    """Flag GraphQL errors or empty/widened 90210 results so modelNames drift triggers an alert."""
     try:
         payload = json.loads(body.decode("utf-8"))
     except UnicodeDecodeError, json.JSONDecodeError:
@@ -374,8 +374,13 @@ def _validate_nissan_probe_body(body: bytes) -> str | None:
             or inv.get("searchRadius") == 0
             or (isinstance(models, list) and len(models) == 0)
         ):
-            return "NISSAN_EMPTY_OR_UNKNOWN_MODEL_CODE"
+            return "NISSAN_EMPTY_OR_WIDENED_RESULT"
     return None
+
+
+_MAKE_PROBE_BODY_VALIDATORS: dict[str, Callable[[bytes], str | None]] = {
+    "nissan": _validate_nissan_probe_body,
+}
 
 
 async def _send_probe(
@@ -391,8 +396,9 @@ async def _send_probe(
         elapsed_ms = round((time.perf_counter() - started) * 1000.0, 2)
         ok = 200 <= resp.status_code < 300
         err: str | None = None
-        if ok and make == "nissan":
-            err = _validate_nissan_probe_body(resp.body)
+        validator = _MAKE_PROBE_BODY_VALIDATORS.get(make) if make else None
+        if ok and validator is not None:
+            err = validator(resp.body)
             if err is not None:
                 ok = False
         return resp.status_code, ok, elapsed_ms, len(resp.body), err

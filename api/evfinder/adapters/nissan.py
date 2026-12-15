@@ -40,7 +40,6 @@ import math
 import re
 from datetime import date, datetime
 from typing import TYPE_CHECKING, Any
-from urllib.parse import urlsplit
 
 from evfinder.adapters.base import (
     MALFORMED_PAGE,
@@ -85,14 +84,12 @@ from evfinder.upstream.types import (
 if TYPE_CHECKING:
     from evfinder.settings import Settings
 
-NISSAN_ORIGIN = "https://www.nissanusa.com"
 NISSAN_GRAPHQL_URL = "https://graphql.nissanusa.com/graphql"
 NISSAN_TERMS_URL = "https://www.nissanusa.com/legal-terms.html"
 NISSAN_IMAGE_HOST = "https://www.nissanusa.com"
 NISSAN_RELAY_PATH = "/nissan/graphql"
 
 MAX_NISSAN_PAGE_SIZE = 12
-DEFAULT_NISSAN_PAGE_SIZE = 12
 # 10 pages * 12 = 120 nearest vehicles; keeps worst-case searches bounded and polite.
 MAX_NISSAN_PAGES = 10
 
@@ -117,8 +114,7 @@ _NISSAN_DISCLAIMER = (
     "pricing and details with the Nissan dealer."
 )
 
-_NISSAN_IMAGE_HOSTNAME = "www.nissanusa.com"
-_WINDOW_STICKER_PREFIX = "https://www.nissanusa.com/vps/"
+_WINDOW_STICKER_PREFIX = f"{NISSAN_IMAGE_HOST}/vps/"
 _NON_BEV_FUEL_TOKENS = ("gas", "gasoline", "diesel", "hybrid", "plug-in", "phev", "flex")
 _PLACEHOLDER_TOKENS = frozenset({"null", "none", "undefined", "n/a", "tbd", "—", "-", "--", "$nan"})
 _HTML_DOC_RE = re.compile(r"^\s*(?:<!doctype\s+html|<html\b|<head\b|<body\b)", re.IGNORECASE)
@@ -422,9 +418,9 @@ def _parse_nissan_date(raw: Any) -> date | None:
 
 
 def _nissan_image_url(raw: Any) -> str | None:
-    """Admit only HTTPS asset URLs hosted on ``www.nissanusa.com``."""
+    """Admit only HTTPS asset URLs hosted on ``NISSAN_IMAGE_HOST``."""
     url = normalize_https_url(_str_or_none(raw))
-    if not url or (urlsplit(url).hostname or "").lower() != _NISSAN_IMAGE_HOSTNAME:
+    if not url or not url.startswith(f"{NISSAN_IMAGE_HOST}/"):
         return None
     return url
 
@@ -649,7 +645,7 @@ def _extract_detail_items(item: dict[str, Any], raw_vehicle: RawVehicle) -> tupl
     if dest_fee is not None:
         add("Pricing", "Destination and Handling", format_currency(dest_fee))
     if raw_vehicle.msrp is not None:
-        add("Pricing", "Total MSRP", format_currency(raw_vehicle.msrp))
+        add("Pricing", "MSRP", format_currency(raw_vehicle.msrp))
 
     engine = _as_dict(item.get("engine"))
     if raw_vehicle.drivetrain != "UNKNOWN":
@@ -730,7 +726,7 @@ class NissanAdapter:
     def __init__(
         self,
         *,
-        page_size: int = DEFAULT_NISSAN_PAGE_SIZE,
+        page_size: int = MAX_NISSAN_PAGE_SIZE,
         relay: UpstreamRelay | None = None,
     ) -> None:
         if not 1 <= page_size <= MAX_NISSAN_PAGE_SIZE:
@@ -744,7 +740,7 @@ class NissanAdapter:
     def from_settings(cls, cfg: Settings) -> NissanAdapter:
         """Build from application Settings (per-adapter page size and relay settings)."""
         return cls(
-            page_size=cfg.page_size_for(cls.id, DEFAULT_NISSAN_PAGE_SIZE),
+            page_size=cfg.page_size_for(cls.id, MAX_NISSAN_PAGE_SIZE),
             relay=UpstreamRelay.from_settings(cfg),
         )
 
@@ -941,9 +937,12 @@ class NissanAdapter:
         dealer, distance = _parse_dealer(dealer_obj, include_distance=include_distance)
 
         links = Links(
-            dealer_vehicle_page=normalize_https_url(_str_or_none(item.get("csEntryURL"))),
+            dealer_vehicle_page=None,
             window_sticker=_window_sticker_url(item.get("windowStickerURI")),
-            online_sales=normalize_https_url(_str_or_none(item.get("ecomURI"))),
+            online_sales=(
+                normalize_https_url(_str_or_none(item.get("ecomURI")))
+                or normalize_https_url(_str_or_none(item.get("csEntryURL")))
+            ),
         )
         detail_ref = (
             encode_detail_ref(
@@ -1023,16 +1022,26 @@ class NissanAdapter:
         ref: dict[str, Any] | None = None,
         model: CatalogModel | None = None,
     ) -> ParsedDetail:
-        _check_not_challenge(response)
-        if response.status_code == 404:
+        default_slug = model.slug if model else (ref.get("model_slug") if ref else None)
+
+        def _not_listed(
+            *,
+            model_slug: str | None = default_slug,
+            drift: tuple[DriftObservation, ...] = (),
+        ) -> ParsedDetail:
             return ParsedDetail(
                 vin=vin.upper(),
-                model_slug=model.slug if model else (ref.get("model_slug") if ref else None),
+                model_slug=model_slug,
                 vehicle=None,
                 items=(),
                 links=Links(),
                 not_listed=True,
+                drift=drift,
             )
+
+        _check_not_challenge(response)
+        if response.status_code == 404:
+            return _not_listed()
         if response.status_code != 200:
             raise UpstreamStatusError(response.status_code)
 
@@ -1041,14 +1050,7 @@ class NissanAdapter:
             raise UpstreamPayloadError("Nissan detail GraphQL response must be a JSON object.")
 
         if _is_unlisted_vin_graphql_error(payload):
-            return ParsedDetail(
-                vin=vin.upper(),
-                model_slug=model.slug if model else (ref.get("model_slug") if ref else None),
-                vehicle=None,
-                items=(),
-                links=Links(),
-                not_listed=True,
-            )
+            return _not_listed()
 
         data = payload.get("data")
         inventory = data.get("Inventory") if isinstance(data, dict) else None
@@ -1064,27 +1066,12 @@ class NissanAdapter:
 
         models = by_id.get("models")
         if not isinstance(models, list) or not models or not isinstance(models[0], dict):
-            return ParsedDetail(
-                vin=vin.upper(),
-                model_slug=model.slug if model else (ref.get("model_slug") if ref else None),
-                vehicle=None,
-                items=(),
-                links=Links(),
-                not_listed=True,
-            )
+            return _not_listed()
 
         item = models[0]
         drift: list[DriftObservation] = []
         if not _is_bev_and_expected_model(item, model=model, drift=drift):
-            return ParsedDetail(
-                vin=vin.upper(),
-                model_slug=None,
-                vehicle=None,
-                items=(),
-                links=Links(),
-                not_listed=True,
-                drift=tuple(drift),
-            )
+            return _not_listed(model_slug=None, drift=tuple(drift))
 
         inferred_slug = _infer_model_slug(item)
         resolved_slug = (
@@ -1098,15 +1085,7 @@ class NissanAdapter:
             item, model_slug=resolved_slug, drift=drift, include_distance=False
         )
         if raw_vehicle is None:
-            return ParsedDetail(
-                vin=vin.upper(),
-                model_slug=resolved_slug,
-                vehicle=None,
-                items=(),
-                links=Links(),
-                not_listed=True,
-                drift=tuple(drift),
-            )
+            return _not_listed(model_slug=resolved_slug, drift=tuple(drift))
 
         return ParsedDetail(
             vin=raw_vehicle.vin,
