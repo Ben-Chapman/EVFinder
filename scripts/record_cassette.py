@@ -567,6 +567,7 @@ async def _async_main(args: argparse.Namespace) -> int:
         connect_timeout=10.0,
         read_timeout=args.timeout,
         budgets=HostBudgetRegistry(default_rate_per_minute=20, clock=clock),
+        browser_user_agent=cfg.browser_user_agent,
     )
 
     follow_up_ctx: tuple[Adapter, CatalogMake, Catalog] | None = None

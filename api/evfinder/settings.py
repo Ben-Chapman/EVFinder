@@ -26,6 +26,8 @@ from urllib.parse import urlsplit
 from pydantic import Field, SecretStr, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+from evfinder.upstream.visitor import DEFAULT_BROWSER_USER_AGENT, sendable_user_agent
+
 _HEADER_TOKEN = re.compile(r"^[!#$%&'*+.^_`|~0-9A-Za-z-]+$")
 _DISALLOWED_URL_CHARS_RE = re.compile(r"[\s\x00-\x1f\x7f;,]")
 _DISALLOWED_HEADER_VALUE_RE = re.compile(r"[\s\x00-\x1f\x7f]")
@@ -161,12 +163,16 @@ class Settings(BaseSettings):
     vw_bff_api_key: SecretStr | None = None
     vw_config_ttl_seconds: int = Field(default=6 * 60 * 60, ge=60)
 
-    # §9 Q41: GM rejects Google Cloud egress, so GM AEC calls go through our Cloudflare Worker
-    # (relay/gm-relay) when both are set. Unset means GM is called directly.
-    gm_relay_url: str | None = None
-    gm_relay_key: SecretStr | None = None
+    # §9 Q41, Q43: GM, Honda and Nissan reject Google Cloud egress, so their calls go through our
+    # Cloudflare Worker (relay/upstream-relay) when both are set. Unset means direct calls.
+    relay_url: str | None = None
+    relay_key: SecretStr | None = None
 
-    @field_validator("gm_relay_url", "gm_relay_key", mode="before")
+    # §9 Q42: UA sent by adapters that forward the visitor's UA when no visitor is behind the
+    # request (warm-up, background refresh, probes, cassette recording).
+    browser_user_agent: str = DEFAULT_BROWSER_USER_AGENT
+
+    @field_validator("relay_url", "relay_key", mode="before")
     @classmethod
     def _blank_is_unset(cls, value: object) -> object:
         raw = value.get_secret_value() if isinstance(value, SecretStr) else value
@@ -231,22 +237,24 @@ class Settings(BaseSettings):
         for aid, timeout in self.adapter_read_timeouts.items():
             if not aid.strip() or timeout <= 0:
                 raise SettingsError(f"EVF_ADAPTER_READ_TIMEOUTS[{aid!r}] must be > 0.")
-        if (self.gm_relay_url is None) != (self.gm_relay_key is None):
-            raise SettingsError("EVF_GM_RELAY_URL and EVF_GM_RELAY_KEY must be set together.")
-        if self.gm_relay_url is not None:
-            bare = self.gm_relay_url.removesuffix("/")
+        if (self.relay_url is None) != (self.relay_key is None):
+            raise SettingsError("EVF_RELAY_URL and EVF_RELAY_KEY must be set together.")
+        if self.relay_url is not None:
+            bare = self.relay_url.removesuffix("/")
             try:
                 origin = parse_map_style_origin(bare)
             except ValueError as exc:
-                raise SettingsError(f"EVF_GM_RELAY_URL {exc}.") from exc
+                raise SettingsError(f"EVF_RELAY_URL {exc}.") from exc
             # The parsed origin drops any path, '?' or '#', so a mismatch means one was present.
             if origin is None or not origin.startswith("https://") or origin != bare.lower():
-                raise SettingsError("EVF_GM_RELAY_URL must be a bare https:// origin.")
-        if self.gm_relay_key is not None and _DISALLOWED_HEADER_VALUE_RE.search(
-            self.gm_relay_key.get_secret_value()
+                raise SettingsError("EVF_RELAY_URL must be a bare https:// origin.")
+        if self.relay_key is not None and _DISALLOWED_HEADER_VALUE_RE.search(
+            self.relay_key.get_secret_value()
         ):
+            raise SettingsError("EVF_RELAY_KEY must not contain whitespace or control characters.")
+        if sendable_user_agent(self.browser_user_agent) != self.browser_user_agent:
             raise SettingsError(
-                "EVF_GM_RELAY_KEY must not contain whitespace or control characters."
+                "EVF_BROWSER_USER_AGENT must be printable ASCII, trimmed and at most 512 characters."
             )
         return self
 

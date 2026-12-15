@@ -91,8 +91,16 @@ class TermsPolicy:
     extra_headers: tuple[HeaderException, ...] = ()
     scope_label: str | None = None
     notes: str | None = None
+    # UPS-002 / §9 Q42: the adapter's requests carry the visitor's User-Agent
+    # (``UpstreamRequest.forward_user_agent``); ``notes`` must say why the upstream needs it.
+    forward_user_agent: bool = False
 
     def __post_init__(self) -> None:
+        if self.forward_user_agent and not (self.notes or "").strip():
+            raise ValueError(
+                "TermsPolicy.forward_user_agent requires notes documenting why the upstream "
+                "needs a browser User-Agent."
+            )
         seen: set[str] = set()
         for entry in self.extra_headers:
             key = entry.name.strip().lower()

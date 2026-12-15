@@ -12,9 +12,10 @@ substitutions:
   _DEV_AUTH_HEADER_SECRET: "evfinder-dev-edge-auth-header"
   _DEV_AUTH_VALUE_SECRET: "evfinder-dev-edge-auth-secret"
   _PR_NUMBER: "0"
-  # §9 Q41: GM refuses Google Cloud egress, so GM calls go through the relay/gm-relay Worker.
-  _GM_RELAY_URL: "https://evfinder-gm-relay.evfinder-gm-relay.workers.dev"
-  _GM_RELAY_KEY_SECRET: "evfinder-gm-relay-key"
+  # §9 Q41, Q43: GM, Honda and Nissan refuse Google Cloud egress, so their calls go through the
+  # relay/upstream-relay Worker (still deployed as evfinder-gm-relay; same URL and key secret).
+  _RELAY_URL: "https://evfinder-gm-relay.evfinder-gm-relay.workers.dev"
+  _RELAY_KEY_SECRET: "evfinder-gm-relay-key"
 
 steps:
   - id: "docker-build"
@@ -61,9 +62,9 @@ steps:
       - "32"
       - "--allow-unauthenticated"
       - "--set-env-vars"
-      - "EVF_ENV=dev,EVF_VERSION=pr-${_PR_NUMBER}-${SHORT_SHA},EVF_SITE_ORIGIN=${_DEV_SITE_ORIGIN},EVF_CACHE_GCS_BUCKET=${_CACHE_GCS_BUCKET},EVF_MAX_INSTANCES=4,EVF_GM_RELAY_URL=${_GM_RELAY_URL}"
+      - "EVF_ENV=dev,EVF_VERSION=pr-${_PR_NUMBER}-${SHORT_SHA},EVF_SITE_ORIGIN=${_DEV_SITE_ORIGIN},EVF_CACHE_GCS_BUCKET=${_CACHE_GCS_BUCKET},EVF_MAX_INSTANCES=4,EVF_RELAY_URL=${_RELAY_URL}"
       - "--set-secrets"
-      - "EVF_EDGE_AUTH_HEADER=${_DEV_AUTH_HEADER_SECRET}:latest,EVF_EDGE_AUTH_SECRET=${_DEV_AUTH_VALUE_SECRET}:latest,EVF_GM_RELAY_KEY=${_GM_RELAY_KEY_SECRET}:latest"
+      - "EVF_EDGE_AUTH_HEADER=${_DEV_AUTH_HEADER_SECRET}:latest,EVF_EDGE_AUTH_SECRET=${_DEV_AUTH_VALUE_SECRET}:latest,EVF_RELAY_KEY=${_RELAY_KEY_SECRET}:latest"
     waitFor:
       - "docker-push"
 
