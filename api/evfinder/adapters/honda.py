@@ -286,6 +286,7 @@ class HondaAdapter:
         vehicles: list[RawVehicle] = []
         seen: set[str] = set()
         capped = False
+        dropped_year = False
 
         for idx, resp in enumerate(responses):
             _check_not_challenge(resp)
@@ -307,6 +308,7 @@ class HondaAdapter:
                 # UPS-004: only the first (newest) year is mandatory; later years degrade.
                 if idx == 0:
                     raise
+                dropped_year = True
                 drift.append(DriftObservation(kind=MALFORMED_PAGE, value=str(idx + 1)))
                 continue
 
@@ -325,7 +327,9 @@ class HondaAdapter:
                     far_dealer = True
                     continue
                 dealers[code] = (dealer, miles)
-            capped = capped or (len(dealers_raw) >= MAX_DEALERS and not far_dealer)
+            capped = capped or (
+                len(dealers_raw) >= MAX_DEALERS and bool(dealers) and not far_dealer
+            )
 
             models = _as_dict(payload.get("models"))
             for g_idx, rec in enumerate(groups):
@@ -346,7 +350,7 @@ class HondaAdapter:
         vehicles.sort(key=lambda v: (v.distance_miles is None, v.distance_miles or 0.0))
         return ParsedInventory(
             vehicles=tuple(vehicles),
-            total_reported=None if capped else len(vehicles),
+            total_reported=None if capped or dropped_year else len(vehicles),
             total_pages=1,
             window_capped=capped,
             drift=tuple(drift),

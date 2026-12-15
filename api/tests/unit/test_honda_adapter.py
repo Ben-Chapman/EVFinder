@@ -16,6 +16,7 @@
 from __future__ import annotations
 
 import json
+from dataclasses import replace
 from datetime import UTC, datetime
 from typing import Any
 
@@ -271,7 +272,7 @@ def _html_200() -> UpstreamResponse:
     )
 
 
-def test_from_settings_uses_the_relay_only_when_configured() -> None:
+def test_from_settings_uses_the_relay_only_when_configured(catalog: Catalog) -> None:
     on = HondaAdapter.from_settings(
         Settings(
             env="test",
@@ -281,8 +282,19 @@ def test_from_settings_uses_the_relay_only_when_configured() -> None:
         )
     )
     off = HondaAdapter.from_settings(Settings(env="test", edge_auth_enabled=False))
-    assert on._url == f"https://relay.example.workers.dev/honda{HONDA_INVENTORY_PATH}"
-    assert off._url == f"https://automobiles.honda.com{HONDA_INVENTORY_PATH}"
+    for req in on.build_requests(_query(catalog)):
+        assert req.url == f"https://relay.example.workers.dev/honda{HONDA_INVENTORY_PATH}"
+        assert req.headers[RELAY_KEY_HEADER] == "k-1"
+    for req in off.build_requests(_query(catalog)):
+        assert req.url == f"https://automobiles.honda.com{HONDA_INVENTORY_PATH}"
+        assert RELAY_KEY_HEADER not in req.headers
+
+
+def test_a_model_without_a_model_group_cannot_build_requests(catalog: Catalog) -> None:
+    query = _query(catalog)
+    bare = replace(query.model, upstream={})
+    with pytest.raises(ValueError, match="modelGroup"):
+        HondaAdapter().build_requests(replace(query, model=bare))
 
 
 def test_empty_response_list_parses_to_nothing(catalog: Catalog) -> None:
@@ -382,6 +394,36 @@ def test_drivetrain_matches_inside_marketing_names_and_falls_back_to_the_highlig
     got = {v.vin: v.drivetrain for v in parsed.vehicles}
     assert {got[v] for v in by_model[awd_id] if v in got} == {"AWD"}
     assert {got[v] for v in by_model[fwd_id] if v in got} == {"FWD"}
+
+
+def test_an_empty_marketing_name_falls_back_to_the_highlight_feature(catalog: Catalog) -> None:
+    doc = _doc("prologue_2026_90210.json")
+    for m in doc["models"].values():
+        m["ModelMarketingName"] = ""
+    for g in doc["inventory"]:
+        g["ModelMarketingName"] = ""
+    parsed = HondaAdapter().parse([json_upstream_response(doc)], _query(catalog, radius=250))
+    assert {v.drivetrain for v in parsed.vehicles} == {"AWD", "FWD"}
+
+
+def test_fifty_malformed_dealers_do_not_set_the_window_cap(catalog: Catalog) -> None:
+    doc = _doc("prologue_2026_90210.json")
+    doc["dealers"] = [{"DealerNumber": "", "Name": ""} for _ in range(50)]
+    parsed = HondaAdapter().parse([json_upstream_response(doc)], _query(catalog, radius=250))
+    assert parsed.window_capped is False
+    assert parsed.vehicles == ()
+
+
+def test_a_dropped_later_year_leaves_no_total(catalog: Catalog) -> None:
+    adapter = HondaAdapter()
+    first = _resp("prologue_2026_90210.json")
+    ok = adapter.parse([first, _resp("prologue_2025_90210.json")], _query(catalog, radius=25))
+    dropped = adapter.parse(
+        [first, json_upstream_response({}, status_code=500)], _query(catalog, radius=25)
+    )
+    assert ok.total_reported == len(ok.vehicles)
+    assert dropped.total_reported is None
+    assert dropped.window_capped is False
 
 
 @pytest.mark.parametrize(

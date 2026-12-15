@@ -7,11 +7,11 @@
 #
 # This program is distributed in the hope that it will be useful,
 # but WITHOUT ANY WARRANTY; without even the implied warranty of
-# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program. If not, see <https://www.gnu.org/licenses/>.
+# along with this program.  If not, see <https://www.gnu.org/licenses/>.
 """Honda Prologue inventory routes through the real ASGI app and recorded cassettes."""
 
 from __future__ import annotations
@@ -114,3 +114,22 @@ async def test_a_zip_with_no_dealer_in_range_is_an_empty_200() -> None:
     body = res.json()
     assert body["vehicles"] == []
     assert body["meta"]["returned"] == 0
+
+
+async def test_vin_page_is_answered_only_from_the_search_snapshot() -> None:
+    transport = _transport()
+    async with asgi_client(_app(transport)) as client:
+        cold = await client.get("/api/v1/vin/honda/3GPKHWRM6TS516580")
+        assert cold.status_code == 404
+        assert cold.json()["error"]["code"] == "VIN_UNRESOLVABLE"
+        assert transport.call_count(host=HONDA_HOST) == 0
+
+        vin = (await client.get(PROLOGUE_25)).json()["vehicles"][0]["vin"]
+        calls = transport.call_count(host=HONDA_HOST)
+        warm = await client.get(f"/api/v1/vin/honda/{vin}")
+        assert warm.status_code == 200
+        assert warm.json()["listing"]["vin"] == vin
+        assert transport.call_count(host=HONDA_HOST) == calls
+
+        assert (await client.get("/api/v1/vin/honda/SHORTVIN")).status_code == 422
+        assert transport.call_count(host=HONDA_HOST) == calls
