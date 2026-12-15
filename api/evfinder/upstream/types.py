@@ -40,6 +40,13 @@ class UpstreamRequest:
     max_retries: int = 1
     priority: TrafficPriority = "user"
 
+    def __post_init__(self) -> None:
+        if self.forward_user_agent and self.fallback_user_agent is not None:
+            raise ValueError(
+                "UpstreamRequest.forward_user_agent and fallback_user_agent are exclusive: a "
+                "forwarding request already sends a browser UA from the first attempt."
+            )
+
 
 @dataclass(frozen=True, slots=True)
 class UpstreamResponse:

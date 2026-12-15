@@ -39,8 +39,12 @@ class UpstreamRelay:
     url: str
     key: str = field(repr=False)
 
+    def __post_init__(self) -> None:
+        # Adapters append route paths; a trailing slash would make //paths the Worker 404s.
+        object.__setattr__(self, "url", self.url.rstrip("/"))
+
     @classmethod
     def from_settings(cls, cfg: Settings) -> UpstreamRelay | None:
         if cfg.relay_url is None or cfg.relay_key is None:
             return None
-        return cls(url=cfg.relay_url.rstrip("/"), key=cfg.relay_key.get_secret_value())
+        return cls(url=cfg.relay_url, key=cfg.relay_key.get_secret_value())

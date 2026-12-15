@@ -46,7 +46,7 @@ def sendable_user_agent(raw: str | None) -> str | None:
     """Return ``raw`` stripped when it is a sendable UA of bounded length, else ``None``."""
     if raw is None:
         return None
-    value = raw.strip()
+    value = raw.strip(" \t")  # RFC 9110 optional whitespace; other edge characters reject.
     if len(value) > MAX_USER_AGENT_LENGTH or not _SENDABLE_UA_RE.fullmatch(value):
         return None
     return value

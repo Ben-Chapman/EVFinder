@@ -76,6 +76,15 @@ def test_adapters_never_import_httpx2_directly() -> None:
         assert "httpx" not in imports, f"{path.name} must not import httpx directly"
 
 
+def test_adapters_never_read_the_visitor_user_agent_directly() -> None:
+    """UPS-002 / §9 Q42: only the transport reads the visitor UA, for declared opt-in requests."""
+    for path in (EVFINDER_PKG / "adapters").glob("*.py"):
+        imports = _imported_modules(path)
+        assert "evfinder.upstream.visitor" not in imports, (
+            f"{path.name} must opt in with TermsPolicy.forward_user_agent, not read the visitor UA"
+        )
+
+
 def test_every_adapter_implements_protocol_and_complete_terms_policy() -> None:
     adapters = build_default_adapters(Settings(env="test", edge_auth_enabled=False))
     assert len(adapters) >= 1
