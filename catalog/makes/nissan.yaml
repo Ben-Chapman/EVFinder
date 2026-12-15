@@ -1,0 +1,34 @@
+# Make catalog entry (CAT-001). Validated by catalog.schema.json.
+slug: nissan
+name: "Nissan"
+brandColor: "#c3002f"
+adapter: nissan
+availability:
+  enabled: true
+models:
+  - slug: "leaf"
+    displayName: "LEAF"
+    bodyStyle: "Hatchback"
+    lifecycle: active
+    commercial: false
+    supportedYears: [2025, 2026]
+    aliases: ["leaf", "nissan leaf"]
+    showcase:
+      - {file: "2026-nissan-leaf-1", focus: "48% 64%"}
+      - {file: "2026-nissan-leaf-2", focus: "48% 64%"}
+    upstream:
+      modelName: "Nissan LEAF"
+    capabilities: {hasDetail: true, hasWindowSticker: true, hasDealerVdp: false, needsGeo: true}
+  - slug: "ariya"
+    displayName: "ARIYA"
+    bodyStyle: "SUV"
+    lifecycle: winding-down
+    commercial: false
+    supportedYears: [2025]
+    aliases: ["ariya", "nissan ariya"]
+    showcase:
+      - {file: "2024-nissan-ariya-1", focus: "50% 68%"}
+      - {file: "2025-nissan-ariya-1", focus: "46% 64%"}
+    upstream:
+      modelName: "Nissan ARIYA"
+    capabilities: {hasDetail: true, hasWindowSticker: true, hasDealerVdp: false, needsGeo: true}

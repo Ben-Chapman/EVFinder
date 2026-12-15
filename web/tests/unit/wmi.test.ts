@@ -61,6 +61,9 @@ describe('vin/wmi (URL-008, TST-002)', () => {
 			WDC: ['mercedes-benz'],
 			WMZ: ['mini'],
 			WMW: ['mini'],
+			JN1: ['nissan'],
+			JN8: ['nissan'],
+			'1N4': ['nissan'],
 			JTM: ['subaru']
 		};
 
@@ -84,6 +87,12 @@ describe('vin/wmi (URL-008, TST-002)', () => {
 	it('resolves a GM-built Honda Prologue VIN (3GP) to honda and keeps 3GN on chevrolet', () => {
 		expect(candidateMakes('3GPKHWRM6TS516580')).toEqual(['honda']);
 		expect(candidateMakes('3GN7DMRP0TS193541')).toEqual(['chevrolet']);
+	});
+
+	it('resolves representative Nissan BEV VINs to nissan', () => {
+		expect(candidateMakes('JN1AZ2CA8TM302856')).toEqual(['nissan']);
+		expect(candidateMakes('JN8BF0BE0SM463952')).toEqual(['nissan']);
+		expect(candidateMakes('1N4AZ1BV0SC123456')).toEqual(['nissan']);
 	});
 
 	it('resolves representative Subaru BEV VINs to subaru', () => {

@@ -183,6 +183,15 @@ async def test_probe_egress_all_pass_recommends_httpx2_default() -> None:
     assert mini_req.json_body["variables"]["filter"]["fuelTypes"] == ["E"]
     assert "pagination" in mini_req.json_body["variables"]
 
+    # Nissan queries GraphQL getInventory with ZIP-resolved coordinates and modelNames.
+    nissan_req = by_make["nissan"]
+    assert nissan_req.method == "POST"
+    assert nissan_req.url == "https://graphql.nissanusa.com/graphql"
+    assert not {"referer", "origin"} & {h.lower() for h in nissan_req.headers}
+    assert nissan_req.json_body is not None
+    assert nissan_req.json_body["operationName"] == "getInventory"
+    assert nissan_req.json_body["variables"]["modelNames"] == ["Nissan LEAF"]
+
     # Subaru probes only the dealer-distance lookup (one GET, no inventory POST, no forged headers).
     subaru_req = by_make["subaru"]
     assert subaru_req.method == "GET"
@@ -244,6 +253,10 @@ def test_gate2_probes_send_gm_through_the_relay_from_env(monkeypatch: pytest.Mon
                 "https://automobiles.honda.com", "https://gm-relay.example.workers.dev/honda"
             )
             assert req.headers["X-EVF-Relay-Key"] == "relay-k3y"
+        elif make == "nissan":
+            assert req.url == "https://gm-relay.example.workers.dev/nissan/graphql"
+            assert req.headers["X-EVF-Relay-Key"] == "relay-k3y"
+            assert req.forward_user_agent is True
         else:
             assert req == direct[make]
 
@@ -358,6 +371,50 @@ class _SyntheticProbeAdapter:
     ) -> ParsedDetail | None:
         del vin, ref, transport, clock, model, read_timeout
         return None
+
+
+async def test_probe_egress_flags_nissan_unknown_or_empty_model_code() -> None:
+    def empty_nissan_handler(req: UpstreamRequest) -> UpstreamResponse:
+        if "nissanusa.com" in req.url:
+            body = json.dumps(
+                {
+                    "data": {
+                        "Inventory": {
+                            "getInventory": {
+                                "totalMatches": 0,
+                                "models": [],
+                            }
+                        }
+                    }
+                }
+            ).encode("utf-8")
+            return UpstreamResponse(status_code=200, headers={}, body=body)
+        return UpstreamResponse(status_code=200, headers={}, body=b'{"ok":true}')
+
+    report = await probe_egress.run_probe_egress(
+        transport=_StubTransport(empty_nissan_handler),
+        clock=FixedClock(datetime(2026, 12, 14, 15, 0, tzinfo=UTC)),
+        ford_rounds=1,
+    )
+    assert report["summary"]["legacyMakesFailed"] == ["nissan"]
+    nissan_entry = next(r for r in report["gate2_legacy_makes"] if r["make"] == "nissan")
+    assert nissan_entry["ok"] is False
+    assert nissan_entry["error"] == "NISSAN_EMPTY_OR_UNKNOWN_MODEL_CODE"
+
+    def gql_error_nissan_handler(req: UpstreamRequest) -> UpstreamResponse:
+        if "nissanusa.com" in req.url:
+            body = json.dumps({"errors": [{"message": "Invalid modelCode"}]}).encode("utf-8")
+            return UpstreamResponse(status_code=200, headers={}, body=body)
+        return UpstreamResponse(status_code=200, headers={}, body=b'{"ok":true}')
+
+    err_report = await probe_egress.run_probe_egress(
+        transport=_StubTransport(gql_error_nissan_handler),
+        clock=FixedClock(datetime(2026, 12, 14, 15, 0, tzinfo=UTC)),
+        ford_rounds=1,
+    )
+    assert err_report["summary"]["legacyMakesFailed"] == ["nissan"]
+    err_entry = next(r for r in err_report["gate2_legacy_makes"] if r["make"] == "nissan")
+    assert err_entry["error"] == "NISSAN_GRAPHQL_ERROR"
 
 
 async def test_probe_egress_reuses_newly_registered_adapters_without_duplication() -> None:

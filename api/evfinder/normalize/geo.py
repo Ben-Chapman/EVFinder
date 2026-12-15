@@ -180,6 +180,7 @@ _MAKE_STOP_TOKENS: dict[str, frozenset[str]] = {
     "kia": frozenset({"kia"}),
     "mercedes-benz": frozenset({"mercedes", "benz", "mb"}),
     "mini": frozenset({"mini"}),
+    "nissan": frozenset({"nissan"}),
     "subaru": frozenset({"subaru"}),
     "volkswagen": frozenset({"volkswagen", "vw"}),
 }
@@ -252,6 +253,7 @@ _GENERIC_DOMAINS: frozenset[str] = frozenset(
         "linkedin.com",
         "mapquest.com",
         "miniusa.com",
+        "nissanusa.com",
         "subaru.com",
         "twitter.com",
         "vw.com",

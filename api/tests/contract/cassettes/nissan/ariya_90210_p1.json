@@ -1,0 +1,582 @@
+{
+  "data": {
+    "Inventory": {
+      "__typename": "Inventory",
+      "getInventory": {
+        "__typename": "InventoryResponse",
+        "closeMatches": 3,
+        "exactMatches": 0,
+        "filters": [
+          {
+            "__typename": "InventoryFilter",
+            "id": "1797307612-optionLabel",
+            "type": "optionLabel",
+            "values": [
+              "Carpeted Floor Mats (2-piece set) and First-Aid Kit",
+              "Illuminated Kick Plates",
+              "USB Charging Cable Set"
+            ]
+          },
+          {
+            "__typename": "InventoryFilter",
+            "id": "1797307612-gradeName",
+            "type": "gradeName",
+            "values": [
+              "EVOLVE+ FWD",
+              "EVOLVE+ Dual Motor e-4ORCE® AWD"
+            ]
+          },
+          {
+            "__typename": "InventoryFilter",
+            "id": "1797307612-transmission",
+            "type": "transmission",
+            "values": [
+              "Single-speed reduction gear"
+            ]
+          },
+          {
+            "__typename": "InventoryFilter",
+            "id": "1797307612-fuelType",
+            "type": "fuelType",
+            "values": [
+              "Electric"
+            ]
+          },
+          {
+            "__typename": "InventoryFilter",
+            "id": "1797307612-interior",
+            "type": "interior",
+            "values": [
+              "Light Gray Leatherette",
+              "Charcoal Leatherette"
+            ]
+          },
+          {
+            "__typename": "InventoryFilter",
+            "id": "1797307612-color",
+            "type": "color",
+            "values": [
+              "Black Diamond Pearl",
+              "Gun Metallic",
+              "Two-tone Boulder Gray Pearl / Black Diamond Pearl"
+            ]
+          },
+          {
+            "__typename": "InventoryFilter",
+            "id": "1797307612-bodyStyle",
+            "type": "bodyStyle",
+            "values": [
+              "Electric Crossover"
+            ]
+          },
+          {
+            "__typename": "InventoryFilter",
+            "id": "1797307612-driveTrain",
+            "type": "driveTrain",
+            "values": [
+              "FWD",
+              "AWD"
+            ]
+          },
+          {
+            "__typename": "InventoryFilter",
+            "id": "1797307612-modelYear",
+            "type": "modelYear",
+            "values": [
+              "2025"
+            ]
+          }
+        ],
+        "models": [
+          {
+            "__typename": "InventoryModel",
+            "csEntryURL": null,
+            "csPurchaseOnline": false,
+            "dealer": {
+              "__typename": "Dealer",
+              "address": {
+                "__typename": "DealerAddress",
+                "addressLine1": "1505 E 223RD STREET",
+                "addressLine2": "",
+                "city": "CARSON",
+                "postalCode": "90746",
+                "state": "California",
+                "stateCode": "CA"
+              },
+              "distance": {
+                "__typename": "DealerDistance",
+                "km": 34.4744820064703,
+                "miles": 21.42144335884246
+              },
+              "geolocation": {
+                "__typename": "DealerGeolocation",
+                "latitude": 33.8250377,
+                "longitude": -118.2455427
+              },
+              "id": "NNA6076",
+              "inventoryWebsiteURL": "https://www.carsonnissan.com/inventory/?model=ariya",
+              "isEcomDealer": true,
+              "name": "CARSON NISSAN",
+              "services": [
+                "us_en_nissan_S_LF",
+                "us_en_nissan_S_CP_CN",
+                "us_en_nissan_S_DL_MUR",
+                "us_en_nissan_S_DL_NV2",
+                "us_en_nissan_S_BC",
+                "us_en_nissan_S_DL_VSD",
+                "us_en_nissan_S_SLS",
+                "us_en_nissan_S_DL_NV",
+                "us_en_nissan_S_DL",
+                "us_en_nissan_P_RMP",
+                "us_en_nissan_S_DL_TTN",
+                "us_en_nissan_S_RNTL",
+                "us_en_nissan_S_DL_TXD",
+                "us_en_nissan_S_GTR",
+                "us_en_nissan_S_DL_ARM",
+                "us_en_nissan_S_DL_SEN",
+                "us_en_nissan_S_DL_ALT",
+                "us_en_nissan_S_SVC",
+                "us_en_nissan_S_DL_ARY",
+                "us_en_nissan_S_DL_NVP",
+                "us_en_nissan_S_DL_GTR",
+                "us_en_nissan_P_O2O",
+                "us_en_nissan_S_DL_MAX",
+                "us_en_nissan_S_DL_PTH",
+                "us_en_nissan_S_DL_Z",
+                "us_en_nissan_S_DL_RSP",
+                "us_en_nissan_S_DL_RGE",
+                "us_en_nissan_S_DL_LEF",
+                "us_en_nissan_S_OS",
+                "us_en_nissan_S_DL_KIX",
+                "us_en_nissan_S_DL_720",
+                "us_en_nissan_S_ES"
+              ],
+              "websiteURL": "https://www.carsonnissan.com"
+            },
+            "destinationHandlingCharge": 1390.0,
+            "details": [
+              {
+                "__typename": "InventoryDetail",
+                "id": "JN8BF0BE0SM463952-drivetrain",
+                "type": "drivetrain",
+                "value": "FWD"
+              },
+              {
+                "__typename": "InventoryDetail",
+                "id": "JN8BF0BE0SM463952-transmission",
+                "type": "transmission",
+                "value": "Single-speed reduction gear"
+              }
+            ],
+            "displayName": "Nissan ARIYA EVOLVE+ FWD Estimated Range: Up to 289 Miles",
+            "ecomURI": null,
+            "eimCode": "VSGALD9FE0BUA--AQA",
+            "engine": {
+              "__typename": "InventoryEngine",
+              "driveTrain": "FWD",
+              "fuelEconomy": null,
+              "fuelType": "Electric",
+              "performance": null,
+              "power": "178 kW electric motor"
+            },
+            "etaTargetDate": "06/02/26",
+            "exactMatch": false,
+            "fallbackExteriorImage": {
+              "__typename": "MediaElement",
+              "id": "JN8BF0BE0SM463952-exterior-fallbacks",
+              "srcSet": {
+                "__typename": "SrcSet",
+                "id": "JN8BF0BE0SM463952-exterior-fallbacks-srcset",
+                "large": "https://www.nissanusa.com/content/dam/Nissan/us/assets/2025/nissan-ariya/2025-nissan-nissan-ariya-24315-exterior-xgh.png.ximg.l_6_h.smart.png",
+                "medium": "https://www.nissanusa.com/content/dam/Nissan/us/assets/2025/nissan-ariya/2025-nissan-nissan-ariya-24315-exterior-xgh.png.ximg.m_6_h.smart.png",
+                "small": "https://www.nissanusa.com/content/dam/Nissan/us/assets/2025/nissan-ariya/2025-nissan-nissan-ariya-24315-exterior-xgh.png.ximg.s_12_h.smart.png"
+              }
+            },
+            "fallbackInteriorImage": {
+              "__typename": "MediaElement",
+              "id": "JN8BF0BE0SM463952-interior-fallbacks",
+              "srcSet": {
+                "__typename": "SrcSet",
+                "id": "JN8BF0BE0SM463952-interior-fallbacks-srcset",
+                "large": "https://www.nissanusa.com/content/dam/Nissan/us/assets/2025/nissan-ariya/2025-nissan-nissan-ariya-24315-interior-glthb.png.ximg.l_6_h.smart.png",
+                "medium": "https://www.nissanusa.com/content/dam/Nissan/us/assets/2025/nissan-ariya/2025-nissan-nissan-ariya-24315-interior-glthb.png.ximg.m_6_h.smart.png",
+                "small": "https://www.nissanusa.com/content/dam/Nissan/us/assets/2025/nissan-ariya/2025-nissan-nissan-ariya-24315-interior-glthb.png.ximg.s_12_h.smart.png"
+              }
+            },
+            "fullColour": {
+              "__typename": "ColourDetails",
+              "id": "XGH",
+              "image": null,
+              "label": "Two-tone Boulder Gray Pearl / Black Diamond Pearl",
+              "price": 0.0
+            },
+            "gradeName": "EVOLVE+ FWD",
+            "hasDetailedData": false,
+            "id": "JN8BF0BE0SM463952-exactMatch-false",
+            "keyFeatures": null,
+            "locationStatus": "On the lot",
+            "modelCode": "30101",
+            "modelName": "Nissan ARIYA",
+            "modelYear": "2025",
+            "monthlyPayment": null,
+            "options": [
+              {
+                "__typename": "InventoryOption",
+                "category": "Accessory",
+                "price": 530.0,
+                "value": "Illuminated Kick Plates"
+              },
+              {
+                "__typename": "InventoryOption",
+                "category": "Accessory",
+                "price": 345.0,
+                "value": "Carpeted Floor Mats (2-piece set) and First-Aid Kit"
+              },
+              {
+                "__typename": "InventoryOption",
+                "category": "Accessory",
+                "price": 90.0,
+                "value": "USB Charging Cable Set"
+              }
+            ],
+            "price": 47075.0,
+            "priceWithoutFeesLevies": 47075.0,
+            "specs": null,
+            "upholstery": {
+              "__typename": "ColourDetails",
+              "hexCode": null,
+              "id": "G",
+              "image": null,
+              "label": "Charcoal Leatherette",
+              "price": 0.0
+            },
+            "vehicleTypes": [],
+            "versionCode": "24315",
+            "versionName": "Estimated Range: Up to 289 Miles",
+            "vin": "JN8BF0BE0SM463952",
+            "windowStickerURI": "https://www.nissanusa.com/vps/JN8BF0BE0SM463952"
+          },
+          {
+            "__typename": "InventoryModel",
+            "csEntryURL": null,
+            "csPurchaseOnline": false,
+            "dealer": {
+              "__typename": "Dealer",
+              "address": {
+                "__typename": "DealerAddress",
+                "addressLine1": "17331 BEACH BLVD",
+                "addressLine2": "",
+                "city": "HUNTINGTON BEACH",
+                "postalCode": "92647",
+                "state": "California",
+                "stateCode": "CA"
+              },
+              "distance": {
+                "__typename": "DealerDistance",
+                "km": 58.33817070967465,
+                "miles": 36.24965868681565
+              },
+              "geolocation": {
+                "__typename": "DealerGeolocation",
+                "latitude": 33.7104295,
+                "longitude": -117.9919163
+              },
+              "id": "NNA5806",
+              "inventoryWebsiteURL": null,
+              "isEcomDealer": false,
+              "name": "SURF CITY NISSAN",
+              "services": [
+                "us_en_nissan_S_SLS",
+                "us_en_nissan_S_LF",
+                "us_en_nissan_S_RNTL",
+                "us_en_nissan_S_GTR",
+                "us_en_nissan_P_RMP",
+                "us_en_nissan_S_OS",
+                "us_en_nissan_S_SVC",
+                "us_en_nissan_S_RUS",
+                "us_en_nissan_S_ES",
+                "us_en_nissan_P_O2O"
+              ],
+              "websiteURL": "https://www.surfcitynissan.com"
+            },
+            "destinationHandlingCharge": 1390.0,
+            "details": [
+              {
+                "__typename": "InventoryDetail",
+                "id": "JN8BF0BE0SM460839-drivetrain",
+                "type": "drivetrain",
+                "value": "FWD"
+              },
+              {
+                "__typename": "InventoryDetail",
+                "id": "JN8BF0BE0SM460839-transmission",
+                "type": "transmission",
+                "value": "Single-speed reduction gear"
+              }
+            ],
+            "displayName": "Nissan ARIYA EVOLVE+ FWD Estimated Range: Up to 289 Miles",
+            "ecomURI": null,
+            "eimCode": "VSGALD9FE0BUA--AQA",
+            "engine": {
+              "__typename": "InventoryEngine",
+              "driveTrain": "FWD",
+              "fuelEconomy": null,
+              "fuelType": "Electric",
+              "performance": null,
+              "power": "178 kW electric motor"
+            },
+            "etaTargetDate": "06/02/26",
+            "exactMatch": false,
+            "fallbackExteriorImage": {
+              "__typename": "MediaElement",
+              "id": "JN8BF0BE0SM460839-exterior-fallbacks",
+              "srcSet": {
+                "__typename": "SrcSet",
+                "id": "JN8BF0BE0SM460839-exterior-fallbacks-srcset",
+                "large": "https://www.nissanusa.com/content/dam/Nissan/us/assets/2025/nissan-ariya/2025-nissan-nissan-ariya-24315-exterior-kad.png.ximg.l_6_h.smart.png",
+                "medium": "https://www.nissanusa.com/content/dam/Nissan/us/assets/2025/nissan-ariya/2025-nissan-nissan-ariya-24315-exterior-kad.png.ximg.m_6_h.smart.png",
+                "small": "https://www.nissanusa.com/content/dam/Nissan/us/assets/2025/nissan-ariya/2025-nissan-nissan-ariya-24315-exterior-kad.png.ximg.s_12_h.smart.png"
+              }
+            },
+            "fallbackInteriorImage": {
+              "__typename": "MediaElement",
+              "id": "JN8BF0BE0SM460839-interior-fallbacks",
+              "srcSet": {
+                "__typename": "SrcSet",
+                "id": "JN8BF0BE0SM460839-interior-fallbacks-srcset",
+                "large": "https://www.nissanusa.com/content/dam/Nissan/us/assets/2025/nissan-ariya/2025-nissan-nissan-ariya-24315-interior-klthb.png.ximg.l_6_h.smart.png",
+                "medium": "https://www.nissanusa.com/content/dam/Nissan/us/assets/2025/nissan-ariya/2025-nissan-nissan-ariya-24315-interior-klthb.png.ximg.m_6_h.smart.png",
+                "small": "https://www.nissanusa.com/content/dam/Nissan/us/assets/2025/nissan-ariya/2025-nissan-nissan-ariya-24315-interior-klthb.png.ximg.s_12_h.smart.png"
+              }
+            },
+            "fullColour": {
+              "__typename": "ColourDetails",
+              "id": "KAD",
+              "image": null,
+              "label": "Gun Metallic",
+              "price": 0.0
+            },
+            "gradeName": "EVOLVE+ FWD",
+            "hasDetailedData": false,
+            "id": "JN8BF0BE0SM460839-exactMatch-false",
+            "keyFeatures": null,
+            "locationStatus": "On the lot",
+            "modelCode": "30101",
+            "modelName": "Nissan ARIYA",
+            "modelYear": "2025",
+            "monthlyPayment": null,
+            "options": [
+              {
+                "__typename": "InventoryOption",
+                "category": "Accessory",
+                "price": 530.0,
+                "value": "Illuminated Kick Plates"
+              },
+              {
+                "__typename": "InventoryOption",
+                "category": "Accessory",
+                "price": 345.0,
+                "value": "Carpeted Floor Mats (2-piece set) and First-Aid Kit"
+              },
+              {
+                "__typename": "InventoryOption",
+                "category": "Accessory",
+                "price": 90.0,
+                "value": "USB Charging Cable Set"
+              }
+            ],
+            "price": 46725.0,
+            "priceWithoutFeesLevies": 46725.0,
+            "specs": null,
+            "upholstery": {
+              "__typename": "ColourDetails",
+              "hexCode": null,
+              "id": "K",
+              "image": null,
+              "label": "Light Gray Leatherette",
+              "price": 0.0
+            },
+            "vehicleTypes": [],
+            "versionCode": "24315",
+            "versionName": "Estimated Range: Up to 289 Miles",
+            "vin": "JN8BF0BE0SM460839",
+            "windowStickerURI": "https://www.nissanusa.com/vps/JN8BF0BE0SM460839"
+          },
+          {
+            "__typename": "InventoryModel",
+            "csEntryURL": null,
+            "csPurchaseOnline": false,
+            "dealer": {
+              "__typename": "Dealer",
+              "address": {
+                "__typename": "DealerAddress",
+                "addressLine1": "32 AUTO CENTER DR",
+                "addressLine2": "",
+                "city": "IRVINE",
+                "postalCode": "92618",
+                "state": "California",
+                "stateCode": "CA"
+              },
+              "distance": {
+                "__typename": "DealerDistance",
+                "km": 82.35408457226941,
+                "miles": 51.17245571628527
+              },
+              "geolocation": {
+                "__typename": "DealerGeolocation",
+                "latitude": 33.6325593,
+                "longitude": -117.7232709
+              },
+              "id": "NNA5656",
+              "inventoryWebsiteURL": "https://www.nissanofirvine.com/inventory/?model=ariya",
+              "isEcomDealer": false,
+              "name": "NISSAN OF IRVINE",
+              "services": [
+                "us_en_nissan_S_LF",
+                "us_en_nissan_S_DL_MUR",
+                "us_en_nissan_S_DL_NV2",
+                "us_en_nissan_S_BC",
+                "us_en_nissan_S_DL_VSD",
+                "us_en_nissan_S_SLS",
+                "us_en_nissan_S_DL_NV",
+                "us_en_nissan_S_DL",
+                "us_en_nissan_P_RMP",
+                "us_en_nissan_S_DL_TTN",
+                "us_en_nissan_S_RNTL",
+                "us_en_nissan_S_DL_TXD",
+                "us_en_nissan_S_GTR",
+                "us_en_nissan_S_DL_ARM",
+                "us_en_nissan_S_DL_SEN",
+                "us_en_nissan_S_DL_ALT",
+                "us_en_nissan_S_SVC",
+                "us_en_nissan_S_CPO",
+                "us_en_nissan_S_DL_ARY",
+                "us_en_nissan_S_DL_NVP",
+                "us_en_nissan_S_DL_GTR",
+                "us_en_nissan_P_O2O",
+                "us_en_nissan_S_DL_MAX",
+                "us_en_nissan_S_DL_PTH",
+                "us_en_nissan_S_DL_Z",
+                "us_en_nissan_S_DL_RSP",
+                "us_en_nissan_S_DL_RGE",
+                "us_en_nissan_S_DL_LEF",
+                "us_en_nissan_S_OS",
+                "us_en_nissan_S_DL_KIX",
+                "us_en_nissan_S_RUS",
+                "us_en_nissan_S_DL_720",
+                "us_en_nissan_S_ES"
+              ],
+              "websiteURL": "https://www.nissanofirvine.com/"
+            },
+            "destinationHandlingCharge": 1390.0,
+            "details": [
+              {
+                "__typename": "InventoryDetail",
+                "id": "JN8DF0BF3SM761560-drivetrain",
+                "type": "drivetrain",
+                "value": "AWD"
+              },
+              {
+                "__typename": "InventoryDetail",
+                "id": "JN8DF0BF3SM761560-transmission",
+                "type": "transmission",
+                "value": "Single-speed reduction gear"
+              }
+            ],
+            "displayName": "Nissan ARIYA EVOLVE+ Dual Motor e-4ORCE® AWD Estimated Range: Up to 272 Miles",
+            "ecomURI": null,
+            "eimCode": "VSGNLD9FE0BUA--AQA",
+            "engine": {
+              "__typename": "InventoryEngine",
+              "driveTrain": "AWD",
+              "fuelEconomy": null,
+              "fuelType": "Electric",
+              "performance": null,
+              "power": "290 kW dual electric motors"
+            },
+            "etaTargetDate": "06/02/26",
+            "exactMatch": false,
+            "fallbackExteriorImage": {
+              "__typename": "MediaElement",
+              "id": "JN8DF0BF3SM761560-exterior-fallbacks",
+              "srcSet": {
+                "__typename": "SrcSet",
+                "id": "JN8DF0BF3SM761560-exterior-fallbacks-srcset",
+                "large": "https://www.nissanusa.com/content/dam/Nissan/us/assets/2025/nissan-ariya/2025-nissan-nissan-ariya-24415-exterior-gat.png.ximg.l_6_h.smart.png",
+                "medium": "https://www.nissanusa.com/content/dam/Nissan/us/assets/2025/nissan-ariya/2025-nissan-nissan-ariya-24415-exterior-gat.png.ximg.m_6_h.smart.png",
+                "small": "https://www.nissanusa.com/content/dam/Nissan/us/assets/2025/nissan-ariya/2025-nissan-nissan-ariya-24415-exterior-gat.png.ximg.s_12_h.smart.png"
+              }
+            },
+            "fallbackInteriorImage": {
+              "__typename": "MediaElement",
+              "id": "JN8DF0BF3SM761560-interior-fallbacks",
+              "srcSet": {
+                "__typename": "SrcSet",
+                "id": "JN8DF0BF3SM761560-interior-fallbacks-srcset",
+                "large": "https://www.nissanusa.com/content/dam/Nissan/us/assets/2025/nissan-ariya/2025-nissan-nissan-ariya-24415-interior-klthb.png.ximg.l_6_h.smart.png",
+                "medium": "https://www.nissanusa.com/content/dam/Nissan/us/assets/2025/nissan-ariya/2025-nissan-nissan-ariya-24415-interior-klthb.png.ximg.m_6_h.smart.png",
+                "small": "https://www.nissanusa.com/content/dam/Nissan/us/assets/2025/nissan-ariya/2025-nissan-nissan-ariya-24415-interior-klthb.png.ximg.s_12_h.smart.png"
+              }
+            },
+            "fullColour": {
+              "__typename": "ColourDetails",
+              "id": "GAT",
+              "image": null,
+              "label": "Black Diamond Pearl",
+              "price": 0.0
+            },
+            "gradeName": "EVOLVE+ Dual Motor e-4ORCE® AWD",
+            "hasDetailedData": false,
+            "id": "JN8DF0BF3SM761560-exactMatch-false",
+            "keyFeatures": null,
+            "locationStatus": "On the lot",
+            "modelCode": "30101",
+            "modelName": "Nissan ARIYA",
+            "modelYear": "2025",
+            "monthlyPayment": null,
+            "options": [
+              {
+                "__typename": "InventoryOption",
+                "category": "Accessory",
+                "price": 510.0,
+                "value": "Illuminated Kick Plates"
+              },
+              {
+                "__typename": "InventoryOption",
+                "category": "Accessory",
+                "price": 330.0,
+                "value": "Carpeted Floor Mats (2-piece set) and First-Aid Kit"
+              }
+            ],
+            "price": 50600.0,
+            "priceWithoutFeesLevies": 50600.0,
+            "specs": null,
+            "upholstery": {
+              "__typename": "ColourDetails",
+              "hexCode": null,
+              "id": "K",
+              "image": null,
+              "label": "Light Gray Leatherette",
+              "price": 0.0
+            },
+            "vehicleTypes": [],
+            "versionCode": "24415",
+            "versionName": "Estimated Range: Up to 272 Miles",
+            "vin": "JN8DF0BF3SM761560",
+            "windowStickerURI": "https://www.nissanusa.com/vps/JN8DF0BF3SM761560"
+          }
+        ],
+        "offset": 3,
+        "searchRadius": 100,
+        "totalMatches": 3,
+        "totalPrice": {
+          "__typename": "InventoryPriceFilter",
+          "id": "1797307612-totalPrice",
+          "maxValue": 50000.0,
+          "minValue": 50000.0,
+          "type": "totalPrice"
+        }
+      }
+    }
+  }
+}

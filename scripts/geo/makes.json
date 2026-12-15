@@ -134,6 +134,16 @@
       "stopTokens": ["mini"]
     },
     {
+      "slug": "nissan",
+      "include": false,
+      "note": "Nissan USA reports exact dealer coordinates (UPS-011); no Overture registry needed.",
+      "brandPatterns": ["\\bnissan\\b"],
+      "namePatterns": ["\\bnissan\\b"],
+      "websitePatterns": ["nissan"],
+      "excludeNamePatterns": [],
+      "stopTokens": ["nissan"]
+    },
+    {
       "slug": "subaru",
       "include": false,
       "brandPatterns": ["\\bsubaru\\b"],
