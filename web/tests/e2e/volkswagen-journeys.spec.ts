@@ -27,9 +27,9 @@ import {
 } from "./helpers.ts";
 
 /**
- * Volkswagen E2E journeys (MFR-VW) on the offline fixture server: landing picker → ID.4 search →
+ * Volkswagen E2E journeys on the offline fixture server: landing picker → ID.4 search →
  * Builds / Map / Compare → Window Sticker → outbound dealer link, the catalog-enabled ID. Buzz
- * model, the empty state, and NFR-005 phone-width overflow (TST-005, TST-006).
+ * model, the empty state, and phone-width overflow.
  */
 
 const VW_IMAGE_HOST = "media.volkswagen.com";
@@ -65,7 +65,7 @@ test.describe("Volkswagen core E2E journeys", () => {
         externalUrls.push(url);
     });
 
-    // Landing picker: swap the preselected default model for Volkswagen ID.4 (SRCH-001).
+    // Landing picker: swap the preselected default model for Volkswagen ID.4.
     await page.goto("/");
     await chooseModelOnLanding(page, "ID.4", /^Volkswagen ID\.4/);
     await page.getByLabel("ZIP code").fill("90210");
@@ -86,7 +86,7 @@ test.describe("Volkswagen core E2E journeys", () => {
     expect(await rows.count()).toBe(49);
     expect(inventoryRequests.length).toBe(1);
 
-    // Builds: VW Vilma studio renders are hotlinked from the adapter's declared image host (NFR-003).
+    // Builds: VW Vilma studio renders are hotlinked from the adapter's declared image host.
     await page.getByRole("tab", { name: "Builds" }).click();
     await expect(page).toHaveURL(/view=builds/);
     const cardImg = page.locator(".media.card img.render").first();
@@ -96,7 +96,7 @@ test.describe("Volkswagen core E2E journeys", () => {
       new RegExp(`^https://${VW_IMAGE_HOST}/`),
     );
 
-    // Map: VW reports dealer coordinates, so pins carry EXACT precision without a registry (UPS-011).
+    // Map: VW reports dealer coordinates, so pins carry EXACT precision without a registry.
     await page.getByRole("tab", { name: "Map" }).click();
     await expect(page).toHaveURL(/view=map/);
     await expect(
@@ -139,7 +139,7 @@ test.describe("Volkswagen core E2E journeys", () => {
     ).toEqual([]);
     expect(consoleErrors).toEqual([]);
 
-    // Compare: sorting and filtering never refetch (URL-004).
+    // Compare: sorting and filtering never refetch.
     await page.getByRole("tab", { name: "Compare" }).click();
     await expect(page).toHaveURL(/view=table/);
     expect(await rows.first().textContent()).toContain("ID.4");
@@ -156,7 +156,7 @@ test.describe("Volkswagen core E2E journeys", () => {
     await expect(page).toHaveURL(/avail=IN_STOCK/);
     expect(inventoryRequests.length).toBe(1);
 
-    // Window Sticker: VIN, MSRP, the VW detail sections and the outbound purchase link (DET-004).
+    // Window Sticker: VIN, MSRP, the VW detail sections and the outbound purchase link.
     await openFirstVehicle(page);
     const dialog = page.getByRole("dialog");
     await expect(dialog).toBeVisible();
@@ -179,7 +179,7 @@ test.describe("Volkswagen core E2E journeys", () => {
       dialog.locator(".media.hero img.render").first(),
     ).toHaveAttribute("src", new RegExp(`^https://${VW_IMAGE_HOST}/`));
 
-    // NFR-004: only analytics, basemap tiles and the VW media host were contacted.
+    // Only analytics, basemap tiles and the VW media host were contacted.
     for (const host of externalHosts) {
       expect(
         ALLOWED_EXTERNAL_HOSTS.some(
@@ -225,7 +225,7 @@ test.describe("Volkswagen core E2E journeys", () => {
     ).toBeEnabled();
   });
 
-  test("NFR-005: VW results and Window Sticker never overflow phone widths", async ({
+  test("VW results and Window Sticker never overflow phone widths", async ({
     page,
   }) => {
     test.slow(); // two widths x three pages; Firefox and software-rendered WebKit need the headroom

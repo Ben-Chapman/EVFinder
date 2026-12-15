@@ -13,7 +13,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""Unit tests for catalog models and loader ([CAT-001], [CAT-002], [CAT-003], [CAT-005], [CAT-006])."""
+"""Unit tests for catalog models and loader."""
 
 from __future__ import annotations
 
@@ -32,7 +32,7 @@ from evfinder.routes.catalog import serialize_catalog
 from tests.conftest import CATALOG_DIR, make_test_settings
 
 
-def test_catalog_loads_all_wave1_makes_in_alphabetical_order(catalog: Catalog) -> None:
+def test_catalog_loads_all_makes_in_alphabetical_order(catalog: Catalog) -> None:
     slugs = [m.slug for m in catalog.makes]
     assert slugs == sorted(slugs)
     assert slugs == [
@@ -67,7 +67,7 @@ def test_hyundai_ioniq5_remains_enabled_in_catalog(catalog: Catalog) -> None:
     assert catalog.years_in_window(ioniq5) == (2025, 2026, 2027)
 
 
-def test_enabled_makes_registered_disabled_makes_have_cat005_notice(catalog: Catalog) -> None:
+def test_enabled_makes_registered_disabled_makes_have_notice(catalog: Catalog) -> None:
     registered = {adapter.id for adapter in build_default_adapters(make_test_settings())}
     for make in catalog.makes:
         if make.enabled:
@@ -75,10 +75,10 @@ def test_enabled_makes_registered_disabled_makes_have_cat005_notice(catalog: Cat
                 f"{make.slug} is enabled without a registered adapter"
             )
         else:
-            assert make.notice is not None, f"{make.slug} is disabled without a CAT-005 notice"
+            assert make.notice is not None, f"{make.slug} is disabled without a notice"
 
 
-def test_all_catalog_models_satisfy_cat001_and_cat003_invariants(catalog: Catalog) -> None:
+def test_all_catalog_models_satisfy_invariants(catalog: Catalog) -> None:
     models_dir = CATALOG_DIR.parent / "web" / "static" / "img" / "models"
     for make in catalog.makes:
         for model in make.models:
@@ -97,7 +97,7 @@ def test_all_catalog_models_satisfy_cat001_and_cat003_invariants(catalog: Catalo
                     rendition = models_dir / f"{photo.file}-{width}.webp"
                     assert rendition.is_file(), f"{make.slug}/{model.slug} missing {rendition.name}"
 
-    # Shifting modelYearWindow filters supportedYears in serialized /api/v1/catalog (CAT-003).
+    # Shifting modelYearWindow filters supportedYears in serialized /api/v1/catalog.
     shifted = replace(catalog, year_first=2026, year_last=2028)
     pub = serialize_catalog(shifted)
     hyu_out = next(m for m in pub.makes if m.slug == "hyundai")
@@ -190,7 +190,7 @@ def test_configured_default_model_is_exposed_only_while_selectable(catalog: Cata
             ),
         )
 
-    # CAT-005: a disabled model (or make) is never preselected; the API omits the field.
+    # A disabled model (or make) is never preselected; the API omits the field.
     assert _serialized_default_key(_disable("ioniq-5")) is None
     assert _serialized_default_key(_disable("ioniq-5", make_enabled=False)) is None
 

@@ -13,7 +13,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""Unit tests for GcsCache and TieredCache ([API-006], [NFR-004], [NFR-006], [UPS-004], [UPS-010])."""
+"""Unit tests for GcsCache and TieredCache."""
 
 from __future__ import annotations
 
@@ -145,7 +145,7 @@ async def test_gcs_cache_roundtrip_read_expiry_and_no_zip_in_objects(caplog) -> 
         assert bucket.last_timeout == 1.5
         assert bucket.last_retry is None
 
-        # Ford 15-minute TTL entry (UPS-010).
+        # Ford 15-minute TTL entry.
         entry = CacheEntry(
             payload=b'{"vehicles":[]}',
             fetched_at=clock.now(),
@@ -189,7 +189,7 @@ async def test_gcs_cache_roundtrip_read_expiry_and_no_zip_in_objects(caplog) -> 
         assert len(bucket.objects) == 0
         await cache.delete(key)
 
-    # NFR-006: non-error L2 reads and writes emit structured JSON latency telemetry with no ZIP.
+    # Non-error L2 reads and writes emit structured JSON latency telemetry with no ZIP.
     records = [json.loads(r.message) for r in caplog.records]
     assert any(
         r["event"] == "cache_l2"

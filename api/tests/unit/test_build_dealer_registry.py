@@ -13,7 +13,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""Offline unit tests for scripts/geo/build_dealer_registry.py (UPS-011, zero network in CI)."""
+"""Offline unit tests for scripts/geo/build_dealer_registry.py (zero network in CI)."""
 
 from __future__ import annotations
 
@@ -204,7 +204,7 @@ def test_build_dealer_registry_csv_fixture_dedupe_determinism_diff_and_ford_gati
 
     out_dir = tmp_path / "out"
 
-    # Verify committed config enables both hyundai and ford (Q39 Wave 1 Overture decision).
+    # Verify committed config enables both hyundai and ford.
     real_cfg = json.loads(_CONFIG_PATH.read_text(encoding="utf-8"))
     by_slug = {m["slug"]: m for m in real_cfg["makes"]}
     assert by_slug["hyundai"]["include"] is True

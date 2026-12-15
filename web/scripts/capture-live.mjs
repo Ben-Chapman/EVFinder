@@ -15,7 +15,7 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-// One-off capture of live manufacturer inventory for the prototype fixtures.
+// One-off capture of live manufacturer inventory for the test fixtures.
 // Hyundai BSI (IONIQ 5) and Kia (EV6) at ZIP 90210, 25 mi. Output is trimmed to the
 // fields the fixture builder needs and written to scripts/raw/. Re-run manually only:
 //   node scripts/capture-live.mjs

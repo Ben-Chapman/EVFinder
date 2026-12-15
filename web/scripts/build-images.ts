@@ -15,7 +15,7 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-// Generates the responsive avif/webp renditions every build needs (CAT-001), a fast
+// Generates the responsive avif/webp renditions every build needs, a fast
 // local fallback for `npm run build`/`prebuild`.
 //   node scripts/build-images.ts
 // Source of truth: assets/heroes/*.jpg (the curated master for every catalog showcase photo).

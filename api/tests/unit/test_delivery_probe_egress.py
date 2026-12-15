@@ -93,7 +93,7 @@ async def test_probe_egress_all_pass_recommends_httpx2_default() -> None:
     assert report["summary"]["legacyMakesPassed"] == 15
     assert report["summary"]["legacyMakesFailed"] == []
 
-    # Verify real Gate 2 upstream probe contracts across legacy makes (UPS-006).
+    # Verify real Gate 2 upstream probe contracts across makes.
     by_make = dict(probe_egress.build_legacy_make_probes())
     assert len(by_make) == 15
 
@@ -235,7 +235,7 @@ async def test_probe_egress_all_ford_blocked_recommends_dedicated_egress() -> No
 
 
 def test_gate2_probes_send_gm_through_the_relay_from_env(monkeypatch: pytest.MonkeyPatch) -> None:
-    """§9 Q41: the Cloud Run probe job reaches GM through the relay when its env vars are set."""
+    """The Cloud Run probe job reaches GM through the relay when its env vars are set."""
     direct = dict(probe_egress.build_gate2_probes())
     monkeypatch.setenv("EVF_RELAY_URL", "https://gm-relay.example.workers.dev")
     monkeypatch.setenv("EVF_RELAY_KEY", "relay-k3y")

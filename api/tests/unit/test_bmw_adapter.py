@@ -13,7 +13,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""Unit tests for BmwAdapter ([MFR-BMW], [NFR-003], [DET-003], [UPS-001], [UPS-003], [UPS-007], [UPS-008], [UPS-010])."""
+"""Unit tests for BmwAdapter."""
 
 from __future__ import annotations
 
@@ -85,7 +85,7 @@ def test_bmw_protocol_page_size_guard_parameterized_variables_and_pagination(
     assert "referer" not in lower_hdrs
     assert "origin" not in lower_hdrs
 
-    # NFR-003 / MFR-BMW: GraphQL variables ONLY; user inputs never appear in query text.
+    # GraphQL variables ONLY; user inputs never appear in query text.
     assert req.json_body is not None
     query_text = req.json_body["query"]
     assert "90210" not in query_text
@@ -237,8 +237,8 @@ def test_bmw_inventory_ported_cases_status_split_exact_geo_no_row_leak_and_windo
             q,
         )
 
-    # 2. Ported bmw.test.js drivetrain, color fallback, orderStatus 0-5 split, EXACT dealer geo,
-    #    D5 regression (no shared tmp leak across rows + missing dealer match resilience), and window.
+    # 2. Drivetrain, color fallback, orderStatus 0-5 split, EXACT dealer geo,
+    #    per-row isolation (no shared state leak + missing dealer match resilience), and window.
     cars = [
         # Row 0: RWD/sDrive, orderStatus "1" -> IN_STOCK, paint/upholstery options, daysOnLot=14.
         _make_bmw_car(vin="WBY73AW08RFR82340", orderStatus="1"),
@@ -277,9 +277,9 @@ def test_bmw_inventory_ported_cases_status_split_exact_geo_no_row_leak_and_windo
         _make_bmw_car(vin="WBY73AW08RFR82346", orderStatus="9"),
         # Row 7: duplicate VIN -> deduplicated.
         _make_bmw_car(vin="WBY73AW08RFR82340", name="Duplicate Ignored"),
-        # Row 8: out-of-window MY2024 -> dropped (UPS-008).
+        # Row 8: out-of-window MY2024 -> dropped.
         _make_bmw_car(vin="WBY73AW08RFR82347", modelYear=2024),
-        # Row 9: unlisted MY2028 -> kept + UNLISTED_MODEL_YEAR drift (UPS-007).
+        # Row 9: unlisted MY2028 -> kept + UNLISTED_MODEL_YEAR drift.
         _make_bmw_car(vin="WBY73AW08RFR82348", modelYear=2028),
     ]
     parsed = adapter.parse([_make_bmw_response(cars, dealers=[_make_bmw_dealer("21390")])], q)
@@ -446,7 +446,7 @@ async def test_bmw_detail_sections_injection_rejection_unlisted_and_slug_inferen
 ) -> None:
     adapter = BmwAdapter()
 
-    # 1. NFR-003: VIN injection attempts or malformed VINs return None without building any query.
+    # 1. VIN injection attempts or malformed VINs return None without building any query.
     assert adapter.build_detail_request('WBY73AW08"RFR8234', None) is None
     assert adapter.build_detail_request("WBY73AW08}RFR8234", None) is None
     assert adapter.build_detail_request("WBY73AW08$RFR8234", None) is None
@@ -465,7 +465,7 @@ async def test_bmw_detail_sections_injection_rejection_unlisted_and_slug_inferen
     assert vin not in req.json_body["query"]
     assert req.json_body["variables"] == {"identifier": vin}
 
-    # 2. Full detail payload parses all DET-003 closed sections in order, deduplicating repeated
+    # 2. Full detail payload parses all closed sections in order, deduplicating repeated
     #    packages and never emitting "$NaN" on missing prices.
     detail_payload: dict[str, Any] = {
         "data": {
@@ -599,7 +599,7 @@ async def test_bmw_detail_sections_injection_rejection_unlisted_and_slug_inferen
     assert parsed_detail.media.angles is not None
     assert len(parsed_detail.media.angles) == 4
 
-    # Closed DET-003 section ordering and no "$NaN" values.
+    # Closed section ordering and no "$NaN" values.
     allowed_order = [
         "Pricing",
         "Performance",

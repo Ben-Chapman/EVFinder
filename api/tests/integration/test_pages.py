@@ -139,7 +139,7 @@ async def test_home_page_head_and_strict_csp(tmp_path: Path) -> None:
             in res.text
         )
         assert '<link rel="canonical" href="https://theevfinder.com/" />' in res.text
-        # The description should advertise an enabled make's current catalog model (SEO-002).
+        # The description should advertise an enabled make's current catalog model.
         make = next(make for make in load_catalog(_CATALOG_DIR).makes if make.enabled)
         model = next(model for model in make.models if model.lifecycle != "retired")
         description = next(
@@ -288,7 +288,7 @@ async def test_single_model_deep_link_and_preload_links(tmp_path: Path) -> None:
             '<link rel="canonical" href="https://theevfinder.com/inventory/hyundai/ioniq-5" />'
             in res_no_qs.text
         )
-        # og:image is the selected model's catalog showcase photo (SEO-002), not a pinned filename.
+        # og:image is the selected model's catalog showcase photo, not a pinned filename.
         ioniq5 = load_catalog(_CATALOG_DIR).model("hyundai", "ioniq-5")
         assert ioniq5 is not None and ioniq5.showcase
         showcase_file = quote(ioniq5.showcase[0].file, safe="-_.")
@@ -336,7 +336,7 @@ async def test_legacy_year_paths_and_normalization(tmp_path: Path) -> None:
         transport=_NoopTransport(),
     )
     async with await _client(app) as client:
-        # URL-003 / SEO-002: in-window legacy year returns 200 with yearless canonical.
+        # In-window legacy year returns 200 with yearless canonical.
         res_ok = await client.get("/inventory/2026/bmw/ix?zipcode=90210&radius=10")
         assert res_ok.status_code == 200
         assert "<title>BMW iX Inventory | The EV Finder</title>" in res_ok.text
@@ -356,7 +356,7 @@ async def test_legacy_year_paths_and_normalization(tmp_path: Path) -> None:
         assert res_old.status_code == 301
         assert res_old.headers["location"] == "/inventory/hyundai/ioniq-5?zipcode=90210&radius=25"
 
-        # Case + trailing slash -> single 301 to lowercase slash-less path (URL-006).
+        # Case + trailing slash -> single 301 to lowercase slash-less path.
         res_norm = await client.get(
             "/inventory/2026/Hyundai/Ioniq-5/?zipcode=90210&radius=25", follow_redirects=False
         )
@@ -376,7 +376,7 @@ async def test_legacy_year_paths_and_normalization(tmp_path: Path) -> None:
             assert r.status_code == 301
             assert r.headers["location"] == "/"
 
-        # Legacy pre-path `m=` API codes (URL-006): never collide with UI picker aliases.
+        # Legacy pre-path `m=` API codes: never collide with UI picker aliases.
         for legacy_qs, expected_loc in (
             ("/?y=2023&m=Ioniq%25205&z=90241&r=5", "/inventory/hyundai/ioniq-5?zip=90241&radius=5"),
             (
@@ -395,7 +395,7 @@ async def test_legacy_year_paths_and_normalization(tmp_path: Path) -> None:
             assert r_pre.status_code == 301
             assert r_pre.headers["location"] == expected_loc
 
-        # Repeated slashes and bad segment counts under /inventory (URL-003 / URL-006).
+        # Repeated slashes and bad segment counts under /inventory.
         r_dbl = await client.get("/inventory//hyundai//ioniq-5", follow_redirects=False)
         assert r_dbl.status_code == 301
         assert r_dbl.headers["location"] == "/inventory/hyundai/ioniq-5"
@@ -449,7 +449,7 @@ async def test_multi_model_search_and_standalone_vin_link(tmp_path: Path) -> Non
             in r1.text
         )
 
-        # Standalone VIN link (URL-008 / SEO-002): generic home head, noindex, no preload, no leak.
+        # Standalone VIN link: generic home head, noindex, no preload, no leak.
         r_vin = await client.get("/search?vin=KM8KRDDF0SU123456&make=hyundai&ref=opaque-secret-ref")
         assert r_vin.status_code == 200
         assert "<title>The EV Finder | Find Your New Electric Vehicle</title>" in r_vin.text
@@ -583,20 +583,20 @@ async def test_static_assets_404_and_injection_defense(tmp_path: Path) -> None:
             r = await client.get(forbidden)
             assert r.status_code == 404
 
-        # Unknown /api/* returns API-005 JSON 404 envelope, never HTML.
+        # Unknown /api/* returns JSON 404 envelope, never HTML.
         api_404 = await client.get("/api/does-not-exist")
         assert api_404.status_code == 404
         assert api_404.headers["cache-control"] == "no-store"
         assert api_404.json()["error"]["code"] == "NOT_FOUND"
 
-        # Wrong HTTP method on a POST-only /api/* route preserves 405 JSON envelope (API-005).
+        # Wrong HTTP method on a POST-only /api/* route preserves 405 JSON envelope.
         api_405 = await client.get("/api/v1/client-errors")
         assert api_405.status_code == 405
         assert api_405.headers["cache-control"] == "no-store"
         assert "POST" in api_405.headers["allow"]
         assert api_405.json()["error"]["code"] == "METHOD_NOT_ALLOWED"
 
-        # Unknown non-app path returns branded standalone 404 (URL-007, UX-004).
+        # Unknown non-app path returns branded standalone 404.
         nf = await client.get("/does-not-exist")
         assert nf.status_code == 404
         assert '<meta name="robots" content="noindex" />' in nf.text
@@ -608,7 +608,7 @@ async def test_static_assets_404_and_injection_defense(tmp_path: Path) -> None:
         assert "<h1>The EVFinder</h1>" in nf.text
         assert "/_app/immutable" not in nf.text
 
-        # Injection defense (NFR-003): HTML and CR/LF never injected.
+        # Injection defense: HTML and CR/LF never injected.
         xss = await client.get("/inventory/hyundai/ioniq-5?zip=%3Cscript%3Ealert(1)%3C/script%3E")
         assert xss.status_code == 200
         assert "<script>alert(1)</script>" not in xss.text
@@ -643,7 +643,7 @@ async def test_production_edge_auth_hsts_and_cross_site_navigation(tmp_path: Pat
             assert denied.content == b""
             assert denied.headers["content-length"] == "0"
 
-        # Health endpoints remain exempt (API-008).
+        # Health endpoints remain exempt.
         assert (await client.get("/api/liveness")).status_code == 200
         assert (await client.get("/api/readiness")).status_code == 200
 
@@ -652,7 +652,7 @@ async def test_production_edge_auth_hsts_and_cross_site_navigation(tmp_path: Pat
         assert ok_home.status_code == 200
         assert "max-age=31536000" in ok_home.headers["strict-transport-security"]
 
-        # Cross-site page navigation allowed (NFR-003), cross-site API call rejected.
+        # Cross-site page navigation allowed, cross-site API call rejected.
         nav = await client.get(
             "/inventory/hyundai/ioniq-5",
             headers={**auth, "Sec-Fetch-Site": "cross-site"},

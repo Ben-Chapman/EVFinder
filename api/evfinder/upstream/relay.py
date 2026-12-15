@@ -15,7 +15,7 @@
 
 """Our Cloudflare Worker relay (relay/upstream-relay) for makes that refuse Google Cloud egress.
 
-GM, Honda and Nissan answer ``403`` to Cloud Run (§9 Q41, Q43). An adapter given an
+GM, Honda and Nissan answer ``403`` to Cloud Run. An adapter given an
 ``UpstreamRelay`` swaps the manufacturer origin for ``f"{relay.url}/<route prefix>"`` and adds
 ``RELAY_KEY_HEADER: relay.key``; the Worker checks the key, never forwards it, and relays only
 its fixed routes. Without a relay the adapter calls the manufacturer directly.

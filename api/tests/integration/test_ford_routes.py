@@ -13,7 +13,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""Ford inventory and VIN routes over ASGI with the offline cassette transport ([MFR-FRD], [UPS-010]).
+"""Ford inventory and VIN routes over ASGI with the offline cassette transport.
 
 Covers the request budget (one call per model, never more than five), Ford's 15-minute TTL on L1 and
 GCS L2, ``/colors`` staying off the request path, the window-sticker PDF never being fetched
@@ -132,7 +132,7 @@ async def test_one_vehicles_call_per_model_within_budget_and_window_sticker_neve
             == 2
         )
 
-    # The window sticker is a link for the browser only (MFR-FRD): the server never requests it.
+    # The window sticker is a link for the browser only: the server never requests it.
     assert transport.call_count(host=STICKER_HOST) == 0
 
 
@@ -346,7 +346,7 @@ async def test_failed_follow_up_page_returns_partial_results_with_notice(
         partial = next(w for w in body["meta"]["warnings"] if w["code"] == "PARTIAL_RESULTS")
         assert partial["message"] == "Some results could not be loaded."
         assert partial["params"]["failedPages"] == 1
-        # A partial page set is re-tried sooner (UPS-004: 5 min), never kept for Ford's full 15-min TTL.
+        # A partial page set is re-tried sooner (5 min), never kept for Ford's full 15-min TTL.
         assert res.headers["cache-control"] == "public, max-age=300"
         assert len([p for p in _ford_paths(transport) if p == "/vehicles"]) == 2
 

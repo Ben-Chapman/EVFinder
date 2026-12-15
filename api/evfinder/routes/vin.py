@@ -13,7 +13,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""GET /api/v1/vin/{make}/{vin} route (API-001, API-004, API-006)."""
+"""GET /api/v1/vin/{make}/{vin} route."""
 
 from __future__ import annotations
 

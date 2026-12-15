@@ -15,7 +15,7 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-// Perceptual optimizer contract (CAT-001): six renditions per hero at the per-format SSIMULACRA2
+// Perceptual optimizer contract: six renditions per hero at the per-format SSIMULACRA2
 // floors, a master that never changes, and SHA-256 idempotency for heroes and standalone images.
 // Fixtures are real photos shrunk into a throwaway workspace; no repo asset is written.
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
@@ -102,7 +102,7 @@ afterAll(async () => {
 	await rm(root, { recursive: true, force: true });
 });
 
-describe('image optimizer path routing (CAT-001)', () => {
+describe('image optimizer path routing', () => {
 	it('routes masters, renditions and static images, and skips everything else', () => {
 		const catalog = new Set([HERO]);
 		expect(classifyPath(masterPath, layout, catalog).kind).toBe('hero');
@@ -125,7 +125,7 @@ describe('image optimizer path routing (CAT-001)', () => {
 	});
 });
 
-describe('per-format targets (CAT-001)', () => {
+describe('per-format targets', () => {
 	it('ships the approved floors and writes them with sorted keys', () => {
 		expect(DEFAULT_TARGETS).toEqual({ avif: 75, webp: 72, jpeg: 75 });
 		expect(serializeManifest(emptyManifest())).toContain('"targets": {\n    "avif": 75,\n    "jpeg": 75,\n    "webp": 72\n  }');
@@ -139,7 +139,7 @@ describe('per-format targets (CAT-001)', () => {
 	});
 });
 
-describe('CLI arguments (CAT-001)', () => {
+describe('CLI arguments', () => {
 	it('keeps the positional path that follows a --flag=value form', () => {
 		expect(parseArgs(['--concurrency=4', 'web/static/a.jpg'])).toMatchObject({
 			concurrency: 4,
@@ -175,7 +175,7 @@ describe('CLI arguments (CAT-001)', () => {
 	});
 });
 
-describe('worker pool (CAT-001)', () => {
+describe('worker pool', () => {
 	it('settles in-flight workers before surfacing the first failure', async () => {
 		const release = Promise.withResolvers<void>();
 		const started = Promise.withResolvers<void>();
@@ -207,7 +207,7 @@ describe('worker pool (CAT-001)', () => {
 	});
 });
 
-describe('hero optimization (CAT-001)', () => {
+describe('hero optimization', () => {
 	it(
 		'writes six renditions at the per-format target and leaves the master byte-for-byte untouched',
 		async () => {
@@ -352,7 +352,7 @@ describe('hero optimization (CAT-001)', () => {
 	);
 });
 
-describe('standalone static images (CAT-001)', () => {
+describe('standalone static images', () => {
 	it('shrinks an unoptimized jpg, records it in the manifest, then skips it', async () => {
 		const path = join(layout.staticDir, 'promo.jpg');
 		const beforeBytes = (await readFile(path)).length;

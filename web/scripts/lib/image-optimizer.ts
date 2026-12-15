@@ -15,7 +15,7 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-// Perceptual image optimization core (CAT-001).
+// Perceptual image optimization core.
 //
 // Every rendition is encoded from a lossless sRGB reference resized once from the master
 // photo, then binary-searched down to the lowest quality that still clears a SSIMULACRA2

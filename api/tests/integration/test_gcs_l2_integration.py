@@ -13,7 +13,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""ASGI integration tests for GCS L2 tiered caching ([API-006], [NFR-004], [NFR-006], [UPS-004], [UPS-010])."""
+"""ASGI integration tests for GCS L2 tiered caching."""
 
 from __future__ import annotations
 
@@ -169,7 +169,7 @@ async def test_expired_l2_entry_and_short_ttl_adapter_enforced_on_read(
     upstream_calls = 0
 
     class _ShortTtlHyundaiAdapter(HyundaiAdapter):
-        # Simulate a 15-minute maxCacheTtl policy (Ford rule, UPS-010 / API-006).
+        # Simulate a 15-minute maxCacheTtl policy (e.g. Ford).
         policy = replace(HyundaiAdapter.policy, max_cache_ttl=900)
 
     def handler(_req: UpstreamRequest, _t: float | None) -> UpstreamResponse:
@@ -245,7 +245,7 @@ async def test_l2_outage_returns_200_and_upstream_errors_never_stored(
         assert len(app.state.container.metrics.l2_read_latencies_ms) == 1
         assert len(app.state.container.metrics.l2_write_latencies_ms) == 1
 
-    # Upstream errors must NEVER be written to L2 (API-006).
+    # Upstream errors must NEVER be written to L2.
     healthy_bucket = FakeGcsBucket()
 
     def failing_handler(_req: UpstreamRequest, _t: float | None) -> UpstreamResponse:
@@ -371,7 +371,7 @@ async def test_schema_incompatible_l2_payload_fails_open_without_poisoning_l1(
     fixed_clock: FixedClock,
     caplog,
 ) -> None:
-    """API-006 / NFR-002 / NFR-004: invalid inner payload in L2 never 500s or poisons L1."""
+    """Invalid inner payload in L2 never 500s or poisons L1."""
     import logging
 
     from evfinder.core.cache import CacheEntry

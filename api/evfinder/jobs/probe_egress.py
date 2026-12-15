@@ -13,7 +13,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""Cloud Run Job egress probe for Gates 1 and 2 (UPS-002, UPS-006, MFR-FRD).
+"""Cloud Run Job egress probe for Gates 1 and 2.
 
 Usage:
     python -m evfinder.jobs.probe_egress
@@ -109,7 +109,7 @@ def build_registered_make_probes(
     probe_zip: str = DEFAULT_PROBE_ZIP,
     probe_radius: int = DEFAULT_PROBE_RADIUS,
 ) -> dict[str, UpstreamRequest]:
-    """Build Gate 2 probes directly from every registered adapter's ``build_requests`` (UPS-006)."""
+    """Build Gate 2 probes directly from every registered adapter's ``build_requests``."""
     probes: dict[str, UpstreamRequest] = {}
     for make in catalog.makes:
         adapter = registry.get(make.adapter)
@@ -147,7 +147,7 @@ def _default_probe_settings() -> Settings:
 
 
 def _unregistered_legacy_probes() -> dict[str, UpstreamRequest]:
-    """Temporary Gate 2 fallbacks for unregistered legacy makes; overridden as lanes register."""
+    """Fallback Gate 2 probes for unregistered makes; overridden when an adapter is registered."""
     audi_query = (
         "query StockCarSearch("
         "$stockIdentifier: StockIdentifierInput!, "
@@ -326,7 +326,7 @@ def build_gate2_probes(
     return tuple(sorted(merged.items()))
 
 
-# Backwards-compatible alias retained for pre-Wave-1 callers and tests.
+# Backwards-compatible alias retained for callers and tests.
 build_legacy_make_probes = build_gate2_probes
 
 

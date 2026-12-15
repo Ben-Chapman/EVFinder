@@ -13,7 +13,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""Input validators aligned with shared TST-007 vectors (SRCH-002, SRCH-003, API-002, API-004)."""
+"""Input validators for US ZIP codes, search radii, and 17-character VINs."""
 
 from __future__ import annotations
 

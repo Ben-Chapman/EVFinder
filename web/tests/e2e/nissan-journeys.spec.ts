@@ -27,7 +27,7 @@ import {
 } from './helpers.ts';
 
 /**
- * Nissan E2E journeys (UPS-001, UPS-010, UPS-011) on the offline fixture server:
+ * Nissan E2E journeys on the offline fixture server:
  * - Picker lists Nissan alphabetically between MINI and Subaru with LEAF and ARIYA
  * - LEAF search at 90210 -> rows, swatches, Builds (hotlinked www.nissanusa.com renders),
  *   Map (EXACT dealer coordinates), Compare sorting, Window Sticker with options & disclaimer
@@ -35,7 +35,7 @@ import {
  * - Fairbanks 99701 (widened nationwide fallback) renders the clean no-inventory empty state
  * - Upstream search outage (ZIP 99929) renders the retryable error with Retry, never no-inventory
  * - Car-page VIN detail outage renders Retry and never claims "no longer listed"
- * - NFR-005 phone-width overflow check
+ * - Phone-width overflow check
  */
 
 const NISSAN_IMAGE_HOST = 'www.nissanusa.com';
@@ -363,7 +363,7 @@ test.describe('Nissan core E2E journeys', () => {
 		expect(consoleErrors).toEqual([]);
 	});
 
-	test('NFR-005: Nissan results and Window Sticker never overflow phone widths', async ({ page }) => {
+	test('Nissan results and Window Sticker never overflow phone widths', async ({ page }) => {
 		test.slow();
 		await installOfflineRoutes(page);
 

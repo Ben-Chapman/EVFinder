@@ -13,7 +13,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""Standard API error envelope and FastAPI exception handlers (API-005)."""
+"""Standard API error envelope and FastAPI exception handlers."""
 
 from __future__ import annotations
 
@@ -44,7 +44,7 @@ _STATUS_CODES: dict[int, tuple[str, str]] = {
 
 
 class ApiError(Exception):
-    """Domain error mapped directly to an API-005 error envelope."""
+    """Domain error mapped directly to a standard API error envelope."""
 
     def __init__(
         self,

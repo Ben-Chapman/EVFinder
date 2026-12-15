@@ -13,7 +13,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""Offline Hyundai cassette contract tests validated against api.schema.json ([TST-003], [MFR-HYU], [RES-001], [API-003], [API-004])."""
+"""Offline Hyundai cassette contract tests validated against api.schema.json."""
 
 from __future__ import annotations
 
@@ -107,7 +107,7 @@ async def test_hyundai_multipage_empty_and_vin_cassettes_validate_against_schema
         referenced = {v["dealerCode"] for v in inv_data["vehicles"] if v["dealerCode"]}
         assert set(inv_data["dealers"].keys()) == referenced
 
-        # UPS-011: every 90210 Hyundai dealer resolves non-null coordinates from the offline registry.
+        # Every 90210 Hyundai dealer resolves non-null coordinates from the offline registry.
         assert len(inv_data["dealers"]) >= 1
         for dealer_code, dealer in inv_data["dealers"].items():
             geo = dealer["geo"]
@@ -140,7 +140,7 @@ async def test_hyundai_multipage_empty_and_vin_cassettes_validate_against_schema
         assert first["links"]["dealerVehiclePage"].startswith("https://")
         assert first["detailRef"] is not None
 
-        # 3. Same vehicle found via different radius has identical detailRef and preserves meta.origin (API-004, VIEW-004).
+        # 3. Same vehicle found via different radius has identical detailRef and preserves meta.origin.
         inv_10 = await client.get("/api/v1/inventory/hyundai/ioniq-5?zip=90210&radius=10")
         assert inv_10.status_code == 200
         inv_10_data = inv_10.json()
@@ -165,7 +165,7 @@ async def test_hyundai_multipage_empty_and_vin_cassettes_validate_against_schema
         assert emp_data["meta"]["complete"] is True
         assert "origin" not in emp_data["meta"]
 
-        # 5b. Empty cassette for a known ZCTA ZIP still carries meta.origin for map framing (VIEW-004).
+        # 5b. Empty cassette for a known ZCTA ZIP still carries meta.origin for map framing.
         emp_known = await client.get("/api/v1/inventory/hyundai/ioniq-5?zip=10036&radius=25")
         assert emp_known.status_code == 200
         emp_known_data = emp_known.json()
@@ -175,7 +175,7 @@ async def test_hyundai_multipage_empty_and_vin_cassettes_validate_against_schema
         assert 40.7 <= emp_known_data["meta"]["origin"]["lat"] <= 40.85
         assert -74.05 <= emp_known_data["meta"]["origin"]["lng"] <= -73.95
 
-        # 6. Standalone VIN detail with empty VIN index and valid ref succeeds (API-004).
+        # 6. Standalone VIN detail with empty VIN index and valid ref succeeds.
         app.state.container.vin_index.clear()
         vin_res = await client.get(
             f"/api/v1/vin/hyundai/{first['vin']}", params={"ref": first["detailRef"]}
@@ -189,7 +189,7 @@ async def test_hyundai_multipage_empty_and_vin_cassettes_validate_against_schema
         assert vin_data["listing"]["dealer"]["geo"]["precision"] == "EXACT"
         assert vin_data["listing"]["retrievedAt"] is not None
         assert len(vin_data["items"]) > 5
-        # DET-003: dates pre-formatted as MMM DD YYYY, and no TBD/placeholder values emitted.
+        # Dates pre-formatted as MMM DD YYYY, and no TBD/placeholder values emitted.
         assert all(it["value"].lower() != "tbd" for it in vin_data["items"])
         date_items = [
             it["value"] for it in vin_data["items"] if it["label"] == "Planned Delivery Date"
@@ -212,7 +212,7 @@ async def test_hyundai_multipage_empty_and_vin_cassettes_validate_against_schema
 async def test_hyundai_multi_metro_cassettes_resolve_overture_dealer_coordinates(
     fixed_clock: FixedClock, api_schema: dict[str, Any]
 ) -> None:
-    """UPS-011 / Q37: offline cassettes across 5 US metros resolve nationwide dealer pins."""
+    """Offline cassettes across 5 US metros resolve nationwide dealer pins."""
     transport = RecordingTransport(_cassette_handler)
     app = create_app(settings=make_test_settings(), clock=fixed_clock, transport=transport)
     inv_validator = schema_validator(api_schema, "InventoryResponse")

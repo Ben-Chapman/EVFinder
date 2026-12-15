@@ -13,7 +13,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""Unit tests for FordAdapter ([MFR-FRD], [UPS-001], [UPS-002], [UPS-007], [UPS-010], [DET-003], [API-004])."""
+"""Unit tests for FordAdapter."""
 
 from __future__ import annotations
 
@@ -60,7 +60,7 @@ def test_ford_protocol_capabilities_terms_policy_and_request_builder(catalog: Ca
     assert adapter.id == "ford"
     assert adapter.version == "1.0.0"
 
-    # Capabilities (UPS-001, MFR-FRD)
+    # Capabilities
     caps = adapter.capabilities
     assert caps.needs_geo is False
     assert caps.has_detail is True
@@ -78,7 +78,7 @@ def test_ford_protocol_capabilities_terms_policy_and_request_builder(catalog: Ca
     assert caps.allowed_transports == ("server",)
     assert caps.image_hosts == ("https://build.ford.com",)
 
-    # TermsPolicy (UPS-010, §9 Q39)
+    # TermsPolicy
     pol = adapter.policy
     assert pol.max_cache_ttl == 900
     assert pol.history_allowed is False
@@ -119,7 +119,7 @@ def test_ford_protocol_capabilities_terms_policy_and_request_builder(catalog: Ca
     }
     assert "year" not in (req.params or {})
     assert "color" not in (req.params or {})
-    # Honest headers (UPS-002): no forged browser UA, Origin, or Referer
+    # Honest headers: no forged browser UA, Origin, or Referer
     header_keys = {k.lower() for k in req.headers}
     assert "user-agent" not in header_keys
     assert "origin" not in header_keys
@@ -200,14 +200,14 @@ def test_ford_search_mapping_window_cap_vdp_extraction_bev_guardrail_and_paginat
             drivetrain="6x6",
             availability={"status": "in_production"},
         ),
-        # 5. Non-BEV combustion F-150 leaked by upstream -> must be excluded (CAT-001)
+        # 5. Non-BEV combustion F-150 leaked by upstream -> must be excluded
         make_ford_search_vehicle(
             vin="1FTEW1EP6GFC99064",
             nameplate="f150",
             trim="Lariat",
             powertrain="gas",
         ),
-        # 6. Non-BEV hybrid powertrain leaked under valid nameplate -> must be excluded (CAT-001)
+        # 6. Non-BEV hybrid powertrain leaked under valid nameplate -> must be excluded
         make_ford_search_vehicle(
             vin="3FMTK1R40TMA08695",
             powertrain="hybrid",
@@ -268,7 +268,7 @@ def test_ford_search_mapping_window_cap_vdp_extraction_bev_guardrail_and_paginat
     assert normalized.dealers["ford:00969"].code == "00969"
     assert normalized.dealers["ford:00969"].state == "CA"
     assert normalized.dealers["ford:00969"].zip == "90404"
-    # vdpUrl byte-for-byte unchanged (UPS-010)
+    # vdpUrl byte-for-byte unchanged
     assert v1.links.dealer_vehicle_page == vdp_escaped
     assert (
         v1.links.window_sticker
@@ -344,7 +344,7 @@ def test_ford_search_mapping_window_cap_vdp_extraction_bev_guardrail_and_paginat
     assert rv_et.dealer.zip == "90601"
     assert rv_et.dealer.state == "CA"
 
-    # detailRef determinism across different searcher ZIPs and radii (API-004)
+    # detailRef determinism across different searcher ZIPs and radii
     q_other = AdapterQuery(model=mache, years=(2026,), zip="10001", radius_mi=250)
     parsed_other = adapter.parse([resp_50], q_other)
     assert parsed_other.vehicles[0].detail_ref == parsed.vehicles[0].detail_ref
@@ -614,7 +614,7 @@ def test_ford_empty_forms_malformed_items_partial_pages_and_challenge_html_rejec
     with pytest.raises(UpstreamPayloadError):
         adapter.next_requests(html_200, q, max_pages=5)
 
-    # 403 Akamai / Cloudflare anti-bot challenge HTML -> rejected, never parsed (UPS-002)
+    # 403 Akamai / Cloudflare anti-bot challenge HTML -> rejected, never parsed
     akamai_403 = UpstreamResponse(
         403,
         {"content-type": "text/html", "server": "AkamaiGHost"},
@@ -771,7 +771,7 @@ async def test_ford_vin_detail_mapping_404_not_listed_and_det003_invariants(
         "https://build.ford.com/dig/Ford/Mache/2026/HD-FULL[INTBCK]/Image[%7CFord%7CMache%7C2026%7C1%7C1.%7C~PN4A7.]/INT/1/vehicle.png"
     ]
 
-    # DET-003 invariants: closed section order, formatted strings, zero placeholders/NaN/null/interior/MPGe
+    # Detail invariants: closed section order, formatted strings, zero placeholders/NaN/null/interior/MPGe
     section_indices = [CLOSED_SECTION_ORDER.index(it.section) for it in parsed.items if it.section]
     assert section_indices == sorted(section_indices)
     by_label = {(it.section, it.label): it.value for it in parsed.items}
@@ -811,7 +811,7 @@ async def test_ford_vin_detail_mapping_404_not_listed_and_det003_invariants(
     assert nf_parsed.not_listed is True
     assert nf_parsed.vehicle is None
 
-    # Non-BEV VIN returned by detail (e.g. ICE F-150) -> not_listed=True (CAT-001)
+    # Non-BEV VIN returned by detail (e.g. ICE F-150) -> not_listed=True
     ice_detail = json_upstream_response(
         {**detail_payload, "nameplate": "f150", "powertrain": "gas"}
     )
@@ -852,11 +852,11 @@ def test_ford_year_window_filtering_dedup_and_detail_address_edge_cases(
         {
             "pagination": {"totalResults": 4, "pageSize": 10, "nextCursor": "MTA="},
             "vehicles": [
-                # Out-of-window MY2024 -> dropped by normalization pipeline (UPS-008)
+                # Out-of-window MY2024 -> dropped by normalization pipeline
                 make_ford_search_vehicle(vin="3FMTK3R77TMA11631", year=2024),
                 # Supported MY2026 -> kept
                 make_ford_search_vehicle(vin="3FMTK3R77TMA11633", year=2026),
-                # Unlisted MY2027 >= 2025 -> kept + raises 1 UNLISTED_MODEL_YEAR drift (CAT-003, UPS-007)
+                # Unlisted MY2027 >= 2025 -> kept + raises 1 UNLISTED_MODEL_YEAR drift
                 make_ford_search_vehicle(vin="3FMTK3R77TMA11634", year=2027),
             ],
         }
@@ -865,7 +865,7 @@ def test_ford_year_window_filtering_dedup_and_detail_address_edge_cases(
         {
             "pagination": {"totalResults": 4, "pageSize": 10, "nextCursor": None},
             "vehicles": [
-                # Duplicate VIN across pages -> deduplicated (UPS-003)
+                # Duplicate VIN across pages -> deduplicated
                 make_ford_search_vehicle(vin="3FMTK3R77TMA11633", year=2026),
             ],
         }

@@ -13,7 +13,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""Offline Ford cassette contract tests validated against api.schema.json ([TST-003], [MFR-FRD], [RES-001], [API-003], [API-004], [API-006], [UPS-010], [UPS-011])."""
+"""Offline Ford cassette contract tests validated against api.schema.json."""
 
 from __future__ import annotations
 
@@ -45,7 +45,7 @@ from tests.support.ford_fixture import enable_ford_catalog
 
 
 def _ford_cassette_handler(req: UpstreamRequest, _timeout: float | None) -> UpstreamResponse:
-    # Guardrail: server must never fetch FordDirect window sticker PDFs (MFR-FRD).
+    # Guardrail: server must never fetch FordDirect window sticker PDFs.
     assert "windowsticker.forddirect.com" not in req.url, (
         f"Server must never fetch window sticker PDFs: {req.url}"
     )
@@ -153,7 +153,7 @@ async def test_ford_inventory_window_cap_terms_policy_multi_model_and_vin_casset
     colors_cache = FordColorsCache(clock=fixed_clock)
     ford_adapter = FordAdapter(colors_cache=colors_cache)
 
-    # Warm background /colors cache out-of-band before user requests arrive (MFR-FRD).
+    # Warm background /colors cache out-of-band before user requests arrive.
     await ford_adapter.refresh_colors(transport=transport)
     assert len(transport.calls) == 2
     transport.calls.clear()
@@ -185,12 +185,12 @@ async def test_ford_inventory_window_cap_terms_policy_multi_model_and_vin_casset
         assert [m["slug"] for m in ford_make_out["models"]] == ["mustang-mach-e", "e-transit"]
         assert '"mach-e"' not in cat_res.text
 
-        # 2. Retired F-150 Lightning returns 404 with ZERO upstream calls (CAT-006).
+        # 2. Retired F-150 Lightning returns 404 with ZERO upstream calls.
         ret_res = await client.get("/api/v1/inventory/ford/f-150-lightning?zip=90210&radius=50")
         assert ret_res.status_code == 404
         assert len(transport.calls) == 0
 
-        # 3. Radius > 250 rejected with 422 and ZERO upstream calls (SRCH-003, MFR-FRD).
+        # 3. Radius > 250 rejected with 422 and ZERO upstream calls.
         bad_rad = await client.get("/api/v1/inventory/ford/mustang-mach-e?zip=90210&radius=251")
         assert bad_rad.status_code == 422
         assert len(transport.calls) == 0

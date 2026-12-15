@@ -12,7 +12,7 @@
 #
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
-"""Subaru ASGI integration tests over offline scrubbed cassettes (UPS-001/010, radius-driven dealers)."""
+"""Subaru ASGI integration tests over offline scrubbed cassettes (radius-driven dealers)."""
 
 from __future__ import annotations
 

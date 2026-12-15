@@ -15,7 +15,7 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-// One-off dealer geocoding for the prototype fixtures via OSM Nominatim (1 req/s policy).
+// One-off dealer geocoding for the test fixtures via OSM Nominatim (1 req/s policy).
 //   node scripts/geocode-dealers.mjs
 // Rooftop queries use the street address; ZIP_CENTROID queries use the postal code only
 // (Ford search rows carry no street address, so the map must show approximate geo).

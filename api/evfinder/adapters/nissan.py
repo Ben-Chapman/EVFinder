@@ -13,7 +13,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""Nissan USA GraphQL inventory and VIN-detail adapter (UPS-001, UPS-002, UPS-010, UPS-011).
+"""Nissan USA GraphQL inventory and VIN-detail adapter.
 
 Queries ``https://graphql.nissanusa.com/graphql`` (or the configured Cloudflare relay route
 ``POST <relay>/nissan/graphql`` when ``EVF_RELAY_URL`` / ``EVF_RELAY_KEY`` are set) using
@@ -676,7 +676,7 @@ def _extract_detail_items(item: dict[str, Any], raw_vehicle: RawVehicle) -> tupl
 
 
 class NissanAdapter:
-    """Pure Nissan USA GraphQL inventory and VIN-detail adapter implementing UPS-001."""
+    """Nissan USA GraphQL inventory and VIN-detail adapter."""
 
     id = "nissan"
     version = "1.0.0"
@@ -716,11 +716,10 @@ class NissanAdapter:
         terms_reviewed_at=date(2026, 12, 14),
         forward_user_agent=True,
         notes=(
-            "Owner-directed integration with Nissan Website Terms of Use on record (read-only, "
-            "hotlink images, >= 1 h cache, history_allowed=False, panel_allowed=False, "
-            "max_requests_per_search=10, max_retries=0). Nissan's Akamai edge denies non-browser "
-            "User-Agents, so requests forward the visitor's User-Agent (or configured desktop "
-            "browser UA for probes) through the Cloudflare relay when configured."
+            "Read-only adapter: hotlinked images, 1-hour cache, max 10 requests per search, no "
+            "retries. Nissan's Akamai edge denies non-browser User-Agents, so requests forward "
+            "the visitor's User-Agent (or configured desktop browser UA for probes) through the "
+            "Cloudflare relay when configured."
         ),
     )
 
@@ -761,7 +760,7 @@ class NissanAdapter:
 
     def _search_request(self, q: AdapterQuery, *, offset: int) -> UpstreamRequest:
         if q.geo is None or q.geo.lat is None or q.geo.lon is None:
-            raise ValueError("NissanAdapter requires resolved ZIP geo coordinates (UPS-011).")
+            raise ValueError("NissanAdapter requires resolved ZIP geo coordinates.")
         model_name = (q.model.upstream.get("modelName") or "").strip()
         if not model_name:
             raise ValueError(f"Catalog model {q.model.slug!r} has no Nissan upstream 'modelName'.")

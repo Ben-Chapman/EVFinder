@@ -287,7 +287,7 @@ describe('api/client & mappers', () => {
 		expect(inv.origin).toBeNull();
 		expect(inv.center).toEqual({ lat: 34.0736, lon: -118.4004 });
 
-		// When the server supplies meta.origin, UiInventoryResponse exposes origin and prefers it for center (VIEW-004).
+		// When the server supplies meta.origin, UiInventoryResponse exposes origin and prefers it for center.
 		const withOrigin: ApiInventoryResponse = {
 			...SAMPLE_INVENTORY,
 			dealers: {
@@ -387,7 +387,7 @@ describe('api/client & mappers', () => {
 		expect(fetchMock).toHaveBeenCalledTimes(1);
 	});
 
-	it('resolves bare ?vin= links via WMI candidates in declared order, skipping 404 and MAKE_DISABLED (URL-008)', async () => {
+	it('resolves bare ?vin= links via WMI candidates in declared order, skipping 404 and MAKE_DISABLED', async () => {
 		const urls: string[] = [];
 		const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
 			const url = String(input);
@@ -447,7 +447,7 @@ describe('api/client & mappers', () => {
 		expect(await loadVinDetail('5XYKRDDF0SU111222', { fetchImpl: disabledAnd404 })).toBeNull();
 	});
 
-	it('distinguishes 404 not-listed from 503 retryable error on both explicit make and WMI fallback (URL-008, DET-005)', async () => {
+	it('distinguishes 404 not-listed from 503 retryable error on both explicit make and WMI fallback', async () => {
 		// Unknown WMI makes 0 calls and returns null
 		const zeroFetch = vi.fn(async () => jsonResponse({}, 200));
 		expect(await loadVinDetail('9ZZKRDDF0SU123456', { fetchImpl: zeroFetch })).toBeNull();
@@ -473,14 +473,14 @@ describe('api/client & mappers', () => {
 		expect(cachedVinDetail('5XYKRDDF0SU123456')).toBeNull();
 	});
 
-	it('reports client errors with 10s dedup and swallows failures (MSG-003)', async () => {
+	it('reports client errors with 10s dedup and swallows failures', async () => {
 		const fetchMock = vi.fn(async () => jsonResponse({ status: 'OK' }, 202));
 		expect(await reportClientError('Boom', { nowMs: 1000, fetchImpl: fetchMock })).toBe(true);
 		expect(await reportClientError('Boom', { nowMs: 5000, fetchImpl: fetchMock })).toBe(false);
 		expect(await reportClientError('Boom', { nowMs: 12000, fetchImpl: fetchMock })).toBe(true);
 		expect(fetchMock).toHaveBeenCalledTimes(2);
 
-		// OPS-001: when opts.appVersion is omitted, VITE_APP_VERSION is used.
+		// When opts.appVersion is omitted, VITE_APP_VERSION is used.
 		vi.stubEnv('VITE_APP_VERSION', 'v2.0.0-rc1');
 		try {
 			const verBodies: string[] = [];
@@ -502,7 +502,7 @@ describe('api/client & mappers', () => {
 		expect(await reportClientError('Other error', { nowMs: 20000, fetchImpl: failFetch })).toBe(false);
 	});
 
-	it('maps color families, missing dealers, and RES-001 image priority tiers', () => {
+	it('maps color families, missing dealers, and image priority tiers', () => {
 		expect(mapColorFamily('ORANGE_YELLOW')).toBe('other');
 		expect(mapColorFamily('BLUE')).toBe('blue');
 		expect(mapColorFamily(null)).toBeNull();
@@ -578,7 +578,7 @@ describe('api/client & mappers', () => {
 		});
 	});
 
-	it('computes VIEW-004 map fit target for pins+origin, origin-only radius, pins-only, and fallback', () => {
+	it('computes map fit target for pins+origin, origin-only radius, pins-only, and fallback', () => {
 		const bh = { lat: 34.10052, lng: -118.41463 };
 
 		// 1. Origin + dealer pins: bounds strictly enclose both origin and every pin.

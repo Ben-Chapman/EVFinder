@@ -19,14 +19,14 @@ import { expect, test } from '@playwright/test';
 import { assertZeroHorizontalOverflow, installOfflineRoutes } from './helpers.ts';
 
 /**
- * Q36 CompareTable & default-closed Filters verification:
- * - Item 1: VIN is restored as its own far-right column (13px site sans, nowrap, selectable, never inside Vehicle).
+ * CompareTable & default-closed Filters verification:
+ * - VIN sits in its own far-right column (13px site sans, nowrap, selectable, never inside Vehicle).
  *   Drivetrain column is narrowed to content ("Drive" heading with full "Drivetrain" aria-label/title, <= 60px).
  *   All 7 column headings stay strictly single-line at 14px Barlow Semi Condensed across all sort states, with
  *   zero cell wrap, full VIN visible, and zero horizontal page overflow at 1024, 1280, and 1440 px.
  *   When the container cannot fit all columns natively (e.g. Filters sidebar open at 1024 or 1280 px), the table
  *   scrolls cleanly inside `.wrap` with sticky Star + Vehicle columns.
- * - Item 2: At >= 768 px (desktop + tablet), Filters starts closed on a fresh session so results take full width;
+ * - At >= 768 px (desktop + tablet), Filters starts closed on a fresh session so results take full width;
  *   toggle in ControlRail is >= 44 px tall, exposes active filter count ("Filters · N"), aria-expanded,
  *   aria-controls, focus management (moves to sidebar on open, Escape closes and returns focus to toggle),
  *   and persists open/closed strictly in sessionStorage (evf.filters.open.v1), never localStorage.
@@ -56,7 +56,7 @@ const DESKTOP_WIDTH_BASELINES = [
 	}
 ] as const;
 
-test.describe('CompareTable VIN column, narrow Drive, and default-closed Filters (Q36)', () => {
+test.describe('CompareTable VIN column, narrow Drive, and default-closed Filters', () => {
 	for (const vp of DESKTOP_WIDTH_BASELINES) {
 		test(`${vp.width}x${vp.height}: single-line 14px headings (all 7 sort states), full VIN visible, zero overflow (closed & open Filters)`, async ({
 			page
@@ -216,7 +216,7 @@ test.describe('CompareTable VIN column, narrow Drive, and default-closed Filters
 		});
 	}
 
-	test('1280x800: EXT/INT parity grid, far-right selectable sans VIN (reverted from Vehicle), body-size audit, left-aligned Price', async ({
+	test('1280x800: EXT/INT parity grid, far-right selectable sans VIN, body-size audit, left-aligned Price', async ({
 		page
 	}) => {
 		await installOfflineRoutes(page);
@@ -227,7 +227,7 @@ test.describe('CompareTable VIN column, narrow Drive, and default-closed Filters
 		await expect(table.locator('tbody tr').first()).toBeVisible();
 		await page.evaluate(() => document.fonts.ready);
 
-		// Q36 Item 1: VIN is in its own far-right .col-vin column, NOT inside Vehicle cell.
+		// VIN is in its own far-right .col-vin column, NOT inside Vehicle cell.
 		await expect(table.locator('thead th.col-vin')).toHaveCount(1);
 		await expect(table.locator('td.col-vehicle [data-table-vin]')).toHaveCount(0);
 		await expect(table.locator('td.col-vin [data-table-vin]').first()).toBeVisible();
@@ -309,7 +309,7 @@ test.describe('CompareTable VIN column, narrow Drive, and default-closed Filters
 			};
 		});
 
-		// 1. Vehicle cell restored to Year+Model line 1 + Trim line 2 (no VIN).
+		// 1. Vehicle cell shows Year+Model line 1 + Trim line 2 (no VIN).
 		expect(audit.vehicleLines.length).toBeGreaterThanOrEqual(2);
 		expect(audit.vehicleLines[0]).toMatch(/^20\d{2}\s+/);
 		expect(audit.vehicleLines.join(' ')).not.toMatch(/\b[A-HJ-NPR-Z0-9]{17}\b/);
@@ -354,7 +354,7 @@ test.describe('CompareTable VIN column, narrow Drive, and default-closed Filters
 		expect(audit.priceLeftDelta).toBeLessThanOrEqual(1);
 	});
 
-	test('Item 2: Filters hidden by default at >= 768px, 44px toggle with active count, focus/Escape a11y, sessionStorage-only persistence', async ({
+	test('Filters hidden by default at >= 768px, 44px toggle with active count, focus/Escape a11y, sessionStorage-only persistence', async ({
 		page,
 		browser
 	}) => {

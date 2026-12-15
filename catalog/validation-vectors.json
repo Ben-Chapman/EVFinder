@@ -1,5 +1,5 @@
 {
-  "description": "Shared validation test vectors (TST-007, Appendix B) with per-layer expected outcomes. Imported by both API and web tests.",
+  "description": "Shared validation test vectors with per-layer expected outcomes. Imported by both API and web tests.",
   "zip": [
     {"value": "00501", "api": "valid", "ui": "valid"},
     {"value": "01010", "api": "valid", "ui": "valid"},

@@ -13,7 +13,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""Unified httpx2 outbound transport enforcing UPS-002 and UPS-009."""
+"""Unified httpx2 outbound transport with retries, budgets, and UA handling."""
 
 from __future__ import annotations
 
@@ -111,7 +111,7 @@ class Httpx2Transport:
         """Return ``(headers, using_fallback, sent_visitor_ua)``."""
         headers = {k: v for k, v in request.headers.items() if v is not None}
         if request.forward_user_agent:
-            # §9 Q42: the visitor's UA replaces any adapter UA; no visitor (or one the upstream
+            # The visitor's UA replaces any adapter UA; no visitor (or one the upstream
             # already refused for this request) means the configured browser UA.
             headers = {k: v for k, v in headers.items() if k.lower() != "user-agent"}
             visitor = None if visitor_refused else visitor_user_agent()
@@ -156,7 +156,7 @@ class Httpx2Transport:
             try:
                 response = await self._send_once(request, headers=headers, req_timeout=req_timeout)
             except (httpx2.ConnectTimeout, httpx2.ConnectError) as exc:
-                # UPS-002: bounded retry on connect errors only (never on ReadTimeout).
+                # Bounded retry on connect errors only (never on ReadTimeout).
                 if retries_used < max_retries:
                     retries_used += 1
                     await self._sleep(self._jitter())
@@ -178,7 +178,7 @@ class Httpx2Transport:
                 if delay is not None:
                     bucket.pause_for(delay)
 
-            # §9 Q42: a 403 to the visitor's UA (a non-browser client, say) gets exactly one more
+            # A 403 to the visitor's UA (a non-browser client, say) gets exactly one more
             # attempt with the configured browser UA, outside the retry budget, so one visitor's
             # UA cannot fail the make, or trip its shared circuit breaker, for everyone else.
             if response.status_code == 403 and sent_visitor_ua:
@@ -191,7 +191,7 @@ class Httpx2Transport:
                 )
                 continue
 
-            # UPS-002 automatic UA fallback on 403 when configured (genuine-UA requests only).
+            # Automatic UA fallback on 403 when configured (genuine-UA requests only).
             if (
                 response.status_code == 403
                 and not request.forward_user_agent

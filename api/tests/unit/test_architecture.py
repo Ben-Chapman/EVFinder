@@ -13,11 +13,12 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""Architecture boundary and policy lint tests ([CAT-004], [UPS-001], [UPS-002], [UPS-010])."""
+"""Architecture boundary and policy lint tests."""
 
 from __future__ import annotations
 
 import ast
+import re
 from datetime import date
 from pathlib import Path
 from typing import Any
@@ -77,7 +78,7 @@ def test_adapters_never_import_httpx2_directly() -> None:
 
 
 def test_adapters_never_read_the_visitor_user_agent_directly() -> None:
-    """UPS-002 / §9 Q42: only the transport reads the visitor UA, for declared opt-in requests."""
+    """Only the transport reads the visitor UA, for declared opt-in requests."""
     for path in (EVFINDER_PKG / "adapters").glob("*.py"):
         imports = _imported_modules(path)
         assert "evfinder.upstream.visitor" not in imports, (
@@ -93,7 +94,7 @@ def test_every_adapter_implements_protocol_and_complete_terms_policy() -> None:
 
 
 def test_registered_adapters_outbound_headers_follow_policy() -> None:
-    """UPS-002 / §9 Q39: no adapter may forge UA/Origin/Referer without a declared exception."""
+    """No adapter may forge UA/Origin/Referer without a declared exception."""
     cfg = Settings(env="test", edge_auth_enabled=False)
     catalog = load_catalog(cfg.catalog_dir)
     for adapter in build_default_adapters(cfg):
@@ -125,7 +126,7 @@ def test_registered_adapters_outbound_headers_follow_policy() -> None:
 
 
 def test_adapters_contain_no_raw_browser_ua_strings() -> None:
-    """UPS-002: adapters must never embed browser User-Agent strings in source code."""
+    """Adapters must never embed browser User-Agent strings in source code."""
     for path in (EVFINDER_PKG / "adapters").glob("*.py"):
         text = path.read_text(encoding="utf-8")
         assert "Mozilla/" not in text, f"Browser User-Agent literal found in {path.name}"
@@ -269,7 +270,7 @@ def test_header_exception_policy_rejects_undeclared_and_accepts_declared() -> No
             HeaderException(
                 name="Referer",
                 value="https://www.example.com/",
-                reason="Endpoint returns 403 without Referer header (owner-approved).",
+                reason="Endpoint returns 403 without Referer header.",
             ),
         ),
         notes="Requires Referer: https://www.example.com/ per upstream research.",
@@ -292,7 +293,7 @@ def test_header_exception_policy_rejects_undeclared_and_accepts_declared() -> No
 
 
 def test_visitor_user_agent_forwarding_needs_a_declared_opt_in() -> None:
-    """UPS-002 / §9 Q42: only adapters declaring forward_user_agent may send the visitor's UA."""
+    """Only adapters declaring forward_user_agent may send the visitor's UA."""
     forwarding = UpstreamRequest(
         method="GET", url="https://api.example.com/inv", forward_user_agent=True
     )
@@ -334,6 +335,55 @@ def test_no_private_spec_references_in_public_api_and_delivery_files() -> None:
         text = path.read_text(encoding="utf-8")
         for token in forbidden:
             assert token not in text, f"Private reference {token!r} leaked in {path}"
+
+
+# Requirement IDs (prefix, dash, number or make code), decision-log section marks and
+# narrative about who decided what belong in the private docs, never in public sources.
+_PRIVATE_DOC_CITATION = re.compile(
+    r"(?<![\w-])(?:MFR-[A-Z0-9]{2,3}|(?:UPS|API|RES|NFR|UX|URL|SRCH|TST|FLT|CAT|VIEW|OPS|HIST"
+    r"|DET|MSG|SEO|DOC|A11Y|ANL|SEC|PERF|CMP|BL)-\d{2,3})\b"
+    "|\u00a7"
+    r"|(?i:\bowner[- ](?:approved|decision|directed|accepted)\b)"
+)
+_SKIP_DIRS = frozenset({"node_modules", "cassettes", "__pycache__", ".venv", "dist", "build"})
+_TEXT_SUFFIXES = frozenset(
+    {".py", ".js", ".mjs", ".ts", ".json", ".yaml", ".yml", ".toml", ".md", ".sh", ".txt"}
+)
+
+
+def _public_source_files(repo_root: Path) -> list[Path]:
+    roots = [
+        repo_root / name
+        for name in ("api/evfinder", "api/tests", "api/schema", "scripts", "relay", "catalog")
+    ] + [repo_root / "deploy", repo_root / ".github"]
+    files = [
+        repo_root / name
+        for name in (
+            "Dockerfile",
+            "cloudbuild.yaml",
+            "cloudbuild-pr.yaml",
+            "README.md",
+            "api/pyproject.toml",
+        )
+    ]
+    for root in roots:
+        for path in root.rglob("*"):
+            rel = path.relative_to(repo_root).parts
+            if _SKIP_DIRS.intersection(rel) or not path.is_file():
+                continue
+            if path.suffix in _TEXT_SUFFIXES or path.name == "Dockerfile":
+                files.append(path)
+    return [f for f in files if f.is_file()]
+
+
+def test_public_sources_carry_no_requirement_ids_or_decision_citations() -> None:
+    repo_root = EVFINDER_PKG.parents[1]
+    leaks = []
+    for path in _public_source_files(repo_root):
+        for lineno, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+            if match := _PRIVATE_DOC_CITATION.search(line):
+                leaks.append(f"{path.relative_to(repo_root)}:{lineno}: {match.group(0)!r}")
+    assert leaks == [], "Private doc citations in public sources:\n" + "\n".join(leaks)
 
 
 def test_importing_the_app_does_not_import_heavy_start_up_modules() -> None:

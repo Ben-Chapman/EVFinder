@@ -7,8 +7,7 @@
 	import { MODELS_MAX_MESSAGE, plainName } from '#lib/url/codec.ts';
 
 	// API-driven notices: truncated model list, pruned legacy year, upstream warnings (partial/capped),
-	// inventory scope labels, mixed-search disabled models, and per-make partial failures
-	// (URL-001, URL-003, RES-009, CAT-005, SRCH-006, UPS-010).
+	// inventory scope labels, mixed-search disabled models, and per-make partial failures.
 	const results = useResults();
 
 	function labelFor(key: string): string {

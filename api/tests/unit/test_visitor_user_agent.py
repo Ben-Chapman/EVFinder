@@ -13,7 +13,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""Visitor User-Agent forwarding for opted-in adapters ([UPS-002])."""
+"""Visitor User-Agent forwarding for opted-in adapters."""
 
 from __future__ import annotations
 

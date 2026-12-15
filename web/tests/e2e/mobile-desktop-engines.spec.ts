@@ -24,7 +24,7 @@ const DESKTOP_ENGINE_MOBILE_VIEWPORTS = [
 	{ width: 414, height: 896 }
 ] as const;
 
-test.describe('RES-004 / NFR-005 mobile overflow on desktop engines', () => {
+test.describe('mobile overflow on desktop engines', () => {
 	test('zero horizontal overflow at 320x568, 375x667, and 414x896', async ({ page }) => {
 		await installOfflineRoutes(page);
 		for (const vp of DESKTOP_ENGINE_MOBILE_VIEWPORTS) {

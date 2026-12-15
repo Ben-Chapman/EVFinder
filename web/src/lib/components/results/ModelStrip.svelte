@@ -8,7 +8,7 @@
 	import ModelThumb from '../ui/ModelThumb.svelte';
 
 	// Per-model summary: fixed height (0 CLS), photo, count (or window/page cap), starting price,
-	// disabled/error chip states with per-model Retry; tap a card to isolate that model (SRCH-006).
+	// disabled/error chip states with per-model Retry; tap a card to isolate that model.
 	const results = useResults();
 
 	function stats(key: string) {
@@ -154,7 +154,7 @@
 			background-position: 140% 0;
 		}
 	}
-	/* Phone landscape: compact single-line summary strip with no thumbnails (RES-004, SRCH-006). */
+	/* Phone landscape: compact single-line summary strip with no thumbnails. */
 	@media (orientation: landscape) and (max-height: 500px) {
 		.strip-scroll {
 			padding: 0.25rem 0.75rem;

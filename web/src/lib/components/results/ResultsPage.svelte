@@ -44,8 +44,8 @@
 	let filtersToggleEl = $state<HTMLButtonElement>();
 	let showErrorDetail = $state(false);
 
-	// Deep links: `vin` opens that vehicle's sticker (DET-001), `pins` restores a shared Comparator
-	// and `compare=1` opens it (VIEW-006). Applied once the search's inventory loads.
+	// Deep links: `vin` opens that vehicle's sticker, `pins` restores a shared Comparator
+	// and `compare=1` opens it. Applied once the search's inventory loads.
 	let pendingVin = $state<string | null>(null);
 	let pendingPins = $state<string[] | null>(null);
 	let pendingCompare = $state(false);
@@ -107,7 +107,7 @@
 		}
 	}
 
-	// URL → state: every navigation re-hydrates the search (URL-004); filters restore only on a new search.
+	// URL → state: every navigation re-hydrates the search; filters restore only on a new search.
 	$effect(() => {
 		const url = new URL(page.url.href);
 		const q = parseSearch(url, page.params, catalog, { preferredView: readStoredView() });
@@ -158,7 +158,7 @@
 		});
 	});
 
-	// State → URL (URL-001, URL-004, URL-005): normalize path/zip/view and sync filters, sort, group,
+	// State → URL: normalize path/zip/view and sync filters, sort, group,
 	// open vin, and compare. Opening the Window Sticker or Comparator pushes one entry so Back closes it;
 	// view, filter, sort, grouping, and close updates use history replace.
 	$effect(() => {
@@ -179,7 +179,7 @@
 	});
 
 	const view = $derived(results.query.view);
-	// Mutually exclusive overall empty/error/disabled states (SRCH-006).
+	// Mutually exclusive overall empty/error/disabled states.
 	const bare = $derived(
 		results.noInventory || results.allFailed || results.allNonReadyFailed || results.allDisabled
 	);
@@ -258,7 +258,7 @@
 	{#if bare}
 		<main id="main" class="mx-auto w-full max-w-[1920px] px-3 pb-28 md:px-6 lg:px-3 xl:px-4">
 			{#if results.allDisabled && primaryNotice}
-				<!-- MSG-002 / CAT-005 informational card: plain text + sanitized link, zero raw HTML. -->
+				<!-- Disabled-model informational card: plain text + sanitized link, zero raw HTML. -->
 				<section class="mx-auto mt-4 flex max-w-[600px] flex-col items-center rounded-[12px] bg-surface px-5 pt-8 pb-6 text-center shadow-[inset_0_0_0_1px_var(--line)] md:mt-8 md:px-10 md:pt-10 md:pb-8" role="status">
 					<span class="grid size-11 place-items-center rounded-full bg-info-bg text-info"><Info size={22} /></span>
 					<h2 class="display mt-3 text-[1.5rem] leading-tight font-semibold md:text-[1.75rem]">
@@ -275,7 +275,7 @@
 					{/if}
 				</section>
 			{:else if results.allFailed || results.allNonReadyFailed}
-				<!-- MSG-001 all-failed error card -->
+				<!-- All-failed error card -->
 				<section class="mx-auto mt-4 flex max-w-[600px] flex-col items-center rounded-[12px] bg-surface px-5 pt-8 pb-6 text-center shadow-[inset_0_0_0_1px_var(--line)] md:mt-8 md:px-10 md:pt-10 md:pb-8" role="alert">
 					<span class="grid size-11 place-items-center rounded-full bg-markup-bg text-markup"><TriangleAlert size={22} /></span>
 					<h2 class="display mt-3 text-[1.5rem] leading-tight font-semibold md:text-[1.75rem]">
@@ -313,7 +313,7 @@
 
 		{#if view === 'map'}
 			<main id="main" class="flex min-h-0 flex-1 flex-col" aria-busy={results.loading}>
-				<!-- Lazy-loaded only when the Map view is opened so maplibre-gl never enters the initial bundle (VIEW-001, NFR-001). -->
+				<!-- Lazy-loaded only when the Map view is opened so maplibre-gl never enters the initial bundle. -->
 				{#await import('./MapView.svelte')}
 					<div class="grid flex-1 place-items-center bg-sunken text-ink-3"><p class="label-micro">Loading map…</p></div>
 				{:then mod}

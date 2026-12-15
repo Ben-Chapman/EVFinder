@@ -13,7 +13,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""ASGI middleware binding the visitor's User-Agent for opted-in adapters (UPS-002, §9 Q42)."""
+"""ASGI middleware binding the visitor's User-Agent for opted-in adapters."""
 
 from __future__ import annotations
 

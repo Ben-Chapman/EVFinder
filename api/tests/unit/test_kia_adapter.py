@@ -13,7 +13,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""Unit tests for KiaAdapter ([MFR-KIA], [UPS-001], [UPS-002], [UPS-003], [UPS-007], [UPS-010], [DET-003], [API-004])."""
+"""Unit tests for KiaAdapter."""
 
 from __future__ import annotations
 
@@ -61,7 +61,7 @@ def test_kia_protocol_capabilities_policy_and_declared_referer_exception() -> No
     assert adapter.policy.geo_registry_allowed is True
     assert adapter.policy.terms_url == "https://www.kia.com/us/en/terms-of-service"
 
-    # UPS-002: owner-approved server-side Referer exception declared in TermsPolicy with reason
+    # Server-side Referer exception declared in TermsPolicy with reason
     # and notes; never forges User-Agent or Origin.
     declared = adapter.policy.extra_headers
     assert [(h.name, h.value, h.match) for h in declared] == [
@@ -108,7 +108,7 @@ def test_kia_build_requests_emits_concurrent_per_year_requests_with_series_codes
             assert body["series"] == series_code
             assert body["zipCode"] == "01010"
             assert body["status"] == ["DS", "IT"]
-            # Cap at max_radius=250 (SRCH-003).
+            # Cap at max_radius=250.
             assert body["selectedRange"] == 250
             assert body["currentRange"] == 250
             assert "page" not in body
@@ -328,7 +328,7 @@ def test_kia_inventory_mapping_legacy_pinned_cases_missing_dealer_and_multiyear_
 
     v_main = by_vin["5XYC44JA7TG015075"]
     assert v_main.model_year == 2026
-    # MFR-KIA: full trim name used for trim; edwTrim used for drivetrain derivation.
+    # Full trim name used for trim; edwTrim used for drivetrain derivation.
     assert v_main.trim == "GT-Line RWD"
     assert v_main.drivetrain == "RWD"
     assert v_main.drivetrain_label == "Rear Wheel Drive"
@@ -645,7 +645,7 @@ async def test_kia_vin_detail_request_parsing_det003_and_error_branches(
     assert parsed.media.primary is not None
     assert parsed.media.primary.url.startswith("https://www.kia.com/us/content/dam/kia/")
 
-    # Closed section order invariant & DET-003 cleanliness.
+    # Closed section order invariant & detail cleanliness.
     section_indices = [CLOSED_SECTION_ORDER.index(it.section) for it in parsed.items if it.section]
     assert section_indices == sorted(section_indices)
     for it in parsed.items:
@@ -686,7 +686,7 @@ async def test_kia_vin_detail_request_parsing_det003_and_error_branches(
     assert by_label[("Dealer", "Website")] == "https://kiasantamonica.com"
     assert all("Miles from ZIP" not in it.label for it in parsed.items)
 
-    # Ported kia.test.js drivetrain & status variations on detail.
+    # Drivetrain & status variations on detail.
     rwd_detail = adapter.parse_detail(
         "5XYC3DJC6TG016805",
         json_upstream_response(_make_kia_vin_payload({"edwTrim": "WIND RWD", "status": "DS"})),

@@ -13,7 +13,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""Parametrized adapter conformance suite covering every registered Wave 1 adapter (UPS-001/002/010)."""
+"""Parametrized adapter conformance suite covering every registered adapter."""
 
 from __future__ import annotations
 
@@ -47,7 +47,7 @@ _DEFAULT_ADAPTERS: list[Adapter] = build_default_adapters(_TEST_SETTINGS)
 
 @pytest.mark.parametrize("adapter", _DEFAULT_ADAPTERS, ids=lambda a: a.id)
 def test_registered_adapter_protocol_headers_detail_and_challenge_guard(adapter: Adapter) -> None:
-    """Every adapter in REGISTERED_ADAPTERS satisfies UPS-001, UPS-002, and UPS-010."""
+    """Every adapter in REGISTERED_ADAPTERS satisfies protocol, header, detail, and challenge checks."""
     assert_adapter_protocol_and_metadata(adapter)
 
     catalog = load_catalog(_REPO_ROOT / "catalog")

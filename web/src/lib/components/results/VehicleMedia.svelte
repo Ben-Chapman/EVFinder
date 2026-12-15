@@ -6,7 +6,7 @@
 	import PaintChip from '../ui/PaintChip.svelte';
 
 	// Exact-VIN studio render on a showroom plinth when the upstream provides one; otherwise a real
-	// representative model photo, labelled as such, with the listing's actual paint chip (RES-001).
+	// representative model photo, labelled as such, with the listing's actual paint chip.
 	let {
 		vehicle,
 		angle = 'render',

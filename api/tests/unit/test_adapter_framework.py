@@ -13,7 +13,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""Stage 0 shared framework unit and integration tests (UPS-001/002/010, TST-003)."""
+"""Shared adapter framework, cassette transport, and recorder unit/integration tests."""
 
 from __future__ import annotations
 
@@ -75,10 +75,10 @@ def _load_recorder_module() -> Any:
     return mod
 
 
-class _TermsWave1Adapter:
-    """Synthetic Wave 1 adapter exercising disclaimers, scopeLabel, window cap, and links."""
+class _TermsDemoAdapter:
+    """Synthetic adapter exercising disclaimers, scopeLabel, window cap, and links."""
 
-    id = "wave1demo"
+    id = "demomake"
     version = "1.0"
     capabilities = AdapterCapabilities(
         needs_geo=False,
@@ -88,7 +88,7 @@ class _TermsWave1Adapter:
         result_window_cap=12,
         distance_ordered=True,
         supports_vin_only_detail=True,
-        image_hosts=("https://cdn.wave1.example",),
+        image_hosts=("https://cdn.demo.example",),
     )
     policy = TermsPolicy(
         max_cache_ttl=300,
@@ -101,31 +101,31 @@ class _TermsWave1Adapter:
         image_policy="hotlink_only",
         geo_registry_allowed=True,
         totals_allowed=False,
-        terms_url="https://wave1.example/terms",
+        terms_url="https://demo.example/terms",
         terms_reviewed_at=date(2026, 12, 8),
         extra_headers=(
             HeaderException(
                 name="Referer",
-                value="https://wave1.example/",
+                value="https://demo.example/",
                 reason="Endpoint requires Referer header.",
             ),
         ),
         scope_label="Participating online sales dealers",
-        notes="Requires Referer: https://wave1.example/.",
+        notes="Requires Referer: https://demo.example/.",
     )
 
     def __init__(self, *, page_size: int = 12) -> None:
         self.page_size = page_size
 
     @classmethod
-    def from_settings(cls, cfg: Settings) -> _TermsWave1Adapter:
+    def from_settings(cls, cfg: Settings) -> _TermsDemoAdapter:
         return cls(page_size=cfg.page_size_for(cls.id, 12))
 
     def build_requests(self, q: AdapterQuery) -> list[UpstreamRequest]:
         return [
             UpstreamRequest(
                 method="GET",
-                url="https://api.wave1.example/inventory",
+                url="https://api.demo.example/inventory",
                 params={"model": q.model.slug, "zip": q.zip, "limit": str(self.page_size)},
                 headers={"Accept": "application/json", **self.policy.extra_header_map()},
             )
@@ -194,7 +194,7 @@ class _TermsWave1Adapter:
         del ref, model
         return UpstreamRequest(
             method="GET",
-            url=f"https://api.wave1.example/vin/{vin}",
+            url=f"https://api.demo.example/vin/{vin}",
             headers={"Accept": "application/json", **self.policy.extra_header_map()},
         )
 
@@ -234,7 +234,7 @@ class _TermsWave1Adapter:
         )
         return ParsedDetail(
             vin=vin,
-            model_slug="wave-ev",
+            model_slug="demo-ev",
             vehicle=vehicle,
             items=(DetailItem(section="Pricing", label="MSRP", value="$49,995"),),
             links=Links(window_sticker=body.get("sticker")),
@@ -261,24 +261,24 @@ def test_adapter_registry_and_per_adapter_settings() -> None:
     cfg = Settings(
         env="test",
         edge_auth_enabled=False,
-        adapter_page_sizes={"Wave1Demo": 24},
-        adapter_read_timeouts={"WAVE1DEMO": 18.5},
+        adapter_page_sizes={"DemoMake": 24},
+        adapter_read_timeouts={"DEMOMAKE": 18.5},
     )
-    assert cfg.page_size_for("wave1demo", 12) == 24
+    assert cfg.page_size_for("demomake", 12) == 24
     assert cfg.page_size_for("hyundai", 100) == 100
-    assert cfg.read_timeout_for("wave1demo") == 18.5
+    assert cfg.read_timeout_for("demomake") == 18.5
     assert cfg.read_timeout_for("hyundai") == cfg.upstream_read_timeout
 
     with pytest.raises(SettingsError, match="Duplicate adapter override key"):
         Settings(env="test", edge_auth_enabled=False, adapter_page_sizes={"kia": 10, "KIA": 20})
 
     # Class with from_settings, callable factory, and duplicate-ID guard.
-    adapter = build_adapter(_TermsWave1Adapter, cfg)
-    assert isinstance(adapter, _TermsWave1Adapter)
+    adapter = build_adapter(_TermsDemoAdapter, cfg)
+    assert isinstance(adapter, _TermsDemoAdapter)
     assert adapter.page_size == 24
 
-    adapter_fn = build_adapter(lambda c: _TermsWave1Adapter(page_size=c.page_size_for("x", 7)), cfg)
-    assert isinstance(adapter_fn, _TermsWave1Adapter)
+    adapter_fn = build_adapter(lambda c: _TermsDemoAdapter(page_size=c.page_size_for("x", 7)), cfg)
+    assert isinstance(adapter_fn, _TermsDemoAdapter)
     assert adapter_fn.page_size == 7
 
     reg = build_default_registry(cfg)
@@ -456,10 +456,10 @@ async def test_record_cassette_spacing_scrubbing_and_challenge_refusal(
             body=json.dumps({"z": 1, "a": 2, "contactEmail": "x@y.com"}).encode("utf-8"),
         )
 
-    transport.register_handler("api.wave1.example", ok_handler, make="wave1demo")
+    transport.register_handler("api.demo.example", ok_handler, make="demomake")
     reqs = [
-        UpstreamRequest(method="GET", url="https://api.wave1.example/p1", max_retries=3),
-        UpstreamRequest(method="GET", url="https://api.wave1.example/p2", max_retries=2),
+        UpstreamRequest(method="GET", url="https://api.demo.example/p1", max_retries=3),
+        UpstreamRequest(method="GET", url="https://api.demo.example/p2", max_retries=2),
     ]
     out1 = tmp_path / "p1.json"
     out2 = tmp_path / "p2.json"
@@ -494,7 +494,7 @@ async def test_record_cassette_spacing_scrubbing_and_challenge_refusal(
 
     # Challenge HTML, 429 Retry-After, and 403 stop politely without writing files.
     out_bad = tmp_path / "should_not_exist.json"
-    transport.inject_fault("challenge_403", host="api.wave1.example", times=1)
+    transport.inject_fault("challenge_403", host="api.demo.example", times=1)
     with pytest.raises(rec.ChallengeResponseError):
         await rec.record_requests(
             transport=transport,
@@ -506,7 +506,7 @@ async def test_record_cassette_spacing_scrubbing_and_challenge_refusal(
 
     transport.inject_fault(
         "status",
-        host="api.wave1.example",
+        host="api.demo.example",
         status_code=429,
         as_response=True,
         headers={"retry-after": "30"},
@@ -523,7 +523,7 @@ async def test_record_cassette_spacing_scrubbing_and_challenge_refusal(
 
     transport.inject_fault(
         "status",
-        host="api.wave1.example",
+        host="api.demo.example",
         status_code=403,
         as_response=True,
         times=1,
@@ -593,13 +593,13 @@ async def test_record_cassette_spacing_scrubbing_and_challenge_refusal(
     assert rc_err == 1
 
 
-async def test_wave1_terms_fields_flow_through_inventory_and_vin_detail() -> None:
+async def test_terms_fields_flow_through_inventory_and_vin_detail() -> None:
     """meta.disclaimers, meta.scopeLabel, UPSTREAM_WINDOW_CAP, windowSticker, onlineSales, timeouts."""
     clock = FixedClock(datetime(2026, 12, 8, 12, 0, tzinfo=UTC))
     model = CatalogModel(
-        make_slug="wave1demo",
-        slug="wave-ev",
-        display_name="Wave EV",
+        make_slug="demomake",
+        slug="demo-ev",
+        display_name="Demo EV",
         body_style="SUV",
         lifecycle="active",
         commercial=False,
@@ -609,7 +609,7 @@ async def test_wave1_terms_fields_flow_through_inventory_and_vin_detail() -> Non
         enabled=True,
     )
     empty_model = CatalogModel(
-        make_slug="wave1demo",
+        make_slug="demomake",
         slug="legacy-ev",
         display_name="Legacy EV",
         body_style="SUV",
@@ -627,9 +627,9 @@ async def test_wave1_terms_fields_flow_through_inventory_and_vin_detail() -> Non
         max_radius=250,
         makes=(
             CatalogMake(
-                slug="wave1demo",
-                name="WaveOne",
-                adapter="wave1demo",
+                slug="demomake",
+                name="Demo Make",
+                adapter="demomake",
                 brand_color="#112233",
                 enabled=True,
                 notice=None,
@@ -640,9 +640,9 @@ async def test_wave1_terms_fields_flow_through_inventory_and_vin_detail() -> Non
     settings = Settings(
         env="test",
         edge_auth_enabled=False,
-        adapter_read_timeouts={"wave1demo": 11.0},
+        adapter_read_timeouts={"demomake": 11.0},
     )
-    adapter = _TermsWave1Adapter.from_settings(settings)
+    adapter = _TermsDemoAdapter.from_settings(settings)
     registry = AdapterRegistry([adapter])
     observed_timeouts: list[float | None] = []
 
@@ -655,7 +655,7 @@ async def test_wave1_terms_fields_flow_through_inventory_and_vin_detail() -> Non
 
     transport = _RecordingTransport()
     transport.register_handler(
-        lambda r: r.url.startswith("https://api.wave1.example/inventory"),
+        lambda r: r.url.startswith("https://api.demo.example/inventory"),
         lambda _r: UpstreamResponse(
             status_code=200,
             headers={"content-type": "application/json"},
@@ -669,9 +669,9 @@ async def test_wave1_terms_fields_flow_through_inventory_and_vin_detail() -> Non
                             "trim": "Touring",
                             "msrp": 49995,
                             "distance": 4.2,
-                            "vdp": "https://dealer.wave1.example/vdp/1",
-                            "sticker": "https://wave1.example/stickers/1W1EV000000000001.pdf",
-                            "online": "https://buy.wave1.example/checkout/1W1EV000000000001",
+                            "vdp": "https://dealer.demo.example/vdp/1",
+                            "sticker": "https://demo.example/stickers/1W1EV000000000001.pdf",
+                            "online": "https://buy.demo.example/checkout/1W1EV000000000001",
                         },
                         {
                             "vin": "1W1EV000000000002",
@@ -679,24 +679,24 @@ async def test_wave1_terms_fields_flow_through_inventory_and_vin_detail() -> Non
                             "trim": "Touring",
                             "msrp": 51995,
                             "distance": 22.0,
-                            "vdp": "https://dealer.wave1.example/vdp/2",
+                            "vdp": "https://dealer.demo.example/vdp/2",
                         },
                     ],
                 }
             ).encode("utf-8"),
         ),
-        make="wave1demo",
+        make="demomake",
     )
     transport.register_handler(
-        lambda r: r.url.startswith("https://api.wave1.example/vin/"),
+        lambda r: r.url.startswith("https://api.demo.example/vin/"),
         lambda _r: UpstreamResponse(
             status_code=200,
             headers={"content-type": "application/json"},
             body=json.dumps(
-                {"sticker": "https://wave1.example/stickers/1W1EV000000000001.pdf"}
+                {"sticker": "https://demo.example/stickers/1W1EV000000000001.pdf"}
             ).encode("utf-8"),
         ),
-        make="wave1demo",
+        make="demomake",
     )
 
     cache = MemoryCache(clock=clock)
@@ -734,8 +734,8 @@ async def test_wave1_terms_fields_flow_through_inventory_and_vin_detail() -> Non
 
     # 1. Search populates meta.disclaimers, meta.scopeLabel, UPSTREAM_WINDOW_CAP, links, attribution.
     res = await inv_svc.search(
-        make_slug="wave1demo",
-        model_slug="wave-ev",
+        make_slug="demomake",
+        model_slug="demo-ev",
         zip_code="90210",
         radius=25,
         request_id="req-1",
@@ -750,9 +750,9 @@ async def test_wave1_terms_fields_flow_through_inventory_and_vin_detail() -> Non
     assert meta.warnings[0].params == {"returned": 2, "cap": 12}
 
     v0 = res.response.vehicles[0]
-    assert v0.links.dealer_vehicle_page == "https://dealer.wave1.example/vdp/1"
-    assert v0.links.window_sticker == "https://wave1.example/stickers/1W1EV000000000001.pdf"
-    assert v0.links.online_sales == "https://buy.wave1.example/checkout/1W1EV000000000001"
+    assert v0.links.dealer_vehicle_page == "https://dealer.demo.example/vdp/1"
+    assert v0.links.window_sticker == "https://demo.example/stickers/1W1EV000000000001.pdf"
+    assert v0.links.online_sales == "https://buy.demo.example/checkout/1W1EV000000000001"
     assert v0.attribution is not None
     assert (
         v0.attribution.disclaimer == "Dealer sets actual price. Excludes tax, title, and license."
@@ -762,8 +762,8 @@ async def test_wave1_terms_fields_flow_through_inventory_and_vin_detail() -> Non
 
     # 2. Cached radius-filtered search preserves disclaimers, scopeLabel, and synced cap count.
     res_10 = await inv_svc.search(
-        make_slug="wave1demo",
-        model_slug="wave-ev",
+        make_slug="demomake",
+        model_slug="demo-ev",
         zip_code="90210",
         radius=10,
         request_id="req-2",
@@ -775,7 +775,7 @@ async def test_wave1_terms_fields_flow_through_inventory_and_vin_detail() -> Non
 
     # 3. Empty-years response also carries policy disclaimers and scopeLabel with 0 upstream calls.
     res_empty = await inv_svc.search(
-        make_slug="wave1demo",
+        make_slug="demomake",
         model_slug="legacy-ev",
         zip_code="90210",
         radius=25,
@@ -786,18 +786,18 @@ async def test_wave1_terms_fields_flow_through_inventory_and_vin_detail() -> Non
 
     # 4. VIN detail preserves policy attribution and merges windowSticker + dealerVehiclePage + onlineSales.
     detail = await vin_svc.get_detail(
-        make_slug="wave1demo",
+        make_slug="demomake",
         vin="1W1EV000000000001",
         raw_ref=None,
         request_id="req-4",
     )
     assert (
         detail.response.links.window_sticker
-        == "https://wave1.example/stickers/1W1EV000000000001.pdf"
+        == "https://demo.example/stickers/1W1EV000000000001.pdf"
     )
-    assert detail.response.links.dealer_vehicle_page == "https://dealer.wave1.example/vdp/1"
+    assert detail.response.links.dealer_vehicle_page == "https://dealer.demo.example/vdp/1"
     assert (
-        detail.response.links.online_sales == "https://buy.wave1.example/checkout/1W1EV000000000001"
+        detail.response.links.online_sales == "https://buy.demo.example/checkout/1W1EV000000000001"
     )
     assert detail.response.listing.attribution is not None
     assert (

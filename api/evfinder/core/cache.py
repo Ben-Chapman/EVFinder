@@ -13,7 +13,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""Async cache protocol, bounded in-process L1 cache, single-flight and VIN index (API-006, API-004)."""
+"""Async cache protocol, bounded in-process L1 cache, single-flight and VIN index."""
 
 from __future__ import annotations
 
@@ -77,7 +77,7 @@ class Cache(Protocol):
 
 
 class MemoryCache:
-    """Bounded LRU in-process L1 cache backed by an OrderedDict and injected Clock (API-006)."""
+    """Bounded LRU in-process L1 cache backed by an OrderedDict and injected Clock."""
 
     def __init__(self, *, clock: Clock, max_entries: int = 512) -> None:
         if max_entries < 1:
@@ -124,7 +124,7 @@ class _Flight[T]:
 
 
 class SingleFlight:
-    """Coalesces concurrent identical cache misses into a single upstream execution (API-006)."""
+    """Coalesces concurrent identical cache misses into a single upstream execution."""
 
     def __init__(self) -> None:
         self._inflight: dict[str, _Flight[object]] = {}
@@ -158,7 +158,7 @@ class SingleFlight:
 
 @dataclass(frozen=True, slots=True)
 class VinIndexEntry:
-    """Recent inventory snapshot kept for API-004 resolution step 3."""
+    """Recent inventory snapshot kept as a fallback for VIN detail lookups."""
 
     vehicle: VehicleCore
     dealer: Dealer | None

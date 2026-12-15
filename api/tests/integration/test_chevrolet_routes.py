@@ -13,7 +13,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""Chevrolet-specific ASGI integration over offline GM AEC cassettes ([MFR-CHE], [UPS-003], [RES-009], [CAT-005])."""
+"""Chevrolet-specific ASGI integration over offline GM AEC cassettes."""
 
 from __future__ import annotations
 
@@ -91,7 +91,7 @@ async def test_equinox_detail_reports_range_in_miles_and_drops_placeholder_mpge(
 async def test_page_cap_stops_at_fifty_pages_with_bounded_concurrency_and_nearest_first() -> None:
     template = json.loads(read_cassette(MAKE, "silverado_ev_90210_p1.json"))["data"]["hits"][0]
     facets = read_cassette(MAKE, "silverado_ev_90210_facets.json")
-    total = 2_400  # 120 pages of 20; the hard cap is 50 (UPS-003)
+    total = 2_400  # 120 pages of 20; the hard cap is 50
     in_flight = 0
     peak = 0
 

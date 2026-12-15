@@ -18,7 +18,7 @@
 import { defineConfig } from '@playwright/test';
 
 /**
- * Release-tag BrowserStack Playwright config targeting real iOS Safari and Android Chrome (TST-005, OPS-002).
+ * Release-tag BrowserStack Playwright config targeting real iOS Safari and Android Chrome.
  * Invoked via `npx browserstack-node-sdk playwright test -c playwright.browserstack.config.ts`
  * with BROWSERSTACK_USERNAME and BROWSERSTACK_ACCESS_KEY provided in the environment.
  */
@@ -26,9 +26,9 @@ const TARGET_URL = process.env.EVF_E2E_BASE_URL ?? 'http://127.0.0.1:18765';
 
 export default defineConfig({
 	testDir: './tests/e2e',
-	// Exclude screenshot/viewport specs and synthetic page.route-mocked UI contract tests (wave1-terms-ui)
+	// Exclude screenshot/viewport specs and synthetic page.route-mocked UI contract tests (ui-contracts)
 	// so BrowserStack runs only the real-device end-to-end journeys.
-	testIgnore: /(visual|mobile-iphone(?:-landscape)?|mobile-desktop-engines|ipad-picker|ipad-portrait-table|compare-table|map-layout|wave1-terms-ui)\.spec\.ts/,
+	testIgnore: /(visual|mobile-iphone(?:-landscape)?|mobile-desktop-engines|ipad-picker|ipad-portrait-table|compare-table|map-layout|ui-contracts)\.spec\.ts/,
 	fullyParallel: false,
 	forbidOnly: true,
 	retries: 1,

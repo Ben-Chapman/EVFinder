@@ -13,7 +13,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""Shared BMW Group ``inventory-search-service`` GraphQL adapter core (MFR-BMW, MFR-MINI, NFR-003).
+"""Shared BMW Group ``inventory-search-service`` GraphQL adapter core.
 
 BMW USA and MINI USA front the same BMW Group inventory backend: the same ``getInventory`` /
 ``getInventoryByIdentifier`` operations, ``InventoryVehicle`` type, ``dealerInfo`` shape,
@@ -288,7 +288,7 @@ def _is_unlisted_vin_graphql_error(payload: dict[str, Any]) -> bool:
 
 
 class BmwGroupAdapter(ABC):
-    """Pure BMW Group GraphQL adapter core implementing UPS-001 with typed variables only.
+    """Pure BMW Group GraphQL adapter core with typed variables only.
 
     Subclasses set the class attributes below and implement the brand hooks.
     """
@@ -309,8 +309,7 @@ class BmwGroupAdapter(ABC):
     def __init__(self, *, page_size: int = DEFAULT_PAGE_SIZE) -> None:
         if not 1 <= page_size <= MAX_PAGE_SIZE:
             raise ValueError(
-                f"{self.brand_label} getInventory page_size must be between 1 and {MAX_PAGE_SIZE}"
-                " (UPS-001)."
+                f"{self.brand_label} getInventory page_size must be between 1 and {MAX_PAGE_SIZE}."
             )
         self._page_size = page_size
 
@@ -685,7 +684,7 @@ class BmwGroupAdapter(ABC):
     def _build_detail_items(
         self, item: dict[str, Any], raw_vehicle: RawVehicle
     ) -> list[DetailItem]:
-        """Build DET-003 items in closed section order without empty or ``$NaN`` entries."""
+        """Build detail items in closed section order without empty or ``$NaN`` entries."""
         items: list[DetailItem] = []
 
         def add(section: Any, label: str, value: str | None) -> None:

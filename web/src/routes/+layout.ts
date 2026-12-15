@@ -15,5 +15,5 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-// Static bundle served by FastAPI (OPS-001, SEO-002). Only `/` and `/inventory/{make}/{model}` are prerendered
+// Static bundle served by FastAPI. Only `/` and `/inventory/{make}/{model}` are prerendered
 // (crawlable shell); results routes opt out with `ssr = false`.

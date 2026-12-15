@@ -13,7 +13,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""Unit tests for HTTP caching helpers, RateLimiter, and Observability ([API-006], [NFR-003], [NFR-006], [UPS-007])."""
+"""Unit tests for HTTP caching helpers, RateLimiter, and Observability."""
 
 from __future__ import annotations
 

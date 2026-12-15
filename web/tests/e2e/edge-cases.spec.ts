@@ -19,7 +19,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { installOfflineRoutes, openFirstVehicle, resultRows } from './helpers.ts';
 
 /**
- * High-value edge cases the make-specific journeys and the visual baselines do not cover (TST-005):
+ * High-value edge cases the make-specific journeys and the visual baselines do not cover:
  * the random landing draw, invalid and missing ZIPs, unknown/retired/over-limit/malformed URLs, the
  * 5-model picker cap with the hero filmstrip, theme persistence, multi-make cross-shopping, and the
  * desktop Escape affordances. 100% offline through {@link installOfflineRoutes}.
@@ -60,7 +60,7 @@ function probePage(page: Page): PageProbe {
 /** md breakpoint (768px): popovers and side drawers above, bottom sheets below. */
 const isDesktop = (page: Page): boolean => (page.viewportSize()?.width ?? 0) >= 768;
 
-test.describe('edge cases (TST-005)', () => {
+test.describe('edge cases', () => {
 	test('landing draws a different random EV per load, each with a rendered hero photo', async ({
 		browser
 	}) => {
@@ -126,7 +126,7 @@ test.describe('edge cases (TST-005)', () => {
 		const search = page.getByRole('button', { name: 'Search', exact: true }).first();
 
 		// Search/Update are aria-disabled while the form is invalid but stay operable by design: a submit
-		// shows the inline message and focuses the field instead of searching (SRCH-004).
+		// shows the inline message and focuses the field instead of searching.
 		for (const invalid of ['', '902', 'abcde']) {
 			await zip.fill(invalid);
 			await search.click({ force: true });
@@ -141,7 +141,7 @@ test.describe('edge cases (TST-005)', () => {
 		await expect(page).toHaveURL(/\/inventory\/hyundai\/ioniq-5\?zip=90210&radius=25/);
 		expect(probe.inventoryRequests.length).toBe(1);
 
-		// A direct link with no ZIP renders the landing form, neutral and idle (SRCH-004).
+		// A direct link with no ZIP renders the landing form, neutral and idle.
 		probe.inventoryRequests.length = 0;
 		await page.goto('/inventory/hyundai/ioniq-5');
 		await expect(page.locator('form[aria-label="Search EV inventory"]')).toBeVisible();
@@ -183,7 +183,7 @@ test.describe('edge cases (TST-005)', () => {
 		}
 		expect(probe.inventoryRequests).toEqual([]);
 
-		// A sixth model is dropped rather than searched: MAX_MODELS = 5 (SRCH-001).
+		// A sixth model is dropped rather than searched: MAX_MODELS = 5.
 		await page.goto(`/search?models=${SIX_MODELS}&zip=90210&radius=25`);
 		await expect(page.getByText('Showing the first 5')).toBeVisible();
 		await expect(page.locator('section[aria-label="Selected models"] .card')).toHaveCount(5);
@@ -204,7 +204,7 @@ test.describe('edge cases (TST-005)', () => {
 			'kia/ev6'
 		]);
 
-		// Bogus filter/view/sort values fall back to the defaults and still render vehicles (URL-005).
+		// Bogus filter/view/sort values fall back to the defaults and still render vehicles.
 		probe.inventoryRequests.length = 0;
 		await page.goto(
 			'/inventory/hyundai/ioniq-5?zip=90210&radius=25&view=bogus&sort=bogus&minPrice=abc&maxPrice=-100'
@@ -402,7 +402,7 @@ test.describe('edge cases (TST-005)', () => {
 		await page.reload();
 		expect(await appliedTheme(page), 'an explicit theme survives a reload').toBe('dark');
 
-		// No stored choice: the first paint follows prefers-color-scheme (UX-006).
+		// No stored choice: the first paint follows prefers-color-scheme.
 		const darkContext = await browser.newContext({ baseURL, colorScheme: 'dark' });
 		try {
 			const darkPage = await darkContext.newPage();

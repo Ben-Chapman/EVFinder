@@ -13,7 +13,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""Volkswagen USA onehub BFF inventory and vehicle-detail adapter (MFR-VW, UPS-001, UPS-005, UPS-010)."""
+"""Volkswagen USA onehub BFF inventory and vehicle-detail adapter."""
 
 from __future__ import annotations
 
@@ -357,7 +357,7 @@ def _extract_epa_mpge(tech_data: Any) -> list[tuple[str, str]]:
 
 
 class VolkswagenAdapter:
-    """Pure Volkswagen USA GSL onehub BFF adapter implementing MFR-VW and UPS-005."""
+    """Volkswagen USA GSL onehub BFF adapter with runtime BFF discovery."""
 
     id = "volkswagen"
     version = "1.0.0"
@@ -406,16 +406,14 @@ class VolkswagenAdapter:
         config_ttl_seconds: int = DEFAULT_VW_CONFIG_TTL_SECONDS,
     ) -> None:
         if not 1 <= page_size <= MAX_VW_PAGE_SIZE:
-            raise ValueError(
-                f"Volkswagen BFF page_size must be between 1 and {MAX_VW_PAGE_SIZE} (MFR-VW)."
-            )
+            raise ValueError(f"Volkswagen BFF page_size must be between 1 and {MAX_VW_PAGE_SIZE}.")
         self._page_size = page_size
         self._discovery_url = discovery_url
         self._fallback_bff_host = fallback_bff_host
         self._fallback_api_key = fallback_api_key
         self._config_ttl_seconds = config_ttl_seconds
 
-        # UPS-005 runtime discovery state: last-known-good values, cache expiry and failure backoff.
+        # Runtime discovery state: last-known-good values, cache expiry and failure backoff.
         self._lkg_host: str | None = None
         self._lkg_api_key: str | None = None
         self._expires_at: datetime | None = None
@@ -493,7 +491,7 @@ class VolkswagenAdapter:
         drift: DriftTracker | None = None,
         read_timeout: float | None = None,
     ) -> tuple[str, str]:
-        """Discover and cache BFF host + key from ``vw.com`` with fallback and alerting (UPS-005)."""
+        """Discover and cache BFF host + key from ``vw.com`` with fallback and alerting."""
         observations = await self._refresh_bff_config(
             transport=transport, clock=clock, read_timeout=read_timeout
         )
@@ -515,7 +513,7 @@ class VolkswagenAdapter:
         The search service bounds this hook with ``asyncio.wait_for``, so a discovery that outlives
         its deadline arrives here as ``CancelledError`` rather than ``UpstreamTimeoutError``. Record
         the failure (alert + retry backoff) before re-raising, so the next search uses last-known-good
-        or configured values instead of hammering the discovery page every request (UPS-005).
+        or configured values instead of hammering the discovery page every request.
         Cancellation is never swallowed: a genuinely cancelled request still propagates.
         """
         try:
@@ -542,7 +540,7 @@ class VolkswagenAdapter:
 
     def _search_request(self, q: AdapterQuery, *, page: int) -> UpstreamRequest:
         if q.geo is None or q.geo.lat is None or q.geo.lon is None:
-            raise ValueError("VolkswagenAdapter requires resolved ZIP geo coordinates (MFR-VW).")
+            raise ValueError("VolkswagenAdapter requires resolved ZIP geo coordinates.")
         model_code = q.model.upstream.get("code")
         if not model_code:
             raise ValueError(f"Catalog model {q.model.slug!r} has no Volkswagen upstream code.")
@@ -899,7 +897,7 @@ class VolkswagenAdapter:
     def _build_bff_detail_items(
         self, car: dict[str, Any], raw_vehicle: RawVehicle
     ) -> list[DetailItem]:
-        """Build DET-003 items in closed section order from live ``/bff/car/get`` data."""
+        """Build detail items in closed section order from live ``/bff/car/get`` data."""
         items: list[DetailItem] = []
 
         def add(section: Any, label: str, value: str | None) -> None:

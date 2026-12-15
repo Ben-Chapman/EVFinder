@@ -15,7 +15,7 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-// Typed same-origin API client (API-001..005, DET-002, DET-005, MSG-003, URL-008).
+// Typed same-origin API client.
 import { candidateMakes, normalizeVin, type WmiTable } from '../vin/wmi.ts';
 import { mapCatalogResponse, mapInventoryResponse, mapVinDetailResponse } from './mappers.ts';
 import type {
@@ -30,9 +30,9 @@ import type {
 	UiVinDetail
 } from './types.ts';
 
-export const DEFAULT_TIMEOUT_MS = 35_000; // SRCH-006: upstream 30s budget + margin
-const CLIENT_ERROR_TIMEOUT_MS = 3_000; // MSG-003
-const CLIENT_ERROR_DEDUP_MS = 10_000; // MSG-003
+export const DEFAULT_TIMEOUT_MS = 35_000; // Upstream 30s budget + margin
+const CLIENT_ERROR_TIMEOUT_MS = 3_000;
+const CLIENT_ERROR_DEDUP_MS = 10_000;
 
 export class ApiError extends Error implements ApiErrorInfo {
 	readonly status: number;
@@ -154,7 +154,7 @@ async function fetchWithTimeout(
 	}
 }
 
-// ---------- Catalog (API-001) ----------
+// ---------- Catalog ----------
 
 let catalogCache: Promise<CatalogLookup> | null = null;
 
@@ -188,7 +188,7 @@ export function fetchCatalog(opts: {
 	return pending;
 }
 
-// ---------- Inventory (API-003) ----------
+// ---------- Inventory ----------
 
 export async function fetchInventory(
 	makeSlug: string,
@@ -211,7 +211,7 @@ export async function fetchInventory(
 	return mapInventoryResponse(data);
 }
 
-// ---------- VIN Detail (API-004, DET-002, DET-005, URL-008) ----------
+// ---------- VIN Detail ----------
 
 const vinReadyCache = new Map<string, UiVinDetail>();
 const vinInflight = new Map<string, Promise<UiVinDetail | null>>();
@@ -273,7 +273,7 @@ export function loadVinDetail(
 
 	const run = (async (): Promise<UiVinDetail | null> => {
 		if (explicitMake) {
-			// URL-008: With explicit make, call once and never consult the WMI table.
+			// With explicit make, call once and never consult the WMI table.
 			const detail = await fetchVinDetail(explicitMake, norm, {
 				ref,
 				fetchImpl: opts.fetchImpl,
@@ -284,7 +284,7 @@ export function loadVinDetail(
 			return detail;
 		}
 
-		// URL-008: Bare ?vin= fallback tries WMI candidate makes in declared order.
+		// Bare ?vin= fallback tries WMI candidate makes in declared order.
 		const candidates = candidateMakes(norm, opts.wmiTable);
 		if (candidates.length === 0) return null;
 
@@ -304,7 +304,7 @@ export function loadVinDetail(
 			} catch (err) {
 				if (isAbortError(err)) throw err;
 				if (err instanceof ApiError && err.code === 'MAKE_DISABLED') {
-					// CAT-005 / URL-008: skip disabled candidate makes without blocking subsequent WMI matches.
+					// Skip disabled candidate makes without blocking subsequent WMI matches.
 					continue;
 				}
 				if (err instanceof ApiError && err.retryable) {
@@ -315,8 +315,8 @@ export function loadVinDetail(
 			}
 		}
 
-		// URL-008: If any candidate failed with 502/503/504 (or network error) and none answered 200,
-		// show the retryable DET-005 error rather than claiming "not listed".
+		// If any candidate failed with 502/503/504 (or network error) and none answered 200,
+		// show the retryable error rather than claiming "not listed".
 		if (transientError) throw transientError;
 		return null;
 	})();
@@ -332,7 +332,7 @@ export function loadVinDetail(
 	return run;
 }
 
-// ---------- Client error reporting (MSG-003) ----------
+// ---------- Client error reporting ----------
 
 const recentErrorReports = new Map<string, number>();
 
@@ -382,7 +382,7 @@ export async function reportClientError(
 		);
 		return true;
 	} catch {
-		// MSG-003: reporting failures never surface or block UI.
+		// Reporting failures never surface or block UI.
 		return false;
 	}
 }

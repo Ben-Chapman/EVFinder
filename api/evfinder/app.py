@@ -235,10 +235,10 @@ def create_app(
 
     register_exception_handlers(app)
 
-    # API-007: compress responses above 1 KB.
+    # Compress responses above 1 KB.
     app.add_middleware(GZipMiddleware, minimum_size=1000)
 
-    # API-007: non-production CORS allowlist only.
+    # Non-production CORS allowlist only.
     if not is_prod and cfg.cors_origins:
         app.add_middleware(
             CORSMiddleware,
@@ -248,10 +248,10 @@ def create_app(
             allow_credentials=False,
         )
 
-    # UPS-002 / §9 Q42: binds the visitor's User-Agent for adapters that declare forwarding it.
+    # Binds the visitor's User-Agent for adapters that declare forwarding it.
     app.add_middleware(VisitorUserAgentMiddleware)
 
-    # Outermost middleware: NFR-003 / API-008 guards run before routing and CORS.
+    # Outermost middleware: security and rate-limit guards run before routing and CORS.
     app.add_middleware(RequestGuardMiddleware, settings=cfg, rate_limiter=rate_limiter)
 
     app.include_router(build_health_router(version=cfg.version, transport=active_transport))

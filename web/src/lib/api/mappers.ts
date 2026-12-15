@@ -15,7 +15,7 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-// Pure mappers from schema-generated API wire payloads to UI view models (RES-001, DET-003).
+// Pure mappers from schema-generated API wire payloads to UI view models.
 import type {
 	ApiDealer,
 	ApiInventoryResponse,
@@ -36,7 +36,7 @@ import type {
 	UiVehicle,
 	UiVinDetail
 } from './types.ts';
-import { DET003_SECTION_ORDER } from './types.ts';
+import { DETAIL_SECTION_ORDER } from './types.ts';
 
 const COLOR_FAMILY_MAP: Readonly<Record<string, string>> = {
 	BLACK: 'black',
@@ -250,7 +250,7 @@ export function mapInventoryResponse(res: ApiInventoryResponse): UiInventoryResp
 	};
 }
 
-const VALID_SECTIONS = new Set<string>(DET003_SECTION_ORDER);
+const VALID_SECTIONS = new Set<string>(DETAIL_SECTION_ORDER);
 
 function parseNumberFromValue(value: string, pattern: RegExp): number | null {
 	const match = pattern.exec(value);
@@ -398,7 +398,7 @@ export function pickMediaSrcset(
 	};
 }
 
-/** RES-001 imagery priority: upstream VIN detail/record image → catalog photo → fallback. */
+/** Imagery priority: upstream VIN detail/record image → catalog photo → fallback. */
 export function resolveVehicleImage(
 	vehicle: Pick<UiVehicle, 'media' | 'trim' | 'exteriorColor' | 'modelKey'>,
 	opts: {
@@ -455,7 +455,7 @@ export type MapFitTarget =
 	| { kind: 'center'; center: [number, number]; zoom: number };
 
 /**
- * VIEW-004 map framing: fit all geolocated dealer pins PLUS the search origin;
+ * Map framing: fit all geolocated dealer pins PLUS the search origin;
  * with no geolocated dealers, frame the search-radius box centered on the origin.
  */
 export function computeMapFitTarget(

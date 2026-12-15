@@ -13,12 +13,12 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""MINI USA GraphQL inventory and VIN-detail adapter (MFR-MINI, NFR-003, UPS-001, UPS-010).
+"""MINI USA GraphQL inventory and VIN-detail adapter.
 
 Thin brand configuration over the shared BMW Group core in ``bmw_group``. MINI differs from BMW
 in endpoint, the ``brand: MI`` argument, model-code keyed search (``filter.models``, e.g.
 ``27MP``), Shift Digital photo media, the ``internetPrice`` advertised price, and a parse-time
-BEV guard: the ``U25`` Countryman platform also carries gas S / JCW variants (MFR-MINI).
+BEV guard: the ``U25`` Countryman platform also carries gas S / JCW variants.
 """
 
 from __future__ import annotations
@@ -43,8 +43,7 @@ from evfinder.normalize.formatters import normalize_https_url
 from evfinder.schemas.models import DetailMedia, Media, MediaPrimary
 
 MINI_GRAPHQL_URL = "https://www.miniusa.com/bin/services/gateway.inventory.json/v1/inventory-search-service/graphql"
-#: BMW Group "MINI Terms" PDF (clause-identical to the BMW Terms) exactly as the miniusa.com
-#: footer links it; ``KeyId`` is the public document-service key in that link (401 without it).
+#: Public document-service link from miniusa.com; ``KeyId`` is required (401 without it).
 MINI_TERMS_URL = (
     "https://login.bmwusa.com/pm2/pm-document-service/api/v1link/documents/policyName/"
     "MINI_APP_TAC/US/PDF?KeyId=dbf0a542-ebd1-4ff0-a9a7-55172fbfce35&language=en"
@@ -206,7 +205,6 @@ class MiniAdapter(BmwGroupAdapter):
         image_hosts=(MINI_IMAGE_HOST,),
     )
 
-    # Same BMW Group Terms of Use as bmwusa.com, so the same policy as BmwAdapter (MFR-MINI).
     policy = TermsPolicy(
         max_cache_ttl=3600,
         history_allowed=True,
@@ -229,7 +227,7 @@ class MiniAdapter(BmwGroupAdapter):
         # New, unsold stock only, as MINI's own client asks: without these MINI also returns used
         # cars, service loaners, and customer-sold orders. ``sold`` is deliberately not sent: MINI
         # flags almost all unsold dealer stock ``sold: true``, so ``sold: false`` empties results.
-        # ``excludeStopSale`` stays off as for BMW (UPS-008).
+        # ``excludeStopSale`` stays off as for BMW.
         return {
             "models": [f"{year % 100:02d}{suffix}" for year in sorted(q.years)],
             "fuelTypes": [_BEV_FUEL_TYPE],

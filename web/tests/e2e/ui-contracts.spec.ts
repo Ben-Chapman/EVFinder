@@ -19,13 +19,13 @@ import { expect, test } from '@playwright/test';
 import { installOfflineRoutes } from './helpers.ts';
 
 /**
- * Make-agnostic Wave 1 UI contract tests (Stage 0):
+ * Make-agnostic UI contract tests:
  * - meta.disclaimers rendered next to MSRP with interactive popover
  * - meta.scopeLabel and UPSTREAM_WINDOW_CAP notices
  * - links.windowSticker (PDF label) and links.onlineSales in Window Sticker drawer
  * - per-make partial-failure notice with working Retry in multi-make searches
  */
-test.describe('Wave 1 make-agnostic UI contracts', () => {
+test.describe('Make-agnostic UI contracts', () => {
 	test('renders meta.disclaimers next to MSRP, scopeLabel, UPSTREAM_WINDOW_CAP, windowSticker & onlineSales links', async ({
 		page
 	}) => {
@@ -274,7 +274,7 @@ test.describe('Wave 1 make-agnostic UI contracts', () => {
 		expect(secondModelCalls).toBe(callsBeforeRetry + 1);
 	});
 
-	test('model picker opens on the searched make, not the first alphabetical one (SRCH-001)', async ({
+	test('model picker opens on the searched make, not the first alphabetical one', async ({
 		page
 	}) => {
 		// The two-pane picker only renders at the desktop breakpoint; the phone sheet groups every make.
@@ -307,7 +307,7 @@ test.describe('Wave 1 make-agnostic UI contracts', () => {
 		}
 	});
 
-	test('CAT-005: a disabled commercial model renders its notice and sends zero inventory requests', async ({
+	test('a disabled commercial model renders its notice and sends zero inventory requests', async ({
 		page
 	}) => {
 		const inventoryRequests: string[] = [];

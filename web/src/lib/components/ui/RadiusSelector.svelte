@@ -21,7 +21,7 @@
 		mode?: 'field' | 'action';
 		/** Field mode: the radios' form field name. */
 		name?: string;
-		/** Field mode: id of the guidance tied to every radio (the SRCH-004 radius message). */
+		/** Field mode: id of the validation message tied to every radio. */
 		describedby?: string;
 		/** Action mode: the group's accessible name (it carries the unit; buttons read as their numbers). */
 		label?: string;

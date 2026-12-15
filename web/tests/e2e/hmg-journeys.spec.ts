@@ -19,7 +19,7 @@ import { expect, test, type Locator, type Page } from '@playwright/test';
 import { assertZeroHorizontalOverflow, installOfflineRoutes } from './helpers.ts';
 
 /**
- * Hyundai Motor Group lane journeys (MFR-HYU remaining models, MFR-KIA, MFR-GEN) on the offline
+ * Hyundai Motor Group journeys (Hyundai, Kia, Genesis) on the offline
  * fixture server: per-make search -> Builds / Map / Compare -> Window Sticker -> outbound links,
  * the picker's alphabetical make order, EV3 search, and a per-make outage.
  */
@@ -139,7 +139,7 @@ test.describe('Hyundai Motor Group journeys', () => {
 			const requestsOnLoad = inventoryRequests.length;
 			expect(requestsOnLoad).toBeGreaterThan(0);
 			await expect(page).toHaveTitle(`${journey.label} Inventory | The EV Finder`);
-			// CAT-004: results are make-specific data, never make-specific UI.
+			// Results are make-specific data, never make-specific UI.
 			await expect(page.getByRole('button', { name: `Show only ${journey.label}` })).toBeVisible();
 
 			// Builds view renders upstream vehicle images from this make's image host.
@@ -231,7 +231,7 @@ test.describe('Hyundai Motor Group journeys', () => {
 			await expect(dialog).toBeHidden();
 			await expect((await resultRows(page)).first()).toBeVisible();
 
-			// NFR-004: only analytics, basemap, and this make's image hosts are contacted; ZIP never leaks.
+			// Only analytics, basemap, and this make's image hosts are contacted; ZIP never leaks.
 			const allowed = [...ALLOWED_HOSTS, ...journey.imageHosts];
 			for (const host of externalHosts) {
 				expect(
@@ -300,7 +300,7 @@ test.describe('Hyundai Motor Group journeys', () => {
 			await page.goto(`/inventory/${journey.make}/${journey.model}?zip=99950&radius=100`);
 			const alert = page.getByRole('alert').filter({ hasText: "Hmm, There's Been an Error" });
 			await expect(alert).toBeVisible();
-			// NFR-002 / MSG-001: the failure is reported as an error with Retry, never as "no inventory".
+			// The failure is reported as an error with Retry, never as "no inventory".
 			await expect(alert).toContainText(`${journey.label.split(' ')[0]} inventory`);
 			await expect(alert.getByRole('button', { name: 'Retry' })).toBeVisible();
 			await expect(page.getByRole('heading', { name: /No Inventory Available/i })).toHaveCount(0);

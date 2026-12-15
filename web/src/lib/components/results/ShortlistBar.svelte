@@ -31,7 +31,7 @@
 		wasOpen = open && count > 0;
 	});
 
-	// DET-002 / VIEW-006: fetch per-VIN details (via shared session cache) when Comparator opens so
+	// Fetch per-VIN details (via shared session cache) when Comparator opens so
 	// EPA range, horsepower and longest-range winner highlights populate without opening each sticker first.
 	$effect(() => {
 		if (!shortlist.open || list.length === 0) return;

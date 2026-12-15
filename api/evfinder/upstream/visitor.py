@@ -13,7 +13,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""Request-scoped visitor User-Agent (UPS-002, §9 Q42).
+"""Request-scoped visitor User-Agent.
 
 The API binds the searching visitor's ``User-Agent`` for the duration of an incoming request.
 The upstream transport reads it only for requests whose adapter declared

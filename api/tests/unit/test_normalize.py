@@ -13,7 +13,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""Unit tests for formatters, color_family, geo resolution, and normalization pipeline ([RES-001], [RES-003], [UPS-007], [UPS-008], [UPS-011])."""
+"""Unit tests for formatters, color_family, geo resolution, and normalization pipeline."""
 
 from __future__ import annotations
 
@@ -287,7 +287,7 @@ def test_pipeline_resolves_exterior_swatch_for_non_hyundai(catalog: Catalog) -> 
 def test_haversine_and_geo_ladder_and_sanity_demotion(
     tmp_path: Path, fixed_clock: FixedClock
 ) -> None:
-    # UPS-008: LA <-> NYC within 2400-2500 mi; same point is 0.
+    # LA <-> NYC within 2400-2500 mi; same point is 0.
     la_nyc = haversine_miles(34.0522, -118.2437, 40.7128, -74.0060)
     assert 2400 <= la_nyc <= 2500
     assert haversine_miles(34.0522, -118.2437, 34.0522, -118.2437) == pytest.approx(0.0)
@@ -486,7 +486,7 @@ def test_pipeline_year_window_drift_dedup_and_radius_filtering(
     assert narrowed.meta.returned == 2
     assert narrowed.meta.origin is None
 
-    # With ZIP centroids loaded, meta.origin carries {zip, lat, lng} and survives radius filtering (VIEW-004).
+    # With ZIP centroids loaded, meta.origin carries {zip, lat, lng} and survives radius filtering.
     geo_with_zip = GeoResolver(zip5={"90210": (34.100517, -118.41463)})
     with_origin = normalize_inventory(
         parsed=parsed,
@@ -514,7 +514,7 @@ def test_pipeline_year_window_drift_dedup_and_radius_filtering(
 
 
 def test_committed_offline_zip5_dataset_loads_major_us_zips() -> None:
-    """SRCH-007 / VIEW-004: committed offline US Census ZCTA dataset resolves search origins."""
+    """Committed offline US Census ZCTA dataset resolves search origins."""
     geo_dir = Path(__file__).resolve().parents[3] / "data" / "geo"
     resolver = GeoResolver.from_dir(geo_dir)
     assert (geo_dir / "zip5.csv.gz").is_file()
@@ -681,7 +681,7 @@ def test_extract_city_state_from_address(
         ),
     ],
 )
-def test_ups011_geo_ladder_all_rungs(
+def test_geo_ladder_all_rungs(
     tmp_path: Path,
     case_id: str,
     dealer_code: str,
@@ -689,7 +689,7 @@ def test_ups011_geo_ladder_all_rungs(
     geo_registry_allowed: bool,
     expected_precision: str,
 ) -> None:
-    """UPS-011: table-driven verification of every ladder rung (EXACT, ADDRESS, ZIP, CITY, NONE)."""
+    """Table-driven verification of every ladder rung (EXACT, ADDRESS, ZIP, CITY, NONE)."""
     del case_id
     geo_dir = tmp_path / "geo"
     (geo_dir / "dealers").mkdir(parents=True)
@@ -739,7 +739,7 @@ def test_ups011_geo_ladder_all_rungs(
 
 
 def test_committed_offline_places_and_dealer_registry_hygiene() -> None:
-    """UPS-011: committed places.csv.gz and dealers/*.json validate, exclude Ford, and carry no PII."""
+    """Committed places.csv.gz and dealers/*.json validate, exclude Ford, and carry no PII."""
     geo_dir = Path(__file__).resolve().parents[3] / "data" / "geo"
     places_path = geo_dir / "places.csv.gz"
     dealers_dir = geo_dir / "dealers"
@@ -798,7 +798,7 @@ def test_committed_offline_places_and_dealer_registry_hygiene() -> None:
         assert g_city.precision == "CITY", f"Expected CITY precision for {city}, {state}"
         assert g_city.lat is not None and g_city.lon is not None
 
-    # Committed Overture offline registries validate and resolve non-LA dealers offline (UPS-011).
+    # Committed Overture offline registries validate and resolve non-LA dealers offline.
     overture_files = sorted(dealers_dir.glob("*.overture.json.gz"))
     assert any(p.name == "hyundai.overture.json.gz" for p in overture_files)
     for path in overture_files:
@@ -841,7 +841,7 @@ def test_committed_offline_places_and_dealer_registry_hygiene() -> None:
 def test_overture_name_normalization_tiebreaks_sanity_fallback_and_unmatched_drift(
     tmp_path: Path, fixed_clock: FixedClock
 ) -> None:
-    """UPS-011 / Q37: name-primary matching, tie-breakers, candidate fallback, and privacy-safe drift."""
+    """Name-primary matching, tie-breakers, candidate fallback, and privacy-safe drift."""
     tokens, full_norm, compact = normalize_dealer_name(
         "AutoNation Hyundai O'Hare, LLC", make_slug="hyundai"
     )
