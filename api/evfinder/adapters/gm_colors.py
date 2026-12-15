@@ -27,7 +27,9 @@ from evfinder.adapters.base import DriftObservation
 
 GmBrandSlug = Literal["chevrolet", "gmc", "cadillac"]
 
-_PLACEHOLDER_TOKENS = frozenset({"null", "none", "undefined", "n/a", "tbd", "—", "-", "--"})
+_PLACEHOLDER_TOKENS = frozenset(
+    {"null", "none", "undefined", "n/a", "tbd", "other", "—", "-", "--"}
+)
 _GMDS_SUFFIX_RE = re.compile(r"gmds\d*$", re.IGNORECASE)
 _NOT_AVAILABLE_SUFFIX_RE = re.compile(
     r"\s*(?:[–—-]\s*not\s+available.*|\((?:no\s+longer|not)\s+available[^)]*\)|\([^)]*limited\s+availability[^)]*\))\s*$",
@@ -57,6 +59,7 @@ CADILLAC_EXTERIOR_COLORS: dict[str, str] = {
     "GAI": "Deep Space Metallic",
     "GSJ": "Flare Metallic",
     "GLG": "Midnight Steel Frost",
+    "G4T": "Cashmere",
 }
 
 CADILLAC_INTERIOR_COLORS: dict[str, str] = {

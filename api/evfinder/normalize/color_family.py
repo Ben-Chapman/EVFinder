@@ -83,7 +83,7 @@ _NAME_RULES: tuple[tuple[re.Pattern[str], ColorFamily], ...] = (
     ),
     (
         re.compile(
-            r"\b(gray|grey|charcoal|graphite|slate|ash|gun\s*metal(?:lic)?|titanium|pewter|steel|ecotronic|shooting star|gravity gold)\b"
+            r"\b(gray|grey|charcoal|graphite|slate|ash|gun\s*metal(?:lic)?|titanium|pewter|steel|panthera|ecotronic|shooting star|gravity gold)\b"
         ),
         "GRAY",
     ),
@@ -113,7 +113,7 @@ _NAME_RULES: tuple[tuple[re.Pattern[str], ColorFamily], ...] = (
     ),
     (
         re.compile(
-            r"\b(brown|beige|tan|bronze|copper|sand|taupe|khaki|espresso|mocha|walnut|chestnut|gold|champagne|terracotta)\b"
+            r"\b(brown|beige|tan|bronze|copper|sand|taupe|khaki|cashmere|espresso|mocha|walnut|chestnut|gold|champagne|terracotta)\b"
         ),
         "BROWN",
     ),
@@ -153,7 +153,7 @@ def classify_color_family(
 # two-tone names (e.g. "Saturn Black / Off-White" or "Black / Dark Green") resolve to
 # their distinctive upholstery tone while truly unknown strings return None.
 _INTERIOR_SWATCH_RULES: tuple[tuple[re.Pattern[str], str], ...] = (
-    (re.compile(r"\b(dark\s+green|forest\s+green|deep\s+green|cypress)\b"), "#2f3d34"),
+    (re.compile(r"\b(dark\s+green|forest|deep\s+green|cypress)\b"), "#2f3d34"),
     (re.compile(r"\b(olive|sage|moss|green)\b"), "#4a5c47"),
     (re.compile(r"\b(burgundy|bordeaux|merlot|oxblood|wine|dark\s+red)\b"), "#5c1f28"),
     (re.compile(r"\b(adrenaline\s+red|crimson|carmine|scarlet|red)\b"), "#8a222b"),
@@ -184,7 +184,7 @@ _INTERIOR_SWATCH_RULES: tuple[tuple[re.Pattern[str], str], ...] = (
     ),
     (
         re.compile(
-            r"\b(dark\s+gr[ae]y|charcoal|graphite|anthracite|basalt|slate|titanium|gun\s*metal(?:lic)?|iron)\b"
+            r"\b(dark\s+gr[ae]y|charcoal|graphite|granite|anthracite|basalt|slate|titanium|gun\s*metal(?:lic)?|iron)\b"
         ),
         "#43464b",
     ),
@@ -193,7 +193,12 @@ _INTERIOR_SWATCH_RULES: tuple[tuple[re.Pattern[str], str], ...] = (
         "#55575b",
     ),
     (re.compile(r"\b(gr[ae]y|pewter)\b"), "#8d9094"),
-    (re.compile(r"\b(black|ebony|obsidian|onyx|noir|nero|jet|midnight|carbon)\b"), "#1c1d20"),
+    (
+        re.compile(
+            r"\b(black|ebony|obsidian|onyx|noir|nero|jet|midnight|carbon|stealth|eclipse)\b"
+        ),
+        "#1c1d20",
+    ),
 )
 
 
@@ -277,7 +282,9 @@ _EXTERIOR_SHADE_RULES: dict[ColorFamily, tuple[tuple[re.Pattern[str], str], ...]
     ),
     "BROWN": (
         (
-            re.compile(r"\b(desert|sand|beige|tan|champagne|dune|khaki|taupe|parchment)\b"),
+            re.compile(
+                r"\b(desert|sand|beige|tan|champagne|cashmere|dune|khaki|taupe|parchment)\b"
+            ),
             "#bfb49f",
         ),
         (re.compile(r"\b(bronze|copper|espresso|mocha|walnut|chestnut|cognac|brown)\b"), "#6e4e37"),
