@@ -13,7 +13,8 @@ models:
     commercial: false
     supportedYears: [2025, 2026]
     showcase:
-      - {file: "2025-honda-prologue-1", focus: "50% 60%"}
+      - {file: "2024-honda-prologue-1", focus: "60% 58%"}
+      - {file: "2024-honda-prologue-2", focus: "44% 58%"}
     aliases: ["prologue", "honda prologue"]
     upstream:
       modelGroup: "prologue"
