@@ -19,6 +19,7 @@ dependencies = [
 
 [dependency-groups]
 dev = [
+  "duckdb>=1.2.0",
   "pyright>=1.1.414",
   "pytest>=9.2.0",
   "pytest-asyncio>=1.5.0",
