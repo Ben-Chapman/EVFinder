@@ -147,6 +147,100 @@
         }
       }
     },
+    "2024-honda-prologue-1": {
+      "sourceSha256": "729d1ed1adbebd17a6ee7c45cb2ee8178e6175be2234d23b7fe1437eab4da270",
+      "renditions": {
+        "480": {
+          "avif": {
+            "sha256": "a9f10b018e8875652623703b65053ab4e698ed8c363c9ded720c6ba2b7321326",
+            "bytes": 11704,
+            "quality": 58,
+            "ssim2": 75.22
+          },
+          "webp": {
+            "sha256": "4138748e0705a6e6a18e5452a65a2e66889f8d83bf068811d6d7147492bf7434",
+            "bytes": 14692,
+            "quality": 69,
+            "ssim2": 72.48
+          }
+        },
+        "960": {
+          "avif": {
+            "sha256": "f8ac565082f290f2c11d8b17c9f3cad33b7b51837694f979821f3167562e94ea",
+            "bytes": 30480,
+            "quality": 57,
+            "ssim2": 75.72
+          },
+          "webp": {
+            "sha256": "897a6d3662fcd6c6318b887acb83e01e3d7d2c1147b21584bd9f7d2f8b631296",
+            "bytes": 45206,
+            "quality": 77,
+            "ssim2": 72.71
+          }
+        },
+        "1600": {
+          "avif": {
+            "sha256": "00bcaea1dad7479d0e88b4fee23c5703152f3f7f78bbf4a99e6e4808b2dd1f9a",
+            "bytes": 61480,
+            "quality": 55,
+            "ssim2": 75.38
+          },
+          "webp": {
+            "sha256": "5dd26a3a573f1e7772a5ddf03452a38fb432a5ba6db4c928476d78b2dfa799bb",
+            "bytes": 102048,
+            "quality": 80,
+            "ssim2": 72.61
+          }
+        }
+      }
+    },
+    "2024-honda-prologue-2": {
+      "sourceSha256": "bb855d1ef8f9e0cfe8121fbd72d4f373c09e0e2029b0da75eddc552a96d653a2",
+      "renditions": {
+        "480": {
+          "avif": {
+            "sha256": "6fb1e20d612adb02fc736a64d058110a6cd71cbac974475fba228cb0488090f4",
+            "bytes": 11731,
+            "quality": 55,
+            "ssim2": 75.61
+          },
+          "webp": {
+            "sha256": "3df2766f022efd40e462380ea19fdbb5f8e51fb19597763c656173c409f084d3",
+            "bytes": 14896,
+            "quality": 59,
+            "ssim2": 72.39
+          }
+        },
+        "960": {
+          "avif": {
+            "sha256": "210db1e75e893cba8ba44a36e0d5992dd0b195926012ef48140efcabab4219ed",
+            "bytes": 32784,
+            "quality": 55,
+            "ssim2": 75.67
+          },
+          "webp": {
+            "sha256": "fbc90c8cc8f32ea418c2611e8301577704935fed52ee085a7fd7f70cfbfc033c",
+            "bytes": 47056,
+            "quality": 71,
+            "ssim2": 72.23
+          }
+        },
+        "1600": {
+          "avif": {
+            "sha256": "48d85f434135aca9df1787d1bd504c31096a087897791bf34239f10eae4dda9d",
+            "bytes": 70823,
+            "quality": 55,
+            "ssim2": 76.07
+          },
+          "webp": {
+            "sha256": "404add921213a1e52c6019b8e9b529a496267f0f3bd54212636e3dc2714bed27",
+            "bytes": 114246,
+            "quality": 77,
+            "ssim2": 72.86
+          }
+        }
+      }
+    },
     "2024-kia-ev9-2": {
       "sourceSha256": "da052ef5a47e4c7f0847c003c985d7f0dc2c5e2561ca0a119baa9f698688e843",
       "renditions": {
@@ -1130,53 +1224,6 @@
             "bytes": 204130,
             "quality": 82,
             "ssim2": 72.28
-          }
-        }
-      }
-    },
-    "2025-honda-prologue-1": {
-      "sourceSha256": "164df0c826c26d35cf09b3b42c603113558fe43b49bfa29be80dfc601a4c6dc8",
-      "renditions": {
-        "480": {
-          "avif": {
-            "sha256": "5e04163fbdd749957d42394fde24bd5934e29e43b648b82dee16efc5d7e938d9",
-            "bytes": 20430,
-            "quality": 60,
-            "ssim2": 76.21
-          },
-          "webp": {
-            "sha256": "e477ba6842501028fee3df20a723b0e0db4673e1b1764b81ac2bf8218639d2e7",
-            "bytes": 22522,
-            "quality": 70,
-            "ssim2": 72.22
-          }
-        },
-        "960": {
-          "avif": {
-            "sha256": "d229d94d2decd6fbb3e0af0400a66372c63a407eb52f6c85f5391ee299e43a2f",
-            "bytes": 53102,
-            "quality": 56,
-            "ssim2": 75.41
-          },
-          "webp": {
-            "sha256": "e5a1e67c07017f5997ead2e145d115801ccedc1e973f72d89f4cce308b05a012",
-            "bytes": 66828,
-            "quality": 76,
-            "ssim2": 73.07
-          }
-        },
-        "1600": {
-          "avif": {
-            "sha256": "d229d94d2decd6fbb3e0af0400a66372c63a407eb52f6c85f5391ee299e43a2f",
-            "bytes": 53102,
-            "quality": 56,
-            "ssim2": 75.41
-          },
-          "webp": {
-            "sha256": "e5a1e67c07017f5997ead2e145d115801ccedc1e973f72d89f4cce308b05a012",
-            "bytes": 66828,
-            "quality": 76,
-            "ssim2": 73.07
           }
         }
       }
