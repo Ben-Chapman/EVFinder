@@ -13,7 +13,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""ASGI request guard middleware (NFR-003, API-007, API-008)."""
+"""ASGI request guard middleware for edge auth, fetch-site checks, and rate limiting."""
 
 from __future__ import annotations
 
@@ -40,7 +40,7 @@ def _get_header(scope: Scope, name: bytes) -> str | None:
 
 
 class RequestGuardMiddleware:
-    """Enforces NFR-003 and API-008 checks prior to routing."""
+    """Enforces edge auth, fetch-site, and rate-limit checks prior to routing."""
 
     def __init__(self, app: ASGIApp, *, settings: Settings, rate_limiter: RateLimiter) -> None:
         self._app = app
@@ -56,7 +56,7 @@ class RequestGuardMiddleware:
             if settings.edge_auth_enabled and settings.edge_auth_secret
             else None
         )
-        # API-007: non-production configured origins are permitted cross-origin browser calls.
+        # Non-production configured origins are permitted cross-origin browser calls.
         self._allowed_cors_origins: frozenset[str] = (
             frozenset(o.rstrip("/") for o in settings.cors_origins)
             if settings.env != "production"
@@ -74,12 +74,10 @@ class RequestGuardMiddleware:
         state["request_id"] = request_id
         state["edge_authenticated"] = False
 
-        # API-008
         if path in _HEALTH_EXEMPT_PATHS:
             await self._forward_with_request_id(scope, receive, send, request_id)
             return
 
-        # NFR-003
         if self._auth_header_bytes is not None and self._auth_secret_bytes is not None:
             provided = _get_header(scope, self._auth_header_bytes)
             if provided is None or not hmac.compare_digest(
@@ -89,7 +87,7 @@ class RequestGuardMiddleware:
                 return
             state["edge_authenticated"] = True
 
-        # NFR-003: Sec-Fetch-Site on /api/* only (except explicitly configured non-prod CORS origins).
+        # Sec-Fetch-Site on /api/* only (except explicitly configured non-prod CORS origins).
         if path.startswith("/api/"):
             fetch_site = _get_header(scope, b"sec-fetch-site")
             if fetch_site is not None and fetch_site.strip().lower() not in _ALLOWED_FETCH_SITES:
@@ -104,7 +102,7 @@ class RequestGuardMiddleware:
                     await response(scope, receive, send)
                     return
 
-        # NFR-003: per-IP rate limit on /api/v1/*.
+        # Per-IP rate limit on /api/v1/*.
         if path.startswith("/api/v1/"):
             client_key = self._client_key(scope, authenticated=bool(state["edge_authenticated"]))
             allowed, retry_after = self._rate_limiter.allow(client_key)
@@ -122,7 +120,7 @@ class RequestGuardMiddleware:
         await self._forward_with_request_id(scope, receive, send, request_id)
 
     def _client_key(self, scope: Scope, *, authenticated: bool) -> str:
-        # NFR-003: trust CF-Connecting-IP only on authenticated requests.
+        # Trust CF-Connecting-IP only on authenticated requests.
         if authenticated:
             cf_ip = _get_header(scope, b"cf-connecting-ip")
             if cf_ip and cf_ip.strip():

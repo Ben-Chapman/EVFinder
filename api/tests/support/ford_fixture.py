@@ -15,7 +15,7 @@
 
 """Offline Ford agent-API routes for the Playwright fixture server and ASGI integration tests.
 
-Replays the scrubbed ``cassettes/ford`` recordings the way Ford's agent API behaves live (MFR-FRD):
+Replays the scrubbed ``cassettes/ford`` recordings the way Ford's agent API behaves live:
 nearest-50 ``/vehicles`` windows per nameplate and ZIP, ``/colors`` and ``/nameplates`` for the
 background caches, ``/vehicles/{vin}`` details for Mach-E, and the E-Transit quirk where
 ``/vehicles/{vin}`` answers 404 for vehicles that ``/vehicles`` still lists.
@@ -164,7 +164,7 @@ def register_ford_e2e_routes(transport: CassetteTransport) -> None:
 def enable_ford_catalog(catalog: Catalog) -> Catalog:
     """Return ``catalog`` with the Ford make and every non-retired model enabled.
 
-    The retired F-150 Lightning is left untouched so its CAT-006 unknown-slug path stays covered.
+    The retired F-150 Lightning is left untouched so its retired-model unknown-slug path stays covered.
     """
     makes = tuple(
         replace(

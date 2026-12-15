@@ -17,7 +17,7 @@
  */
 
 // Generates TypeScript wire types in web/src/lib/api/schema.generated.ts
-// from the published JSON Schema api/schema/api.schema.json (API-001, API-003, API-004).
+// from the published JSON Schema api/schema/api.schema.json.
 // Usage:
 //   node scripts/generate-api-types.mjs
 //   node scripts/generate-api-types.mjs --check

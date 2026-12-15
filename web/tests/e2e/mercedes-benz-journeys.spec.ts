@@ -24,7 +24,7 @@ import {
 } from './helpers.ts';
 
 /**
- * Mercedes-Benz E2E journeys (CAT-007, UPS-001) on the offline fixture server:
+ * Mercedes-Benz E2E journeys on the offline fixture server:
  * - Picker lists Mercedes-Benz alphabetically with all 11 passenger + Maybach BEVs
  * - CLA Electric search at 90210 -> paginated rows, swatches, MSRP disclaimer, Builds, exact Map pins
  * - Window Sticker for W1KFJ1DB4VJ094870 (packages/options, dealer details, VDP link, IRIS render)

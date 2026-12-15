@@ -18,7 +18,7 @@
 
 	// Dealer map: MapLibre is loaded only here. Pins are clustered in screen space so auto-mall
 	// neighbours merge into one multi-brand pin; clicking a pin focuses those dealers' vehicles.
-	// Basemap style URLs come from server config via /api/v1/catalog (NFR-007, VIEW-004).
+	// Basemap style URLs come from server config via /api/v1/catalog.
 	const results = useResults();
 
 	function styleUrlFor(mode: 'light' | 'dark'): string | null {
@@ -51,7 +51,7 @@
 
 	const dealersOpen = $derived(mapDealersPanel.open);
 
-	/** Server-resolved ZIP centroid from inventory meta.origin (SRCH-007, VIEW-004). Never geocoded in browser. */
+	/** Server-resolved ZIP centroid from inventory meta.origin. Never geocoded in browser. */
 	const origin = $derived.by(() => {
 		for (const key of results.query.models) {
 			const l = results.loads[key];
@@ -168,7 +168,7 @@
 	}
 
 	/**
-	 * VIEW-004 framing: fit all geolocated dealer pins PLUS the search origin; when no geolocated
+	 * Fit all geolocated dealer pins PLUS the search origin; when no geolocated
 	 * dealers are present, center on the origin at a zoom that frames the search-radius ring.
 	 */
 	function fit() {

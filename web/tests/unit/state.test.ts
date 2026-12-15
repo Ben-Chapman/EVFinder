@@ -60,7 +60,7 @@ const CATALOG_RESPONSE: CatalogResponse = {
 			name: 'Ford',
 			brandColor: '#003478',
 			enabled: false,
-			notice: { title: 'Ford Unavailable', body: 'Disabled via CAT-005.' },
+			notice: { title: 'Ford Unavailable', body: 'Temporarily disabled.' },
 			models: [
 				{
 					slug: 'mustang-mach-e',
@@ -255,7 +255,7 @@ describe('CatalogState', () => {
 			mapCatalogResponse({ ...CATALOG_RESPONSE, ...(defaultModelKey ? { defaultModelKey } : {}) });
 
 		expect(withDefault('hyundai/ioniq-6').defaultModelKey).toBe('hyundai/ioniq-6');
-		// CAT-005: a disabled or unknown configured default is never preselected.
+		// A disabled or unknown configured default is never preselected.
 		expect(withDefault('ford/mustang-mach-e').defaultModelKey).toBe('hyundai/ioniq-5');
 		expect(withDefault('hyundai/nope').defaultModelKey).toBe('hyundai/ioniq-5');
 		expect(withDefault().defaultModelKey).toBe('hyundai/ioniq-5');
@@ -307,8 +307,8 @@ describe('CatalogState', () => {
 	});
 });
 
-describe('ResultsState (SRCH-006, CAT-005, FLT-*, RES-*, MSG-001)', () => {
-	it('skips CAT-005 disabled models with zero fetch calls and sets allDisabled', async () => {
+describe('ResultsState', () => {
+	it('skips disabled models with zero fetch calls and sets allDisabled', async () => {
 		const fetcher = vi.fn();
 		const state = new ResultsState({ catalog: testCatalog, fetchInventory: fetcher });
 
@@ -327,7 +327,7 @@ describe('ResultsState (SRCH-006, CAT-005, FLT-*, RES-*, MSG-001)', () => {
 		expect(state.loads['ford/mustang-mach-e']?.state).toBe('disabled');
 	});
 
-	it('aborts stale searches and discards late responses (SRCH-006)', async () => {
+	it('aborts stale searches and discards late responses', async () => {
 		let resolveFirst!: (v: UiInventoryResponse) => void;
 		let capturedFirstSignal: AbortSignal | undefined;
 
@@ -369,7 +369,7 @@ describe('ResultsState (SRCH-006, CAT-005, FLT-*, RES-*, MSG-001)', () => {
 		expect(state.all.map((v) => v.vin)).toEqual(['KM8KRDDF0SU999999']);
 	});
 
-	it('isolates per-model errors and supports single-model retry and retryAll (MSG-001)', async () => {
+	it('isolates per-model errors and supports single-model retry and retryAll', async () => {
 		const reported: string[] = [];
 		let failIoniq6 = true;
 		const fetcher = vi.fn(async (make: string, model: string) => {
@@ -568,7 +568,7 @@ describe('ResultsState (SRCH-006, CAT-005, FLT-*, RES-*, MSG-001)', () => {
 			zip: '90210',
 			radius: 25,
 			view: 'table',
-			year: 2027 // Not in results -> pruned after settle with notice (URL-003, FLT-006)
+			year: 2027 // Not in results -> pruned after settle with notice
 		});
 
 		expect(state.prunedYearNotice).toBe(2027);
@@ -589,7 +589,7 @@ describe('ResultsState (SRCH-006, CAT-005, FLT-*, RES-*, MSG-001)', () => {
 		expect(state.mapDealers).toHaveLength(2);
 		expect(state.priceBounds).toEqual({ min: 48000, max: 55000 });
 
-		// Unified On lot toggle (FLT-001)
+		// Unified On lot toggle
 		state.toggleOnLot();
 		expect(state.onLot).toBe(true);
 		expect(state.filtered.map((v) => v.vin)).toEqual(['KM8KRDDF0SU000001']);
@@ -599,7 +599,7 @@ describe('ResultsState (SRCH-006, CAT-005, FLT-*, RES-*, MSG-001)', () => {
 		state.clearFilters();
 		expect(state.filtered).toHaveLength(3);
 
-		// Missing-field interior guard (FLT-003)
+		// Missing-field interior guard
 		state.toggle('interiors', 'hyundai/ioniq-5|Black');
 		expect(state.interiorGuard).toEqual(['Hyundai']);
 		expect(state.filtered).toHaveLength(2);
@@ -633,7 +633,7 @@ describe('ResultsState (SRCH-006, CAT-005, FLT-*, RES-*, MSG-001)', () => {
 		expect(state.filters.drivetrains).toEqual(['AWD']);
 	});
 
-	it('prunes absent facet selections after all models settle cleanly and promotes legacy ext color names (FLT-006)', async () => {
+	it('prunes absent facet selections after all models settle cleanly and promotes legacy ext color names', async () => {
 		const v1 = makeVehicle({
 			vin: 'KM8KRDDF0SU000011',
 			exteriorColor: 'Atlas White',
@@ -663,7 +663,7 @@ describe('ResultsState (SRCH-006, CAT-005, FLT-*, RES-*, MSG-001)', () => {
 	});
 });
 
-describe('ShortlistState & localStorage privacy (VIEW-006, NFR-004)', () => {
+describe('ShortlistState & localStorage privacy', () => {
 	beforeEach(() => {
 		localStorage.clear();
 		sessionStorage.clear();

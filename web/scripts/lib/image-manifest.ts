@@ -15,7 +15,7 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-// Manifest layer of the perceptual optimizer (CAT-001): the rendition constants, the SHA-256
+// Manifest layer of the perceptual optimizer: the rendition constants, the SHA-256
 // manifest schema, its reader/writer and the paths it describes.
 //
 // Deliberately free of `sharp` and of the native SSIMULACRA2 binding: `npm run prebuild`
@@ -35,10 +35,10 @@ export type ImageFormat = (typeof FORMATS)[number];
 /** Formats the encoder can emit: the two rendition formats plus mozjpeg for standalone .jpg. */
 export type EncodeFormat = ImageFormat | 'jpeg';
 
-/** SSIMULACRA2 score floor per format, as approved by the owner after the empirical benchmarks. */
+/** SSIMULACRA2 score floor per format. */
 export type TargetMap = Record<EncodeFormat, number>;
 
-/** AVIF carries modern browsers; WebP is the legacy fallback and only has to beat the old set. */
+/** AVIF carries modern browsers; WebP is the fallback format. */
 export const DEFAULT_TARGETS: TargetMap = { avif: 75, webp: 72, jpeg: 75 };
 
 export interface VariantRecord {

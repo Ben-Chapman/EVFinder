@@ -13,7 +13,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""Offline Audi cassette contract tests validated against api.schema.json ([TST-003], [MFR-AUD], [RES-001], [API-003], [API-004])."""
+"""Offline Audi cassette contract tests validated against api.schema.json."""
 
 from __future__ import annotations
 

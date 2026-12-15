@@ -43,7 +43,7 @@ async function maybePercySnapshot(page: Page, testInfo: TestInfo, name: string):
 	await percySnapshot(page, name);
 }
 
-test.describe('Visual regression baselines (TST-006, Playwright toHaveScreenshot)', () => {
+test.describe('Visual regression baselines (Playwright toHaveScreenshot)', () => {
 	for (const theme of ['light', 'dark'] as const) {
 		test(`landing page (${theme})`, async ({ page }, testInfo) => {
 			await prepVisualPage(page, theme);

@@ -5,7 +5,7 @@
 	import { MAX_RADIUS, plainName, resultsHref } from '#lib/url/codec.ts';
 	import RadiusSelector from '../ui/RadiusSelector.svelte';
 
-	// RES-007 state 1: the search ran and no selected model has a new vehicle in range. Worded from the search
+	// Empty inventory state: the search ran and no selected model has a new vehicle in range. Worded from the search
 	// that ran: `results.query` changes only when a new search runs, never while Edit search is being filled in.
 	// Each larger radius is that search again, wider (a new history entry: Back returns here). At the widest
 	// radius, Edit search is the way forward.

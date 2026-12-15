@@ -13,7 +13,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""Unit tests for VolkswagenAdapter ([MFR-VW], [UPS-005], [DET-003], [UPS-001], [UPS-003], [UPS-007], [UPS-008], [UPS-011])."""
+"""Unit tests for VolkswagenAdapter."""
 
 from __future__ import annotations
 
@@ -105,7 +105,7 @@ def test_vw_protocol_capabilities_km_conversion_and_pagination(catalog: Catalog)
     assert qs["t_cartype"] == ["N"]
     assert qs["t_manuf"] == ["BQ"]
     assert qs["t_model"] == ["BQIE"]
-    # ceil(10 * 1.60934) == 17 km; no upstream year filter sent (MFR-VW).
+    # ceil(10 * 1.60934) == 17 km; no upstream year filter sent.
     assert qs["t_geo"] == ["34.10052,-118.41463,17"]
     assert qs["sort"] == ["DISTANCE"]
     assert qs["sortdirection"] == ["ASC"]
@@ -238,7 +238,7 @@ def test_vw_ported_inventory_cases_km_regression_4motion_dealer_fields_and_fairb
             [UpstreamResponse(200, {"content-type": "text/html"}, b"<html>Error</html>")], q_la
         )
 
-    # 2. Ported volkswagen.test.js cases + live 2026 title-without-year + 4MOTION + CPO filter + window:
+    # 2. Trim/drivetrain mapping + live 2026 title-without-year + 4MOTION + CPO filter + window:
     cars = [
         # Row 0: base RWD, dealer_stock, empty color.in -> None (never "N/A"), dealer city/state/zip/phone.
         _make_vw_car(vin="1V2CRPE89TC001350"),
@@ -278,9 +278,9 @@ def test_vw_ported_inventory_cases_km_regression_4motion_dealer_fields_and_fairb
             vin="1V2CRPE89TC001354",
             cartype={"code": "U", "value": "Certified Pre-Owned"},
         ),
-        # Row 5: Out-of-window MY2024 -> dropped by normalize_inventory (UPS-008).
+        # Row 5: Out-of-window MY2024 -> dropped by normalize_inventory.
         _make_vw_car(vin="1V2CRPE89TC001355", modelyear={"value": "2024"}),
-        # Row 6: Unlisted MY2027 -> kept + UNLISTED_MODEL_YEAR drift (UPS-007).
+        # Row 6: Unlisted MY2027 -> kept + UNLISTED_MODEL_YEAR drift.
         _make_vw_car(vin="1V2CRPE89TC001356", modelyear={"value": "2027"}),
         # Row 7: Same VIN as row 0 -> deduplicated by the shared normalization pipeline.
         _make_vw_car(vin="1V2CRPE89TC001350", trimName="Duplicate Ignored"),
@@ -324,7 +324,7 @@ def test_vw_ported_inventory_cases_km_regression_4motion_dealer_fields_and_fairb
     assert v0.media.primary.profile_url is not None
     assert "Side_Left" in v0.media.primary.profile_url
 
-    # Dealer city, state, ZIP, phone, and EXACT coordinates emitted (MFR-VW).
+    # Dealer city, state, ZIP, phone, and EXACT coordinates emitted.
     dlr = inv.dealers["volkswagen:22507"]
     assert dlr.name == "Galpin VW Of San Fernando Valley"
     assert dlr.address == "15421 Roscoe Blvd"
@@ -367,7 +367,7 @@ def test_vw_ported_inventory_cases_km_regression_4motion_dealer_fields_and_fairb
     assert by_vin["1V2CRPE89TC001356"].model_year == 2027
     assert any(ev["driftKind"] == "UNLISTED_MODEL_YEAR" for ev in drift.events)
 
-    # 3. KM-conversion regression (MFR-VW): a 10-mile search sends 17 km (10.56 mi) upstream,
+    # 3. KM-conversion regression: a 10-mile search sends 17 km (10.56 mi) upstream,
     #    retains the ~8.93-mile dealer (North Hills), and excludes an ~11.0-mile dealer!
     q10 = AdapterQuery(model=id4, years=(2025, 2026), zip="90210", radius_mi=10, geo=origin_la)
     near_car = _make_vw_car(vin="1V2CRPE89TC001360")  # ~8.93 mi from 90210
@@ -423,7 +423,7 @@ async def test_discovery_rejects_oversized_host_labels(fixed_clock: FixedClock) 
             assert config == ("fallback.gsl.feature-app.io", "fallback-key")
 
 
-async def test_vw_ups005_bff_discovery_success_regex_miss_fetch_failure_and_ttl_expiry(
+async def test_vw_bff_discovery_success_regex_miss_fetch_failure_and_ttl_expiry(
     catalog: Catalog, fixed_clock: FixedClock
 ) -> None:
     make = catalog.make("volkswagen")
@@ -562,7 +562,7 @@ async def test_vw_detail_live_bff_car_get_and_ported_legacy_vin_cases(
     assert urlsplit(dreq.url).path == "/bff/car/get"
     assert qs["key"] == ["VVNBMjI1MDdWVzI2MDA5MA="]
 
-    # 1. Live /bff/car/get detail payload maps DET-003 sections in strict closed order.
+    # 1. Live /bff/car/get detail payload maps detail sections in strict closed order.
     bff_detail = _make_vw_car(
         vin=vin,
         carid="USA22507VW260090",
@@ -700,7 +700,7 @@ async def test_vw_detail_live_bff_car_get_and_ported_legacy_vin_cases(
     with pytest.raises(UpstreamStatusError):
         adapter.parse_detail(vin, UpstreamResponse(502, {}, b"Bad Gateway"))
 
-    # 2. Ported volkswagenVin.test.js cases (structured vehicle detail + null vehicle -> not_listed).
+    # 2. Structured vehicle detail + null vehicle -> not_listed.
     legacy_vin = "1V2CRPE85TC000927"
     legacy_resp = json_upstream_response(
         {
@@ -910,7 +910,7 @@ async def test_vw_prepare_timeout_records_alert_and_backoff_then_propagates_canc
 ) -> None:
     # The search service wraps prepare() in asyncio.wait_for; when discovery outlives the deadline
     # the adapter must alert + back off (so the next search uses fallback instead of re-requesting),
-    # while genuine cancellation still propagates (UPS-005).
+    # while genuine cancellation still propagates.
     drift = DriftTracker(clock=fixed_clock, version="2.0.0")
     adapter = VolkswagenAdapter(
         fallback_bff_host="v3-fallback.gsl.feature-app.io", fallback_api_key="cfg-key"

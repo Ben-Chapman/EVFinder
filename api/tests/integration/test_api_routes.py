@@ -13,7 +13,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""Full ASGI integration tests covering all routes, caching, resilience, validation, and security ([API-001..010], [UPS-002..004], [NFR-002], [NFR-003], [TST-007])."""
+"""Full ASGI integration tests covering all routes, caching, resilience, validation, and security."""
 
 from __future__ import annotations
 
@@ -33,6 +33,7 @@ from evfinder.clock import FixedClock
 from evfinder.upstream.types import UpstreamRequest, UpstreamResponse, UpstreamTimeoutError
 from tests.conftest import (
     CATALOG_DIR,
+    FAKE_RELAY_SETTINGS,
     RecordingTransport,
     json_upstream_response,
     load_cassette_bytes,
@@ -44,10 +45,10 @@ from tests.support.catalog_overrides import with_make_disabled
 
 
 def _disabled_make_catalog() -> tuple[Any, str, str]:
-    """A catalog copy with one make gated off (CAT-005), its make slug and a live model slug.
+    """A catalog copy with one make gated off, its make slug and a live model slug.
 
-    Lane-neutral: Wave 1 ships every make enabled, so the disabled-make contract is exercised
-    against a gated catalog copy instead of assuming the shipped catalog still has a disabled make.
+    Every shipped make is enabled, so the disabled-make contract is exercised against a gated
+    catalog copy instead of assuming the shipped catalog still has a disabled make.
     """
     catalog = load_catalog(CATALOG_DIR)
     make = next(m for m in catalog.makes if any(md.lifecycle != "retired" for md in m.models))
@@ -112,7 +113,7 @@ async def test_caching_singleflight_buckets_weak_etag_and_unknown_year_param(
     async with httpx2.AsyncClient(
         transport=httpx2.ASGITransport(app=app), base_url="http://testserver"
     ) as client:
-        # 10 concurrent identical misses trigger 1 upstream call (API-006 single-flight).
+        # 10 concurrent identical misses trigger 1 upstream call (single-flight).
         tasks = [
             asyncio.create_task(client.get("/api/v1/inventory/hyundai/ioniq-5?zip=90210&radius=30"))
             for _ in range(10)
@@ -143,7 +144,7 @@ async def test_caching_singleflight_buckets_weak_etag_and_unknown_year_param(
         assert r40.json()["meta"]["returned"] == 2
         assert r40.headers["etag"] != etag_30
 
-        # Unknown `year=1999` param is ignored and shares the cache entry (API-002, API-006).
+        # Unknown `year=1999` param is ignored and shares the cache entry.
         r_year = await client.get("/api/v1/inventory/hyundai/ioniq-5?zip=90210&radius=30&year=1999")
         assert r_year.status_code == 200
         assert len(transport.calls) == 1
@@ -389,7 +390,7 @@ async def test_validation_disabled_retired_and_fault_injection(
             assert r.status_code == 404
             err_validator.validate(r.json())
 
-        # Disabled make (CAT-005) -> 503, zero upstream calls (gated catalog copy, own transport).
+        # Disabled make -> 503, zero upstream calls (gated catalog copy, own transport).
         gated_catalog, disabled_make, disabled_model = _disabled_make_catalog()
         gated_transport = RecordingTransport(
             lambda _r, _t: json_upstream_response({"data": {"totalPages": 1, "items": []}})
@@ -526,7 +527,7 @@ async def test_vin_detail_resolution_codes_counters_and_validation(fixed_clock: 
         )
         assert r_304.status_code == 304
 
-        # Disabled make on VIN detail -> 503 (CAT-005 gated catalog copy).
+        # Disabled make on VIN detail -> 503 (gated catalog copy).
         gated_catalog, disabled_make, _ = _disabled_make_catalog()
         gated_transport = RecordingTransport(
             lambda _r, _t: json_upstream_response({"data": {"totalPages": 1, "items": []}})
@@ -544,7 +545,7 @@ async def test_vin_detail_resolution_codes_counters_and_validation(fixed_clock: 
         assert r_dis.status_code == 503
         assert len(gated_transport.calls) == 0
 
-    # Upstream 500 and timeout on VIN detail -> 502 and 504 with API-005 envelope.
+    # Upstream 500 and timeout on VIN detail -> 502 and 504 with error envelope.
     for fault_handler, expected in (
         (lambda _r, _t: UpstreamResponse(500, {}, b"err"), 502),
         (lambda _r, _t: (_ for _ in ()).throw(UpstreamTimeoutError("timeout")), 504),
@@ -656,6 +657,7 @@ async def test_security_edge_auth_sec_fetch_site_cf_ip_rate_limit_and_cors(
 ) -> None:
     prod_settings = make_test_settings(
         env="production",
+        **FAKE_RELAY_SETTINGS,
         edge_auth_enabled=True,
         edge_auth_header=TEST_AUTH_HEADER,
         edge_auth_secret=TEST_AUTH_TOKEN,
@@ -794,7 +796,7 @@ async def test_empty_year_window_short_circuit_and_vin_index_resolution(
     async with httpx2.AsyncClient(
         transport=httpx2.ASGITransport(app=app), base_url="http://testserver"
     ) as client:
-        # CAT-003 / API-002: empty window intersection makes zero upstream calls.
+        # Empty window intersection makes zero upstream calls.
         r_empty = await client.get("/api/v1/inventory/hyundai/ioniq-6?zip=90210&radius=25")
         assert r_empty.status_code == 200
         assert r_empty.json()["vehicles"] == []

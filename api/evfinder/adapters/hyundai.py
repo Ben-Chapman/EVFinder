@@ -13,7 +13,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""Hyundai BSI inventory and VIN-detail adapter (MFR-HYU, UPS-001, UPS-010)."""
+"""Hyundai BSI inventory and VIN-detail adapter."""
 
 from __future__ import annotations
 
@@ -179,7 +179,7 @@ def _parse_status(
         drift.append(DriftObservation(kind="UNMAPPED_STATUS_CODE", value=upper))
         return "UNKNOWN", upper
     status, label = mapped
-    # MFR-HYU: a DS vehicle with no planned date shows "Available Now".
+    # A DS vehicle with no planned date shows "Available Now".
     if upper == "DS" and planned_date is None:
         return status, "Available Now"
     return status, label
@@ -261,7 +261,7 @@ def _format_trim(item: dict[str, Any]) -> str | None:
 
 
 class HyundaiAdapter:
-    """Pure Hyundai BSI and vehicleDetails adapter implementing UPS-001."""
+    """Hyundai BSI and vehicleDetails adapter."""
 
     id = "hyundai"
     version = "1.0.0"
@@ -318,12 +318,12 @@ class HyundaiAdapter:
 
     def __init__(self, *, page_size: int = 24) -> None:
         if not 1 <= page_size <= 24:
-            raise ValueError("Hyundai BSI page_size must be between 1 and 24 (MFR-HYU).")
+            raise ValueError("Hyundai BSI page_size must be between 1 and 24.")
         self._page_size = page_size
 
     @classmethod
     def from_settings(cls, cfg: Settings) -> HyundaiAdapter:
-        """Build from application Settings (Stage 0 adapter registry extension point)."""
+        """Build from application Settings (per-adapter page size override)."""
         return cls(page_size=cfg.page_size_for(cls.id, cfg.hyundai_page_size))
 
     def _search_request(self, q: AdapterQuery, *, page: int) -> UpstreamRequest:
@@ -694,7 +694,7 @@ class HyundaiAdapter:
         planned_date: date | None,
         dt_label: str | None,
     ) -> list[DetailItem]:
-        """Build DET-003 items in closed section order without empty or placeholder entries."""
+        """Build detail items in closed section order without empty or placeholder entries."""
         items: list[DetailItem] = []
 
         def add(section: Any, label: str, value: str | None) -> None:

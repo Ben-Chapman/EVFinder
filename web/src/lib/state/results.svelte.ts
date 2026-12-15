@@ -15,7 +15,7 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-// Results state for one search (SRCH-006, FLT-001..006, RES-005..009, MSG-001).
+// Results state for one search.
 import { getContext, setContext } from 'svelte';
 import { ApiError, fetchInventory, isAbortError, reportClientError } from '../api/client.ts';
 import type {
@@ -130,7 +130,7 @@ const str = (a: string | null, b: string | null, dir: number): number =>
 
 const byDistance: Cmp = (a, b) => nullsLast(a.distanceMiles, b.distanceMiles);
 
-/** One sorter per SortKey and direction (RES-005). */
+/** One sorter per SortKey and direction. */
 export const SORTERS: Record<SortKey, (dir: SortDir) => Cmp> = {
 	distance: (d) => (a, b) =>
 		nullsLast(a.distanceMiles, b.distanceMiles, d) || nullsLast(effectivePrice(a), effectivePrice(b)),
@@ -224,13 +224,13 @@ export class ResultsState {
 		return out;
 	});
 
-	/** CAT-005 / SRCH-006: every selected model is disabled via catalog switch. */
+	/** Every selected model is disabled via catalog switch. */
 	allDisabled = $derived(
 		this.query.models.length > 0 &&
 			this.query.models.every((k) => this.loads[k]?.state === 'disabled')
 	);
 
-	/** MSG-001 / SRCH-006: every selected model failed to fetch. */
+	/** Every selected model failed to fetch. */
 	allFailed = $derived(
 		this.query.models.length > 0 &&
 			this.query.models.every((k) => this.loads[k]?.state === 'error')
@@ -246,7 +246,7 @@ export class ResultsState {
 			!this.query.models.some((k) => this.loads[k]?.state === 'ready')
 	);
 
-	/** RES-007 state 1: settled with zero vehicles and at least one model answered ready. */
+	/** Settled with zero vehicles and at least one model answered ready. */
 	noInventory = $derived(
 		this.settled &&
 			this.all.length === 0 &&
@@ -264,7 +264,7 @@ export class ResultsState {
 		return out;
 	});
 
-	/** FLT-001: On lot quick chip reflects Availability containing IN_STOCK. */
+	/** On lot quick chip reflects Availability containing IN_STOCK. */
 	get onLot(): boolean {
 		return this.filters.availability.includes('IN_STOCK');
 	}
@@ -333,7 +333,7 @@ export class ResultsState {
 		);
 	});
 
-	/** Option counts per facet, computed against every other active filter (FLT-002). */
+	/** Option counts per facet, computed against every other active filter. */
 	facetCounts = $derived.by(() => {
 		const f = this.filters;
 		const counts = {} as Record<FacetKey, Map<string, number>>;
@@ -388,7 +388,7 @@ export class ResultsState {
 
 	quickCount = $derived(Number(this.onLot) + Number(this.filters.belowMsrp));
 
-	/** FLT-003 missing-field guard: interior filter active while a selected make omits interiorColor. */
+	/** Missing-field guard: interior filter active while a selected make omits interiorColor. */
 	interiorGuard = $derived.by(() => {
 		if (!this.filters.interiors.length) return null;
 		const makes = this.query.models
@@ -471,7 +471,7 @@ export class ResultsState {
 
 	countFor = (key: string): number => this.all.filter((v) => v.modelKey === key).length;
 
-	// ---------- Lifecycle (SRCH-006, CAT-005, MSG-001) ----------
+	// ---------- Lifecycle ----------
 
 	async #fetchOne(key: string, token: number, signal: AbortSignal): Promise<void> {
 		const [makeSlug, modelSlug] = key.split('/');
@@ -516,7 +516,7 @@ export class ResultsState {
 	}
 
 	#pruneIfComplete(): void {
-		// FLT-006: prune absent URL-restored filter values only once every model settles with zero errors.
+		// Prune absent URL-restored filter values only once every model settles with zero errors.
 		if (
 			!this.query.models.length ||
 			!this.query.models.every((k) => {
@@ -606,7 +606,7 @@ export class ResultsState {
 		this.#controller = controller;
 		const token = ++this.#token;
 
-		// New search resets filters (FLT-006), except legacy /inventory/{year} preselects that year.
+		// New search resets filters, except legacy /inventory/{year} preselects that year.
 		this.filters = { ...emptyFilters(), years: query.year ? [query.year] : [] };
 		this.focusModel = null;
 		this.dealerFocus = null;
@@ -618,7 +618,7 @@ export class ResultsState {
 		for (const key of query.models) {
 			const entry = this.#catalog.get(key);
 			if (entry && !entry.enabled) {
-				// CAT-005: disabled makes/models make zero inventory requests.
+				// Disabled makes/models make zero inventory requests.
 				loads[key] = { state: 'disabled', notice: entry.notice };
 			} else {
 				loads[key] = { state: 'loading' };
@@ -632,7 +632,7 @@ export class ResultsState {
 		if (token === this.#token) this.#pruneIfComplete();
 	}
 
-	/** SRCH-006 / MSG-001: retry a single failed model without disturbing other models. */
+	/** Retry a single failed model without disturbing other models. */
 	async retry(key: string): Promise<void> {
 		if (!this.query.models.includes(key)) return;
 		const token = this.#token;
@@ -642,7 +642,7 @@ export class ResultsState {
 		if (token === this.#token) this.#pruneIfComplete();
 	}
 
-	/** MSG-001: retry all failed models in parallel. */
+	/** Retry all failed models in parallel. */
 	async retryAll(): Promise<void> {
 		const failed = this.query.models.filter((k) => this.loads[k]?.state === 'error');
 		if (!failed.length) return;
@@ -665,7 +665,7 @@ export class ResultsState {
 		this.filters = { ...this.filters, [facet]: next };
 	}
 
-	/** FLT-005: shared clear-all action (facets, quick toggles, price, unspec, dealer focus, Only). */
+	/** Shared clear-all action (facets, quick toggles, price, unspec, dealer focus, Only). */
 	clearFilters(): void {
 		this.filters = emptyFilters();
 		this.dealerFocus = null;
@@ -673,7 +673,7 @@ export class ResultsState {
 		this.prunedYearNotice = null;
 	}
 
-	// ---------- URL sync (URL-005) ----------
+	// ---------- URL sync ----------
 
 	readFilters(input: URLSearchParams | string): void {
 		const decoded = decodeFilterParams(input, this.query.models, this.query.year);
@@ -705,7 +705,7 @@ export class ResultsState {
 		this.query = { ...this.query, view };
 	}
 
-	/** RES-005: sort by `key`; picking the active key again flips direction. */
+	/** Sort by `key`; picking the active key again flips direction. */
 	setSort(key: SortKey, dir?: SortDir): void {
 		this.sortDir = dir ?? (this.sort === key ? (this.sortDir === 1 ? -1 : 1) : 1);
 		this.sort = key;

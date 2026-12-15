@@ -18,7 +18,7 @@
 import { expect, test } from '@playwright/test';
 import { assertZeroHorizontalOverflow, installOfflineRoutes } from './helpers.ts';
 
-test.describe('Map view full-width default and Dealers · N toggle (VIEW-004, §9 Q38)', () => {
+test.describe('Map view full-width default and Dealers · N toggle', () => {
 	test('map fills container by default, toggles right on desktop / below on iPhone, resizes & refits, persists in-session, resets on new session', async ({
 		page,
 		browser,

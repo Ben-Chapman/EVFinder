@@ -13,10 +13,10 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""Out-of-band cache warming for adapters that opt in via ``BackgroundRefreshable`` (MFR-FRD /colors).
+"""Out-of-band cache warming for adapters that opt in via ``BackgroundRefreshable``.
 
 Refreshes run only here (application start-up and a timer), never inside a user request, so a slow
-or failing upstream cannot delay or fail an inventory search (UPS-003, NFR-001).
+or failing upstream cannot delay or fail an inventory search.
 """
 
 from __future__ import annotations

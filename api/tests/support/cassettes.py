@@ -441,3 +441,12 @@ class CassetteTransport:
 
     def is_ready(self) -> bool:
         return not self._closed
+
+
+# Real Akamai edge block page and headers (Honda and Nissan answer this to blocked egress).
+AKAMAI_DENIED_HTML = (
+    b"<HTML><HEAD>\n<TITLE>Access Denied</TITLE>\n</HEAD><BODY>\n<H1>Access Denied</H1>\n \n"
+    b"You don't have permission to access the requested URL on this server.\n<P>\n"
+    b"Reference&#32;&#35;18&#46;1a2b3c4d&#46;1700000000&#46;abcdef\n</BODY>\n</HTML>\n"
+)
+AKAMAI_DENIED_HEADERS = {"server": "AkamaiGHost", "content-type": "text/html"}

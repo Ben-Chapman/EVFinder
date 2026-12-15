@@ -15,8 +15,8 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-// Pure URL codec (URL-001, URL-002, URL-003, URL-005, URL-008, SRCH-002..004, SRCH-008).
-// Zero Svelte or $app imports so unit tests can exercise it directly against shared TST-007 vectors.
+// Pure URL codec.
+// Zero Svelte or $app imports so unit tests can exercise it directly against shared test vectors.
 import type {
 	AvailabilityStatus,
 	CatalogLookup,
@@ -35,15 +35,15 @@ export const RADII = [10, 25, 50, 100, MAX_RADIUS] as const;
 export const MAX_MODELS = 5;
 export const SHORTLIST_MAX = 5;
 
-/** Browser tab / OpenGraph / manifest title text (Q34); intentionally split from in-page BRAND_NAME. */
+/** Browser tab / OpenGraph / manifest title text; intentionally split from in-page BRAND_NAME. */
 export const SITE_TITLE = 'The EV Finder';
-/** Visible logo, wordmark, footer, and in-page brand copy (Q25). */
+/** Visible logo, wordmark, footer, and in-page brand copy. */
 export const BRAND_NAME = 'The EVFinder';
 export const DEFAULT_TITLE = `${SITE_TITLE} | Find Your New Electric Vehicle`;
 export const DEFAULT_DESCRIPTION =
 	'Search new electric vehicle inventory from every major manufacturer near you. Compare up to five EVs at once.';
 
-/** SRCH-004 guidance beside controls. */
+/** Validation guidance beside controls. */
 export const ZIP_MESSAGE = 'Please enter a valid US ZIP Code.';
 export const RADIUS_MESSAGE = 'Choose a search radius.';
 export const MODELS_EMPTY_MESSAGE = 'Choose 1 to 5 vehicles to search.';
@@ -88,10 +88,10 @@ export const plainName = (name: string): string => name.replace(/[®™]/g, '');
 export const fullName = (m: Pick<CatalogModel, 'make' | 'model'>): string =>
 	`${m.make} ${m.model}`;
 
-/** SRCH-002: five digits from 00501 to 99950 (USPS range), leading zeros preserved. */
+/** Five digits from 00501 to 99950 (USPS range), leading zeros preserved. */
 export const isZip = (z: string): boolean => /^\d{5}$/.test(z) && Number(z) >= 501 && Number(z) <= 99950;
 
-/** SRCH-003: whole miles from 1 to 250. */
+/** Whole miles from 1 to 250. */
 export const isRadius = (r: number): boolean => Number.isInteger(r) && r >= 1 && r <= MAX_RADIUS;
 
 export interface ParsedRadius {
@@ -99,7 +99,7 @@ export interface ParsedRadius {
 	value: number;
 }
 
-/** Parse radius query value without clamping invalid numbers (SRCH-003/004). */
+/** Parse radius query value without clamping invalid numbers. */
 export function parseRadius(raw: string | null | undefined): ParsedRadius {
 	const trimmed = (raw ?? '').trim();
 	if (trimmed === '') return { state: 'default', value: DEFAULT_RADIUS };
@@ -113,7 +113,7 @@ export type LegacyYearOutcome =
 	| { outcome: 'redirect'; year: number }
 	| { outcome: 'not_year' };
 
-/** URL-003: evaluate legacy /inventory/{year}/... segment against the configured model-year window. */
+/** Evaluate legacy /inventory/{year}/... segment against the configured model-year window. */
 export function parseLegacyYear(
 	raw: string | null | undefined,
 	window: YearWindow = { first: 2025, last: 2027 }
@@ -125,7 +125,7 @@ export function parseLegacyYear(
 	return { outcome: 'redirect', year };
 }
 
-/** VIEW-001: parse view query param with fallback to stored preference, else 'table'. */
+/** Parse view query param with fallback to stored preference, else 'table'. */
 export function parseView(raw: string | null | undefined, fallback: View = 'table'): View {
 	if (!raw) return fallback;
 	return VALID_VIEWS[raw.trim().toLowerCase()] ?? fallback;
@@ -158,7 +158,7 @@ export function parseSearch(
 	const parsedRadius = parseRadius(q.get('radius'));
 	const view = parseView(q.get('view'), opts.preferredView ?? 'table');
 
-	// URL-003: a 3-segment /inventory/{year}/{make}/{model} with a non-year segment (e.g. `20x6`) is invalid.
+	// A 3-segment /inventory/{year}/{make}/{model} with a non-year segment (e.g. `20x6`) is invalid.
 	let year: number | null = null;
 	let legacyYearPath = false;
 	if (params.year !== undefined) {
@@ -214,7 +214,7 @@ export function parseSearch(
 	};
 }
 
-/** SRCH-008: page title for 0, 1, 2, or 3–5 models. */
+/** Page title for 0, 1, 2, or 3–5 models. */
 export function searchTitle(
 	models: readonly string[],
 	catalog: Pick<CatalogLookup, 'get'>
@@ -230,7 +230,7 @@ export function searchTitle(
 	return `${names[0]}, ${names[1]} + ${names.length - 2} More Inventory | ${SITE_TITLE}`;
 }
 
-/** SRCH-008: meta description for 0, 1, or 2–5 models. */
+/** Meta description for 0, 1, or 2–5 models. */
 export function searchDescription(
 	models: readonly string[],
 	catalog: Pick<CatalogLookup, 'get'>
@@ -252,7 +252,7 @@ export function searchDescription(
 }
 
 /**
- * Canonical search URL (URL-001, URL-005):
+ * Canonical search URL:
  * 1 model → /inventory/{make}/{model}?zip=…&radius=…&view=…
  * 2–5 models → /search?models=…&zip=…&radius=…&view=…
  * Always emits `view` so shared links show the sender's view rather than the recipient's preference.
@@ -279,7 +279,7 @@ export const makeSlugOf = (v: Pick<UiVehicle, 'modelKey'> & { makeSlug?: string 
 	v.makeSlug || v.modelKey.split('/')[0];
 
 /**
- * Vehicle-only share link (URL-008): `/search?vin={VIN}&make={makeSlug}[&ref={detailRef}]`.
+ * Vehicle-only share link: `/search?vin={VIN}&make={makeSlug}[&ref={detailRef}]`.
  * Built strictly from the record — never carries models, zip, radius, view, filters, sort or pins.
  */
 export function vehicleHref(
@@ -293,7 +293,7 @@ export function vehicleHref(
 	return `/search?${parts.join('&')}`;
 }
 
-/** Share Comparator link (VIEW-006, URL-005): models of compared vehicles + zip + radius + view + pins + compare=1. */
+/** Share Comparator link: models of compared vehicles + zip + radius + view + pins + compare=1. */
 export function comparatorHref(opts: {
 	models: readonly string[];
 	zip: string;
@@ -307,7 +307,7 @@ export function comparatorHref(opts: {
 	return `${base}&pins=${pins.join(',')}&compare=1`;
 }
 
-// ---------- Filter URL encoding & decoding (URL-005) ----------
+// ---------- Filter URL encoding & decoding ----------
 
 export interface Filters {
 	years: number[];
@@ -349,12 +349,12 @@ export const emptyFilters = (): Filters => ({
 	includeUnspecifiedInterior: false
 });
 
-/** Encode a single filter item for a comma-delimited URL-005 query value (single `%2C` for commas). */
+/** Encode a single filter item for a comma-delimited query value (single `%2C` for commas). */
 function encodeFilterItem(value: string): string {
 	return encodeURIComponent(value).replace(/%2F/gi, '/').replace(/%7E/gi, '~').replace(/%3A/gi, ':');
 }
 
-/** Encode a list of filter values joined by literal `,`, with internal commas as `%2C` (URL-005). */
+/** Encode a list of filter values joined by literal `,`, with internal commas as `%2C`. */
 export function encodeFilterList(values: readonly string[]): string {
 	return values.map(encodeFilterItem).join(',');
 }
@@ -381,7 +381,7 @@ function getRawParamValues(rawSearch: string, key: string): string[] {
 	return out;
 }
 
-/** Decode a comma-separated list of raw percent-encoded values (URL-005: `,` splits, `%2C` is literal comma). */
+/** Decode a comma-separated list of raw percent-encoded values (`,` splits, `%2C` is literal comma). */
 export function decodeRawFilterList(rawValues: readonly string[]): string[] {
 	const out: string[] = [];
 	const seen = new Set<string>();
@@ -432,7 +432,7 @@ function normalizeColorFamilyToken(token: string): string | null {
 	return null;
 }
 
-/** Parse canonical URL-005 filter/view params plus legacy aliases from a raw search string or URLSearchParams. */
+/** Parse canonical filter/view params plus legacy aliases from a raw search string or URLSearchParams. */
 export function decodeFilterParams(
 	input: URLSearchParams | string,
 	validModels: readonly string[],
@@ -460,7 +460,7 @@ export function decodeFilterParams(
 
 	const f = emptyFilters();
 
-	// Years: canonical `years`, prototype alias `yr`
+	// Years: canonical `years`, short alias `yr`
 	const rawYears = listOf('years', 'yr');
 	f.years = rawYears.map(Number).filter((y) => Number.isInteger(y) && y >= 2000 && y <= 2100);
 	if (!f.years.length && preselectYear != null) f.years = [preselectYear];
@@ -487,7 +487,7 @@ export function decodeFilterParams(
 	f.drivetrains = listOf('drive', 'dri').map((d) => d.toUpperCase());
 	if (sp.get('awd') === '1' && !f.drivetrains.includes('AWD')) f.drivetrains.push('AWD');
 
-	// Availability: canonical `avail`, legacy `inv`, `instock=1`, prototype `lot=1`
+	// Availability: canonical `avail`, legacy `inv`, `instock=1`, short alias `lot=1`
 	const rawAvail = listOf('avail', 'inv');
 	const availSet = new Set<AvailabilityStatus>();
 	for (const a of rawAvail) {
@@ -522,10 +522,10 @@ export function decodeFilterParams(
 		if (Number.isFinite(pri) && pri > 0) f.maxPrice = pri;
 	}
 
-	// Below MSRP: canonical `below=1`, prototype `blw=1`
+	// Below MSRP: canonical `below=1`, short alias `blw=1`
 	f.belowMsrp = sp.get('below') === '1' || sp.get('blw') === '1';
 
-	// Include unspecified: canonical `unspec=interior`, prototype `intu=1`
+	// Include unspecified: canonical `unspec=interior`, short alias `intu=1`
 	const unspec = listOf('unspec').map((s) => s.toLowerCase());
 	f.includeUnspecifiedInterior = unspec.includes('interior') || sp.get('intu') === '1';
 
@@ -541,7 +541,7 @@ export function decodeFilterParams(
 		}
 	}
 
-	// Group builds: canonical `group=0`, prototype `grp=0`
+	// Group builds: canonical `group=0`, short alias `grp=0`
 	const groupBuilds = sp.get('group') !== '0' && sp.get('grp') !== '0';
 
 	// Model isolation: canonical `only`, legacy `veh`
@@ -551,7 +551,7 @@ export function decodeFilterParams(
 	return { filters: f, sort, sortDir, groupBuilds, focusModel };
 }
 
-/** Build the canonical URL-005 query-string fragment for filter, sort, group, only, vin, pins, compare. */
+/** Build the canonical query-string fragment for filter, sort, group, only, vin, pins, compare. */
 export function buildResultsUrl(opts: {
 	models: readonly string[];
 	zip: string;
@@ -575,7 +575,7 @@ export function buildResultsUrl(opts: {
 	const extras: [string, string][] = [];
 	const f = opts.filters;
 
-	// Remaining keys sorted alphabetically (URL-001)
+	// Remaining keys sorted alphabetically
 	if (f.availability.length) extras.push(['avail', encodeFilterList(f.availability)]);
 	if (f.belowMsrp) extras.push(['below', '1']);
 	if (f.families.length) {

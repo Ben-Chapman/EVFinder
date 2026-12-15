@@ -27,9 +27,9 @@ import {
 } from './helpers.ts';
 
 /**
- * MINI E2E journeys (MFR-MINI) on the offline fixture server: landing picker → Countryman SE ALL4
+ * MINI E2E journeys on the offline fixture server: landing picker → Countryman SE ALL4
  * search → Builds / Map / Compare → Window Sticker → outbound dealer link, the empty state, and
- * NFR-005 phone-width overflow (TST-005, TST-006).
+ * phone-width overflow.
  */
 
 const MINI_IMAGE_HOST = 'mini.assets.shiftdigitalinventory.com';
@@ -77,14 +77,14 @@ test.describe('MINI core E2E journeys', () => {
 		expect(await rows.count()).toBeGreaterThan(0);
 		expect(inventoryRequests.length).toBe(1);
 
-		// Builds: dealer photos are hotlinked from the adapter's declared image host (NFR-003).
+		// Builds: dealer photos are hotlinked from the adapter's declared image host.
 		await page.getByRole('tab', { name: 'Builds' }).click();
 		await expect(page).toHaveURL(/view=builds/);
 		const cardImg = page.locator('.media.card img.render').first();
 		await expect(cardImg).toBeVisible();
 		await expect(cardImg).toHaveAttribute('src', new RegExp(`^https://${MINI_IMAGE_HOST}/`));
 
-		// Map: MINI reports dealer coordinates, so pins carry EXACT precision (UPS-011).
+		// Map: MINI reports dealer coordinates, so pins carry EXACT precision.
 		await page.getByRole('tab', { name: 'Map' }).click();
 		await expect(page).toHaveURL(/view=map/);
 		await expect(page.getByRole('region', { name: 'Dealer map' })).toBeVisible();
@@ -115,7 +115,7 @@ test.describe('MINI core E2E journeys', () => {
 		).toEqual([]);
 		expect(consoleErrors).toEqual([]);
 
-		// Compare: sorting never refetches (URL-004).
+		// Compare: sorting never refetches.
 		await page.getByRole('tab', { name: 'Compare' }).click();
 		await expect(page).toHaveURL(/view=table/);
 		if (await isWideLayout(page)) {
@@ -126,7 +126,7 @@ test.describe('MINI core E2E journeys', () => {
 		await expect(page).toHaveURL(/sort=price/);
 		expect(inventoryRequests.length).toBe(1);
 
-		// Window Sticker: VIN, MSRP and the outbound dealer listing (DET-004).
+		// Window Sticker: VIN, MSRP and the outbound dealer listing.
 		await openFirstVehicle(page);
 		const dialog = page.getByRole('dialog');
 		await expect(dialog).toBeVisible();
@@ -186,7 +186,7 @@ test.describe('MINI core E2E journeys', () => {
 		await expect(radiusGroup.getByRole('button', { name: '50', exact: true })).toBeEnabled();
 	});
 
-	test('NFR-005: MINI results and Window Sticker never overflow phone widths', async ({ page }) => {
+	test('MINI results and Window Sticker never overflow phone widths', async ({ page }) => {
 		test.slow();
 		await installOfflineRoutes(page);
 

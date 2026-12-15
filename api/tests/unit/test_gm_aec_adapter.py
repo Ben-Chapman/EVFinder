@@ -13,7 +13,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""Unit tests for shared GM AEC inventory adapter ([MFR-CHE], [MFR-GMC], [MFR-CAD], [UPS-001], [UPS-002], [UPS-003], [UPS-007], [UPS-008], [UPS-010], [CAT-001], [CAT-003])."""
+"""Unit tests for shared GM AEC inventory adapter."""
 
 from __future__ import annotations
 
@@ -26,7 +26,6 @@ from pydantic import SecretStr
 
 from evfinder.adapters.base import Adapter, AdapterQuery
 from evfinder.adapters.gm_aec import (
-    GM_RELAY_KEY_HEADER,
     CadillacAdapter,
     ChevroletAdapter,
     GmAecAdapter,
@@ -38,6 +37,7 @@ from evfinder.core.observability import DriftTracker
 from evfinder.normalize.geo import GeoResolver
 from evfinder.normalize.pipeline import normalize_inventory
 from evfinder.settings import Settings
+from evfinder.upstream.relay import RELAY_KEY_HEADER
 from evfinder.upstream.types import (
     UpstreamPayloadError,
     UpstreamResponse,
@@ -150,7 +150,7 @@ def test_gm_adapters_satisfy_protocol_capabilities_and_honest_headers(catalog: C
         req = reqs[0]
         assert req.method == "POST"
         assert req.url.endswith("/aec-cp-discovery-api/p/v1/vehicles/search")
-        # UPS-002 honest headers: no forged browser UA, Origin, or Referer.
+        # Honest headers: no forged browser UA, Origin, or Referer.
         lower_hdrs = {k.lower(): v for k, v in req.headers.items()}
         assert "user-agent" not in lower_hdrs
         assert "referer" not in lower_hdrs
@@ -175,14 +175,14 @@ def test_gm_relay_routes_every_call_through_the_worker_with_its_key(
     catalog: Catalog,
     adapter_cls: type[ChevroletAdapter | GmcAdapter | CadillacAdapter],
 ) -> None:
-    """§9 Q41: with a relay configured, search, facets and detail go to the Worker on GM's path."""
+    """With a relay configured, search, facets and detail go to the Worker on GM's path."""
     direct = adapter_cls.from_settings(Settings(env="test", edge_auth_enabled=False))
     relayed = adapter_cls.from_settings(
         Settings(
             env="test",
             edge_auth_enabled=False,
-            gm_relay_url="https://gm-relay.example.workers.dev/",
-            gm_relay_key=SecretStr("k3y"),
+            relay_url="https://gm-relay.example.workers.dev/",
+            relay_key=SecretStr("k3y"),
         )
     )
     make = catalog.make(relayed.id)
@@ -198,12 +198,14 @@ def test_gm_relay_routes_every_call_through_the_worker_with_its_key(
     brand_path = f"/{relayed.id}/shopping/api/"
     for d, r in zip(calls(direct), calls(relayed), strict=True):
         assert d.url.startswith(f"https://www.{relayed.id}.com{brand_path}")
-        assert GM_RELAY_KEY_HEADER not in d.headers
+        assert RELAY_KEY_HEADER not in d.headers
         assert r.url == d.url.replace(
             f"https://www.{relayed.id}.com", "https://gm-relay.example.workers.dev"
         )
-        assert r.headers == {**d.headers, GM_RELAY_KEY_HEADER: "k3y"}
+        assert r.headers == {**d.headers, RELAY_KEY_HEADER: "k3y"}
         assert r.json_body == d.json_body
+        # GM answers the genuine python-httpx2 UA through the relay; it never forwards the visitor's.
+        assert not r.forward_user_agent
     assert "k3y" not in repr(relayed._relay)
 
 
@@ -224,7 +226,7 @@ def test_gm_request_builder_handles_cadillac_v_series_bolt_and_missing_upstream(
     assert bolt_req.json_body["filters"]["model"] == {"values": ["bolt"]}
     assert bolt_req.json_body["filters"]["year"] == {"values": ["2027"]}
 
-    # BrightDrop 400/600 are disabled via CAT-005 notice and carry no upstream code.
+    # BrightDrop 400/600 are disabled with a notice and carry no upstream code.
     bd400 = chevy.model("brightdrop-400")
     assert bd400 is not None
     assert bd400.enabled is False
@@ -281,7 +283,7 @@ def test_gm_pagination_facets_scheduling_and_cursor_termination(catalog: Catalog
     empty_resp = json_upstream_response({"status": "success", "data": {"count": 0, "hits": []}})
     assert adapter.next_requests(empty_resp, q, max_pages=10) == []
 
-    # 2. Single-page small result (count <= 20) -> schedules year-less /facets only (fixes MFR-CAD <= 20 defect).
+    # 2. Single-page small result (count <= 20) -> schedules year-less /facets only.
     single_resp = json_upstream_response(
         {
             "status": "success",
@@ -330,7 +332,7 @@ def test_gm_pagination_facets_scheduling_and_cursor_termination(catalog: Catalog
     capped = adapter.next_requests(large_resp, q, max_pages=3)
     assert len(capped) == 3
 
-    # 4. Repeating cursor or stuck non-empty cursor with 0 hits terminates pagination (UPS-003).
+    # 4. Repeating cursor or stuck non-empty cursor with 0 hits terminates pagination.
     assert adapter.next_requests(p1_resp, q, max_pages=10, seen_tokens={"CURSOR_P1"}) == [
         follow_ups[0]
     ]
@@ -355,7 +357,7 @@ def test_gm_inventory_parsing_statuses_dates_recalls_non_bev_and_ported_gmc_case
     q = AdapterQuery(model=hummer, years=(2025, 2026), zip="90210", radius_mi=100)
 
     hits = [
-        # 1. Standard Available Now hit (ported gmc.test.js).
+        # 1. Standard Available Now hit.
         _make_gm_hit(id="1GT4EADD1TU603414", year="2025"),
         # 2. In Transit hit with GM's English month date "December 16, 2026".
         _make_gm_hit(
@@ -375,21 +377,21 @@ def test_gm_inventory_parsing_statuses_dates_recalls_non_bev_and_ported_gmc_case
             year="2026",
             status={"deleted": False, "value": "Ready To Ship To Dealer"},
         ),
-        # 4. CentralStock with missing status -> IN_TRANSIT, "In Transit" (MFR-CAD).
+        # 4. CentralStock with missing status -> IN_TRANSIT, "In Transit".
         _make_gm_hit(
             id="1GT4EBDD8TU606206",
             year="2026",
             status=None,
             stockDetails={"type": "CentralStock", "condition": "NEW"},
         ),
-        # 5. Recalled vehicle (status=None, recall.isRecalled=True) -> KEPT & UNLABELLED (UPS-008, §9 Q3).
+        # 5. Recalled vehicle (status=None, recall.isRecalled=True) -> KEPT & UNLABELLED.
         _make_gm_hit(
             id="1GT4EBDD8TU606207",
             year="2026",
             status=None,
             recall={"isRecalled": True, "value": "Temporarily Unavailable"},
         ),
-        # 6. Missing pricing, driveType, variant, distance -> clean nulls/UNKNOWN (ported gmc.test.js).
+        # 6. Missing pricing, driveType, variant, distance -> clean nulls/UNKNOWN.
         _make_gm_hit(
             id="1GT4EBDD8TU606208",
             year="2026",
@@ -403,13 +405,13 @@ def test_gm_inventory_parsing_statuses_dates_recalls_non_bev_and_ported_gmc_case
         ),
         # 7. Unlisted model year 2027 (hummer query only passed (2025, 2026); model supported_years patched below).
         _make_gm_hit(id="1GT4EBDD8TU606209", year="2027"),
-        # 8. Out-of-window model year 2024 -> dropped by normalize_inventory (UPS-008).
+        # 8. Out-of-window model year 2024 -> dropped by normalize_inventory.
         _make_gm_hit(id="1GT4EBDD8TU606210", year="2024"),
-        # 9. Non-BEV vehicle -> excluded by adapter (CAT-001).
+        # 9. Non-BEV vehicle -> excluded by adapter.
         _make_gm_hit(id="1GT4EBDD8TU606211", year="2026", fuelType="Gasoline Fuel"),
         _make_gm_hit(id="1GT4EBDD8TU606212", year="2026", fuelType="Plug-In Electric/Gas"),
-        # 10. Duplicate VIN across page 2 -> deduplicated (UPS-003).
-        # 11. Unmapped status string -> UNKNOWN + drift (UPS-007).
+        # 10. Duplicate VIN across page 2 -> deduplicated.
+        # 11. Unmapped status string -> UNKNOWN + drift.
         _make_gm_hit(
             id="1GT4EBDD8TU606213",
             year="2026",
@@ -560,7 +562,7 @@ def test_gm_empty_forms_not_found_and_challenge_html_rejection(catalog: Catalog)
         adapter.parse([json_upstream_response({"status": "success", "data": "bad"})], q)
 
 
-async def test_gm_vin_detail_det003_sections_range_label_and_mpge_guard(
+async def test_gm_vin_detail_sections_range_label_and_mpge_guard(
     catalog: Catalog, fixed_clock: FixedClock
 ) -> None:
     chevy_adapter = ChevroletAdapter()
@@ -592,7 +594,7 @@ async def test_gm_vin_detail_det003_sections_range_label_and_mpge_guard(
     assert "user-agent" not in lower_hdrs
 
     # 1. Chevrolet detail with min..max batteryRange (285..319) and bogus 10 MPG placeholder:
-    # MFR-CHE requires "{min}–{max} miles" under "EPA Est. Range" (not "MPG"), and bogus 10 MPG omitted!
+    # Chevrolet requires "{min}–{max} miles" under "EPA Est. Range" (not "MPG"), and bogus 10 MPG omitted!
     chevy_payload = {
         "status": "success",
         "data": {
@@ -682,7 +684,7 @@ async def test_gm_vin_detail_det003_sections_range_label_and_mpge_guard(
         "https://cgi.chevrolet.com/img2.jpg",
     ]
 
-    # Closed section order invariant & DET-003 cleanliness checks.
+    # Closed section order invariant & detail cleanliness checks.
     section_indices = [
         CLOSED_SECTION_ORDER.index(it.section) for it in parsed_chevy.items if it.section
     ]

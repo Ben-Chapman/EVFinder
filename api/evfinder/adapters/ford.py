@@ -13,7 +13,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""Ford official agent inventory and VIN-detail adapter (MFR-FRD, UPS-001, UPS-002, UPS-010)."""
+"""Ford official agent inventory and VIN-detail adapter."""
 
 from __future__ import annotations
 
@@ -224,7 +224,7 @@ def _normalize_us_state(raw: Any) -> str | None:
 
 
 def _preserve_unchanged_https_url(raw: Any) -> str | None:
-    """Validate an https URL while keeping its exact characters untouched (UPS-010)."""
+    """Validate an https URL while keeping its exact characters untouched."""
     if not isinstance(raw, str):
         return None
     s = raw.strip()
@@ -237,7 +237,7 @@ def _preserve_unchanged_https_url(raw: Any) -> str | None:
 
 
 def extract_vdp_dealer_info(vdp_url: str | None) -> tuple[str | None, str | None]:
-    """Extract ``(dealer_code_5digit, dealer_zip5)`` from a Ford ``vdpUrl`` (MFR-FRD)."""
+    """Extract ``(dealer_code_5digit, dealer_zip5)`` from a Ford ``vdpUrl``."""
     if not vdp_url:
         return None, None
     m = _VDP_DEALER_RE.search(vdp_url)
@@ -268,7 +268,7 @@ def extract_paint_code_from_image_url(image_url: str | None) -> str | None:
 
 @dataclass(frozen=True, slots=True)
 class FordNameplateEntry:
-    """Entry from Ford's ``GET /nameplates`` directory (MFR-FRD, CAT-001, TST-004)."""
+    """Entry from Ford's ``GET /nameplates`` directory."""
 
     slug: str
     display_name: str
@@ -278,7 +278,7 @@ class FordNameplateEntry:
 
 
 class FordColorsCache:
-    """In-memory 1-hour background-refreshed paint-code palette per nameplate (MFR-FRD).
+    """In-memory 1-hour background-refreshed paint-code palette per nameplate.
 
     Never queries upstream on the user search path; cache misses return ``(None, drift_kind)``.
     """
@@ -352,7 +352,7 @@ def _parse_drivetrain(raw_dt: str | None, drift: list[DriftObservation]) -> tupl
 
 
 def _is_bev_record(item: dict[str, Any]) -> bool:
-    """Exclude non-BEV nameplates or combustion/hybrid powertrains (CAT-001, §9 Q13)."""
+    """Exclude non-BEV nameplates or combustion/hybrid powertrains."""
     nameplate = _clean_str(item.get("nameplate"))
     if nameplate and nameplate.lower() not in _BEV_NAMEPLATES:
         return False
@@ -516,7 +516,7 @@ def _extract_detail_media(images: Any) -> tuple[Media, DetailMedia | None, str |
 
 
 class FordAdapter:
-    """Pure Ford agent inventory and VIN-detail adapter implementing UPS-001."""
+    """Ford agent inventory and VIN-detail adapter."""
 
     id = "ford"
     version = "1.0.0"
@@ -576,7 +576,7 @@ class FordAdapter:
         colors_cache: FordColorsCache | None = None,
     ) -> None:
         if not 1 <= page_size <= FORD_RESULT_WINDOW_CAP:
-            raise ValueError("Ford page_size must be between 1 and 50 (MFR-FRD).")
+            raise ValueError("Ford page_size must be between 1 and 50.")
         self._page_size = page_size
         self._fallback_ua = f"EVFinder/{app_version} (+https://theevfinder.com)"
         self._colors_cache = colors_cache if colors_cache is not None else FordColorsCache()
@@ -634,7 +634,7 @@ class FordAdapter:
         nameplates: tuple[str, ...] = tuple(_BEV_NAMEPLATES),
         read_timeout: float | None = None,
     ) -> dict[str, dict[str, str]]:
-        """Refresh the 1-hour ``/colors`` cache out-of-band (background job, MFR-FRD).
+        """Refresh the 1-hour ``/colors`` cache out-of-band.
 
         One nameplate failing never skips the others: every palette is attempted, and the first
         upstream failure is re-raised afterwards so the caller logs it and retries soon.
@@ -673,7 +673,7 @@ class FordAdapter:
         await self.refresh_colors(transport=transport, read_timeout=read_timeout)
 
     def build_nameplates_request(self) -> UpstreamRequest:
-        """Build a probe-priority ``GET /nameplates`` directory request (CAT-001, TST-004)."""
+        """Build a probe-priority ``GET /nameplates`` directory request."""
         return UpstreamRequest(
             method="GET",
             url=f"{FORD_AGENT_BASE_URL}/nameplates",
@@ -728,7 +728,7 @@ class FordAdapter:
         directory: dict[str, FordNameplateEntry],
         ford_make: CatalogMake,
     ) -> tuple[DriftObservation, ...]:
-        """Compare Ford's ``/nameplates`` directory against active catalog models (CAT-001, TST-004)."""
+        """Compare Ford's ``/nameplates`` directory against active catalog models."""
         drift: list[DriftObservation] = []
         for model in ford_make.models:
             if model.lifecycle == "retired":
@@ -759,7 +759,7 @@ class FordAdapter:
 
     def _search_request(self, q: AdapterQuery, *, cursor: str | None = None) -> UpstreamRequest:
         if q.model.lifecycle == "retired":
-            raise ValueError(f"Catalog model {q.model.slug!r} is retired (CAT-006).")
+            raise ValueError(f"Catalog model {q.model.slug!r} is retired.")
         code = q.model.upstream.get("code")
         if not code:
             raise ValueError(f"Catalog model {q.model.slug!r} has no Ford upstream nameplate code.")
@@ -1159,7 +1159,7 @@ class FordAdapter:
         raw_phone: str | None,
         website_url: str | None,
     ) -> list[DetailItem]:
-        """Build DET-003 items in strict closed section order without placeholders."""
+        """Build detail items in closed section order without placeholders."""
         items: list[DetailItem] = []
 
         def add(section: Any, label: str, value: str | None) -> None:

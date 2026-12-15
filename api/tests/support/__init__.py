@@ -13,4 +13,4 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""Shared offline test harnesses for Wave 1 manufacturer adapters."""
+"""Shared offline test harnesses for manufacturer adapters."""

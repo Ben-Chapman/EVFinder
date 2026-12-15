@@ -13,7 +13,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""Offline Kia upstream routes for the E2E fixture server and ASGI integration tests (MFR-KIA).
+"""Offline Kia upstream routes for the E2E fixture server and ASGI integration tests.
 
 Replays scrubbed cassettes from ``api/tests/contract/cassettes/kia/`` on a ``CassetteTransport``
 with zero network I/O. Fidelity notes:

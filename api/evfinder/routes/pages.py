@@ -13,10 +13,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""Static web bundle delivery, server-side head injection, preload hints and sitemap.
-
-Implements SEO-001, SEO-002, SRCH-008, URL-003, URL-006, URL-007, URL-008, OPS-004, NFR-003.
-"""
+"""Static web bundle delivery, server-side head injection, preload hints and sitemap."""
 
 from __future__ import annotations
 
@@ -109,7 +106,7 @@ _CARTO_ASSET_SUBDOMAINS = ("tiles", "a", "b", "c", "d")
 
 
 def map_csp_origins(*style_urls: str) -> tuple[str, ...]:
-    """Derive exact CSP origins required by configured map style URLs (NFR-003, NFR-007).
+    """Derive exact CSP origins required by configured map style URLs.
 
     Empty strings and root-relative paths (e.g. self-hosted `/tiles/...`) add zero external hosts.
     Carto basemap styles additionally load vector tiles, glyphs, and sprites from
@@ -147,7 +144,7 @@ def build_csp_header(
     map_origins: tuple[str, ...] = (),
     allow_blob_images: bool = False,
 ) -> str:
-    """Build strict CSP header with zero unsafe-inline scripts (NFR-003, NFR-004, NFR-007)."""
+    """Build strict CSP header with zero unsafe-inline scripts."""
     analytics = analytics_host.strip().rstrip("/")
     script_parts = ["'self'", *script_hashes]
     connect_parts = ["'self'"]
@@ -201,7 +198,7 @@ def _sanitize_query_for_redirect(raw_query: str) -> str:
 
 
 def _home_description(catalog: Catalog) -> str:
-    """SEO-002: list current catalog models, preferring enabled makes and diverse brands."""
+    """Build the home meta description from current catalog models, preferring enabled makes."""
     ordered_makes = sorted(catalog.makes, key=lambda m: (not m.enabled, m.slug))
     lead = [
         f"{make.name} {model.display_name}"
@@ -222,7 +219,7 @@ def _home_description(catalog: Catalog) -> str:
 
 
 def _format_title(items: list[tuple[CatalogMake, CatalogModel]]) -> str:
-    """SRCH-008 / Q34 browser title format (SITE_TITLE is distinct from in-page BRAND_NAME)."""
+    """Format the browser page title (SITE_TITLE is distinct from in-page BRAND_NAME)."""
     if not items:
         return _DEFAULT_TITLE
     names = [f"{mk.name} {md.display_name}" for mk, md in items]
@@ -234,7 +231,7 @@ def _format_title(items: list[tuple[CatalogMake, CatalogModel]]) -> str:
 
 
 def _format_description(items: list[tuple[CatalogMake, CatalogModel]], catalog: Catalog) -> str:
-    """SRCH-008 description format."""
+    """Format the meta description for one or more selected models."""
     if not items:
         return _home_description(catalog)
     names = [f"{mk.name} {md.display_name}" for mk, md in items]
@@ -261,7 +258,7 @@ def _build_head_markup(
     robots: str | None = None,
     og_image: str | None = None,
 ) -> str:
-    """Escape every attribute and element value for HTML context (NFR-003, SEO-002)."""
+    """Escape every attribute and element value for HTML context."""
     esc_title = html.escape(title, quote=True)
     esc_site = html.escape(SITE_TITLE, quote=True)
     esc_desc = html.escape(description, quote=True)
@@ -331,7 +328,7 @@ def _preload_links(
     *,
     max_radius: int,
 ) -> list[str]:
-    """SEO-002 / API-006: emit preload Link headers only when zip, radius and models are valid."""
+    """Emit preload Link headers only when zip, radius and models are valid."""
     raw_zip = request.query_params.get("zip")
     if raw_zip is None:
         raw_zip = request.query_params.get("zipcode")
@@ -375,7 +372,7 @@ def _showcase_og_image(
 
 
 def _render_sitemap(catalog: Catalog, *, site_origin: str, lastmod: str) -> str:
-    """SEO-001: XML sitemap listing `/` plus every active and winding-down model."""
+    """Render an XML sitemap listing `/` plus every active and winding-down model."""
     urls = [
         (
             f"  <url>\n"
@@ -428,7 +425,7 @@ def _lookup_model(
     return (mk, md)
 
 
-# URL-006: explicit legacy pre-path `m=` API codes mapped to canonical (make_slug, model_slug).
+# Explicit legacy pre-path `m=` API codes mapped to canonical (make_slug, model_slug).
 _LEGACY_API_MODEL_MAP: dict[str, tuple[str, str]] = {
     "etrongt": ("audi", "etron-gt"),
     "rsetrongt": ("audi", "rs-etron-gt"),
@@ -474,7 +471,7 @@ _LEGACY_API_MODEL_MAP: dict[str, tuple[str, str]] = {
 def _lookup_legacy_model_param(
     catalog: Catalog, raw_m: str
 ) -> tuple[CatalogMake, CatalogModel] | None:
-    """Resolve URL-006 pre-path `m=` parameter (including double-encoded values)."""
+    """Resolve legacy pre-path `m=` parameter (including double-encoded values)."""
     decoded = unquote(unquote(raw_m)).strip()
     if not decoded:
         return None
@@ -624,7 +621,7 @@ def build_pages_router(
 
     @router.api_route("/", methods=["GET", "HEAD"])
     async def home_page(request: Request) -> Response:
-        # URL-006: pre-path scheme `/?y={year}&m={model}&z={zip}&r={radius}` -> canonical 301.
+        # Legacy pre-path scheme `/?y={year}&m={model}&z={zip}&r={radius}` -> canonical 301.
         raw_m = request.query_params.get("m")
         if raw_m is not None:
             found = _lookup_legacy_model_param(catalog, raw_m)
@@ -660,7 +657,7 @@ def build_pages_router(
 
     @router.api_route("/{full_path:path}", methods=["GET", "HEAD"])
     async def catch_all_pages(full_path: str, request: Request) -> Response:
-        # API routes are mounted ahead of this router; preserve API-005 JSON 404/405 envelopes.
+        # API routes are mounted ahead of this router; preserve standard JSON 404/405 envelopes.
         if full_path == "api" or full_path.startswith("api/"):
             partial_hit = False
             allowed_methods: set[str] = set()
@@ -709,7 +706,7 @@ def build_pages_router(
                     },
                 )
 
-        # 2. URL-006: normalize trailing slash, repeated slashes, or uppercase letters on app paths.
+        # 2. Normalize trailing slash, repeated slashes, or uppercase letters on app paths.
         stripped = full_path.rstrip("/")
         lowered = stripped.lower()
         segments = [seg for seg in lowered.split("/") if seg]
@@ -807,7 +804,7 @@ def build_pages_router(
                     preload=_preload_links(request, items, max_radius=catalog.max_radius),
                 )
 
-            # URL-008 / SEO-002: standalone vehicle link — generic home head, noindex, no preload.
+            # Standalone vehicle link — generic home head, noindex, no preload.
             raw_vin = request.query_params.get("vin")
             if raw_vin is not None:
                 try:
@@ -844,7 +841,7 @@ def build_pages_router(
 
             return _redirect_301("/")
 
-        # 5. URL-007: unknown non-app paths return real HTTP 404 without loading the app bundle.
+        # 5. Unknown non-app paths return real HTTP 404 without loading the app bundle.
         return HTMLResponse(
             content=_NOT_FOUND_HTML,
             status_code=404,

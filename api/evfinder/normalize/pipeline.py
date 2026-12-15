@@ -13,7 +13,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""Shared canonical normalization pipeline (RES-001, API-003, UPS-007, UPS-008, UPS-011)."""
+"""Shared canonical inventory normalization pipeline."""
 
 from __future__ import annotations
 
@@ -57,7 +57,7 @@ from evfinder.schemas.models import (
 
 
 def resolve_search_origin(geo_resolver: GeoResolver, zip_code: str) -> SearchOrigin | None:
-    """Resolve the offline ZIP centroid into a wire SearchOrigin, or None if unknown (SRCH-007, VIEW-004)."""
+    """Resolve the offline ZIP centroid into a wire SearchOrigin, or None if unknown."""
     geo = geo_resolver.lookup_zip(zip_code)
     if geo is None or geo.lat is None or geo.lon is None:
         return None
@@ -221,7 +221,7 @@ def normalize_inventory(
         if len(vin) != 17 or vin in seen_vins:
             continue
 
-        # CAT-003 / UPS-008: drop vehicles below window start; keep & flag unlisted >= window start.
+        # Drop vehicles below window start; keep & flag unlisted >= window start.
         if raw.model_year < catalog.year_first:
             continue
         if raw.model_year not in supported_set:
@@ -267,7 +267,7 @@ def normalize_inventory(
                 1,
             )
 
-        # Keep vehicles inside the bucket radius (or unknown distance, UPS-008).
+        # Keep vehicles inside the bucket radius (or with unknown distance).
         if distance is not None and distance > query.radius_mi:
             continue
 
@@ -290,7 +290,7 @@ def normalize_inventory(
             )
         )
 
-    # Sort vehicles with unknown distance last while keeping adapter order otherwise (UPS-008).
+    # Sort vehicles with unknown distance last while keeping adapter order otherwise.
     vehicles.sort(key=lambda v: (v.distance_miles is None,))
 
     referenced = {v.dealer_code for v in vehicles if v.dealer_code is not None}
@@ -333,7 +333,7 @@ def normalize_inventory(
 def filter_response_by_radius(
     response: InventoryResponse, *, radius: int, make_name: str | None = None
 ) -> InventoryResponse:
-    """Filter a bucketed InventoryResponse down to the user's requested radius (API-006)."""
+    """Filter a bucketed InventoryResponse down to the user's requested radius."""
     filtered = [
         v for v in response.vehicles if v.distance_miles is None or v.distance_miles <= radius
     ]

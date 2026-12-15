@@ -13,7 +13,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""GMC-specific ASGI integration over offline GM AEC cassettes ([MFR-GMC], [UPS-007], [UPS-008], [RES-003])."""
+"""GMC-specific ASGI integration over offline GM AEC cassettes."""
 
 from __future__ import annotations
 
@@ -30,7 +30,7 @@ RECALLED_SIERRA_VIN = "1GT1ETED6TU409961"
 async def test_recalled_sierra_ev_is_served_unlabelled_as_check_with_dealer(
     api_schema: dict[str, Any],
 ) -> None:
-    """UPS-008: a recalled unit stays in the results and carries no recall state."""
+    """A recalled unit stays in the results and carries no recall state."""
     async with gm_harness(GMC_CASSETTES) as h:
         res = await h.client.get("/api/v1/inventory/gmc/sierra-ev?zip=33101&radius=100")
         assert res.status_code == 200
@@ -68,7 +68,7 @@ async def test_hummer_ev_pickup_reports_transit_dates_and_keeps_gmc_in_dealer_na
         assert "Santa Monica GMC" in names
         assert all("Gmc" not in name for name in names), names
 
-        # Detail is served by AEC on the brand host (legacy cws.gm.com is gone).
+        # Detail is served by AEC on the brand host.
         detail = (await h.client.get(f"/api/v1/vin/gmc/{HUMMER_VIN}")).json()
         detail_validator.validate(detail)
         assert detail["listing"]["dealer"]["name"] == "Santa Monica GMC"

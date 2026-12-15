@@ -13,7 +13,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""Genesis inventory and VIN-detail adapter (MFR-GEN, UPS-001, UPS-008, UPS-010)."""
+"""Genesis inventory and VIN-detail adapter."""
 
 from __future__ import annotations
 
@@ -173,7 +173,7 @@ def _check_html_or_challenge(resp: UpstreamResponse) -> None:
 def _derive_genesis_availability(
     planned_date: date | None, *, today: date
 ) -> tuple[AvailabilityStatus, str]:
-    """MFR-GEN: future planned date -> In Transit; past, today, or empty -> In Stock."""
+    """Future planned date -> In Transit; past, today, or empty -> In Stock."""
     if planned_date is not None and planned_date > today:
         return "IN_TRANSIT", "In Transit"
     return "IN_STOCK", "In Stock"
@@ -218,7 +218,7 @@ def _format_trim(raw_val: Any) -> str | None:
 
 
 class GenesisAdapter:
-    """Pure Genesis v2 search and v1 vehicledetails adapter implementing UPS-001."""
+    """Genesis v2 search and v1 vehicledetails adapter."""
 
     id = "genesis"
     version = "1.0.0"
@@ -405,7 +405,7 @@ class GenesisAdapter:
 
         raw_dist = _float_or_none(item.get("Distance"))
         distance = round(raw_dist, 2) if raw_dist is not None else None
-        # MFR-GEN / UPS-008: Genesis returns nationwide fallbacks when 0 dealers match radius.
+        # Genesis returns nationwide fallbacks when 0 dealers match radius.
         if distance is not None and distance > q.radius_mi:
             return None
 
@@ -709,7 +709,7 @@ class GenesisAdapter:
         planned_date: date | None,
         dt_label: str,
     ) -> list[DetailItem]:
-        """Build DET-003 items in closed section order; dealer address omits null parts (MFR-GEN)."""
+        """Build detail items in closed section order; dealer address omits null parts."""
         items: list[DetailItem] = []
 
         def add(section: Any, label: str, value: str | None) -> None:
@@ -817,7 +817,7 @@ class GenesisAdapter:
         # 7. Specs & warranty
         add("Specs & warranty", "Seating", _clean_str(v.get("Seating")))
 
-        # 8. Dealer (MFR-GEN: omit null/empty address parts cleanly, never rendering "Null")
+        # 8. Dealer (omit null/empty address parts cleanly, never rendering "Null")
         dealer_nm = _clean_str(d.get("DlrName")) or _clean_str(v.get("DlrName"))
         add("Dealer", "Dealer Name", title_case(dealer_nm))
         add("Dealer", "Dealer Code", _clean_str(d.get("DealerCd")) or _clean_str(v.get("DealerCd")))

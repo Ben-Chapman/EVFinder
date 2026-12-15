@@ -13,7 +13,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""Unit tests for GenesisAdapter ([MFR-GEN], [UPS-001], [UPS-002], [UPS-007], [UPS-008], [UPS-010], [DET-003], [DET-004], [API-004])."""
+"""Unit tests for GenesisAdapter."""
 
 from __future__ import annotations
 
@@ -380,7 +380,7 @@ def _make_genesis_detail_payload(
         "DealerCd": "CA739",
         "DlrName": "GENESIS SANTA MONICA",
         "Address1": "2450 SANTA MONICA BLVD",
-        "Address2": None,  # MFR-GEN / D14: null Address2 must NOT render literal "Null"!
+        "Address2": None,  # Null Address2 must NOT render literal "Null"!
         "City": "SANTA MONICA",
         "State": "CA",
         "DlrZipCode": "90404",
@@ -395,7 +395,7 @@ def _make_genesis_detail_payload(
     return {"status": "SUCCESS", "data": [{"Vehicle": [vehicle], "dealer": [dealer]}]}
 
 
-async def test_genesis_vin_detail_parsing_det003_null_address_and_media(
+async def test_genesis_vin_detail_parsing_null_address_and_media(
     catalog: Catalog, fixed_clock: FixedClock
 ) -> None:
     genesis = catalog.make("genesis")
@@ -459,7 +459,7 @@ async def test_genesis_vin_detail_parsing_det003_null_address_and_media(
     assert parsed.media.primary.url.startswith("https://www.genesis.com/content/dam/genesis/")
     assert parsed.media.angles is not None and len(parsed.media.angles) == 2
 
-    # Closed section order & DET-003 cleanliness (specifically no "Null" in address!).
+    # Closed section order & detail cleanliness (specifically no "Null" in address!).
     section_indices = [CLOSED_SECTION_ORDER.index(it.section) for it in parsed.items if it.section]
     assert section_indices == sorted(section_indices)
     for it in parsed.items:

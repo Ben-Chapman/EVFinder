@@ -19,8 +19,8 @@ import { describe, expect, it } from 'vitest';
 import vectors from '../../../catalog/validation-vectors.json';
 import { WMI_TABLE, candidateMakes, isVin, normalizeVin, type WmiTable } from '#lib/vin/wmi.ts';
 
-describe('vin/wmi (URL-008, TST-002)', () => {
-	it('validates every shared TST-007 VIN vector', () => {
+describe('vin/wmi', () => {
+	it('validates every shared VIN vector', () => {
 		for (const v of vectors.vin) {
 			const expected = v.ui === 'valid';
 			expect(isVin(v.value), `VIN=${JSON.stringify(v.value)}`).toBe(expected);
@@ -52,6 +52,7 @@ describe('vin/wmi (URL-008, TST-002)', () => {
 			'1GC': ['chevrolet'],
 			'1GN': ['chevrolet'],
 			'3GN': ['chevrolet'],
+			'3GP': ['honda'],
 			W1K: ['mercedes-benz'],
 			W1N: ['mercedes-benz'],
 			'4JG': ['mercedes-benz'],
@@ -60,6 +61,9 @@ describe('vin/wmi (URL-008, TST-002)', () => {
 			WDC: ['mercedes-benz'],
 			WMZ: ['mini'],
 			WMW: ['mini'],
+			JN1: ['nissan'],
+			JN8: ['nissan'],
+			'1N4': ['nissan'],
 			JTM: ['subaru']
 		};
 
@@ -78,6 +82,17 @@ describe('vin/wmi (URL-008, TST-002)', () => {
 
 	it('resolves a MINI Countryman SE ALL4 VIN to mini, not bmw', () => {
 		expect(candidateMakes('WMZ53GA09S7R64823')).toEqual(['mini']);
+	});
+
+	it('resolves a GM-built Honda Prologue VIN (3GP) to honda and keeps 3GN on chevrolet', () => {
+		expect(candidateMakes('3GPKHWRM6TS516580')).toEqual(['honda']);
+		expect(candidateMakes('3GN7DMRP0TS193541')).toEqual(['chevrolet']);
+	});
+
+	it('resolves representative Nissan BEV VINs to nissan', () => {
+		expect(candidateMakes('JN1AZ2CA8TM302856')).toEqual(['nissan']);
+		expect(candidateMakes('JN8BF0BE0SM463952')).toEqual(['nissan']);
+		expect(candidateMakes('1N4AZ1BV0SC123456')).toEqual(['nissan']);
 	});
 
 	it('resolves representative Subaru BEV VINs to subaru', () => {

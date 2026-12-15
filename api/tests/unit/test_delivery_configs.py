@@ -13,7 +13,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""Delivery configuration guardrails (OPS-001, OPS-003, OPS-004, NFR-003, NFR-007)."""
+"""Delivery configuration guardrails."""
 
 from __future__ import annotations
 
@@ -116,7 +116,7 @@ def test_dockerignore_and_gcloudignore_exclude_private_docs_and_local_artifacts(
 
 
 def test_cloudbuild_pr_never_touches_production_service_or_traffic() -> None:
-    """OPS-003 CI lint: PR build config must never deploy to, tag, or shift prod traffic."""
+    """PR build config must never deploy to, tag, or shift prod traffic."""
     raw = (_REPO_ROOT / "cloudbuild-pr.yaml").read_text(encoding="utf-8")
     cfg = _load_yaml(_REPO_ROOT / "cloudbuild-pr.yaml")
 
@@ -160,7 +160,7 @@ def test_cloudbuild_pr_purges_only_the_dev_hostname_after_deploy() -> None:
 
 
 def test_cloudbuild_release_deploys_production_directly() -> None:
-    """OPS-001 / OPS-003: tagged releases deploy directly to production at 100% traffic."""
+    """Tagged releases deploy directly to production at 100% traffic."""
     raw = (_REPO_ROOT / "cloudbuild.yaml").read_text(encoding="utf-8")
     cfg = _load_yaml(_REPO_ROOT / "cloudbuild.yaml")
 
@@ -201,7 +201,7 @@ def test_cloudbuild_release_deploys_production_directly() -> None:
 
 
 def test_gcs_cache_lifecycle_and_bucket_env_vars() -> None:
-    """API-006 / NFR-007: 1-day storage cleanup lifecycle rule and distinct dev/prod L2 buckets."""
+    """1-day storage cleanup lifecycle rule and distinct dev/prod L2 buckets."""
     lifecycle = json.loads(
         (_REPO_ROOT / "deploy" / "gcs-cache-lifecycle.json").read_text(encoding="utf-8")
     )
@@ -227,29 +227,29 @@ def test_gcs_cache_lifecycle_and_bucket_env_vars() -> None:
 
 
 def test_both_deploys_send_gm_through_the_relay() -> None:
-    """§9 Q41: Cloud Run egress gets 403 from GM, so every deploy must configure the relay."""
+    """Cloud Run egress gets 403 from GM, so every deploy must configure the relay."""
     for name in ("cloudbuild-pr.yaml", "cloudbuild.yaml"):
         cfg = _load_yaml(_REPO_ROOT / name)
         subs = cfg["substitutions"]
         Settings(
             env="test",
             edge_auth_enabled=False,
-            gm_relay_url=subs["_GM_RELAY_URL"],
-            gm_relay_key=SecretStr("k"),
+            relay_url=subs["_RELAY_URL"],
+            relay_key=SecretStr("k"),
         )
-        assert subs["_GM_RELAY_KEY_SECRET"] == "evfinder-gm-relay-key"
+        assert subs["_RELAY_KEY_SECRET"] == "evfinder-gm-relay-key"
         (deploy,) = [
             s for s in cfg["steps"] if s.get("args", [])[:3] == ["gcloud", "run", "deploy"]
         ]
         args = deploy["args"]
         env = args[args.index("--set-env-vars") + 1].split(",")
         secrets = args[args.index("--set-secrets") + 1].split(",")
-        assert "EVF_GM_RELAY_URL=${_GM_RELAY_URL}" in env
-        assert "EVF_GM_RELAY_KEY=${_GM_RELAY_KEY_SECRET}:latest" in secrets
+        assert "EVF_RELAY_URL=${_RELAY_URL}" in env
+        assert "EVF_RELAY_KEY=${_RELAY_KEY_SECRET}:latest" in secrets
 
 
 def test_optimize_images_workflow_hardening_and_triggers() -> None:
-    """CAT-001: image optimizer workflow uses SHA-pinned actions, minimal perms, and safe staging."""
+    """Image optimizer workflow uses SHA-pinned actions, minimal perms, and safe staging."""
     workflow_path = _REPO_ROOT / ".github" / "workflows" / "optimize-images.yml"
     cfg = _load_yaml(workflow_path)
 

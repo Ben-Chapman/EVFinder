@@ -13,7 +13,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""Offline dealer coordinate resolution and distance sanity checks (UPS-011, UPS-008)."""
+"""Offline dealer coordinate resolution and distance sanity checks."""
 
 from __future__ import annotations
 
@@ -180,6 +180,7 @@ _MAKE_STOP_TOKENS: dict[str, frozenset[str]] = {
     "kia": frozenset({"kia"}),
     "mercedes-benz": frozenset({"mercedes", "benz", "mb"}),
     "mini": frozenset({"mini"}),
+    "nissan": frozenset({"nissan"}),
     "subaru": frozenset({"subaru"}),
     "volkswagen": frozenset({"volkswagen", "vw"}),
 }
@@ -252,6 +253,7 @@ _GENERIC_DOMAINS: frozenset[str] = frozenset(
         "linkedin.com",
         "mapquest.com",
         "miniusa.com",
+        "nissanusa.com",
         "subaru.com",
         "twitter.com",
         "vw.com",
@@ -529,7 +531,7 @@ def extract_city_state_from_address(address: str | None) -> tuple[str, str] | No
 
 
 def haversine_miles(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
-    """Great-circle distance in statute miles using R = 3958.8 mi (UPS-008)."""
+    """Great-circle distance in statute miles using R = 3958.8 mi."""
     phi1 = math.radians(lat1)
     phi2 = math.radians(lat2)
     dphi = math.radians(lat2 - lat1)
@@ -540,7 +542,7 @@ def haversine_miles(lat1: float, lon1: float, lat2: float, lon2: float) -> float
 
 
 def derive_dealer_code(make_slug: str, dealer: RawDealer) -> str:
-    """Derive canonical ``make:code`` key or stable hash of normalized identity (RES-001, UPS-011)."""
+    """Derive canonical ``make:code`` key or stable hash of normalized identity."""
     if dealer.raw_code and dealer.raw_code.strip():
         return f"{make_slug}:{dealer.raw_code.strip()}"
     parts = [
@@ -720,7 +722,7 @@ class _PendingDealerPaths(NamedTuple):
 
 
 class GeoResolver:
-    """Server-side offline coordinate resolver implementing the UPS-011 precision ladder."""
+    """Server-side offline coordinate resolver implementing the dealer precision ladder."""
 
     def __init__(
         self,
@@ -942,7 +944,7 @@ class GeoResolver:
         vdp_url: str | None = None,
         drift: DriftTracker | None = None,
     ) -> Geo:
-        """Resolve dealer coordinates in strict UPS-011 precision order with distance sanity checks."""
+        """Resolve dealer coordinates in strict precision order with distance sanity checks."""
         search_geo = self.lookup_zip(search_zip) if search_zip else None
         candidates: list[Geo] = []
 

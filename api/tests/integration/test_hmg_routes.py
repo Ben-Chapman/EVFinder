@@ -13,13 +13,12 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""Hyundai Motor Group lane integration tests: Hyundai EV models, Kia, Genesis (MFR-HYU, MFR-KIA, MFR-GEN).
+"""Hyundai Motor Group integration tests: Hyundai EV models, Kia, Genesis.
 
 Full ASGI round trips over the offline fixture transport (the routes the Playwright fixture
-server replays), covering the plan's integration matrix for each lane make: inventory + VIN
-routes, request budgets, partial failure, per-make cache TTL, declared header exceptions, CSP
-image hosts, the showcase-enabled EV3 now searching real inventory, a synthetic-disabled CAT-005
-model and CAT-006 retired slugs.
+server replays): inventory + VIN routes, request budgets, partial failure, per-make cache TTL,
+declared header exceptions, CSP image hosts, EV3 searching real inventory, a synthetic-disabled
+model, and retired slugs.
 """
 
 from __future__ import annotations
@@ -650,13 +649,13 @@ async def test_retired_slug_is_unknown_and_ev3_searches_recorded_inventory(
 ) -> None:
     app, transport = _hmg_app(catalog)
     async with _client(app) as client:
-        # CAT-006: a retired slug is unknown, with zero upstream calls.
+        # A retired slug is unknown, with zero upstream calls.
         res = await _search(client, "genesis", "electrified-g80", "90210", 100)
         assert res.status_code == 404
         assert res.json()["error"]["code"] == "UNKNOWN_MODEL"
         assert len(transport.calls) == 0
 
-        # EV3's showcase photography landed on v2: it now searches real recorded inventory.
+        # EV3 searches real recorded inventory.
         res = await _search(client, "kia", "ev3", "90210", 100)
         assert res.status_code == 200
         assert res.json()["meta"]["years"] == [2027]

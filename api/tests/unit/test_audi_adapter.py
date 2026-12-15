@@ -13,7 +13,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""Unit tests for AudiAdapter ([MFR-AUD], [DET-003], [UPS-001], [UPS-003], [UPS-007], [UPS-008], [UPS-010])."""
+"""Unit tests for AudiAdapter."""
 
 from __future__ import annotations
 
@@ -249,7 +249,7 @@ def test_audi_inventory_mapping_ported_cases_pricing_status_media_and_window(
     with pytest.raises(UpstreamPayloadError):
         adapter.parse([html_challenge], q)
 
-    # 3. Ported field extraction, missing list price -> null (never 0), sentinel 2090 date,
+    # 3. Field extraction, missing list price -> null (never 0), sentinel 2090 date,
     #    saleOrderTypeText fallback, year window (<2025 dropped, unlisted 2027 kept + drift), and dedupe.
     cars = [
         _make_audi_car(),
@@ -283,7 +283,7 @@ def test_audi_inventory_mapping_ported_cases_pricing_status_media_and_window(
                 "saleOrderTypeText": "Port Stock",
             },
         ),
-        # Out-of-window MY2024 -> dropped by pipeline (UPS-008).
+        # Out-of-window MY2024 -> dropped by pipeline.
         _make_audi_car(
             vin="WAUZZZ4MXND123459",
             titleText="2024 Audi Q4 Sportback e-tron",
@@ -572,7 +572,7 @@ async def test_audi_vin_only_detail_ported_cases_html_strip_and_section_order(
     assert "Empty Field" not in by_label
     assert "Empty Section" not in by_label
     assert "Vehicle Mileage" not in by_label
-    # #7: each option in a category is on its own line, deduped, no blank lines.
+    # Each option in a category is on its own line, deduped, no blank lines.
     comfort = by_label["Comfort & Convenience"]
     assert comfort == "Heated Front Seats\nVentilated Front Seats"
     assert "" not in comfort.split("\n")

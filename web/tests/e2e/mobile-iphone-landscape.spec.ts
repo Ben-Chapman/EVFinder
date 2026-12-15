@@ -106,7 +106,7 @@ test.describe('Phone landscape layout, sticky CompareTable, 3-4 col Builds, and 
 			expect(stickyCheck.vehicleDelta, `vehicle column stays pinned @${vp.name}`).toBeLessThanOrEqual(1);
 			expect(stickyCheck.colorShift, `non-sticky column scrolls left @${vp.name}`).toBeGreaterThan(20);
 
-			// Q36 Item 1: all 7 column headings (including Drive and far-right VIN) stay strictly single-line,
+			// All 7 column headings (including Drive and far-right VIN) stay strictly single-line,
 			// and VIN renders in its own far-right column (never inside Vehicle).
 			const headerAudit = await page.evaluate(() => {
 				const vinEl = document.querySelector('tbody td.col-vin [data-table-vin]') as HTMLElement | null;

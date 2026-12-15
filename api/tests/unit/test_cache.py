@@ -13,7 +13,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""Unit tests for MemoryCache, SingleFlight, and VinIndex ([API-006], [API-004])."""
+"""Unit tests for MemoryCache, SingleFlight, and VinIndex."""
 
 from __future__ import annotations
 

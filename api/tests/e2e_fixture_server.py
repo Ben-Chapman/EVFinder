@@ -13,11 +13,11 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""Deterministic offline fixture-backed EVFinder server for Playwright E2E tests (TST-005, TST-006).
+"""Deterministic offline fixture-backed EVFinder server for Playwright E2E tests.
 
 Runs the real FastAPI app (serving the built web bundle + real catalog + registered adapters) backed
 by the shared ``CassetteTransport`` and a fixed UTC clock, with zero live upstream requests.
-Wave 1 lanes plug their offline cassette handlers into ``E2E_ROUTE_REGISTRARS`` in one line.
+Each make plugs its offline cassette handler into ``E2E_ROUTE_REGISTRARS`` in one line.
 """
 
 from __future__ import annotations
@@ -42,6 +42,7 @@ from evfinder.adapters.detail_ref import encode_detail_ref
 from evfinder.app import create_app
 from evfinder.clock import FixedClock
 from evfinder.settings import Settings
+from evfinder.upstream.circuit_breaker import CircuitBreaker
 from evfinder.upstream.types import UpstreamRequest, UpstreamResponse
 from tests.support.cassettes import CassetteTransport, read_cassette
 from tests.support.e2e_genesis import register_genesis_e2e_routes
@@ -59,7 +60,9 @@ from tests.support.gm_cassettes import (
     register_chevrolet_e2e_routes,
     register_gmc_e2e_routes,
 )
+from tests.support.honda_cassettes import register_honda_e2e_routes
 from tests.support.mini_cassettes import register_mini_e2e_routes
+from tests.support.nissan_cassettes import register_nissan_e2e_routes
 
 _REPO_ROOT = _API_DIR.parent
 
@@ -242,7 +245,7 @@ def register_hyundai_e2e_routes(transport: CassetteTransport) -> None:
     )
 
 
-# Wave 1 lanes append their `register_<make>_e2e_routes` function here in one line.
+# Each make appends its `register_<make>_e2e_routes` function here.
 E2E_ROUTE_REGISTRARS: tuple[Callable[[CassetteTransport], None], ...] = (
     register_audi_e2e_routes,
     register_bmw_e2e_routes,
@@ -251,10 +254,12 @@ E2E_ROUTE_REGISTRARS: tuple[Callable[[CassetteTransport], None], ...] = (
     register_ford_e2e_routes,
     register_genesis_e2e_routes,
     register_gmc_e2e_routes,
+    register_honda_e2e_routes,
     register_hyundai_e2e_routes,
     register_kia_e2e_routes,
     register_mercedes_benz_e2e_routes,
     register_mini_e2e_routes,
+    register_nissan_e2e_routes,
     register_subaru_e2e_routes,
     register_volkswagen_e2e_routes,
 )
@@ -286,11 +291,20 @@ def build_fixture_app(host: str = "127.0.0.1", port: int = 18765):
         rate_limit_per_minute=100_000,
         rate_limit_burst=100_000,
     )
-    return create_app(
+    clock = FixedClock(FIXED_NOW)
+    app = create_app(
         settings=settings,
-        clock=FixedClock(FIXED_NOW),
+        clock=clock,
         transport=build_fixture_transport(),
     )
+    # FixedClock never advances past the 60s recovery window, so 5 outage-sentinel requests across
+    # parallel workers or --repeat-each runs would permanently wedge a make's circuit breaker.
+    for make in app.state.container.catalog.makes:
+        app.state.container.breakers[make.slug] = CircuitBreaker(
+            clock=clock,
+            failure_threshold=100_000,
+        )
+    return app
 
 
 def main() -> None:
@@ -300,7 +314,7 @@ def main() -> None:
     args = parser.parse_args()
     app = build_fixture_app(host=args.host, port=args.port)
     # Pre-cache the cold standalone Window Sticker VIN before any parallel worker runs an inventory
-    # search, keeping visual.spec.ts deterministic regardless of Playwright worker ordering (TST-006).
+    # search, keeping visual.spec.ts deterministic regardless of Playwright worker ordering.
     standalone_ref = encode_detail_ref(model_slug="ioniq-5", model_year=2027, dealer_code="CA393")
     asyncio.run(
         app.state.container.vin_detail_service.get_detail(

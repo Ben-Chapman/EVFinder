@@ -25,7 +25,7 @@ import {
 
 const IPHONE_WIDTHS = [320, 360, 375, 390, 393, 402, 414, 420, 428, 430] as const;
 
-test.describe('NFR-005 WebKit iPhone mobile fit, overflow & focus-zoom suite', () => {
+test.describe('WebKit iPhone mobile fit, overflow & focus-zoom suite', () => {
 	test('harness self-test: position:fixed 120vw under overflow-x:clip MUST fail overflow check', async ({
 		page
 	}) => {
@@ -37,7 +37,7 @@ test.describe('NFR-005 WebKit iPhone mobile fit, overflow & focus-zoom suite', (
 			document.documentElement.style.overflowX = 'clip';
 			document.body.style.overflowX = 'clip';
 			const div = document.createElement('div');
-			div.id = 'nfr005-self-test-fixed';
+			div.id = 'overflow-self-test-fixed';
 			div.style.cssText = 'position:fixed;left:0;top:0;width:120vw;height:24px;z-index:9999;';
 			div.textContent = 'overflow sentinel';
 			document.body.appendChild(div);
@@ -55,7 +55,7 @@ test.describe('NFR-005 WebKit iPhone mobile fit, overflow & focus-zoom suite', (
 			await installOfflineRoutes(page);
 			await page.setViewportSize({ width, height: 844 });
 
-			// 1. Landing page + focused ZIP input, radius control, and model-picker bottom sheet (NFR-005).
+			// 1. Landing page + focused ZIP input, radius control, and model-picker bottom sheet.
 			await page.goto('/');
 			await expect(page.getByLabel('ZIP code')).toBeVisible();
 			await assertZeroHorizontalOverflow(page, `landing@${width}px`);

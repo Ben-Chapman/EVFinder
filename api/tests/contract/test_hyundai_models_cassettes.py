@@ -13,7 +13,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""Offline contract tests for remaining Hyundai models (ioniq-5n, ioniq-6, ioniq-9, kona-ev) ([TST-003], [MFR-HYU], [CAT-001])."""
+"""Offline contract tests for remaining Hyundai models (ioniq-5n, ioniq-6, ioniq-9, kona-ev)."""
 
 from __future__ import annotations
 

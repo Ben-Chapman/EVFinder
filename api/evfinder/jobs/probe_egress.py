@@ -13,7 +13,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""Cloud Run Job egress probe for Gates 1 and 2 (UPS-002, UPS-006, MFR-FRD).
+"""Cloud Run Job egress probe for Gates 1 and 2.
 
 Usage:
     python -m evfinder.jobs.probe_egress
@@ -109,7 +109,7 @@ def build_registered_make_probes(
     probe_zip: str = DEFAULT_PROBE_ZIP,
     probe_radius: int = DEFAULT_PROBE_RADIUS,
 ) -> dict[str, UpstreamRequest]:
-    """Build Gate 2 probes directly from every registered adapter's ``build_requests`` (UPS-006)."""
+    """Build Gate 2 probes directly from every registered adapter's ``build_requests``."""
     probes: dict[str, UpstreamRequest] = {}
     for make in catalog.makes:
         adapter = registry.get(make.adapter)
@@ -147,7 +147,7 @@ def _default_probe_settings() -> Settings:
 
 
 def _unregistered_legacy_probes() -> dict[str, UpstreamRequest]:
-    """Temporary Gate 2 fallbacks for unregistered legacy makes; overridden as lanes register."""
+    """Fallback Gate 2 probes for unregistered makes; overridden when an adapter is registered."""
     audi_query = (
         "query StockCarSearch("
         "$stockIdentifier: StockIdentifierInput!, "
@@ -326,7 +326,7 @@ def build_gate2_probes(
     return tuple(sorted(merged.items()))
 
 
-# Backwards-compatible alias retained for pre-Wave-1 callers and tests.
+# Backwards-compatible alias retained for callers and tests.
 build_legacy_make_probes = build_gate2_probes
 
 
@@ -351,17 +351,57 @@ class MakeProbeResult:
     error: str | None = None
 
 
+def _validate_nissan_probe_body(body: bytes) -> str | None:
+    """Flag GraphQL errors or empty/widened 90210 results so modelNames drift triggers an alert."""
+    try:
+        payload = json.loads(body.decode("utf-8"))
+    except UnicodeDecodeError, json.JSONDecodeError:
+        return None
+    if not isinstance(payload, dict):
+        return None
+    if payload.get("errors"):
+        return "NISSAN_GRAPHQL_ERROR"
+    data = payload.get("data")
+    if isinstance(data, dict) and "Inventory" in data:
+        inventory = data.get("Inventory")
+        inv = inventory.get("getInventory") if isinstance(inventory, dict) else None
+        if not isinstance(inv, dict):
+            return "NISSAN_INVALID_INVENTORY_PAYLOAD"
+        total = inv.get("totalMatches")
+        models = inv.get("models")
+        if (
+            total == 0
+            or inv.get("searchRadius") == 0
+            or (isinstance(models, list) and len(models) == 0)
+        ):
+            return "NISSAN_EMPTY_OR_WIDENED_RESULT"
+    return None
+
+
+_MAKE_PROBE_BODY_VALIDATORS: dict[str, Callable[[bytes], str | None]] = {
+    "nissan": _validate_nissan_probe_body,
+}
+
+
 async def _send_probe(
     transport: UpstreamTransport,
     request: UpstreamRequest,
     *,
     read_timeout: float,
+    make: str | None = None,
 ) -> tuple[int | None, bool, float, int, str | None]:
     started = time.perf_counter()
     try:
         resp = await transport.send(request, read_timeout=read_timeout)
         elapsed_ms = round((time.perf_counter() - started) * 1000.0, 2)
-        return resp.status_code, (200 <= resp.status_code < 300), elapsed_ms, len(resp.body), None
+        ok = 200 <= resp.status_code < 300
+        err: str | None = None
+        validator = _MAKE_PROBE_BODY_VALIDATORS.get(make) if make else None
+        if ok and validator is not None:
+            err = validator(resp.body)
+            if err is not None:
+                ok = False
+        return resp.status_code, ok, elapsed_ms, len(resp.body), err
     except UpstreamStatusError as exc:
         elapsed_ms = round((time.perf_counter() - started) * 1000.0, 2)
         return exc.status_code, False, elapsed_ms, 0, type(exc).__name__
@@ -472,7 +512,7 @@ async def run_probe_egress(
     legacy_results: list[MakeProbeResult] = []
     for make, req in legacy_probes:
         status, ok, latency_ms, size, err = await _send_probe(
-            transport, req, read_timeout=read_timeout
+            transport, req, read_timeout=read_timeout, make=make
         )
         legacy_results.append(
             MakeProbeResult(
@@ -536,18 +576,21 @@ def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
 
 async def _async_main(args: argparse.Namespace) -> int:
     clock = SystemClock()
+    cfg = _default_probe_settings()
     transport = Httpx2Transport(
         clock=clock,
         version=args.version,
         connect_timeout=10.0,
         read_timeout=args.timeout,
         budgets=HostBudgetRegistry(default_rate_per_minute=40, clock=clock),
+        browser_user_agent=cfg.browser_user_agent,
     )
     try:
         report = await run_probe_egress(
             transport=transport,
             clock=clock,
             version=args.version,
+            settings=cfg,
             ford_rounds=max(1, args.ford_rounds),
             delay_seconds=max(0.0, args.delay),
             read_timeout=args.timeout,

@@ -13,7 +13,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""Canonical exterior color-family classifier and swatch tables (RES-001)."""
+"""Canonical exterior color-family classifier and swatch tables."""
 
 from __future__ import annotations
 
@@ -83,7 +83,7 @@ _NAME_RULES: tuple[tuple[re.Pattern[str], ColorFamily], ...] = (
     ),
     (
         re.compile(
-            r"\b(gray|grey|charcoal|graphite|slate|ash|gunmetal|titanium|pewter|steel|ecotronic|shooting star|gravity gold)\b"
+            r"\b(gray|grey|charcoal|graphite|slate|ash|gun\s*metal(?:lic)?|titanium|pewter|steel|panthera|ecotronic|shooting star|gravity gold)\b"
         ),
         "GRAY",
     ),
@@ -100,7 +100,9 @@ _NAME_RULES: tuple[tuple[re.Pattern[str], ColorFamily], ...] = (
         "RED",
     ),
     (
-        re.compile(r"\b(green|emerald|olive|forest|sage|moss|mint|jade|cypress|cactus|jungle)\b"),
+        re.compile(
+            r"\b(green|emerald|olive|forest|sage|moss|mint|jade|cypress|cactus|jungle|north shore)\b"
+        ),
         "GREEN",
     ),
     (
@@ -111,7 +113,7 @@ _NAME_RULES: tuple[tuple[re.Pattern[str], ColorFamily], ...] = (
     ),
     (
         re.compile(
-            r"\b(brown|beige|tan|bronze|copper|sand|taupe|khaki|espresso|mocha|walnut|chestnut|gold|champagne|terracotta)\b"
+            r"\b(brown|beige|tan|bronze|copper|sand|taupe|khaki|cashmere|espresso|mocha|walnut|chestnut|gold|champagne|terracotta)\b"
         ),
         "BROWN",
     ),
@@ -121,7 +123,7 @@ _NAME_RULES: tuple[tuple[re.Pattern[str], ColorFamily], ...] = (
 def classify_color_family(
     exterior_color: str | None, *, generic_color: str | None = None
 ) -> ColorFamily | None:
-    """Classify an exterior paint color into one of the 10 canonical RES-001 families.
+    """Classify an exterior paint color into one of the 10 canonical color families.
 
     Returns ``None`` when ``exterior_color`` is ``None`` or blank. Prefers the upstream's
     coarse ``generic_color`` when provided, then falls back to marketing-name keyword matching,
@@ -146,12 +148,12 @@ def classify_color_family(
     return "OTHER"
 
 
-# Representative upholstery swatch hexes keyed on interior color names (RES-001).
+# Representative upholstery swatch hexes keyed on interior color names.
 # Ordered from distinctive hues and compound tones down to generic grays and black so
 # two-tone names (e.g. "Saturn Black / Off-White" or "Black / Dark Green") resolve to
 # their distinctive upholstery tone while truly unknown strings return None.
 _INTERIOR_SWATCH_RULES: tuple[tuple[re.Pattern[str], str], ...] = (
-    (re.compile(r"\b(dark\s+green|forest\s+green|deep\s+green|cypress)\b"), "#2f3d34"),
+    (re.compile(r"\b(dark\s+green|forest|deep\s+green|cypress)\b"), "#2f3d34"),
     (re.compile(r"\b(olive|sage|moss|green)\b"), "#4a5c47"),
     (re.compile(r"\b(burgundy|bordeaux|merlot|oxblood|wine|dark\s+red)\b"), "#5c1f28"),
     (re.compile(r"\b(adrenaline\s+red|crimson|carmine|scarlet|red)\b"), "#8a222b"),
@@ -182,7 +184,7 @@ _INTERIOR_SWATCH_RULES: tuple[tuple[re.Pattern[str], str], ...] = (
     ),
     (
         re.compile(
-            r"\b(dark\s+gr[ae]y|charcoal|graphite|anthracite|basalt|slate|titanium|gunmetal|iron)\b"
+            r"\b(dark\s+gr[ae]y|charcoal|graphite|granite|anthracite|basalt|slate|titanium|gun\s*metal(?:lic)?|iron)\b"
         ),
         "#43464b",
     ),
@@ -191,7 +193,12 @@ _INTERIOR_SWATCH_RULES: tuple[tuple[re.Pattern[str], str], ...] = (
         "#55575b",
     ),
     (re.compile(r"\b(gr[ae]y|pewter)\b"), "#8d9094"),
-    (re.compile(r"\b(black|ebony|obsidian|onyx|noir|nero|jet|midnight|carbon)\b"), "#1c1d20"),
+    (
+        re.compile(
+            r"\b(black|ebony|obsidian|onyx|noir|nero|jet|midnight|carbon|stealth|eclipse)\b"
+        ),
+        "#1c1d20",
+    ),
 )
 
 
@@ -216,7 +223,7 @@ def resolve_interior_swatch_hex(
     return None
 
 
-# Exterior paint swatch hexes, scoped strictly per canonical ColorFamily (RES-001). A
+# Exterior paint swatch hexes, scoped strictly per canonical ColorFamily. A
 # WHITE-family color can only resolve to a white shade, BLACK only to a black shade, and so
 # on: modifiers such as "midnight", "bright", "glacier", "pearl" or "electric" refine the
 # shade *within* the color's own family and can never leak another family's hue.
@@ -236,7 +243,7 @@ _EXTERIOR_SHADE_RULES: dict[ColorFamily, tuple[tuple[re.Pattern[str], str], ...]
     "GRAY": (
         (
             re.compile(
-                r"\b(dark|charcoal|graphite|slate|daytona|magnetic|gunmetal|anthracite|steel|iron|basalt)\b"
+                r"\b(dark|charcoal|graphite|slate|daytona|magnetic|gun\s*metal(?:lic)?|anthracite|steel|iron|basalt)\b"
             ),
             "#4a5058",
         ),
@@ -271,11 +278,13 @@ _EXTERIOR_SHADE_RULES: dict[ColorFamily, tuple[tuple[re.Pattern[str], str], ...]
     ),
     "GREEN": (
         (re.compile(r"\b(eruption|forest|district|cypress|jungle|cactus|emerald)\b"), "#3b5d44"),
-        (re.compile(r"\b(sage|mint|olive|moss|jade)\b"), "#6e856d"),
+        (re.compile(r"\b(sage|mint|olive|moss|jade|north shore)\b"), "#6e856d"),
     ),
     "BROWN": (
         (
-            re.compile(r"\b(desert|sand|beige|tan|champagne|dune|khaki|taupe|parchment)\b"),
+            re.compile(
+                r"\b(desert|sand|beige|tan|champagne|cashmere|dune|khaki|taupe|parchment)\b"
+            ),
             "#bfb49f",
         ),
         (re.compile(r"\b(bronze|copper|espresso|mocha|walnut|chestnut|cognac|brown)\b"), "#6e4e37"),

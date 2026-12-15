@@ -13,7 +13,7 @@
 // You should have received a copy of the GNU General Public License
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-// Run: npm test (in relay/gm-relay)
+// Run: npm test (in relay/upstream-relay)
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, test } from "node:test";
 
@@ -33,7 +33,7 @@ beforeEach(() => {
     calls.push({ url, init });
     return new Response('{"data":{"count":1}}', {
       status: 200,
-      headers: { "content-type": "application/json", "set-cookie": "a=b", "server": "akamai" },
+      headers: { "content-type": "application/json", "set-cookie": "a=b", server: "akamai" },
     });
   };
 });
@@ -106,7 +106,8 @@ test("relays search, facets and detail for each GM brand, uncached", async () =>
 });
 
 test("passes upstream errors through unchanged", async () => {
-  globalThis.fetch = async () => new Response("denied", { status: 403, headers: { "retry-after": "60" } });
+  globalThis.fetch = async () =>
+    new Response("denied", { status: 403, headers: { "retry-after": "60" } });
   const res = await worker.fetch(relayRequest(SEARCH), ENV);
   assert.equal(res.status, 403);
   assert.equal(res.headers.get("retry-after"), "60");
@@ -127,7 +128,7 @@ test("answers a JSON 502 when GM cannot be reached", async () => {
   };
   const res = await worker.fetch(relayRequest(SEARCH), ENV);
   assert.equal(res.status, 502);
-  assert.equal(res.headers.get("x-evf-relay"), "gm");
+  assert.equal(res.headers.get("x-evf-relay"), "upstream");
   assert.deepEqual(await res.json(), { error: { code: "UPSTREAM_FETCH_FAILED" } });
 });
 
@@ -170,7 +171,9 @@ test("rejects other methods and oversized bodies", async () => {
   assert.equal((await worker.fetch(relayRequest(SEARCH, { body: big }), ENV)).status, 413);
   assert.equal(calls.length, 0);
 
-  const declared = relayRequest(SEARCH, { headers: { "content-length": String(MAX_BODY_BYTES + 1) } });
+  const declared = relayRequest(SEARCH, {
+    headers: { "content-length": String(MAX_BODY_BYTES + 1) },
+  });
   assert.equal((await worker.fetch(declared, ENV)).status, 413);
   assert.equal(calls.length, 0);
 
@@ -197,5 +200,111 @@ test("stops reading a chunked body once it passes the limit", async () => {
   const res = await worker.fetch(request, ENV);
   assert.equal(res.status, 413);
   assert.ok(pulled <= MAX_BODY_BYTES / chunk.byteLength + 2, `pulled ${pulled} chunks`);
+  assert.equal(calls.length, 0);
+});
+
+const HONDA_PATH = "/platform/api/v3/inventoryAndDealers";
+const HONDA = `/honda${HONDA_PATH}`;
+const HONDA_QUERY =
+  "productDivisionCode=A&modelYear=2026&modelGroup=prologue&zipCode=90210" +
+  "&maxDealers=50&preferredDealerId=&showOnlineRetailingURL=true";
+const NISSAN = "/nissan/graphql";
+const CHROME_UA =
+  "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.0.0 Safari/537.36";
+
+test("forwards a Honda inventory GET with its allow-listed query and only base headers", async () => {
+  const res = await worker.fetch(
+    relayRequest(`${HONDA}?${HONDA_QUERY}`, {
+      method: "GET",
+      headers: { accept: "application/json", "user-agent": CHROME_UA, cookie: "a=b", oemId: "GM" },
+    }),
+    ENV,
+  );
+  assert.equal(res.status, 200);
+  assert.equal(calls.length, 1);
+  const { url, init } = calls[0];
+  assert.equal(url, `https://automobiles.honda.com${HONDA_PATH}?${HONDA_QUERY}`);
+  assert.equal(init.method, "GET");
+  assert.equal(init.body, undefined);
+  assert.equal(init.redirect, "manual");
+  assert.deepEqual(Object.fromEntries(init.headers.entries()), {
+    accept: "application/json",
+    "user-agent": CHROME_UA,
+  });
+});
+
+test("re-encodes the Honda query instead of passing the raw string", async () => {
+  const res = await worker.fetch(
+    relayRequest(`${HONDA}?zipCode=%39%30210&modelYear=2026`, { method: "GET" }),
+    ENV,
+  );
+  assert.equal(res.status, 200);
+  assert.equal(
+    calls[0].url,
+    `https://automobiles.honda.com${HONDA_PATH}?zipCode=90210&modelYear=2026`,
+  );
+
+  await worker.fetch(relayRequest(`${HONDA}?`, { method: "GET" }), ENV);
+  assert.equal(calls[1].url, `https://automobiles.honda.com${HONDA_PATH}`);
+});
+
+test("rejects Honda queries with unknown or repeated names or unsafe values", async () => {
+  for (const query of [
+    `${HONDA_QUERY}&callback=x`,
+    "zipCode=90210&zipCode=10001",
+    "zipCode=90210%26maxDealers%3D500",
+    "zipCode=../../x",
+    "zipCode=" + "9".repeat(33),
+    "zipcode=90210",
+    "zipCode=90210&=1",
+  ]) {
+    const res = await worker.fetch(relayRequest(`${HONDA}?${query}`, { method: "GET" }), ENV);
+    assert.equal(res.status, 400, query);
+    assert.deepEqual(await res.json(), { error: { code: "QUERY_NOT_ALLOWED" } });
+  }
+  assert.equal(calls.length, 0);
+});
+
+test("accepts Honda only as GET and Nissan only as POST", async () => {
+  assert.equal((await worker.fetch(relayRequest(`${HONDA}?${HONDA_QUERY}`), ENV)).status, 405);
+  assert.equal((await worker.fetch(relayRequest(NISSAN, { method: "GET" }), ENV)).status, 405);
+  assert.equal(calls.length, 0);
+});
+
+test("forwards a Nissan GraphQL POST to the fixed target and refuses a query string", async () => {
+  const body = '{"operationName":"getInventory"}';
+  const res = await worker.fetch(
+    relayRequest(NISSAN, {
+      headers: { "content-type": "application/json", "user-agent": CHROME_UA, "x-api-key": "k" },
+      body,
+    }),
+    ENV,
+  );
+  assert.equal(res.status, 200);
+  const { url, init } = calls[0];
+  assert.equal(url, "https://graphql.nissanusa.com/graphql");
+  assert.equal(init.method, "POST");
+  assert.equal(new TextDecoder().decode(init.body), body);
+  assert.deepEqual(Object.fromEntries(init.headers.entries()), {
+    "content-type": "application/json",
+    "user-agent": CHROME_UA,
+  });
+
+  assert.equal((await worker.fetch(relayRequest(`${NISSAN}?operationName=x`), ENV)).status, 404);
+  assert.equal(
+    (await worker.fetch(relayRequest(NISSAN, { body: "x".repeat(MAX_BODY_BYTES + 1) }), ENV))
+      .status,
+    413,
+  );
+  assert.equal(calls.length, 1);
+});
+
+test("requires the key on the Honda and Nissan routes too", async () => {
+  assert.equal(
+    (await worker.fetch(relayRequest(`${HONDA}?${HONDA_QUERY}`, { method: "GET", key: null }), ENV))
+      .status,
+    401,
+  );
+  assert.equal((await worker.fetch(relayRequest(NISSAN, { key: "wrong" }), ENV)).status, 401);
   assert.equal(calls.length, 0);
 });

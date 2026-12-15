@@ -13,7 +13,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""Per-adapter circuit breaker with injected Clock (NFR-002)."""
+"""Per-adapter circuit breaker with injected Clock."""
 
 from __future__ import annotations
 

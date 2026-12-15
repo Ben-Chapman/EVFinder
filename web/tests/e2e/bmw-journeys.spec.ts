@@ -27,9 +27,9 @@ import {
 } from './helpers.ts';
 
 /**
- * BMW E2E journeys (MFR-BMW) on the offline fixture server: landing picker → search → Builds / Map /
- * Compare → Window Sticker → outbound dealer link, searches for the newly enabled models,
- * the empty state, and NFR-005 phone-width overflow (TST-005, TST-006).
+ * BMW E2E journeys on the offline fixture server: landing picker → search → Builds / Map /
+ * Compare → Window Sticker → outbound dealer link, additional models,
+ * the empty state, and phone-width overflow.
  */
 
 const BMW_IMAGE_HOST = 'prod.cosy.bmw.cloud';
@@ -63,7 +63,7 @@ test.describe('BMW core E2E journeys', () => {
 			if (/^https?:\/\/(?!127\.0\.0\.1|localhost)/i.test(url)) externalUrls.push(url);
 		});
 
-		// Landing picker: swap the preselected default model for BMW i5 (SRCH-001).
+		// Landing picker: swap the preselected default model for BMW i5.
 		await page.goto('/');
 		await chooseModelOnLanding(page, 'BMW i5', /^BMW i5/);
 		await page.getByLabel('ZIP code').fill('90210');
@@ -76,14 +76,14 @@ test.describe('BMW core E2E journeys', () => {
 		expect(await rows.count()).toBeGreaterThan(0);
 		expect(inventoryRequests.length).toBe(1);
 
-		// Builds: BMW studio renders are hotlinked from the adapter's declared image host (NFR-003).
+		// Builds: BMW studio renders are hotlinked from the adapter's declared image host.
 		await page.getByRole('tab', { name: 'Builds' }).click();
 		await expect(page).toHaveURL(/view=builds/);
 		const cardImg = page.locator('.media.card img.render').first();
 		await expect(cardImg).toBeVisible();
 		await expect(cardImg).toHaveAttribute('src', new RegExp(`^https://${BMW_IMAGE_HOST}/`));
 
-		// Map: BMW reports dealer coordinates, so pins carry EXACT precision without a registry (UPS-011).
+		// Map: BMW reports dealer coordinates, so pins carry EXACT precision without a registry.
 		await page.getByRole('tab', { name: 'Map' }).click();
 		await expect(page).toHaveURL(/view=map/);
 		await expect(page.getByRole('region', { name: 'Dealer map' })).toBeVisible();
@@ -115,7 +115,7 @@ test.describe('BMW core E2E journeys', () => {
 		).toEqual([]);
 		expect(consoleErrors).toEqual([]);
 
-		// Compare: sorting and filtering never refetch (URL-004).
+		// Compare: sorting and filtering never refetch.
 		await page.getByRole('tab', { name: 'Compare' }).click();
 		await expect(page).toHaveURL(/view=table/);
 		if (await isWideLayout(page)) {
@@ -126,7 +126,7 @@ test.describe('BMW core E2E journeys', () => {
 		await expect(page).toHaveURL(/sort=price/);
 		expect(inventoryRequests.length).toBe(1);
 
-		// Window Sticker: VIN, MSRP and the outbound dealer listing (DET-004).
+		// Window Sticker: VIN, MSRP and the outbound dealer listing.
 		await openFirstVehicle(page);
 		const dialog = page.getByRole('dialog');
 		await expect(dialog).toBeVisible();
@@ -142,7 +142,7 @@ test.describe('BMW core E2E journeys', () => {
 			new RegExp(`^https://${BMW_IMAGE_HOST}/`)
 		);
 
-		// NFR-004: only analytics, basemap tiles and the BMW media host were contacted.
+		// Only analytics, basemap tiles and the BMW media host were contacted.
 		for (const host of externalHosts) {
 			expect(
 				ALLOWED_EXTERNAL_HOSTS.some((allowed) => host === allowed || host.endsWith(`.${allowed}`)),
@@ -151,7 +151,7 @@ test.describe('BMW core E2E journeys', () => {
 		}
 	});
 
-	test('newly enabled i3 and iX3 reach inventory search', async ({ page }) => {
+	test('i3 and iX3 reach inventory search', async ({ page }) => {
 		await installOfflineRoutes(page);
 		for (const slug of ['i3', 'ix3']) {
 			const response = page.waitForResponse((res) => res.url().includes(`/api/v1/inventory/bmw/${slug}`));
@@ -171,7 +171,7 @@ test.describe('BMW core E2E journeys', () => {
 		await expect(radiusGroup.getByRole('button', { name: '50', exact: true })).toBeEnabled();
 	});
 
-	test('NFR-005: BMW results and Window Sticker never overflow phone widths', async ({ page }) => {
+	test('BMW results and Window Sticker never overflow phone widths', async ({ page }) => {
 		test.slow(); // two widths x three pages; Firefox and software-rendered WebKit need the headroom
 		await installOfflineRoutes(page);
 

@@ -15,7 +15,7 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-// Perceptual optimizer entry point (CAT-001).
+// Perceptual optimizer entry point.
 //   node scripts/optimize-images.ts --all
 //   node scripts/optimize-images.ts --all --summary-md report.md
 //   node scripts/optimize-images.ts web/assets/heroes/2023-audi-q4-etron-1.jpg

@@ -13,7 +13,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""Central adapter registry wiring (UPS-001).
+"""Central adapter registry wiring.
 
 Every manufacturer adapter registers in ``REGISTERED_ADAPTERS`` below (one line per adapter class
 or brand factory). ``app.py``, ``probe_egress.py``, ``scripts/record_cassette.py``, and the
@@ -32,18 +32,21 @@ from evfinder.adapters.bmw import BmwAdapter
 from evfinder.adapters.ford import FordAdapter
 from evfinder.adapters.genesis import GenesisAdapter
 from evfinder.adapters.gm_aec import CadillacAdapter, ChevroletAdapter, GmcAdapter
+from evfinder.adapters.honda import HondaAdapter
 from evfinder.adapters.hyundai import HyundaiAdapter
 from evfinder.adapters.kia import KiaAdapter
 from evfinder.adapters.mercedes_benz import MercedesBenzAdapter
 from evfinder.adapters.mini import MiniAdapter
+from evfinder.adapters.nissan import NissanAdapter
 from evfinder.adapters.subaru import SubaruAdapter
 from evfinder.adapters.volkswagen import VolkswagenAdapter
+from evfinder.catalog.models import Catalog
 from evfinder.clock import Clock
-from evfinder.settings import Settings
+from evfinder.settings import Settings, SettingsError
 
 AdapterFactory = type[Adapter] | Callable[[Settings], Adapter]
 
-# Wave 1 lanes append their adapter class (or Settings -> Adapter factory) here in one line.
+# Registered adapter classes (or Settings -> Adapter factories).
 REGISTERED_ADAPTERS: tuple[AdapterFactory, ...] = (
     AudiAdapter,
     BmwAdapter,
@@ -52,10 +55,12 @@ REGISTERED_ADAPTERS: tuple[AdapterFactory, ...] = (
     FordAdapter,
     GenesisAdapter,
     GmcAdapter,
+    HondaAdapter,
     HyundaiAdapter,
     KiaAdapter,
     MercedesBenzAdapter,
     MiniAdapter,
+    NissanAdapter,
     SubaruAdapter,
     VolkswagenAdapter,
 )
@@ -102,3 +107,26 @@ def build_default_adapters(cfg: Settings, *, clock: Clock | None = None) -> list
 def build_default_registry(cfg: Settings, *, clock: Clock | None = None) -> AdapterRegistry:
     """Build the default ``AdapterRegistry`` from ``REGISTERED_ADAPTERS`` and ``Settings``."""
     return AdapterRegistry(build_default_adapters(cfg, clock=clock))
+
+
+def require_relay_for_enabled_makes(
+    registry: AdapterRegistry, catalog: Catalog, cfg: Settings
+) -> None:
+    """Refuse to start a deployed env when an enabled make needs the relay and none is configured.
+
+    Adapters opt in with ``capabilities.requires_relay``. ``local`` and ``test`` call makers directly.
+    """
+    if cfg.env not in ("dev", "production") or cfg.relay_url:
+        return
+    needing = [
+        make.slug
+        for make in catalog.makes
+        if make.enabled
+        and (adapter := registry.get(make.adapter)) is not None
+        and adapter.capabilities.requires_relay
+    ]
+    if needing:
+        raise SettingsError(
+            f"EVF_ENV={cfg.env} needs the Cloudflare relay for {', '.join(needing)}: those makes "
+            "are blocked from cloud egress. Set EVF_RELAY_URL and EVF_RELAY_KEY."
+        )

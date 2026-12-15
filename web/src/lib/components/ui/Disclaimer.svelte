@@ -2,7 +2,7 @@
 	import { Popover } from 'bits-ui';
 	import Info from '@lucide/svelte/icons/info';
 
-	// Upstream-mandated pricing disclaimer (e.g. Ford: shown next to every MSRP, UPS-010).
+	// Pricing disclaimer popover (e.g. Ford, shown next to every MSRP).
 	let { text, source, label = 'Pricing disclaimer' }: { text: string; source?: string; label?: string } = $props();
 </script>
 

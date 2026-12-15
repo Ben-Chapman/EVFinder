@@ -13,7 +13,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""Offline Volkswagen cassette contract tests validated against api.schema.json ([TST-003], [MFR-VW], [UPS-005], [RES-001], [API-003], [API-004])."""
+"""Offline Volkswagen cassette contract tests validated against api.schema.json."""
 
 from __future__ import annotations
 
@@ -51,7 +51,7 @@ def _vw_cassette_handler(req: UpstreamRequest, _timeout: float | None) -> Upstre
     assert "origin" not in lower_hdrs
     assert "user-agent" not in lower_hdrs
 
-    # 1. UPS-005 BFF host + featureAppApiKey discovery page.
+    # 1. BFF host + featureAppApiKey discovery page.
     if req.url == "https://www.vw.com/en/inventory.html":
         return UpstreamResponse(
             200,
@@ -147,7 +147,7 @@ async def test_vw_discovery_multipage_multiyear_metros_idbuzz_empty_error_and_de
 ) -> None:
     transport = RecordingTransport(_vw_cassette_handler)
     adapter = VolkswagenAdapter()
-    # Run UPS-005 HTML discovery against the recorded scrubbed inventory.html fixture.
+    # Run HTML discovery against the recorded scrubbed inventory.html fixture.
     disc_host, disc_key = await adapter.discover_bff_config(transport=transport, clock=fixed_clock)
     assert disc_host == "v3-128-1.gsl.feature-app.io"
     assert disc_key == "TEST_SCRUBBED_VW_FEATURE_APP_KEY"
@@ -236,7 +236,7 @@ async def test_vw_discovery_multipage_multiyear_metros_idbuzz_empty_error_and_de
         err_validator.validate(err_data)
         assert err_data["error"]["code"] == "UPSTREAM_ERROR"
 
-        # 7. Standalone URL-008 detail via detailRef (with cleared VIN index!) succeeds against /bff/car/get!
+        # 7. Standalone detail via detailRef (with cleared VIN index!) succeeds against /bff/car/get!
         detail_ref = first_v["detailRef"]
         assert first_v["vin"] == "1V2CRPE80TC001130"
         app.state.container.vin_index.clear()

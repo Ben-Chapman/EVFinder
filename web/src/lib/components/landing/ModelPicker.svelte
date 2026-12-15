@@ -7,7 +7,7 @@
 	import { MAX_MODELS, MODELS_MAX_MESSAGE, plainName } from '#lib/url/codec.ts';
 	import ModelThumb from '../ui/ModelThumb.svelte';
 
-	// 1–5 model picker over the enabled catalog: makes A–Z, fuzzy search, Volt check per pick (SRCH-001).
+	// 1–5 model picker over the enabled catalog: makes A–Z, fuzzy search, Volt check per pick.
 	let {
 		selected = $bindable([]),
 		layout = 'sheet',
@@ -171,7 +171,7 @@
 </div>
 
 <style>
-	/* Keep 16px in phone landscape (844x390 / 932x430 match md:) so iOS never focus-zooms (NFR-005). */
+	/* Keep 16px in phone landscape (844x390 / 932x430 match md:) so iOS never focus-zooms. */
 	@media (orientation: landscape) and (max-height: 500px) {
 		.picker-search {
 			font-size: 1rem;

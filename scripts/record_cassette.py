@@ -14,7 +14,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""Polite offline-friendly cassette recorder for Wave 1 manufacturer adapters (UPS-002, TST-003).
+"""Polite offline-friendly cassette recorder for manufacturer adapters.
 
 Run via `uv run --project api python scripts/record_cassette.py ...`:
 - Enforces >= 2.0 s spacing between upstream requests.
@@ -567,6 +567,7 @@ async def _async_main(args: argparse.Namespace) -> int:
         connect_timeout=10.0,
         read_timeout=args.timeout,
         budgets=HostBudgetRegistry(default_rate_per_minute=20, clock=clock),
+        browser_user_agent=cfg.browser_user_agent,
     )
 
     follow_up_ctx: tuple[Adapter, CatalogMake, Catalog] | None = None
@@ -590,6 +591,7 @@ async def _async_main(args: argparse.Namespace) -> int:
                     headers=headers,
                     json_body=body_obj,
                     max_retries=0,
+                    forward_user_agent=adapter is not None and adapter.policy.forward_user_agent,
                 )
             ]
         else:

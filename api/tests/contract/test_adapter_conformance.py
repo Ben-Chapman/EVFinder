@@ -13,13 +13,14 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""Parametrized adapter conformance suite covering every registered Wave 1 adapter (UPS-001/002/010)."""
+"""Parametrized adapter conformance suite covering every registered adapter."""
 
 from __future__ import annotations
 
 from pathlib import Path
 
 import pytest
+from pydantic import SecretStr
 
 from evfinder.adapters.base import Adapter, AdapterQuery
 from evfinder.adapters.registry import build_default_adapters
@@ -46,7 +47,7 @@ _DEFAULT_ADAPTERS: list[Adapter] = build_default_adapters(_TEST_SETTINGS)
 
 @pytest.mark.parametrize("adapter", _DEFAULT_ADAPTERS, ids=lambda a: a.id)
 def test_registered_adapter_protocol_headers_detail_and_challenge_guard(adapter: Adapter) -> None:
-    """Every adapter in REGISTERED_ADAPTERS satisfies UPS-001, UPS-002, and UPS-010."""
+    """Every adapter in REGISTERED_ADAPTERS satisfies protocol, header, detail, and challenge checks."""
     assert_adapter_protocol_and_metadata(adapter)
 
     catalog = load_catalog(_REPO_ROOT / "catalog")
@@ -138,3 +139,32 @@ def test_registered_adapter_fixture_conformance(spec: AdapterFixtureSpec) -> Non
         assert detail.vin == spec.detail_vin
         assert not detail.not_listed
         assert detail.vehicle is not None
+
+
+@pytest.mark.parametrize("adapter", _DEFAULT_ADAPTERS, ids=lambda a: a.id)
+def test_adapters_routed_through_the_relay_declare_requires_relay(adapter: Adapter) -> None:
+    """An adapter whose requests target the relay must declare it, so deploys fail fast without one."""
+    relay_settings = Settings(
+        env="test",
+        edge_auth_enabled=False,
+        relay_url="https://relay.example.com",
+        relay_key=SecretStr("synthetic-relay-key"),
+    )
+    relayed = next(a for a in build_default_adapters(relay_settings) if a.id == adapter.id)
+    catalog = load_catalog(_REPO_ROOT / "catalog")
+    pair = sample_make_and_model(catalog, relayed)
+    assert pair is not None
+    _make, model = pair
+    query = AdapterQuery(
+        model=model,
+        years=catalog.years_in_window(model),
+        zip="90210",
+        radius_mi=25,
+        geo=GeoResolver.from_dir(_REPO_ROOT / "data" / "geo").lookup_zip("90210")
+        if relayed.capabilities.needs_geo
+        else None,
+    )
+    uses_relay = any(
+        r.url.startswith("https://relay.example.com/") for r in relayed.build_requests(query)
+    )
+    assert relayed.capabilities.requires_relay is uses_relay

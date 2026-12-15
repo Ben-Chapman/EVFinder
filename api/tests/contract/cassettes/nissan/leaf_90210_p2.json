@@ -1,0 +1,2661 @@
+{
+  "data": {
+    "Inventory": {
+      "__typename": "Inventory",
+      "getInventory": {
+        "__typename": "InventoryResponse",
+        "closeMatches": 66,
+        "exactMatches": 0,
+        "filters": [
+          {
+            "__typename": "InventoryFilter",
+            "id": "1797307683-optionLabel",
+            "type": "optionLabel",
+            "values": [
+              "Protection Package",
+              "CCS Adapter",
+              "Splash Guards (4-piece set)",
+              "Cargo Net",
+              "Cargo Package (SV+)",
+              "Floor Mat Package (SV+)",
+              "Battery Heater",
+              "Floor Mat Package (Platinum+)",
+              "Cargo Package (Platinum+)",
+              "Illumination Package",
+              "USB Charging Cable Set",
+              "Cargo Package (S+)",
+              "Carpeted Cargo and Floor Mats",
+              "Floor Mat Package (S+)",
+              "Rear Cargo Cover"
+            ]
+          },
+          {
+            "__typename": "InventoryFilter",
+            "id": "1797307683-gradeName",
+            "type": "gradeName",
+            "values": [
+              "SV+",
+              "Platinum+",
+              "S+"
+            ]
+          },
+          {
+            "__typename": "InventoryFilter",
+            "id": "1797307683-transmission",
+            "type": "transmission",
+            "values": [
+              "Single-speed reduction gear"
+            ]
+          },
+          {
+            "__typename": "InventoryFilter",
+            "id": "1797307683-fuelType",
+            "type": "fuelType",
+            "values": [
+              "Electric"
+            ]
+          },
+          {
+            "__typename": "InventoryFilter",
+            "id": "1797307683-interior",
+            "type": "interior",
+            "values": [
+              "Black Leather",
+              "Charcoal TailorFit® with Steel Blue Accents",
+              "Light Gray TailorFit® with Deep Cobalt Accents",
+              "Black Cloth",
+              "Black Bio Suede PET Cloth"
+            ]
+          },
+          {
+            "__typename": "InventoryFilter",
+            "id": "1797307683-color",
+            "type": "color",
+            "values": [
+              "Everest White Pearl TriCoat / Super Black Two-tone",
+              "Black Diamond Pearl",
+              "Everest White Pearl TriCoat",
+              "Boulder Gray Pearl / Super Black Two-tone",
+              "Seabreeze Blue Pearl / Super Black Two-tone",
+              "Gun Metallic"
+            ]
+          },
+          {
+            "__typename": "InventoryFilter",
+            "id": "1797307683-bodyStyle",
+            "type": "bodyStyle",
+            "values": [
+              "Electric Car"
+            ]
+          },
+          {
+            "__typename": "InventoryFilter",
+            "id": "1797307683-driveTrain",
+            "type": "driveTrain",
+            "values": [
+              "FWD"
+            ]
+          },
+          {
+            "__typename": "InventoryFilter",
+            "id": "1797307683-modelYear",
+            "type": "modelYear",
+            "values": [
+              "2026"
+            ]
+          }
+        ],
+        "models": [
+          {
+            "__typename": "InventoryModel",
+            "csEntryURL": "https://app.carnow.com/buynow/JN1AZ2CA8TM301755?did=44930",
+            "csPurchaseOnline": true,
+            "dealer": {
+              "__typename": "Dealer",
+              "address": {
+                "__typename": "DealerAddress",
+                "addressLine1": "11000 SEPULVEDA BLVD",
+                "addressLine2": "",
+                "city": "MISSION HILLS",
+                "postalCode": "91345",
+                "state": "California",
+                "stateCode": "CA"
+              },
+              "distance": {
+                "__typename": "DealerDistance",
+                "km": 19.409009921993505,
+                "miles": 12.060195904239025
+              },
+              "geolocation": {
+                "__typename": "DealerGeolocation",
+                "latitude": 34.2700883,
+                "longitude": -118.4664138
+              },
+              "id": "NNA5894",
+              "inventoryWebsiteURL": "https://www.nissanofmissionhills.com/inventory/?model=leaf",
+              "isEcomDealer": true,
+              "name": "NISSAN OF MISSION HILLS",
+              "services": [
+                "us_en_nissan_S_LF",
+                "us_en_nissan_S_CP_CN",
+                "us_en_nissan_S_DL_MUR",
+                "us_en_nissan_S_DL_NV2",
+                "us_en_nissan_S_BC",
+                "us_en_nissan_S_DL_VSD",
+                "us_en_nissan_S_SLS",
+                "us_en_nissan_S_DL_NV",
+                "us_en_nissan_S_DL",
+                "us_en_nissan_P_RMP",
+                "us_en_nissan_S_DL_TTN",
+                "us_en_nissan_S_RNTL",
+                "us_en_nissan_S_DL_TXD",
+                "us_en_nissan_S_GTR",
+                "us_en_nissan_S_DL_ARM",
+                "us_en_nissan_S_DL_SEN",
+                "us_en_nissan_S_DL_ALT",
+                "us_en_nissan_S_SVC",
+                "us_en_nissan_S_DL_ARY",
+                "us_en_nissan_S_DL_NVP",
+                "us_en_nissan_S_DL_GTR",
+                "us_en_nissan_P_O2O",
+                "us_en_nissan_S_DL_MAX",
+                "us_en_nissan_S_DL_PTH",
+                "us_en_nissan_S_DL_Z",
+                "us_en_nissan_S_DL_RSP",
+                "us_en_nissan_S_DL_RGE",
+                "us_en_nissan_S_DL_LEF",
+                "us_en_nissan_S_OS",
+                "us_en_nissan_S_DL_KIX",
+                "us_en_nissan_S_DL_720",
+                "us_en_nissan_S_ES"
+              ],
+              "websiteURL": "https://www.nissanofmissionhills.com"
+            },
+            "destinationHandlingCharge": 1495.0,
+            "details": [
+              {
+                "__typename": "InventoryDetail",
+                "id": "JN1AZ2CA8TM301755-drivetrain",
+                "type": "drivetrain",
+                "value": "FWD"
+              },
+              {
+                "__typename": "InventoryDetail",
+                "id": "JN1AZ2CA8TM301755-transmission",
+                "type": "transmission",
+                "value": "Single-speed reduction gear"
+              }
+            ],
+            "displayName": "Nissan LEAF SV+ 75 kWh lithium-ion battery",
+            "ecomURI": null,
+            "eimCode": "TSJALC9ZE2BUA--A--",
+            "engine": {
+              "__typename": "InventoryEngine",
+              "driveTrain": "FWD",
+              "fuelEconomy": "122 City MPGe [[2026_LEAF_1671]] / 105 Highway MPGe [[2026_LEAF_1671]] / 114 Combined MPGe [[2026_LEAF_1671]]",
+              "fuelType": "Electric",
+              "performance": null,
+              "power": "160 kW electric motor"
+            },
+            "etaTargetDate": "06/02/26",
+            "exactMatch": false,
+            "fallbackExteriorImage": {
+              "__typename": "MediaElement",
+              "id": "JN1AZ2CA8TM301755-exterior-fallbacks",
+              "srcSet": {
+                "__typename": "SrcSet",
+                "id": "JN1AZ2CA8TM301755-exterior-fallbacks-srcset",
+                "large": "https://www.nissanusa.com/content/dam/Nissan/us/assets/2026/nissan-leaf/2026-nissan-nissan-leaf-17216-exterior-gat.png.ximg.l_6_h.smart.png",
+                "medium": "https://www.nissanusa.com/content/dam/Nissan/us/assets/2026/nissan-leaf/2026-nissan-nissan-leaf-17216-exterior-gat.png.ximg.m_6_h.smart.png",
+                "small": "https://www.nissanusa.com/content/dam/Nissan/us/assets/2026/nissan-leaf/2026-nissan-nissan-leaf-17216-exterior-gat.png.ximg.s_12_h.smart.png"
+              }
+            },
+            "fallbackInteriorImage": {
+              "__typename": "MediaElement",
+              "id": "JN1AZ2CA8TM301755-interior-fallbacks",
+              "srcSet": {
+                "__typename": "SrcSet",
+                "id": "JN1AZ2CA8TM301755-interior-fallbacks-srcset",
+                "large": "https://www.nissanusa.com/content/dam/Nissan/us/assets/2026/nissan-leaf/2026-nissan-nissan-leaf-17216-interior-glth.png.ximg.l_6_h.smart.png",
+                "medium": "https://www.nissanusa.com/content/dam/Nissan/us/assets/2026/nissan-leaf/2026-nissan-nissan-leaf-17216-interior-glth.png.ximg.m_6_h.smart.png",
+                "small": "https://www.nissanusa.com/content/dam/Nissan/us/assets/2026/nissan-leaf/2026-nissan-nissan-leaf-17216-interior-glth.png.ximg.s_12_h.smart.png"
+              }
+            },
+            "fullColour": {
+              "__typename": "ColourDetails",
+              "id": "GAT",
+              "image": {
+                "__typename": "SrcSet",
+                "large": "/content/dam/Nissan/us/vehicles/nissan-z/2026/nst/exteriorSwatches/Black-Diamond-Pearl.jpg",
+                "medium": "/content/dam/Nissan/us/vehicles/nissan-z/2026/nst/exteriorSwatches/Black-Diamond-Pearl.jpg",
+                "small": "/content/dam/Nissan/us/vehicles/nissan-z/2026/nst/exteriorSwatches/Black-Diamond-Pearl.jpg"
+              },
+              "label": "Black Diamond Pearl",
+              "price": 0.0
+            },
+            "gradeName": "SV+",
+            "hasDetailedData": true,
+            "id": "JN1AZ2CA8TM301755-exactMatch-false",
+            "keyFeatures": [
+              "18\" Aluminum-alloy wheels",
+              "Dual 14.3\" widescreen displays [[1189]][[1456]]",
+              "Google built-in [[2026_LEAF_1189]][[2026_LEAF_250]][[2026_LEAF_1752]]",
+              "Wireless charger",
+              "TailorFit® seats"
+            ],
+            "locationStatus": "On the lot",
+            "modelCode": "30274",
+            "modelName": "Nissan LEAF",
+            "modelYear": "2026",
+            "monthlyPayment": null,
+            "options": [
+              {
+                "__typename": "InventoryOption",
+                "category": "Accessory",
+                "price": 410.0,
+                "value": "Protection Package"
+              },
+              {
+                "__typename": "InventoryOption",
+                "category": "Accessory",
+                "price": 345.0,
+                "value": "Floor Mat Package (SV+)"
+              },
+              {
+                "__typename": "InventoryOption",
+                "category": "Accessory",
+                "price": 255.0,
+                "value": "Protection Package"
+              },
+              {
+                "__typename": "InventoryOption",
+                "category": "Accessory",
+                "price": 255.0,
+                "value": "Splash Guards (4-piece set)"
+              },
+              {
+                "__typename": "InventoryOption",
+                "category": "Accessory",
+                "price": 170.0,
+                "value": "CCS Adapter"
+              },
+              {
+                "__typename": "InventoryOption",
+                "category": "Accessory",
+                "price": 165.0,
+                "value": "Cargo Package (SV+)"
+              },
+              {
+                "__typename": "InventoryOption",
+                "category": "Accessory",
+                "price": 165.0,
+                "value": "Cargo Net"
+              }
+            ],
+            "price": 37070.0,
+            "priceWithoutFeesLevies": 37070.0,
+            "specs": {
+              "__typename": "InventorySpecs",
+              "driveTrain": null,
+              "engine": null,
+              "fuelConsumption": "122 City MPGe [[2026_LEAF_1671]] / 105 Highway MPGe [[2026_LEAF_1671]] / 114 Combined MPGe [[2026_LEAF_1671]]",
+              "performance": ""
+            },
+            "upholstery": {
+              "__typename": "ColourDetails",
+              "hexCode": null,
+              "id": "G",
+              "image": null,
+              "label": "Black Leather",
+              "price": 0.0
+            },
+            "vehicleTypes": [
+              "crossovers-suvs",
+              "hybrid-electric"
+            ],
+            "versionCode": "17216",
+            "versionName": "75 kWh lithium-ion battery",
+            "vin": "JN1AZ2CA8TM301755",
+            "windowStickerURI": "https://www.nissanusa.com/vps/JN1AZ2CA8TM301755"
+          },
+          {
+            "__typename": "InventoryModel",
+            "csEntryURL": "https://app.carnow.com/buynow/JN1AZ2CA6TM300815?did=44930",
+            "csPurchaseOnline": true,
+            "dealer": {
+              "__typename": "Dealer",
+              "address": {
+                "__typename": "DealerAddress",
+                "addressLine1": "11000 SEPULVEDA BLVD",
+                "addressLine2": "",
+                "city": "MISSION HILLS",
+                "postalCode": "91345",
+                "state": "California",
+                "stateCode": "CA"
+              },
+              "distance": {
+                "__typename": "DealerDistance",
+                "km": 19.409009921993505,
+                "miles": 12.060195904239025
+              },
+              "geolocation": {
+                "__typename": "DealerGeolocation",
+                "latitude": 34.2700883,
+                "longitude": -118.4664138
+              },
+              "id": "NNA5894",
+              "inventoryWebsiteURL": "https://www.nissanofmissionhills.com/inventory/?model=leaf",
+              "isEcomDealer": true,
+              "name": "NISSAN OF MISSION HILLS",
+              "services": [
+                "us_en_nissan_S_LF",
+                "us_en_nissan_S_CP_CN",
+                "us_en_nissan_S_DL_MUR",
+                "us_en_nissan_S_DL_NV2",
+                "us_en_nissan_S_BC",
+                "us_en_nissan_S_DL_VSD",
+                "us_en_nissan_S_SLS",
+                "us_en_nissan_S_DL_NV",
+                "us_en_nissan_S_DL",
+                "us_en_nissan_P_RMP",
+                "us_en_nissan_S_DL_TTN",
+                "us_en_nissan_S_RNTL",
+                "us_en_nissan_S_DL_TXD",
+                "us_en_nissan_S_GTR",
+                "us_en_nissan_S_DL_ARM",
+                "us_en_nissan_S_DL_SEN",
+                "us_en_nissan_S_DL_ALT",
+                "us_en_nissan_S_SVC",
+                "us_en_nissan_S_DL_ARY",
+                "us_en_nissan_S_DL_NVP",
+                "us_en_nissan_S_DL_GTR",
+                "us_en_nissan_P_O2O",
+                "us_en_nissan_S_DL_MAX",
+                "us_en_nissan_S_DL_PTH",
+                "us_en_nissan_S_DL_Z",
+                "us_en_nissan_S_DL_RSP",
+                "us_en_nissan_S_DL_RGE",
+                "us_en_nissan_S_DL_LEF",
+                "us_en_nissan_S_OS",
+                "us_en_nissan_S_DL_KIX",
+                "us_en_nissan_S_DL_720",
+                "us_en_nissan_S_ES"
+              ],
+              "websiteURL": "https://www.nissanofmissionhills.com"
+            },
+            "destinationHandlingCharge": 1495.0,
+            "details": [
+              {
+                "__typename": "InventoryDetail",
+                "id": "JN1AZ2CA6TM300815-drivetrain",
+                "type": "drivetrain",
+                "value": "FWD"
+              },
+              {
+                "__typename": "InventoryDetail",
+                "id": "JN1AZ2CA6TM300815-transmission",
+                "type": "transmission",
+                "value": "Single-speed reduction gear"
+              }
+            ],
+            "displayName": "Nissan LEAF SV+ 75 kWh lithium-ion battery",
+            "ecomURI": null,
+            "eimCode": "TSJALC9ZE2BUA--A--",
+            "engine": {
+              "__typename": "InventoryEngine",
+              "driveTrain": "FWD",
+              "fuelEconomy": "122 City MPGe [[2026_LEAF_1671]] / 105 Highway MPGe [[2026_LEAF_1671]] / 114 Combined MPGe [[2026_LEAF_1671]]",
+              "fuelType": "Electric",
+              "performance": null,
+              "power": "160 kW electric motor"
+            },
+            "etaTargetDate": "06/02/26",
+            "exactMatch": false,
+            "fallbackExteriorImage": {
+              "__typename": "MediaElement",
+              "id": "JN1AZ2CA6TM300815-exterior-fallbacks",
+              "srcSet": {
+                "__typename": "SrcSet",
+                "id": "JN1AZ2CA6TM300815-exterior-fallbacks-srcset",
+                "large": "https://www.nissanusa.com/content/dam/Nissan/us/assets/2026/nissan-leaf/2026-nissan-nissan-leaf-17216-exterior-qbe.png.ximg.l_6_h.smart.png",
+                "medium": "https://www.nissanusa.com/content/dam/Nissan/us/assets/2026/nissan-leaf/2026-nissan-nissan-leaf-17216-exterior-qbe.png.ximg.m_6_h.smart.png",
+                "small": "https://www.nissanusa.com/content/dam/Nissan/us/assets/2026/nissan-leaf/2026-nissan-nissan-leaf-17216-exterior-qbe.png.ximg.s_12_h.smart.png"
+              }
+            },
+            "fallbackInteriorImage": {
+              "__typename": "MediaElement",
+              "id": "JN1AZ2CA6TM300815-interior-fallbacks",
+              "srcSet": {
+                "__typename": "SrcSet",
+                "id": "JN1AZ2CA6TM300815-interior-fallbacks-srcset",
+                "large": "https://www.nissanusa.com/content/dam/Nissan/us/assets/2026/nissan-leaf/2026-nissan-nissan-leaf-17216-interior-zlth.png.ximg.l_6_h.smart.png",
+                "medium": "https://www.nissanusa.com/content/dam/Nissan/us/assets/2026/nissan-leaf/2026-nissan-nissan-leaf-17216-interior-zlth.png.ximg.m_6_h.smart.png",
+                "small": "https://www.nissanusa.com/content/dam/Nissan/us/assets/2026/nissan-leaf/2026-nissan-nissan-leaf-17216-interior-zlth.png.ximg.s_12_h.smart.png"
+              }
+            },
+            "fullColour": {
+              "__typename": "ColourDetails",
+              "id": "QBE",
+              "image": {
+                "__typename": "SrcSet",
+                "large": "/content/dam/Nissan/us/colour_chips/Exterior/general/qbe-everest-white-pearl-tricoat.jpg",
+                "medium": "/content/dam/Nissan/us/colour_chips/Exterior/general/qbe-everest-white-pearl-tricoat.jpg",
+                "small": "/content/dam/Nissan/us/colour_chips/Exterior/general/qbe-everest-white-pearl-tricoat.jpg"
+              },
+              "label": "Everest White Pearl TriCoat",
+              "price": 0.0
+            },
+            "gradeName": "SV+",
+            "hasDetailedData": true,
+            "id": "JN1AZ2CA6TM300815-exactMatch-false",
+            "keyFeatures": [
+              "18\" Aluminum-alloy wheels",
+              "Dual 14.3\" widescreen displays [[1189]][[1456]]",
+              "Google built-in [[2026_LEAF_1189]][[2026_LEAF_250]][[2026_LEAF_1752]]",
+              "Wireless charger",
+              "TailorFit® seats"
+            ],
+            "locationStatus": "On the lot",
+            "modelCode": "30274",
+            "modelName": "Nissan LEAF",
+            "modelYear": "2026",
+            "monthlyPayment": null,
+            "options": [
+              {
+                "__typename": "InventoryOption",
+                "category": "Accessory",
+                "price": 345.0,
+                "value": "Floor Mat Package (SV+)"
+              },
+              {
+                "__typename": "InventoryOption",
+                "category": "Accessory",
+                "price": 255.0,
+                "value": "Splash Guards (4-piece set)"
+              },
+              {
+                "__typename": "InventoryOption",
+                "category": "Accessory",
+                "price": 255.0,
+                "value": "Protection Package"
+              },
+              {
+                "__typename": "InventoryOption",
+                "category": "Accessory",
+                "price": 170.0,
+                "value": "CCS Adapter"
+              },
+              {
+                "__typename": "InventoryOption",
+                "category": "Accessory",
+                "price": 165.0,
+                "value": "Cargo Net"
+              },
+              {
+                "__typename": "InventoryOption",
+                "category": "Accessory",
+                "price": 165.0,
+                "value": "Cargo Package (SV+)"
+              }
+            ],
+            "price": 37110.0,
+            "priceWithoutFeesLevies": 37110.0,
+            "specs": {
+              "__typename": "InventorySpecs",
+              "driveTrain": null,
+              "engine": null,
+              "fuelConsumption": "122 City MPGe [[2026_LEAF_1671]] / 105 Highway MPGe [[2026_LEAF_1671]] / 114 Combined MPGe [[2026_LEAF_1671]]",
+              "performance": ""
+            },
+            "upholstery": {
+              "__typename": "ColourDetails",
+              "hexCode": null,
+              "id": "Z",
+              "image": {
+                "__typename": "SrcSet",
+                "large": "/content/dam/Nissan/us/colour_chips/Interior/leaf/ZLTH.jpg",
+                "medium": "/content/dam/Nissan/us/colour_chips/Interior/leaf/ZLTH.jpg",
+                "small": "/content/dam/Nissan/us/colour_chips/Interior/leaf/ZLTH.jpg"
+              },
+              "label": "Light Gray TailorFit® with Deep Cobalt Accents",
+              "price": 0.0
+            },
+            "vehicleTypes": [
+              "crossovers-suvs",
+              "hybrid-electric"
+            ],
+            "versionCode": "17216",
+            "versionName": "75 kWh lithium-ion battery",
+            "vin": "JN1AZ2CA6TM300815",
+            "windowStickerURI": "https://www.nissanusa.com/vps/JN1AZ2CA6TM300815"
+          },
+          {
+            "__typename": "InventoryModel",
+            "csEntryURL": "https://app.carnow.com/buynow/JN1AZ2CA7TM305196?did=44930",
+            "csPurchaseOnline": true,
+            "dealer": {
+              "__typename": "Dealer",
+              "address": {
+                "__typename": "DealerAddress",
+                "addressLine1": "11000 SEPULVEDA BLVD",
+                "addressLine2": "",
+                "city": "MISSION HILLS",
+                "postalCode": "91345",
+                "state": "California",
+                "stateCode": "CA"
+              },
+              "distance": {
+                "__typename": "DealerDistance",
+                "km": 19.409009921993505,
+                "miles": 12.060195904239025
+              },
+              "geolocation": {
+                "__typename": "DealerGeolocation",
+                "latitude": 34.2700883,
+                "longitude": -118.4664138
+              },
+              "id": "NNA5894",
+              "inventoryWebsiteURL": "https://www.nissanofmissionhills.com/inventory/?model=leaf",
+              "isEcomDealer": true,
+              "name": "NISSAN OF MISSION HILLS",
+              "services": [
+                "us_en_nissan_S_LF",
+                "us_en_nissan_S_CP_CN",
+                "us_en_nissan_S_DL_MUR",
+                "us_en_nissan_S_DL_NV2",
+                "us_en_nissan_S_BC",
+                "us_en_nissan_S_DL_VSD",
+                "us_en_nissan_S_SLS",
+                "us_en_nissan_S_DL_NV",
+                "us_en_nissan_S_DL",
+                "us_en_nissan_P_RMP",
+                "us_en_nissan_S_DL_TTN",
+                "us_en_nissan_S_RNTL",
+                "us_en_nissan_S_DL_TXD",
+                "us_en_nissan_S_GTR",
+                "us_en_nissan_S_DL_ARM",
+                "us_en_nissan_S_DL_SEN",
+                "us_en_nissan_S_DL_ALT",
+                "us_en_nissan_S_SVC",
+                "us_en_nissan_S_DL_ARY",
+                "us_en_nissan_S_DL_NVP",
+                "us_en_nissan_S_DL_GTR",
+                "us_en_nissan_P_O2O",
+                "us_en_nissan_S_DL_MAX",
+                "us_en_nissan_S_DL_PTH",
+                "us_en_nissan_S_DL_Z",
+                "us_en_nissan_S_DL_RSP",
+                "us_en_nissan_S_DL_RGE",
+                "us_en_nissan_S_DL_LEF",
+                "us_en_nissan_S_OS",
+                "us_en_nissan_S_DL_KIX",
+                "us_en_nissan_S_DL_720",
+                "us_en_nissan_S_ES"
+              ],
+              "websiteURL": "https://www.nissanofmissionhills.com"
+            },
+            "destinationHandlingCharge": 1495.0,
+            "details": [
+              {
+                "__typename": "InventoryDetail",
+                "id": "JN1AZ2CA7TM305196-drivetrain",
+                "type": "drivetrain",
+                "value": "FWD"
+              },
+              {
+                "__typename": "InventoryDetail",
+                "id": "JN1AZ2CA7TM305196-transmission",
+                "type": "transmission",
+                "value": "Single-speed reduction gear"
+              }
+            ],
+            "displayName": "Nissan LEAF SV+ 75 kWh lithium-ion battery",
+            "ecomURI": null,
+            "eimCode": "TSJALC9ZE2BUA--A-A",
+            "engine": {
+              "__typename": "InventoryEngine",
+              "driveTrain": "FWD",
+              "fuelEconomy": "122 City MPGe [[2026_LEAF_1671]] / 105 Highway MPGe [[2026_LEAF_1671]] / 114 Combined MPGe [[2026_LEAF_1671]]",
+              "fuelType": "Electric",
+              "performance": null,
+              "power": "160 kW electric motor"
+            },
+            "etaTargetDate": "06/02/26",
+            "exactMatch": false,
+            "fallbackExteriorImage": {
+              "__typename": "MediaElement",
+              "id": "JN1AZ2CA7TM305196-exterior-fallbacks",
+              "srcSet": {
+                "__typename": "SrcSet",
+                "id": "JN1AZ2CA7TM305196-exterior-fallbacks-srcset",
+                "large": "https://www.nissanusa.com/content/dam/Nissan/us/assets/2026/nissan-leaf/2026-nissan-nissan-leaf-17216-exterior-xkj.png.ximg.l_6_h.smart.png",
+                "medium": "https://www.nissanusa.com/content/dam/Nissan/us/assets/2026/nissan-leaf/2026-nissan-nissan-leaf-17216-exterior-xkj.png.ximg.m_6_h.smart.png",
+                "small": "https://www.nissanusa.com/content/dam/Nissan/us/assets/2026/nissan-leaf/2026-nissan-nissan-leaf-17216-exterior-xkj.png.ximg.s_12_h.smart.png"
+              }
+            },
+            "fallbackInteriorImage": {
+              "__typename": "MediaElement",
+              "id": "JN1AZ2CA7TM305196-interior-fallbacks",
+              "srcSet": {
+                "__typename": "SrcSet",
+                "id": "JN1AZ2CA7TM305196-interior-fallbacks-srcset",
+                "large": "https://www.nissanusa.com/content/dam/Nissan/us/assets/2026/nissan-leaf/2026-nissan-nissan-leaf-17216-interior-glth.png.ximg.l_6_h.smart.png",
+                "medium": "https://www.nissanusa.com/content/dam/Nissan/us/assets/2026/nissan-leaf/2026-nissan-nissan-leaf-17216-interior-glth.png.ximg.m_6_h.smart.png",
+                "small": "https://www.nissanusa.com/content/dam/Nissan/us/assets/2026/nissan-leaf/2026-nissan-nissan-leaf-17216-interior-glth.png.ximg.s_12_h.smart.png"
+              }
+            },
+            "fullColour": {
+              "__typename": "ColourDetails",
+              "id": "XKJ",
+              "image": {
+                "__typename": "SrcSet",
+                "large": "/content/dam/Nissan/us/colour_chips/Exterior/general/xkj-everest-white-pearl-tricoat-super-black-two-tone.jpg",
+                "medium": "/content/dam/Nissan/us/colour_chips/Exterior/general/xkj-everest-white-pearl-tricoat-super-black-two-tone.jpg",
+                "small": "/content/dam/Nissan/us/colour_chips/Exterior/general/xkj-everest-white-pearl-tricoat-super-black-two-tone.jpg"
+              },
+              "label": "Everest White Pearl TriCoat / Super Black Two-tone",
+              "price": 0.0
+            },
+            "gradeName": "SV+",
+            "hasDetailedData": true,
+            "id": "JN1AZ2CA7TM305196-exactMatch-false",
+            "keyFeatures": [
+              "18\" Aluminum-alloy wheels",
+              "Dual 14.3\" widescreen displays [[1189]][[1456]]",
+              "Google built-in [[2026_LEAF_1189]][[2026_LEAF_250]][[2026_LEAF_1752]]",
+              "Wireless charger",
+              "TailorFit® seats"
+            ],
+            "locationStatus": "On the lot",
+            "modelCode": "30274",
+            "modelName": "Nissan LEAF",
+            "modelYear": "2026",
+            "monthlyPayment": null,
+            "options": [
+              {
+                "__typename": "InventoryOption",
+                "category": "Accessory",
+                "price": 345.0,
+                "value": "Floor Mat Package (SV+)"
+              },
+              {
+                "__typename": "InventoryOption",
+                "category": "Accessory",
+                "price": 255.0,
+                "value": "Protection Package"
+              },
+              {
+                "__typename": "InventoryOption",
+                "category": "Accessory",
+                "price": 255.0,
+                "value": "Splash Guards (4-piece set)"
+              },
+              {
+                "__typename": "InventoryOption",
+                "category": "Accessory",
+                "price": 170.0,
+                "value": "CCS Adapter"
+              },
+              {
+                "__typename": "InventoryOption",
+                "category": "Accessory",
+                "price": 165.0,
+                "value": "Cargo Net"
+              },
+              {
+                "__typename": "InventoryOption",
+                "category": "Accessory",
+                "price": 165.0,
+                "value": "Cargo Package (SV+)"
+              }
+            ],
+            "price": 37460.0,
+            "priceWithoutFeesLevies": 37460.0,
+            "specs": {
+              "__typename": "InventorySpecs",
+              "driveTrain": null,
+              "engine": null,
+              "fuelConsumption": "122 City MPGe [[2026_LEAF_1671]] / 105 Highway MPGe [[2026_LEAF_1671]] / 114 Combined MPGe [[2026_LEAF_1671]]",
+              "performance": ""
+            },
+            "upholstery": {
+              "__typename": "ColourDetails",
+              "hexCode": null,
+              "id": "G",
+              "image": null,
+              "label": "Black Leather",
+              "price": 0.0
+            },
+            "vehicleTypes": [
+              "crossovers-suvs",
+              "hybrid-electric"
+            ],
+            "versionCode": "17216",
+            "versionName": "75 kWh lithium-ion battery",
+            "vin": "JN1AZ2CA7TM305196",
+            "windowStickerURI": "https://www.nissanusa.com/vps/JN1AZ2CA7TM305196"
+          },
+          {
+            "__typename": "InventoryModel",
+            "csEntryURL": "https://app.carnow.com/buynow/JN1AZ2CA6TM302337?did=44930",
+            "csPurchaseOnline": true,
+            "dealer": {
+              "__typename": "Dealer",
+              "address": {
+                "__typename": "DealerAddress",
+                "addressLine1": "11000 SEPULVEDA BLVD",
+                "addressLine2": "",
+                "city": "MISSION HILLS",
+                "postalCode": "91345",
+                "state": "California",
+                "stateCode": "CA"
+              },
+              "distance": {
+                "__typename": "DealerDistance",
+                "km": 19.409009921993505,
+                "miles": 12.060195904239025
+              },
+              "geolocation": {
+                "__typename": "DealerGeolocation",
+                "latitude": 34.2700883,
+                "longitude": -118.4664138
+              },
+              "id": "NNA5894",
+              "inventoryWebsiteURL": "https://www.nissanofmissionhills.com/inventory/?model=leaf",
+              "isEcomDealer": true,
+              "name": "NISSAN OF MISSION HILLS",
+              "services": [
+                "us_en_nissan_S_LF",
+                "us_en_nissan_S_CP_CN",
+                "us_en_nissan_S_DL_MUR",
+                "us_en_nissan_S_DL_NV2",
+                "us_en_nissan_S_BC",
+                "us_en_nissan_S_DL_VSD",
+                "us_en_nissan_S_SLS",
+                "us_en_nissan_S_DL_NV",
+                "us_en_nissan_S_DL",
+                "us_en_nissan_P_RMP",
+                "us_en_nissan_S_DL_TTN",
+                "us_en_nissan_S_RNTL",
+                "us_en_nissan_S_DL_TXD",
+                "us_en_nissan_S_GTR",
+                "us_en_nissan_S_DL_ARM",
+                "us_en_nissan_S_DL_SEN",
+                "us_en_nissan_S_DL_ALT",
+                "us_en_nissan_S_SVC",
+                "us_en_nissan_S_DL_ARY",
+                "us_en_nissan_S_DL_NVP",
+                "us_en_nissan_S_DL_GTR",
+                "us_en_nissan_P_O2O",
+                "us_en_nissan_S_DL_MAX",
+                "us_en_nissan_S_DL_PTH",
+                "us_en_nissan_S_DL_Z",
+                "us_en_nissan_S_DL_RSP",
+                "us_en_nissan_S_DL_RGE",
+                "us_en_nissan_S_DL_LEF",
+                "us_en_nissan_S_OS",
+                "us_en_nissan_S_DL_KIX",
+                "us_en_nissan_S_DL_720",
+                "us_en_nissan_S_ES"
+              ],
+              "websiteURL": "https://www.nissanofmissionhills.com"
+            },
+            "destinationHandlingCharge": 1495.0,
+            "details": [
+              {
+                "__typename": "InventoryDetail",
+                "id": "JN1AZ2CA6TM302337-drivetrain",
+                "type": "drivetrain",
+                "value": "FWD"
+              },
+              {
+                "__typename": "InventoryDetail",
+                "id": "JN1AZ2CA6TM302337-transmission",
+                "type": "transmission",
+                "value": "Single-speed reduction gear"
+              }
+            ],
+            "displayName": "Nissan LEAF SV+ 75 kWh lithium-ion battery",
+            "ecomURI": null,
+            "eimCode": "TSJALC9ZE2BUA--A--",
+            "engine": {
+              "__typename": "InventoryEngine",
+              "driveTrain": "FWD",
+              "fuelEconomy": "122 City MPGe [[2026_LEAF_1671]] / 105 Highway MPGe [[2026_LEAF_1671]] / 114 Combined MPGe [[2026_LEAF_1671]]",
+              "fuelType": "Electric",
+              "performance": null,
+              "power": "160 kW electric motor"
+            },
+            "etaTargetDate": "06/02/26",
+            "exactMatch": false,
+            "fallbackExteriorImage": {
+              "__typename": "MediaElement",
+              "id": "JN1AZ2CA6TM302337-exterior-fallbacks",
+              "srcSet": {
+                "__typename": "SrcSet",
+                "id": "JN1AZ2CA6TM302337-exterior-fallbacks-srcset",
+                "large": "https://www.nissanusa.com/content/dam/Nissan/us/assets/2026/nissan-leaf/2026-nissan-nissan-leaf-17216-exterior-xkj.png.ximg.l_6_h.smart.png",
+                "medium": "https://www.nissanusa.com/content/dam/Nissan/us/assets/2026/nissan-leaf/2026-nissan-nissan-leaf-17216-exterior-xkj.png.ximg.m_6_h.smart.png",
+                "small": "https://www.nissanusa.com/content/dam/Nissan/us/assets/2026/nissan-leaf/2026-nissan-nissan-leaf-17216-exterior-xkj.png.ximg.s_12_h.smart.png"
+              }
+            },
+            "fallbackInteriorImage": {
+              "__typename": "MediaElement",
+              "id": "JN1AZ2CA6TM302337-interior-fallbacks",
+              "srcSet": {
+                "__typename": "SrcSet",
+                "id": "JN1AZ2CA6TM302337-interior-fallbacks-srcset",
+                "large": "https://www.nissanusa.com/content/dam/Nissan/us/assets/2026/nissan-leaf/2026-nissan-nissan-leaf-17216-interior-glth.png.ximg.l_6_h.smart.png",
+                "medium": "https://www.nissanusa.com/content/dam/Nissan/us/assets/2026/nissan-leaf/2026-nissan-nissan-leaf-17216-interior-glth.png.ximg.m_6_h.smart.png",
+                "small": "https://www.nissanusa.com/content/dam/Nissan/us/assets/2026/nissan-leaf/2026-nissan-nissan-leaf-17216-interior-glth.png.ximg.s_12_h.smart.png"
+              }
+            },
+            "fullColour": {
+              "__typename": "ColourDetails",
+              "id": "XKJ",
+              "image": {
+                "__typename": "SrcSet",
+                "large": "/content/dam/Nissan/us/colour_chips/Exterior/general/xkj-everest-white-pearl-tricoat-super-black-two-tone.jpg",
+                "medium": "/content/dam/Nissan/us/colour_chips/Exterior/general/xkj-everest-white-pearl-tricoat-super-black-two-tone.jpg",
+                "small": "/content/dam/Nissan/us/colour_chips/Exterior/general/xkj-everest-white-pearl-tricoat-super-black-two-tone.jpg"
+              },
+              "label": "Everest White Pearl TriCoat / Super Black Two-tone",
+              "price": 0.0
+            },
+            "gradeName": "SV+",
+            "hasDetailedData": true,
+            "id": "JN1AZ2CA6TM302337-exactMatch-false",
+            "keyFeatures": [
+              "18\" Aluminum-alloy wheels",
+              "Dual 14.3\" widescreen displays [[1189]][[1456]]",
+              "Google built-in [[2026_LEAF_1189]][[2026_LEAF_250]][[2026_LEAF_1752]]",
+              "Wireless charger",
+              "TailorFit® seats"
+            ],
+            "locationStatus": "On the lot",
+            "modelCode": "30274",
+            "modelName": "Nissan LEAF",
+            "modelYear": "2026",
+            "monthlyPayment": null,
+            "options": [
+              {
+                "__typename": "InventoryOption",
+                "category": "Accessory",
+                "price": 345.0,
+                "value": "Floor Mat Package (SV+)"
+              },
+              {
+                "__typename": "InventoryOption",
+                "category": "Accessory",
+                "price": 255.0,
+                "value": "Protection Package"
+              },
+              {
+                "__typename": "InventoryOption",
+                "category": "Accessory",
+                "price": 255.0,
+                "value": "Splash Guards (4-piece set)"
+              },
+              {
+                "__typename": "InventoryOption",
+                "category": "Accessory",
+                "price": 170.0,
+                "value": "CCS Adapter"
+              },
+              {
+                "__typename": "InventoryOption",
+                "category": "Accessory",
+                "price": 165.0,
+                "value": "Cargo Package (SV+)"
+              },
+              {
+                "__typename": "InventoryOption",
+                "category": "Accessory",
+                "price": 165.0,
+                "value": "Cargo Net"
+              },
+              {
+                "__typename": "InventoryOption",
+                "category": "Accessory",
+                "price": 95.0,
+                "value": "USB Charging Cable Set"
+              }
+            ],
+            "price": 37555.0,
+            "priceWithoutFeesLevies": 37555.0,
+            "specs": {
+              "__typename": "InventorySpecs",
+              "driveTrain": null,
+              "engine": null,
+              "fuelConsumption": "122 City MPGe [[2026_LEAF_1671]] / 105 Highway MPGe [[2026_LEAF_1671]] / 114 Combined MPGe [[2026_LEAF_1671]]",
+              "performance": ""
+            },
+            "upholstery": {
+              "__typename": "ColourDetails",
+              "hexCode": null,
+              "id": "G",
+              "image": null,
+              "label": "Black Leather",
+              "price": 0.0
+            },
+            "vehicleTypes": [
+              "crossovers-suvs",
+              "hybrid-electric"
+            ],
+            "versionCode": "17216",
+            "versionName": "75 kWh lithium-ion battery",
+            "vin": "JN1AZ2CA6TM302337",
+            "windowStickerURI": "https://www.nissanusa.com/vps/JN1AZ2CA6TM302337"
+          },
+          {
+            "__typename": "InventoryModel",
+            "csEntryURL": "https://app.carnow.com/buynow/JN1AZ2CA2TM305459?did=44930",
+            "csPurchaseOnline": true,
+            "dealer": {
+              "__typename": "Dealer",
+              "address": {
+                "__typename": "DealerAddress",
+                "addressLine1": "11000 SEPULVEDA BLVD",
+                "addressLine2": "",
+                "city": "MISSION HILLS",
+                "postalCode": "91345",
+                "state": "California",
+                "stateCode": "CA"
+              },
+              "distance": {
+                "__typename": "DealerDistance",
+                "km": 19.409009921993505,
+                "miles": 12.060195904239025
+              },
+              "geolocation": {
+                "__typename": "DealerGeolocation",
+                "latitude": 34.2700883,
+                "longitude": -118.4664138
+              },
+              "id": "NNA5894",
+              "inventoryWebsiteURL": "https://www.nissanofmissionhills.com/inventory/?model=leaf",
+              "isEcomDealer": true,
+              "name": "NISSAN OF MISSION HILLS",
+              "services": [
+                "us_en_nissan_S_LF",
+                "us_en_nissan_S_CP_CN",
+                "us_en_nissan_S_DL_MUR",
+                "us_en_nissan_S_DL_NV2",
+                "us_en_nissan_S_BC",
+                "us_en_nissan_S_DL_VSD",
+                "us_en_nissan_S_SLS",
+                "us_en_nissan_S_DL_NV",
+                "us_en_nissan_S_DL",
+                "us_en_nissan_P_RMP",
+                "us_en_nissan_S_DL_TTN",
+                "us_en_nissan_S_RNTL",
+                "us_en_nissan_S_DL_TXD",
+                "us_en_nissan_S_GTR",
+                "us_en_nissan_S_DL_ARM",
+                "us_en_nissan_S_DL_SEN",
+                "us_en_nissan_S_DL_ALT",
+                "us_en_nissan_S_SVC",
+                "us_en_nissan_S_DL_ARY",
+                "us_en_nissan_S_DL_NVP",
+                "us_en_nissan_S_DL_GTR",
+                "us_en_nissan_P_O2O",
+                "us_en_nissan_S_DL_MAX",
+                "us_en_nissan_S_DL_PTH",
+                "us_en_nissan_S_DL_Z",
+                "us_en_nissan_S_DL_RSP",
+                "us_en_nissan_S_DL_RGE",
+                "us_en_nissan_S_DL_LEF",
+                "us_en_nissan_S_OS",
+                "us_en_nissan_S_DL_KIX",
+                "us_en_nissan_S_DL_720",
+                "us_en_nissan_S_ES"
+              ],
+              "websiteURL": "https://www.nissanofmissionhills.com"
+            },
+            "destinationHandlingCharge": 1495.0,
+            "details": [
+              {
+                "__typename": "InventoryDetail",
+                "id": "JN1AZ2CA2TM305459-drivetrain",
+                "type": "drivetrain",
+                "value": "FWD"
+              },
+              {
+                "__typename": "InventoryDetail",
+                "id": "JN1AZ2CA2TM305459-transmission",
+                "type": "transmission",
+                "value": "Single-speed reduction gear"
+              }
+            ],
+            "displayName": "Nissan LEAF SV+ 75 kWh lithium-ion battery",
+            "ecomURI": null,
+            "eimCode": "TSJALC9ZE2BUA--C-A",
+            "engine": {
+              "__typename": "InventoryEngine",
+              "driveTrain": "FWD",
+              "fuelEconomy": "122 City MPGe [[2026_LEAF_1671]] / 105 Highway MPGe [[2026_LEAF_1671]] / 114 Combined MPGe [[2026_LEAF_1671]]",
+              "fuelType": "Electric",
+              "performance": null,
+              "power": "160 kW electric motor"
+            },
+            "etaTargetDate": "06/02/26",
+            "exactMatch": false,
+            "fallbackExteriorImage": {
+              "__typename": "MediaElement",
+              "id": "JN1AZ2CA2TM305459-exterior-fallbacks",
+              "srcSet": {
+                "__typename": "SrcSet",
+                "id": "JN1AZ2CA2TM305459-exterior-fallbacks-srcset",
+                "large": "https://www.nissanusa.com/content/dam/Nissan/us/assets/2026/nissan-leaf/2026-nissan-nissan-leaf-17216-exterior-xkj.png.ximg.l_6_h.smart.png",
+                "medium": "https://www.nissanusa.com/content/dam/Nissan/us/assets/2026/nissan-leaf/2026-nissan-nissan-leaf-17216-exterior-xkj.png.ximg.m_6_h.smart.png",
+                "small": "https://www.nissanusa.com/content/dam/Nissan/us/assets/2026/nissan-leaf/2026-nissan-nissan-leaf-17216-exterior-xkj.png.ximg.s_12_h.smart.png"
+              }
+            },
+            "fallbackInteriorImage": {
+              "__typename": "MediaElement",
+              "id": "JN1AZ2CA2TM305459-interior-fallbacks",
+              "srcSet": {
+                "__typename": "SrcSet",
+                "id": "JN1AZ2CA2TM305459-interior-fallbacks-srcset",
+                "large": "https://www.nissanusa.com/content/dam/Nissan/us/assets/2026/nissan-leaf/2026-nissan-nissan-leaf-17216-interior-zlth.png.ximg.l_6_h.smart.png",
+                "medium": "https://www.nissanusa.com/content/dam/Nissan/us/assets/2026/nissan-leaf/2026-nissan-nissan-leaf-17216-interior-zlth.png.ximg.m_6_h.smart.png",
+                "small": "https://www.nissanusa.com/content/dam/Nissan/us/assets/2026/nissan-leaf/2026-nissan-nissan-leaf-17216-interior-zlth.png.ximg.s_12_h.smart.png"
+              }
+            },
+            "fullColour": {
+              "__typename": "ColourDetails",
+              "id": "XKJ",
+              "image": {
+                "__typename": "SrcSet",
+                "large": "/content/dam/Nissan/us/colour_chips/Exterior/general/xkj-everest-white-pearl-tricoat-super-black-two-tone.jpg",
+                "medium": "/content/dam/Nissan/us/colour_chips/Exterior/general/xkj-everest-white-pearl-tricoat-super-black-two-tone.jpg",
+                "small": "/content/dam/Nissan/us/colour_chips/Exterior/general/xkj-everest-white-pearl-tricoat-super-black-two-tone.jpg"
+              },
+              "label": "Everest White Pearl TriCoat / Super Black Two-tone",
+              "price": 0.0
+            },
+            "gradeName": "SV+",
+            "hasDetailedData": true,
+            "id": "JN1AZ2CA2TM305459-exactMatch-false",
+            "keyFeatures": [
+              "18\" Aluminum-alloy wheels",
+              "Dual 14.3\" widescreen displays [[1189]][[1456]]",
+              "Google built-in [[2026_LEAF_1189]][[2026_LEAF_250]][[2026_LEAF_1752]]",
+              "Wireless charger",
+              "TailorFit® seats"
+            ],
+            "locationStatus": "On the lot",
+            "modelCode": "30274",
+            "modelName": "Nissan LEAF",
+            "modelYear": "2026",
+            "monthlyPayment": null,
+            "options": [
+              {
+                "__typename": "InventoryOption",
+                "category": "Package",
+                "price": 300.0,
+                "value": "Battery Heater"
+              },
+              {
+                "__typename": "InventoryOption",
+                "category": "Accessory",
+                "price": 345.0,
+                "value": "Floor Mat Package (SV+)"
+              },
+              {
+                "__typename": "InventoryOption",
+                "category": "Accessory",
+                "price": 255.0,
+                "value": "Splash Guards (4-piece set)"
+              },
+              {
+                "__typename": "InventoryOption",
+                "category": "Accessory",
+                "price": 255.0,
+                "value": "Protection Package"
+              },
+              {
+                "__typename": "InventoryOption",
+                "category": "Accessory",
+                "price": 170.0,
+                "value": "CCS Adapter"
+              },
+              {
+                "__typename": "InventoryOption",
+                "category": "Accessory",
+                "price": 165.0,
+                "value": "Cargo Net"
+              },
+              {
+                "__typename": "InventoryOption",
+                "category": "Accessory",
+                "price": 165.0,
+                "value": "Cargo Package (SV+)"
+              }
+            ],
+            "price": 37760.0,
+            "priceWithoutFeesLevies": 37760.0,
+            "specs": {
+              "__typename": "InventorySpecs",
+              "driveTrain": null,
+              "engine": null,
+              "fuelConsumption": "122 City MPGe [[2026_LEAF_1671]] / 105 Highway MPGe [[2026_LEAF_1671]] / 114 Combined MPGe [[2026_LEAF_1671]]",
+              "performance": ""
+            },
+            "upholstery": {
+              "__typename": "ColourDetails",
+              "hexCode": null,
+              "id": "Z",
+              "image": {
+                "__typename": "SrcSet",
+                "large": "/content/dam/Nissan/us/colour_chips/Interior/leaf/ZLTH.jpg",
+                "medium": "/content/dam/Nissan/us/colour_chips/Interior/leaf/ZLTH.jpg",
+                "small": "/content/dam/Nissan/us/colour_chips/Interior/leaf/ZLTH.jpg"
+              },
+              "label": "Light Gray TailorFit® with Deep Cobalt Accents",
+              "price": 0.0
+            },
+            "vehicleTypes": [
+              "crossovers-suvs",
+              "hybrid-electric"
+            ],
+            "versionCode": "17216",
+            "versionName": "75 kWh lithium-ion battery",
+            "vin": "JN1AZ2CA2TM305459",
+            "windowStickerURI": "https://www.nissanusa.com/vps/JN1AZ2CA2TM305459"
+          },
+          {
+            "__typename": "InventoryModel",
+            "csEntryURL": "https://app.carnow.com/buynow/JN1AZ2CA7TM302945?did=44930",
+            "csPurchaseOnline": true,
+            "dealer": {
+              "__typename": "Dealer",
+              "address": {
+                "__typename": "DealerAddress",
+                "addressLine1": "11000 SEPULVEDA BLVD",
+                "addressLine2": "",
+                "city": "MISSION HILLS",
+                "postalCode": "91345",
+                "state": "California",
+                "stateCode": "CA"
+              },
+              "distance": {
+                "__typename": "DealerDistance",
+                "km": 19.409009921993505,
+                "miles": 12.060195904239025
+              },
+              "geolocation": {
+                "__typename": "DealerGeolocation",
+                "latitude": 34.2700883,
+                "longitude": -118.4664138
+              },
+              "id": "NNA5894",
+              "inventoryWebsiteURL": "https://www.nissanofmissionhills.com/inventory/?model=leaf",
+              "isEcomDealer": true,
+              "name": "NISSAN OF MISSION HILLS",
+              "services": [
+                "us_en_nissan_S_LF",
+                "us_en_nissan_S_CP_CN",
+                "us_en_nissan_S_DL_MUR",
+                "us_en_nissan_S_DL_NV2",
+                "us_en_nissan_S_BC",
+                "us_en_nissan_S_DL_VSD",
+                "us_en_nissan_S_SLS",
+                "us_en_nissan_S_DL_NV",
+                "us_en_nissan_S_DL",
+                "us_en_nissan_P_RMP",
+                "us_en_nissan_S_DL_TTN",
+                "us_en_nissan_S_RNTL",
+                "us_en_nissan_S_DL_TXD",
+                "us_en_nissan_S_GTR",
+                "us_en_nissan_S_DL_ARM",
+                "us_en_nissan_S_DL_SEN",
+                "us_en_nissan_S_DL_ALT",
+                "us_en_nissan_S_SVC",
+                "us_en_nissan_S_DL_ARY",
+                "us_en_nissan_S_DL_NVP",
+                "us_en_nissan_S_DL_GTR",
+                "us_en_nissan_P_O2O",
+                "us_en_nissan_S_DL_MAX",
+                "us_en_nissan_S_DL_PTH",
+                "us_en_nissan_S_DL_Z",
+                "us_en_nissan_S_DL_RSP",
+                "us_en_nissan_S_DL_RGE",
+                "us_en_nissan_S_DL_LEF",
+                "us_en_nissan_S_OS",
+                "us_en_nissan_S_DL_KIX",
+                "us_en_nissan_S_DL_720",
+                "us_en_nissan_S_ES"
+              ],
+              "websiteURL": "https://www.nissanofmissionhills.com"
+            },
+            "destinationHandlingCharge": 1495.0,
+            "details": [
+              {
+                "__typename": "InventoryDetail",
+                "id": "JN1AZ2CA7TM302945-drivetrain",
+                "type": "drivetrain",
+                "value": "FWD"
+              },
+              {
+                "__typename": "InventoryDetail",
+                "id": "JN1AZ2CA7TM302945-transmission",
+                "type": "transmission",
+                "value": "Single-speed reduction gear"
+              }
+            ],
+            "displayName": "Nissan LEAF SV+ 75 kWh lithium-ion battery",
+            "ecomURI": null,
+            "eimCode": "TSJALC9ZE2BUA--A--",
+            "engine": {
+              "__typename": "InventoryEngine",
+              "driveTrain": "FWD",
+              "fuelEconomy": "122 City MPGe [[2026_LEAF_1671]] / 105 Highway MPGe [[2026_LEAF_1671]] / 114 Combined MPGe [[2026_LEAF_1671]]",
+              "fuelType": "Electric",
+              "performance": null,
+              "power": "160 kW electric motor"
+            },
+            "etaTargetDate": "06/02/26",
+            "exactMatch": false,
+            "fallbackExteriorImage": {
+              "__typename": "MediaElement",
+              "id": "JN1AZ2CA7TM302945-exterior-fallbacks",
+              "srcSet": {
+                "__typename": "SrcSet",
+                "id": "JN1AZ2CA7TM302945-exterior-fallbacks-srcset",
+                "large": "https://www.nissanusa.com/content/dam/Nissan/us/assets/2026/nissan-leaf/2026-nissan-nissan-leaf-17216-exterior-gat.png.ximg.l_6_h.smart.png",
+                "medium": "https://www.nissanusa.com/content/dam/Nissan/us/assets/2026/nissan-leaf/2026-nissan-nissan-leaf-17216-exterior-gat.png.ximg.m_6_h.smart.png",
+                "small": "https://www.nissanusa.com/content/dam/Nissan/us/assets/2026/nissan-leaf/2026-nissan-nissan-leaf-17216-exterior-gat.png.ximg.s_12_h.smart.png"
+              }
+            },
+            "fallbackInteriorImage": {
+              "__typename": "MediaElement",
+              "id": "JN1AZ2CA7TM302945-interior-fallbacks",
+              "srcSet": {
+                "__typename": "SrcSet",
+                "id": "JN1AZ2CA7TM302945-interior-fallbacks-srcset",
+                "large": "https://www.nissanusa.com/content/dam/Nissan/us/assets/2026/nissan-leaf/2026-nissan-nissan-leaf-17216-interior-glth.png.ximg.l_6_h.smart.png",
+                "medium": "https://www.nissanusa.com/content/dam/Nissan/us/assets/2026/nissan-leaf/2026-nissan-nissan-leaf-17216-interior-glth.png.ximg.m_6_h.smart.png",
+                "small": "https://www.nissanusa.com/content/dam/Nissan/us/assets/2026/nissan-leaf/2026-nissan-nissan-leaf-17216-interior-glth.png.ximg.s_12_h.smart.png"
+              }
+            },
+            "fullColour": {
+              "__typename": "ColourDetails",
+              "id": "GAT",
+              "image": {
+                "__typename": "SrcSet",
+                "large": "/content/dam/Nissan/us/vehicles/nissan-z/2026/nst/exteriorSwatches/Black-Diamond-Pearl.jpg",
+                "medium": "/content/dam/Nissan/us/vehicles/nissan-z/2026/nst/exteriorSwatches/Black-Diamond-Pearl.jpg",
+                "small": "/content/dam/Nissan/us/vehicles/nissan-z/2026/nst/exteriorSwatches/Black-Diamond-Pearl.jpg"
+              },
+              "label": "Black Diamond Pearl",
+              "price": 0.0
+            },
+            "gradeName": "SV+",
+            "hasDetailedData": true,
+            "id": "JN1AZ2CA7TM302945-exactMatch-false",
+            "keyFeatures": [
+              "18\" Aluminum-alloy wheels",
+              "Dual 14.3\" widescreen displays [[1189]][[1456]]",
+              "Google built-in [[2026_LEAF_1189]][[2026_LEAF_250]][[2026_LEAF_1752]]",
+              "Wireless charger",
+              "TailorFit® seats"
+            ],
+            "locationStatus": "On the lot",
+            "modelCode": "30274",
+            "modelName": "Nissan LEAF",
+            "modelYear": "2026",
+            "monthlyPayment": null,
+            "options": [
+              {
+                "__typename": "InventoryOption",
+                "category": "Accessory",
+                "price": 715.0,
+                "value": "Illumination Package"
+              },
+              {
+                "__typename": "InventoryOption",
+                "category": "Accessory",
+                "price": 410.0,
+                "value": "Protection Package"
+              },
+              {
+                "__typename": "InventoryOption",
+                "category": "Accessory",
+                "price": 345.0,
+                "value": "Floor Mat Package (SV+)"
+              },
+              {
+                "__typename": "InventoryOption",
+                "category": "Accessory",
+                "price": 255.0,
+                "value": "Protection Package"
+              },
+              {
+                "__typename": "InventoryOption",
+                "category": "Accessory",
+                "price": 255.0,
+                "value": "Splash Guards (4-piece set)"
+              },
+              {
+                "__typename": "InventoryOption",
+                "category": "Accessory",
+                "price": 170.0,
+                "value": "CCS Adapter"
+              },
+              {
+                "__typename": "InventoryOption",
+                "category": "Accessory",
+                "price": 165.0,
+                "value": "Cargo Package (SV+)"
+              },
+              {
+                "__typename": "InventoryOption",
+                "category": "Accessory",
+                "price": 165.0,
+                "value": "Cargo Net"
+              },
+              {
+                "__typename": "InventoryOption",
+                "category": "Accessory",
+                "price": 95.0,
+                "value": "USB Charging Cable Set"
+              }
+            ],
+            "price": 37880.0,
+            "priceWithoutFeesLevies": 37880.0,
+            "specs": {
+              "__typename": "InventorySpecs",
+              "driveTrain": null,
+              "engine": null,
+              "fuelConsumption": "122 City MPGe [[2026_LEAF_1671]] / 105 Highway MPGe [[2026_LEAF_1671]] / 114 Combined MPGe [[2026_LEAF_1671]]",
+              "performance": ""
+            },
+            "upholstery": {
+              "__typename": "ColourDetails",
+              "hexCode": null,
+              "id": "G",
+              "image": null,
+              "label": "Black Leather",
+              "price": 0.0
+            },
+            "vehicleTypes": [
+              "crossovers-suvs",
+              "hybrid-electric"
+            ],
+            "versionCode": "17216",
+            "versionName": "75 kWh lithium-ion battery",
+            "vin": "JN1AZ2CA7TM302945",
+            "windowStickerURI": "https://www.nissanusa.com/vps/JN1AZ2CA7TM302945"
+          },
+          {
+            "__typename": "InventoryModel",
+            "csEntryURL": "https://app.carnow.com/buynow/JN1AZ2CA8TM300735?did=44930",
+            "csPurchaseOnline": true,
+            "dealer": {
+              "__typename": "Dealer",
+              "address": {
+                "__typename": "DealerAddress",
+                "addressLine1": "11000 SEPULVEDA BLVD",
+                "addressLine2": "",
+                "city": "MISSION HILLS",
+                "postalCode": "91345",
+                "state": "California",
+                "stateCode": "CA"
+              },
+              "distance": {
+                "__typename": "DealerDistance",
+                "km": 19.409009921993505,
+                "miles": 12.060195904239025
+              },
+              "geolocation": {
+                "__typename": "DealerGeolocation",
+                "latitude": 34.2700883,
+                "longitude": -118.4664138
+              },
+              "id": "NNA5894",
+              "inventoryWebsiteURL": "https://www.nissanofmissionhills.com/inventory/?model=leaf",
+              "isEcomDealer": true,
+              "name": "NISSAN OF MISSION HILLS",
+              "services": [
+                "us_en_nissan_S_LF",
+                "us_en_nissan_S_CP_CN",
+                "us_en_nissan_S_DL_MUR",
+                "us_en_nissan_S_DL_NV2",
+                "us_en_nissan_S_BC",
+                "us_en_nissan_S_DL_VSD",
+                "us_en_nissan_S_SLS",
+                "us_en_nissan_S_DL_NV",
+                "us_en_nissan_S_DL",
+                "us_en_nissan_P_RMP",
+                "us_en_nissan_S_DL_TTN",
+                "us_en_nissan_S_RNTL",
+                "us_en_nissan_S_DL_TXD",
+                "us_en_nissan_S_GTR",
+                "us_en_nissan_S_DL_ARM",
+                "us_en_nissan_S_DL_SEN",
+                "us_en_nissan_S_DL_ALT",
+                "us_en_nissan_S_SVC",
+                "us_en_nissan_S_DL_ARY",
+                "us_en_nissan_S_DL_NVP",
+                "us_en_nissan_S_DL_GTR",
+                "us_en_nissan_P_O2O",
+                "us_en_nissan_S_DL_MAX",
+                "us_en_nissan_S_DL_PTH",
+                "us_en_nissan_S_DL_Z",
+                "us_en_nissan_S_DL_RSP",
+                "us_en_nissan_S_DL_RGE",
+                "us_en_nissan_S_DL_LEF",
+                "us_en_nissan_S_OS",
+                "us_en_nissan_S_DL_KIX",
+                "us_en_nissan_S_DL_720",
+                "us_en_nissan_S_ES"
+              ],
+              "websiteURL": "https://www.nissanofmissionhills.com"
+            },
+            "destinationHandlingCharge": 1495.0,
+            "details": [
+              {
+                "__typename": "InventoryDetail",
+                "id": "JN1AZ2CA8TM300735-drivetrain",
+                "type": "drivetrain",
+                "value": "FWD"
+              },
+              {
+                "__typename": "InventoryDetail",
+                "id": "JN1AZ2CA8TM300735-transmission",
+                "type": "transmission",
+                "value": "Single-speed reduction gear"
+              }
+            ],
+            "displayName": "Nissan LEAF SV+ 75 kWh lithium-ion battery",
+            "ecomURI": null,
+            "eimCode": "TSJALC9ZE2BUA--A--",
+            "engine": {
+              "__typename": "InventoryEngine",
+              "driveTrain": "FWD",
+              "fuelEconomy": "122 City MPGe [[2026_LEAF_1671]] / 105 Highway MPGe [[2026_LEAF_1671]] / 114 Combined MPGe [[2026_LEAF_1671]]",
+              "fuelType": "Electric",
+              "performance": null,
+              "power": "160 kW electric motor"
+            },
+            "etaTargetDate": "06/02/26",
+            "exactMatch": false,
+            "fallbackExteriorImage": {
+              "__typename": "MediaElement",
+              "id": "JN1AZ2CA8TM300735-exterior-fallbacks",
+              "srcSet": {
+                "__typename": "SrcSet",
+                "id": "JN1AZ2CA8TM300735-exterior-fallbacks-srcset",
+                "large": "https://www.nissanusa.com/content/dam/Nissan/us/assets/2026/nissan-leaf/2026-nissan-nissan-leaf-17216-exterior-xkj.png.ximg.l_6_h.smart.png",
+                "medium": "https://www.nissanusa.com/content/dam/Nissan/us/assets/2026/nissan-leaf/2026-nissan-nissan-leaf-17216-exterior-xkj.png.ximg.m_6_h.smart.png",
+                "small": "https://www.nissanusa.com/content/dam/Nissan/us/assets/2026/nissan-leaf/2026-nissan-nissan-leaf-17216-exterior-xkj.png.ximg.s_12_h.smart.png"
+              }
+            },
+            "fallbackInteriorImage": {
+              "__typename": "MediaElement",
+              "id": "JN1AZ2CA8TM300735-interior-fallbacks",
+              "srcSet": {
+                "__typename": "SrcSet",
+                "id": "JN1AZ2CA8TM300735-interior-fallbacks-srcset",
+                "large": "https://www.nissanusa.com/content/dam/Nissan/us/assets/2026/nissan-leaf/2026-nissan-nissan-leaf-17216-interior-zlth.png.ximg.l_6_h.smart.png",
+                "medium": "https://www.nissanusa.com/content/dam/Nissan/us/assets/2026/nissan-leaf/2026-nissan-nissan-leaf-17216-interior-zlth.png.ximg.m_6_h.smart.png",
+                "small": "https://www.nissanusa.com/content/dam/Nissan/us/assets/2026/nissan-leaf/2026-nissan-nissan-leaf-17216-interior-zlth.png.ximg.s_12_h.smart.png"
+              }
+            },
+            "fullColour": {
+              "__typename": "ColourDetails",
+              "id": "XKJ",
+              "image": {
+                "__typename": "SrcSet",
+                "large": "/content/dam/Nissan/us/colour_chips/Exterior/general/xkj-everest-white-pearl-tricoat-super-black-two-tone.jpg",
+                "medium": "/content/dam/Nissan/us/colour_chips/Exterior/general/xkj-everest-white-pearl-tricoat-super-black-two-tone.jpg",
+                "small": "/content/dam/Nissan/us/colour_chips/Exterior/general/xkj-everest-white-pearl-tricoat-super-black-two-tone.jpg"
+              },
+              "label": "Everest White Pearl TriCoat / Super Black Two-tone",
+              "price": 0.0
+            },
+            "gradeName": "SV+",
+            "hasDetailedData": true,
+            "id": "JN1AZ2CA8TM300735-exactMatch-false",
+            "keyFeatures": [
+              "18\" Aluminum-alloy wheels",
+              "Dual 14.3\" widescreen displays [[1189]][[1456]]",
+              "Google built-in [[2026_LEAF_1189]][[2026_LEAF_250]][[2026_LEAF_1752]]",
+              "Wireless charger",
+              "TailorFit® seats"
+            ],
+            "locationStatus": "On the lot",
+            "modelCode": "30274",
+            "modelName": "Nissan LEAF",
+            "modelYear": "2026",
+            "monthlyPayment": null,
+            "options": [
+              {
+                "__typename": "InventoryOption",
+                "category": "Accessory",
+                "price": 715.0,
+                "value": "Illumination Package"
+              },
+              {
+                "__typename": "InventoryOption",
+                "category": "Accessory",
+                "price": 345.0,
+                "value": "Floor Mat Package (SV+)"
+              },
+              {
+                "__typename": "InventoryOption",
+                "category": "Accessory",
+                "price": 170.0,
+                "value": "CCS Adapter"
+              },
+              {
+                "__typename": "InventoryOption",
+                "category": "Accessory",
+                "price": 165.0,
+                "value": "Cargo Net"
+              },
+              {
+                "__typename": "InventoryOption",
+                "category": "Accessory",
+                "price": 165.0,
+                "value": "Cargo Package (SV+)"
+              },
+              {
+                "__typename": "InventoryOption",
+                "category": "Accessory",
+                "price": 95.0,
+                "value": "USB Charging Cable Set"
+              }
+            ],
+            "price": 38015.0,
+            "priceWithoutFeesLevies": 38015.0,
+            "specs": {
+              "__typename": "InventorySpecs",
+              "driveTrain": null,
+              "engine": null,
+              "fuelConsumption": "122 City MPGe [[2026_LEAF_1671]] / 105 Highway MPGe [[2026_LEAF_1671]] / 114 Combined MPGe [[2026_LEAF_1671]]",
+              "performance": ""
+            },
+            "upholstery": {
+              "__typename": "ColourDetails",
+              "hexCode": null,
+              "id": "Z",
+              "image": {
+                "__typename": "SrcSet",
+                "large": "/content/dam/Nissan/us/colour_chips/Interior/leaf/ZLTH.jpg",
+                "medium": "/content/dam/Nissan/us/colour_chips/Interior/leaf/ZLTH.jpg",
+                "small": "/content/dam/Nissan/us/colour_chips/Interior/leaf/ZLTH.jpg"
+              },
+              "label": "Light Gray TailorFit® with Deep Cobalt Accents",
+              "price": 0.0
+            },
+            "vehicleTypes": [
+              "crossovers-suvs",
+              "hybrid-electric"
+            ],
+            "versionCode": "17216",
+            "versionName": "75 kWh lithium-ion battery",
+            "vin": "JN1AZ2CA8TM300735",
+            "windowStickerURI": "https://www.nissanusa.com/vps/JN1AZ2CA8TM300735"
+          },
+          {
+            "__typename": "InventoryModel",
+            "csEntryURL": "https://app.carnow.com/buynow/JN1AZ2CA0TM305136?did=44930",
+            "csPurchaseOnline": true,
+            "dealer": {
+              "__typename": "Dealer",
+              "address": {
+                "__typename": "DealerAddress",
+                "addressLine1": "11000 SEPULVEDA BLVD",
+                "addressLine2": "",
+                "city": "MISSION HILLS",
+                "postalCode": "91345",
+                "state": "California",
+                "stateCode": "CA"
+              },
+              "distance": {
+                "__typename": "DealerDistance",
+                "km": 19.409009921993505,
+                "miles": 12.060195904239025
+              },
+              "geolocation": {
+                "__typename": "DealerGeolocation",
+                "latitude": 34.2700883,
+                "longitude": -118.4664138
+              },
+              "id": "NNA5894",
+              "inventoryWebsiteURL": "https://www.nissanofmissionhills.com/inventory/?model=leaf",
+              "isEcomDealer": true,
+              "name": "NISSAN OF MISSION HILLS",
+              "services": [
+                "us_en_nissan_S_LF",
+                "us_en_nissan_S_CP_CN",
+                "us_en_nissan_S_DL_MUR",
+                "us_en_nissan_S_DL_NV2",
+                "us_en_nissan_S_BC",
+                "us_en_nissan_S_DL_VSD",
+                "us_en_nissan_S_SLS",
+                "us_en_nissan_S_DL_NV",
+                "us_en_nissan_S_DL",
+                "us_en_nissan_P_RMP",
+                "us_en_nissan_S_DL_TTN",
+                "us_en_nissan_S_RNTL",
+                "us_en_nissan_S_DL_TXD",
+                "us_en_nissan_S_GTR",
+                "us_en_nissan_S_DL_ARM",
+                "us_en_nissan_S_DL_SEN",
+                "us_en_nissan_S_DL_ALT",
+                "us_en_nissan_S_SVC",
+                "us_en_nissan_S_DL_ARY",
+                "us_en_nissan_S_DL_NVP",
+                "us_en_nissan_S_DL_GTR",
+                "us_en_nissan_P_O2O",
+                "us_en_nissan_S_DL_MAX",
+                "us_en_nissan_S_DL_PTH",
+                "us_en_nissan_S_DL_Z",
+                "us_en_nissan_S_DL_RSP",
+                "us_en_nissan_S_DL_RGE",
+                "us_en_nissan_S_DL_LEF",
+                "us_en_nissan_S_OS",
+                "us_en_nissan_S_DL_KIX",
+                "us_en_nissan_S_DL_720",
+                "us_en_nissan_S_ES"
+              ],
+              "websiteURL": "https://www.nissanofmissionhills.com"
+            },
+            "destinationHandlingCharge": 1495.0,
+            "details": [
+              {
+                "__typename": "InventoryDetail",
+                "id": "JN1AZ2CA0TM305136-drivetrain",
+                "type": "drivetrain",
+                "value": "FWD"
+              },
+              {
+                "__typename": "InventoryDetail",
+                "id": "JN1AZ2CA0TM305136-transmission",
+                "type": "transmission",
+                "value": "Single-speed reduction gear"
+              }
+            ],
+            "displayName": "Nissan LEAF SV+ 75 kWh lithium-ion battery",
+            "ecomURI": null,
+            "eimCode": "TSJALC9ZE2BUA--A-A",
+            "engine": {
+              "__typename": "InventoryEngine",
+              "driveTrain": "FWD",
+              "fuelEconomy": "122 City MPGe [[2026_LEAF_1671]] / 105 Highway MPGe [[2026_LEAF_1671]] / 114 Combined MPGe [[2026_LEAF_1671]]",
+              "fuelType": "Electric",
+              "performance": null,
+              "power": "160 kW electric motor"
+            },
+            "etaTargetDate": "06/02/26",
+            "exactMatch": false,
+            "fallbackExteriorImage": {
+              "__typename": "MediaElement",
+              "id": "JN1AZ2CA0TM305136-exterior-fallbacks",
+              "srcSet": {
+                "__typename": "SrcSet",
+                "id": "JN1AZ2CA0TM305136-exterior-fallbacks-srcset",
+                "large": "https://www.nissanusa.com/content/dam/Nissan/us/assets/2026/nissan-leaf/2026-nissan-nissan-leaf-17216-exterior-qbe.png.ximg.l_6_h.smart.png",
+                "medium": "https://www.nissanusa.com/content/dam/Nissan/us/assets/2026/nissan-leaf/2026-nissan-nissan-leaf-17216-exterior-qbe.png.ximg.m_6_h.smart.png",
+                "small": "https://www.nissanusa.com/content/dam/Nissan/us/assets/2026/nissan-leaf/2026-nissan-nissan-leaf-17216-exterior-qbe.png.ximg.s_12_h.smart.png"
+              }
+            },
+            "fallbackInteriorImage": {
+              "__typename": "MediaElement",
+              "id": "JN1AZ2CA0TM305136-interior-fallbacks",
+              "srcSet": {
+                "__typename": "SrcSet",
+                "id": "JN1AZ2CA0TM305136-interior-fallbacks-srcset",
+                "large": "https://www.nissanusa.com/content/dam/Nissan/us/assets/2026/nissan-leaf/2026-nissan-nissan-leaf-17216-interior-glth.png.ximg.l_6_h.smart.png",
+                "medium": "https://www.nissanusa.com/content/dam/Nissan/us/assets/2026/nissan-leaf/2026-nissan-nissan-leaf-17216-interior-glth.png.ximg.m_6_h.smart.png",
+                "small": "https://www.nissanusa.com/content/dam/Nissan/us/assets/2026/nissan-leaf/2026-nissan-nissan-leaf-17216-interior-glth.png.ximg.s_12_h.smart.png"
+              }
+            },
+            "fullColour": {
+              "__typename": "ColourDetails",
+              "id": "QBE",
+              "image": {
+                "__typename": "SrcSet",
+                "large": "/content/dam/Nissan/us/colour_chips/Exterior/general/qbe-everest-white-pearl-tricoat.jpg",
+                "medium": "/content/dam/Nissan/us/colour_chips/Exterior/general/qbe-everest-white-pearl-tricoat.jpg",
+                "small": "/content/dam/Nissan/us/colour_chips/Exterior/general/qbe-everest-white-pearl-tricoat.jpg"
+              },
+              "label": "Everest White Pearl TriCoat",
+              "price": 0.0
+            },
+            "gradeName": "SV+",
+            "hasDetailedData": true,
+            "id": "JN1AZ2CA0TM305136-exactMatch-false",
+            "keyFeatures": [
+              "18\" Aluminum-alloy wheels",
+              "Dual 14.3\" widescreen displays [[1189]][[1456]]",
+              "Google built-in [[2026_LEAF_1189]][[2026_LEAF_250]][[2026_LEAF_1752]]",
+              "Wireless charger",
+              "TailorFit® seats"
+            ],
+            "locationStatus": "On the lot",
+            "modelCode": "30274",
+            "modelName": "Nissan LEAF",
+            "modelYear": "2026",
+            "monthlyPayment": null,
+            "options": [
+              {
+                "__typename": "InventoryOption",
+                "category": "Accessory",
+                "price": 715.0,
+                "value": "Illumination Package"
+              },
+              {
+                "__typename": "InventoryOption",
+                "category": "Accessory",
+                "price": 410.0,
+                "value": "Protection Package"
+              },
+              {
+                "__typename": "InventoryOption",
+                "category": "Accessory",
+                "price": 345.0,
+                "value": "Floor Mat Package (SV+)"
+              },
+              {
+                "__typename": "InventoryOption",
+                "category": "Accessory",
+                "price": 255.0,
+                "value": "Splash Guards (4-piece set)"
+              },
+              {
+                "__typename": "InventoryOption",
+                "category": "Accessory",
+                "price": 255.0,
+                "value": "Protection Package"
+              },
+              {
+                "__typename": "InventoryOption",
+                "category": "Accessory",
+                "price": 170.0,
+                "value": "CCS Adapter"
+              },
+              {
+                "__typename": "InventoryOption",
+                "category": "Accessory",
+                "price": 165.0,
+                "value": "Cargo Package (SV+)"
+              },
+              {
+                "__typename": "InventoryOption",
+                "category": "Accessory",
+                "price": 165.0,
+                "value": "Cargo Net"
+              }
+            ],
+            "price": 38235.0,
+            "priceWithoutFeesLevies": 38235.0,
+            "specs": {
+              "__typename": "InventorySpecs",
+              "driveTrain": null,
+              "engine": null,
+              "fuelConsumption": "122 City MPGe [[2026_LEAF_1671]] / 105 Highway MPGe [[2026_LEAF_1671]] / 114 Combined MPGe [[2026_LEAF_1671]]",
+              "performance": ""
+            },
+            "upholstery": {
+              "__typename": "ColourDetails",
+              "hexCode": null,
+              "id": "G",
+              "image": null,
+              "label": "Black Leather",
+              "price": 0.0
+            },
+            "vehicleTypes": [
+              "crossovers-suvs",
+              "hybrid-electric"
+            ],
+            "versionCode": "17216",
+            "versionName": "75 kWh lithium-ion battery",
+            "vin": "JN1AZ2CA0TM305136",
+            "windowStickerURI": "https://www.nissanusa.com/vps/JN1AZ2CA0TM305136"
+          },
+          {
+            "__typename": "InventoryModel",
+            "csEntryURL": "https://app.carnow.com/buynow/JN1AZ2EB2TM302275?did=44930",
+            "csPurchaseOnline": true,
+            "dealer": {
+              "__typename": "Dealer",
+              "address": {
+                "__typename": "DealerAddress",
+                "addressLine1": "11000 SEPULVEDA BLVD",
+                "addressLine2": "",
+                "city": "MISSION HILLS",
+                "postalCode": "91345",
+                "state": "California",
+                "stateCode": "CA"
+              },
+              "distance": {
+                "__typename": "DealerDistance",
+                "km": 19.409009921993505,
+                "miles": 12.060195904239025
+              },
+              "geolocation": {
+                "__typename": "DealerGeolocation",
+                "latitude": 34.2700883,
+                "longitude": -118.4664138
+              },
+              "id": "NNA5894",
+              "inventoryWebsiteURL": "https://www.nissanofmissionhills.com/inventory/?model=leaf",
+              "isEcomDealer": true,
+              "name": "NISSAN OF MISSION HILLS",
+              "services": [
+                "us_en_nissan_S_LF",
+                "us_en_nissan_S_CP_CN",
+                "us_en_nissan_S_DL_MUR",
+                "us_en_nissan_S_DL_NV2",
+                "us_en_nissan_S_BC",
+                "us_en_nissan_S_DL_VSD",
+                "us_en_nissan_S_SLS",
+                "us_en_nissan_S_DL_NV",
+                "us_en_nissan_S_DL",
+                "us_en_nissan_P_RMP",
+                "us_en_nissan_S_DL_TTN",
+                "us_en_nissan_S_RNTL",
+                "us_en_nissan_S_DL_TXD",
+                "us_en_nissan_S_GTR",
+                "us_en_nissan_S_DL_ARM",
+                "us_en_nissan_S_DL_SEN",
+                "us_en_nissan_S_DL_ALT",
+                "us_en_nissan_S_SVC",
+                "us_en_nissan_S_DL_ARY",
+                "us_en_nissan_S_DL_NVP",
+                "us_en_nissan_S_DL_GTR",
+                "us_en_nissan_P_O2O",
+                "us_en_nissan_S_DL_MAX",
+                "us_en_nissan_S_DL_PTH",
+                "us_en_nissan_S_DL_Z",
+                "us_en_nissan_S_DL_RSP",
+                "us_en_nissan_S_DL_RGE",
+                "us_en_nissan_S_DL_LEF",
+                "us_en_nissan_S_OS",
+                "us_en_nissan_S_DL_KIX",
+                "us_en_nissan_S_DL_720",
+                "us_en_nissan_S_ES"
+              ],
+              "websiteURL": "https://www.nissanofmissionhills.com"
+            },
+            "destinationHandlingCharge": 1495.0,
+            "details": [
+              {
+                "__typename": "InventoryDetail",
+                "id": "JN1AZ2EB2TM302275-drivetrain",
+                "type": "drivetrain",
+                "value": "FWD"
+              },
+              {
+                "__typename": "InventoryDetail",
+                "id": "JN1AZ2EB2TM302275-transmission",
+                "type": "transmission",
+                "value": "Single-speed reduction gear"
+              }
+            ],
+            "displayName": "Nissan LEAF Platinum+ 75 kWh lithium-ion battery",
+            "ecomURI": null,
+            "eimCode": "TSJALE9ZE2BUAA-A--",
+            "engine": {
+              "__typename": "InventoryEngine",
+              "driveTrain": "FWD",
+              "fuelEconomy": "110 City MPGe [[2026_LEAF_1671]] / 96 Highway MPGe [[2026_LEAF_1671]] / 103 Combined MPGe [[2026_LEAF_1671]]",
+              "fuelType": "Electric",
+              "performance": null,
+              "power": "160 kW electric motor"
+            },
+            "etaTargetDate": "06/02/26",
+            "exactMatch": false,
+            "fallbackExteriorImage": {
+              "__typename": "MediaElement",
+              "id": "JN1AZ2EB2TM302275-exterior-fallbacks",
+              "srcSet": {
+                "__typename": "SrcSet",
+                "id": "JN1AZ2EB2TM302275-exterior-fallbacks-srcset",
+                "large": "https://www.nissanusa.com/content/dam/Nissan/us/assets/2026/nissan-leaf/2026-nissan-nissan-leaf-17316-exterior-xkj.png.ximg.l_6_h.smart.png",
+                "medium": "https://www.nissanusa.com/content/dam/Nissan/us/assets/2026/nissan-leaf/2026-nissan-nissan-leaf-17316-exterior-xkj.png.ximg.m_6_h.smart.png",
+                "small": "https://www.nissanusa.com/content/dam/Nissan/us/assets/2026/nissan-leaf/2026-nissan-nissan-leaf-17316-exterior-xkj.png.ximg.s_12_h.smart.png"
+              }
+            },
+            "fallbackInteriorImage": {
+              "__typename": "MediaElement",
+              "id": "JN1AZ2EB2TM302275-interior-fallbacks",
+              "srcSet": {
+                "__typename": "SrcSet",
+                "id": "JN1AZ2EB2TM302275-interior-fallbacks-srcset",
+                "large": "https://www.nissanusa.com/content/dam/Nissan/us/assets/2026/nissan-leaf/2026-nissan-nissan-leaf-17316-interior-zlth.png.ximg.l_6_h.smart.png",
+                "medium": "https://www.nissanusa.com/content/dam/Nissan/us/assets/2026/nissan-leaf/2026-nissan-nissan-leaf-17316-interior-zlth.png.ximg.m_6_h.smart.png",
+                "small": "https://www.nissanusa.com/content/dam/Nissan/us/assets/2026/nissan-leaf/2026-nissan-nissan-leaf-17316-interior-zlth.png.ximg.s_12_h.smart.png"
+              }
+            },
+            "fullColour": {
+              "__typename": "ColourDetails",
+              "id": "XKJ",
+              "image": {
+                "__typename": "SrcSet",
+                "large": "/content/dam/Nissan/us/colour_chips/Exterior/general/xkj-everest-white-pearl-tricoat-super-black-two-tone.jpg",
+                "medium": "/content/dam/Nissan/us/colour_chips/Exterior/general/xkj-everest-white-pearl-tricoat-super-black-two-tone.jpg",
+                "small": "/content/dam/Nissan/us/colour_chips/Exterior/general/xkj-everest-white-pearl-tricoat-super-black-two-tone.jpg"
+              },
+              "label": "Everest White Pearl TriCoat / Super Black Two-tone",
+              "price": 0.0
+            },
+            "gradeName": "Platinum+",
+            "hasDetailedData": true,
+            "id": "JN1AZ2EB2TM302275-exactMatch-false",
+            "keyFeatures": [
+              "19\" Aluminum-alloy wheels",
+              "Dimming panoramic roof",
+              "Bose Personal® Plus Audio System [[233]]",
+              "Head-Up Display [[2026_LEAF_1490]]",
+              "Customizable multi-color ambient lighting"
+            ],
+            "locationStatus": "On the lot",
+            "modelCode": "30274",
+            "modelName": "Nissan LEAF",
+            "modelYear": "2026",
+            "monthlyPayment": null,
+            "options": [
+              {
+                "__typename": "InventoryOption",
+                "category": "Accessory",
+                "price": 440.0,
+                "value": "Cargo Package (Platinum+)"
+              },
+              {
+                "__typename": "InventoryOption",
+                "category": "Accessory",
+                "price": 345.0,
+                "value": "Floor Mat Package (Platinum+)"
+              },
+              {
+                "__typename": "InventoryOption",
+                "category": "Accessory",
+                "price": 255.0,
+                "value": "Splash Guards (4-piece set)"
+              },
+              {
+                "__typename": "InventoryOption",
+                "category": "Accessory",
+                "price": 255.0,
+                "value": "Protection Package"
+              },
+              {
+                "__typename": "InventoryOption",
+                "category": "Accessory",
+                "price": 170.0,
+                "value": "CCS Adapter"
+              }
+            ],
+            "price": 42495.0,
+            "priceWithoutFeesLevies": 42495.0,
+            "specs": {
+              "__typename": "InventorySpecs",
+              "driveTrain": null,
+              "engine": null,
+              "fuelConsumption": "110 City MPGe [[2026_LEAF_1671]] / 96 Highway MPGe [[2026_LEAF_1671]] / 103 Combined MPGe [[2026_LEAF_1671]]",
+              "performance": ""
+            },
+            "upholstery": {
+              "__typename": "ColourDetails",
+              "hexCode": null,
+              "id": "Z",
+              "image": {
+                "__typename": "SrcSet",
+                "large": "/content/dam/Nissan/us/colour_chips/Interior/leaf/ZLTH.jpg",
+                "medium": "/content/dam/Nissan/us/colour_chips/Interior/leaf/ZLTH.jpg",
+                "small": "/content/dam/Nissan/us/colour_chips/Interior/leaf/ZLTH.jpg"
+              },
+              "label": "Light Gray TailorFit® with Deep Cobalt Accents",
+              "price": 0.0
+            },
+            "vehicleTypes": [
+              "crossovers-suvs",
+              "hybrid-electric"
+            ],
+            "versionCode": "17316",
+            "versionName": "75 kWh lithium-ion battery",
+            "vin": "JN1AZ2EB2TM302275",
+            "windowStickerURI": "https://www.nissanusa.com/vps/JN1AZ2EB2TM302275"
+          },
+          {
+            "__typename": "InventoryModel",
+            "csEntryURL": "https://app.carnow.com/buynow/JN1AZ2EB7TM300666?did=44930",
+            "csPurchaseOnline": true,
+            "dealer": {
+              "__typename": "Dealer",
+              "address": {
+                "__typename": "DealerAddress",
+                "addressLine1": "11000 SEPULVEDA BLVD",
+                "addressLine2": "",
+                "city": "MISSION HILLS",
+                "postalCode": "91345",
+                "state": "California",
+                "stateCode": "CA"
+              },
+              "distance": {
+                "__typename": "DealerDistance",
+                "km": 19.409009921993505,
+                "miles": 12.060195904239025
+              },
+              "geolocation": {
+                "__typename": "DealerGeolocation",
+                "latitude": 34.2700883,
+                "longitude": -118.4664138
+              },
+              "id": "NNA5894",
+              "inventoryWebsiteURL": "https://www.nissanofmissionhills.com/inventory/?model=leaf",
+              "isEcomDealer": true,
+              "name": "NISSAN OF MISSION HILLS",
+              "services": [
+                "us_en_nissan_S_LF",
+                "us_en_nissan_S_CP_CN",
+                "us_en_nissan_S_DL_MUR",
+                "us_en_nissan_S_DL_NV2",
+                "us_en_nissan_S_BC",
+                "us_en_nissan_S_DL_VSD",
+                "us_en_nissan_S_SLS",
+                "us_en_nissan_S_DL_NV",
+                "us_en_nissan_S_DL",
+                "us_en_nissan_P_RMP",
+                "us_en_nissan_S_DL_TTN",
+                "us_en_nissan_S_RNTL",
+                "us_en_nissan_S_DL_TXD",
+                "us_en_nissan_S_GTR",
+                "us_en_nissan_S_DL_ARM",
+                "us_en_nissan_S_DL_SEN",
+                "us_en_nissan_S_DL_ALT",
+                "us_en_nissan_S_SVC",
+                "us_en_nissan_S_DL_ARY",
+                "us_en_nissan_S_DL_NVP",
+                "us_en_nissan_S_DL_GTR",
+                "us_en_nissan_P_O2O",
+                "us_en_nissan_S_DL_MAX",
+                "us_en_nissan_S_DL_PTH",
+                "us_en_nissan_S_DL_Z",
+                "us_en_nissan_S_DL_RSP",
+                "us_en_nissan_S_DL_RGE",
+                "us_en_nissan_S_DL_LEF",
+                "us_en_nissan_S_OS",
+                "us_en_nissan_S_DL_KIX",
+                "us_en_nissan_S_DL_720",
+                "us_en_nissan_S_ES"
+              ],
+              "websiteURL": "https://www.nissanofmissionhills.com"
+            },
+            "destinationHandlingCharge": 1495.0,
+            "details": [
+              {
+                "__typename": "InventoryDetail",
+                "id": "JN1AZ2EB7TM300666-drivetrain",
+                "type": "drivetrain",
+                "value": "FWD"
+              },
+              {
+                "__typename": "InventoryDetail",
+                "id": "JN1AZ2EB7TM300666-transmission",
+                "type": "transmission",
+                "value": "Single-speed reduction gear"
+              }
+            ],
+            "displayName": "Nissan LEAF Platinum+ 75 kWh lithium-ion battery",
+            "ecomURI": null,
+            "eimCode": "TSJALE9ZE2BUAA-A--",
+            "engine": {
+              "__typename": "InventoryEngine",
+              "driveTrain": "FWD",
+              "fuelEconomy": "110 City MPGe [[2026_LEAF_1671]] / 96 Highway MPGe [[2026_LEAF_1671]] / 103 Combined MPGe [[2026_LEAF_1671]]",
+              "fuelType": "Electric",
+              "performance": null,
+              "power": "160 kW electric motor"
+            },
+            "etaTargetDate": "06/02/26",
+            "exactMatch": false,
+            "fallbackExteriorImage": {
+              "__typename": "MediaElement",
+              "id": "JN1AZ2EB7TM300666-exterior-fallbacks",
+              "srcSet": {
+                "__typename": "SrcSet",
+                "id": "JN1AZ2EB7TM300666-exterior-fallbacks-srcset",
+                "large": "https://www.nissanusa.com/content/dam/Nissan/us/assets/2026/nissan-leaf/2026-nissan-nissan-leaf-17316-exterior-xex.png.ximg.l_6_h.smart.png",
+                "medium": "https://www.nissanusa.com/content/dam/Nissan/us/assets/2026/nissan-leaf/2026-nissan-nissan-leaf-17316-exterior-xex.png.ximg.m_6_h.smart.png",
+                "small": "https://www.nissanusa.com/content/dam/Nissan/us/assets/2026/nissan-leaf/2026-nissan-nissan-leaf-17316-exterior-xex.png.ximg.s_12_h.smart.png"
+              }
+            },
+            "fallbackInteriorImage": {
+              "__typename": "MediaElement",
+              "id": "JN1AZ2EB7TM300666-interior-fallbacks",
+              "srcSet": {
+                "__typename": "SrcSet",
+                "id": "JN1AZ2EB7TM300666-interior-fallbacks-srcset",
+                "large": "https://www.nissanusa.com/content/dam/Nissan/us/assets/2026/nissan-leaf/2026-nissan-nissan-leaf-17316-interior-gclh.png.ximg.l_6_h.smart.png",
+                "medium": "https://www.nissanusa.com/content/dam/Nissan/us/assets/2026/nissan-leaf/2026-nissan-nissan-leaf-17316-interior-gclh.png.ximg.m_6_h.smart.png",
+                "small": "https://www.nissanusa.com/content/dam/Nissan/us/assets/2026/nissan-leaf/2026-nissan-nissan-leaf-17316-interior-gclh.png.ximg.s_12_h.smart.png"
+              }
+            },
+            "fullColour": {
+              "__typename": "ColourDetails",
+              "id": "XEX",
+              "image": {
+                "__typename": "SrcSet",
+                "large": "/content/dam/Nissan/us/colour_chips/Exterior/general/xex-boulder-gray-pearl-super-black-two-tone.jpg",
+                "medium": "/content/dam/Nissan/us/colour_chips/Exterior/general/xex-boulder-gray-pearl-super-black-two-tone.jpg",
+                "small": "/content/dam/Nissan/us/colour_chips/Exterior/general/xex-boulder-gray-pearl-super-black-two-tone.jpg"
+              },
+              "label": "Boulder Gray Pearl / Super Black Two-tone",
+              "price": 0.0
+            },
+            "gradeName": "Platinum+",
+            "hasDetailedData": true,
+            "id": "JN1AZ2EB7TM300666-exactMatch-false",
+            "keyFeatures": [
+              "19\" Aluminum-alloy wheels",
+              "Dimming panoramic roof",
+              "Bose Personal® Plus Audio System [[233]]",
+              "Head-Up Display [[2026_LEAF_1490]]",
+              "Customizable multi-color ambient lighting"
+            ],
+            "locationStatus": "On the lot",
+            "modelCode": "30274",
+            "modelName": "Nissan LEAF",
+            "modelYear": "2026",
+            "monthlyPayment": null,
+            "options": [
+              {
+                "__typename": "InventoryOption",
+                "category": "Accessory",
+                "price": 440.0,
+                "value": "Cargo Package (Platinum+)"
+              },
+              {
+                "__typename": "InventoryOption",
+                "category": "Accessory",
+                "price": 410.0,
+                "value": "Protection Package"
+              },
+              {
+                "__typename": "InventoryOption",
+                "category": "Accessory",
+                "price": 345.0,
+                "value": "Floor Mat Package (Platinum+)"
+              },
+              {
+                "__typename": "InventoryOption",
+                "category": "Accessory",
+                "price": 170.0,
+                "value": "CCS Adapter"
+              },
+              {
+                "__typename": "InventoryOption",
+                "category": "Accessory",
+                "price": 95.0,
+                "value": "USB Charging Cable Set"
+              }
+            ],
+            "price": 42745.0,
+            "priceWithoutFeesLevies": 42745.0,
+            "specs": {
+              "__typename": "InventorySpecs",
+              "driveTrain": null,
+              "engine": null,
+              "fuelConsumption": "110 City MPGe [[2026_LEAF_1671]] / 96 Highway MPGe [[2026_LEAF_1671]] / 103 Combined MPGe [[2026_LEAF_1671]]",
+              "performance": ""
+            },
+            "upholstery": {
+              "__typename": "ColourDetails",
+              "hexCode": null,
+              "id": "G",
+              "image": null,
+              "label": "Black Cloth",
+              "price": 0.0
+            },
+            "vehicleTypes": [
+              "crossovers-suvs",
+              "hybrid-electric"
+            ],
+            "versionCode": "17316",
+            "versionName": "75 kWh lithium-ion battery",
+            "vin": "JN1AZ2EB7TM300666",
+            "windowStickerURI": "https://www.nissanusa.com/vps/JN1AZ2EB7TM300666"
+          },
+          {
+            "__typename": "InventoryModel",
+            "csEntryURL": "https://app.carnow.com/buynow/JN1AZ2EB2TM301322?did=44930",
+            "csPurchaseOnline": true,
+            "dealer": {
+              "__typename": "Dealer",
+              "address": {
+                "__typename": "DealerAddress",
+                "addressLine1": "11000 SEPULVEDA BLVD",
+                "addressLine2": "",
+                "city": "MISSION HILLS",
+                "postalCode": "91345",
+                "state": "California",
+                "stateCode": "CA"
+              },
+              "distance": {
+                "__typename": "DealerDistance",
+                "km": 19.409009921993505,
+                "miles": 12.060195904239025
+              },
+              "geolocation": {
+                "__typename": "DealerGeolocation",
+                "latitude": 34.2700883,
+                "longitude": -118.4664138
+              },
+              "id": "NNA5894",
+              "inventoryWebsiteURL": "https://www.nissanofmissionhills.com/inventory/?model=leaf",
+              "isEcomDealer": true,
+              "name": "NISSAN OF MISSION HILLS",
+              "services": [
+                "us_en_nissan_S_LF",
+                "us_en_nissan_S_CP_CN",
+                "us_en_nissan_S_DL_MUR",
+                "us_en_nissan_S_DL_NV2",
+                "us_en_nissan_S_BC",
+                "us_en_nissan_S_DL_VSD",
+                "us_en_nissan_S_SLS",
+                "us_en_nissan_S_DL_NV",
+                "us_en_nissan_S_DL",
+                "us_en_nissan_P_RMP",
+                "us_en_nissan_S_DL_TTN",
+                "us_en_nissan_S_RNTL",
+                "us_en_nissan_S_DL_TXD",
+                "us_en_nissan_S_GTR",
+                "us_en_nissan_S_DL_ARM",
+                "us_en_nissan_S_DL_SEN",
+                "us_en_nissan_S_DL_ALT",
+                "us_en_nissan_S_SVC",
+                "us_en_nissan_S_DL_ARY",
+                "us_en_nissan_S_DL_NVP",
+                "us_en_nissan_S_DL_GTR",
+                "us_en_nissan_P_O2O",
+                "us_en_nissan_S_DL_MAX",
+                "us_en_nissan_S_DL_PTH",
+                "us_en_nissan_S_DL_Z",
+                "us_en_nissan_S_DL_RSP",
+                "us_en_nissan_S_DL_RGE",
+                "us_en_nissan_S_DL_LEF",
+                "us_en_nissan_S_OS",
+                "us_en_nissan_S_DL_KIX",
+                "us_en_nissan_S_DL_720",
+                "us_en_nissan_S_ES"
+              ],
+              "websiteURL": "https://www.nissanofmissionhills.com"
+            },
+            "destinationHandlingCharge": 1495.0,
+            "details": [
+              {
+                "__typename": "InventoryDetail",
+                "id": "JN1AZ2EB2TM301322-drivetrain",
+                "type": "drivetrain",
+                "value": "FWD"
+              },
+              {
+                "__typename": "InventoryDetail",
+                "id": "JN1AZ2EB2TM301322-transmission",
+                "type": "transmission",
+                "value": "Single-speed reduction gear"
+              }
+            ],
+            "displayName": "Nissan LEAF Platinum+ 75 kWh lithium-ion battery",
+            "ecomURI": null,
+            "eimCode": "TSJALE9ZE2BUAA-C--",
+            "engine": {
+              "__typename": "InventoryEngine",
+              "driveTrain": "FWD",
+              "fuelEconomy": "110 City MPGe [[2026_LEAF_1671]] / 96 Highway MPGe [[2026_LEAF_1671]] / 103 Combined MPGe [[2026_LEAF_1671]]",
+              "fuelType": "Electric",
+              "performance": null,
+              "power": "160 kW electric motor"
+            },
+            "etaTargetDate": "06/02/26",
+            "exactMatch": false,
+            "fallbackExteriorImage": {
+              "__typename": "MediaElement",
+              "id": "JN1AZ2EB2TM301322-exterior-fallbacks",
+              "srcSet": {
+                "__typename": "SrcSet",
+                "id": "JN1AZ2EB2TM301322-exterior-fallbacks-srcset",
+                "large": "https://www.nissanusa.com/content/dam/Nissan/us/assets/2026/nissan-leaf/2026-nissan-nissan-leaf-17316-exterior-xex.png.ximg.l_6_h.smart.png",
+                "medium": "https://www.nissanusa.com/content/dam/Nissan/us/assets/2026/nissan-leaf/2026-nissan-nissan-leaf-17316-exterior-xex.png.ximg.m_6_h.smart.png",
+                "small": "https://www.nissanusa.com/content/dam/Nissan/us/assets/2026/nissan-leaf/2026-nissan-nissan-leaf-17316-exterior-xex.png.ximg.s_12_h.smart.png"
+              }
+            },
+            "fallbackInteriorImage": {
+              "__typename": "MediaElement",
+              "id": "JN1AZ2EB2TM301322-interior-fallbacks",
+              "srcSet": {
+                "__typename": "SrcSet",
+                "id": "JN1AZ2EB2TM301322-interior-fallbacks-srcset",
+                "large": "https://www.nissanusa.com/content/dam/Nissan/us/assets/2026/nissan-leaf/2026-nissan-nissan-leaf-17316-interior-glth.png.ximg.l_6_h.smart.png",
+                "medium": "https://www.nissanusa.com/content/dam/Nissan/us/assets/2026/nissan-leaf/2026-nissan-nissan-leaf-17316-interior-glth.png.ximg.m_6_h.smart.png",
+                "small": "https://www.nissanusa.com/content/dam/Nissan/us/assets/2026/nissan-leaf/2026-nissan-nissan-leaf-17316-interior-glth.png.ximg.s_12_h.smart.png"
+              }
+            },
+            "fullColour": {
+              "__typename": "ColourDetails",
+              "id": "XEX",
+              "image": {
+                "__typename": "SrcSet",
+                "large": "/content/dam/Nissan/us/colour_chips/Exterior/general/xex-boulder-gray-pearl-super-black-two-tone.jpg",
+                "medium": "/content/dam/Nissan/us/colour_chips/Exterior/general/xex-boulder-gray-pearl-super-black-two-tone.jpg",
+                "small": "/content/dam/Nissan/us/colour_chips/Exterior/general/xex-boulder-gray-pearl-super-black-two-tone.jpg"
+              },
+              "label": "Boulder Gray Pearl / Super Black Two-tone",
+              "price": 0.0
+            },
+            "gradeName": "Platinum+",
+            "hasDetailedData": true,
+            "id": "JN1AZ2EB2TM301322-exactMatch-false",
+            "keyFeatures": [
+              "19\" Aluminum-alloy wheels",
+              "Dimming panoramic roof",
+              "Bose Personal® Plus Audio System [[233]]",
+              "Head-Up Display [[2026_LEAF_1490]]",
+              "Customizable multi-color ambient lighting"
+            ],
+            "locationStatus": "On the lot",
+            "modelCode": "30274",
+            "modelName": "Nissan LEAF",
+            "modelYear": "2026",
+            "monthlyPayment": null,
+            "options": [
+              {
+                "__typename": "InventoryOption",
+                "category": "Package",
+                "price": 300.0,
+                "value": "Battery Heater"
+              },
+              {
+                "__typename": "InventoryOption",
+                "category": "Accessory",
+                "price": 440.0,
+                "value": "Cargo Package (Platinum+)"
+              },
+              {
+                "__typename": "InventoryOption",
+                "category": "Accessory",
+                "price": 345.0,
+                "value": "Floor Mat Package (Platinum+)"
+              },
+              {
+                "__typename": "InventoryOption",
+                "category": "Accessory",
+                "price": 255.0,
+                "value": "Protection Package"
+              },
+              {
+                "__typename": "InventoryOption",
+                "category": "Accessory",
+                "price": 255.0,
+                "value": "Splash Guards (4-piece set)"
+              },
+              {
+                "__typename": "InventoryOption",
+                "category": "Accessory",
+                "price": 170.0,
+                "value": "CCS Adapter"
+              }
+            ],
+            "price": 42795.0,
+            "priceWithoutFeesLevies": 42795.0,
+            "specs": {
+              "__typename": "InventorySpecs",
+              "driveTrain": null,
+              "engine": null,
+              "fuelConsumption": "110 City MPGe [[2026_LEAF_1671]] / 96 Highway MPGe [[2026_LEAF_1671]] / 103 Combined MPGe [[2026_LEAF_1671]]",
+              "performance": ""
+            },
+            "upholstery": {
+              "__typename": "ColourDetails",
+              "hexCode": null,
+              "id": "G",
+              "image": {
+                "__typename": "SrcSet",
+                "large": "/content/dam/Nissan/us/colour_chips/Interior/leaf/GLTH-v1.jpg",
+                "medium": "/content/dam/Nissan/us/colour_chips/Interior/leaf/GLTH-v1.jpg",
+                "small": "/content/dam/Nissan/us/colour_chips/Interior/leaf/GLTH-v1.jpg"
+              },
+              "label": "Charcoal TailorFit® with Steel Blue Accents",
+              "price": 0.0
+            },
+            "vehicleTypes": [
+              "crossovers-suvs",
+              "hybrid-electric"
+            ],
+            "versionCode": "17316",
+            "versionName": "75 kWh lithium-ion battery",
+            "vin": "JN1AZ2EB2TM301322",
+            "windowStickerURI": "https://www.nissanusa.com/vps/JN1AZ2EB2TM301322"
+          },
+          {
+            "__typename": "InventoryModel",
+            "csEntryURL": "https://app.carnow.com/buynow/JN1AZ2EB8TM301163?did=44930",
+            "csPurchaseOnline": true,
+            "dealer": {
+              "__typename": "Dealer",
+              "address": {
+                "__typename": "DealerAddress",
+                "addressLine1": "11000 SEPULVEDA BLVD",
+                "addressLine2": "",
+                "city": "MISSION HILLS",
+                "postalCode": "91345",
+                "state": "California",
+                "stateCode": "CA"
+              },
+              "distance": {
+                "__typename": "DealerDistance",
+                "km": 19.409009921993505,
+                "miles": 12.060195904239025
+              },
+              "geolocation": {
+                "__typename": "DealerGeolocation",
+                "latitude": 34.2700883,
+                "longitude": -118.4664138
+              },
+              "id": "NNA5894",
+              "inventoryWebsiteURL": "https://www.nissanofmissionhills.com/inventory/?model=leaf",
+              "isEcomDealer": true,
+              "name": "NISSAN OF MISSION HILLS",
+              "services": [
+                "us_en_nissan_S_LF",
+                "us_en_nissan_S_CP_CN",
+                "us_en_nissan_S_DL_MUR",
+                "us_en_nissan_S_DL_NV2",
+                "us_en_nissan_S_BC",
+                "us_en_nissan_S_DL_VSD",
+                "us_en_nissan_S_SLS",
+                "us_en_nissan_S_DL_NV",
+                "us_en_nissan_S_DL",
+                "us_en_nissan_P_RMP",
+                "us_en_nissan_S_DL_TTN",
+                "us_en_nissan_S_RNTL",
+                "us_en_nissan_S_DL_TXD",
+                "us_en_nissan_S_GTR",
+                "us_en_nissan_S_DL_ARM",
+                "us_en_nissan_S_DL_SEN",
+                "us_en_nissan_S_DL_ALT",
+                "us_en_nissan_S_SVC",
+                "us_en_nissan_S_DL_ARY",
+                "us_en_nissan_S_DL_NVP",
+                "us_en_nissan_S_DL_GTR",
+                "us_en_nissan_P_O2O",
+                "us_en_nissan_S_DL_MAX",
+                "us_en_nissan_S_DL_PTH",
+                "us_en_nissan_S_DL_Z",
+                "us_en_nissan_S_DL_RSP",
+                "us_en_nissan_S_DL_RGE",
+                "us_en_nissan_S_DL_LEF",
+                "us_en_nissan_S_OS",
+                "us_en_nissan_S_DL_KIX",
+                "us_en_nissan_S_DL_720",
+                "us_en_nissan_S_ES"
+              ],
+              "websiteURL": "https://www.nissanofmissionhills.com"
+            },
+            "destinationHandlingCharge": 1495.0,
+            "details": [
+              {
+                "__typename": "InventoryDetail",
+                "id": "JN1AZ2EB8TM301163-drivetrain",
+                "type": "drivetrain",
+                "value": "FWD"
+              },
+              {
+                "__typename": "InventoryDetail",
+                "id": "JN1AZ2EB8TM301163-transmission",
+                "type": "transmission",
+                "value": "Single-speed reduction gear"
+              }
+            ],
+            "displayName": "Nissan LEAF Platinum+ 75 kWh lithium-ion battery",
+            "ecomURI": null,
+            "eimCode": "TSJALE9ZE2BUAA-C--",
+            "engine": {
+              "__typename": "InventoryEngine",
+              "driveTrain": "FWD",
+              "fuelEconomy": "110 City MPGe [[2026_LEAF_1671]] / 96 Highway MPGe [[2026_LEAF_1671]] / 103 Combined MPGe [[2026_LEAF_1671]]",
+              "fuelType": "Electric",
+              "performance": null,
+              "power": "160 kW electric motor"
+            },
+            "etaTargetDate": "06/02/26",
+            "exactMatch": false,
+            "fallbackExteriorImage": {
+              "__typename": "MediaElement",
+              "id": "JN1AZ2EB8TM301163-exterior-fallbacks",
+              "srcSet": {
+                "__typename": "SrcSet",
+                "id": "JN1AZ2EB8TM301163-exterior-fallbacks-srcset",
+                "large": "https://www.nissanusa.com/content/dam/Nissan/us/assets/2026/nissan-leaf/2026-nissan-nissan-leaf-17316-exterior-xex.png.ximg.l_6_h.smart.png",
+                "medium": "https://www.nissanusa.com/content/dam/Nissan/us/assets/2026/nissan-leaf/2026-nissan-nissan-leaf-17316-exterior-xex.png.ximg.m_6_h.smart.png",
+                "small": "https://www.nissanusa.com/content/dam/Nissan/us/assets/2026/nissan-leaf/2026-nissan-nissan-leaf-17316-exterior-xex.png.ximg.s_12_h.smart.png"
+              }
+            },
+            "fallbackInteriorImage": {
+              "__typename": "MediaElement",
+              "id": "JN1AZ2EB8TM301163-interior-fallbacks",
+              "srcSet": {
+                "__typename": "SrcSet",
+                "id": "JN1AZ2EB8TM301163-interior-fallbacks-srcset",
+                "large": "https://www.nissanusa.com/content/dam/Nissan/us/assets/2026/nissan-leaf/2026-nissan-nissan-leaf-17316-interior-glth.png.ximg.l_6_h.smart.png",
+                "medium": "https://www.nissanusa.com/content/dam/Nissan/us/assets/2026/nissan-leaf/2026-nissan-nissan-leaf-17316-interior-glth.png.ximg.m_6_h.smart.png",
+                "small": "https://www.nissanusa.com/content/dam/Nissan/us/assets/2026/nissan-leaf/2026-nissan-nissan-leaf-17316-interior-glth.png.ximg.s_12_h.smart.png"
+              }
+            },
+            "fullColour": {
+              "__typename": "ColourDetails",
+              "id": "XEX",
+              "image": {
+                "__typename": "SrcSet",
+                "large": "/content/dam/Nissan/us/colour_chips/Exterior/general/xex-boulder-gray-pearl-super-black-two-tone.jpg",
+                "medium": "/content/dam/Nissan/us/colour_chips/Exterior/general/xex-boulder-gray-pearl-super-black-two-tone.jpg",
+                "small": "/content/dam/Nissan/us/colour_chips/Exterior/general/xex-boulder-gray-pearl-super-black-two-tone.jpg"
+              },
+              "label": "Boulder Gray Pearl / Super Black Two-tone",
+              "price": 0.0
+            },
+            "gradeName": "Platinum+",
+            "hasDetailedData": true,
+            "id": "JN1AZ2EB8TM301163-exactMatch-false",
+            "keyFeatures": [
+              "19\" Aluminum-alloy wheels",
+              "Dimming panoramic roof",
+              "Bose Personal® Plus Audio System [[233]]",
+              "Head-Up Display [[2026_LEAF_1490]]",
+              "Customizable multi-color ambient lighting"
+            ],
+            "locationStatus": "On the lot",
+            "modelCode": "30274",
+            "modelName": "Nissan LEAF",
+            "modelYear": "2026",
+            "monthlyPayment": null,
+            "options": [
+              {
+                "__typename": "InventoryOption",
+                "category": "Package",
+                "price": 300.0,
+                "value": "Battery Heater"
+              },
+              {
+                "__typename": "InventoryOption",
+                "category": "Accessory",
+                "price": 440.0,
+                "value": "Cargo Package (Platinum+)"
+              },
+              {
+                "__typename": "InventoryOption",
+                "category": "Accessory",
+                "price": 345.0,
+                "value": "Floor Mat Package (Platinum+)"
+              },
+              {
+                "__typename": "InventoryOption",
+                "category": "Accessory",
+                "price": 255.0,
+                "value": "Protection Package"
+              },
+              {
+                "__typename": "InventoryOption",
+                "category": "Accessory",
+                "price": 255.0,
+                "value": "Splash Guards (4-piece set)"
+              },
+              {
+                "__typename": "InventoryOption",
+                "category": "Accessory",
+                "price": 170.0,
+                "value": "CCS Adapter"
+              }
+            ],
+            "price": 42795.0,
+            "priceWithoutFeesLevies": 42795.0,
+            "specs": {
+              "__typename": "InventorySpecs",
+              "driveTrain": null,
+              "engine": null,
+              "fuelConsumption": "110 City MPGe [[2026_LEAF_1671]] / 96 Highway MPGe [[2026_LEAF_1671]] / 103 Combined MPGe [[2026_LEAF_1671]]",
+              "performance": ""
+            },
+            "upholstery": {
+              "__typename": "ColourDetails",
+              "hexCode": null,
+              "id": "G",
+              "image": {
+                "__typename": "SrcSet",
+                "large": "/content/dam/Nissan/us/colour_chips/Interior/leaf/GLTH-v1.jpg",
+                "medium": "/content/dam/Nissan/us/colour_chips/Interior/leaf/GLTH-v1.jpg",
+                "small": "/content/dam/Nissan/us/colour_chips/Interior/leaf/GLTH-v1.jpg"
+              },
+              "label": "Charcoal TailorFit® with Steel Blue Accents",
+              "price": 0.0
+            },
+            "vehicleTypes": [
+              "crossovers-suvs",
+              "hybrid-electric"
+            ],
+            "versionCode": "17316",
+            "versionName": "75 kWh lithium-ion battery",
+            "vin": "JN1AZ2EB8TM301163",
+            "windowStickerURI": "https://www.nissanusa.com/vps/JN1AZ2EB8TM301163"
+          }
+        ],
+        "offset": 24,
+        "searchRadius": 25,
+        "totalMatches": 66,
+        "totalPrice": {
+          "__typename": "InventoryPriceFilter",
+          "id": "1797307683-totalPrice",
+          "maxValue": 50000.0,
+          "minValue": 40000.0,
+          "type": "totalPrice"
+        }
+      }
+    }
+  }
+}
