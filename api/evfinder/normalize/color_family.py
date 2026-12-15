@@ -83,7 +83,7 @@ _NAME_RULES: tuple[tuple[re.Pattern[str], ColorFamily], ...] = (
     ),
     (
         re.compile(
-            r"\b(gray|grey|charcoal|graphite|slate|ash|gunmetal|titanium|pewter|steel|ecotronic|shooting star|gravity gold)\b"
+            r"\b(gray|grey|charcoal|graphite|slate|ash|gun\s*metal(?:lic)?|titanium|pewter|steel|ecotronic|shooting star|gravity gold)\b"
         ),
         "GRAY",
     ),
@@ -100,7 +100,9 @@ _NAME_RULES: tuple[tuple[re.Pattern[str], ColorFamily], ...] = (
         "RED",
     ),
     (
-        re.compile(r"\b(green|emerald|olive|forest|sage|moss|mint|jade|cypress|cactus|jungle)\b"),
+        re.compile(
+            r"\b(green|emerald|olive|forest|sage|moss|mint|jade|cypress|cactus|jungle|north shore)\b"
+        ),
         "GREEN",
     ),
     (
@@ -182,7 +184,7 @@ _INTERIOR_SWATCH_RULES: tuple[tuple[re.Pattern[str], str], ...] = (
     ),
     (
         re.compile(
-            r"\b(dark\s+gr[ae]y|charcoal|graphite|anthracite|basalt|slate|titanium|gunmetal|iron)\b"
+            r"\b(dark\s+gr[ae]y|charcoal|graphite|anthracite|basalt|slate|titanium|gun\s*metal(?:lic)?|iron)\b"
         ),
         "#43464b",
     ),
@@ -236,7 +238,7 @@ _EXTERIOR_SHADE_RULES: dict[ColorFamily, tuple[tuple[re.Pattern[str], str], ...]
     "GRAY": (
         (
             re.compile(
-                r"\b(dark|charcoal|graphite|slate|daytona|magnetic|gunmetal|anthracite|steel|iron|basalt)\b"
+                r"\b(dark|charcoal|graphite|slate|daytona|magnetic|gun\s*metal(?:lic)?|anthracite|steel|iron|basalt)\b"
             ),
             "#4a5058",
         ),
@@ -271,7 +273,7 @@ _EXTERIOR_SHADE_RULES: dict[ColorFamily, tuple[tuple[re.Pattern[str], str], ...]
     ),
     "GREEN": (
         (re.compile(r"\b(eruption|forest|district|cypress|jungle|cactus|emerald)\b"), "#3b5d44"),
-        (re.compile(r"\b(sage|mint|olive|moss|jade)\b"), "#6e856d"),
+        (re.compile(r"\b(sage|mint|olive|moss|jade|north shore)\b"), "#6e856d"),
     ),
     "BROWN": (
         (
