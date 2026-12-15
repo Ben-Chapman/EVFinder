@@ -60,6 +60,9 @@ describe('vin/wmi (URL-008, TST-002)', () => {
 			WDC: ['mercedes-benz'],
 			WMZ: ['mini'],
 			WMW: ['mini'],
+			JN1: ['nissan'],
+			JN8: ['nissan'],
+			'1N4': ['nissan'],
 			JTM: ['subaru']
 		};
 
@@ -78,6 +81,12 @@ describe('vin/wmi (URL-008, TST-002)', () => {
 
 	it('resolves a MINI Countryman SE ALL4 VIN to mini, not bmw', () => {
 		expect(candidateMakes('WMZ53GA09S7R64823')).toEqual(['mini']);
+	});
+
+	it('resolves representative Nissan BEV VINs to nissan', () => {
+		expect(candidateMakes('JN1AZ2CA8TM302856')).toEqual(['nissan']);
+		expect(candidateMakes('JN8BF0BE0SM463952')).toEqual(['nissan']);
+		expect(candidateMakes('1N4AZ1BV0SC123456')).toEqual(['nissan']);
 	});
 
 	it('resolves representative Subaru BEV VINs to subaru', () => {

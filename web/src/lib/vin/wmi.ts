@@ -58,6 +58,10 @@ export const WMI_TABLE: WmiTable = Object.freeze({
 	// MINI: Leipzig/Born (WMZ, Countryman U25 and Aceman), Oxford UK (WMW)
 	WMZ: ['mini'],
 	WMW: ['mini'],
+	// Nissan: Japan (JN1 MY2026 LEAF, JN8 ARIYA), Smyrna TN USA (1N4 MY2025 LEAF)
+	JN1: ['nissan'],
+	JN8: ['nissan'],
+	'1N4': ['nissan'],
 	// Subaru BEVs (Solterra, Trailseeker, Uncharted) are Toyota-built in Japan: recorded Subaru BEV VINs all start with JTM.
 	// JTM is also Toyota's WMI: a future Toyota adapter must list it as a candidate make too.
 	JTM: ['subaru']
