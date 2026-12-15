@@ -103,13 +103,13 @@ test.describe('Nissan core E2E journeys', () => {
 		}
 		await page.getByRole('button', { name: /^Done/ }).click();
 
-		// 2. Select LEAF and search 90210.
+		// 2. Select LEAF and search 90210 (UI strips ® via plainName; <title> retains catalog ®).
 		await chooseModelOnLanding(page, 'Nissan LEAF', /^Nissan LEAF/);
 		await page.getByLabel('ZIP code').fill('90210');
 		await page.getByRole('button', { name: 'Search', exact: true }).first().click();
 
 		await expect(page).toHaveURL(/\/inventory\/nissan\/leaf\?zip=90210&radius=25/);
-		await expect(page).toHaveTitle(/Nissan LEAF Inventory \| The EV Finder/);
+		await expect(page).toHaveTitle(/Nissan LEAF® Inventory \| The EV Finder/);
 		const rows = await resultRows(page);
 		await expect(rows.first()).toBeVisible();
 		expect(await rows.count()).toBeGreaterThan(5);
