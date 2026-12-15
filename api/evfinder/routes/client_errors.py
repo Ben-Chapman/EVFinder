@@ -13,7 +13,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""POST /api/v1/client-errors ingestion route (API-009, MSG-003, NFR-004)."""
+"""POST /api/v1/client-errors ingestion route."""
 
 from __future__ import annotations
 
@@ -40,7 +40,7 @@ ErrorSink = Callable[[dict[str, Any]], Any | Awaitable[Any]]
 
 
 def scrub_zip_in_text(text: str) -> str:
-    """NFR-004: strip full ZIP codes to ZIP3 prefixes in client error payloads."""
+    """Strip full ZIP codes to ZIP3 prefixes in client error payloads."""
     return _ZIP_PARAM_RE.sub(r"\g<1>\g<2>xx", text)
 
 
@@ -49,7 +49,7 @@ async def _forward_safely(sink: ErrorSink, payload: dict[str, Any], *, version: 
         outcome = sink(payload)
         if inspect.isawaitable(outcome):
             await outcome
-    except Exception as exc:  # noqa: BLE001 - API-009: sink failure must never fail request
+    except Exception as exc:  # noqa: BLE001 - sink failure must never fail request
         emit_event(
             "client_error_sink_failed",
             version=version,
@@ -75,7 +75,7 @@ def build_client_errors_router(*, version: str, sink: ErrorSink | None = None) -
 
     @router.post("/api/v1/client-errors", status_code=202)
     async def post_client_error(request: Request, background: BackgroundTasks) -> JSONResponse:
-        # API-009 / NFR-002: enforce 8 KB cap incrementally without buffering unbounded bodies.
+        # Enforce 8 KB cap incrementally without buffering unbounded bodies.
         cl = request.headers.get("content-length")
         if cl is not None:
             try:

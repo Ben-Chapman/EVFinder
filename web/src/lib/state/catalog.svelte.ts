@@ -15,7 +15,7 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-// Reactive catalog state hydrated from GET /api/v1/catalog (API-001, CAT-001, CAT-004, CAT-005).
+// Reactive catalog state hydrated from GET /api/v1/catalog.
 import { ApiError, fetchCatalog, reportClientError } from '../api/client.ts';
 import type {
 	ApiErrorInfo,

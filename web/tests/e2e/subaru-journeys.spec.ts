@@ -25,7 +25,7 @@ import {
 } from "./helpers.ts";
 
 /**
- * Subaru E2E journeys (UPS-001, radius-driven dealer set) on the offline fixture server:
+ * Subaru E2E journeys (radius-driven dealer set) on the offline fixture server:
  * - Picker lists Subaru alphabetically with Solterra, Trailseeker and Uncharted
  * - Solterra search at 90210 -> rows, swatches, MSRP disclaimer, Builds, Map pins, Window Sticker
  * - Standalone VIN-only link with explicit `make=subaru` and bare WMI (`JTM`) auto-resolution

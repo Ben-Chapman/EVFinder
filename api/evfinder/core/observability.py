@@ -13,7 +13,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""Structured JSON logging, daily-deduplicated drift tracking and metrics (NFR-006, UPS-007)."""
+"""Structured JSON logging, daily-deduplicated drift tracking and metrics."""
 
 from __future__ import annotations
 
@@ -30,7 +30,7 @@ _log = logging.getLogger("evfinder")
 
 
 def zip3(zip_code: str | None) -> str | None:
-    """Truncate a US ZIP5 to its 3-digit prefix for logs and reports (NFR-004, NFR-006)."""
+    """Truncate a US ZIP5 to its 3-digit prefix for logs and reports."""
     if not zip_code or len(zip_code) < 3:
         return None
     return zip_code[:3]
@@ -58,7 +58,7 @@ def emit_event(
 
 
 class DriftTracker:
-    """UPS-007: emit at most one drift alert per distinct (make, kind, value) per UTC day."""
+    """Emit at most one drift alert per distinct (make, kind, value) per UTC day."""
 
     def __init__(self, *, clock: Clock, version: str) -> None:
         self._clock = clock
@@ -88,7 +88,7 @@ class DriftTracker:
 
 @dataclass
 class MetricsRecorder:
-    """In-process counters mirroring Cloud Monitoring log-based metrics (NFR-006)."""
+    """In-process counters mirroring Cloud Monitoring log-based metrics."""
 
     adapter_requests: Counter[str] = field(default_factory=Counter)
     adapter_errors: Counter[tuple[str, str]] = field(default_factory=Counter)

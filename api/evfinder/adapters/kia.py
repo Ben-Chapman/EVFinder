@@ -13,7 +13,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""Kia inventory and VIN-detail adapter (MFR-KIA, UPS-001, UPS-002, UPS-003, UPS-010)."""
+"""Kia inventory and VIN-detail adapter."""
 
 from __future__ import annotations
 
@@ -75,9 +75,8 @@ KIA_DEFAULT_PAGE_SIZE = 210
 # path bounded by this search-wide request budget (<= 3 requests per supported year).
 KIA_MAX_REQUESTS_PER_SEARCH = 9
 _REFERER_REASON = (
-    "Kia vinInfo returns HTTP 403 Forbidden (Apache origin rule, not an anti-bot challenge) "
-    "without Referer: https://www.kia.com/; owner-approved server-side exception for "
-    "manufacturer lookup (UPS-002). Not needed for inventory search."
+    "Kia vinInfo returns HTTP 403 Forbidden (Apache origin rule) without "
+    "Referer: https://www.kia.com/. Not needed for inventory search."
 )
 
 _STATUS_MAP: dict[str, tuple[AvailabilityStatus, str]] = {
@@ -163,7 +162,7 @@ def _clean_zip5(val: Any) -> str | None:
 
 
 def _normalize_kia_url(raw: Any) -> str | None:
-    """Normalize Kia dealer/VDP URLs (including ``http://UPPERCASE.COM``) to ``https://`` (RES-008, MFR-KIA)."""
+    """Normalize Kia dealer/VDP URLs (including ``http://UPPERCASE.COM``) to ``https://``."""
     s = _clean_str(raw)
     if not s:
         return None
@@ -194,7 +193,7 @@ def _check_html_or_challenge(resp: UpstreamResponse) -> None:
 
 
 def _parse_kia_json_or_empty(resp: UpstreamResponse) -> dict[str, Any] | None:
-    """Decode Kia search response; non-HTML plain-text 200 (unknown year/series) returns None (MFR-KIA)."""
+    """Decode Kia search response; non-HTML plain-text 200 (unknown year/series) returns None."""
     if resp.status_code != 200:
         raise UpstreamStatusError(resp.status_code)
     if not resp.body or not resp.body.strip():
@@ -251,7 +250,7 @@ def _extract_swatch_lookup(filter_set: dict[str, Any]) -> dict[str, str]:
 def _parse_kia_drivetrain(
     item: dict[str, Any], drift: list[DriftObservation]
 ) -> tuple[Drivetrain, str]:
-    """Derive drivetrain from ``edwTrim`` first (MFR-KIA), falling back to ``drivetrain`` field."""
+    """Derive drivetrain from ``edwTrim`` first, falling back to ``drivetrain`` field."""
     edw = _clean_str(item.get("edwTrim"))
     if edw:
         m = _EDW_DRIVETRAIN_RE.search(edw)
@@ -343,7 +342,7 @@ def _extract_raw_dealer(
 
 
 class KiaAdapter:
-    """Pure Kia inventory and vinInfo adapter implementing UPS-001."""
+    """Kia inventory and vinInfo adapter."""
 
     id = "kia"
     version = "1.0.0"
@@ -367,10 +366,6 @@ class KiaAdapter:
         image_hosts=(KIA_WEB_ORIGIN,),
     )
 
-    # UPS-002, UPS-010: Kia publishes only general website Terms of Service
-    # (https://www.kia.com/us/en/terms-of-service), with no inventory-API cache or rate ceiling.
-    # Images are hotlinked from www.kia.com. Search (`inventory/initial`) works with the genuine
-    # python-httpx2 User-Agent alone; only `vinInfo` detail requires the declared Referer.
     policy = TermsPolicy(
         max_cache_ttl=3600,
         history_allowed=True,
@@ -389,7 +384,7 @@ class KiaAdapter:
         ),
         notes=(
             "Search sends only the genuine python-httpx2 User-Agent (no Origin/Referer). "
-            "VIN detail (vinInfo) sends the owner-approved Referer: https://www.kia.com/ "
+            "VIN detail (vinInfo) sends Referer: https://www.kia.com/ "
             "(verified 403 without Referer vs 200 with Referer)."
         ),
     )
@@ -401,7 +396,7 @@ class KiaAdapter:
 
     @classmethod
     def from_settings(cls, cfg: Settings) -> KiaAdapter:
-        """Build from application Settings (Stage 0 adapter registry extension point)."""
+        """Build from application Settings (per-adapter page size override)."""
         return cls(default_page_size=cfg.page_size_for(cls.id, KIA_DEFAULT_PAGE_SIZE))
 
     def _search_request(self, q: AdapterQuery, *, year: int, page: int = 1) -> UpstreamRequest:
@@ -499,7 +494,7 @@ class KiaAdapter:
                 continue
 
             dealers_raw = fs.get("dealers")
-            # MFR-KIA: an empty dealer list indicates nationwide near-matches -> empty inventory.
+            # An empty dealer list indicates nationwide near-matches -> empty inventory.
             if not isinstance(dealers_raw, list) or not dealers_raw:
                 continue
 
@@ -607,7 +602,7 @@ class KiaAdapter:
             raw_dist = _float_or_none(d_info.get("distance"))
         distance = round(raw_dist, 2) if raw_dist is not None else None
 
-        # UPS-008: drop silent upstream range-expansion fallbacks beyond the queried radius.
+        # Drop silent upstream range-expansion fallbacks beyond the queried radius.
         if distance is not None and distance > q.radius_mi:
             return None, True
 
@@ -616,7 +611,7 @@ class KiaAdapter:
         if d_info is not None:
             raw_dealer, dealer_zip = _extract_raw_dealer(d_info, code_fallback=dealer_code)
         else:
-            # MFR-KIA: keep vehicle with null dealer and emit drift warning rather than crashing.
+            # Keep vehicle with null dealer and emit drift warning rather than crashing.
             drift.append(DriftObservation(kind="MISSING_DEALER", value=dealer_code or vin))
 
         avail_status, avail_label = _parse_kia_status(_clean_str(item.get("status")), drift)
@@ -626,7 +621,7 @@ class KiaAdapter:
         ext_swatch = swatch_lookup.get(ext_color.lower()) if ext_color else None
         int_color = _clean_str(item.get("intColor"))
 
-        # MFR-KIA: full trim name when available; edwTrim is fallback only when trim is absent.
+        # Full trim name when available; edwTrim is fallback only when trim is absent.
         trim = _clean_str(item.get("trim")) or _clean_str(item.get("edwTrim"))
 
         vdp_url = _normalize_kia_url(item_dealer.get("vdp_URL") or item.get("vdp_URL"))
@@ -884,7 +879,7 @@ class KiaAdapter:
         avail_label: str,
         dt_label: str,
     ) -> list[DetailItem]:
-        """Build DET-003 items in closed section order without empty or search-relative entries."""
+        """Build detail items in closed section order without empty or search-relative entries."""
         items: list[DetailItem] = []
 
         def add(section: Any, label: str, value: str | None) -> None:

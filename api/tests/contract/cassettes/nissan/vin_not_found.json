@@ -1,0 +1,27 @@
+{
+  "data": {
+    "Inventory": null
+  },
+  "errors": [
+    {
+      "data": null,
+      "errorInfo": {
+        "message": "No additional information available",
+        "resolverName": "Inventory.getInventoryVehiclesById"
+      },
+      "errorType": "ExternalError",
+      "locations": [
+        {
+          "column": 5,
+          "line": 3,
+          "sourceName": null
+        }
+      ],
+      "message": "An unrecoverable error occurred with an external service.",
+      "path": [
+        "Inventory",
+        "getInventoryVehiclesById"
+      ]
+    }
+  ]
+}

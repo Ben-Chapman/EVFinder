@@ -13,7 +13,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""MINI USA adapter (MFR-MINI): BMW Group core config, BEV guard, media, advertised price, detail."""
+"""MINI USA adapter: BMW Group core config, BEV guard, media, advertised price, detail."""
 
 from __future__ import annotations
 
@@ -118,13 +118,13 @@ def test_mini_request_uses_typed_variables_model_codes_and_mandatory_pagination(
     body = req.json_body
     assert body is not None
     assert "brand: MI" in body["query"]
-    assert "90210" not in body["query"]  # NFR-003: ZIP travels only as a typed variable
+    assert "90210" not in body["query"]  # ZIP travels only as a typed variable
     variables = body["variables"]
     assert variables["zip"] == "90210"
     assert variables["filter"]["models"] == ["25MP", "27MP"]
     assert variables["filter"]["fuelTypes"] == ["E"]
     assert variables["filter"]["locatorRange"] == 25
-    # New, unsold stock only, as MINI's own client asks (MFR-MINI); ``sold`` is never sent.
+    # New, unsold stock only, as MINI's own client asks; ``sold`` is never sent.
     assert variables["filter"]["used"] is False
     assert variables["filter"]["serviceLoaner"] is False
     assert variables["filter"]["excludeStopSale"] is False

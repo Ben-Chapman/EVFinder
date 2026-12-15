@@ -13,7 +13,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""Typed, read-only catalog (CAT-001). Upstream codes stay server-side and are never published."""
+"""Typed, read-only catalog. Upstream codes stay server-side and are never published."""
 
 from __future__ import annotations
 
@@ -101,7 +101,7 @@ class Catalog:
         return tuple(y for y in model.supported_years if self.year_first <= y <= self.year_last)
 
     def radius_bucket(self, radius: int, adapter_max: int | None = None) -> int:
-        """API-006: the smallest bucket covering `radius`, capped at the adapter's maximum."""
+        """Return the smallest bucket covering `radius`, capped at the adapter's maximum."""
         cap = min(self.max_radius, adapter_max) if adapter_max else self.max_radius
         for bucket in self.radius_buckets:
             if bucket >= radius:

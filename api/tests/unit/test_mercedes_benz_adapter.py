@@ -13,7 +13,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""Unit tests for the Mercedes-Benz USA NAFTA adapter (CAT-007, UPS-001, UPS-010)."""
+"""Unit tests for the Mercedes-Benz USA NAFTA adapter."""
 
 from __future__ import annotations
 

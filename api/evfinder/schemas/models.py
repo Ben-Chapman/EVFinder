@@ -13,11 +13,11 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""Public wire contracts (RES-001, API-001, API-003, API-004, API-005).
+"""Public wire contracts.
 
 The published JSON Schema is generated from these models (see ``export.py``); the web client's
-types are generated from that schema. Fields the specification marks optional are omitted when
-unset; nullable fields are always present.
+types are generated from that schema. Optional fields are omitted when unset; nullable fields are
+always present.
 """
 
 from __future__ import annotations
@@ -157,14 +157,14 @@ class VehicleCore(Wire):
 
 
 class Vehicle(VehicleCore):
-    """RES-001 record as delivered inside an inventory response."""
+    """Vehicle record as delivered inside an inventory response."""
 
     distance_miles: float | None
     detail_ref: str | None
 
 
 class Listing(VehicleCore):
-    """API-004 snapshot: the record without search-relative fields, plus its dealer."""
+    """Vehicle snapshot without search-relative fields, plus its dealer."""
 
     dealer: Dealer | None
     retrieved_at: datetime
@@ -184,7 +184,7 @@ class Warning(Wire):
 
 
 class SearchOrigin(Wire):
-    """Server-resolved ZIP centroid for map framing (VIEW-004, SRCH-007)."""
+    """Server-resolved ZIP centroid for map framing."""
 
     zip: str
     lat: float
@@ -227,7 +227,7 @@ class VinDetailResponse(Wire):
     media: DetailMedia | None = _omit()
 
 
-# API-001 catalog ---------------------------------------------------------------------------
+# Catalog -----------------------------------------------------------------------------------
 
 
 class CatalogNotice(Wire):
@@ -286,11 +286,11 @@ class CatalogResponse(Wire):
     model_year_window: YearWindow
     makes: list[CatalogMakeOut]
     map: MapConfig | None = _omit()
-    # Omitted when the configured landing default is not selectable (CAT-005).
+    # Omitted when the configured landing default is not selectable.
     default_model_key: str | None = _omit()
 
 
-# API-005 -----------------------------------------------------------------------------------
+# Errors ------------------------------------------------------------------------------------
 
 
 class ErrorBody(Wire):
@@ -308,7 +308,7 @@ class VersionResponse(Wire):
     api_version: str
 
 
-# API-009 -----------------------------------------------------------------------------------
+# Client errors -----------------------------------------------------------------------------
 
 
 class ClientErrorIn(Wire):

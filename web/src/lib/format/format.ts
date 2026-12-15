@@ -15,7 +15,7 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-// Value formatting (RES-003): one formatter set for every make.
+// Value formatting: one formatter set for every make.
 
 const usd = new Intl.NumberFormat('en-US', {
 	style: 'currency',
@@ -29,7 +29,7 @@ const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', '
 export const money = (n: number | null | undefined): string =>
 	n == null || !Number.isFinite(n) ? 'N/A' : usd.format(Math.round(n));
 
-/** Compact Price filter summary: "≤ $55,000", "≥ $40,000", or "$40,000–$55,000" (FLT-004). */
+/** Compact Price filter summary: "≤ $55,000", "≥ $40,000", or "$40,000–$55,000". */
 export function formatPriceRange(
 	minPrice: number | null | undefined,
 	maxPrice: number | null | undefined
@@ -53,7 +53,7 @@ export function delta(n: number): string {
 export const miles = (n: number | null | undefined): string =>
 	n == null || !Number.isFinite(n) ? 'N/A' : `${(Math.round(n * 10) / 10).toFixed(1)} mi`;
 
-/** "Jun 30 2026" from the ISO date part only, so the day never shifts across timezones (RES-003). */
+/** "Jun 30 2026" from the ISO date part only, so the day never shifts across timezones. */
 export function date(iso: string | null | undefined): string {
 	if (!iso) return '';
 	const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso.trim());
@@ -81,7 +81,7 @@ export function timestamp(iso: string): string {
 	return `${MONTHS[dt.getMonth()]} ${dt.getDate()}, ${dt.getFullYear()} ${String(dt.getHours()).padStart(2, '0')}:${String(dt.getMinutes()).padStart(2, '0')}`;
 }
 
-/** "Updated 12 min ago" from a listing's retrievedAt (URL-008); hours, then days, once older. */
+/** "Updated 12 min ago" from a listing's retrievedAt; hours, then days, once older. */
 export function updatedAgo(iso: string, nowMs: number = Date.now()): string {
 	const parsed = Date.parse(iso);
 	if (Number.isNaN(parsed)) return '';
@@ -97,7 +97,7 @@ export const plural = (n: number, one: string, many = `${one}s`): string =>
 export type CountChipTier = 1 | 2 | 3 | 4;
 
 /**
- * Volt Green shading tier for the Builds `×N` identical-build count chip (VIEW-003):
+ * Volt Green shading tier for the Builds `×N` identical-build count chip:
  * 2 -> tier 1 (light tint), 3-4 -> tier 2 (medium), 5-9 -> tier 3 (strong), 10+ -> tier 4 (solid).
  */
 export function buildCountTier(n: number): CountChipTier {

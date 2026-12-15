@@ -15,8 +15,8 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-// App-wide client UI state: theme, viewport class, view preference, toasts, and Comparator (VIEW-006).
-// localStorage holds only evf.theme, evf.view, evf.group, evf.pins.v1 — NEVER ZIP or inventory data (NFR-004).
+// App-wide client UI state: theme, viewport class, view preference, toasts, and Comparator.
+// localStorage holds only evf.theme, evf.view, evf.group, evf.pins.v1 — NEVER ZIP or inventory data.
 import { MediaQuery } from 'svelte/reactivity';
 import type { UiVehicle, View } from '../api/types.ts';
 import { SHORTLIST_MAX } from '../url/codec.ts';
@@ -143,7 +143,7 @@ class ToastState {
 export const toasts = new ToastState();
 
 /**
- * The Comparator (VIEW-006): up to 5 starred VINs.
+ * The Comparator: up to 5 starred VINs.
  * Persists strictly `{vin, makeSlug, modelSlug, savedAt}` in localStorage (`evf.pins.v1`),
  * and keeps hydrated session vehicles in sessionStorage so reloading restores cleanly.
  */
@@ -258,7 +258,7 @@ export class ShortlistState {
 	#persist(): void {
 		if (!IS_BROWSER) return;
 		try {
-			// VIEW-006 / NFR-004: store strictly the 4 pin metadata fields in localStorage.
+			// Store strictly the 4 pin metadata fields in localStorage.
 			const clean: PersistedPin[] = this.pins.map(({ vin, makeSlug, modelSlug, savedAt }) => ({
 				vin,
 				makeSlug,
@@ -298,7 +298,7 @@ export type FacetSectionId =
 	| 'dealer';
 
 /**
- * Session-scoped collapsed facet sections (FLT-001, FLT-007).
+ * Session-scoped collapsed facet sections.
  * Persisted strictly in sessionStorage (`evf.facets.collapsed.v1`) as a list of section IDs so
  * new tab sessions always start fully expanded and collapsing survives searches & reloads.
  */
@@ -353,7 +353,7 @@ export class FacetCollapseState {
 export const collapsedFacets = new FacetCollapseState();
 
 /**
- * Session-scoped open/closed state for the Filters sidebar/panel at >= 768px (FLT-001, §9 Q36).
+ * Session-scoped open/closed state for the Filters sidebar/panel at >= 768px.
  * Starts closed in every new tab session so results take the full width; persisted strictly in
  * sessionStorage (`evf.filters.open.v1`), never localStorage. Phone (< 768px) does not use this state.
  */
@@ -402,7 +402,7 @@ export class FiltersPanelState {
 export const filtersPanel = new FiltersPanelState();
 
 /**
- * Session-scoped open/closed state for the Map view dealer list panel (VIEW-004, §9 Q38).
+ * Session-scoped open/closed state for the Map view dealer list panel.
  * Starts closed (OFF) in every new tab session so the map fills the container; persisted strictly
  * in sessionStorage (`evf.map.dealers.open.v1`), never localStorage.
  */

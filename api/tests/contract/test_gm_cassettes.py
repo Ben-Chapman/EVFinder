@@ -16,8 +16,7 @@
 """Offline GM AEC cassette contract tests, one recorded brand at a time.
 
 Every cassette recorded for a brand replays through the real app and validates against
-``api.schema.json`` ([TST-003], [MFR-CHE], [MFR-GMC], [MFR-CAD], [RES-001], [RES-009], [API-003],
-[API-004], [UPS-011]).
+``api.schema.json``.
 """
 
 from __future__ import annotations
@@ -106,7 +105,7 @@ async def test_recorded_search_sequences_validate_and_return_every_reported_vehi
 async def test_recorded_metro_and_rural_cassettes_validate(
     bundle: GmMakeCassettes, catalog: Catalog, api_schema: dict[str, Any]
 ) -> None:
-    """UPS-011: each recorded metro and the rural ZIP replay into a schema-valid non-empty result.
+    """Each recorded metro and the rural ZIP replay into a schema-valid non-empty result.
 
     The rural dealers sit up to 143 mi from the 59001 centroid, so the widest radius is replayed.
     """

@@ -13,10 +13,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""Google Cloud Storage L2 cache and tiered L1+L2 cache behind the async Cache protocol.
-
-Implements API-006, NFR-002, NFR-004, NFR-006, NFR-007, UPS-004, UPS-010.
-"""
+"""Google Cloud Storage L2 cache and tiered L1+L2 cache behind the async Cache protocol."""
 
 from __future__ import annotations
 
@@ -70,7 +67,7 @@ def normalize_prefix(prefix: str) -> str:
 
 
 def hash_cache_key(key: str, *, prefix: str = "cache/v1/") -> tuple[str, str]:
-    """Return ``(object_name, sha256_hex)`` with zero raw key/ZIP data in the path (NFR-004)."""
+    """Return ``(object_name, sha256_hex)`` with zero raw key/ZIP data in the path."""
     digest = hashlib.sha256(key.encode("utf-8")).hexdigest()
     return f"{normalize_prefix(prefix)}{digest}.json", digest
 
@@ -115,7 +112,7 @@ def _decode_envelope(raw: bytes) -> CacheEntry:
 
 
 class GcsCache:
-    """Private GCS-backed L2 cache implementing the async Cache protocol (API-006).
+    """Private GCS-backed L2 cache implementing the async Cache protocol.
 
     - Object names are SHA-256 hashes of the logical key (no ZIP codes in paths or metadata).
     - Stored absolute ``expiresAt`` is enforced on every read (including Ford 15 min & partial <= 5 min);
@@ -206,7 +203,7 @@ class GcsCache:
         started = time.perf_counter()
         try:
             raw = await asyncio.to_thread(self._download_bytes, object_name)
-        except Exception as exc:  # noqa: BLE001 - API-006: L2 must fail open on any storage error
+        except Exception as exc:  # noqa: BLE001 - L2 must fail open on any storage error
             elapsed_ms = round((time.perf_counter() - started) * 1000.0, 2)
             self._record_latency("read", elapsed_ms)
             if _is_not_found(exc):
@@ -294,7 +291,7 @@ class GcsCache:
         started = time.perf_counter()
         try:
             await asyncio.to_thread(self._upload_string, object_name, encoded)
-        except Exception as exc:  # noqa: BLE001 - API-006: L2 write failure never fails request
+        except Exception as exc:  # noqa: BLE001 - L2 write failure never fails request
             elapsed_ms = round((time.perf_counter() - started) * 1000.0, 2)
             self._record_latency("write", elapsed_ms)
             self._record_cache("l2_write_error")
@@ -411,7 +408,7 @@ class TieredCache:
 
     async def set(self, key: str, entry: CacheEntry) -> None:
         await self._l1.set(key, entry)
-        # API-006: L2 write finishes synchronously before HTTP response returns.
+        # L2 write finishes synchronously before HTTP response returns.
         await self._l2.set(key, entry)
 
     async def delete(self, key: str) -> None:

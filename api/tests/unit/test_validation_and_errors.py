@@ -13,7 +13,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""Unit tests for validation and error envelopes consuming shared TST-007 vectors ([SRCH-002], [SRCH-003], [API-002], [API-004], [API-005], [TST-007])."""
+"""Unit tests for validation and error envelopes consuming shared validation vectors."""
 
 from __future__ import annotations
 

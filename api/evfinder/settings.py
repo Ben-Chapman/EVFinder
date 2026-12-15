@@ -13,7 +13,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""NFR-007: environment-driven configuration. Nothing environment-specific lives in code."""
+"""Environment-driven configuration. Nothing environment-specific lives in code."""
 
 from __future__ import annotations
 
@@ -25,6 +25,12 @@ from urllib.parse import urlsplit
 
 from pydantic import Field, SecretStr, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+from evfinder.upstream.visitor import (
+    DEFAULT_BROWSER_USER_AGENT,
+    MAX_USER_AGENT_LENGTH,
+    sendable_user_agent,
+)
 
 _HEADER_TOKEN = re.compile(r"^[!#$%&'*+.^_`|~0-9A-Za-z-]+$")
 _DISALLOWED_URL_CHARS_RE = re.compile(r"[\s\x00-\x1f\x7f;,]")
@@ -108,19 +114,17 @@ class Settings(BaseSettings):
     geo_dir: Path = _REPO_ROOT / "data" / "geo"
     web_dir: Path | None = None
 
-    # NFR-003
     edge_auth_enabled: bool = True
     edge_auth_header: str | None = None
     edge_auth_secret: SecretStr | None = None
 
-    # API-007 / NFR-007
     cors_origins: list[str] = Field(default_factory=list)
     analytics_host: str = "https://plausible.io"
     site_origin: str = "https://theevfinder.com"
     map_style_url_light: str = DEFAULT_MAP_STYLE_URL_LIGHT
     map_style_url_dark: str = DEFAULT_MAP_STYLE_URL_DARK
 
-    # API-006 freshness (seconds), bounded L1 cache, and optional GCS L2 cache.
+    # Cache freshness (seconds), bounded L1 cache, and optional GCS L2 cache.
     cache_ttl_seconds: int = Field(default=3600, ge=1)
     partial_ttl_seconds: int = Field(default=300, ge=1)
     cache_max_entries: int = Field(default=512, ge=1)
@@ -129,11 +133,11 @@ class Settings(BaseSettings):
     cache_gcs_prefix: str = "cache/v1/"
     cache_gcs_timeout_seconds: float = Field(default=2.0, gt=0)
 
-    # NFR-003 per-IP limiter on /api/v1.
+    # Per-IP rate limiter on /api/v1.
     rate_limit_per_minute: int = Field(default=60, ge=1)
     rate_limit_burst: int = Field(default=10, ge=1)
 
-    # UPS-002 / UPS-003 outbound policy.
+    # Outbound HTTP policy.
     upstream_connect_timeout: float = Field(default=10.0, gt=0)
     upstream_read_timeout: float = Field(default=30.0, gt=0)
     search_deadline_seconds: float = Field(default=30.0, gt=0)
@@ -141,32 +145,35 @@ class Settings(BaseSettings):
     max_pages_per_search: int = Field(default=50, ge=1)
     upstream_max_response_bytes: int = Field(default=20 * 1024 * 1024, ge=1024)
     upstream_requests_per_minute: int = Field(default=120, ge=1)
-    # UPS-009: published per-egress request budgets by upstream hostname (Ford: 40/min). Token buckets
+    # Published per-egress request budgets by upstream hostname (Ford: 40/min). Token buckets
     # are per instance, so each instance gets budget // max_instances (mirrors Cloud Run --max-instances).
     upstream_host_budgets: dict[str, int] = Field(default_factory=lambda: {"www.ford.com": 40})
     max_instances: int = Field(default=10, ge=1)
 
-    # UPS-011
     geo_distance_tolerance_miles: float = Field(default=10.0, ge=0)
     geo_distance_tolerance_ratio: float = Field(default=0.25, ge=0)
 
-    # MFR-HYU & per-adapter overrides (NFR-007, UPS-002).
+    # Per-adapter overrides.
     hyundai_page_size: int = Field(default=24, ge=1, le=24)
     adapter_page_sizes: dict[str, int] = Field(default_factory=dict)
     adapter_read_timeouts: dict[str, float] = Field(default_factory=dict)
 
-    # MFR-VW / UPS-005: GSL BFF discovery source, fallback host/key and cache TTL.
+    # VW GSL BFF discovery source, fallback host/key and cache TTL.
     vw_discovery_url: str = "https://www.vw.com/en/inventory.html"
     vw_bff_host: str = "v3-128-1.gsl.feature-app.io"
     vw_bff_api_key: SecretStr | None = None
     vw_config_ttl_seconds: int = Field(default=6 * 60 * 60, ge=60)
 
-    # §9 Q41: GM rejects Google Cloud egress, so GM AEC calls go through our Cloudflare Worker
-    # (relay/gm-relay) when both are set. Unset means GM is called directly.
-    gm_relay_url: str | None = None
-    gm_relay_key: SecretStr | None = None
+    # GM, Honda and Nissan reject Google Cloud egress, so their calls go through our
+    # Cloudflare Worker (relay/upstream-relay) when both are set. Unset means direct calls.
+    relay_url: str | None = None
+    relay_key: SecretStr | None = None
 
-    @field_validator("gm_relay_url", "gm_relay_key", mode="before")
+    # UA sent by adapters that forward the visitor's UA when no visitor is behind the
+    # request (warm-up, background refresh, probes, cassette recording).
+    browser_user_agent: str = DEFAULT_BROWSER_USER_AGENT
+
+    @field_validator("relay_url", "relay_key", mode="before")
     @classmethod
     def _blank_is_unset(cls, value: object) -> object:
         raw = value.get_secret_value() if isinstance(value, SecretStr) else value
@@ -192,7 +199,7 @@ class Settings(BaseSettings):
         return self.adapter_page_sizes.get(adapter_id.lower(), default)
 
     def host_rates_per_instance(self) -> dict[str, int]:
-        """Per-instance requests/minute for hosts with a published budget (UPS-009)."""
+        """Per-instance requests/minute for hosts with a published budget."""
         return {
             host.strip().lower(): budget // self.max_instances
             for host, budget in self.upstream_host_budgets.items()
@@ -231,22 +238,25 @@ class Settings(BaseSettings):
         for aid, timeout in self.adapter_read_timeouts.items():
             if not aid.strip() or timeout <= 0:
                 raise SettingsError(f"EVF_ADAPTER_READ_TIMEOUTS[{aid!r}] must be > 0.")
-        if (self.gm_relay_url is None) != (self.gm_relay_key is None):
-            raise SettingsError("EVF_GM_RELAY_URL and EVF_GM_RELAY_KEY must be set together.")
-        if self.gm_relay_url is not None:
-            bare = self.gm_relay_url.removesuffix("/")
+        if (self.relay_url is None) != (self.relay_key is None):
+            raise SettingsError("EVF_RELAY_URL and EVF_RELAY_KEY must be set together.")
+        if self.relay_url is not None:
+            bare = self.relay_url.removesuffix("/")
             try:
                 origin = parse_map_style_origin(bare)
             except ValueError as exc:
-                raise SettingsError(f"EVF_GM_RELAY_URL {exc}.") from exc
+                raise SettingsError(f"EVF_RELAY_URL {exc}.") from exc
             # The parsed origin drops any path, '?' or '#', so a mismatch means one was present.
             if origin is None or not origin.startswith("https://") or origin != bare.lower():
-                raise SettingsError("EVF_GM_RELAY_URL must be a bare https:// origin.")
-        if self.gm_relay_key is not None and _DISALLOWED_HEADER_VALUE_RE.search(
-            self.gm_relay_key.get_secret_value()
+                raise SettingsError("EVF_RELAY_URL must be a bare https:// origin.")
+        if self.relay_key is not None and _DISALLOWED_HEADER_VALUE_RE.search(
+            self.relay_key.get_secret_value()
         ):
+            raise SettingsError("EVF_RELAY_KEY must not contain whitespace or control characters.")
+        if sendable_user_agent(self.browser_user_agent) != self.browser_user_agent:
             raise SettingsError(
-                "EVF_GM_RELAY_KEY must not contain whitespace or control characters."
+                "EVF_BROWSER_USER_AGENT must be printable ASCII, trimmed and at most "
+                f"{MAX_USER_AGENT_LENGTH} characters."
             )
         return self
 

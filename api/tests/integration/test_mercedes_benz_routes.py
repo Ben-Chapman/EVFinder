@@ -13,7 +13,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""Mercedes-Benz ASGI integration tests over offline scrubbed cassettes (CAT-007, UPS-001/003/010)."""
+"""Mercedes-Benz ASGI integration tests over offline scrubbed cassettes."""
 
 from __future__ import annotations
 

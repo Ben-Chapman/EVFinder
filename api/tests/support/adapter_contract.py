@@ -13,11 +13,11 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""Shared parametrized adapter conformance assertions (UPS-001, UPS-002, UPS-010, TST-003).
+"""Shared parametrized adapter conformance assertions.
 
 Every adapter registered in ``evfinder.adapters.registry.REGISTERED_ADAPTERS`` is verified by
-``api/tests/contract/test_adapter_conformance.py`` using the helpers below. Wave 1 lanes append an
-``AdapterFixtureSpec`` to ``ADAPTER_FIXTURE_SPECS`` so their recorded cassettes automatically run
+``api/tests/contract/test_adapter_conformance.py`` using the helpers below. Each adapter appends an
+``AdapterFixtureSpec`` to ``ADAPTER_FIXTURE_SPECS`` so its recorded cassettes automatically run
 through schema, normalization, empty-response, detail, and challenge-rejection checks.
 """
 
@@ -81,7 +81,7 @@ class AdapterFixtureSpec:
     detail_cassette: Path | None = None
 
 
-# Wave 1 lanes append their AdapterFixtureSpec here when merging each make.
+# Each registered adapter appends its AdapterFixtureSpec here.
 ADAPTER_FIXTURE_SPECS: tuple[AdapterFixtureSpec, ...] = (
     AdapterFixtureSpec(
         adapter_id="audi",
@@ -189,6 +189,18 @@ ADAPTER_FIXTURE_SPECS: tuple[AdapterFixtureSpec, ...] = (
         detail_cassette=CASSETTES_ROOT / "gmc" / "hummer_ev_pickup_vin_detail.json",
     ),
     AdapterFixtureSpec(
+        adapter_id="honda",
+        make_slug="honda",
+        model_slug="prologue",
+        search_zip="90210",
+        radius_mi=50,
+        search_cassettes=(
+            CASSETTES_ROOT / "honda" / "prologue_2026_90210.json",
+            CASSETTES_ROOT / "honda" / "prologue_2025_90210.json",
+        ),
+        empty_cassette=CASSETTES_ROOT / "honda" / "prologue_2026_99950_empty.json",
+    ),
+    AdapterFixtureSpec(
         adapter_id="hyundai",
         make_slug="hyundai",
         model_slug="ioniq-5",
@@ -262,6 +274,20 @@ ADAPTER_FIXTURE_SPECS: tuple[AdapterFixtureSpec, ...] = (
         detail_cassette=CASSETTES_ROOT / "mini" / "vin_detail.json",
     ),
     AdapterFixtureSpec(
+        adapter_id="nissan",
+        make_slug="nissan",
+        model_slug="leaf",
+        search_zip="90210",
+        radius_mi=25,
+        search_cassettes=(
+            CASSETTES_ROOT / "nissan" / "leaf_90210_p1.json",
+            CASSETTES_ROOT / "nissan" / "leaf_90210_p2.json",
+        ),
+        empty_cassette=CASSETTES_ROOT / "nissan" / "leaf_99701_widened.json",
+        detail_vin="JN1AZ2CA8TM302856",
+        detail_cassette=CASSETTES_ROOT / "nissan" / "vin_detail.json",
+    ),
+    AdapterFixtureSpec(
         adapter_id="subaru",
         make_slug="subaru",
         model_slug="solterra",
@@ -307,7 +333,7 @@ def sample_make_and_model(
 
 
 def assert_adapter_protocol_and_metadata(adapter: Adapter) -> None:
-    """Verify UPS-001 protocol shape, version, capabilities, image_hosts, and TermsPolicy."""
+    """Verify adapter protocol shape, version, capabilities, image_hosts, and TermsPolicy."""
     assert isinstance(adapter, Adapter), f"{adapter!r} does not satisfy Adapter protocol"
     assert isinstance(adapter.id, str) and _VALID_SLUG_RE.fullmatch(adapter.id), (
         f"Invalid adapter.id: {adapter.id!r}"
@@ -345,7 +371,7 @@ def assert_adapter_protocol_and_metadata(adapter: Adapter) -> None:
 
 
 def validate_adapter_headers(adapter: Adapter, requests: Sequence[UpstreamRequest]) -> list[str]:
-    """Return a list of UPS-002 outbound header policy violations for ``requests``."""
+    """Return a list of outbound header policy violations for ``requests``."""
     violations: list[str] = []
     declared: dict[str, list[HeaderException]] = {}
     for exc in adapter.policy.extra_headers:
@@ -392,12 +418,17 @@ def validate_adapter_headers(adapter: Adapter, requests: Sequence[UpstreamReques
             violations.append(
                 f"{adapter.id}: fallback_user_agent must never be browser-like ({req.fallback_user_agent!r})"
             )
+        if req.forward_user_agent and not adapter.policy.forward_user_agent:
+            violations.append(
+                f"{adapter.id}: forwards the visitor User-Agent without declaring "
+                "TermsPolicy.forward_user_agent"
+            )
 
     return violations
 
 
 def assert_adapter_headers_compliant(adapter: Adapter, requests: Sequence[UpstreamRequest]) -> None:
-    """Assert every built request satisfies the UPS-002 / §9 Q39 outbound headers policy."""
+    """Assert every built request satisfies the outbound headers policy."""
     violations = validate_adapter_headers(adapter, requests)
     assert not violations, "Outbound header policy violations:\n" + "\n".join(violations)
 

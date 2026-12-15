@@ -23,7 +23,7 @@ interface GmMake {
 	slug: string;
 	model: string;
 	modelSlug: string;
-	/** Hotlinked configurator render host for the brand ([UPS-010], image_policy hotlink_only). */
+	/** Hotlinked configurator render host for the brand (image_policy hotlink_only). */
 	imageHost: string;
 	/** Catalog text of a disabled model that must not be offered. */
 	held?: string;
@@ -54,7 +54,7 @@ const GM_MAKES: GmMake[] = [
 	}
 ];
 
-// GM dealers carry only a ZIP+4, so pins come from the offline ZCTA registry (UPS-011).
+// GM dealers carry only a ZIP+4, so pins come from the offline ZCTA registry.
 const GM_PRECISION = 'ZIP';
 
 for (const gm of GM_MAKES) {
@@ -123,7 +123,7 @@ for (const gm of GM_MAKES) {
 			const cardImg = page.locator('.media.card img.render').first();
 			await expect(cardImg).toHaveAttribute('src', new RegExp(`^https://${gm.imageHost.replace(/\./g, '\\.')}/`));
 
-			// Map view: origin marker and ZIP-precision dealer pins (UPS-011).
+			// Map view: origin marker and ZIP-precision dealer pins.
 			await page.getByRole('tab', { name: 'Map' }).click();
 			await expect(page).toHaveURL(/view=map/);
 			await expect(page.getByRole('region', { name: 'Dealer map' })).toBeVisible();

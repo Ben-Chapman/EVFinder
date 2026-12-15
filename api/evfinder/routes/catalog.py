@@ -13,7 +13,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""GET /api/v1/catalog route (API-001, API-006, CAT-001, CAT-005, CAT-006)."""
+"""GET /api/v1/catalog route."""
 
 from __future__ import annotations
 
@@ -50,7 +50,7 @@ def serialize_catalog(
 ) -> CatalogResponse:
     makes_out: list[CatalogMakeOut] = []
     for make in catalog.makes:
-        # CAT-002: commercial models grouped after passenger models; CAT-006: retired omitted.
+        # Commercial models grouped after passenger models; retired models omitted.
         visible_models = [m for m in make.models if m.lifecycle != "retired"]
         visible_models.sort(key=lambda m: m.commercial)
         models_out = [

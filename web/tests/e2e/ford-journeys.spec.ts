@@ -21,9 +21,9 @@ import { expect, test, type Locator, type Page } from '@playwright/test';
 import { assertNoFocusZoomAndMinFontSize, assertZeroHorizontalOverflow, installOfflineRoutes } from './helpers.ts';
 
 /**
- * Ford (Mustang Mach-E) journey on the offline cassette fixture server (MFR-FRD, UPS-009, UPS-011):
+ * Ford (Mustang Mach-E) journey on the offline cassette fixture server:
  * landing picker -> search -> Compare / Builds / Map -> Window Sticker -> outbound links.
- * Ford terms surface through make-agnostic API fields only (CAT-004): meta.disclaimers next to MSRP,
+ * Ford disclosures surface through make-agnostic API fields only: meta.disclaimers next to MSRP,
  * meta.scopeLabel, the UPSTREAM_WINDOW_CAP notice, and the FordDirect window-sticker link.
  */
 
@@ -114,14 +114,14 @@ test.describe('Ford Mustang Mach-E journey', () => {
 		await page.getByLabel('ZIP code').fill('90210');
 		await page.getByRole('button', { name: 'Search' }).click();
 
-		// Search -> Ford Compare view served from cassettes with exactly one inventory request (UPS-002).
+		// Search -> Ford Compare view served from cassettes with exactly one inventory request.
 		await expect(page).toHaveURL(/\/inventory\/ford\/mustang-mach-e\?zip=90210&radius=\d+/);
 		const rows = await resultRows(page);
 		await expect(rows.first()).toBeVisible();
 		expect(await rows.count()).toBeGreaterThan(0);
 		expect(inventoryRequests.length).toBe(1);
 
-		// Ford terms via make-agnostic fields: 50-vehicle window notice and the pricing disclaimer trigger next to MSRP.
+		// Disclosures via make-agnostic fields: 50-vehicle window notice and the pricing disclaimer trigger next to MSRP.
 		const capNotice = page.locator('[data-warning-code="UPSTREAM_WINDOW_CAP"]');
 		await expect(capNotice).toBeVisible();
 		await expect(capNotice).toContainText('Showing the nearest 50 vehicles.');
@@ -161,7 +161,7 @@ test.describe('Ford Mustang Mach-E journey', () => {
 			expect(await dealerPins.first().getAttribute('data-precision')).toBe('ADDRESS');
 		}
 		for (const extUrl of externalUrls) {
-			// SRCH-007 / VIEW-004: ZIP code is never sent to external tile/style/image hosts.
+			// ZIP code is never sent to external tile/style/image hosts.
 			expect(extUrl, `External request leaked ZIP 90210: ${extUrl}`).not.toContain('90210');
 		}
 		const cspViolations = await page.evaluate(() => (window as CspWindow).__cspViolations ?? []);
@@ -196,12 +196,12 @@ test.describe('Ford Mustang Mach-E journey', () => {
 			new RegExp(`^https://www\\.ford\\.com/inventory/details/mach-e/vin/${firstVin}/`)
 		);
 		await expect(dialog.getByRole('link', { name: 'Online purchase' })).toHaveCount(0);
-		// NFR-005: the sticker drawer and the Ford Compare rows never overflow the viewport or zoom on focus.
+		// The sticker drawer and the Ford Compare rows never overflow the viewport or zoom on focus.
 		await assertZeroHorizontalOverflow(page, 'ford-window-sticker');
 		const isPhone = (page.viewportSize()?.width ?? 1280) <= 430;
 		if (isPhone) await assertNoFocusZoomAndMinFontSize(page, 'ford-window-sticker');
 
-		// Back keeps the results and no refetch (URL-004).
+		// Back keeps the results and no refetch.
 		await page.goBack();
 		await expect(dialog).toBeHidden();
 		await expect((await resultRows(page)).first()).toBeVisible();
@@ -209,7 +209,7 @@ test.describe('Ford Mustang Mach-E journey', () => {
 		await assertZeroHorizontalOverflow(page, 'ford-results-compare');
 		expect(consoleErrors).toEqual([]);
 
-		// NFR-004: only analytics, the declared Ford image host, and the configured basemap are contacted.
+		// Only analytics, the declared Ford image host, and the configured basemap are contacted.
 		for (const host of externalHosts) {
 			expect(
 				host === 'build.ford.com' ||

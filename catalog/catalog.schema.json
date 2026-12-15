@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://theevfinder.com/schema/catalog.schema.json",
-  "title": "EVFinder catalog files (CAT-001)",
+  "title": "EVFinder catalog files",
   "description": "Validates catalog/config.yaml ($defs/config) and every catalog/makes/<slug>.yaml ($defs/make).",
   "$defs": {
     "slug": { "type": "string", "pattern": "^[a-z0-9]+([.-][a-z0-9]+)*$" },

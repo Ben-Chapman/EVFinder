@@ -7,15 +7,15 @@
 	import Landing from '../landing/Landing.svelte';
 	import ResultsPage from './ResultsPage.svelte';
 
-	// A search URL (URL-001/002) searches only when its ZIP (SRCH-002) and radius (SRCH-003) are valid.
+	// A search URL runs only when its ZIP and radius are valid.
 	// Otherwise the landing form, filled from the link, shows each invalid value's message (an empty ZIP
-	// stays neutral) and nothing runs until fixed and submitted (SRCH-004).
+	// stays neutral) and nothing runs until fixed and submitted.
 	const q = $derived(
 		parseSearch(new URL(page.url.href), page.params, catalog, { preferredView: readStoredView() })
 	);
 	const unsearchable = $derived(q.models.length > 0 && !(isZip(q.zip) && isRadius(q.radius)));
 
-	// URL-003: normalize legacy /inventory/{year}/{make}/{model} without query params to yearless path.
+	// Normalize legacy /inventory/{year}/{make}/{model} without query params to the yearless path.
 	$effect(() => {
 		if (!unsearchable || !q.legacyYearPath || q.models.length !== 1) return;
 		const canonical = `/inventory/${q.models[0]}${page.url.search}`;

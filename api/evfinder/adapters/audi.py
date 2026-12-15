@@ -13,7 +13,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""Audi omnigraph StockCarSearch inventory and VIN-detail adapter (MFR-AUD, UPS-001, UPS-010)."""
+"""Audi omnigraph StockCarSearch inventory and VIN-detail adapter."""
 
 from __future__ import annotations
 
@@ -360,7 +360,7 @@ def _infer_audi_model_slug(sc: dict[str, Any]) -> str | None:
 
 
 def _extract_prices(car_prices: Any) -> tuple[float | None, float | None]:
-    """Return ``(msrp, advertised_price)`` from Audi ``carPrices`` entries (MFR-AUD, RES-001)."""
+    """Return ``(msrp, advertised_price)`` from Audi ``carPrices`` entries."""
     if not isinstance(car_prices, list):
         return None, None
     by_type: dict[str, float] = {}
@@ -483,7 +483,7 @@ def _normalize_audi_render(raw_url: Any) -> tuple[str | None, list[MediaVariant]
 
 
 def _extract_render_entries(images: Any) -> list[tuple[str, str]]:
-    """Return ``(image_id, https_url)`` pairs strictly from ``renderImagesPNG`` (MFR-AUD)."""
+    """Return ``(image_id, https_url)`` pairs strictly from ``renderImagesPNG``."""
     if not isinstance(images, list):
         return []
     renders: list[tuple[str, str]] = []
@@ -547,7 +547,7 @@ def _extract_audi_detail_media(images: Any) -> DetailMedia | None:
 
 
 class AudiAdapter:
-    """Pure Audi omnigraph StockCarSearch adapter implementing UPS-001."""
+    """Audi omnigraph StockCarSearch adapter."""
 
     id = "audi"
     version = "1.0.0"
@@ -589,7 +589,7 @@ class AudiAdapter:
     def __init__(self, *, page_size: int = DEFAULT_AUDI_PAGE_SIZE) -> None:
         if not 1 <= page_size <= MAX_AUDI_PAGE_SIZE:
             raise ValueError(
-                f"Audi StockCarSearch page_size must be between 1 and {MAX_AUDI_PAGE_SIZE} (MFR-AUD)."
+                f"Audi StockCarSearch page_size must be between 1 and {MAX_AUDI_PAGE_SIZE}."
             )
         self._page_size = page_size
 
@@ -600,7 +600,7 @@ class AudiAdapter:
 
     def _search_request(self, q: AdapterQuery, *, offset: int) -> UpstreamRequest:
         if q.geo is None or q.geo.lat is None or q.geo.lon is None:
-            raise ValueError("AudiAdapter requires resolved ZIP geo coordinates (MFR-AUD).")
+            raise ValueError("AudiAdapter requires resolved ZIP geo coordinates.")
         carline = q.model.upstream.get("carline")
         code = q.model.upstream.get("code")
         if not carline and not code:
@@ -981,7 +981,7 @@ class AudiAdapter:
         )
 
     def _build_detail_items(self, sc: dict[str, Any], raw_vehicle: RawVehicle) -> list[DetailItem]:
-        """Build DET-003 items in closed section order without empty or placeholder entries."""
+        """Build detail items in closed section order without empty or placeholder entries."""
         items: list[DetailItem] = []
 
         def add(section: Any, label: str, value: str | None) -> None:
@@ -992,7 +992,7 @@ class AudiAdapter:
             items.append(DetailItem(section=section, label=cleaned_label, value=cleaned_val))
 
         def add_lines(section: Any, label: str, lines: list[str]) -> None:
-            """Add one item whose value is one cleaned, deduped line per option (#7)."""
+            """Add one item whose value is one cleaned, deduped line per option."""
             cleaned_label = _clean_str(label)
             if not cleaned_label:
                 return

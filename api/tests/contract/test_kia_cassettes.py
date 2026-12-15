@@ -13,7 +13,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""Offline Kia cassette contract tests validated against api.schema.json ([TST-003], [MFR-KIA], [RES-001], [API-003], [API-004])."""
+"""Offline Kia cassette contract tests validated against api.schema.json."""
 
 from __future__ import annotations
 
@@ -101,7 +101,7 @@ async def test_kia_multiyear_multipage_empty_error_and_vin_cassettes_validate_ag
         assert v_target["exteriorSwatchHex"] == "#515357"
         assert v_target["detailRef"] is not None
 
-        # Same vehicle across different search radius carries identical detailRef (API-004).
+        # Same vehicle across different search radius carries identical detailRef.
         inv_25 = await client.get("/api/v1/inventory/kia/ev6?zip=90210&radius=25")
         assert inv_25.status_code == 200
         v_25 = next(v for v in inv_25.json()["vehicles"] if v["vin"] == "5XYC3DJC6TG016805")

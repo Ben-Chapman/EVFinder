@@ -13,7 +13,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""GM AEC RPO paint and interior color resolution (MFR-CHE, MFR-GMC, MFR-CAD, RES-001, UPS-007)."""
+"""GM AEC RPO paint and interior color resolution."""
 
 from __future__ import annotations
 
@@ -27,7 +27,9 @@ from evfinder.adapters.base import DriftObservation
 
 GmBrandSlug = Literal["chevrolet", "gmc", "cadillac"]
 
-_PLACEHOLDER_TOKENS = frozenset({"null", "none", "undefined", "n/a", "tbd", "—", "-", "--"})
+_PLACEHOLDER_TOKENS = frozenset(
+    {"null", "none", "undefined", "n/a", "tbd", "other", "—", "-", "--"}
+)
 _GMDS_SUFFIX_RE = re.compile(r"gmds\d*$", re.IGNORECASE)
 _NOT_AVAILABLE_SUFFIX_RE = re.compile(
     r"\s*(?:[–—-]\s*not\s+available.*|\((?:no\s+longer|not)\s+available[^)]*\)|\([^)]*limited\s+availability[^)]*\))\s*$",
@@ -36,7 +38,7 @@ _NOT_AVAILABLE_SUFFIX_RE = re.compile(
 _SEAT_TRIM_SUFFIX_RE = re.compile(r"\s+seat\s+trim\b.*$", re.IGNORECASE)
 _EXTERIOR_GCODE_RE = re.compile(r"^G[A-Z0-9]{2}$")
 
-# Ported from legacy app/src/manufacturers/cadillacMappings.js (MFR-CAD).
+# Fallback Cadillac exterior paint code mapping when facets are absent.
 CADILLAC_EXTERIOR_COLORS: dict[str, str] = {
     "GB8": "Stellar Black Metallic",
     "GXD": "Argent Silver Metallic",
@@ -57,6 +59,7 @@ CADILLAC_EXTERIOR_COLORS: dict[str, str] = {
     "GAI": "Deep Space Metallic",
     "GSJ": "Flare Metallic",
     "GLG": "Midnight Steel Frost",
+    "G4T": "Cashmere",
 }
 
 CADILLAC_INTERIOR_COLORS: dict[str, str] = {
@@ -78,7 +81,7 @@ CADILLAC_INTERIOR_COLORS: dict[str, str] = {
     "E72": "Semi-Aniline Leather in Sky Cool Gray",
 }
 
-# Ported from legacy app/src/manufacturers/gmcMappings.js + live 2026-12-08 Denali Extended Range (MFR-GMC).
+# Fallback GMC interior mapping by trim when facets are absent.
 GMC_INTERIOR_BY_TRIM: dict[str, str] = {
     "Elevation Standard Range": "After Dark (Black), CoreTec seat trim",
     "Elevation Extended Range": "After Dark (Black), CoreTec seat trim",
@@ -93,7 +96,7 @@ GMC_INTERIOR_BY_TRIM: dict[str, str] = {
     "3X": "Lunar Horizon (Jet Black/Light Grey), Premium leather-alternative seating surfaces",
 }
 
-# Fallback mapping for legacy Chevrolet interior codes when facets are absent (MFR-CHE, RES-001).
+# Fallback mapping for Chevrolet interior codes when facets are absent.
 CHEVROLET_INTERIOR_COLORS: dict[str, str] = {
     "ESU": "Black with Red Accents",
     "EKD": "Sky Cool Gray",
@@ -336,7 +339,7 @@ def _resolve_gmc_colors(
             drift.append(DriftObservation(kind="UNMAPPED_COLOR_CODE", value=paint_code))
         ext = fallback_ext
 
-    # Interior precedence (MFR-GMC): direct upstream interior -> live facet code -> static trim map.
+    # Interior precedence: direct upstream interior -> live facet code -> static trim map.
     intr: str | None = fallback_int
     if intr is None and facets.interior:
         for code in image_codes:

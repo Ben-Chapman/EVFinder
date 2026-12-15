@@ -13,7 +13,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""MINI USA inventory and VIN routes over the scrubbed cassettes (MFR-MINI).
+"""MINI USA inventory and VIN routes over the scrubbed cassettes.
 
 Covers pagination and request budget, cache TTL, BEV-only results, advertised price, hotlinked
 dealer photos, exact dealer coordinates, VIN detail / not-listed / invalid VIN, and the

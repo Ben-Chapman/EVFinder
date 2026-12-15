@@ -13,7 +13,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""Offline BMW cassette contract tests validated against api.schema.json ([TST-003], [MFR-BMW], [NFR-003], [RES-001], [API-003], [API-004])."""
+"""Offline BMW cassette contract tests validated against api.schema.json."""
 
 from __future__ import annotations
 
@@ -234,7 +234,7 @@ async def test_bmw_multipage_multiyear_metros_neue_klasse_empty_error_vin_and_in
         assert nf_data["error"]["code"] == "VIN_NOT_LISTED"
         assert nf_res.headers["cache-control"] == "no-store"
 
-        # 8. NFR-003: VIN injection payloads are rejected at validation with ZERO upstream calls.
+        # 8. VIN injection payloads are rejected at validation with ZERO upstream calls.
         calls_before = len(transport.calls)
         for bad_vin in ('WBY73AW08"RFR8234', "WBY73AW08}RFR8234"):
             inj_res = await client.get(f"/api/v1/vin/bmw/{bad_vin}")

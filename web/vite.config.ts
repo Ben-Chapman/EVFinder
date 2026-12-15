@@ -38,7 +38,7 @@ export default defineConfig(({ mode }) => {
 					runes: ({ filename }) =>
 						filename.split(/[/\\]/).includes('node_modules') ? undefined : true
 				},
-				// Pure SPA bundle with root-relative asset paths served by FastAPI (OPS-001, SEO-002).
+				// Pure SPA bundle with root-relative asset paths served by FastAPI.
 				paths: { relative: false },
 				adapter: adapter({ fallback: '200.html', precompress: false })
 			})

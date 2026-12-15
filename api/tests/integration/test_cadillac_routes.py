@@ -13,7 +13,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""Cadillac-specific ASGI integration over offline GM AEC cassettes ([MFR-CAD], [UPS-007], [UPS-008], [CAT-001])."""
+"""Cadillac-specific ASGI integration over offline GM AEC cassettes."""
 
 from __future__ import annotations
 
@@ -72,7 +72,7 @@ async def test_v_series_detail_resolves_lyriq_v_without_a_ref(api_schema: dict[s
 
 
 async def test_single_page_result_still_resolves_facet_colors(api_schema: dict[str, Any]) -> None:
-    """Legacy skipped facets for <= 20 results; the adapter always fetches them."""
+    """The adapter always fetches facets even when search returns <= 20 results."""
     async with gm_harness(CADILLAC_CASSETTES) as h:
         res = await h.client.get("/api/v1/inventory/cadillac/escalade-iql?zip=90210&radius=100")
         assert res.status_code == 200
@@ -85,7 +85,7 @@ async def test_single_page_result_still_resolves_facet_colors(api_schema: dict[s
 
 
 async def test_recalled_lyriq_v_units_are_served_unlabelled(api_schema: dict[str, Any]) -> None:
-    """UPS-008: legacy excluded recalled units; they are now kept with no recall state."""
+    """Recalled units are kept in the results with no recall state."""
     async with gm_harness(CADILLAC_CASSETTES) as h:
         res = await h.client.get("/api/v1/inventory/cadillac/lyriq-v?zip=90210&radius=250")
         data = res.json()

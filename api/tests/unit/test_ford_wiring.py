@@ -13,7 +13,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""Ford adapter registry wiring and cursor-window behaviour ([MFR-FRD], [UPS-001], [NFR-007])."""
+"""Ford adapter registry wiring and cursor-window behaviour."""
 
 from __future__ import annotations
 
@@ -97,7 +97,7 @@ def test_unfetched_cursor_on_last_page_is_reported_as_window_cap(catalog: Catalo
 
 
 def test_ford_host_gets_its_published_budget_divided_across_instances() -> None:
-    """UPS-009: Ford allows 40 requests/min per egress; each instance gets 40 // max_instances."""
+    """Ford allows 40 requests/min per egress; each instance gets 40 // max_instances."""
     default = Settings(env="test", edge_auth_enabled=False)
     assert default.host_rates_per_instance() == {"www.ford.com": 4}  # 40 // 10 instances
     scaled = Settings(env="test", edge_auth_enabled=False, max_instances=2)
@@ -164,7 +164,7 @@ def _env_vars(args: list[str]) -> dict[str, str]:
 
 @pytest.mark.parametrize("filename", ["cloudbuild.yaml", "cloudbuild-pr.yaml"])
 def test_cloud_run_deploy_pairs_max_instances_with_the_app_env(filename: str) -> None:
-    """UPS-009: the exported EVF_MAX_INSTANCES must match the Cloud Run --max-instances ceiling."""
+    """The exported EVF_MAX_INSTANCES must match the Cloud Run --max-instances ceiling."""
     config: dict[str, Any] = yaml.safe_load((_REPO_ROOT / filename).read_text(encoding="utf-8"))
     steps = [step for step in config["steps"] if "--max-instances" in step.get("args", [])]
     assert steps, f"{filename}: no Cloud Run deploy step sets --max-instances"

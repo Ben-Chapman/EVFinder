@@ -6,13 +6,13 @@
 	import Landing from '../landing/Landing.svelte';
 	import VinDrawer from './VinDrawer.svelte';
 
-	// Vehicle-only share link (URL-008): `/search?vin=…[&make=…][&ref=…]` with no search.
+	// Vehicle-only share link: `/search?vin=…[&make=…][&ref=…]` with no search.
 	// The Window Sticker opens immediately over the landing page; closing it replaces the URL with `/`
 	// and hands focus to the model picker.
 	const sp = $derived(page.url.searchParams);
 	const vin = $derived(normalizeVin(sp.get('vin') ?? ''));
 	const rawMake = $derived((sp.get('make') ?? '').trim().toLowerCase());
-	// URL-008: a `make` that is not a catalog slug is treated as absent (falls back to WMI).
+	// A `make` that is not a catalog slug is treated as absent (falls back to WMI).
 	const make = $derived(rawMake && catalog.hasMake(rawMake) ? rawMake : null);
 	const ref = $derived(sp.get('ref') || null);
 	let dismissed = $state(false);
@@ -22,7 +22,7 @@
 			goto('/', { replaceState: true });
 			return;
 		}
-		// URL-008: normalize lowercase/padded VIN and strip extraneous query params with history replace.
+		// Normalize lowercase/padded VIN and strip extraneous query params with history replace.
 		const clean = new URLSearchParams();
 		clean.set('vin', vin);
 		if (make) clean.set('make', make);

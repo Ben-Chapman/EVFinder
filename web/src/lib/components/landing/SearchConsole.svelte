@@ -32,7 +32,7 @@
 
 	// A typed ZIP shows its message once left or submitted; one that arrives invalid from a link shows it at once
 	// (an empty one stays neutral). Only a link can bring an invalid radius (every preset is valid), so its message
-	// also shows at once, and picking a preset clears it (SRCH-004).
+	// also shows at once, and picking a preset clears it.
 	let touched = $state(untrack(() => zip.length > 0 && !isZip(zip)));
 	let submitted = $state(false);
 	let zipInput: HTMLInputElement | undefined = $state();
@@ -42,7 +42,7 @@
 	const radiusError = $derived(isRadius(radius) ? null : RADIUS_MESSAGE);
 
 	// Nothing searches while a value is invalid: Search stays operable (aria-disabled, not disabled) and sends
-	// focus to the first invalid control (SRCH-004).
+	// focus to the first invalid control.
 	function submit(e: SubmitEvent) {
 		e.preventDefault();
 		submitted = true;

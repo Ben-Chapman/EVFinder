@@ -13,7 +13,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""Transport-agnostic upstream request/response types and error hierarchy (UPS-001, UPS-002)."""
+"""Transport-agnostic upstream request/response types and error hierarchy."""
 
 from __future__ import annotations
 
@@ -33,8 +33,19 @@ class UpstreamRequest:
     json_body: dict[str, Any] | None = None
     idempotent: bool = True
     fallback_user_agent: str | None = None
+    # Send the visitor's User-Agent (or the configured browser UA when no visitor is
+    # behind the request) in place of any adapter UA. Only adapters whose TermsPolicy declares
+    # ``forward_user_agent`` may set it.
+    forward_user_agent: bool = False
     max_retries: int = 1
     priority: TrafficPriority = "user"
+
+    def __post_init__(self) -> None:
+        if self.forward_user_agent and self.fallback_user_agent is not None:
+            raise ValueError(
+                "UpstreamRequest.forward_user_agent and fallback_user_agent are exclusive: a "
+                "forwarding request already sends a browser UA from the first attempt."
+            )
 
 
 @dataclass(frozen=True, slots=True)

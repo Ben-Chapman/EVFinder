@@ -15,7 +15,7 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-// Unhandled SvelteKit client error reporting (MSG-003).
+// Unhandled SvelteKit client error reporting.
 import { reportClientError } from '#lib/api/client.ts';
 import { printConsoleBanner } from '#lib/console-banner.ts';
 

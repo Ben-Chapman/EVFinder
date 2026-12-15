@@ -15,13 +15,13 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-// VIN → candidate makes for bare `/search?vin=…` links without `make` (URL-008).
+// VIN → candidate makes for bare `/search?vin=…` links without `make`.
 // The WMI (first 3 characters) identifies the manufacturer, but plants can build multiple brands
 // (e.g. 5XY builds Kia and Hyundai), so each WMI maps to an ordered list of candidate make slugs.
 
 export type WmiTable = Readonly<Record<string, readonly string[]>>;
 
-/** Seed WMI table (URL-008), most likely make first per WMI. */
+/** Seed WMI table, most likely make first per WMI. */
 export const WMI_TABLE: WmiTable = Object.freeze({
 	// Hyundai: Korea (KM8 SUVs, KMH cars), Alabama (5NM, 5NP), Metaplant America Georgia (7YA)
 	KM8: ['hyundai'],
@@ -48,6 +48,9 @@ export const WMI_TABLE: WmiTable = Object.freeze({
 	'1GC': ['chevrolet'],
 	'1GN': ['chevrolet'],
 	'3GN': ['chevrolet'],
+	// Honda Prologue is built by GM at Ramos Arizpe, Mexico: its VINs carry GM's 3GP plant code, not a Honda WMI.
+	// 3GP is not used by any registered Chevrolet BEV (those are 3GN/1GN), so it maps to Honda alone.
+	'3GP': ['honda'],
 	// Mercedes-Benz: Germany/Hungary/etc. (W1K cars, W1N SUVs, WDD/WDC legacy), Tuscaloosa AL (4JG SUVs, 55S cars)
 	W1K: ['mercedes-benz'],
 	W1N: ['mercedes-benz'],
@@ -58,15 +61,19 @@ export const WMI_TABLE: WmiTable = Object.freeze({
 	// MINI: Leipzig/Born (WMZ, Countryman U25 and Aceman), Oxford UK (WMW)
 	WMZ: ['mini'],
 	WMW: ['mini'],
+	// Nissan: Japan (JN1 MY2026 LEAF, JN8 ARIYA), Smyrna TN USA (1N4 MY2025 LEAF)
+	JN1: ['nissan'],
+	JN8: ['nissan'],
+	'1N4': ['nissan'],
 	// Subaru BEVs (Solterra, Trailseeker, Uncharted) are Toyota-built in Japan: recorded Subaru BEV VINs all start with JTM.
 	// JTM is also Toyota's WMI: a future Toyota adapter must list it as a candidate make too.
 	JTM: ['subaru']
 });
 
-/** Normalize a VIN string: trim surrounding whitespace and uppercase (URL-008). */
+/** Normalize a VIN string: trim surrounding whitespace and uppercase. */
 export const normalizeVin = (vin: string): string => vin.trim().toUpperCase();
 
-/** 17 characters, digits and letters excluding I, O and Q (ISO 3779; accepts lowercase per URL-008). */
+/** 17 characters, digits and letters excluding I, O and Q (ISO 3779; accepts lowercase). */
 export const isVin = (vin: string): boolean => /^[A-HJ-NPR-Z0-9]{17}$/.test(normalizeVin(vin));
 
 /** Ordered candidate make slugs for a VIN; empty for malformed VINs or unmapped WMIs. */

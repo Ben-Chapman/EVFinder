@@ -27,15 +27,15 @@ import {
 } from './helpers.ts';
 
 /**
- * Audi e-tron E2E journeys (MFR-AUD) on the offline fixture server: landing picker → search →
+ * Audi e-tron E2E journeys on the offline fixture server: landing picker → search →
  * Builds / Map / Compare → Window Sticker → outbound dealer link, Sportback searches, and
- * NFR-005 zero horizontal overflow at phone widths with long Audi model names (TST-005, TST-006).
+ * zero horizontal overflow at phone widths with long Audi model names.
  */
 
 const AUDI_IMAGE_HOST = 'mediaservice.audi.com';
 const ALLOWED_EXTERNAL_HOSTS = ['plausible.io', 'cartocdn.com', AUDI_IMAGE_HOST];
 const PHONE_WIDTHS = [320, 360, 390, 430] as const;
-// Longest Audi display names, including the newly enabled Sportbacks.
+// Longest Audi display names, including Sportbacks.
 const LONG_NAME_MODELS = [
 	{ slug: 'sq6-sportback-etron', name: 'SQ6 Sportback e-tron' },
 	{ slug: 'q6-sportback-etron', name: 'Q6 Sportback e-tron' }
@@ -68,7 +68,7 @@ test.describe('Audi e-tron core E2E journeys', () => {
 			if (/^https?:\/\/(?!127\.0\.0\.1|localhost)/i.test(url)) externalUrls.push(url);
 		});
 
-		// Landing picker: swap the preselected default model for Audi Q6 e-tron (SRCH-001).
+		// Landing picker: swap the preselected default model for Audi Q6 e-tron.
 		await page.goto('/');
 		await expect(page).toHaveTitle('The EV Finder | Find Your New Electric Vehicle');
 		await chooseModelOnLanding(page, 'Q6 e-tron', /^Audi Q6 e-tron/);
@@ -84,14 +84,14 @@ test.describe('Audi e-tron core E2E journeys', () => {
 		expect(await rows.count()).toBeGreaterThan(0);
 		expect(inventoryRequests.length).toBe(1);
 
-		// Builds: Audi studio renders are hotlinked from the adapter's declared image host (NFR-003).
+		// Builds: Audi studio renders are hotlinked from the adapter's declared image host.
 		await page.getByRole('tab', { name: 'Builds' }).click();
 		await expect(page).toHaveURL(/view=builds/);
 		const cardImg = page.locator('.media.card img.render').first();
 		await expect(cardImg).toBeVisible();
 		await expect(cardImg).toHaveAttribute('src', new RegExp(`^https://${AUDI_IMAGE_HOST}/`));
 
-		// Map: Audi reports no dealer coordinates, so pins come from the offline Overture registry (UPS-011).
+		// Map: Audi reports no dealer coordinates, so pins come from the offline Overture registry.
 		await page.getByRole('tab', { name: 'Map' }).click();
 		await expect(page).toHaveURL(/view=map/);
 		const mapRegion = page.getByRole('region', { name: 'Dealer map' });
@@ -115,7 +115,7 @@ test.describe('Audi e-tron core E2E journeys', () => {
 			).toBe(true);
 			await expect(page.locator('.maplibregl-ctrl-attrib')).toContainText('Overture Maps');
 		}
-		// SRCH-007: the search ZIP never reaches an external tile, style or CDN host.
+		// The search ZIP never reaches an external tile, style or CDN host.
 		for (const extUrl of externalUrls) {
 			expect(extUrl, `External request leaked ZIP 90210: ${extUrl}`).not.toContain('90210');
 		}
@@ -126,7 +126,7 @@ test.describe('Audi e-tron core E2E journeys', () => {
 		).toEqual([]);
 		expect(consoleErrors).toEqual([]);
 
-		// Compare: sorting and filtering never refetch (URL-004).
+		// Compare: sorting and filtering never refetch.
 		await page.getByRole('tab', { name: 'Compare' }).click();
 		await expect(page).toHaveURL(/view=table/);
 		expect(await rows.first().textContent()).toContain('Q6 e-tron');
@@ -140,7 +140,7 @@ test.describe('Audi e-tron core E2E journeys', () => {
 		await expect(page).toHaveURL(/avail=IN_STOCK/);
 		expect(inventoryRequests.length).toBe(1);
 
-		// Window Sticker: VIN, MSRP, the Audi detail sections and the outbound dealer listing (DET-004).
+		// Window Sticker: VIN, MSRP, the Audi detail sections and the outbound dealer listing.
 		await openFirstVehicle(page);
 		const dialog = page.getByRole('dialog');
 		await expect(dialog).toBeVisible();
@@ -157,7 +157,7 @@ test.describe('Audi e-tron core E2E journeys', () => {
 		const heroImg = dialog.locator('.media.hero img.render').first();
 		await expect(heroImg).toHaveAttribute('src', new RegExp(`^https://${AUDI_IMAGE_HOST}/`));
 
-		// NFR-004: only analytics, basemap tiles and the Audi media host were contacted.
+		// Only analytics, basemap tiles and the Audi media host were contacted.
 		for (const host of externalHosts) {
 			expect(
 				ALLOWED_EXTERNAL_HOSTS.some((allowed) => host === allowed || host.endsWith(`.${allowed}`)),
@@ -184,13 +184,13 @@ test.describe('Audi e-tron core E2E journeys', () => {
 		});
 		await expect(radiusGroup.getByRole('button', { name: '25', exact: true })).toBeDisabled();
 		await expect(radiusGroup.getByRole('button', { name: '50', exact: true })).toBeEnabled();
-		// Legacy year URLs resolve to the canonical yearless Audi URL (URL-003).
+		// Legacy year URLs resolve to the canonical yearless Audi URL.
 		await page.goto('/inventory/2023/audi/q6-etron?zipcode=90210&radius=25');
 		await expect(page).toHaveURL(/\/inventory\/audi\/q6-etron\?zip=90210&radius=25/);
 		expect(page.url()).not.toContain('2023');
 	});
 
-	test('NFR-005: long Audi names never overflow the viewport at phone widths', async ({ page }) => {
+	test('long Audi names never overflow the viewport at phone widths', async ({ page }) => {
 		test.slow(); // four widths x six pages; Firefox and software-rendered WebKit need the headroom
 		await installOfflineRoutes(page);
 

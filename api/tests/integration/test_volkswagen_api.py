@@ -15,9 +15,9 @@
 
 """Volkswagen ASGI integration tests: default-registry wiring over the offline cassette transport.
 
-Covers the Wave 1 test matrix for MFR-VW: inventory and VIN routes, request budget, UPS-005 GSL
-discovery (alert + backoff, fallback on a hung discovery), UPS-004 partial failure, challenge
-handling, per-make cache TTL, CSP image hosts, and exact upstream dealer coordinates (UPS-011).
+Covers inventory and VIN routes, request budget, GSL discovery (alert + backoff, fallback on a
+hung discovery), partial failure, challenge handling, per-make cache TTL, CSP image hosts, and
+exact upstream dealer coordinates.
 """
 
 from __future__ import annotations
@@ -91,7 +91,7 @@ async def test_search_request_budget_discovery_and_per_make_cache_ttl() -> None:
         assert all(v["modelYear"] == 2026 for v in body["vehicles"])
         assert all(v["distanceMiles"] <= 25.0 for v in body["vehicles"])
         assert res.headers["cache-control"] == "public, max-age=3600"
-        # UPS-005: one discovery fetch on the cold start; the scrubbed key never reaches the client.
+        # One discovery fetch on the cold start; the scrubbed key never reaches the client.
         assert transport.call_count(host=VW_DISCOVERY_HOST) == 1
         assert "TEST_SCRUBBED_VW_FEATURE_APP_KEY" not in res.text
 
@@ -132,7 +132,7 @@ async def test_page_two_failure_returns_partial_results_with_short_ttl() -> None
 
 
 async def test_malformed_200_page_is_counted_as_partial_results_with_short_ttl() -> None:
-    # A page that answers HTTP 200 with non-JSON is a failed page (UPS-004): the adapter reports
+    # A page that answers HTTP 200 with non-JSON is a failed page: the adapter reports
     # MALFORMED_PAGE drift and the service must fold it into the partial-results warning + 5 min TTL.
     transport = _vw_transport()
     transport.inject_fault(
@@ -221,7 +221,7 @@ async def test_vin_detail_budget_not_listed_and_invalid_vin() -> None:
         vin, ref = first["vin"], first["detailRef"]
         assert vin == "1V2CRPE80TC001130"
 
-        # Standalone URL-008 detail via detailRef works on a cold VIN index (no searcher data).
+        # Standalone detail via detailRef works on a cold VIN index (no searcher data).
         app.state.container.vin_index.clear()
         calls_before = transport.call_count(host=VW_BFF_HOST)
         res = await client.get(f"/api/v1/vin/volkswagen/{vin}?ref={ref}")

@@ -13,7 +13,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""VIN detail 404 fallback to the cached search-row snapshot ([API-004], [MFR-FRD], [UPS-010]).
+"""VIN detail 404 fallback to the cached search-row snapshot.
 
 Ford's ``/vehicles/{vin}`` answers 404 for E-Transit vans that ``/vehicles`` still lists. The VIN
 service must then serve the fresh search-row snapshot (within Ford's 15-minute TTL) instead of telling

@@ -40,7 +40,7 @@ def with_model_enabled(catalog: Catalog, make_slug: str, model_slug: str) -> Cat
 
 
 def with_make_disabled(catalog: Catalog, make_slug: str) -> Catalog:
-    """Return ``catalog`` with one make forced disabled (the CAT-005 gated path).
+    """Return ``catalog`` with one make forced disabled.
 
     Keeps the disabled-make contract covered once every shipped make is enabled.
     """
@@ -51,7 +51,7 @@ def with_make_disabled(catalog: Catalog, make_slug: str) -> Catalog:
 
 
 def with_model_disabled(catalog: Catalog, make_slug: str, model_slug: str) -> Catalog:
-    """Return ``catalog`` with one model forced disabled (the CAT-005 gated path).
+    """Return ``catalog`` with one model forced disabled.
 
     Keeps the disabled-model contract covered for makes whose whole catalog is now searchable.
     """

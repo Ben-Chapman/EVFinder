@@ -13,7 +13,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""Shared value formatters (RES-003, MFR-HYU, DET-003)."""
+"""Shared value formatters for currency, dates, phone numbers, URLs, and titles."""
 
 from __future__ import annotations
 
@@ -104,7 +104,7 @@ def title_case(value: str | None) -> str | None:
 
 
 def format_currency(value: float | None) -> str | None:
-    """Format a USD amount as ``$57,245`` (RES-003). Returns None for invalid/missing values."""
+    """Format a USD amount as ``$57,245``. Returns None for invalid/missing values."""
     if value is None or isinstance(value, bool):
         return None
     try:
@@ -157,14 +157,14 @@ _MONTHS = (
 
 
 def format_date(value: date | None) -> str | None:
-    """Format a calendar date as ``MMM DD YYYY`` without timezone conversion (RES-003)."""
+    """Format a calendar date as ``MMM DD YYYY`` without timezone conversion."""
     if value is None:
         return None
     return f"{_MONTHS[value.month - 1]} {value.day:02d} {value.year:04d}"
 
 
 def parse_iso_date(raw: str | None) -> date | None:
-    """Extract a timezone-naive calendar date from upstream date/timestamp strings (RES-001)."""
+    """Extract a timezone-naive calendar date from upstream date/timestamp strings."""
     if not raw or not isinstance(raw, str):
         return None
     s = raw.strip()
@@ -185,7 +185,7 @@ def parse_iso_date(raw: str | None) -> date | None:
 
 
 def normalize_https_url(raw: str | None) -> str | None:
-    """Normalize protocol-relative or bare host URLs to strict ``https://`` URLs (RES-001)."""
+    """Normalize protocol-relative or bare host URLs to strict ``https://`` URLs."""
     if not raw or not isinstance(raw, str):
         return None
     s = raw.strip()

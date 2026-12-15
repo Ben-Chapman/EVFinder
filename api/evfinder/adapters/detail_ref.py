@@ -13,7 +13,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""Deterministic, vehicle-intrinsic detailRef codec (RES-001, API-004, URL-008)."""
+"""Deterministic, vehicle-intrinsic detailRef codec."""
 
 from __future__ import annotations
 
@@ -44,7 +44,7 @@ def encode_detail_ref(
     segments trimmed (RFC 3986 unreserved charset).
 
     Never accepts searcher ZIP, radius, or any search-derived field so the output is identical
-    for the same vehicle across all searches (RES-001, API-004).
+    for the same vehicle across all searches.
     """
     year_str = (
         str(int(model_year))
@@ -67,7 +67,7 @@ def decode_detail_ref(ref: str | None, *, make: CatalogMake) -> dict[str, Any] |
 
     Expects canonical ``model_slug[~year[~dealer_code[~dealer_zip]]]`` with no trailing ``~``.
     Returns ``None`` on any structural, encoding, field, or catalog validation failure so the
-    caller treats invalid refs as absent (API-004).
+    caller treats invalid refs as absent.
     """
     if not ref or not isinstance(ref, str) or len(ref) > _MAX_REF_LEN:
         return None

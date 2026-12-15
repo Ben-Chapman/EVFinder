@@ -13,7 +13,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""Unit tests for upstream token bucket, circuit breaker, and Httpx2Transport ([UPS-002], [UPS-009], [NFR-002])."""
+"""Unit tests for upstream token bucket, circuit breaker, and Httpx2Transport."""
 
 from __future__ import annotations
 
@@ -138,7 +138,7 @@ async def test_httpx2_transport_retries_503_and_handles_timeout_and_size_cap(
     assert resp.status_code == 200
     assert attempts == 2
 
-    # ReadTimeout does NOT retry (UPS-002: connect errors only); fails after 1 attempt.
+    # ReadTimeout does NOT retry (connect errors only); fails after 1 attempt.
     read_attempts = 0
 
     def read_timeout_handler(_req: httpx2.Request) -> httpx2.Response:

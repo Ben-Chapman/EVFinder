@@ -13,7 +13,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""Central adapter registry wiring (UPS-001).
+"""Central adapter registry wiring.
 
 Every manufacturer adapter registers in ``REGISTERED_ADAPTERS`` below (one line per adapter class
 or brand factory). ``app.py``, ``probe_egress.py``, ``scripts/record_cassette.py``, and the
@@ -32,10 +32,12 @@ from evfinder.adapters.bmw import BmwAdapter
 from evfinder.adapters.ford import FordAdapter
 from evfinder.adapters.genesis import GenesisAdapter
 from evfinder.adapters.gm_aec import CadillacAdapter, ChevroletAdapter, GmcAdapter
+from evfinder.adapters.honda import HondaAdapter
 from evfinder.adapters.hyundai import HyundaiAdapter
 from evfinder.adapters.kia import KiaAdapter
 from evfinder.adapters.mercedes_benz import MercedesBenzAdapter
 from evfinder.adapters.mini import MiniAdapter
+from evfinder.adapters.nissan import NissanAdapter
 from evfinder.adapters.subaru import SubaruAdapter
 from evfinder.adapters.volkswagen import VolkswagenAdapter
 from evfinder.clock import Clock
@@ -43,7 +45,7 @@ from evfinder.settings import Settings
 
 AdapterFactory = type[Adapter] | Callable[[Settings], Adapter]
 
-# Wave 1 lanes append their adapter class (or Settings -> Adapter factory) here in one line.
+# Registered adapter classes (or Settings -> Adapter factories).
 REGISTERED_ADAPTERS: tuple[AdapterFactory, ...] = (
     AudiAdapter,
     BmwAdapter,
@@ -52,10 +54,12 @@ REGISTERED_ADAPTERS: tuple[AdapterFactory, ...] = (
     FordAdapter,
     GenesisAdapter,
     GmcAdapter,
+    HondaAdapter,
     HyundaiAdapter,
     KiaAdapter,
     MercedesBenzAdapter,
     MiniAdapter,
+    NissanAdapter,
     SubaruAdapter,
     VolkswagenAdapter,
 )

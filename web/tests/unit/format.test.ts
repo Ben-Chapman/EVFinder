@@ -30,7 +30,7 @@ import {
 	updatedAgo
 } from '#lib/format/format.ts';
 
-describe('format (RES-003)', () => {
+describe('format', () => {
 	it('formats money and handles missing/non-finite numbers', () => {
 		expect(money(57245)).toBe('$57,245');
 		expect(money(57245.6)).toBe('$57,246');
@@ -41,7 +41,7 @@ describe('format (RES-003)', () => {
 		expect(money(Number.POSITIVE_INFINITY)).toBe('N/A');
 	});
 
-	it('formats compact Price filter range summaries (FLT-004)', () => {
+	it('formats compact Price filter range summaries', () => {
 		expect(formatPriceRange(null, null)).toBeNull();
 		expect(formatPriceRange(undefined, undefined)).toBeNull();
 		expect(formatPriceRange(null, 55000)).toBe('≤ $55,000');
@@ -94,7 +94,7 @@ describe('format (RES-003)', () => {
 		expect(updatedAgo('invalid', base)).toBe('');
 	});
 
-	it('maps Builds identical-count chips to Volt Green tiers (VIEW-003)', () => {
+	it('maps Builds identical-count chips to Volt Green tiers', () => {
 		expect(buildCountTier(2)).toBe(1);
 		expect(buildCountTier(3)).toBe(2);
 		expect(buildCountTier(4)).toBe(2);

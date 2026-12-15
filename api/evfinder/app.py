@@ -37,6 +37,7 @@ from evfinder.core.gcs_cache import GcsCache, TieredCache
 from evfinder.core.observability import DriftTracker, MetricsRecorder
 from evfinder.core.ratelimit import RateLimiter
 from evfinder.core.security import RequestGuardMiddleware
+from evfinder.core.visitor_context import VisitorUserAgentMiddleware
 from evfinder.normalize.geo import GeoResolver
 from evfinder.routes.catalog import build_catalog_router
 from evfinder.routes.client_errors import ErrorSink, build_client_errors_router
@@ -98,6 +99,7 @@ def create_app(
         connect_timeout=cfg.upstream_connect_timeout,
         read_timeout=cfg.upstream_read_timeout,
         max_response_bytes=cfg.upstream_max_response_bytes,
+        browser_user_agent=cfg.browser_user_agent,
         budgets=HostBudgetRegistry(
             default_rate_per_minute=cfg.upstream_requests_per_minute,
             per_host_rates=cfg.host_rates_per_instance(),
@@ -232,10 +234,10 @@ def create_app(
 
     register_exception_handlers(app)
 
-    # API-007: compress responses above 1 KB.
+    # Compress responses above 1 KB.
     app.add_middleware(GZipMiddleware, minimum_size=1000)
 
-    # API-007: non-production CORS allowlist only.
+    # Non-production CORS allowlist only.
     if not is_prod and cfg.cors_origins:
         app.add_middleware(
             CORSMiddleware,
@@ -245,7 +247,10 @@ def create_app(
             allow_credentials=False,
         )
 
-    # Outermost middleware: NFR-003 / API-008 guards run before routing and CORS.
+    # Binds the visitor's User-Agent for adapters that declare forwarding it.
+    app.add_middleware(VisitorUserAgentMiddleware)
+
+    # Outermost middleware: security and rate-limit guards run before routing and CORS.
     app.add_middleware(RequestGuardMiddleware, settings=cfg, rate_limiter=rate_limiter)
 
     app.include_router(build_health_router(version=cfg.version, transport=active_transport))
