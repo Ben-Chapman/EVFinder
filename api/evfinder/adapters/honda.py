@@ -213,7 +213,8 @@ class HondaAdapter:
         notes=(
             "Read-only adapter: one GET per model year (at most 3 per search), cached for 1 hour, "
             "images hotlinked from automobiles.honda.com, links out to each dealer's own page. "
-            "Honda's Terms page was unreadable from every egress available (Akamai 403). "
+            "Honda's Terms (last updated 2025-02-20) bar automated crawling and bypassing access "
+            "restrictions; the owner directed the integration with that on record (§9 Q43). "
             "Akamai refuses Google Cloud egress, so requests go through our Cloudflare Worker "
             "relay (§9 Q41, Q43) and carry the searcher's own User-Agent (§9 Q42); the edge "
             "answers 403 to a non-browser UA."
