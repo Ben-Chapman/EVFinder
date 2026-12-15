@@ -295,8 +295,6 @@ test.describe('Hyundai Motor Group journeys', () => {
 			page,
 			browserName
 		}) => {
-			// One outage per make: the shared fixture server counts upstream failures toward its
-			// circuit breaker (5 failures opens it for every later test on that make).
 			test.skip(browserName !== 'chromium', 'Outage state is make-agnostic; covered on chromium.');
 			await installOfflineRoutes(page);
 			await page.goto(`/inventory/${journey.make}/${journey.model}?zip=99950&radius=100`);

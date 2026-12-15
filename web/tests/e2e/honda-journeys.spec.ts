@@ -233,7 +233,18 @@ test.describe("Honda core E2E journeys", () => {
     const consoleErrors: string[] = [];
     const pageErrors: string[] = [];
     page.on("console", (msg) => {
-      if (msg.type() === "error") consoleErrors.push(msg.text());
+      if (msg.type() !== "error") return;
+      const locUrl = msg.location().url;
+      if (
+        /^Failed to load resource: the server responded with a status of 502\b/.test(
+          msg.text(),
+        ) &&
+        locUrl.includes("/api/v1/inventory/honda/prologue") &&
+        locUrl.includes(`zip=${OUTAGE_ZIP}`)
+      ) {
+        return;
+      }
+      consoleErrors.push(msg.text());
     });
     page.on("pageerror", (err) => pageErrors.push(err.message));
 
@@ -271,13 +282,7 @@ test.describe("Honda core E2E journeys", () => {
     ).toHaveCount(0);
 
     expect(pageErrors).toEqual([]);
-    const unexpectedConsoleErrors = consoleErrors.filter(
-      (text) =>
-        !/^Failed to load resource: the server responded with a status of 502\b/.test(
-          text,
-        ),
-    );
-    expect(unexpectedConsoleErrors).toEqual([]);
+    expect(consoleErrors).toEqual([]);
   });
 
   test("cold shared Honda VIN link shows the not-available state with no page errors", async ({
@@ -288,7 +293,16 @@ test.describe("Honda core E2E journeys", () => {
     const pageErrors: string[] = [];
     const inventoryRequests: string[] = [];
     page.on("console", (msg) => {
-      if (msg.type() === "error") consoleErrors.push(msg.text());
+      if (msg.type() !== "error") return;
+      if (
+        /^Failed to load resource: the server responded with a status of 404\b/.test(
+          msg.text(),
+        ) &&
+        msg.location().url.includes(`/api/v1/vin/honda/${COLD_HONDA_VIN}`)
+      ) {
+        return;
+      }
+      consoleErrors.push(msg.text());
     });
     page.on("pageerror", (err) => pageErrors.push(err.message));
     page.on("request", (req) => {
@@ -342,12 +356,6 @@ test.describe("Honda core E2E journeys", () => {
     }
 
     expect(pageErrors).toEqual([]);
-    const unexpectedConsoleErrors = consoleErrors.filter(
-      (text) =>
-        !/^Failed to load resource: the server responded with a status of 404\b/.test(
-          text,
-        ),
-    );
-    expect(unexpectedConsoleErrors).toEqual([]);
+    expect(consoleErrors).toEqual([]);
   });
 });
