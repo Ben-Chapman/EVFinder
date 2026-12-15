@@ -273,7 +273,7 @@ def test_header_exception_policy_rejects_undeclared_and_accepts_declared() -> No
                 reason="Endpoint returns 403 without Referer header.",
             ),
         ),
-        notes="Requires Referer: https://www.example.com/ per upstream research.",
+        notes="Requires Referer: https://www.example.com/.",
     )
     declared_adapter = _HeaderTestAdapter(declared_policy)
     assert_adapter_protocol_and_metadata(declared_adapter)
@@ -316,74 +316,49 @@ def test_no_unjustified_verify_false_in_codebase() -> None:
         assert "verify=False" not in text, f"Unjustified verify=False found in {path}"
 
 
-def test_no_private_spec_references_in_public_api_and_delivery_files() -> None:
-    repo_root = EVFINDER_PKG.parents[1]
-    forbidden = ("ARCHITECTURE.md", "REQUIREMENTS.md", "docs/rewrite", "docs/private")
-    targets: list[Path] = [
-        *EVFINDER_PKG.rglob("*.py"),
-        *(repo_root / "catalog").rglob("*"),
-        *(repo_root / "deploy").rglob("*"),
-        repo_root / "Dockerfile",
-        repo_root / ".dockerignore",
-        repo_root / ".gcloudignore",
-        repo_root / "cloudbuild.yaml",
-        repo_root / "cloudbuild-pr.yaml",
-    ]
-    for path in targets:
-        if not path.is_file():
-            continue
-        text = path.read_text(encoding="utf-8")
-        for token in forbidden:
-            assert token not in text, f"Private reference {token!r} leaked in {path}"
-
-
-# Requirement IDs (prefix, dash, number or make code), decision-log section marks and
-# narrative about who decided what belong in the private docs, never in public sources.
+# The spec, decision log and research live in private docs. Public files carry none of
+# their citations: paths to them, requirement IDs in any case or separator, make codes,
+# decision-log entries and section marks (statute citations aside), phase names, and
+# narrative about who decided what.
 _PRIVATE_DOC_CITATION = re.compile(
-    r"(?<![\w-])(?:MFR-[A-Z0-9]{2,3}|(?:UPS|API|RES|NFR|UX|URL|SRCH|TST|FLT|CAT|VIEW|OPS|HIST"
-    r"|DET|MSG|SEO|DOC|A11Y|ANL|SEC|PERF|CMP|BL)-\d{2,3})\b"
-    "|\u00a7"
-    r"|(?i:\bowner[- ](?:approved|decision|directed|accepted)\b)"
+    r"\b(?:ARCHITECTURE|REQUIREMENTS)\.md\b|docs/(?:rewrite|private)"
+    r"|(?i:(?<![a-z0-9])(?:UPS|API|RES|NFR|UX|URL|SRCH|TST|FLT|CAT|VIEW|OPS|HIST|DET|MSG|SEO"
+    r"|DOC|A11Y|ANL|SEC|PERF|CMP|BL)[-_]?0\d{2}(?!\d))"
+    r"|(?<![\w-])MFR-[A-Z0-9]{2,10}\b"
+    r"|(?<!U\.S\.C\. )\u00a7"
+    r"|\bQ[1-4]\d\b"
+    r"|(?i:\b(?:wave|stage)[ _-]?\d\b|\bowner[- ](?:approved|decision|directed|accepted)\b)"
 )
-_SKIP_DIRS = frozenset({"node_modules", "cassettes", "__pycache__", ".venv", "dist", "build"})
+_UNSCANNED = re.compile(r"(?:^|/)(?:cassettes|__screenshots__)/|^web/scripts/raw/|^CHANGELOG\.md$")
 _TEXT_SUFFIXES = frozenset(
-    {".py", ".js", ".mjs", ".ts", ".json", ".yaml", ".yml", ".toml", ".md", ".sh", ".txt"}
+    {".py", ".js", ".mjs", ".cjs", ".ts", ".svelte", ".css", ".html", ".json", ".jsonl"}
+    | {".yaml", ".yml", ".toml", ".md", ".sh", ".txt", ".csv"}
 )
+_TEXT_NAMES = frozenset({"Dockerfile", ".dockerignore", ".gcloudignore", ".gitignore"})
 
 
-def _public_source_files(repo_root: Path) -> list[Path]:
-    roots = [
-        repo_root / name
-        for name in ("api/evfinder", "api/tests", "api/schema", "scripts", "relay", "catalog")
-    ] + [repo_root / "deploy", repo_root / ".github"]
-    files = [
-        repo_root / name
-        for name in (
-            "Dockerfile",
-            "cloudbuild.yaml",
-            "cloudbuild-pr.yaml",
-            "README.md",
-            "api/pyproject.toml",
-        )
-    ]
-    for root in roots:
-        for path in root.rglob("*"):
-            rel = path.relative_to(repo_root).parts
-            if _SKIP_DIRS.intersection(rel) or not path.is_file():
-                continue
-            if path.suffix in _TEXT_SUFFIXES or path.name == "Dockerfile":
-                files.append(path)
-    return [f for f in files if f.is_file()]
+def test_public_files_carry_no_private_doc_citations() -> None:
+    import subprocess
 
-
-def test_public_sources_carry_no_requirement_ids_or_decision_citations() -> None:
     repo_root = EVFINDER_PKG.parents[1]
+    listed = subprocess.run(
+        ["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard"],
+        cwd=repo_root,
+        check=True,
+        capture_output=True,
+        text=True,
+    ).stdout.split("\0")
     leaks = []
-    for path in _public_source_files(repo_root):
+    for rel in listed:
+        path = repo_root / rel
+        if _UNSCANNED.search(rel) or not path.is_file():
+            continue
+        if path.suffix not in _TEXT_SUFFIXES and path.name not in _TEXT_NAMES:
+            continue
         for lineno, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
             if match := _PRIVATE_DOC_CITATION.search(line):
-                leaks.append(f"{path.relative_to(repo_root)}:{lineno}: {match.group(0)!r}")
-    assert leaks == [], "Private doc citations in public sources:\n" + "\n".join(leaks)
+                leaks.append(f"{rel}:{lineno}: {match.group(0)!r}")
+    assert leaks == [], "Private doc citations in public files:\n" + "\n".join(leaks)
 
 
 def test_importing_the_app_does_not_import_heavy_start_up_modules() -> None:

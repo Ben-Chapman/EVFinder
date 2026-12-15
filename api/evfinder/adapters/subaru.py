@@ -320,7 +320,7 @@ class SubaruAdapter:
         scope_label="participating Subaru retailers",
         notes=(
             "Read-only adapter: makes at most 3 upstream requests per search, caches for 1 hour, "
-            "hotlinks images and links out to each retailer's own page."
+            "never requests /rawdata/, hotlinks images and links out to each retailer's own page."
         ),
     )
 

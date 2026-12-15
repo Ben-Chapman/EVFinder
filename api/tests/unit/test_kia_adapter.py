@@ -591,7 +591,7 @@ def _make_kia_vin_payload(
     return {"statusCode": "200", "vehicles": [vehicle], "dealers": [dealer]}
 
 
-async def test_kia_vin_detail_request_parsing_det003_and_error_branches(
+async def test_kia_vin_detail_request_parsing_detail_and_error_branches(
     catalog: Catalog, fixed_clock: FixedClock
 ) -> None:
     kia = catalog.make("kia")

@@ -395,7 +395,7 @@ def _make_genesis_detail_payload(
     return {"status": "SUCCESS", "data": [{"Vehicle": [vehicle], "dealer": [dealer]}]}
 
 
-async def test_genesis_vin_detail_parsing_det003_null_address_and_media(
+async def test_genesis_vin_detail_parsing_null_address_and_media(
     catalog: Catalog, fixed_clock: FixedClock
 ) -> None:
     genesis = catalog.make("genesis")

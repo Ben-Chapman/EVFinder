@@ -22,16 +22,11 @@ import { describe, expect, it } from 'vitest';
 const WEB_ROOT = resolve(__dirname, '../..');
 const WEB_SRC = join(WEB_ROOT, 'src');
 
-// Requirement IDs, decision-log section marks and narrative about who decided
-// what belong in the private docs, never in public sources.
-const PRIVATE_DOC_CITATION =
-	/(?<![\w-])(?:MFR-[A-Z0-9]{2,3}|(?:UPS|API|RES|NFR|UX|URL|SRCH|TST|FLT|CAT|VIEW|OPS|HIST|DET|MSG|SEO|DOC|A11Y|ANL|SEC|PERF|CMP|BL)-\d{2,3})\b|\u00a7|\bowner[- ](?:approved|decision|directed|accepted)\b/i;
-const SKIP_DIRS = new Set(['node_modules', '__screenshots__', 'raw']);
-
+// Private doc citations across the whole repo, web included, are guarded by
+// api/tests/unit/test_architecture.py.
 function walk(dir: string): string[] {
 	const out: string[] = [];
 	for (const entry of readdirSync(dir)) {
-		if (SKIP_DIRS.has(entry)) continue;
 		const full = join(dir, entry);
 		const st = statSync(full);
 		if (st.isDirectory()) out.push(...walk(full));
@@ -43,7 +38,7 @@ function walk(dir: string): string[] {
 describe('web architecture boundaries', () => {
 	const allSrcFiles = walk(WEB_SRC).filter((f) => /\.(ts|svelte|js)$/.test(f));
 
-	it('never imports from the Python api/ tree, ships static /data/ loads, or cites private docs', () => {
+	it('never imports from the Python api/ tree or ships static /data/ loads', () => {
 		for (const file of allSrcFiles) {
 			const text = readFileSync(file, 'utf8');
 			expect(text, file).not.toMatch(/from\s+['"][^'"]*\/api\/evfinder/);
@@ -51,28 +46,7 @@ describe('web architecture boundaries', () => {
 			expect(text, file).not.toContain('/data/${');
 			expect(text, file).not.toContain('simulateUpstreamDelay');
 			expect(text, file).not.toContain('cartocdn.com');
-			expect(text, file).not.toMatch(/\b(ARCHITECTURE|REQUIREMENTS)\.md\b/);
-			expect(text, file).not.toMatch(/docs\/(rewrite|private)/);
 		}
-	});
-
-	it('carries no requirement IDs or decision citations in sources, tests, scripts or configs', () => {
-		const configFiles = readdirSync(WEB_ROOT)
-			.filter((f) => /\.(ts|js|mjs|json|ya?ml)$/.test(f) && f !== 'package-lock.json')
-			.map((f) => join(WEB_ROOT, f));
-		const files = [
-			...['src', 'tests', 'scripts'].flatMap((d) => walk(join(WEB_ROOT, d))),
-			...configFiles
-		].filter((f) => /\.(ts|svelte|js|mjs|css|html|json|ya?ml)$/.test(f));
-		const leaks = files.flatMap((file) =>
-			readFileSync(file, 'utf8')
-				.split('\n')
-				.flatMap((line, i) => {
-					const m = PRIVATE_DOC_CITATION.exec(line);
-					return m ? [`${file.slice(WEB_ROOT.length + 1)}:${i + 1}: ${m[0]}`] : [];
-				})
-		);
-		expect(leaks).toEqual([]);
 	});
 
 	it('holds no hardcoded make names or make slugs inside UI components', () => {

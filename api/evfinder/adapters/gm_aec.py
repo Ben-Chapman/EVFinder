@@ -546,7 +546,8 @@ class GmAecAdapter:
         if not hits or (count is not None and count <= 0):
             return []
 
-        # Always fetch year-less color facets whenever >= 1 vehicle exists.
+        # Always fetch year-less color facets whenever >= 1 vehicle exists, including
+        # single-page results of <= 20 vehicles.
         follow_ups: list[UpstreamRequest] = [self._facets_request(q)]
 
         pag = data.get("pagination")
