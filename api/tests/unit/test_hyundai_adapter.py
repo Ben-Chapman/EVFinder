@@ -229,7 +229,7 @@ def test_hyundai_inventory_pinned_behaviors_and_multi_year_and_drift(
     assert len([e for e in drift.events if e["driftKind"] == "UNMAPPED_STATUS_CODE"]) == 1
 
 
-def test_hyundai_vin_detail_parsing_and_det003_invariants(catalog: Catalog) -> None:
+def test_hyundai_vin_detail_parsing_and_detail_invariants(catalog: Catalog) -> None:
     make = catalog.make("hyundai")
     assert make is not None
     model = make.model("ioniq-5")

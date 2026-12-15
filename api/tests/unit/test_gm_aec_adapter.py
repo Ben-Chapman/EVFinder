@@ -562,7 +562,7 @@ def test_gm_empty_forms_not_found_and_challenge_html_rejection(catalog: Catalog)
         adapter.parse([json_upstream_response({"status": "success", "data": "bad"})], q)
 
 
-async def test_gm_vin_detail_det003_sections_range_label_and_mpge_guard(
+async def test_gm_vin_detail_sections_range_label_and_mpge_guard(
     catalog: Catalog, fixed_clock: FixedClock
 ) -> None:
     chevy_adapter = ChevroletAdapter()

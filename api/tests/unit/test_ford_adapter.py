@@ -635,7 +635,7 @@ def test_ford_empty_forms_malformed_items_partial_pages_and_challenge_html_rejec
         adapter.parse_nameplates_response(json_upstream_response({"bad": True}))
 
 
-async def test_ford_vin_detail_mapping_404_not_listed_and_det003_invariants(
+async def test_ford_vin_detail_mapping_404_not_listed_and_detail_invariants(
     catalog: Catalog, fixed_clock: FixedClock
 ) -> None:
     CLOSED_SECTION_ORDER = [
