@@ -34,6 +34,7 @@ from evfinder.upstream.types import (
     UpstreamResponseTooLargeError,
     UpstreamTimeoutError,
 )
+from evfinder.upstream.visitor import DEFAULT_BROWSER_USER_AGENT, visitor_user_agent
 
 _RETRYABLE_STATUSES = frozenset({502, 503, 504})
 _FALLBACK_TTL_SECONDS = 3600.0
@@ -54,8 +55,10 @@ class Httpx2Transport:
         client: httpx2.AsyncClient | None = None,
         sleep: Callable[[float], Awaitable[None]] = asyncio.sleep,
         jitter: Callable[[], float] | None = None,
+        browser_user_agent: str = DEFAULT_BROWSER_USER_AGENT,
     ) -> None:
         self._clock = clock
+        self._browser_user_agent = browser_user_agent
         self._version = version
         self._connect_timeout = connect_timeout
         self._read_timeout = read_timeout
@@ -104,6 +107,11 @@ class Httpx2Transport:
 
     def _build_headers(self, request: UpstreamRequest, *, host: str) -> tuple[dict[str, str], bool]:
         headers = {k: v for k, v in request.headers.items() if v is not None}
+        if request.forward_user_agent:
+            # §9 Q42: the visitor's UA replaces any adapter UA; no visitor means the configured one.
+            headers = {k: v for k, v in headers.items() if k.lower() != "user-agent"}
+            headers["User-Agent"] = visitor_user_agent() or self._browser_user_agent
+            return headers, False
         has_explicit_ua = any(k.lower() == "user-agent" for k in headers)
         sticky = self._active_fallback_ua(host)
         using_fallback = False

@@ -536,18 +536,21 @@ def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
 
 async def _async_main(args: argparse.Namespace) -> int:
     clock = SystemClock()
+    cfg = _default_probe_settings()
     transport = Httpx2Transport(
         clock=clock,
         version=args.version,
         connect_timeout=10.0,
         read_timeout=args.timeout,
         budgets=HostBudgetRegistry(default_rate_per_minute=40, clock=clock),
+        browser_user_agent=cfg.browser_user_agent,
     )
     try:
         report = await run_probe_egress(
             transport=transport,
             clock=clock,
             version=args.version,
+            settings=cfg,
             ford_rounds=max(1, args.ford_rounds),
             delay_seconds=max(0.0, args.delay),
             read_timeout=args.timeout,

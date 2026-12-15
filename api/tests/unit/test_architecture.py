@@ -282,6 +282,24 @@ def test_header_exception_policy_rejects_undeclared_and_accepts_declared() -> No
     )
 
 
+def test_visitor_user_agent_forwarding_needs_a_declared_opt_in() -> None:
+    """UPS-002 / §9 Q42: only adapters declaring forward_user_agent may send the visitor's UA."""
+    forwarding = UpstreamRequest(
+        method="GET", url="https://api.example.com/inv", forward_user_agent=True
+    )
+    violations = validate_adapter_headers(_HeaderTestAdapter(_base_policy()), [forwarding])
+    assert len(violations) == 1
+    assert "without declaring TermsPolicy.forward_user_agent" in violations[0]
+
+    with pytest.raises(ValueError, match="forward_user_agent requires notes"):
+        _base_policy(forward_user_agent=True)
+    declared = _HeaderTestAdapter(
+        _base_policy(forward_user_agent=True, notes="Akamai answers 403 to non-browser UAs.")
+    )
+    assert_adapter_protocol_and_metadata(declared)
+    assert_adapter_headers_compliant(declared, [forwarding])
+
+
 def test_no_unjustified_verify_false_in_codebase() -> None:
     for path in EVFINDER_PKG.rglob("*.py"):
         text = path.read_text(encoding="utf-8")

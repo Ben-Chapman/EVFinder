@@ -234,18 +234,18 @@ def test_both_deploys_send_gm_through_the_relay() -> None:
         Settings(
             env="test",
             edge_auth_enabled=False,
-            gm_relay_url=subs["_GM_RELAY_URL"],
-            gm_relay_key=SecretStr("k"),
+            relay_url=subs["_RELAY_URL"],
+            relay_key=SecretStr("k"),
         )
-        assert subs["_GM_RELAY_KEY_SECRET"] == "evfinder-gm-relay-key"
+        assert subs["_RELAY_KEY_SECRET"] == "evfinder-gm-relay-key"
         (deploy,) = [
             s for s in cfg["steps"] if s.get("args", [])[:3] == ["gcloud", "run", "deploy"]
         ]
         args = deploy["args"]
         env = args[args.index("--set-env-vars") + 1].split(",")
         secrets = args[args.index("--set-secrets") + 1].split(",")
-        assert "EVF_GM_RELAY_URL=${_GM_RELAY_URL}" in env
-        assert "EVF_GM_RELAY_KEY=${_GM_RELAY_KEY_SECRET}:latest" in secrets
+        assert "EVF_RELAY_URL=${_RELAY_URL}" in env
+        assert "EVF_RELAY_KEY=${_RELAY_KEY_SECRET}:latest" in secrets
 
 
 def test_optimize_images_workflow_hardening_and_triggers() -> None:

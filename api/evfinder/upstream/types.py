@@ -33,6 +33,10 @@ class UpstreamRequest:
     json_body: dict[str, Any] | None = None
     idempotent: bool = True
     fallback_user_agent: str | None = None
+    # §9 Q42: send the visitor's User-Agent (or the configured browser UA when no visitor is
+    # behind the request) in place of any adapter UA. Only adapters whose TermsPolicy declares
+    # ``forward_user_agent`` may set it.
+    forward_user_agent: bool = False
     max_retries: int = 1
     priority: TrafficPriority = "user"
 

@@ -26,7 +26,6 @@ from pydantic import SecretStr
 
 from evfinder.adapters.base import Adapter, AdapterQuery
 from evfinder.adapters.gm_aec import (
-    GM_RELAY_KEY_HEADER,
     CadillacAdapter,
     ChevroletAdapter,
     GmAecAdapter,
@@ -38,6 +37,7 @@ from evfinder.core.observability import DriftTracker
 from evfinder.normalize.geo import GeoResolver
 from evfinder.normalize.pipeline import normalize_inventory
 from evfinder.settings import Settings
+from evfinder.upstream.relay import RELAY_KEY_HEADER
 from evfinder.upstream.types import (
     UpstreamPayloadError,
     UpstreamResponse,
@@ -181,8 +181,8 @@ def test_gm_relay_routes_every_call_through_the_worker_with_its_key(
         Settings(
             env="test",
             edge_auth_enabled=False,
-            gm_relay_url="https://gm-relay.example.workers.dev/",
-            gm_relay_key=SecretStr("k3y"),
+            relay_url="https://gm-relay.example.workers.dev/",
+            relay_key=SecretStr("k3y"),
         )
     )
     make = catalog.make(relayed.id)
@@ -198,12 +198,14 @@ def test_gm_relay_routes_every_call_through_the_worker_with_its_key(
     brand_path = f"/{relayed.id}/shopping/api/"
     for d, r in zip(calls(direct), calls(relayed), strict=True):
         assert d.url.startswith(f"https://www.{relayed.id}.com{brand_path}")
-        assert GM_RELAY_KEY_HEADER not in d.headers
+        assert RELAY_KEY_HEADER not in d.headers
         assert r.url == d.url.replace(
             f"https://www.{relayed.id}.com", "https://gm-relay.example.workers.dev"
         )
-        assert r.headers == {**d.headers, GM_RELAY_KEY_HEADER: "k3y"}
+        assert r.headers == {**d.headers, RELAY_KEY_HEADER: "k3y"}
         assert r.json_body == d.json_body
+        # GM answers the genuine python-httpx2 UA through the relay; it never forwards the visitor's.
+        assert not r.forward_user_agent
     assert "k3y" not in repr(relayed._relay)
 
 

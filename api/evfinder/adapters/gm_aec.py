@@ -19,7 +19,7 @@ from __future__ import annotations
 
 import math
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from datetime import date, datetime
 from typing import TYPE_CHECKING, Any
 from urllib.parse import urlsplit
@@ -60,6 +60,7 @@ from evfinder.schemas.models import (
     Media,
     MediaPrimary,
 )
+from evfinder.upstream.relay import RELAY_KEY_HEADER, UpstreamRelay
 from evfinder.upstream.types import (
     UpstreamPayloadError,
     UpstreamRequest,
@@ -74,8 +75,6 @@ if TYPE_CHECKING:
 MAX_GM_PAGE_SIZE = 20
 MAX_GM_RADIUS_MILES = 250
 GM_TERMS_URL = "https://www.gm.com/terms-of-use"
-# §9 Q41: header the relay Worker (relay/gm-relay) checks; it never forwards it to GM.
-GM_RELAY_KEY_HEADER = "X-EVF-Relay-Key"
 
 _SEARCH_PATH = "/aec-cp-discovery-api/p/v1/vehicles/search"
 _FACETS_PATH = "/aec-cp-discovery-api/p/v1/vehicles/facets"
@@ -189,20 +188,6 @@ CADILLAC_CONFIG = GmBrandConfig(
         ("vistiq", "vistiq"),
     ),
 )
-
-
-@dataclass(frozen=True, slots=True)
-class GmRelay:
-    """Our Cloudflare Worker that forwards GM AEC calls GM refuses from Google Cloud (§9 Q41)."""
-
-    url: str
-    key: str = field(repr=False)
-
-    @classmethod
-    def from_settings(cls, cfg: Settings) -> GmRelay | None:
-        if cfg.gm_relay_url is None or cfg.gm_relay_key is None:
-            return None
-        return cls(url=cfg.gm_relay_url.rstrip("/"), key=cfg.gm_relay_key.get_secret_value())
 
 
 GM_BRAND_CONFIGS: dict[GmBrandSlug, GmBrandConfig] = {
@@ -435,14 +420,14 @@ class GmAecAdapter:
         config: GmBrandConfig,
         *,
         page_size: int = MAX_GM_PAGE_SIZE,
-        relay: GmRelay | None = None,
+        relay: UpstreamRelay | None = None,
     ) -> None:
         if not 1 <= page_size <= MAX_GM_PAGE_SIZE:
             raise ValueError(f"GM AEC page_size must be between 1 and {MAX_GM_PAGE_SIZE}.")
         self._config = config
         self._page_size = page_size
         self._relay = relay
-        # The relay keeps GM's path (/<brand>/shopping/api/...) and swaps only the origin.
+        # §9 Q41: the relay keeps GM's path (/<brand>/shopping/api/...) and swaps only the origin.
         self._base_url = (
             config.base_url if relay is None else f"{relay.url}{urlsplit(config.base_url).path}"
         )
@@ -477,7 +462,7 @@ class GmAecAdapter:
             "client": client_id,
         }
         if self._relay is not None:
-            headers[GM_RELAY_KEY_HEADER] = self._relay.key
+            headers[RELAY_KEY_HEADER] = self._relay.key
         return headers
 
     def _build_filters(self, q: AdapterQuery, *, include_years: bool) -> dict[str, Any]:
@@ -1253,40 +1238,46 @@ class GmAecAdapter:
 class ChevroletAdapter(GmAecAdapter):
     """Chevrolet GM AEC adapter configuration (MFR-CHE)."""
 
-    def __init__(self, *, page_size: int = MAX_GM_PAGE_SIZE, relay: GmRelay | None = None) -> None:
+    def __init__(
+        self, *, page_size: int = MAX_GM_PAGE_SIZE, relay: UpstreamRelay | None = None
+    ) -> None:
         super().__init__(CHEVROLET_CONFIG, page_size=page_size, relay=relay)
 
     @classmethod
     def from_settings(cls, cfg: Settings) -> ChevroletAdapter:
         return cls(
             page_size=cfg.page_size_for(CHEVROLET_CONFIG.make_slug, MAX_GM_PAGE_SIZE),
-            relay=GmRelay.from_settings(cfg),
+            relay=UpstreamRelay.from_settings(cfg),
         )
 
 
 class GmcAdapter(GmAecAdapter):
     """GMC GM AEC adapter configuration (MFR-GMC)."""
 
-    def __init__(self, *, page_size: int = MAX_GM_PAGE_SIZE, relay: GmRelay | None = None) -> None:
+    def __init__(
+        self, *, page_size: int = MAX_GM_PAGE_SIZE, relay: UpstreamRelay | None = None
+    ) -> None:
         super().__init__(GMC_CONFIG, page_size=page_size, relay=relay)
 
     @classmethod
     def from_settings(cls, cfg: Settings) -> GmcAdapter:
         return cls(
             page_size=cfg.page_size_for(GMC_CONFIG.make_slug, MAX_GM_PAGE_SIZE),
-            relay=GmRelay.from_settings(cfg),
+            relay=UpstreamRelay.from_settings(cfg),
         )
 
 
 class CadillacAdapter(GmAecAdapter):
     """Cadillac GM AEC adapter configuration (MFR-CAD)."""
 
-    def __init__(self, *, page_size: int = MAX_GM_PAGE_SIZE, relay: GmRelay | None = None) -> None:
+    def __init__(
+        self, *, page_size: int = MAX_GM_PAGE_SIZE, relay: UpstreamRelay | None = None
+    ) -> None:
         super().__init__(CADILLAC_CONFIG, page_size=page_size, relay=relay)
 
     @classmethod
     def from_settings(cls, cfg: Settings) -> CadillacAdapter:
         return cls(
             page_size=cfg.page_size_for(CADILLAC_CONFIG.make_slug, MAX_GM_PAGE_SIZE),
-            relay=GmRelay.from_settings(cfg),
+            relay=UpstreamRelay.from_settings(cfg),
         )
