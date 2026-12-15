@@ -39,6 +39,11 @@ from tests.support.euro_cassettes import json_response
 NISSAN_HOST = "graphql.nissanusa.com"
 NISSAN_DETAIL_VIN = "JN1AZ2CA8TM302856"
 NISSAN_UNLISTED_VIN = "JN1AZ2CA0TM000000"
+#: ZIP whose GraphQL getInventory POST returns a deterministic upstream 503 (E2E outage sentinel).
+#: 99929 (Wrangell, AK) is known to data/geo (unlike 99950) and unused by happy/empty journeys.
+NISSAN_OUTAGE_ZIP = "99929"
+#: VIN whose GraphQL getInventoryVehiclesById POST returns a deterministic upstream 500 -> API 502.
+NISSAN_DETAIL_OUTAGE_VIN = "JN1AZ2CA0TM000503"
 _LEAF_PAGES = ("leaf_90210_p1.json", "leaf_90210_p2.json")
 _ARIYA_PAGE = "ariya_90210_p1.json"
 _WIDENED = "leaf_99701_widened.json"
@@ -164,6 +169,39 @@ def register_nissan_routes(
     transport.register_handler(NISSAN_HOST, handler, make="nissan")
 
 
+def _is_nissan_search_outage(req: UpstreamRequest) -> bool:
+    body = req.json_body or {}
+    if body.get("operationName") != "getInventory":
+        return False
+    variables = body.get("variables") or {}
+    loc = variables.get("location") or {}
+    return str(loc.get("postalCode") or "") == NISSAN_OUTAGE_ZIP
+
+
+def _is_nissan_detail_outage(req: UpstreamRequest) -> bool:
+    body = req.json_body or {}
+    if body.get("operationName") != "getInventoryVehiclesById":
+        return False
+    variables = body.get("variables") or {}
+    ids = variables.get("inventoryIds") or []
+    return any(str(v).upper() == NISSAN_DETAIL_OUTAGE_VIN for v in ids)
+
+
 def register_nissan_e2e_routes(transport: CassetteTransport) -> None:
     """E2E fixture-server registrar for Nissan (see ``E2E_ROUTE_REGISTRARS``)."""
+    # Deterministic E2E outage sentinels (search ZIP 99929 503, detail VIN ...000503 500 -> API 502).
+    transport.inject_fault(
+        "status",
+        host=NISSAN_HOST,
+        status_code=503,
+        predicate=_is_nissan_search_outage,
+        detail="Simulated Nissan upstream outage for E2E",
+    )
+    transport.inject_fault(
+        "status",
+        host=NISSAN_HOST,
+        status_code=500,
+        predicate=_is_nissan_detail_outage,
+        detail="Simulated Nissan VIN detail outage",
+    )
     register_nissan_routes(transport, synthesize_detail=True)

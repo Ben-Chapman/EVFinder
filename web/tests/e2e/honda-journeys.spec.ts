@@ -29,9 +29,13 @@ import {
  * - Picker lists Honda alphabetically with its single model, Prologue
  * - Prologue search at 90210 -> rows, Builds (hotlinked renders), Map pins, Compare, VIN dialog
  * - A ZIP with no Honda dealer inside the radius renders the clean no-inventory empty state
+ * - Upstream search outage (ZIP 99929) renders the retryable error with Retry, never no-inventory
+ * - Cold shared Honda VIN link (no search snapshot) renders the not-available state cleanly
  */
 
 const HONDA_IMAGE_HOST = "automobiles.honda.com";
+const OUTAGE_ZIP = "99929";
+const COLD_HONDA_VIN = "3GPKHURM0TS000404";
 const ALLOWED_EXTERNAL_HOSTS = [
   "plausible.io",
   "cartocdn.com",
@@ -220,5 +224,130 @@ test.describe("Honda core E2E journeys", () => {
       page.getByRole("heading", { name: /No Inventory Available/i }),
     ).toBeVisible();
     expect(consoleErrors).toEqual([]);
+  });
+
+  test("upstream outage shows a retryable error with Retry, never no-inventory", async ({
+    page,
+  }) => {
+    await installOfflineRoutes(page);
+    const consoleErrors: string[] = [];
+    const pageErrors: string[] = [];
+    page.on("console", (msg) => {
+      if (msg.type() === "error") consoleErrors.push(msg.text());
+    });
+    page.on("pageerror", (err) => pageErrors.push(err.message));
+
+    const firstOutage = page.waitForResponse(
+      (res) =>
+        res.url().includes("/api/v1/inventory/honda/prologue") &&
+        res.url().includes(`zip=${OUTAGE_ZIP}`),
+    );
+    await page.goto(`/inventory/honda/prologue?zip=${OUTAGE_ZIP}&radius=25`);
+    expect((await firstOutage).status()).toBe(502);
+
+    const alert = page
+      .getByRole("alert")
+      .filter({ hasText: "Hmm, There's Been an Error" });
+    await expect(alert).toBeVisible();
+    await expect(alert).toContainText("Honda inventory");
+    const retryBtn = alert.getByRole("button", { name: "Retry" });
+    await expect(retryBtn).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: /No Inventory Available/i }),
+    ).toHaveCount(0);
+
+    // Clicking Retry re-issues the inventory request and stays in the retryable error state.
+    const retriedOutage = page.waitForResponse(
+      (res) =>
+        res.url().includes("/api/v1/inventory/honda/prologue") &&
+        res.url().includes(`zip=${OUTAGE_ZIP}`),
+    );
+    await retryBtn.click();
+    expect((await retriedOutage).status()).toBe(502);
+    await expect(alert).toBeVisible();
+    await expect(retryBtn).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: /No Inventory Available/i }),
+    ).toHaveCount(0);
+
+    expect(pageErrors).toEqual([]);
+    const unexpectedConsoleErrors = consoleErrors.filter(
+      (text) =>
+        !/^Failed to load resource: the server responded with a status of 502\b/.test(
+          text,
+        ),
+    );
+    expect(unexpectedConsoleErrors).toEqual([]);
+  });
+
+  test("cold shared Honda VIN link shows the not-available state with no page errors", async ({
+    page,
+  }) => {
+    await installOfflineRoutes(page);
+    const consoleErrors: string[] = [];
+    const pageErrors: string[] = [];
+    const inventoryRequests: string[] = [];
+    page.on("console", (msg) => {
+      if (msg.type() === "error") consoleErrors.push(msg.text());
+    });
+    page.on("pageerror", (err) => pageErrors.push(err.message));
+    page.on("request", (req) => {
+      if (req.url().includes("/api/v1/inventory/"))
+        inventoryRequests.push(req.url());
+    });
+
+    // Confirm the cold VIN genuinely returns 404 VIN_UNRESOLVABLE (no warm search snapshot).
+    const probe = await page.request.get(
+      `/api/v1/vin/honda/${COLD_HONDA_VIN}`,
+    );
+    expect(probe.status()).toBe(404);
+    expect(
+      ((await probe.json()) as { error?: { code?: string } }).error?.code,
+    ).toBe("VIN_UNRESOLVABLE");
+
+    for (const url of [
+      `/search?vin=${COLD_HONDA_VIN}&make=honda`,
+      `/search?vin=${COLD_HONDA_VIN}`,
+    ]) {
+      inventoryRequests.length = 0;
+      const vinResPromise = page.waitForResponse((res) =>
+        res.url().includes(`/api/v1/vin/honda/${COLD_HONDA_VIN}`),
+      );
+      await page.goto(url);
+      expect((await vinResPromise).status(), url).toBe(404);
+
+      const dialog = page.getByRole("dialog");
+      await expect(dialog, url).toBeVisible();
+      await expect(dialog, url).toContainText(COLD_HONDA_VIN);
+      const alert = dialog.getByRole("alert");
+      await expect(alert, url).toBeVisible();
+      await expect(alert, url).toContainText(
+        "This vehicle is no longer listed",
+      );
+      await expect(alert, url).toContainText(
+        "It may have sold, or the dealer removed the listing.",
+      );
+      await expect(
+        dialog.getByRole("link", { name: "Start a search" }),
+        url,
+      ).toHaveAttribute("href", "/");
+      await expect(
+        dialog.getByRole("button", { name: "Retry" }),
+        url,
+      ).toHaveCount(0);
+      expect(
+        inventoryRequests,
+        `${url} should not trigger inventory search`,
+      ).toEqual([]);
+    }
+
+    expect(pageErrors).toEqual([]);
+    const unexpectedConsoleErrors = consoleErrors.filter(
+      (text) =>
+        !/^Failed to load resource: the server responded with a status of 404\b/.test(
+          text,
+        ),
+    );
+    expect(unexpectedConsoleErrors).toEqual([]);
   });
 });

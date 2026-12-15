@@ -29,6 +29,9 @@ from tests.support.cassettes import CassetteTransport, read_cassette
 from tests.support.euro_cassettes import json_response
 
 HONDA_HOST = "automobiles.honda.com"
+#: ZIP whose inventoryAndDealers GET returns a deterministic upstream 503 (E2E outage sentinel).
+#: 99950 is kept for Honda's recorded empty-state cassette (``prologue_2026_99950_empty.json``).
+HONDA_OUTAGE_ZIP = "99929"
 _STOCK_90210 = {"2026": "prologue_2026_90210.json", "2025": "prologue_2025_90210.json"}
 _EMPTY = "prologue_2026_99950_empty.json"
 
@@ -53,4 +56,13 @@ def register_honda_routes(transport: CassetteTransport) -> None:
 
 def register_honda_e2e_routes(transport: CassetteTransport) -> None:
     """E2E fixture-server registrar for Honda (see ``E2E_ROUTE_REGISTRARS``)."""
+    # Deterministic E2E outage sentinel (ZIP 99929 inventory 503).
+    transport.inject_fault(
+        "status",
+        host=HONDA_HOST,
+        path_contains="/platform/api/v3/inventoryAndDealers",
+        status_code=503,
+        predicate=lambda req: str((req.params or {}).get("zipCode") or "") == HONDA_OUTAGE_ZIP,
+        detail="Simulated Honda upstream outage for E2E",
+    )
     register_honda_routes(transport)

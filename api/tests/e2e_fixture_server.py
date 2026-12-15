@@ -42,6 +42,7 @@ from evfinder.adapters.detail_ref import encode_detail_ref
 from evfinder.app import create_app
 from evfinder.clock import FixedClock
 from evfinder.settings import Settings
+from evfinder.upstream.circuit_breaker import CircuitBreaker
 from evfinder.upstream.types import UpstreamRequest, UpstreamResponse
 from tests.support.cassettes import CassetteTransport, read_cassette
 from tests.support.e2e_genesis import register_genesis_e2e_routes
@@ -290,11 +291,20 @@ def build_fixture_app(host: str = "127.0.0.1", port: int = 18765):
         rate_limit_per_minute=100_000,
         rate_limit_burst=100_000,
     )
-    return create_app(
+    clock = FixedClock(FIXED_NOW)
+    app = create_app(
         settings=settings,
-        clock=FixedClock(FIXED_NOW),
+        clock=clock,
         transport=build_fixture_transport(),
     )
+    # FixedClock never advances past the 60s recovery window, so 5 outage-sentinel requests across
+    # parallel workers or --repeat-each runs would permanently wedge a make's circuit breaker.
+    for make in app.state.container.catalog.makes:
+        app.state.container.breakers[make.slug] = CircuitBreaker(
+            clock=clock,
+            failure_threshold=100_000,
+        )
+    return app
 
 
 def main() -> None:
