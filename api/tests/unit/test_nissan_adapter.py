@@ -42,6 +42,7 @@ from tests.support.adapter_contract import (
     assert_adapter_protocol_and_metadata,
     assert_adapter_rejects_challenge_html,
 )
+from tests.support.cassettes import read_cassette
 
 _GEO_90210 = Geo(lat=34.1030032, lon=-118.4104684, precision="ZIP")
 
@@ -694,6 +695,55 @@ def test_nissan_widened_nationwide_fallback_emits_empty_without_pagination() -> 
     assert parsed.vehicles == ()
     assert parsed.total_reported == 0
     assert parsed.total_pages == 1
+
+
+def test_nissan_browse_by_model_exact_match_false_contains_only_requested_model() -> None:
+    """Browse-by-model responses mark every row exactMatch=False yet carry only LEAF/ARIYA VINs."""
+    adapter = NissanAdapter()
+
+    leaf_raw_pages = [
+        read_cassette("nissan", "leaf_90210_p1.json"),
+        read_cassette("nissan", "leaf_90210_p2.json"),
+    ]
+    leaf_rows = [
+        row
+        for raw in leaf_raw_pages
+        for row in json.loads(raw)["data"]["Inventory"]["getInventory"]["models"]
+    ]
+    assert len(leaf_rows) == 24
+    assert all(row.get("exactMatch") is False for row in leaf_rows)
+    assert {row.get("modelName") for row in leaf_rows} == {"Nissan LEAF"}
+    leaf_parsed = adapter.parse(
+        [
+            UpstreamResponse(
+                status_code=200, headers={"content-type": "application/json"}, body=raw
+            )
+            for raw in leaf_raw_pages
+        ],
+        _query(model=_leaf_model(), radius_mi=25),
+    )
+    assert len(leaf_parsed.vehicles) == 24
+    assert leaf_parsed.drift == ()
+    assert all(v.vin.startswith(("JN1", "1N4")) for v in leaf_parsed.vehicles)
+
+    ariya_raw = read_cassette("nissan", "ariya_90210_p1.json")
+    ariya_rows = json.loads(ariya_raw)["data"]["Inventory"]["getInventory"]["models"]
+    assert len(ariya_rows) == 3
+    assert all(row.get("exactMatch") is False for row in ariya_rows)
+    assert {row.get("modelName") for row in ariya_rows} == {"Nissan ARIYA"}
+    ariya_resp = UpstreamResponse(
+        status_code=200, headers={"content-type": "application/json"}, body=ariya_raw
+    )
+    ariya_parsed = adapter.parse([ariya_resp], _query(model=_ariya_model(), radius_mi=100))
+    assert len(ariya_parsed.vehicles) == 3
+    assert ariya_parsed.drift == ()
+    assert all(v.vin.startswith("JN8") for v in ariya_parsed.vehicles)
+
+    # Cross-model guard: ARIYA rows fed to a LEAF query are dropped with WRONG_MODEL_ROW drift.
+    cross = adapter.parse([ariya_resp], _query(model=_leaf_model(), radius_mi=100))
+    assert cross.vehicles == ()
+    assert len(cross.drift) == 3
+    assert {obs.kind for obs in cross.drift} == {"WRONG_MODEL_ROW"}
 
 
 def test_nissan_rejects_untrusted_image_and_sticker_hosts() -> None:

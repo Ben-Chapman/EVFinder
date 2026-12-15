@@ -750,7 +750,7 @@ class NissanAdapter:
 
     def _graphql_url(self) -> str:
         if self._relay is not None:
-            return f"{self._relay.url.rstrip('/')}{NISSAN_RELAY_PATH}"
+            return f"{self._relay.url}{NISSAN_RELAY_PATH}"
         return NISSAN_GRAPHQL_URL
 
     def _headers(self) -> dict[str, str]:
