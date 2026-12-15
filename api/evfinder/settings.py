@@ -26,7 +26,11 @@ from urllib.parse import urlsplit
 from pydantic import Field, SecretStr, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
-from evfinder.upstream.visitor import DEFAULT_BROWSER_USER_AGENT, sendable_user_agent
+from evfinder.upstream.visitor import (
+    DEFAULT_BROWSER_USER_AGENT,
+    MAX_USER_AGENT_LENGTH,
+    sendable_user_agent,
+)
 
 _HEADER_TOKEN = re.compile(r"^[!#$%&'*+.^_`|~0-9A-Za-z-]+$")
 _DISALLOWED_URL_CHARS_RE = re.compile(r"[\s\x00-\x1f\x7f;,]")
@@ -254,7 +258,8 @@ class Settings(BaseSettings):
             raise SettingsError("EVF_RELAY_KEY must not contain whitespace or control characters.")
         if sendable_user_agent(self.browser_user_agent) != self.browser_user_agent:
             raise SettingsError(
-                "EVF_BROWSER_USER_AGENT must be printable ASCII, trimmed and at most 512 characters."
+                "EVF_BROWSER_USER_AGENT must be printable ASCII, trimmed and at most "
+                f"{MAX_USER_AGENT_LENGTH} characters."
             )
         return self
 

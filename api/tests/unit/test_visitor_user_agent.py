@@ -24,16 +24,18 @@ import httpx2
 import pytest
 from starlette.types import Receive, Scope, Send
 
+from evfinder.app import create_app
 from evfinder.clock import FixedClock
 from evfinder.core.visitor_context import VisitorUserAgentMiddleware
 from evfinder.settings import Settings, SettingsError
 from evfinder.upstream.client import Httpx2Transport
-from evfinder.upstream.types import UpstreamRequest
+from evfinder.upstream.types import UpstreamRequest, UpstreamResponse
 from evfinder.upstream.visitor import (
     DEFAULT_BROWSER_USER_AGENT,
     bind_visitor_user_agent,
     visitor_user_agent,
 )
+from tests.conftest import RecordingTransport, json_upstream_response, make_test_settings
 
 VISITOR_UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 Safari/605.1.15"
 CONFIGURED_UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/160.0.0.0 Safari/537.36"
@@ -123,6 +125,89 @@ async def test_middleware_forwards_only_the_incoming_user_agent(fixed_clock: Fix
     assert "accept-language" not in sent
     # The binding ends with the request: later background work sees no visitor.
     assert visitor_user_agent() is None
+
+
+async def test_a_refused_visitor_ua_retries_once_with_the_configured_ua(
+    fixed_clock: FixedClock,
+) -> None:
+    """A non-browser visitor UA must not fail the make (or trip its breaker) for other visitors."""
+    seen: list[str] = []
+
+    def handler(req: httpx2.Request) -> httpx2.Response:
+        seen.append(req.headers["user-agent"])
+        return httpx2.Response(403 if req.headers["user-agent"].startswith("curl/") else 200)
+
+    client = httpx2.AsyncClient(transport=httpx2.MockTransport(handler))
+    transport = Httpx2Transport(
+        clock=fixed_clock, version="2.0.0", client=client, browser_user_agent=CONFIGURED_UA
+    )
+    post = UpstreamRequest(
+        method="POST",
+        url="https://inventory.example.invalid/graphql",
+        json_body={},
+        idempotent=False,
+        forward_user_agent=True,
+    )
+    with bind_visitor_user_agent("curl/8.5.0"):
+        assert (await transport.send(post)).status_code == 200
+    assert seen == ["curl/8.5.0", CONFIGURED_UA]
+
+    # The configured UA refused too is a genuine 403: no further attempts.
+    seen.clear()
+    refusing = Httpx2Transport(
+        clock=fixed_clock, version="2.0.0", client=client, browser_user_agent="curl/configured"
+    )
+    with bind_visitor_user_agent("curl/8.5.0"):
+        assert (await refusing.send(post)).status_code == 403
+    assert seen == ["curl/8.5.0", "curl/configured"]
+
+    with pytest.raises(ValueError, match="exclusive"):
+        UpstreamRequest(
+            method="GET",
+            url="https://inventory.example.invalid/v1",
+            forward_user_agent=True,
+            fallback_user_agent="EVFinder/2.0",
+        )
+
+
+async def test_the_app_binds_each_concurrent_visitor_to_its_own_upstream_calls(
+    fixed_clock: FixedClock,
+) -> None:
+    """create_app wires the binding; overlapping requests never see each other's UA."""
+    gate = asyncio.Event()
+    both_in_flight = asyncio.Event()
+    seen: list[str | None] = []
+
+    async def handler(_req: UpstreamRequest, _t: float | None) -> UpstreamResponse:
+        seen.append(visitor_user_agent())
+        if len(seen) == 2:
+            both_in_flight.set()
+        await gate.wait()
+        return json_upstream_response(
+            {"data": {"page": 1, "pageSize": 24, "total": 0, "totalPages": 1, "items": []}}
+        )
+
+    app = create_app(
+        settings=make_test_settings(), clock=fixed_clock, transport=RecordingTransport(handler)
+    )
+    other_ua = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Mobile/15E148"
+    async with httpx2.AsyncClient(
+        transport=httpx2.ASGITransport(app=app), base_url="http://testserver"
+    ) as client:
+        tasks = [
+            asyncio.create_task(
+                client.get(
+                    f"/api/v1/inventory/hyundai/ioniq-5?zip={zip_code}&radius=30",
+                    headers={"User-Agent": ua},
+                )
+            )
+            for zip_code, ua in [("90210", VISITOR_UA), ("10001", other_ua)]
+        ]
+        await asyncio.wait_for(both_in_flight.wait(), timeout=5)
+        gate.set()
+        resps = await asyncio.gather(*tasks)
+    assert [r.status_code for r in resps] == [200, 200]
+    assert sorted(ua or "" for ua in seen) == sorted([VISITOR_UA, other_ua])
 
 
 def test_browser_user_agent_setting_defaults_to_desktop_chrome_and_rejects_unsendable(

@@ -591,6 +591,7 @@ async def _async_main(args: argparse.Namespace) -> int:
                     headers=headers,
                     json_body=body_obj,
                     max_retries=0,
+                    forward_user_agent=adapter is not None and adapter.policy.forward_user_agent,
                 )
             ]
         else:
