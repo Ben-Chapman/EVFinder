@@ -351,17 +351,47 @@ class MakeProbeResult:
     error: str | None = None
 
 
+def _validate_nissan_probe_body(body: bytes) -> str | None:
+    """Flag GraphQL errors or empty 90210 matches so rotated Nissan modelCodes trigger an alert."""
+    try:
+        payload = json.loads(body.decode("utf-8"))
+    except UnicodeDecodeError, json.JSONDecodeError:
+        return None
+    if not isinstance(payload, dict):
+        return None
+    if payload.get("errors"):
+        return "NISSAN_GRAPHQL_ERROR"
+    data = payload.get("data")
+    if isinstance(data, dict) and "Inventory" in data:
+        inventory = data.get("Inventory")
+        inv = inventory.get("getInventory") if isinstance(inventory, dict) else None
+        if not isinstance(inv, dict):
+            return "NISSAN_INVALID_INVENTORY_PAYLOAD"
+        total = inv.get("totalMatches")
+        models = inv.get("models")
+        if total == 0 or (isinstance(models, list) and len(models) == 0):
+            return "NISSAN_EMPTY_OR_UNKNOWN_MODEL_CODE"
+    return None
+
+
 async def _send_probe(
     transport: UpstreamTransport,
     request: UpstreamRequest,
     *,
     read_timeout: float,
+    make: str | None = None,
 ) -> tuple[int | None, bool, float, int, str | None]:
     started = time.perf_counter()
     try:
         resp = await transport.send(request, read_timeout=read_timeout)
         elapsed_ms = round((time.perf_counter() - started) * 1000.0, 2)
-        return resp.status_code, (200 <= resp.status_code < 300), elapsed_ms, len(resp.body), None
+        ok = 200 <= resp.status_code < 300
+        err: str | None = None
+        if ok and make == "nissan":
+            err = _validate_nissan_probe_body(resp.body)
+            if err is not None:
+                ok = False
+        return resp.status_code, ok, elapsed_ms, len(resp.body), err
     except UpstreamStatusError as exc:
         elapsed_ms = round((time.perf_counter() - started) * 1000.0, 2)
         return exc.status_code, False, elapsed_ms, 0, type(exc).__name__
@@ -472,7 +502,7 @@ async def run_probe_egress(
     legacy_results: list[MakeProbeResult] = []
     for make, req in legacy_probes:
         status, ok, latency_ms, size, err = await _send_probe(
-            transport, req, read_timeout=read_timeout
+            transport, req, read_timeout=read_timeout, make=make
         )
         legacy_results.append(
             MakeProbeResult(

@@ -84,18 +84,18 @@ async def test_probe_egress_all_pass_recommends_httpx2_default() -> None:
         sleep_fn=fake_sleep,
     )
 
-    # 3 UA profiles * 2 rounds * 2 endpoints = 12 Ford requests + 13 makes = 25 total.
-    assert len(transport.requests) == 25
-    assert len(sleeps) == 25
+    # 3 UA profiles * 2 rounds * 2 endpoints = 12 Ford requests + 14 makes = 26 total.
+    assert len(transport.requests) == 26
+    assert len(sleeps) == 26
     assert report["gate1_ford_ua"]["recommendation"] == "use_httpx2_default_ua"
     assert report["summary"]["fordGatePassed"] is True
-    assert report["summary"]["legacyMakesTotal"] == 13
-    assert report["summary"]["legacyMakesPassed"] == 13
+    assert report["summary"]["legacyMakesTotal"] == 14
+    assert report["summary"]["legacyMakesPassed"] == 14
     assert report["summary"]["legacyMakesFailed"] == []
 
     # Verify real Gate 2 upstream probe contracts across legacy makes (UPS-006).
     by_make = dict(probe_egress.build_legacy_make_probes())
-    assert len(by_make) == 13
+    assert len(by_make) == 14
 
     # Hyundai probe comes directly from HyundaiAdapter.build_requests (no duplicated payload).
     cfg = Settings(env="test", edge_auth_enabled=False)
@@ -182,6 +182,15 @@ async def test_probe_egress_all_pass_recommends_httpx2_default() -> None:
     assert "brand: MI" in mini_req.json_body["query"]
     assert mini_req.json_body["variables"]["filter"]["fuelTypes"] == ["E"]
     assert "pagination" in mini_req.json_body["variables"]
+
+    # Nissan queries GraphQL getInventory with ZIP-resolved coordinates and modelCodes.
+    nissan_req = by_make["nissan"]
+    assert nissan_req.method == "POST"
+    assert nissan_req.url == "https://graphql.nissanusa.com/graphql"
+    assert not {"referer", "origin"} & {h.lower() for h in nissan_req.headers}
+    assert nissan_req.json_body is not None
+    assert nissan_req.json_body["operationName"] == "getInventory"
+    assert nissan_req.json_body["variables"]["modelCodes"]
 
     # Subaru probes only the dealer-distance lookup (one GET, no inventory POST, no forged headers).
     subaru_req = by_make["subaru"]
@@ -353,6 +362,50 @@ class _SyntheticProbeAdapter:
     ) -> ParsedDetail | None:
         del vin, ref, transport, clock, model, read_timeout
         return None
+
+
+async def test_probe_egress_flags_nissan_unknown_or_empty_model_code() -> None:
+    def empty_nissan_handler(req: UpstreamRequest) -> UpstreamResponse:
+        if "nissanusa.com" in req.url:
+            body = json.dumps(
+                {
+                    "data": {
+                        "Inventory": {
+                            "getInventory": {
+                                "totalMatches": 0,
+                                "models": [],
+                            }
+                        }
+                    }
+                }
+            ).encode("utf-8")
+            return UpstreamResponse(status_code=200, headers={}, body=body)
+        return UpstreamResponse(status_code=200, headers={}, body=b'{"ok":true}')
+
+    report = await probe_egress.run_probe_egress(
+        transport=_StubTransport(empty_nissan_handler),
+        clock=FixedClock(datetime(2026, 12, 14, 15, 0, tzinfo=UTC)),
+        ford_rounds=1,
+    )
+    assert report["summary"]["legacyMakesFailed"] == ["nissan"]
+    nissan_entry = next(r for r in report["gate2_legacy_makes"] if r["make"] == "nissan")
+    assert nissan_entry["ok"] is False
+    assert nissan_entry["error"] == "NISSAN_EMPTY_OR_UNKNOWN_MODEL_CODE"
+
+    def gql_error_nissan_handler(req: UpstreamRequest) -> UpstreamResponse:
+        if "nissanusa.com" in req.url:
+            body = json.dumps({"errors": [{"message": "Invalid modelCode"}]}).encode("utf-8")
+            return UpstreamResponse(status_code=200, headers={}, body=body)
+        return UpstreamResponse(status_code=200, headers={}, body=b'{"ok":true}')
+
+    err_report = await probe_egress.run_probe_egress(
+        transport=_StubTransport(gql_error_nissan_handler),
+        clock=FixedClock(datetime(2026, 12, 14, 15, 0, tzinfo=UTC)),
+        ford_rounds=1,
+    )
+    assert err_report["summary"]["legacyMakesFailed"] == ["nissan"]
+    err_entry = next(r for r in err_report["gate2_legacy_makes"] if r["make"] == "nissan")
+    assert err_entry["error"] == "NISSAN_GRAPHQL_ERROR"
 
 
 async def test_probe_egress_reuses_newly_registered_adapters_without_duplication() -> None:
