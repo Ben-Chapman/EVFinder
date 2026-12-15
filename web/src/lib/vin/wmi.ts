@@ -48,6 +48,9 @@ export const WMI_TABLE: WmiTable = Object.freeze({
 	'1GC': ['chevrolet'],
 	'1GN': ['chevrolet'],
 	'3GN': ['chevrolet'],
+	// Honda Prologue is built by GM at Ramos Arizpe, Mexico: its VINs carry GM's 3GP plant code, not a Honda WMI.
+	// 3GP is not used by any registered Chevrolet BEV (those are 3GN/1GN), so it maps to Honda alone.
+	'3GP': ['honda'],
 	// Mercedes-Benz: Germany/Hungary/etc. (W1K cars, W1N SUVs, WDD/WDC legacy), Tuscaloosa AL (4JG SUVs, 55S cars)
 	W1K: ['mercedes-benz'],
 	W1N: ['mercedes-benz'],

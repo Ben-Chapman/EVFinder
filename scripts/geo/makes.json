@@ -94,6 +94,16 @@
       "stopTokens": ["gmc"]
     },
     {
+      "slug": "honda",
+      "include": false,
+      "note": "Honda reports exact dealer coordinates (UPS-011); no Overture registry needed.",
+      "brandPatterns": ["\\bhonda\\b"],
+      "namePatterns": ["\\bhonda\\b"],
+      "websitePatterns": ["honda"],
+      "excludeNamePatterns": [],
+      "stopTokens": ["honda"]
+    },
+    {
       "slug": "hyundai",
       "include": true,
       "brandPatterns": ["\\bhyundai\\b"],

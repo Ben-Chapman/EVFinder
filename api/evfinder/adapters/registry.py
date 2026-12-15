@@ -32,6 +32,7 @@ from evfinder.adapters.bmw import BmwAdapter
 from evfinder.adapters.ford import FordAdapter
 from evfinder.adapters.genesis import GenesisAdapter
 from evfinder.adapters.gm_aec import CadillacAdapter, ChevroletAdapter, GmcAdapter
+from evfinder.adapters.honda import HondaAdapter
 from evfinder.adapters.hyundai import HyundaiAdapter
 from evfinder.adapters.kia import KiaAdapter
 from evfinder.adapters.mercedes_benz import MercedesBenzAdapter
@@ -52,6 +53,7 @@ REGISTERED_ADAPTERS: tuple[AdapterFactory, ...] = (
     FordAdapter,
     GenesisAdapter,
     GmcAdapter,
+    HondaAdapter,
     HyundaiAdapter,
     KiaAdapter,
     MercedesBenzAdapter,

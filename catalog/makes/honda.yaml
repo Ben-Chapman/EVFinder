@@ -1,0 +1,20 @@
+# Make catalog entry (CAT-001). Validated by catalog.schema.json.
+slug: honda
+name: "Honda"
+brandColor: "#cc0000"
+adapter: honda
+availability:
+  enabled: true
+models:
+  - slug: "prologue"
+    displayName: "Prologue"
+    bodyStyle: "SUV"
+    lifecycle: winding-down
+    commercial: false
+    supportedYears: [2025, 2026]
+    showcase:
+      - {file: "2025-honda-prologue-1", focus: "50% 60%"}
+    aliases: ["prologue", "honda prologue"]
+    upstream:
+      modelGroup: "prologue"
+    capabilities: {hasDetail: false, hasWindowSticker: false, hasDealerVdp: true, needsGeo: false}
