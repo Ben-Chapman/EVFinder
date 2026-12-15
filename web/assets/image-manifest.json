@@ -1134,6 +1134,53 @@
         }
       }
     },
+    "2025-honda-prologue-1": {
+      "sourceSha256": "164df0c826c26d35cf09b3b42c603113558fe43b49bfa29be80dfc601a4c6dc8",
+      "renditions": {
+        "480": {
+          "avif": {
+            "sha256": "5e04163fbdd749957d42394fde24bd5934e29e43b648b82dee16efc5d7e938d9",
+            "bytes": 20430,
+            "quality": 60,
+            "ssim2": 76.21
+          },
+          "webp": {
+            "sha256": "e477ba6842501028fee3df20a723b0e0db4673e1b1764b81ac2bf8218639d2e7",
+            "bytes": 22522,
+            "quality": 70,
+            "ssim2": 72.22
+          }
+        },
+        "960": {
+          "avif": {
+            "sha256": "d229d94d2decd6fbb3e0af0400a66372c63a407eb52f6c85f5391ee299e43a2f",
+            "bytes": 53102,
+            "quality": 56,
+            "ssim2": 75.41
+          },
+          "webp": {
+            "sha256": "e5a1e67c07017f5997ead2e145d115801ccedc1e973f72d89f4cce308b05a012",
+            "bytes": 66828,
+            "quality": 76,
+            "ssim2": 73.07
+          }
+        },
+        "1600": {
+          "avif": {
+            "sha256": "d229d94d2decd6fbb3e0af0400a66372c63a407eb52f6c85f5391ee299e43a2f",
+            "bytes": 53102,
+            "quality": 56,
+            "ssim2": 75.41
+          },
+          "webp": {
+            "sha256": "e5a1e67c07017f5997ead2e145d115801ccedc1e973f72d89f4cce308b05a012",
+            "bytes": 66828,
+            "quality": 76,
+            "ssim2": 73.07
+          }
+        }
+      }
+    },
     "2025-hyundai-ioniq5n-1": {
       "sourceSha256": "658c881a661f67b8b6cce05e566cdb1c3ed0c5f0f030bd921725dbe90ecabdea",
       "renditions": {

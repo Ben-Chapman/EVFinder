@@ -31,6 +31,7 @@ from typing import Any
 from urllib.parse import urlsplit
 
 from evfinder.adapters.base import (
+    MALFORMED_PAGE,
     AdapterCapabilities,
     AdapterQuery,
     DriftObservation,
@@ -66,8 +67,8 @@ MAX_DEALERS = 50
 _IMAGE_PATH_PREFIX = "/platform/api/v4/images/Exterior/"
 _MALFORMED_RECORD = "MALFORMED_RECORD"
 _HTML_DOC_RE = re.compile(r"^\s*(?:<!doctype\s+html|<html\b|<head\b|<body\b)", re.IGNORECASE)
-_AWD_RE = re.compile(r"^\s*awd\b", re.IGNORECASE)
-_FWD_RE = re.compile(r"^\s*(?:2wd|fwd)\b", re.IGNORECASE)
+_AWD_RE = re.compile(r"\bawd\b", re.IGNORECASE)
+_FWD_RE = re.compile(r"\b(?:2wd|fwd)\b", re.IGNORECASE)
 _DIGITS_RE = re.compile(r"\D+")
 
 _HONDA_MSRP_DISCLAIMER = (
@@ -140,7 +141,7 @@ def _dealer_url(raw: Any) -> str | None:
     return url if urlsplit(url).hostname else None
 
 
-def _parse_dealer(rec: dict[str, Any]) -> tuple[RawDealer, float | None] | None:
+def _parse_dealer(rec: dict[str, Any]) -> tuple[str, RawDealer, float | None] | None:
     code = _clean_str(rec.get("DealerNumber"))
     name = _clean_str(rec.get("Name"))
     if code is None or name is None:
@@ -158,7 +159,7 @@ def _parse_dealer(rec: dict[str, Any]) -> tuple[RawDealer, float | None] | None:
         lon=_float_or_none(rec.get("Longitude")),
     )
     miles = _float_or_none(rec.get("DrivingDistanceMiles"))
-    return dealer, (round(miles, 2) if miles is not None and miles >= 0 else None)
+    return code, dealer, (round(miles, 2) if miles is not None and miles >= 0 else None)
 
 
 def _drivetrain(marketing_name: str | None, highlight: str | None) -> tuple[Drivetrain, str]:
@@ -190,7 +191,7 @@ class HondaAdapter:
         provides_dealer_coordinates=True,
         distance_ordered=True,
         supports_vin_only_detail=False,
-        unreported_fields=("upstreamDaysOnLot", "advertisedPrice"),
+        unreported_fields=("pricing.advertised", "upstreamDaysOnLot"),
         allowed_transports=("server",),
         image_hosts=(HONDA_ORIGIN,),
     )
@@ -288,37 +289,43 @@ class HondaAdapter:
 
         for idx, resp in enumerate(responses):
             _check_not_challenge(resp)
-            if resp.status_code != 200:
-                raise UpstreamStatusError(resp.status_code)
-            payload = resp.json()
-            if not isinstance(payload, dict):
-                raise UpstreamPayloadError("Honda inventory response must be a JSON object.")
-            dealers_raw = payload.get("dealers")
-            groups = payload.get("inventory")
-            if payload.get("IsValidZip") is False:
+            try:
+                if resp.status_code != 200:
+                    raise UpstreamStatusError(resp.status_code)
+                payload = resp.json()
+                if not isinstance(payload, dict):
+                    raise UpstreamPayloadError("Honda inventory response must be a JSON object.")
+                if payload.get("IsValidZip") is False:
+                    continue
+                dealers_raw = payload.get("dealers")
+                groups = payload.get("inventory")
+                if not isinstance(dealers_raw, list) or not isinstance(groups, list):
+                    raise UpstreamPayloadError(
+                        "Honda inventory response lacks dealers or inventory."
+                    )
+            except UpstreamStatusError, UpstreamPayloadError:
+                # UPS-004: only the first (newest) year is mandatory; later years degrade.
+                if idx == 0:
+                    raise
+                drift.append(DriftObservation(kind=MALFORMED_PAGE, value=str(idx + 1)))
                 continue
-            if not isinstance(dealers_raw, list) or not isinstance(groups, list):
-                raise UpstreamPayloadError("Honda inventory response lacks dealers or inventory.")
 
-            dealers: dict[str, tuple[RawDealer, float]] = {}
-            farthest_in_radius = False
+            dealers: dict[str, tuple[RawDealer, float | None]] = {}
+            far_dealer = False
             for d_idx, rec in enumerate(dealers_raw):
                 parsed_dealer = _parse_dealer(_as_dict(rec))
                 if parsed_dealer is None:
                     drift.append(DriftObservation(kind=_MALFORMED_RECORD, value=f"dealer:{d_idx}"))
                     continue
-                dealer, miles = parsed_dealer
+                code, dealer, miles = parsed_dealer
                 if miles is None:
-                    drift.append(
-                        DriftObservation(kind="MISSING_DEALER_DISTANCE", value=str(dealer.raw_code))
-                    )
+                    # Keep it: the pipeline's haversine fallback places it (UPS-008, RES-005).
+                    drift.append(DriftObservation(kind="MISSING_DEALER_DISTANCE", value=code))
+                elif miles > radius:
+                    far_dealer = True
                     continue
-                if miles <= radius:
-                    assert dealer.raw_code is not None
-                    dealers[dealer.raw_code] = (dealer, miles)
-            if len(dealers_raw) >= MAX_DEALERS and len(dealers) == len(dealers_raw):
-                farthest_in_radius = True
-            capped = capped or farthest_in_radius
+                dealers[code] = (dealer, miles)
+            capped = capped or (len(dealers_raw) >= MAX_DEALERS and not far_dealer)
 
             models = _as_dict(payload.get("models"))
             for g_idx, rec in enumerate(groups):
@@ -333,15 +340,13 @@ class HondaAdapter:
                 if known is None:
                     continue
                 vehicles.extend(
-                    self._parse_group(
-                        rec, models=models, dealer=known, slug=q.model.slug, seen=seen, drift=drift
-                    )
+                    self._parse_group(rec, models=models, dealer=known, seen=seen, drift=drift)
                 )
 
         vehicles.sort(key=lambda v: (v.distance_miles is None, v.distance_miles or 0.0))
         return ParsedInventory(
             vehicles=tuple(vehicles),
-            total_reported=len(vehicles),
+            total_reported=None if capped else len(vehicles),
             total_pages=1,
             window_capped=capped,
             drift=tuple(drift),
@@ -352,8 +357,7 @@ class HondaAdapter:
         rec: dict[str, Any],
         *,
         models: dict[str, Any],
-        dealer: tuple[RawDealer, float],
-        slug: str,
+        dealer: tuple[RawDealer, float | None],
         seen: set[str],
         drift: list[DriftObservation],
     ) -> list[RawVehicle]:
@@ -426,7 +430,6 @@ class HondaAdapter:
                     attribution=None,
                 )
             )
-        del slug
         return out
 
     @staticmethod

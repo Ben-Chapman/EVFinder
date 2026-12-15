@@ -1,1 +1,22 @@
-{"dealers":[{"DealerNumber":"208958","Name":"Juneau Honda","Address":"8602 Teal St","City":"Juneau","State":"AK","ZipCode":"998018054","Phone":"9077891386 ","WebAddress":"","Latitude":58.361122,"Longitude":-134.57433,"DealerDistanceMiles":null,"DrivingDistanceMiles":184.0,"ASARanking":""}],"inventory":[],"models":{},"ZipCodeSent":"99950","IsValidZip":true}
+{
+  "IsValidZip": true,
+  "ZipCodeSent": "99950",
+  "dealers": [
+    {
+      "ASARanking": "",
+      "Address": "8602 Teal St",
+      "City": "Juneau",
+      "DealerDistanceMiles": null,
+      "DealerNumber": "208958",
+      "DrivingDistanceMiles": 184.0,
+      "Latitude": 58.361122,
+      "Longitude": -134.57433,
+      "Name": "Juneau Honda",
+      "State": "AK",
+      "WebAddress": "",
+      "ZipCode": "998018054"
+    }
+  ],
+  "inventory": [],
+  "models": {}
+}

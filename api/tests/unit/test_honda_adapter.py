@@ -20,6 +20,7 @@ from datetime import UTC, datetime
 from typing import Any
 
 import pytest
+from pydantic import SecretStr
 
 from evfinder.adapters.base import Adapter, AdapterQuery
 from evfinder.adapters.honda import HONDA_INVENTORY_PATH, HondaAdapter
@@ -28,6 +29,7 @@ from evfinder.clock import FixedClock
 from evfinder.core.observability import DriftTracker
 from evfinder.normalize.geo import GeoResolver
 from evfinder.normalize.pipeline import normalize_inventory
+from evfinder.settings import Settings
 from evfinder.upstream.relay import RELAY_KEY_HEADER, UpstreamRelay
 from evfinder.upstream.types import UpstreamPayloadError, UpstreamResponse, UpstreamStatusError
 from tests.conftest import json_upstream_response
@@ -259,3 +261,165 @@ def test_relay_swaps_origin_adds_key_and_opts_into_visitor_user_agent(catalog: C
     assert all(r.url.startswith("https://automobiles.honda.com/") for r in direct)
     assert all(RELAY_KEY_HEADER not in r.headers for r in direct)
     assert HondaAdapter.policy.forward_user_agent is True
+
+
+def _html_200() -> UpstreamResponse:
+    return UpstreamResponse(
+        status_code=200,
+        headers={"content-type": "text/html"},
+        body=b"<!doctype html><html><body>maintenance</body></html>",
+    )
+
+
+def test_from_settings_uses_the_relay_only_when_configured() -> None:
+    on = HondaAdapter.from_settings(
+        Settings(
+            env="test",
+            edge_auth_enabled=False,
+            relay_url="https://relay.example.workers.dev",
+            relay_key=SecretStr("k-1"),
+        )
+    )
+    off = HondaAdapter.from_settings(Settings(env="test", edge_auth_enabled=False))
+    assert on._url == f"https://relay.example.workers.dev/honda{HONDA_INVENTORY_PATH}"
+    assert off._url == f"https://automobiles.honda.com{HONDA_INVENTORY_PATH}"
+
+
+def test_empty_response_list_parses_to_nothing(catalog: Catalog) -> None:
+    parsed = HondaAdapter().parse([], _query(catalog))
+    assert parsed.vehicles == ()
+    assert parsed.total_reported == 0
+
+
+def test_a_200_html_body_is_a_payload_error_even_on_a_later_year(catalog: Catalog) -> None:
+    adapter = HondaAdapter()
+    good = _resp("prologue_2026_90210.json")
+    with pytest.raises(UpstreamPayloadError):
+        adapter.parse([_html_200()], _query(catalog))
+    with pytest.raises(UpstreamPayloadError):
+        adapter.parse([good, _html_200()], _query(catalog))
+    with pytest.raises(UpstreamPayloadError):
+        adapter.next_requests(_html_200(), _query(catalog), max_pages=3)
+    assert adapter.next_requests(good, _query(catalog), max_pages=3) == []
+
+
+@pytest.mark.parametrize(
+    "later",
+    [
+        json_upstream_response({}, status_code=500),
+        UpstreamResponse(status_code=200, headers={}, body=b"not json"),
+        json_upstream_response([1, 2]),
+        json_upstream_response({"dealers": {}, "inventory": []}),
+    ],
+    ids=["status", "invalid-json", "non-dict", "missing-lists"],
+)
+def test_a_failed_later_year_degrades_to_partial_results(
+    catalog: Catalog, later: UpstreamResponse
+) -> None:
+    adapter = HondaAdapter()
+    first = _resp("prologue_2026_90210.json")
+    alone = adapter.parse([first], _query(catalog, radius=250))
+    parsed = adapter.parse([first, later], _query(catalog, radius=250))
+    assert len(parsed.vehicles) == len(alone.vehicles) > 0
+    assert [(d.kind, d.value) for d in parsed.drift if d.kind == "MALFORMED_PAGE"] == [
+        ("MALFORMED_PAGE", "2")
+    ]
+
+
+def test_a_failed_first_year_still_aborts(catalog: Catalog) -> None:
+    with pytest.raises(UpstreamStatusError):
+        HondaAdapter().parse(
+            [json_upstream_response({}, status_code=500), _resp("prologue_2025_90210.json")],
+            _query(catalog),
+        )
+
+
+def test_dealers_without_a_distance_are_kept_for_the_haversine_fallback(
+    catalog: Catalog,
+) -> None:
+    doc = _doc("prologue_2026_90210.json")
+    code = doc["dealers"][0]["DealerNumber"]
+    doc["dealers"][0]["DrivingDistanceMiles"] = None
+    parsed = HondaAdapter().parse([json_upstream_response(doc)], _query(catalog, radius=250))
+    mine = [v for v in parsed.vehicles if v.dealer is not None and v.dealer.raw_code == code]
+    assert mine
+    assert all(v.distance_miles is None for v in mine)
+    assert ("MISSING_DEALER_DISTANCE", code) in {(d.kind, d.value) for d in parsed.drift}
+
+
+def test_bad_dealer_records_do_not_switch_the_window_cap_off(catalog: Catalog) -> None:
+    doc = _doc("prologue_2026_90210.json")
+    doc["dealers"][0]["DrivingDistanceMiles"] = None
+    doc["dealers"][1] = {"DealerNumber": "", "Name": ""}
+    doc["dealers"][2] = dict(doc["dealers"][3])
+    parsed = HondaAdapter().parse([json_upstream_response(doc)], _query(catalog, radius=250))
+    assert len(doc["dealers"]) == 50
+    assert parsed.window_capped is True
+
+
+def test_a_capped_window_reports_no_total(catalog: Catalog) -> None:
+    adapter = HondaAdapter()
+    capped = adapter.parse([_resp("prologue_2026_90210.json")], _query(catalog, radius=100))
+    open_ = adapter.parse([_resp("prologue_2026_90210.json")], _query(catalog, radius=25))
+    assert capped.total_reported is None
+    assert open_.total_reported == len(open_.vehicles)
+
+
+def test_drivetrain_matches_inside_marketing_names_and_falls_back_to_the_highlight(
+    catalog: Catalog,
+) -> None:
+    doc = _doc("prologue_2026_90210.json")
+    models = doc["models"]
+    awd_id = next(k for k, m in models.items() if m["ModelMarketingName"] == "EX AWD")
+    fwd_id = next(k for k, m in models.items() if m["ModelMarketingName"] == "EX 2WD")
+    by_model: dict[str, set[str]] = {}
+    for g in doc["inventory"]:
+        by_model.setdefault(g["ModelId"], set()).update(v["VIN"] for v in g["VINs"])
+    # An empty highlight feature must not matter when the marketing name already says it.
+    for mid in (awd_id, fwd_id):
+        models[mid]["ModelHighlightFeature"] = ""
+    parsed = HondaAdapter().parse([json_upstream_response(doc)], _query(catalog, radius=250))
+    got = {v.vin: v.drivetrain for v in parsed.vehicles}
+    assert {got[v] for v in by_model[awd_id] if v in got} == {"AWD"}
+    assert {got[v] for v in by_model[fwd_id] if v in got} == {"FWD"}
+
+
+@pytest.mark.parametrize(
+    ("model_year", "kind"), [(2024, None), (2027, "UNLISTED_MODEL_YEAR")], ids=["MY2024", "MY2027"]
+)
+def test_pipeline_drops_pre_window_and_flags_unlisted_model_years(
+    catalog: Catalog, model_year: int, kind: str | None
+) -> None:
+    make = catalog.make("honda")
+    assert make is not None
+    model = make.model("prologue")
+    assert model is not None
+    doc = _doc("prologue_2026_90210.json")
+    for g in doc["inventory"]:
+        g["ModelYear"] = str(model_year)
+    adapter = HondaAdapter()
+    query = _query(catalog, radius=250)
+    parsed = adapter.parse([json_upstream_response(doc)], query)
+    assert parsed.vehicles
+    clock = FixedClock(datetime(2026, 12, 14, 15, 0, tzinfo=UTC))
+    drift = DriftTracker(clock=clock, version="test")
+    resp = normalize_inventory(
+        parsed=parsed,
+        catalog=catalog,
+        make=make,
+        model=model,
+        adapter=adapter,
+        query=query,
+        geo_resolver=GeoResolver(),
+        drift=drift,
+        fetched_at=clock.now(),
+        complete=True,
+        warnings=[],
+    )
+    kinds = {e["driftKind"] for e in drift.events}
+    if kind is None:
+        assert resp.vehicles == []
+        assert "UNLISTED_MODEL_YEAR" not in kinds
+    else:
+        assert resp.vehicles
+        assert kind in kinds
