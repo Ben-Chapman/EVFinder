@@ -111,6 +111,8 @@ def _make_settings(
         edge_auth_secret=SecretStr(edge_auth_secret) if edge_auth_secret else None,
         site_origin="https://theevfinder.com",
         analytics_host="https://plausible.io",
+        relay_url="https://relay.example.com",
+        relay_key=SecretStr("synthetic-relay-key"),
         **extra,  # type: ignore[arg-type]
     )
 

@@ -656,6 +656,8 @@ async def test_security_edge_auth_sec_fetch_site_cf_ip_rate_limit_and_cors(
 ) -> None:
     prod_settings = make_test_settings(
         env="production",
+        relay_url="https://relay.example.com",
+        relay_key="synthetic-relay-key",
         edge_auth_enabled=True,
         edge_auth_header=TEST_AUTH_HEADER,
         edge_auth_secret=TEST_AUTH_TOKEN,

@@ -39,7 +39,7 @@ from __future__ import annotations
 import math
 import re
 from datetime import date, datetime
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, ClassVar
 
 from evfinder.adapters.base import (
     MALFORMED_PAGE,
@@ -680,6 +680,8 @@ class NissanAdapter:
 
     id = "nissan"
     version = "1.0.0"
+    # Akamai blocks cloud egress (§9 Q43): deployed environments must route through the relay.
+    requires_relay: ClassVar[bool] = True
 
     capabilities = AdapterCapabilities(
         needs_geo=True,

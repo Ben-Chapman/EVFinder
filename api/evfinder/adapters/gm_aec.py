@@ -21,7 +21,7 @@ import math
 import re
 from dataclasses import dataclass
 from datetime import date, datetime
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, ClassVar
 from urllib.parse import urlsplit
 
 from evfinder.adapters.base import (
@@ -399,6 +399,8 @@ class GmAecAdapter:
     """Pure shared GM AEC adapter configured per brand (Chevrolet, GMC, Cadillac)."""
 
     version = "1.0.0"
+    # GM AEC is only reachable through the relay from cloud egress (§9 Q41).
+    requires_relay: ClassVar[bool] = True
 
     policy = TermsPolicy(
         max_cache_ttl=3600,

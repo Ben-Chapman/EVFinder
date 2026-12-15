@@ -27,7 +27,7 @@ from __future__ import annotations
 import math
 import re
 from datetime import date
-from typing import Any
+from typing import Any, ClassVar
 from urllib.parse import urlsplit
 
 from evfinder.adapters.base import (
@@ -176,6 +176,8 @@ class HondaAdapter:
 
     id = "honda"
     version = "1.0.0"
+    # Akamai blocks cloud egress (§9 Q43): deployed environments must route through the relay.
+    requires_relay: ClassVar[bool] = True
 
     capabilities = AdapterCapabilities(
         needs_geo=False,
