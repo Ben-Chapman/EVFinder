@@ -67,10 +67,17 @@ export function viewLabel(view: View): 'compare' | 'builds' | 'map' | 'dealers' 
 	return view === 'table' ? 'compare' : view;
 }
 
-function send(eventName: string, props: Record<string, string>): void {
+const VIEW_GOALS = {
+	compare: 'View: Compare',
+	builds: 'View: Builds',
+	map: 'View: Map',
+	dealers: 'View: Dealers'
+} as const;
+
+function send(eventName: string, props?: Record<string, string>): void {
 	if (!enabled) return;
 	try {
-		track(eventName, { props });
+		track(eventName, props ? { props } : {});
 	} catch {
 		// Analytics must never interrupt user flows.
 	}
@@ -86,8 +93,9 @@ export function trackSearch(q: { models: string[]; zip: string; radius: number; 
 	});
 }
 
-export function trackViewSwitch(view: View): void {
-	send('View Switch', { view: viewLabel(view) });
+/** One goal per view, sent when results open on a view and on each switch, so any Plausible plan can count views. */
+export function trackView(view: View): void {
+	send(VIEW_GOALS[viewLabel(view)]);
 }
 
 export function trackComparatorOpen(count: number): void {

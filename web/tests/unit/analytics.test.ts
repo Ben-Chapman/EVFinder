@@ -33,7 +33,7 @@ import {
 	resetAnalyticsForTest,
 	trackComparatorOpen,
 	trackSearch,
-	trackViewSwitch,
+	trackView,
 	viewLabel
 } from '#lib/analytics/plausible.ts';
 
@@ -105,7 +105,7 @@ describe('analytics/plausible', () => {
 		expect(initAnalytics({ hostname: 'theevfinder.com' })).toBe(false);
 		expect(mockInit).toHaveBeenCalledTimes(1);
 
-		trackViewSwitch('map');
+		trackView('map');
 		expect(mockTrack).not.toHaveBeenCalled();
 	});
 
@@ -113,7 +113,7 @@ describe('analytics/plausible', () => {
 		expect(initAnalytics({ hostname: 'localhost' })).toBe(false);
 
 		trackSearch({ models: ['hyundai/ioniq-5'], zip: '90210', radius: 50, view: 'table' });
-		trackViewSwitch('builds');
+		trackView('builds');
 		trackComparatorOpen(2);
 
 		expect(mockTrack).not.toHaveBeenCalled();
@@ -144,15 +144,13 @@ describe('analytics/plausible', () => {
 		});
 
 		for (const [view, expected] of [
-			['table', 'compare'],
-			['builds', 'builds'],
-			['map', 'map'],
-			['dealers', 'dealers']
+			['table', 'View: Compare'],
+			['builds', 'View: Builds'],
+			['map', 'View: Map'],
+			['dealers', 'View: Dealers']
 		] as const) {
-			trackViewSwitch(view);
-			expect(mockTrack).toHaveBeenLastCalledWith('View Switch', {
-				props: { view: expected }
-			});
+			trackView(view);
+			expect(mockTrack).toHaveBeenLastCalledWith(expected, {});
 		}
 
 		trackComparatorOpen(3);
@@ -174,7 +172,7 @@ describe('analytics/plausible', () => {
 		expect(() =>
 			trackSearch({ models: ['kia/ev6'], zip: '10001', radius: 25, view: 'map' })
 		).not.toThrow();
-		expect(() => trackViewSwitch('dealers')).not.toThrow();
+		expect(() => trackView('dealers')).not.toThrow();
 		expect(() => trackComparatorOpen(2)).not.toThrow();
 	});
 });
