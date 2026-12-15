@@ -13,13 +13,16 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""Nissan USA GraphQL inventory adapter (UPS-001, UPS-002, UPS-010, UPS-011).
+"""Nissan USA GraphQL inventory and VIN-detail adapter (UPS-001, UPS-002, UPS-010, UPS-011).
 
 Queries ``https://graphql.nissanusa.com/graphql`` (or the configured Cloudflare relay route
-``POST <relay>/nissan/graphql`` when ``EVF_RELAY_URL`` / ``EVF_RELAY_KEY`` are set) using the
-``getInventory`` GraphQL operation with typed variables only.
+``POST <relay>/nissan/graphql`` when ``EVF_RELAY_URL`` / ``EVF_RELAY_KEY`` are set) using
+``getInventory`` (for ZIP+radius search) and ``getInventoryVehiclesById`` (for standalone
+VIN-only detail), with typed GraphQL variables only.
 
 Key upstream contract details:
+- ``modelNames: ["Nissan LEAF"]`` / ``["Nissan ARIYA"]`` filters cleanly across model years
+  without depending on year-specific numeric ``modelCodes`` that rotate each model year.
 - ``pagination.limit`` is capped at 12 by Nissan (larger values error), so searches paginate via
   ``offset`` up to ``MAX_NISSAN_PAGES`` (10 pages = 120 nearest vehicles). Larger result sets emit
   ``total_pages`` > cap so ``InventoryService`` records ``PAGE_CAP`` and ``complete=False``.
@@ -36,7 +39,7 @@ from __future__ import annotations
 import math
 import re
 from datetime import date, datetime
-from typing import TYPE_CHECKING, Any, Protocol
+from typing import TYPE_CHECKING, Any
 from urllib.parse import urlsplit
 
 from evfinder.adapters.base import (
@@ -50,21 +53,27 @@ from evfinder.adapters.base import (
     RawVehicle,
     TermsPolicy,
 )
+from evfinder.adapters.detail_ref import encode_detail_ref
 from evfinder.catalog.models import CatalogModel
 from evfinder.clock import Clock
 from evfinder.core.validation import normalize_vin
 from evfinder.normalize.formatters import (
+    format_currency,
     normalize_hex_color,
     normalize_https_url,
     parse_iso_date,
 )
 from evfinder.schemas.models import (
     AvailabilityStatus,
+    DetailItem,
+    DetailMedia,
     Drivetrain,
     Links,
     Media,
     MediaPrimary,
+    Section,
 )
+from evfinder.upstream.relay import RELAY_KEY_HEADER, UpstreamRelay
 from evfinder.upstream.types import (
     UpstreamPayloadError,
     UpstreamRequest,
@@ -82,13 +91,25 @@ NISSAN_TERMS_URL = "https://www.nissanusa.com/legal-terms.html"
 NISSAN_IMAGE_HOST = "https://www.nissanusa.com"
 NISSAN_RELAY_PATH = "/nissan/graphql"
 
-# Matches evfinder.upstream.relay.RELAY_KEY_HEADER; replaced by direct import once relay merges.
-RELAY_KEY_HEADER = "X-EVF-Relay-Key"
-
 MAX_NISSAN_PAGE_SIZE = 12
 DEFAULT_NISSAN_PAGE_SIZE = 12
 # 10 pages * 12 = 120 nearest vehicles; keeps worst-case searches bounded and polite.
 MAX_NISSAN_PAGES = 10
+
+# Geographic center of the contiguous US for VIN-only detail queries (the GraphQL schema requires
+# a Geolocation variable even on getInventoryVehiclesById; distance is never surfaced from detail).
+_DETAIL_LOCATION: dict[str, Any] = {
+    "latitude": 39.8283,
+    "longitude": -98.5795,
+    "postalCode": "66952",
+}
+
+_MODEL_SLUG_BY_NAME: dict[str, str] = {
+    "nissan leaf": "leaf",
+    "leaf": "leaf",
+    "nissan ariya": "ariya",
+    "ariya": "ariya",
+}
 
 _NISSAN_DISCLAIMER = (
     "Prices, colors, materials, equipment, specifications, and vehicle availability are subject "
@@ -125,43 +146,7 @@ _LOCATION_STATUS_MAP: dict[str, tuple[AvailabilityStatus, str]] = {
     "order": ("IN_PRODUCTION", "In Production"),
 }
 
-_GET_INVENTORY_QUERY = """
-query getInventory($market: Market!, $showAllFilters: Boolean, $dealerId: String, $modelCodes: [String], $versionCodes: [String], $modelNames: [String], $versionNames: [String], $location: Geolocation!, $queryFilters: [InventoryFilterQuery!]!, $pagination: PaginationInput, $radius: Int, $sortMode: InventorySortModeEnum, $mustHaveService: DealerServiceFlagEnum) {
-  Inventory {
-    getInventory(
-      market: $market
-      showAllFilters: $showAllFilters
-      dealerId: $dealerId
-      modelCodes: $modelCodes
-      versionCodes: $versionCodes
-      modelNames: $modelNames
-      versionNames: $versionNames
-      location: $location
-      queryFilters: $queryFilters
-      pagination: $pagination
-      radius: $radius
-      sortMode: $sortMode
-      mustHaveService: $mustHaveService
-    ) {
-      searchRadius
-      totalMatches
-      exactMatches
-      closeMatches
-      offset
-      totalPrice {
-        id
-        minValue
-        maxValue
-        type
-        __typename
-      }
-      filters {
-        id
-        type
-        values
-        __typename
-      }
-      models {
+_MODEL_FIELDS = """
         engine {
           driveTrain
           fuelType
@@ -298,21 +283,73 @@ query getInventory($market: Market!, $showAllFilters: Boolean, $dealerId: String
           __typename
         }
         __typename
-      }
-      __typename
-    }
-    __typename
-  }
-}
 """.strip()
 
+_GET_INVENTORY_QUERY = f"""
+query getInventory($market: Market!, $showAllFilters: Boolean, $dealerId: String, $modelCodes: [String], $versionCodes: [String], $modelNames: [String], $versionNames: [String], $location: Geolocation!, $queryFilters: [InventoryFilterQuery!]!, $pagination: PaginationInput, $radius: Int, $sortMode: InventorySortModeEnum, $mustHaveService: DealerServiceFlagEnum) {{
+  Inventory {{
+    getInventory(
+      market: $market
+      showAllFilters: $showAllFilters
+      dealerId: $dealerId
+      modelCodes: $modelCodes
+      versionCodes: $versionCodes
+      modelNames: $modelNames
+      versionNames: $versionNames
+      location: $location
+      queryFilters: $queryFilters
+      pagination: $pagination
+      radius: $radius
+      sortMode: $sortMode
+      mustHaveService: $mustHaveService
+    ) {{
+      searchRadius
+      totalMatches
+      exactMatches
+      closeMatches
+      offset
+      totalPrice {{
+        id
+        minValue
+        maxValue
+        type
+        __typename
+      }}
+      filters {{
+        id
+        type
+        values
+        __typename
+      }}
+      models {{
+        {_MODEL_FIELDS}
+      }}
+      __typename
+    }}
+    __typename
+  }}
+}}
+""".strip()
 
-class _RelayLike(Protocol):
-    @property
-    def url(self) -> str: ...
-
-    @property
-    def key(self) -> str: ...
+_GET_INVENTORY_BY_ID_QUERY = f"""
+query getInventoryVehiclesById($market: Market!, $inventoryIds: [String!], $location: Geolocation!, $pagination: PaginationInput) {{
+  Inventory {{
+    getInventoryVehiclesById(
+      market: $market
+      inventoryIds: $inventoryIds
+      location: $location
+      pagination: $pagination
+    ) {{
+      totalMatches
+      models {{
+        {_MODEL_FIELDS}
+      }}
+      __typename
+    }}
+    __typename
+  }}
+}}
+""".strip()
 
 
 def _as_dict(val: Any) -> dict[str, Any]:
@@ -400,13 +437,33 @@ def _window_sticker_url(raw: Any) -> str | None:
     return url
 
 
-def _extract_media(item: dict[str, Any]) -> Media:
-    ext = _as_dict(_as_dict(item.get("fallbackExteriorImage")).get("srcSet"))
+def _first_srcset_url(media_node: Any) -> str | None:
+    src_set = _as_dict(_as_dict(media_node).get("srcSet"))
     for key in ("large", "medium", "small"):
-        url = _nissan_image_url(ext.get(key))
+        url = _nissan_image_url(src_set.get(key))
         if url is not None:
-            return Media(primary=MediaPrimary(url=url, kind="RENDER"), hotlink_only=True)
+            return url
+    return None
+
+
+def _extract_media(item: dict[str, Any]) -> Media:
+    url = _first_srcset_url(item.get("fallbackExteriorImage"))
+    if url is not None:
+        return Media(primary=MediaPrimary(url=url, kind="RENDER"), hotlink_only=True)
     return Media(hotlink_only=True)
+
+
+def _extract_detail_media(item: dict[str, Any]) -> DetailMedia | None:
+    ext = _first_srcset_url(item.get("fallbackExteriorImage"))
+    if ext is None:
+        return None
+    interior = _first_srcset_url(item.get("fallbackInteriorImage"))
+    angles = [interior] if interior and interior != ext else None
+    return DetailMedia(
+        primary=MediaPrimary(url=ext, kind="RENDER"),
+        angles=angles,
+        hotlink_only=True,
+    )
 
 
 def _parse_drivetrain(
@@ -470,7 +527,9 @@ def _parse_availability(
     return status, label, eta
 
 
-def _parse_dealer(dealer_obj: dict[str, Any]) -> tuple[RawDealer | None, float | None]:
+def _parse_dealer(
+    dealer_obj: dict[str, Any], *, include_distance: bool = True
+) -> tuple[RawDealer | None, float | None]:
     dealer_id = _clean_str(dealer_obj.get("id"))
     name = _clean_str(dealer_obj.get("name"))
     if not dealer_id and not name:
@@ -486,8 +545,11 @@ def _parse_dealer(dealer_obj: dict[str, Any]) -> tuple[RawDealer | None, float |
     ]
     postal_digits = "".join(ch for ch in (_clean_str(addr.get("postalCode")) or "") if ch.isdigit())
     geo = _as_dict(dealer_obj.get("geolocation"))
-    dist_val = _float_or_none(_as_dict(dealer_obj.get("distance")).get("miles"))
-    distance = round(dist_val, 2) if dist_val is not None and dist_val >= 0 else None
+    distance: float | None = None
+    if include_distance:
+        dist_val = _float_or_none(_as_dict(dealer_obj.get("distance")).get("miles"))
+        if dist_val is not None and dist_val >= 0:
+            distance = round(dist_val, 2)
 
     dealer = RawDealer(
         raw_code=dealer_id,
@@ -504,47 +566,20 @@ def _parse_dealer(dealer_obj: dict[str, Any]) -> tuple[RawDealer | None, float |
     return dealer, distance
 
 
-def resolve_model_codes(model: CatalogModel, years: tuple[int, ...]) -> tuple[str, ...]:
-    """Resolve Nissan year-scoped ``modelCodes`` from catalog ``upstream`` metadata.
-
-    Prefers ``yearCode<YYYY>`` entries matching ``years`` (newest first) so shifting the catalog
-    model-year window never queries out-of-window model codes; falls back to comma-separated
-    ``modelCodes`` if no per-year entry matches.
-    """
-    codes: list[str] = []
-    for year in sorted(years, reverse=True):
-        code = (model.upstream.get(f"yearCode{year}") or "").strip()
-        if code and code not in codes:
-            codes.append(code)
-    if not codes:
-        raw_list = model.upstream.get("modelCodes") or model.upstream.get("modelCode") or ""
-        for part in raw_list.split(","):
-            cleaned = part.strip()
-            if cleaned and cleaned not in codes:
-                codes.append(cleaned)
-    return tuple(codes)
-
-
-def _all_configured_model_codes(model: CatalogModel) -> frozenset[str]:
-    codes: set[str] = set()
-    for key, val in model.upstream.items():
-        if key.startswith("yearCode") and val.strip():
-            codes.add(val.strip())
-    raw_list = model.upstream.get("modelCodes") or model.upstream.get("modelCode") or ""
-    for part in raw_list.split(","):
-        if part.strip():
-            codes.add(part.strip())
-    return frozenset(codes)
+def _infer_model_slug(item: dict[str, Any]) -> str | None:
+    name = _clean_str(item.get("modelName"))
+    if not name:
+        return None
+    return _MODEL_SLUG_BY_NAME.get(name.lower())
 
 
 def _is_bev_and_expected_model(
     item: dict[str, Any],
     *,
-    model: CatalogModel,
-    expected_codes: frozenset[str],
+    model: CatalogModel | None,
     drift: list[DriftObservation],
 ) -> bool:
-    """Strictly guard against non-BEV or wrong-model rows returned by ``getInventory``."""
+    """Strictly guard against non-BEV or wrong-model rows returned by ``getInventory*``."""
     engine = _as_dict(item.get("engine"))
     fuel = _clean_str(engine.get("fuelType"))
     if fuel is not None:
@@ -559,34 +594,100 @@ def _is_bev_and_expected_model(
             )
             return False
 
-    row_code = _clean_str(item.get("modelCode"))
+    row_slug = _infer_model_slug(item)
     row_name = _clean_str(item.get("modelName"))
-    expected_name = (model.upstream.get("modelName") or "").strip().lower()
-
-    code_match = bool(row_code and expected_codes and row_code in expected_codes)
-    name_match = bool(row_name and expected_name and row_name.lower() == expected_name)
-    if code_match or name_match:
+    if model is not None:
+        expected_name = (model.upstream.get("modelName") or "").strip().lower()
+        if row_slug == model.slug or (
+            row_name is not None and expected_name and row_name.lower() == expected_name
+        ):
+            return True
+    elif row_slug is not None:
         return True
 
     drift.append(
         DriftObservation(
             kind="WRONG_MODEL_ROW",
-            value=row_code or row_name or "unknown",
+            value=_clean_str(item.get("modelCode")) or row_name or "unknown",
             detail=f"modelName={row_name}" if row_name else None,
         )
     )
     return False
 
 
+def _is_widened_radius(inv: dict[str, Any], effective_radius: int) -> bool:
+    """True when Nissan widened a zero-match local search (``searchRadius == 0`` = nationwide)."""
+    sr = _int_or_none(inv.get("searchRadius"))
+    return sr is not None and (sr == 0 or sr > effective_radius)
+
+
+def _is_unlisted_vin_graphql_error(payload: dict[str, Any]) -> bool:
+    """Detect Nissan's live ``ExternalError`` on ``getInventoryVehiclesById`` for unlisted VINs."""
+    errors = payload.get("errors")
+    if not isinstance(errors, list) or not errors:
+        return False
+    for err in errors:
+        if not isinstance(err, dict):
+            return False
+        if err.get("path") != ["Inventory", "getInventoryVehiclesById"]:
+            return False
+        if err.get("errorType") != "ExternalError":
+            return False
+    return True
+
+
+def _extract_detail_items(item: dict[str, Any], raw_vehicle: RawVehicle) -> tuple[DetailItem, ...]:
+    items: list[DetailItem] = []
+
+    def add(section: Section, label: str, value: str | None) -> None:
+        cleaned_label = _clean_str(label)
+        cleaned_val = _clean_str(value)
+        if cleaned_label and cleaned_val:
+            items.append(DetailItem(section=section, label=cleaned_label, value=cleaned_val))
+
+    dest_fee = _positive_float(item.get("destinationHandlingCharge"))
+    if dest_fee is not None:
+        add("Pricing", "Destination and Handling", format_currency(dest_fee))
+    if raw_vehicle.msrp is not None:
+        add("Pricing", "Total MSRP", format_currency(raw_vehicle.msrp))
+
+    engine = _as_dict(item.get("engine"))
+    if raw_vehicle.drivetrain != "UNKNOWN":
+        add("Drivetrain & range", "Drivetrain", raw_vehicle.drivetrain_label)
+    add("Drivetrain & range", "Motor", _clean_str(engine.get("power")))
+    add("Drivetrain & range", "Battery / Range", _clean_str(item.get("versionName")))
+    add("Drivetrain & range", "EPA Fuel Economy", _clean_str(engine.get("fuelEconomy")))
+    details = item.get("details")
+    if isinstance(details, list):
+        for entry in details:
+            rec = _as_dict(entry)
+            if (_clean_str(rec.get("type")) or "").lower() == "transmission":
+                add("Drivetrain & range", "Transmission", _clean_str(rec.get("value")))
+                break
+
+    options = item.get("options")
+    if isinstance(options, list):
+        for opt in options:
+            rec = _as_dict(opt)
+            label = _clean_str(rec.get("value"))
+            if not label:
+                continue
+            price = _positive_float(rec.get("price"))
+            price_str = format_currency(price) if price is not None else "Included"
+            add("Options & packages", label, price_str)
+
+    return tuple(items)
+
+
 class NissanAdapter:
-    """Pure Nissan USA GraphQL inventory adapter implementing UPS-001."""
+    """Pure Nissan USA GraphQL inventory and VIN-detail adapter implementing UPS-001."""
 
     id = "nissan"
     version = "1.0.0"
 
     capabilities = AdapterCapabilities(
         needs_geo=True,
-        has_detail=False,
+        has_detail=True,
         has_window_sticker=True,
         max_radius=250,
         result_window_cap=None,
@@ -597,7 +698,7 @@ class NissanAdapter:
         accepts_year_list=True,
         provides_dealer_coordinates=True,
         distance_ordered=True,
-        supports_vin_only_detail=False,
+        supports_vin_only_detail=True,
         unreported_fields=("pricing.advertised", "upstreamDaysOnLot"),
         allowed_transports=("server",),
         image_hosts=(NISSAN_IMAGE_HOST,),
@@ -616,11 +717,13 @@ class NissanAdapter:
         totals_allowed=True,
         terms_url=NISSAN_TERMS_URL,
         terms_reviewed_at=date(2026, 12, 14),
+        forward_user_agent=True,
         notes=(
             "Owner-directed integration with Nissan Website Terms of Use on record (read-only, "
             "hotlink images, >= 1 h cache, history_allowed=False, panel_allowed=False, "
-            "max_requests_per_search=10, max_retries=0). Routed through the Cloudflare relay "
-            "with visitor User-Agent forwarding when configured."
+            "max_requests_per_search=10, max_retries=0). Nissan's Akamai edge denies non-browser "
+            "User-Agents, so requests forward the visitor's User-Agent (or configured desktop "
+            "browser UA for probes) through the Cloudflare relay when configured."
         ),
     )
 
@@ -628,7 +731,7 @@ class NissanAdapter:
         self,
         *,
         page_size: int = DEFAULT_NISSAN_PAGE_SIZE,
-        relay: _RelayLike | None = None,
+        relay: UpstreamRelay | None = None,
     ) -> None:
         if not 1 <= page_size <= MAX_NISSAN_PAGE_SIZE:
             raise ValueError(
@@ -642,6 +745,7 @@ class NissanAdapter:
         """Build from application Settings (per-adapter page size and relay settings)."""
         return cls(
             page_size=cfg.page_size_for(cls.id, DEFAULT_NISSAN_PAGE_SIZE),
+            relay=UpstreamRelay.from_settings(cfg),
         )
 
     def _graphql_url(self) -> str:
@@ -661,9 +765,9 @@ class NissanAdapter:
     def _search_request(self, q: AdapterQuery, *, offset: int) -> UpstreamRequest:
         if q.geo is None or q.geo.lat is None or q.geo.lon is None:
             raise ValueError("NissanAdapter requires resolved ZIP geo coordinates (UPS-011).")
-        model_codes = resolve_model_codes(q.model, q.years)
-        if not model_codes:
-            raise ValueError(f"Catalog model {q.model.slug!r} has no Nissan upstream modelCodes.")
+        model_name = (q.model.upstream.get("modelName") or "").strip()
+        if not model_name:
+            raise ValueError(f"Catalog model {q.model.slug!r} has no Nissan upstream 'modelName'.")
 
         return UpstreamRequest(
             method="POST",
@@ -693,11 +797,12 @@ class NissanAdapter:
                         "limit": self._page_size,
                     },
                     "dealerId": "",
-                    "modelCodes": list(model_codes),
+                    "modelNames": [model_name],
                     "versionCodes": [],
                 },
             },
             idempotent=True,
+            forward_user_agent=True,
             max_retries=self.policy.max_retries,
         )
 
@@ -725,6 +830,9 @@ class NissanAdapter:
         self, first: UpstreamResponse, q: AdapterQuery, *, max_pages: int
     ) -> list[UpstreamRequest]:
         inv = self._extract_inventory_root(first)
+        effective_radius = min(max(1, q.radius_mi), self.capabilities.max_radius)
+        if _is_widened_radius(inv, effective_radius):
+            return []
         total_count = _int_or_none(inv.get("totalMatches")) or 0
         if total_count <= self._page_size:
             return []
@@ -745,7 +853,8 @@ class NissanAdapter:
         vehicles: list[RawVehicle] = []
         total_reported: int | None = None
         total_pages = 1
-        expected_codes = _all_configured_model_codes(q.model)
+        widened = False
+        effective_radius = min(max(1, q.radius_mi), self.capabilities.max_radius)
 
         for idx, resp in enumerate(responses):
             try:
@@ -757,8 +866,9 @@ class NissanAdapter:
                 continue
 
             if idx == 0:
+                widened = _is_widened_radius(inv, effective_radius)
                 total_reported = _int_or_none(inv.get("totalMatches"))
-                if total_reported is not None and total_reported > 0:
+                if not widened and total_reported is not None and total_reported > 0:
                     total_pages = max(1, math.ceil(total_reported / self._page_size))
 
             models = inv.get("models")
@@ -773,13 +883,20 @@ class NissanAdapter:
             for entry in models:
                 if not isinstance(entry, dict):
                     continue
-                if not _is_bev_and_expected_model(
-                    entry, model=q.model, expected_codes=expected_codes, drift=drift
-                ):
+                if not _is_bev_and_expected_model(entry, model=q.model, drift=drift):
+                    continue
+                raw_dist = _float_or_none(
+                    _as_dict(_as_dict(entry.get("dealer")).get("distance")).get("miles")
+                )
+                if raw_dist is not None and raw_dist > effective_radius:
                     continue
                 parsed_v = self._parse_vehicle_row(entry, model_slug=q.model.slug, drift=drift)
                 if parsed_v is not None:
                     vehicles.append(parsed_v)
+
+        if widened:
+            total_reported = len(vehicles)
+            total_pages = 1
 
         return ParsedInventory(
             vehicles=tuple(vehicles),
@@ -795,6 +912,7 @@ class NissanAdapter:
         *,
         model_slug: str | None,
         drift: list[DriftObservation],
+        include_distance: bool = True,
     ) -> RawVehicle | None:
         vin = normalize_vin(item.get("vin") if isinstance(item.get("vin"), str) else None)
         if vin is None:
@@ -820,12 +938,22 @@ class NissanAdapter:
         )
 
         dealer_obj = _as_dict(item.get("dealer"))
-        dealer, distance = _parse_dealer(dealer_obj)
+        dealer, distance = _parse_dealer(dealer_obj, include_distance=include_distance)
 
         links = Links(
             dealer_vehicle_page=normalize_https_url(_str_or_none(item.get("csEntryURL"))),
             window_sticker=_window_sticker_url(item.get("windowStickerURI")),
             online_sales=normalize_https_url(_str_or_none(item.get("ecomURI"))),
+        )
+        detail_ref = (
+            encode_detail_ref(
+                model_slug=model_slug,
+                model_year=year,
+                dealer_code=dealer.raw_code if dealer else None,
+                dealer_zip=dealer.zip if dealer else None,
+            )
+            if model_slug
+            else None
         )
 
         return RawVehicle(
@@ -850,15 +978,42 @@ class NissanAdapter:
             upstream_days_on_lot=None,
             media=_extract_media(item),
             links=links,
-            detail_ref=None,
+            detail_ref=detail_ref,
             interior_swatch_hex=int_hex,
         )
+
+    # ----------------------------------------------------------------------------- VIN detail
 
     def build_detail_request(
         self, vin: str, ref: dict[str, Any] | None, *, model: CatalogModel | None = None
     ) -> UpstreamRequest | None:
-        del vin, ref, model
-        return None
+        del ref, model
+        norm_vin = normalize_vin(vin)
+        if norm_vin is None:
+            return None
+        return UpstreamRequest(
+            method="POST",
+            url=self._graphql_url(),
+            headers=self._headers(),
+            json_body={
+                "operationName": "getInventoryVehiclesById",
+                "query": _GET_INVENTORY_BY_ID_QUERY,
+                "variables": {
+                    "market": {
+                        "lang": "en",
+                        "region": "us",
+                        "brand": "nissan",
+                        "application": "inventory",
+                    },
+                    "inventoryIds": [norm_vin],
+                    "location": dict(_DETAIL_LOCATION),
+                    "pagination": {"offset": 0, "limit": 1},
+                },
+            },
+            idempotent=True,
+            forward_user_agent=True,
+            max_retries=self.policy.max_retries,
+        )
 
     def parse_detail(
         self,
@@ -868,14 +1023,100 @@ class NissanAdapter:
         ref: dict[str, Any] | None = None,
         model: CatalogModel | None = None,
     ) -> ParsedDetail:
-        del response, ref, model
+        _check_not_challenge(response)
+        if response.status_code == 404:
+            return ParsedDetail(
+                vin=vin.upper(),
+                model_slug=model.slug if model else (ref.get("model_slug") if ref else None),
+                vehicle=None,
+                items=(),
+                links=Links(),
+                not_listed=True,
+            )
+        if response.status_code != 200:
+            raise UpstreamStatusError(response.status_code)
+
+        payload = response.json()
+        if not isinstance(payload, dict):
+            raise UpstreamPayloadError("Nissan detail GraphQL response must be a JSON object.")
+
+        if _is_unlisted_vin_graphql_error(payload):
+            return ParsedDetail(
+                vin=vin.upper(),
+                model_slug=model.slug if model else (ref.get("model_slug") if ref else None),
+                vehicle=None,
+                items=(),
+                links=Links(),
+                not_listed=True,
+            )
+
+        data = payload.get("data")
+        inventory = data.get("Inventory") if isinstance(data, dict) else None
+        by_id = inventory.get("getInventoryVehiclesById") if isinstance(inventory, dict) else None
+        if not isinstance(by_id, dict):
+            if payload.get("errors"):
+                raise UpstreamPayloadError(
+                    "Nissan getInventoryVehiclesById returned a GraphQL error."
+                )
+            raise UpstreamPayloadError(
+                "Nissan detail response missing 'data.Inventory.getInventoryVehiclesById'."
+            )
+
+        models = by_id.get("models")
+        if not isinstance(models, list) or not models or not isinstance(models[0], dict):
+            return ParsedDetail(
+                vin=vin.upper(),
+                model_slug=model.slug if model else (ref.get("model_slug") if ref else None),
+                vehicle=None,
+                items=(),
+                links=Links(),
+                not_listed=True,
+            )
+
+        item = models[0]
+        drift: list[DriftObservation] = []
+        if not _is_bev_and_expected_model(item, model=model, drift=drift):
+            return ParsedDetail(
+                vin=vin.upper(),
+                model_slug=None,
+                vehicle=None,
+                items=(),
+                links=Links(),
+                not_listed=True,
+                drift=tuple(drift),
+            )
+
+        inferred_slug = _infer_model_slug(item)
+        resolved_slug = (
+            model.slug
+            if model is not None
+            else (
+                inferred_slug or (str(ref["model_slug"]) if ref and ref.get("model_slug") else None)
+            )
+        )
+        raw_vehicle = self._parse_vehicle_row(
+            item, model_slug=resolved_slug, drift=drift, include_distance=False
+        )
+        if raw_vehicle is None:
+            return ParsedDetail(
+                vin=vin.upper(),
+                model_slug=resolved_slug,
+                vehicle=None,
+                items=(),
+                links=Links(),
+                not_listed=True,
+                drift=tuple(drift),
+            )
+
         return ParsedDetail(
-            vin=vin,
-            model_slug=None,
-            vehicle=None,
-            items=(),
-            links=Links(),
-            not_listed=True,
+            vin=raw_vehicle.vin,
+            model_slug=resolved_slug,
+            vehicle=raw_vehicle,
+            items=_extract_detail_items(item, raw_vehicle),
+            links=raw_vehicle.links,
+            media=_extract_detail_media(item),
+            not_listed=False,
+            drift=tuple(drift),
         )
 
     async def detail(
@@ -888,5 +1129,9 @@ class NissanAdapter:
         model: CatalogModel | None = None,
         read_timeout: float | None = None,
     ) -> ParsedDetail | None:
-        del vin, ref, transport, clock, model, read_timeout
-        return None
+        del clock
+        req = self.build_detail_request(vin, ref, model=model)
+        if req is None:
+            return None
+        resp = await transport.send(req, read_timeout=read_timeout)
+        return self.parse_detail(vin, resp, ref=ref, model=model)

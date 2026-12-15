@@ -262,6 +262,20 @@ ADAPTER_FIXTURE_SPECS: tuple[AdapterFixtureSpec, ...] = (
         detail_cassette=CASSETTES_ROOT / "mini" / "vin_detail.json",
     ),
     AdapterFixtureSpec(
+        adapter_id="nissan",
+        make_slug="nissan",
+        model_slug="leaf",
+        search_zip="90210",
+        radius_mi=25,
+        search_cassettes=(
+            CASSETTES_ROOT / "nissan" / "leaf_90210_p1.json",
+            CASSETTES_ROOT / "nissan" / "leaf_90210_p2.json",
+        ),
+        empty_cassette=CASSETTES_ROOT / "nissan" / "leaf_99701_empty.json",
+        detail_vin="JN1AZ2CA8TM302856",
+        detail_cassette=CASSETTES_ROOT / "nissan" / "vin_detail.json",
+    ),
+    AdapterFixtureSpec(
         adapter_id="subaru",
         make_slug="subaru",
         model_slug="solterra",

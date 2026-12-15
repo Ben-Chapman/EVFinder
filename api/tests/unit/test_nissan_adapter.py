@@ -13,16 +13,16 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""Unit tests for the Nissan USA GraphQL inventory adapter ([UPS-001], [UPS-002], [UPS-010], [UPS-011])."""
+"""Unit tests for the Nissan USA GraphQL inventory and VIN-detail adapter ([UPS-001], [UPS-002], [UPS-010], [UPS-011])."""
 
 from __future__ import annotations
 
 import json
-from dataclasses import dataclass
 from datetime import date
 from typing import Any
 
 import pytest
+from pydantic import SecretStr
 
 from evfinder.adapters.base import MALFORMED_PAGE, AdapterQuery
 from evfinder.adapters.nissan import (
@@ -30,12 +30,12 @@ from evfinder.adapters.nissan import (
     MAX_NISSAN_PAGE_SIZE,
     MAX_NISSAN_PAGES,
     NISSAN_GRAPHQL_URL,
-    RELAY_KEY_HEADER,
     NissanAdapter,
-    resolve_model_codes,
 )
 from evfinder.catalog.models import CatalogModel
 from evfinder.schemas.models import Geo
+from evfinder.settings import Settings
+from evfinder.upstream.relay import RELAY_KEY_HEADER, UpstreamRelay
 from evfinder.upstream.types import UpstreamPayloadError, UpstreamResponse, UpstreamStatusError
 from tests.support.adapter_contract import (
     assert_adapter_headers_compliant,
@@ -44,12 +44,6 @@ from tests.support.adapter_contract import (
 )
 
 _GEO_90210 = Geo(lat=34.1030032, lon=-118.4104684, precision="ZIP")
-
-
-@dataclass(frozen=True)
-class _StubRelay:
-    url: str
-    key: str
 
 
 def _leaf_model() -> CatalogModel:
@@ -64,12 +58,7 @@ def _leaf_model() -> CatalogModel:
         aliases=("leaf", "nissan leaf"),
         showcase=(),
         enabled=True,
-        upstream={
-            "modelName": "Nissan LEAF",
-            "modelCodes": "30274,30002",
-            "yearCode2026": "30274",
-            "yearCode2025": "30002",
-        },
+        upstream={"modelName": "Nissan LEAF"},
     )
 
 
@@ -85,11 +74,7 @@ def _ariya_model() -> CatalogModel:
         aliases=("ariya", "nissan ariya"),
         showcase=(),
         enabled=True,
-        upstream={
-            "modelName": "Nissan ARIYA",
-            "modelCodes": "30101",
-            "yearCode2025": "30101",
-        },
+        upstream={"modelName": "Nissan ARIYA"},
     )
 
 
@@ -119,6 +104,72 @@ def _json_response(payload: dict[str, Any], *, status_code: int = 200) -> Upstre
     )
 
 
+def _leaf_vehicle_row() -> dict[str, Any]:
+    return {
+        "vin": "JN1AZ2CA8TM302856",
+        "exactMatch": False,
+        "modelCode": "30274",
+        "modelYear": "2026",
+        "modelName": "Nissan LEAF",
+        "gradeName": "SV+",
+        "versionName": "75 kWh lithium-ion battery",
+        "price": 37070.0,
+        "priceWithoutFeesLevies": 37070.0,
+        "destinationHandlingCharge": 1495.0,
+        "locationStatus": "On the lot",
+        "etaTargetDate": "06/02/26",
+        "engine": {
+            "driveTrain": "FWD",
+            "fuelType": "Electric",
+            "power": "160 kW electric motor",
+            "fuelEconomy": (
+                "122 City MPGe [[2026_LEAF_1671]] / 105 Highway MPGe [[2026_LEAF_1671]]"
+            ),
+        },
+        "details": [
+            {"id": "1-dt", "type": "drivetrain", "value": "FWD"},
+            {"id": "1-tr", "type": "transmission", "value": "Single-speed reduction gear"},
+        ],
+        "options": [
+            {"value": "Protection Package", "price": 410.0, "category": "Accessory"},
+            {"value": "CCS Adapter", "price": 170.0, "category": "Accessory"},
+        ],
+        "fullColour": {"id": "GAT", "label": "Black Diamond Pearl", "price": 0.0},
+        "upholstery": {"id": "G", "label": "Black Leather", "price": 0.0, "hexCode": None},
+        "windowStickerURI": "https://www.nissanusa.com/vps/JN1AZ2CA8TM302856",
+        "csEntryURL": None,
+        "ecomURI": None,
+        "fallbackExteriorImage": {
+            "srcSet": {
+                "small": "https://www.nissanusa.com/content/dam/Nissan/us/assets/2026/nissan-leaf/2026-nissan-nissan-leaf-17216-exterior-gat.png.ximg.s_12_h.smart.png",
+                "medium": "https://www.nissanusa.com/content/dam/Nissan/us/assets/2026/nissan-leaf/2026-nissan-nissan-leaf-17216-exterior-gat.png.ximg.m_6_h.smart.png",
+                "large": "https://www.nissanusa.com/content/dam/Nissan/us/assets/2026/nissan-leaf/2026-nissan-nissan-leaf-17216-exterior-gat.png.ximg.l_6_h.smart.png",
+            }
+        },
+        "fallbackInteriorImage": {
+            "srcSet": {
+                "large": "https://www.nissanusa.com/content/dam/Nissan/us/assets/2026/nissan-leaf/2026-nissan-nissan-leaf-17216-interior-glth.png.ximg.l_6_h.smart.png",
+            }
+        },
+        "dealer": {
+            "id": "NNA6125",
+            "name": "NISSAN OF VAN NUYS",
+            "address": {
+                "addressLine1": "5425 VAN NUYS BOULEVARD",
+                "addressLine2": "",
+                "postalCode": "91401",
+                "city": "SHERMAN OAKS",
+                "stateCode": "CA",
+                "state": "California",
+            },
+            "websiteURL": "https://www.nissanofvannuys.com",
+            "inventoryWebsiteURL": "https://www.nissanofvannuys.com/inventory/?model=leaf",
+            "distance": {"km": 8.163981, "miles": 5.072861},
+            "geolocation": {"latitude": 34.1687472, "longitude": -118.449258},
+        },
+    }
+
+
 def _leaf_fixture_payload(*, total_matches: int = 73) -> dict[str, Any]:
     """Hand-checked, scrubbed fixture matching Nissan's live ``getInventory`` LEAF payload."""
     return {
@@ -131,77 +182,7 @@ def _leaf_fixture_payload(*, total_matches: int = 73) -> dict[str, Any]:
                     "closeMatches": total_matches,
                     "offset": 12 if total_matches > 12 else None,
                     "models": [
-                        {
-                            "vin": "JN1AZ2CA8TM302856",
-                            "exactMatch": False,
-                            "modelCode": "30274",
-                            "modelYear": "2026",
-                            "modelName": "Nissan LEAF",
-                            "gradeName": "SV+",
-                            "versionName": "75 kWh lithium-ion battery",
-                            "price": 37070.0,
-                            "priceWithoutFeesLevies": 37070.0,
-                            "destinationHandlingCharge": 1495.0,
-                            "locationStatus": "On the lot",
-                            "etaTargetDate": "06/02/26",
-                            "engine": {
-                                "driveTrain": "FWD",
-                                "fuelType": "Electric",
-                                "power": "160 kW electric motor",
-                                "fuelEconomy": (
-                                    "122 City MPGe [[2026_LEAF_1671]] / "
-                                    "105 Highway MPGe [[2026_LEAF_1671]]"
-                                ),
-                            },
-                            "details": [
-                                {"id": "1-dt", "type": "drivetrain", "value": "FWD"},
-                                {
-                                    "id": "1-tr",
-                                    "type": "transmission",
-                                    "value": "Single-speed reduction gear",
-                                },
-                            ],
-                            "fullColour": {
-                                "id": "GAT",
-                                "label": "Black Diamond Pearl",
-                                "price": 0.0,
-                            },
-                            "upholstery": {
-                                "id": "G",
-                                "label": "Black Leather",
-                                "price": 0.0,
-                                "hexCode": None,
-                            },
-                            "windowStickerURI": "https://www.nissanusa.com/vps/JN1AZ2CA8TM302856",
-                            "csEntryURL": None,
-                            "ecomURI": None,
-                            "fallbackExteriorImage": {
-                                "srcSet": {
-                                    "small": "https://www.nissanusa.com/content/dam/Nissan/us/assets/2026/nissan-leaf/2026-nissan-nissan-leaf-17216-exterior-gat.png.ximg.s_12_h.smart.png",
-                                    "medium": "https://www.nissanusa.com/content/dam/Nissan/us/assets/2026/nissan-leaf/2026-nissan-nissan-leaf-17216-exterior-gat.png.ximg.m_6_h.smart.png",
-                                    "large": "https://www.nissanusa.com/content/dam/Nissan/us/assets/2026/nissan-leaf/2026-nissan-nissan-leaf-17216-exterior-gat.png.ximg.l_6_h.smart.png",
-                                }
-                            },
-                            "dealer": {
-                                "id": "NNA6125",
-                                "name": "NISSAN OF VAN NUYS",
-                                "address": {
-                                    "addressLine1": "5425 VAN NUYS BOULEVARD",
-                                    "addressLine2": "",
-                                    "postalCode": "91401",
-                                    "city": "SHERMAN OAKS",
-                                    "stateCode": "CA",
-                                    "state": "California",
-                                },
-                                "websiteURL": "https://www.nissanofvannuys.com",
-                                "inventoryWebsiteURL": "https://www.nissanofvannuys.com/inventory/?model=leaf",
-                                "distance": {"km": 8.163981, "miles": 5.072861},
-                                "geolocation": {
-                                    "latitude": 34.1687472,
-                                    "longitude": -118.449258,
-                                },
-                            },
-                        },
+                        _leaf_vehicle_row(),
                         {
                             "vin": "JN1AZ2EB3TM304827",
                             "exactMatch": False,
@@ -278,12 +259,12 @@ def _ariya_fixture_payload() -> dict[str, Any]:
                     "offset": None,
                     "models": [
                         {
-                            "vin": "JN8BF0BE0SM463952",
+                            "vin": "JN8DF0BF3SM761560",
                             "exactMatch": False,
                             "modelCode": "30101",
                             "modelYear": "2025",
                             "modelName": "Nissan ARIYA",
-                            "gradeName": "EVOLVE+ e-4ORCE AWD",
+                            "gradeName": "EVOLVE+ Dual Motor e-4ORCE® AWD",
                             "versionName": "Estimated Range: Up to 272 Miles",
                             "price": 47075.0,
                             "priceWithoutFeesLevies": 47075.0,
@@ -307,7 +288,7 @@ def _ariya_fixture_payload() -> dict[str, Any]:
                                 "price": 0.0,
                                 "hexCode": None,
                             },
-                            "windowStickerURI": "https://www.nissanusa.com/vps/JN8BF0BE0SM463952",
+                            "windowStickerURI": "https://www.nissanusa.com/vps/JN8DF0BF3SM761560",
                             "csEntryURL": None,
                             "ecomURI": None,
                             "fallbackExteriorImage": {
@@ -344,6 +325,8 @@ def test_nissan_adapter_protocol_policy_and_challenge_guard() -> None:
     adapter = NissanAdapter()
     assert_adapter_protocol_and_metadata(adapter)
     assert adapter.capabilities.needs_geo is True
+    assert adapter.capabilities.has_detail is True
+    assert adapter.capabilities.supports_vin_only_detail is True
     assert adapter.capabilities.provides_dealer_coordinates is True
     assert adapter.capabilities.distance_ordered is True
     assert adapter.capabilities.has_window_sticker is True
@@ -351,11 +334,13 @@ def test_nissan_adapter_protocol_policy_and_challenge_guard() -> None:
     assert adapter.policy.history_allowed is False
     assert adapter.policy.panel_allowed is False
     assert adapter.policy.totals_allowed is True
+    assert adapter.policy.forward_user_agent is True
     assert adapter.policy.terms_reviewed_at == date(2026, 12, 14)
 
     q = _query()
     reqs = adapter.build_requests(q)
     assert len(reqs) == 1
+    assert reqs[0].forward_user_agent is True
     assert_adapter_headers_compliant(adapter, reqs)
     assert_adapter_rejects_challenge_html(adapter, q)
 
@@ -384,12 +369,26 @@ def test_nissan_build_requests_direct_and_relayed() -> None:
     assert variables["radius"] == 250
     assert variables["sortMode"] == "relevance"
     assert variables["pagination"] == {"offset": 0, "limit": DEFAULT_NISSAN_PAGE_SIZE}
-    assert variables["modelCodes"] == ["30274", "30002"]
+    assert variables["modelNames"] == ["Nissan LEAF"]
 
-    relayed = NissanAdapter(relay=_StubRelay(url="https://relay.example.workers.dev/", key="k-123"))
+    relayed = NissanAdapter(
+        relay=UpstreamRelay(url="https://relay.example.workers.dev", key="k-123")
+    )
     (rreq,) = relayed.build_requests(q)
     assert rreq.url == "https://relay.example.workers.dev/nissan/graphql"
     assert rreq.headers[RELAY_KEY_HEADER] == "k-123"
+    assert rreq.forward_user_agent is True
+
+    cfg = Settings(
+        env="test",
+        edge_auth_enabled=False,
+        relay_url="https://relay.example.workers.dev",
+        relay_key=SecretStr("cfg-secret"),
+    )
+    from_cfg = NissanAdapter.from_settings(cfg)
+    (creq,) = from_cfg.build_requests(q)
+    assert creq.url == "https://relay.example.workers.dev/nissan/graphql"
+    assert creq.headers[RELAY_KEY_HEADER] == "cfg-secret"
 
 
 def test_nissan_build_requests_validation() -> None:
@@ -402,7 +401,7 @@ def test_nissan_build_requests_validation() -> None:
     with pytest.raises(ValueError, match="geo coordinates"):
         adapter.build_requests(_query(geo=None))
 
-    no_code_model = CatalogModel(
+    no_name_model = CatalogModel(
         make_slug="nissan",
         slug="leaf",
         display_name="LEAF",
@@ -415,26 +414,16 @@ def test_nissan_build_requests_validation() -> None:
         enabled=True,
         upstream={},
     )
-    with pytest.raises(ValueError, match="modelCodes"):
-        adapter.build_requests(_query(model=no_code_model))
-
-
-def test_resolve_model_codes_respects_active_year_window() -> None:
-    leaf = _leaf_model()
-    assert resolve_model_codes(leaf, (2025, 2026)) == ("30274", "30002")
-    assert resolve_model_codes(leaf, (2026,)) == ("30274",)
-    # Unlisted future year falls back to modelCodes list rather than producing empty codes.
-    assert resolve_model_codes(leaf, (2027,)) == ("30274", "30002")
+    with pytest.raises(ValueError, match="modelName"):
+        adapter.build_requests(_query(model=no_name_model))
 
 
 def test_nissan_next_requests_pagination_and_page_cap() -> None:
     adapter = NissanAdapter()
     q = _query()
 
-    # Single page: no follow-ups.
     assert adapter.next_requests(_json_response(_ariya_fixture_payload()), q, max_pages=50) == []
 
-    # 73 matches -> ceil(73 / 12) = 7 pages -> 6 follow-ups (offsets 12..72).
     follow_ups = adapter.next_requests(
         _json_response(_leaf_fixture_payload(total_matches=73)), q, max_pages=50
     )
@@ -447,7 +436,6 @@ def test_nissan_next_requests_pagination_and_page_cap() -> None:
         {"offset": 72, "limit": 12},
     ]
 
-    # Huge metro (250 matches = 21 pages) is bounded by MAX_NISSAN_PAGES (10 total -> 9 follow-ups).
     capped = adapter.next_requests(
         _json_response(_leaf_fixture_payload(total_matches=250)), q, max_pages=50
     )
@@ -455,7 +443,6 @@ def test_nissan_next_requests_pagination_and_page_cap() -> None:
     assert capped[-1].json_body is not None
     assert capped[-1].json_body["variables"]["pagination"]["offset"] == (MAX_NISSAN_PAGES - 1) * 12
 
-    # Caller's smaller max_pages cap is honoured too.
     tight = adapter.next_requests(
         _json_response(_leaf_fixture_payload(total_matches=250)), q, max_pages=3
     )
@@ -499,10 +486,8 @@ def test_nissan_parse_leaf_and_ariya_fixtures() -> None:
     assert v0.media.primary is not None
     assert v0.media.primary.url.startswith("https://www.nissanusa.com/content/dam/")
     assert v0.links.window_sticker == "https://www.nissanusa.com/vps/JN1AZ2CA8TM302856"
-    assert v0.links.dealer_vehicle_page is None
-    assert v0.links.online_sales is None
+    assert v0.detail_ref is not None
 
-    # Second vehicle: In Transit with valid ETA date, interior hex, and VDP/ecom links.
     assert v1.vin == "JN1AZ2EB3TM304827"
     assert v1.trim == "Platinum+"
     assert v1.availability_status == "IN_TRANSIT"
@@ -513,7 +498,6 @@ def test_nissan_parse_leaf_and_ariya_fixtures() -> None:
     )
     assert v1.links.online_sales == "https://shop.nissanusa.com/JN1AZ2EB3TM304827"
 
-    # ARIYA fixture
     ariya_parsed = adapter.parse(
         [_json_response(_ariya_fixture_payload())], _query(model=_ariya_model())
     )
@@ -521,7 +505,7 @@ def test_nissan_parse_leaf_and_ariya_fixtures() -> None:
     assert ariya_parsed.total_pages == 1
     assert len(ariya_parsed.vehicles) == 1
     a0 = ariya_parsed.vehicles[0]
-    assert a0.vin == "JN8BF0BE0SM463952"
+    assert a0.vin == "JN8DF0BF3SM761560"
     assert a0.model_year == 2025
     assert a0.drivetrain == "AWD"
     assert a0.msrp == 47075.0
@@ -533,7 +517,6 @@ def test_nissan_parse_leaf_and_ariya_fixtures() -> None:
 def test_nissan_parse_drops_non_bev_and_wrong_model_rows_with_drift() -> None:
     payload = _leaf_fixture_payload(total_matches=3)
     models = payload["data"]["Inventory"]["getInventory"]["models"]
-    # Add a gas Titan and a valid electric ARIYA into a LEAF search response.
     models.append(
         {
             "vin": "1N6AA1R83JN509579",
@@ -548,7 +531,7 @@ def test_nissan_parse_drops_non_bev_and_wrong_model_rows_with_drift() -> None:
     )
     models.append(
         {
-            "vin": "JN8BF0BE0SM463952",
+            "vin": "JN8DF0BF3SM761560",
             "modelCode": "30101",
             "modelYear": "2025",
             "modelName": "Nissan ARIYA",
@@ -590,21 +573,127 @@ def test_nissan_parse_empty_errors_and_malformed_followup() -> None:
     assert parsed_empty.total_reported == 0
     assert parsed_empty.total_pages == 1
 
-    # Page 1 GraphQL error raises UpstreamPayloadError.
-    gql_err = _json_response({"errors": [{"message": "Limit exceeded"}]})
     with pytest.raises(UpstreamPayloadError):
-        adapter.parse([gql_err], q)
+        adapter.parse([_json_response({"errors": [{"message": "Limit exceeded"}]})], q)
 
-    # Page 1 HTTP 500 raises UpstreamStatusError.
     with pytest.raises(UpstreamStatusError):
         adapter.parse([_json_response({}, status_code=500)], q)
 
-    # Page 2 malformed records MALFORMED_PAGE drift while preserving page 1 vehicles.
     page1 = _json_response(_leaf_fixture_payload(total_matches=24))
     bad_page2 = UpstreamResponse(status_code=200, headers={}, body=b"not-json")
     partial = adapter.parse([page1, bad_page2], q)
     assert len(partial.vehicles) == 2
     assert any(obs.kind == MALFORMED_PAGE and obs.value == "2" for obs in partial.drift)
+
+
+def test_nissan_vin_detail_listed_unlisted_non_bev_and_outage() -> None:
+    adapter = NissanAdapter()
+    req = adapter.build_detail_request("jn1az2ca8tm302856", None)
+    assert req is not None
+    assert req.method == "POST"
+    assert req.url == NISSAN_GRAPHQL_URL
+    assert req.forward_user_agent is True
+    assert req.json_body is not None
+    assert req.json_body["operationName"] == "getInventoryVehiclesById"
+    assert req.json_body["variables"]["inventoryIds"] == ["JN1AZ2CA8TM302856"]
+    assert adapter.build_detail_request("SHORTVIN", None) is None
+
+    # Listed VIN-only detail infers model_slug="leaf", strips footnote markers, emits options + interior angle.
+    listed_resp = _json_response(
+        {
+            "data": {
+                "Inventory": {
+                    "getInventoryVehiclesById": {
+                        "totalMatches": 1,
+                        "models": [_leaf_vehicle_row()],
+                    }
+                }
+            }
+        }
+    )
+    detail = adapter.parse_detail("JN1AZ2CA8TM302856", listed_resp)
+    assert detail.not_listed is False
+    assert detail.model_slug == "leaf"
+    assert detail.vehicle is not None
+    assert detail.vehicle.distance_miles is None
+    assert detail.media is not None
+    assert detail.media.angles is not None and len(detail.media.angles) == 1
+    labels = {item.label: item.value for item in detail.items}
+    assert labels["Destination and Handling"] == "$1,495"
+    assert labels["Total MSRP"] == "$37,070"
+    assert labels["Motor"] == "160 kW electric motor"
+    assert labels["Protection Package"] == "$410"
+    assert "[[2026_LEAF_1671]]" not in labels["EPA Fuel Economy"]
+
+    # Unlisted VIN ExternalError -> not_listed=True (maps to 404 VIN_NOT_LISTED, not 502).
+    unlisted_resp = _json_response(
+        {
+            "data": {"Inventory": None},
+            "errors": [
+                {
+                    "path": ["Inventory", "getInventoryVehiclesById"],
+                    "errorType": "ExternalError",
+                    "message": "An unrecoverable error occurred with an external service.",
+                }
+            ],
+        }
+    )
+    unlisted = adapter.parse_detail("JN1AZ2CA0TM000000", unlisted_resp)
+    assert unlisted.not_listed is True
+    assert unlisted.vehicle is None
+
+    # Non-BEV Nissan VIN (e.g. Titan) is rejected as not_listed with drift.
+    gas_row = _leaf_vehicle_row()
+    gas_row["vin"] = "1N6AA1R83JN509579"
+    gas_row["modelName"] = "Titan"
+    gas_row["engine"] = {"driveTrain": "4WD", "fuelType": "Gasoline"}
+    gas_detail = adapter.parse_detail(
+        "1N6AA1R83JN509579",
+        _json_response(
+            {
+                "data": {
+                    "Inventory": {
+                        "getInventoryVehiclesById": {"totalMatches": 1, "models": [gas_row]}
+                    }
+                }
+            }
+        ),
+    )
+    assert gas_detail.not_listed is True
+    assert any(obs.kind == "NON_BEV_ROW" for obs in gas_detail.drift)
+
+    # HTTP 500 outage raises UpstreamStatusError (maps to 502, never fake 404).
+    with pytest.raises(UpstreamStatusError):
+        adapter.parse_detail("JN1AZ2CA8TM302856", _json_response({}, status_code=500))
+
+
+def test_nissan_widened_nationwide_fallback_emits_empty_without_pagination() -> None:
+    """When Nissan widens a zero-match local search to nationwide (searchRadius=0), emit empty and stop."""
+    adapter = NissanAdapter()
+    q = _query(zip_code="99701", radius_mi=25)
+    far_row = _leaf_vehicle_row()
+    far_row["dealer"]["distance"] = {"km": 2666.25, "miles": 1656.73}
+    widened = _json_response(
+        {
+            "data": {
+                "Inventory": {
+                    "getInventory": {
+                        "searchRadius": 0,
+                        "totalMatches": 498,
+                        "exactMatches": 0,
+                        "closeMatches": 498,
+                        "offset": 12,
+                        "models": [far_row],
+                    }
+                }
+            }
+        }
+    )
+    assert adapter.next_requests(widened, q, max_pages=10) == []
+    parsed = adapter.parse([widened], q)
+    assert parsed.vehicles == ()
+    assert parsed.total_reported == 0
+    assert parsed.total_pages == 1
 
 
 def test_nissan_rejects_untrusted_image_and_sticker_hosts() -> None:

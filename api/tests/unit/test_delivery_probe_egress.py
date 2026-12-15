@@ -183,14 +183,14 @@ async def test_probe_egress_all_pass_recommends_httpx2_default() -> None:
     assert mini_req.json_body["variables"]["filter"]["fuelTypes"] == ["E"]
     assert "pagination" in mini_req.json_body["variables"]
 
-    # Nissan queries GraphQL getInventory with ZIP-resolved coordinates and modelCodes.
+    # Nissan queries GraphQL getInventory with ZIP-resolved coordinates and modelNames.
     nissan_req = by_make["nissan"]
     assert nissan_req.method == "POST"
     assert nissan_req.url == "https://graphql.nissanusa.com/graphql"
     assert not {"referer", "origin"} & {h.lower() for h in nissan_req.headers}
     assert nissan_req.json_body is not None
     assert nissan_req.json_body["operationName"] == "getInventory"
-    assert nissan_req.json_body["variables"]["modelCodes"]
+    assert nissan_req.json_body["variables"]["modelNames"] == ["Nissan LEAF"]
 
     # Subaru probes only the dealer-distance lookup (one GET, no inventory POST, no forged headers).
     subaru_req = by_make["subaru"]
@@ -248,6 +248,10 @@ def test_gate2_probes_send_gm_through_the_relay_from_env(monkeypatch: pytest.Mon
                 f"https://www.{make}.com", "https://gm-relay.example.workers.dev"
             )
             assert req.headers["X-EVF-Relay-Key"] == "relay-k3y"
+        elif make == "nissan":
+            assert req.url == "https://gm-relay.example.workers.dev/nissan/graphql"
+            assert req.headers["X-EVF-Relay-Key"] == "relay-k3y"
+            assert req.forward_user_agent is True
         else:
             assert req == direct[make]
 

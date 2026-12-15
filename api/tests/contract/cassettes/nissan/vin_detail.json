@@ -1,0 +1,205 @@
+{
+  "data": {
+    "Inventory": {
+      "__typename": "Inventory",
+      "getInventoryVehiclesById": {
+        "__typename": "InventoryModalResponse",
+        "models": [
+          {
+            "__typename": "InventoryModel",
+            "csEntryURL": null,
+            "csPurchaseOnline": false,
+            "dealer": {
+              "__typename": "Dealer",
+              "address": {
+                "__typename": "DealerAddress",
+                "addressLine1": "5425 VAN NUYS BOULEVARD",
+                "addressLine2": "",
+                "city": "SHERMAN OAKS",
+                "postalCode": "91401",
+                "state": "California",
+                "stateCode": "CA"
+              },
+              "distance": {
+                "__typename": "DealerDistance",
+                "km": 1868.5463672481958,
+                "miles": 1161.0608839677507
+              },
+              "geolocation": {
+                "__typename": "DealerGeolocation",
+                "latitude": 34.1687472,
+                "longitude": -118.449258
+              },
+              "id": "NNA6125",
+              "inventoryWebsiteURL": "https://www.nissanofvannuys.com/inventory/?type=new",
+              "isEcomDealer": false,
+              "name": "NISSAN OF VAN NUYS",
+              "services": [
+                "us_en_nissan_S_LF",
+                "us_en_nissan_S_DL_MUR",
+                "us_en_nissan_S_DL_NV2",
+                "us_en_nissan_S_DL_VSD",
+                "us_en_nissan_S_SLS",
+                "us_en_nissan_S_DL_NV",
+                "us_en_nissan_S_DL",
+                "us_en_nissan_P_RMP",
+                "us_en_nissan_S_DL_TTN",
+                "us_en_nissan_S_RNTL",
+                "us_en_nissan_S_DL_TXD",
+                "us_en_nissan_S_DL_ARM",
+                "us_en_nissan_S_DL_SEN",
+                "us_en_nissan_S_DL_ALT",
+                "us_en_nissan_S_SVC",
+                "us_en_nissan_S_DL_ARY",
+                "us_en_nissan_S_DL_NVP",
+                "us_en_nissan_S_DL_GTR",
+                "us_en_nissan_P_O2O",
+                "us_en_nissan_S_DL_MAX",
+                "us_en_nissan_S_DL_PTH",
+                "us_en_nissan_S_DL_Z",
+                "us_en_nissan_S_DL_RSP",
+                "us_en_nissan_S_DL_RGE",
+                "us_en_nissan_S_DL_LEF",
+                "us_en_nissan_S_DL_KIX",
+                "us_en_nissan_S_RUS",
+                "us_en_nissan_S_DL_720",
+                "us_en_nissan_S_ES"
+              ],
+              "websiteURL": "https://www.nissanofvannuys.com"
+            },
+            "destinationHandlingCharge": 1495.0,
+            "details": [
+              {
+                "__typename": "InventoryDetail",
+                "id": "JN1AZ2CA8TM302856-drivetrain",
+                "type": "drivetrain",
+                "value": "FWD"
+              },
+              {
+                "__typename": "InventoryDetail",
+                "id": "JN1AZ2CA8TM302856-transmission",
+                "type": "transmission",
+                "value": "Single-speed reduction gear"
+              }
+            ],
+            "displayName": "Nissan LEAF SV+ 75 kWh lithium-ion battery",
+            "ecomURI": null,
+            "eimCode": "TSJALC9ZE2BUA--A--",
+            "engine": {
+              "__typename": "InventoryEngine",
+              "driveTrain": "FWD",
+              "fuelEconomy": null,
+              "fuelType": "Electric",
+              "performance": null,
+              "power": "160 kW electric motor"
+            },
+            "etaTargetDate": "06/02/26",
+            "exactMatch": true,
+            "fallbackExteriorImage": {
+              "__typename": "MediaElement",
+              "id": "JN1AZ2CA8TM302856-exterior-fallbacks",
+              "srcSet": {
+                "__typename": "SrcSet",
+                "id": "JN1AZ2CA8TM302856-exterior-fallbacks-srcset",
+                "large": "https://www.nissanusa.com/content/dam/Nissan/us/assets/2026/nissan-leaf/2026-nissan-nissan-leaf-17216-exterior-gat.png.ximg.l_6_h.smart.png",
+                "medium": "https://www.nissanusa.com/content/dam/Nissan/us/assets/2026/nissan-leaf/2026-nissan-nissan-leaf-17216-exterior-gat.png.ximg.m_6_h.smart.png",
+                "small": "https://www.nissanusa.com/content/dam/Nissan/us/assets/2026/nissan-leaf/2026-nissan-nissan-leaf-17216-exterior-gat.png.ximg.s_12_h.smart.png"
+              }
+            },
+            "fallbackInteriorImage": {
+              "__typename": "MediaElement",
+              "id": "JN1AZ2CA8TM302856-interior-fallbacks",
+              "srcSet": {
+                "__typename": "SrcSet",
+                "id": "JN1AZ2CA8TM302856-interior-fallbacks-srcset",
+                "large": "https://www.nissanusa.com/content/dam/Nissan/us/assets/2026/nissan-leaf/2026-nissan-nissan-leaf-17216-interior-glth.png.ximg.l_6_h.smart.png",
+                "medium": "https://www.nissanusa.com/content/dam/Nissan/us/assets/2026/nissan-leaf/2026-nissan-nissan-leaf-17216-interior-glth.png.ximg.m_6_h.smart.png",
+                "small": "https://www.nissanusa.com/content/dam/Nissan/us/assets/2026/nissan-leaf/2026-nissan-nissan-leaf-17216-interior-glth.png.ximg.s_12_h.smart.png"
+              }
+            },
+            "fullColour": {
+              "__typename": "ColourDetails",
+              "id": "GAT",
+              "image": null,
+              "label": "Black Diamond Pearl",
+              "price": 0.0
+            },
+            "gradeName": "SV+",
+            "hasDetailedData": false,
+            "id": "JN1AZ2CA8TM302856-exactMatch-true",
+            "keyFeatures": null,
+            "locationStatus": "On the lot",
+            "modelCode": "30274",
+            "modelName": "Nissan LEAF",
+            "modelYear": "2026",
+            "monthlyPayment": null,
+            "options": [
+              {
+                "__typename": "InventoryOption",
+                "category": "Accessory",
+                "price": 410.0,
+                "value": "Protection Package"
+              },
+              {
+                "__typename": "InventoryOption",
+                "category": "Accessory",
+                "price": 345.0,
+                "value": "Floor Mat Package (SV+)"
+              },
+              {
+                "__typename": "InventoryOption",
+                "category": "Accessory",
+                "price": 255.0,
+                "value": "Splash Guards (4-piece set)"
+              },
+              {
+                "__typename": "InventoryOption",
+                "category": "Accessory",
+                "price": 255.0,
+                "value": "Protection Package"
+              },
+              {
+                "__typename": "InventoryOption",
+                "category": "Accessory",
+                "price": 170.0,
+                "value": "CCS Adapter"
+              },
+              {
+                "__typename": "InventoryOption",
+                "category": "Accessory",
+                "price": 165.0,
+                "value": "Cargo Package (SV+)"
+              },
+              {
+                "__typename": "InventoryOption",
+                "category": "Accessory",
+                "price": 165.0,
+                "value": "Cargo Net"
+              }
+            ],
+            "price": 37070.0,
+            "priceWithoutFeesLevies": 37070.0,
+            "specs": null,
+            "upholstery": {
+              "__typename": "ColourDetails",
+              "hexCode": null,
+              "id": "G",
+              "image": null,
+              "label": "Black Leather",
+              "price": 0.0
+            },
+            "vehicleTypes": [
+              "crossovers-suvs",
+              "hybrid-electric"
+            ],
+            "versionCode": "17216",
+            "versionName": "75 kWh lithium-ion battery",
+            "vin": "JN1AZ2CA8TM302856",
+            "windowStickerURI": "https://www.nissanusa.com/vps/JN1AZ2CA8TM302856"
+          }
+        ],
+        "totalMatches": 1
+      }
+    }
+  }
+}

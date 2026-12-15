@@ -369,7 +369,11 @@ def _validate_nissan_probe_body(body: bytes) -> str | None:
             return "NISSAN_INVALID_INVENTORY_PAYLOAD"
         total = inv.get("totalMatches")
         models = inv.get("models")
-        if total == 0 or (isinstance(models, list) and len(models) == 0):
+        if (
+            total == 0
+            or inv.get("searchRadius") == 0
+            or (isinstance(models, list) and len(models) == 0)
+        ):
             return "NISSAN_EMPTY_OR_UNKNOWN_MODEL_CODE"
     return None
 

@@ -60,6 +60,7 @@ from tests.support.gm_cassettes import (
     register_gmc_e2e_routes,
 )
 from tests.support.mini_cassettes import register_mini_e2e_routes
+from tests.support.nissan_cassettes import register_nissan_e2e_routes
 
 _REPO_ROOT = _API_DIR.parent
 
@@ -255,6 +256,7 @@ E2E_ROUTE_REGISTRARS: tuple[Callable[[CassetteTransport], None], ...] = (
     register_kia_e2e_routes,
     register_mercedes_benz_e2e_routes,
     register_mini_e2e_routes,
+    register_nissan_e2e_routes,
     register_subaru_e2e_routes,
     register_volkswagen_e2e_routes,
 )

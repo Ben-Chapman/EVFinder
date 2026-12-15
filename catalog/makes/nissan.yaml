@@ -18,10 +18,7 @@ models:
       - {file: "2026-nissan-leaf-2", focus: "48% 64%"}
     upstream:
       modelName: "Nissan LEAF"
-      modelCodes: "30274,30002"
-      yearCode2026: "30274"
-      yearCode2025: "30002"
-    capabilities: {hasDetail: false, hasWindowSticker: true, hasDealerVdp: false, needsGeo: true}
+    capabilities: {hasDetail: true, hasWindowSticker: true, hasDealerVdp: false, needsGeo: true}
   - slug: "ariya"
     displayName: "ARIYA"
     bodyStyle: "SUV"
@@ -34,6 +31,4 @@ models:
       - {file: "2025-nissan-ariya-1", focus: "46% 64%"}
     upstream:
       modelName: "Nissan ARIYA"
-      modelCodes: "30101"
-      yearCode2025: "30101"
-    capabilities: {hasDetail: false, hasWindowSticker: true, hasDealerVdp: false, needsGeo: true}
+    capabilities: {hasDetail: true, hasWindowSticker: true, hasDealerVdp: false, needsGeo: true}
