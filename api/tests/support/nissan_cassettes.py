@@ -41,7 +41,7 @@ NISSAN_DETAIL_VIN = "JN1AZ2CA8TM302856"
 NISSAN_UNLISTED_VIN = "JN1AZ2CA0TM000000"
 _LEAF_PAGES = ("leaf_90210_p1.json", "leaf_90210_p2.json")
 _ARIYA_PAGE = "ariya_90210_p1.json"
-_EMPTY_WIDENED = "leaf_99701_empty.json"
+_WIDENED = "leaf_99701_widened.json"
 
 
 def _load_models(name: str) -> tuple[dict[str, Any], list[dict[str, Any]]]:
@@ -85,7 +85,7 @@ def _search_response(variables: dict[str, Any], *, leaf_total_override: int | No
     model_names = [str(n).lower() for n in (variables.get("modelNames") or [])]
 
     if postal != "90210":
-        return read_cassette("nissan", _EMPTY_WIDENED)
+        return read_cassette("nissan", _WIDENED)
 
     if any("ariya" in n for n in model_names):
         all_rows = list(_recorded_ariya_rows())
@@ -95,7 +95,7 @@ def _search_response(variables: dict[str, Any], *, leaf_total_override: int | No
             if float((r.get("dealer") or {}).get("distance", {}).get("miles", 0)) <= radius
         ]
         if not in_radius:
-            return read_cassette("nissan", _EMPTY_WIDENED)
+            return read_cassette("nissan", _WIDENED)
         window = in_radius[offset : offset + limit]
         total = len(in_radius)
     elif any("leaf" in n for n in model_names):
@@ -103,7 +103,7 @@ def _search_response(variables: dict[str, Any], *, leaf_total_override: int | No
         window = all_rows[offset : offset + limit]
         total = leaf_total_override if leaf_total_override is not None else len(all_rows)
     else:
-        return read_cassette("nissan", _EMPTY_WIDENED)
+        return read_cassette("nissan", _WIDENED)
 
     return json.dumps(
         {

@@ -7,7 +7,7 @@ availability:
   enabled: true
 models:
   - slug: "leaf"
-    displayName: "LEAF"
+    displayName: "LEAF®"
     bodyStyle: "Hatchback"
     lifecycle: active
     commercial: false
@@ -20,7 +20,7 @@ models:
       modelName: "Nissan LEAF"
     capabilities: {hasDetail: true, hasWindowSticker: true, hasDealerVdp: false, needsGeo: true}
   - slug: "ariya"
-    displayName: "ARIYA"
+    displayName: "ARIYA®"
     bodyStyle: "SUV"
     lifecycle: winding-down
     commercial: false
