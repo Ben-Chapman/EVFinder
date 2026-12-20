@@ -171,7 +171,7 @@ jobs:
           BROWSER: ${{ matrix.browser }}
         run: npx playwright install --with-deps "$BROWSER"
 
-      - name: Run Playwright E2E journeys (excluding visual.spec.ts)
+      - name: Run Playwright E2E journeys and screenshot baselines
         working-directory: web
         shell: bash
         env:
@@ -179,7 +179,11 @@ jobs:
           PROJECT: ${{ matrix.project }}
         run: |
           set -euo pipefail
-          mapfile -t specs < <(find tests/e2e -type f -name '*.spec.ts' ! -name 'visual.spec.ts' | sort)
+          # Percy's workflow covers visual.spec.ts on Chromium; every other project checks its committed
+          # baselines here (playwright.config.ts decides which projects run which screenshot specs).
+          exclude=()
+          if [ "$PROJECT" = chromium ]; then exclude=(! -name 'visual.spec.ts'); fi
+          mapfile -t specs < <(find tests/e2e -type f -name '*.spec.ts' "${exclude[@]}" | sort)
           if [ "${#specs[@]}" -eq 0 ]; then
             echo "::error::No Playwright E2E spec files found."
             exit 1
