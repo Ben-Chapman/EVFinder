@@ -111,7 +111,7 @@ jobs:
         run: npm run build
 
   e2e:
-    name: E2E
+    name: E2E (${{ matrix.project }})
     if: >-
       ${{
         !(github.event_name == 'pull_request' && startsWith(github.head_ref, 'release-please--'))
@@ -119,6 +119,23 @@ jobs:
       }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        # One job per project in web/playwright.config.ts; `browser` is the engine to install.
+        include:
+          - project: chromium
+            browser: chromium
+          - project: firefox
+            browser: firefox
+          - project: webkit
+            browser: webkit
+          - project: webkit-iphone
+            browser: webkit
+          - project: webkit-iphone-landscape
+            browser: webkit
+          - project: webkit-ipad-portrait
+            browser: webkit
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -148,15 +165,18 @@ jobs:
           npm ci
           npm run build
 
-      - name: Install Playwright Chromium
+      - name: Install Playwright ${{ matrix.browser }}
         working-directory: web
-        run: npx playwright install --with-deps chromium
+        env:
+          BROWSER: ${{ matrix.browser }}
+        run: npx playwright install --with-deps "$BROWSER"
 
       - name: Run Playwright E2E journeys (excluding visual.spec.ts)
         working-directory: web
         shell: bash
         env:
           EVF_E2E_PORT: '18765'
+          PROJECT: ${{ matrix.project }}
         run: |
           set -euo pipefail
           mapfile -t specs < <(find tests/e2e -type f -name '*.spec.ts' ! -name 'visual.spec.ts' | sort)
@@ -164,13 +184,13 @@ jobs:
             echo "::error::No Playwright E2E spec files found."
             exit 1
           fi
-          npx playwright test --project=chromium "${specs[@]}"
+          npx playwright test --project="$PROJECT" "${specs[@]}"
 
       - name: Upload Playwright report on failure
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: e2e-playwright-report
+          name: e2e-playwright-report-${{ matrix.project }}
           path: |
             web/playwright-report/
             web/test-results/
