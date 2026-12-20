@@ -85,6 +85,31 @@ This process has several goals:
 - Engage the community in working toward the best possible and most helpful
   EVFinder
 
+### Update Screenshot Baselines in the Same Pull Request
+
+The Playwright suite compares pages against committed screenshots in
+`web/tests/e2e/__screenshots__/`, and CI runs it on every browser and device
+project. A pull request that changes how a page looks fails CI until its
+baselines are updated, and the new PNGs then show up in the pull request diff
+for review.
+
+The baselines must be rendered on the same Ubuntu runner CI uses, so don't
+regenerate them on your own machine. Instead:
+
+1. Add the `update-snapshots` label to the pull request, or run the
+   **Update Snapshots** workflow from the Actions tab on your branch.
+2. The workflow re-renders every changed baseline and commits it to your
+   branch.
+3. Check the new screenshots in the pull request diff before merging.
+
+If the repository has a `SNAPSHOTS_PUSH_TOKEN` secret, the pull request's
+checks run on that commit as usual. Without it, the workflow starts CI and
+Percy on the branch itself: their results show on the commit and in the Actions
+tab, and the pull request's checks refresh on your next push.
+
+The workflow can push only to branches in this repository. On a pull request
+from a fork, ask a maintainer to update the baselines.
+
 ### Use a Consistent Coding Style
 
 WIP

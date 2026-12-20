@@ -216,6 +216,53 @@ test.describe('CompareTable VIN column, narrow Drive, and default-closed Filters
 		});
 	}
 
+	// Six-figure MSRPs (e.g. HUMMER EV) with five-figure savings once pushed the delta badge past the Price cell.
+	// Without a disclaimer the sub-line stays on one line; with one (e.g. Mercedes-Benz) the badge may wrap.
+	for (const width of [900, 1024, 1280, 1440]) {
+		for (const disclaimer of [false, true]) {
+			test(`${width}px: six-figure MSRP and delta badge fit inside the Price cell${disclaimer ? ' with a disclaimer' : ''}`, async ({
+				page
+			}) => {
+				await installOfflineRoutes(page);
+				await page.route(/\/api\/v1\/inventory\//, async (route) => {
+					const res = await route.fetch();
+					const body = await res.json();
+					body.vehicles.forEach((v: { msrp: number; pricing: { advertised: number | null } }, i: number) => {
+						v.msrp = 100_390 + i;
+						v.pricing.advertised = i % 2 ? 85_448 : 95_448;
+					});
+					if (disclaimer) body.meta.disclaimers = ['MSRP excludes destination and dealer fees.'];
+					await route.fulfill({ response: res, json: body });
+				});
+				await page.setViewportSize({ width, height: 900 });
+				await page.goto('/inventory/hyundai/ioniq-5?zip=90210&radius=25&view=table');
+				await expect(page.locator('table tbody tr').first()).toBeVisible();
+				await page.evaluate(() => document.fonts.ready);
+
+				const cells = await page.evaluate(() =>
+					[...document.querySelectorAll('tbody td.col-price')].map((td) => {
+						const sub = (td.querySelector('.badge') as HTMLElement).closest('.mt-0\\.5') as HTMLElement;
+						const tdR = td.getBoundingClientRect();
+						const contentRight = tdR.right - parseFloat(getComputedStyle(td).paddingRight);
+						const rights = [...sub.children].map((c) => c.getBoundingClientRect().right);
+						return {
+							text: sub.textContent?.replace(/\s+/g, ' ').trim() ?? '',
+							hasDisclaimer: !!sub.querySelector('button'),
+							overflow: Math.max(...rights) - contentRight,
+							height: sub.getBoundingClientRect().height
+						};
+					})
+				);
+				expect(cells.length).toBeGreaterThan(0);
+				for (const c of cells) {
+					expect(c.hasDisclaimer, `"${c.text}" disclaimer shown @${width}`).toBe(disclaimer);
+					expect(c.overflow, `"${c.text}" fits @${width}`).toBeLessThanOrEqual(0.5);
+					if (!disclaimer) expect(c.height, `"${c.text}" stays on one line @${width}`).toBeLessThanOrEqual(26);
+				}
+			});
+		}
+	}
+
 	test('1280x800: EXT/INT parity grid, far-right selectable sans VIN, body-size audit, left-aligned Price', async ({
 		page
 	}) => {

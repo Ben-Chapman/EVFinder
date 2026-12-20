@@ -30,7 +30,9 @@
 		{ id: 'vehicle', sort: 'vehicle', label: 'Vehicle', width: '23%' },
 		{ id: 'color', sort: 'color', label: 'Exterior / Interior', width: '26%' },
 		{ id: 'drive', sort: 'drive', label: 'Drive', fullLabel: 'Drivetrain', width: '56px' },
-		{ id: 'price', sort: 'price', label: 'Price', width: '162px' },
+		// Fits a six-figure MSRP and a five-figure delta badge on one line; with a disclaimer icon too, the
+		// badge wraps under the MSRP instead of being clipped.
+		{ id: 'price', sort: 'price', label: 'Price', width: '192px' },
 		{ id: 'status', sort: 'stock', label: 'Availability', width: '25%' },
 		{ id: 'dealer', sort: 'distance', label: 'Dealer · Distance', width: '26%' },
 		{ id: 'vin', sort: null, label: 'VIN', width: '160px' }
@@ -119,7 +121,7 @@
 							</td>
 							<td class="col-price text-left">
 								<span class="num block whitespace-nowrap text-[0.9375rem] font-bold">{money(effectivePrice(v))}</span>
-								<span class="mt-0.5 flex flex-nowrap items-center justify-start gap-x-1.5">
+								<span class="mt-0.5 flex flex-wrap items-center justify-start gap-x-1.5 gap-y-0.5">
 									{#if v.pricing.advertised != null}
 										<span class="num whitespace-nowrap text-ink-3">MSRP {money(v.msrp)}</span>
 										{#if rowDisclaimer}
@@ -256,8 +258,8 @@
 			-webkit-overflow-scrolling: touch;
 		}
 		table {
-			width: 1024px;
-			min-width: 1024px;
+			width: 1054px;
+			min-width: 1054px;
 		}
 		col.col-star {
 			width: 44px !important;
@@ -272,7 +274,7 @@
 			width: 56px !important;
 		}
 		col.col-price {
-			width: 162px !important;
+			width: 192px !important;
 		}
 		col.col-status {
 			width: 142px !important;

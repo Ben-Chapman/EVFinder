@@ -157,6 +157,7 @@ _INTERIOR_SWATCH_RULES: tuple[tuple[re.Pattern[str], str], ...] = (
     (re.compile(r"\b(olive|sage|moss|green)\b"), "#4a5c47"),
     (re.compile(r"\b(burgundy|bordeaux|merlot|oxblood|wine|dark\s+red)\b"), "#5c1f28"),
     (re.compile(r"\b(adrenaline\s+red|crimson|carmine|scarlet|red)\b"), "#8a222b"),
+    (re.compile(r"\b(orange|ember|tangerine|papaya)\b"), "#c4561f"),
     (re.compile(r"\b(navy|midnight\s+blue|dark\s+blue|indigo)\b"), "#24344d"),
     (re.compile(r"\b(blue|petrol|denim|lagoon|teal)\b"), "#375375"),
     (re.compile(r"\b(espresso|dark\s+brown|mocha|java|truffle|cocoa)\b"), "#4e392d"),
