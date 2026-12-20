@@ -28,14 +28,18 @@ vi.mock('@plausible-analytics/tracker', () => ({
 }));
 
 import {
+	activeFilterCategories,
+	createFilterTracker,
 	initAnalytics,
 	isTrackableHost,
 	resetAnalyticsForTest,
 	trackComparatorOpen,
 	trackSearch,
+	trackShare,
 	trackView,
 	viewLabel
 } from '#lib/analytics/plausible.ts';
+import { emptyFilters } from '#lib/url/codec.ts';
 
 describe('analytics/plausible', () => {
 	beforeEach(() => {
@@ -157,6 +161,75 @@ describe('analytics/plausible', () => {
 		expect(mockTrack).toHaveBeenLastCalledWith('Comparator Open', {
 			props: { count: '3' }
 		});
+	});
+
+	it('sends a Share goal with the shared target', () => {
+		expect(initAnalytics({ hostname: 'theevfinder.com' })).toBe(true);
+
+		trackShare('comparator');
+		expect(mockTrack).toHaveBeenLastCalledWith('Share', { props: { target: 'comparator' } });
+		trackShare('vehicle');
+		expect(mockTrack).toHaveBeenLastCalledWith('Share', { props: { target: 'vehicle' } });
+	});
+
+	it('labels every active filter category', () => {
+		expect(activeFilterCategories(emptyFilters())).toEqual([]);
+		expect(
+			activeFilterCategories({
+				...emptyFilters(),
+				years: [2026],
+				maxPrice: 50000,
+				belowMsrp: true,
+				exteriorColors: ['Atlas White'],
+				interiors: ['Black'],
+				drivetrains: ['AWD'],
+				availability: ['IN_STOCK'],
+				trims: ['Limited'],
+				dealers: ['D1']
+			})
+		).toEqual([
+			'Model Year',
+			'Price',
+			'Below MSRP',
+			'Exterior Color',
+			'Interior Color',
+			'Drivetrain',
+			'Availability',
+			'Trim',
+			'Dealer'
+		]);
+		expect(activeFilterCategories({ ...emptyFilters(), minPrice: 30000 })).toEqual(['Price']);
+		expect(activeFilterCategories({ ...emptyFilters(), includeUnspecifiedInterior: true })).toEqual([]);
+	});
+
+	it('sends a Filter goal only when a category turns on, not for restored filters', () => {
+		expect(initAnalytics({ hostname: 'theevfinder.com' })).toBe(true);
+		const tracker = createFilterTracker();
+
+		// First observation is the baseline, even if filters are already set.
+		tracker.update({ ...emptyFilters(), years: [2025] });
+		expect(mockTrack).not.toHaveBeenCalled();
+
+		// Filters restored from a shared URL are not user choices.
+		tracker.reset({ ...emptyFilters(), years: [2025], trims: ['SE'] });
+		tracker.update({ ...emptyFilters(), years: [2025], trims: ['SE'] });
+		expect(mockTrack).not.toHaveBeenCalled();
+
+		// Adding a second value to an active category does not re-send.
+		tracker.update({ ...emptyFilters(), years: [2025, 2026], trims: ['SE'] });
+		expect(mockTrack).not.toHaveBeenCalled();
+
+		tracker.update({ ...emptyFilters(), years: [2025, 2026], trims: ['SE'], interiors: ['Black'], maxPrice: 45000 });
+		expect(mockTrack).toHaveBeenCalledTimes(2);
+		expect(mockTrack).toHaveBeenNthCalledWith(1, 'Filter', { props: { category: 'Price' } });
+		expect(mockTrack).toHaveBeenNthCalledWith(2, 'Filter', { props: { category: 'Interior Color' } });
+
+		// Clearing sends nothing; turning a category back on sends again.
+		tracker.update(emptyFilters());
+		expect(mockTrack).toHaveBeenCalledTimes(2);
+		tracker.update({ ...emptyFilters(), interiors: ['Black'] });
+		expect(mockTrack).toHaveBeenLastCalledWith('Filter', { props: { category: 'Interior Color' } });
+		expect(mockTrack).toHaveBeenCalledTimes(3);
 	});
 
 	it('ignores non-positive comparator counts and swallows track exceptions', () => {

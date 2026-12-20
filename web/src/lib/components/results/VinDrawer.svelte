@@ -307,7 +307,7 @@
 >
 	{#snippet actions()}
 		{#if v}
-			<ShareButton url={shareUrl} message="Link copied" ariaLabel="Share link to this vehicle" />
+			<ShareButton url={shareUrl} target="vehicle" message="Link copied" ariaLabel="Share link to this vehicle" />
 			<StarButton vehicle={v} />
 		{/if}
 	{/snippet}
