@@ -30,7 +30,8 @@
 		{ id: 'vehicle', sort: 'vehicle', label: 'Vehicle', width: '23%' },
 		{ id: 'color', sort: 'color', label: 'Exterior / Interior', width: '26%' },
 		{ id: 'drive', sort: 'drive', label: 'Drive', fullLabel: 'Drivetrain', width: '56px' },
-		{ id: 'price', sort: 'price', label: 'Price', width: '162px' },
+		// Fits a six-figure MSRP, a five-figure delta badge and a disclaimer icon on one line.
+		{ id: 'price', sort: 'price', label: 'Price', width: '192px' },
 		{ id: 'status', sort: 'stock', label: 'Availability', width: '25%' },
 		{ id: 'dealer', sort: 'distance', label: 'Dealer · Distance', width: '26%' },
 		{ id: 'vin', sort: null, label: 'VIN', width: '160px' }
@@ -256,8 +257,8 @@
 			-webkit-overflow-scrolling: touch;
 		}
 		table {
-			width: 1024px;
-			min-width: 1024px;
+			width: 1054px;
+			min-width: 1054px;
 		}
 		col.col-star {
 			width: 44px !important;
@@ -272,7 +273,7 @@
 			width: 56px !important;
 		}
 		col.col-price {
-			width: 162px !important;
+			width: 192px !important;
 		}
 		col.col-status {
 			width: 142px !important;

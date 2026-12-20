@@ -216,6 +216,41 @@ test.describe('CompareTable VIN column, narrow Drive, and default-closed Filters
 		});
 	}
 
+	// Six-figure MSRPs (e.g. HUMMER EV) with five-figure savings once pushed the delta badge past the Price cell.
+	for (const width of [900, 1024, 1280, 1440]) {
+		test(`${width}px: six-figure MSRP and delta badge fit inside the Price cell`, async ({ page }) => {
+			await installOfflineRoutes(page);
+			await page.route(/\/api\/v1\/inventory\//, async (route) => {
+				const res = await route.fetch();
+				const body = await res.json();
+				body.vehicles.forEach((v: { msrp: number; pricing: { advertised: number | null } }, i: number) => {
+					v.msrp = 100_390 + i;
+					v.pricing.advertised = i % 2 ? 85_448 : 95_448;
+				});
+				await route.fulfill({ response: res, json: body });
+			});
+			await page.setViewportSize({ width, height: 900 });
+			await page.goto('/inventory/hyundai/ioniq-5?zip=90210&radius=25&view=table');
+			await expect(page.locator('table tbody tr').first()).toBeVisible();
+			await page.evaluate(() => document.fonts.ready);
+
+			const cells = await page.evaluate(() =>
+				[...document.querySelectorAll('tbody td.col-price')].map((td) => {
+					const badge = td.querySelector('.badge') as HTMLElement;
+					const sub = badge.closest('.mt-0\\.5') as HTMLElement;
+					const tdR = td.getBoundingClientRect();
+					const contentRight = tdR.right - parseFloat(getComputedStyle(td).paddingRight);
+					return {
+						text: sub.textContent?.replace(/\s+/g, ' ').trim() ?? '',
+						overflow: Math.max(sub.scrollWidth - sub.clientWidth, sub.getBoundingClientRect().left + sub.scrollWidth - contentRight)
+					};
+				})
+			);
+			expect(cells.length).toBeGreaterThan(0);
+			for (const c of cells) expect(c.overflow, `"${c.text}" fits @${width}`).toBeLessThanOrEqual(0.5);
+		});
+	}
+
 	test('1280x800: EXT/INT parity grid, far-right selectable sans VIN, body-size audit, left-aligned Price', async ({
 		page
 	}) => {
