@@ -152,7 +152,10 @@ export interface OverflowOffender {
  * 2. Walks every rendered element (including `position: fixed`, `position: sticky`, and portals)
  *    and asserts `left >= -0.5` and `right <= visualViewport.width + 0.5`.
  *    Only non-fixed elements inside a declared horizontal scroller (`overflow-x: auto | scroll`
- *    whose own box fits within `[0, vw + 0.5]`) are exempt.
+ *    whose own box fits within `[0, vw + 0.5]`) are exempt, plus transformed elements (e.g. a thumbnail
+ *    photo zoomed with `transform: scale()`) inside an `overflow-x: hidden | clip` box that fits the same
+ *    bounds: the box clips what the transform enlarges. Untransformed content cut off by a clipping box is
+ *    still reported.
  */
 export async function findHorizontalOverflow(page: Page): Promise<{
 	docOverflow: number;
@@ -172,11 +175,14 @@ export async function findHorizontalOverflow(page: Page): Promise<{
 			const bodyOverflow = document.body.scrollWidth - document.body.clientWidth;
 			const offenders: OverflowOffender[] = [];
 
-			const isInsideValidScroller = (el: Element): boolean => {
+			const SCROLLERS = ['auto', 'scroll'];
+			const CLIPPERS = ['hidden', 'clip'];
+			/** Nearest ancestor below body whose overflow-x is one of `kinds` and whose box fits the viewport. */
+			const isInsideFittingAncestor = (el: Element, kinds: string[]): boolean => {
 				let cur = el.parentElement;
 				while (cur && cur !== document.documentElement && cur !== document.body) {
 					const cs = getComputedStyle(cur);
-					if (cs.overflowX === 'auto' || cs.overflowX === 'scroll') {
+					if (kinds.includes(cs.overflowX)) {
 						const r = cur.getBoundingClientRect();
 						if (r.left >= -0.5 && r.right <= vw + 0.5) return true;
 					}
@@ -196,7 +202,8 @@ export async function findHorizontalOverflow(page: Page): Promise<{
 				if (rect.width === 0 || rect.height === 0) continue;
 
 				const isFixed = cs.position === 'fixed';
-				if (!isFixed && isInsideValidScroller(el)) continue;
+				if (!isFixed && isInsideFittingAncestor(el, SCROLLERS)) continue;
+				if (!isFixed && cs.transform !== 'none' && isInsideFittingAncestor(el, CLIPPERS)) continue;
 
 				if (rect.left < -0.5 || rect.right > vw + 0.5) {
 					offenders.push({
