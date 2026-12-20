@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.3.1](https://github.com/Ben-Chapman/EVFinder/compare/v2.3.0...v2.3.1) (2026-12-20)
+
+
+### Bug Fixes
+
+* **api:** show the GMC Hummer EV Velocity Ember interior color instead of the color-not-found swatch ([6543398](https://github.com/Ben-Chapman/EVFinder/commit/6543398f04922d23eb6c9925576da40a60aeb500))
+* **web:** keep the difference-from-MSRP chip fully visible in the Compare table for six-figure MSRPs ([6543398](https://github.com/Ben-Chapman/EVFinder/commit/6543398f04922d23eb6c9925576da40a60aeb500))
+
 ## [2.3.0](https://github.com/Ben-Chapman/EVFinder/compare/v2.2.0...v2.3.0) (2026-12-15)
 
 
