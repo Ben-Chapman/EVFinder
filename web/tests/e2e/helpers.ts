@@ -177,7 +177,7 @@ export async function findHorizontalOverflow(page: Page): Promise<{
 
 			const SCROLLERS = ['auto', 'scroll'];
 			const CLIPPERS = ['hidden', 'clip'];
-			/** Nearest ancestor below body whose overflow-x is one of `kinds` and whose box fits the viewport. */
+			/** Any ancestor below body whose overflow-x is one of `kinds` and whose box fits the viewport. */
 			const isInsideFittingAncestor = (el: Element, kinds: string[]): boolean => {
 				let cur = el.parentElement;
 				while (cur && cur !== document.documentElement && cur !== document.body) {
@@ -203,7 +203,8 @@ export async function findHorizontalOverflow(page: Page): Promise<{
 
 				const isFixed = cs.position === 'fixed';
 				if (!isFixed && isInsideFittingAncestor(el, SCROLLERS)) continue;
-				if (!isFixed && cs.transform !== 'none' && isInsideFittingAncestor(el, CLIPPERS)) continue;
+				const isTransformed = [cs.transform, cs.scale, cs.translate, cs.rotate].some((v) => v && v !== 'none');
+				if (!isFixed && isTransformed && isInsideFittingAncestor(el, CLIPPERS)) continue;
 
 				if (rect.left < -0.5 || rect.right > vw + 0.5) {
 					offenders.push({

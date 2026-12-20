@@ -44,11 +44,14 @@ interface PageProbe {
 	inventoryRequests: string[];
 }
 
+/** Firefox logs a font download that a navigation cancels (NS_BINDING_ABORTED) as a console error. */
+const ABORTED_FONT_LOAD = /downloadable font: download failed .*status=2152398850\b/;
+
 /** Console errors, uncaught page errors, and inventory API calls one page makes. */
 function probePage(page: Page): PageProbe {
 	const probe: PageProbe = { consoleErrors: [], pageErrors: [], inventoryRequests: [] };
 	page.on('console', (msg) => {
-		if (msg.type() === 'error') probe.consoleErrors.push(msg.text());
+		if (msg.type() === 'error' && !ABORTED_FONT_LOAD.test(msg.text())) probe.consoleErrors.push(msg.text());
 	});
 	page.on('pageerror', (err) => probe.pageErrors.push(err.message));
 	page.on('request', (req) => {
