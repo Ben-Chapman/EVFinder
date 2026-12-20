@@ -162,6 +162,8 @@ def test_color_family_classifier(
         ("Forest Storm", None, "#2f3d34"),
         ("Granite Drift", None, "#43464b"),
         ("Stealth Eclipse", None, "#1c1d20"),
+        ("Velocity Ember", None, "#c4561f"),
+        ("Black / Orange", None, "#c4561f"),
         ("Unclassified Trim Code XYZ", None, None),
     ],
 )
