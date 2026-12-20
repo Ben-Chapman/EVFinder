@@ -4,6 +4,7 @@
 </script>
 
 <script lang="ts">
+	import { trackShare, type ShareTarget } from '#lib/analytics/plausible.ts';
 	import { copyText } from '#lib/state/ui.svelte.ts';
 
 	// Copies a deep link. `url` runs on click, so the link always reflects the current state.
@@ -11,10 +12,19 @@
 	let {
 		url,
 		message,
+		target,
 		label = 'Share',
 		ariaLabel,
 		class: klass = ''
-	}: { url: () => string; message: string; label?: string; ariaLabel?: string; class?: string } = $props();
+	}: {
+		url: () => string;
+		message: string;
+		/** What is being shared, sent to Plausible as the `Share` goal's `target` property. */
+		target: ShareTarget;
+		label?: string;
+		ariaLabel?: string;
+		class?: string;
+	} = $props();
 </script>
 
 <button
@@ -24,6 +34,7 @@
 	onclick={(e) => {
 		e.stopPropagation();
 		copyText(url(), message);
+		trackShare(target);
 	}}
 >
 	<svg viewBox={SHARE.viewBox} width="18" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d={SHARE.d} /></svg>

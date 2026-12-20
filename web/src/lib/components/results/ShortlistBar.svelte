@@ -147,7 +147,7 @@
 	width={list.length ? `min(max(60vw, calc(116px + ${list.length} * 260px)), 94vw)` : 'min(560px, 94vw)'}
 >
 	{#snippet actions()}
-		{#if list.length}<ShareButton url={shareUrl} message="Comparator link copied to clipboard" ariaLabel="Share Comparator link" />{/if}
+		{#if list.length}<ShareButton url={shareUrl} target="comparator" message="Comparator link copied to clipboard" ariaLabel="Share Comparator link" />{/if}
 	{/snippet}
 
 	{#if list.length}

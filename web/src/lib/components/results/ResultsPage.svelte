@@ -5,7 +5,7 @@
 	import ExternalLink from '@lucide/svelte/icons/external-link';
 	import Info from '@lucide/svelte/icons/info';
 	import TriangleAlert from '@lucide/svelte/icons/triangle-alert';
-	import { trackSearch, trackView } from '#lib/analytics/plausible.ts';
+	import { createFilterTracker, trackSearch, trackView } from '#lib/analytics/plausible.ts';
 	import type { UiVehicle } from '#lib/api/types.ts';
 	import { catalog } from '#lib/state/catalog.svelte.ts';
 	import { ResultsState, provideResults } from '#lib/state/results.svelte.ts';
@@ -107,6 +107,11 @@
 		}
 	}
 
+	// Filter goal: only categories the user turns on; URL-restored filters are the baseline.
+	const filterTracker = createFilterTracker();
+	// Tracked read: nested writes (e.g. `filters.belowMsrp = …`) must re-run this too.
+	$effect(() => filterTracker.update(results.filters));
+
 	// URL → state: every navigation re-hydrates the search; filters restore only on a new search.
 	$effect(() => {
 		const url = new URL(page.url.href);
@@ -126,6 +131,7 @@
 				trackSearch({ models: q.models, zip: q.zip, radius: q.radius, view: q.view });
 				trackView(q.view);
 				results.readFilters(url.search);
+				filterTracker.reset(results.filters);
 				if (!url.searchParams.has('group') && !url.searchParams.has('grp')) {
 					results.groupBuilds = readStoredGroup();
 				}
