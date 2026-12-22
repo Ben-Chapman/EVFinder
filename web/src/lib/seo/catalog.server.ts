@@ -30,6 +30,7 @@ type RawModel = {
 	displayName: string;
 	bodyStyle: string;
 	lifecycle: 'active' | 'winding-down' | 'retired';
+	commercial?: boolean;
 	supportedYears: number[];
 	availability?: { enabled: boolean };
 };
@@ -51,25 +52,27 @@ export function catalogModelPaths(): { make: string; model: string }[] {
 	return readMakes().flatMap((make) => make.models.map((model) => ({ make: make.slug, model: model.slug })));
 }
 
-/** Enabled makes and non-retired, searchable models, ordered like the picker (makes A–Z). */
+/** Enabled makes and non-retired, searchable models, ordered like the picker (makes A–Z, passenger before commercial). */
 export function loadSeoCatalog(): SeoCatalog {
 	if (cached) return cached;
+	const config = parse(readFileSync(`${CATALOG_DIR}/config.yaml`, 'utf8')) as {
+		modelYearWindow: { first: number; last: number };
+	};
+	const { first: yearFirst, last: yearLast } = config.modelYearWindow;
 	const makes: SeoMake[] = [];
 	for (const raw of readMakes()) {
 		if (!raw.availability.enabled) continue;
 		const models = raw.models
 			.filter((m) => m.lifecycle !== 'retired' && (m.availability?.enabled ?? true))
+			.sort((a, b) => Number(Boolean(a.commercial)) - Number(Boolean(b.commercial)))
 			.map((m) => ({
 				slug: m.slug,
 				name: m.displayName,
 				body: m.bodyStyle,
-				years: [...m.supportedYears].sort((a, b) => a - b)
+				years: m.supportedYears.filter((y) => y >= yearFirst && y <= yearLast).sort((a, b) => a - b)
 			}));
 		if (models.length) makes.push({ slug: raw.slug, name: raw.name, models });
 	}
-	const config = parse(readFileSync(`${CATALOG_DIR}/config.yaml`, 'utf8')) as {
-		modelYearWindow: { first: number; last: number };
-	};
-	cached = { makes, yearFirst: config.modelYearWindow.first, yearLast: config.modelYearWindow.last };
+	cached = { makes, yearFirst, yearLast };
 	return cached;
 }

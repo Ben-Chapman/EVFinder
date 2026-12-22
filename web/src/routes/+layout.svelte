@@ -8,14 +8,11 @@
 	import Toaster from '#lib/components/ui/Toaster.svelte';
 	import Logo from '#lib/components/ui/Logo.svelte';
 	import { catalog } from '#lib/state/catalog.svelte.ts';
-	import { DEFAULT_DESCRIPTION } from '#lib/url/codec.ts';
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
-	let mounted = $state(false);
 
 	onMount(() => {
-		mounted = true;
 		initAnalytics();
 		void catalog.load();
 		const onError = (event: ErrorEvent) => {
@@ -37,14 +34,9 @@
 	});
 </script>
 
-<!-- Prerendered pages get their head from FastAPI; emitting it here too would duplicate it. -->
-<svelte:head>
-	{#if mounted}<meta name="description" content={DEFAULT_DESCRIPTION} />{/if}
-</svelte:head>
-
 <a href="#main" class="sr-only-focusable fixed top-2 left-2 z-[200] rounded-md bg-volt px-3 py-2 font-semibold text-volt-on">Skip to content</a>
 
-{#if catalog.ready}
+{#if catalog.ready || page.data.modelsCatalog}
 	{@render children()}
 {:else if catalog.status === 'error'}
 	<div class="flex min-h-dvh flex-col items-center justify-center bg-bg px-4 text-center">

@@ -356,7 +356,27 @@ async def test_legacy_year_paths_and_normalization(tmp_path: Path) -> None:
         assert res_old.status_code == 301
         assert res_old.headers["location"] == "/inventory/hyundai/ioniq-5?zipcode=90210&radius=25"
 
-        # Case + trailing slash -> single 301 to lowercase slash-less path.
+        # Out-of-window legacy year with trailing slash and uppercase resolves in a SINGLE 301 hop.
+        res_old_chain = await client.get("/inventory/2024/Hyundai/Ioniq-5/", follow_redirects=False)
+        assert res_old_chain.status_code == 301
+        assert res_old_chain.headers["location"] == "/inventory/hyundai/ioniq-5"
+
+        res_old_chain_qs = await client.get(
+            "/inventory/2024/Hyundai/Ioniq-5/?zipcode=90210&radius=25", follow_redirects=False
+        )
+        assert res_old_chain_qs.status_code == 301
+        assert (
+            res_old_chain_qs.headers["location"]
+            == "/inventory/hyundai/ioniq-5?zipcode=90210&radius=25"
+        )
+
+        # Bare in-window legacy year (no query string) consolidates in a single 301 hop.
+        for bare_year in ("/inventory/2026/hyundai/ioniq-5", "/inventory/2026/Hyundai/Ioniq-5/"):
+            r_bare = await client.get(bare_year, follow_redirects=False)
+            assert r_bare.status_code == 301
+            assert r_bare.headers["location"] == "/inventory/hyundai/ioniq-5"
+
+        # Case + trailing slash on in-window search -> single 301 to lowercase slash-less path.
         res_norm = await client.get(
             "/inventory/2026/Hyundai/Ioniq-5/?zipcode=90210&radius=25", follow_redirects=False
         )
@@ -366,15 +386,17 @@ async def test_legacy_year_paths_and_normalization(tmp_path: Path) -> None:
             == "/inventory/2026/hyundai/ioniq-5?zipcode=90210&radius=25"
         )
 
-        # Invalid 4-segment year, unknown model, and mismatched make/model -> 301 to /.
+        # Invalid 4-segment year, unknown model, and mismatched make/model -> real HTTP 404 (no soft 404 redirect).
         for bad in (
             "/inventory/abcd/hyundai/ioniq-5",
             "/inventory/2026/chevrolet/bolt-lightning",
+            "/inventory/2026/Chevrolet/Bolt-Lightning/",
             "/inventory/kia/ioniq-5",
+            "/inventory/kia/ioniq-5/",
         ):
             r = await client.get(bad, follow_redirects=False)
-            assert r.status_code == 301
-            assert r.headers["location"] == "/"
+            assert r.status_code == 404
+            assert '<meta name="robots" content="noindex" />' in r.text
 
         # Legacy pre-path `m=` API codes: never collide with UI picker aliases.
         for legacy_qs, expected_loc in (
@@ -395,19 +417,23 @@ async def test_legacy_year_paths_and_normalization(tmp_path: Path) -> None:
             assert r_pre.status_code == 301
             assert r_pre.headers["location"] == expected_loc
 
-        # Repeated slashes and bad segment counts under /inventory.
+        # Repeated slashes on valid models normalize in one hop; bad segment counts return 404.
         r_dbl = await client.get("/inventory//hyundai//ioniq-5", follow_redirects=False)
         assert r_dbl.status_code == 301
         assert r_dbl.headers["location"] == "/inventory/hyundai/ioniq-5"
 
+        r_slash = await client.get("/inventory/hyundai/ioniq-5/", follow_redirects=False)
+        assert r_slash.status_code == 301
+        assert r_slash.headers["location"] == "/inventory/hyundai/ioniq-5"
+
         for bad_inv in (
             "/inventory",
+            "/inventory/",
             "/inventory/hyundai",
             "/inventory/2026/hyundai/ioniq-5/extra",
         ):
             r_bad_inv = await client.get(bad_inv, follow_redirects=False)
-            assert r_bad_inv.status_code == 301
-            assert r_bad_inv.headers["location"] == "/"
+            assert r_bad_inv.status_code == 404
 
 
 async def test_multi_model_search_and_standalone_vin_link(tmp_path: Path) -> None:
@@ -459,11 +485,22 @@ async def test_multi_model_search_and_standalone_vin_link(tmp_path: Path) -> Non
         assert "KM8KRDDF0SU123456" not in r_vin.text
         assert "opaque-secret-ref" not in r_vin.text
 
-        # Malformed VIN or empty /search -> 301 to /.
-        for bad in ("/search?vin=BAD", "/search", "/search?models=unknown/model"):
+        # Malformed VIN or empty /search (including trailing slash / uppercase) -> single-hop 301 to /.
+        for bad in (
+            "/search?vin=BAD",
+            "/search/?vin=BAD",
+            "/search",
+            "/Search/",
+            "/search?models=unknown/model",
+        ):
             rb = await client.get(bad, follow_redirects=False)
             assert rb.status_code == 301
             assert rb.headers["location"] == "/"
+
+        # Valid /search with trailing slash or uppercase normalizes in one hop.
+        r_search_norm = await client.get("/Search/?models=hyundai/ioniq-5", follow_redirects=False)
+        assert r_search_norm.status_code == 301
+        assert r_search_norm.headers["location"] == "/search?models=hyundai/ioniq-5"
 
 
 async def test_retired_model_noindex_and_excluded_from_sitemap(tmp_path: Path) -> None:
@@ -501,6 +538,35 @@ async def test_retired_model_noindex_and_excluded_from_sitemap(tmp_path: Path) -
                         commercial=False,
                         supported_years=(),
                     ),
+                    CatalogModel(
+                        make_slug="hyundai",
+                        slug="ioniq-paused",
+                        display_name="IONIQ Paused",
+                        body_style="Van",
+                        lifecycle="winding-down",
+                        commercial=True,
+                        supported_years=(2025,),
+                        enabled=False,
+                    ),
+                ),
+            ),
+            CatalogMake(
+                slug="disabled-make",
+                name="Disabled Make",
+                brand_color="#111111",
+                adapter="hyundai",
+                enabled=False,
+                notice=None,
+                models=(
+                    CatalogModel(
+                        make_slug="disabled-make",
+                        slug="model-x",
+                        display_name="Model X",
+                        body_style="SUV",
+                        lifecycle="active",
+                        commercial=False,
+                        supported_years=(2026,),
+                    ),
                 ),
             ),
         ),
@@ -515,6 +581,9 @@ async def test_retired_model_noindex_and_excluded_from_sitemap(tmp_path: Path) -
         for path in (
             "/inventory/hyundai/ioniq-old?zip=90210&radius=25",
             "/inventory/2023/hyundai/ioniq-old",
+            "/inventory/hyundai/ioniq-paused",
+            "/inventory/2025/hyundai/ioniq-paused?zip=90210&radius=25",
+            "/inventory/disabled-make/model-x",
         ):
             r = await client.get(path)
             assert r.status_code == 200
@@ -525,6 +594,9 @@ async def test_retired_model_noindex_and_excluded_from_sitemap(tmp_path: Path) -
         assert sm.status_code == 200
         assert "ioniq-5" in sm.text
         assert "ioniq-old" not in sm.text
+        assert "ioniq-paused" not in sm.text
+        assert "disabled-make" not in sm.text
+        assert "<lastmod>" not in sm.text
 
 
 async def test_sitemap_lists_every_active_model_and_all_return_200(tmp_path: Path) -> None:
@@ -541,22 +613,80 @@ async def test_sitemap_lists_every_active_model_and_all_return_200(tmp_path: Pat
         assert res.status_code == 200
         assert res.headers["cache-control"] == "no-cache"
         assert "application/xml" in res.headers["content-type"]
+        assert "<lastmod>" not in res.text
 
         root = ET.fromstring(res.text)
         ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
         locs = [el.text for el in root.findall("s:url/s:loc", ns) if el.text]
 
         expected_models = sum(
-            1 for mk in cat.makes for md in mk.models if md.lifecycle != "retired"
+            1
+            for mk in cat.makes
+            if mk.enabled
+            for md in mk.models
+            if md.enabled and md.lifecycle != "retired"
         )
-        assert len(locs) == 1 + expected_models
+        assert len(locs) == 2 + expected_models
         assert locs[0] == "https://theevfinder.com/"
+        assert locs[1] == "https://theevfinder.com/models"
 
         for loc in locs:
             path = loc.removeprefix("https://theevfinder.com")
             page = await client.get(path)
             assert page.status_code == 200
             assert "<title>" in page.text
+            assert 'name="robots"' not in page.text
+
+
+async def test_models_directory_route_prerender_redirects_and_404(tmp_path: Path) -> None:
+    import base64
+    import hashlib
+
+    web_dir = _make_web_dir(tmp_path)
+    models_script = "window.__MODELS__ = true;"
+    (web_dir / "models.html").write_text(
+        _SAMPLE_SHELL.replace('window.__BOOT__ = { base: "" };', models_script).replace(
+            "<body>", "<body><h1>Supported electric vehicles</h1>"
+        ),
+        encoding="utf-8",
+    )
+    app = create_app(
+        settings=_make_settings(web_dir),
+        clock=FixedClock(datetime(2026, 12, 7, 12, 0, tzinfo=UTC)),
+        transport=_NoopTransport(),
+    )
+    digest = base64.b64encode(hashlib.sha256(models_script.encode()).digest()).decode()
+    async with await _client(app) as client:
+        res = await client.get("/models")
+        assert res.status_code == 200
+        assert "<title>Supported Electric Vehicles | The EV Finder</title>" in res.text
+        assert '<link rel="canonical" href="https://theevfinder.com/models" />' in res.text
+        assert "<h1>Supported electric vehicles</h1>" in res.text
+        assert res.text.count("<title>") == 1
+        assert f"'sha256-{digest}'" in res.headers["content-security-policy"]
+        assert res.headers["cache-control"] == "public, max-age=0, s-maxage=3600"
+
+        # Query string disables edge caching.
+        res_qs = await client.get("/models?utm_source=test")
+        assert res_qs.status_code == 200
+        assert res_qs.headers["cache-control"] == "no-cache"
+
+        # Trailing slash / uppercase normalize in a single 301 hop.
+        for variant in ("/models/", "/Models", "/Models/"):
+            r_norm = await client.get(variant, follow_redirects=False)
+            assert r_norm.status_code == 301
+            assert r_norm.headers["location"] == "/models"
+
+        # Unknown subpaths and raw .html file return real 404.
+        for bad in ("/models/extra", "/models.html"):
+            r_bad = await client.get(bad, follow_redirects=False)
+            assert r_bad.status_code == 404
+
+
+def test_static_robots_txt_declares_sitemap() -> None:
+    robots = (_REPO_ROOT / "web" / "static" / "robots.txt").read_text(encoding="utf-8")
+    assert "User-agent: *" in robots
+    assert "Sitemap: https://theevfinder.com/sitemap.xml" in robots
 
 
 async def test_static_assets_404_and_injection_defense(tmp_path: Path) -> None:
@@ -674,7 +804,6 @@ def test_build_pages_router_raises_when_shell_missing(tmp_path: Path) -> None:
             catalog=load_catalog(_CATALOG_DIR),
             image_hosts=("https://s7d1.scene7.com",),
             settings=_make_settings(empty_dir),
-            clock=FixedClock(datetime(2026, 12, 7, 12, 0, tzinfo=UTC)),
             web_dir=empty_dir,
         )
 
@@ -718,10 +847,9 @@ async def test_pages_edge_cases_index_fallback_symlink_and_empty_catalog(tmp_pat
         assert empty_m.status_code == 301
         assert empty_m.headers["location"] == "/"
 
-        # Redirect without query string normalizes cleanly.
+        # Unknown model in an empty catalog returns 404 directly (never redirects to a 404).
         slash = await client.get("/inventory/hyundai/ioniq-5/", follow_redirects=False)
-        assert slash.status_code == 301
-        assert slash.headers["location"] == "/inventory/hyundai/ioniq-5"
+        assert slash.status_code == 404
 
 
 async def test_search_caps_at_five_models_and_serves_real_web_build_if_present(
@@ -840,16 +968,46 @@ async def test_prerendered_pages_get_head_injection_and_their_own_csp_hash(
         assert r.headers["cache-control"] == "public, max-age=0, s-maxage=3600"
         r_results = await client.get("/inventory/hyundai/ioniq-5?zip=90210&radius=25")
         assert r_results.headers["cache-control"] == "no-cache"
+
+        # A runnable search (valid ZIP and radius) gets the client shell, never the prerendered landing,
+        # and still preloads its inventory request.
+        assert "<h1>IONIQ 5</h1>" not in r_results.text
+        assert f"'sha256-{digest}'" not in r_results.headers["content-security-policy"]
+        assert any(
+            "/api/v1/inventory/hyundai/ioniq-5?zip=90210&radius=25" in link
+            for link in r_results.headers.get_list("link")
+        )
+        assert r_results.text.count("<title>") == 1
+
+        # A link that cannot run (invalid ZIP or radius) and tracking-only queries keep the prerendered
+        # page, which hydrates into the landing form, with no preload and no edge caching.
+        for unrunnable in (
+            "/inventory/hyundai/ioniq-5?zip=abc&radius=25",
+            "/inventory/hyundai/ioniq-5?zip=90210&radius=999",
+            "/inventory/hyundai/ioniq-5?utm_source=x",
+        ):
+            r_landing = await client.get(unrunnable)
+            assert r_landing.status_code == 200, unrunnable
+            assert "<h1>IONIQ 5</h1>" in r_landing.text, unrunnable
+            assert f"'sha256-{digest}'" in r_landing.headers["content-security-policy"], unrunnable
+            assert r_landing.headers["cache-control"] == "no-cache", unrunnable
+            assert "link" not in r_landing.headers, unrunnable
         assert (await client.get("/?utm_source=x")).headers["cache-control"] == "no-cache"
         assert (await client.get("/inventory/hyundai/ioniq-9")).headers[
             "cache-control"
         ] == "no-cache"
-        assert (await client.get("/inventory/2026/hyundai/ioniq-5")).headers[
+        assert (await client.get("/inventory/2026/hyundai/ioniq-5?zip=90210&radius=25")).headers[
             "cache-control"
         ] == "no-cache"
 
-        # The year route and non-prerendered models keep the generic client-rendered shell.
-        r_year = await client.get("/inventory/2026/hyundai/ioniq-5")
+        # Bare in-window legacy year redirects 301 to the prerendered yearless route.
+        r_bare_year = await client.get("/inventory/2026/hyundai/ioniq-5", follow_redirects=False)
+        assert r_bare_year.status_code == 301
+        assert r_bare_year.headers["location"] == "/inventory/hyundai/ioniq-5"
+
+        # The year search route and non-prerendered models keep the generic client-rendered shell.
+        r_year = await client.get("/inventory/2026/hyundai/ioniq-5?zip=90210&radius=25")
+        assert r_year.status_code == 200
         assert "<h1>IONIQ 5</h1>" not in r_year.text
         assert f"'sha256-{digest}'" not in r_year.headers["content-security-policy"]
         r_other = await client.get("/inventory/hyundai/ioniq-9")
