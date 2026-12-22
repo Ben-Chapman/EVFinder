@@ -283,7 +283,6 @@ def create_app(
                 catalog=cat,
                 image_hosts=active_registry.image_hosts(),
                 settings=cfg,
-                clock=clk,
                 web_dir=cfg.web_dir,
                 vin_service=vin_detail_service,
             )

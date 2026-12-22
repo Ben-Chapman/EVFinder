@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { replaceState } from '$app/navigation';
 	import { page } from '$app/state';
+	import { setMetaDescription } from '#lib/seo/head.ts';
 	import { catalog } from '#lib/state/catalog.svelte.ts';
 	import { readStoredView } from '#lib/state/ui.svelte.ts';
 	import { isRadius, isZip, parseSearch, searchDescription, searchTitle } from '#lib/url/codec.ts';
@@ -23,12 +24,14 @@
 			replaceState(canonical, {});
 		}
 	});
+	$effect(() => {
+		if (unsearchable) setMetaDescription(searchDescription(q.models, catalog));
+	});
 </script>
 
 <svelte:head>
 	{#if unsearchable}
 		<title>{searchTitle(q.models, catalog)}</title>
-		<meta name="description" content={searchDescription(q.models, catalog)} />
 	{/if}
 </svelte:head>
 

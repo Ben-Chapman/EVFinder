@@ -30,10 +30,12 @@ const MODELS_MAX_MESSAGE = 'You can search up to 5 vehicles. Remove one to add a
 const THREE_MAKES = 'hyundai/ioniq-5,ford/mustang-mach-e,audi/q6-etron';
 const SIX_MODELS =
 	'hyundai/ioniq-5,kia/ev6,ford/mustang-mach-e,bmw/i5,audi/q6-etron,volkswagen/id.4';
-const UNKNOWN_PATHS = [
+const UNKNOWN_INVENTORY_PATHS = [
 	'/inventory/fake-make/fake-model?zip=90210&radius=25',
-	'/inventory/hyundai/nonexistent?zip=90210&radius=25',
-	// Retired nameplates are absent from the catalog, so they fall back like any unknown model.
+	'/inventory/hyundai/nonexistent?zip=90210&radius=25'
+];
+// Retired nameplates remain recognized server-side (noindex) and absent from the catalog, so they fall back to `/`.
+const RETIRED_INVENTORY_PATHS = [
 	'/inventory/ford/f-150-lightning?zip=90210&radius=25',
 	'/inventory/chevrolet/bolt-ev?zip=90210&radius=25'
 ];
@@ -150,11 +152,16 @@ test.describe('edge cases', () => {
 		await expect(page.locator('form[aria-label="Search EV inventory"]')).toBeVisible();
 		await expect(page.getByText(ZIP_MESSAGE)).toHaveCount(0);
 		expect(probe.inventoryRequests).toEqual([]);
+		// Hydrating never duplicates server-injected <title> or <meta name="description"> tags.
+		expect(await page.locator('head title').count()).toBe(1);
+		expect(await page.locator('head meta[name="description"]').count()).toBe(1);
 
 		await page.getByLabel('ZIP code').fill('90210');
 		await page.getByRole('button', { name: 'Search', exact: true }).first().click();
 		await expect(page).toHaveURL(/\/inventory\/hyundai\/ioniq-5\?zip=90210&radius=25/);
 		expect(probe.inventoryRequests.length).toBe(1);
+		expect(await page.locator('head title').count()).toBe(1);
+		expect(await page.locator('head meta[name="description"]').count()).toBe(1);
 
 		// Edit search: an invalid ZIP shows the same inline message and runs nothing.
 		probe.inventoryRequests.length = 0;
@@ -178,8 +185,18 @@ test.describe('edge cases', () => {
 		const probe = probePage(page);
 		await installOfflineRoutes(page);
 
-		// No catalog entry means no search: the app returns to the landing and requests no inventory.
-		for (const path of UNKNOWN_PATHS) {
+		// Unknown /inventory/* paths return a real HTTP 404 (never a 301-to-home soft 404).
+		for (const path of UNKNOWN_INVENTORY_PATHS) {
+			const res = await page.goto(path);
+			expect(res?.status(), `${path} returns 404`).toBe(404);
+			await expect(page.getByText(/wrong turn/i)).toBeVisible();
+		}
+		// Browsers log a console error for each intentional 404 document navigation; clear those
+		// expected entries before checking the remaining SPA journeys for unexpected console errors.
+		probe.consoleErrors.length = 0;
+
+		// Retired models return 200 noindex and fall back to the landing without querying inventory.
+		for (const path of RETIRED_INVENTORY_PATHS) {
 			await page.goto(path);
 			await expect(page.locator('form[aria-label="Search EV inventory"]')).toBeVisible();
 			expect(new URL(page.url()).pathname, `${path} falls back to the landing`).toBe('/');
@@ -511,5 +528,36 @@ test.describe('edge cases', () => {
 		await expect(popover).toBeVisible();
 		await page.keyboard.press('Escape');
 		await expect(popover).toBeHidden();
+	});
+
+	test('prerendered /models directory renders visible EV links and body-style filters', async ({
+		page
+	}) => {
+		const probe = probePage(page);
+		await installOfflineRoutes(page);
+
+		await page.goto('/models');
+		await expect(page.getByRole('heading', { level: 1, name: 'Supported electric vehicles' })).toBeVisible();
+		await expect(page).toHaveTitle('Supported Electric Vehicles | The EV Finder');
+		expect(await page.locator('head title').count()).toBe(1);
+		expect(await page.locator('head meta[name="description"]').count()).toBe(1);
+
+		const modelLinks = page.locator('nav[aria-label="Electric vehicles by manufacturer"] a[href^="/inventory/"]');
+		const totalCount = await modelLinks.count();
+		expect(totalCount).toBeGreaterThanOrEqual(60);
+
+		// Body-style filter narrows the list; clicking All restores every model link.
+		await page.getByRole('group', { name: 'Filter by body style' }).getByRole('button', { name: /^Pickup\b/ }).click();
+		expect(await modelLinks.count()).toBeLessThan(totalCount);
+		await page.getByRole('group', { name: 'Filter by body style' }).getByRole('button', { name: /^All\b/ }).click();
+		expect(await modelLinks.count()).toBe(totalCount);
+
+		// Zero horizontal overflow at current viewport width.
+		const overflowX = await page.evaluate(
+			() => document.documentElement.scrollWidth - document.documentElement.clientWidth
+		);
+		expect(overflowX).toBeLessThanOrEqual(0);
+		expect(probe.pageErrors).toEqual([]);
+		expect(probe.consoleErrors).toEqual([]);
 	});
 });

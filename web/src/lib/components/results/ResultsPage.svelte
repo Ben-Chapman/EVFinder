@@ -7,6 +7,7 @@
 	import TriangleAlert from '@lucide/svelte/icons/triangle-alert';
 	import { createFilterTracker, trackSearch, trackView } from '#lib/analytics/plausible.ts';
 	import type { UiVehicle } from '#lib/api/types.ts';
+	import { setMetaDescription } from '#lib/seo/head.ts';
 	import { catalog } from '#lib/state/catalog.svelte.ts';
 	import { ResultsState, provideResults } from '#lib/state/results.svelte.ts';
 	import {
@@ -250,11 +251,13 @@
 			return null;
 		}
 	});
+	$effect(() => {
+		setMetaDescription(searchDescription(results.query.models, catalog));
+	});
 </script>
 
 <svelte:head>
 	<title>{searchTitle(results.query.models, catalog)}</title>
-	<meta name="description" content={searchDescription(results.query.models, catalog)} />
 </svelte:head>
 
 <!-- Desktop Map is an app shell: the page stops scrolling and the map fills everything below the rail. -->

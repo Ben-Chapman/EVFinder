@@ -32,7 +32,6 @@ from fastapi.responses import FileResponse, HTMLResponse, RedirectResponse
 from starlette.routing import Match
 
 from evfinder.catalog.models import Catalog, CatalogMake, CatalogModel
-from evfinder.clock import Clock
 from evfinder.core.errors import ApiError
 from evfinder.core.validation import validate_radius, validate_vin, validate_zip
 from evfinder.schemas.models import MediaPrimary, VinDetailResponse
@@ -218,6 +217,29 @@ def _home_description(catalog: Catalog) -> str:
     )
 
 
+def _models_description(catalog: Catalog) -> str:
+    """Build the `/models` meta description from enabled makes and searchable models."""
+    enabled_makes = [
+        make
+        for make in catalog.makes
+        if make.enabled
+        and any(model.enabled and model.lifecycle != "retired" for model in make.models)
+    ]
+    model_count = sum(
+        1
+        for make in enabled_makes
+        for model in make.models
+        if model.enabled and model.lifecycle != "retired"
+    )
+    if enabled_makes and model_count:
+        return (
+            f"Browse all {model_count} new electric vehicles across {len(enabled_makes)} "
+            f"manufacturers searchable on {BRAND_NAME} for model years "
+            f"{catalog.year_first}–{catalog.year_last}."
+        )
+    return f"Browse all new electric vehicles searchable on {BRAND_NAME}."
+
+
 def _format_title(items: list[tuple[CatalogMake, CatalogModel]]) -> str:
     """Format the browser page title (SITE_TITLE is distinct from in-page BRAND_NAME)."""
     if not items:
@@ -332,19 +354,21 @@ def _preload_links(
     raw_zip = request.query_params.get("zip")
     if raw_zip is None:
         raw_zip = request.query_params.get("zipcode")
-    if not raw_zip:
+    trimmed_zip = (raw_zip or "").strip()
+    if not trimmed_zip:
         return []
     try:
-        valid_zip = validate_zip(raw_zip)
+        valid_zip = validate_zip(trimmed_zip)
     except ValueError, ApiError:
         return []
 
     raw_radius = request.query_params.get("radius")
-    if raw_radius is None or not raw_radius.strip():
+    trimmed_radius = (raw_radius or "").strip()
+    if not trimmed_radius:
         valid_radius = _DEFAULT_RADIUS
     else:
         try:
-            valid_radius = validate_radius(raw_radius, max_radius=max_radius)
+            valid_radius = validate_radius(trimmed_radius, max_radius=max_radius)
         except ValueError, ApiError:
             return []
 
@@ -371,26 +395,31 @@ def _showcase_og_image(
     return None
 
 
-def _render_sitemap(catalog: Catalog, *, site_origin: str, lastmod: str) -> str:
-    """Render an XML sitemap listing `/` plus every active and winding-down model."""
+def _render_sitemap(catalog: Catalog, *, site_origin: str) -> str:
+    """Render an XML sitemap listing `/`, `/models`, and every enabled, non-retired model."""
     urls = [
         (
             f"  <url>\n"
             f"    <loc>{html.escape(site_origin + '/', quote=False)}</loc>\n"
-            f"    <lastmod>{lastmod}</lastmod>\n"
             f"    <priority>1.0</priority>\n"
             f"  </url>"
-        )
+        ),
+        (
+            f"  <url>\n"
+            f"    <loc>{html.escape(site_origin + '/models', quote=False)}</loc>\n"
+            f"  </url>"
+        ),
     ]
     for make in catalog.makes:
+        if not make.enabled:
+            continue
         for model in make.models:
-            if model.lifecycle == "retired":
+            if not model.enabled or model.lifecycle == "retired":
                 continue
             loc = f"{site_origin}/inventory/{make.slug}/{model.slug}"
             urls.append(
                 f"  <url>\n"
                 f"    <loc>{html.escape(loc, quote=False)}</loc>\n"
-                f"    <lastmod>{lastmod}</lastmod>\n"
                 f"  </url>"
             )
     body = "\n".join(urls)
@@ -500,7 +529,6 @@ def build_pages_router(
     catalog: Catalog,
     image_hosts: tuple[str, ...],
     settings: Settings,
-    clock: Clock,
     web_dir: Path,
     vin_service: VinDetailService | None = None,
 ) -> APIRouter:
@@ -552,6 +580,7 @@ def build_pages_router(
         )
 
     _load_prerendered("/", web_root / "index.html")
+    _load_prerendered("/models", web_root / "models.html")
     for _mk in catalog.makes:
         for _md in _mk.models:
             _load_prerendered(
@@ -602,13 +631,31 @@ def build_pages_router(
             headers={"Cache-Control": "no-cache"},
         )
 
+    def _not_found_response() -> HTMLResponse:
+        return HTMLResponse(
+            content=_NOT_FOUND_HTML,
+            status_code=404,
+            headers=not_found_headers,
+        )
+
+    def _noindex_model_page(
+        mk: CatalogMake,
+        md: CatalogModel,
+        *,
+        include_og_image: bool,
+    ) -> HTMLResponse:
+        items = [(mk, md)]
+        return _html_page(
+            title=_format_title(items),
+            description=_format_description(items, catalog),
+            canonical=f"{site_origin}/inventory/{mk.slug}/{md.slug}",
+            robots="noindex,follow",
+            og_image=_showcase_og_image(items, site_origin) if include_og_image else None,
+        )
+
     @router.api_route("/sitemap.xml", methods=["GET", "HEAD"])
     async def sitemap_xml() -> Response:
-        xml = _render_sitemap(
-            catalog,
-            site_origin=site_origin,
-            lastmod=clock.now().date().isoformat(),
-        )
+        xml = _render_sitemap(catalog, site_origin=site_origin)
         return Response(
             content=xml,
             status_code=200,
@@ -706,71 +753,91 @@ def build_pages_router(
                     },
                 )
 
-        # 2. Normalize trailing slash, repeated slashes, or uppercase letters on app paths.
+        # 2. Compute normalized segments for app paths without redirecting yet so every
+        # redirect resolves to its final canonical destination in a single hop, and unknown
+        # /inventory/* paths return a real 404 directly (never 301-to-home soft 404s).
         stripped = full_path.rstrip("/")
         lowered = stripped.lower()
         segments = [seg for seg in lowered.split("/") if seg]
         normalized_path = "/".join(segments)
-        is_app_route = bool(segments) and segments[0] in ("inventory", "search")
 
-        if is_app_route and (full_path != normalized_path):
+        def _normalize_redirect() -> RedirectResponse | None:
+            if full_path == normalized_path:
+                return None
             qs = _sanitize_query_for_redirect(request.url.query)
             return _redirect_301(f"/{normalized_path}{qs}")
 
-        # 3. /inventory/{make}/{model} and /inventory/{year}/{make}/{model}
-        if segments and segments[0] == "inventory" and len(segments) not in (3, 4):
-            return _redirect_301("/")
-        if len(segments) == 3 and segments[0] == "inventory":
-            make_slug, model_slug = segments[1], segments[2]
-            found = _lookup_model(catalog, make_slug, model_slug)
-            if found is None:
-                return _redirect_301("/")
-            mk, md = found
-            items = [(mk, md)]
-            if md.lifecycle == "retired":
-                return _html_page(
-                    title=_format_title(items),
-                    description=_format_description(items, catalog),
-                    canonical=f"{site_origin}/inventory/{mk.slug}/{md.slug}",
-                    robots="noindex,follow",
-                )
+        # 3. /models directory page
+        if len(segments) == 1 and segments[0] == "models":
+            if (redirect := _normalize_redirect()) is not None:
+                return redirect
             return _html_page(
-                title=_format_title(items),
-                description=_format_description(items, catalog),
-                canonical=f"{site_origin}/inventory/{mk.slug}/{md.slug}",
-                og_image=_showcase_og_image(items, site_origin),
-                preload=_preload_links(request, items, max_radius=catalog.max_radius),
-                route=f"/inventory/{mk.slug}/{md.slug}",
+                title=f"Supported Electric Vehicles | {SITE_TITLE}",
+                description=_models_description(catalog),
+                canonical=f"{site_origin}/models",
+                route="/models",
                 edge_cacheable=not request.url.query,
             )
 
-        if len(segments) == 4 and segments[0] == "inventory":
-            year_seg, make_slug, model_slug = segments[1], segments[2], segments[3]
-            if not _YEAR_RE.fullmatch(year_seg):
-                return _redirect_301("/")
-            found = _lookup_model(catalog, make_slug, model_slug)
-            if found is None:
-                return _redirect_301("/")
-            mk, md = found
-            items = [(mk, md)]
-            if md.lifecycle == "retired":
+        # 4. /inventory/{make}/{model} and /inventory/{year}/{make}/{model}
+        if segments and segments[0] == "inventory":
+            if len(segments) == 3:
+                make_slug, model_slug = segments[1], segments[2]
+                found = _lookup_model(catalog, make_slug, model_slug)
+                if found is None:
+                    return _not_found_response()
+                mk, md = found
+                if (redirect := _normalize_redirect()) is not None:
+                    return redirect
+                if md.lifecycle == "retired":
+                    return _noindex_model_page(mk, md, include_og_image=False)
+                if not (mk.enabled and md.enabled):
+                    return _noindex_model_page(mk, md, include_og_image=True)
+                items = [(mk, md)]
+                preload = _preload_links(request, items, max_radius=catalog.max_radius)
                 return _html_page(
                     title=_format_title(items),
                     description=_format_description(items, catalog),
                     canonical=f"{site_origin}/inventory/{mk.slug}/{md.slug}",
-                    robots="noindex,follow",
+                    og_image=_showcase_og_image(items, site_origin),
+                    preload=preload,
+                    # A runnable search (valid ZIP and radius) gets the lightweight client shell without
+                    # the prerendered SEO markup; bare model links and invalid queries keep the prerendered page.
+                    route=None if preload else f"/inventory/{mk.slug}/{md.slug}",
+                    edge_cacheable=not request.url.query,
                 )
-            year_int = int(year_seg)
-            if not (catalog.year_first <= year_int <= catalog.year_last):
-                qs = _sanitize_query_for_redirect(request.url.query)
-                return _redirect_301(f"/inventory/{mk.slug}/{md.slug}{qs}")
-            return _html_page(
-                title=_format_title(items),
-                description=_format_description(items, catalog),
-                canonical=f"{site_origin}/inventory/{mk.slug}/{md.slug}",
-                og_image=_showcase_og_image(items, site_origin),
-                preload=_preload_links(request, items, max_radius=catalog.max_radius),
-            )
+
+            if len(segments) == 4:
+                year_seg, make_slug, model_slug = segments[1], segments[2], segments[3]
+                if not _YEAR_RE.fullmatch(year_seg):
+                    return _not_found_response()
+                found = _lookup_model(catalog, make_slug, model_slug)
+                if found is None:
+                    return _not_found_response()
+                mk, md = found
+                if md.lifecycle == "retired":
+                    if (redirect := _normalize_redirect()) is not None:
+                        return redirect
+                    return _noindex_model_page(mk, md, include_og_image=False)
+                year_int = int(year_seg)
+                in_window = catalog.year_first <= year_int <= catalog.year_last
+                if not in_window or not request.url.query:
+                    qs = _sanitize_query_for_redirect(request.url.query)
+                    return _redirect_301(f"/inventory/{mk.slug}/{md.slug}{qs}")
+                if (redirect := _normalize_redirect()) is not None:
+                    return redirect
+                if not (mk.enabled and md.enabled):
+                    return _noindex_model_page(mk, md, include_og_image=True)
+                items = [(mk, md)]
+                return _html_page(
+                    title=_format_title(items),
+                    description=_format_description(items, catalog),
+                    canonical=f"{site_origin}/inventory/{mk.slug}/{md.slug}",
+                    og_image=_showcase_og_image(items, site_origin),
+                    preload=_preload_links(request, items, max_radius=catalog.max_radius),
+                )
+
+            return _not_found_response()
 
         # 4. /search?models=... or /search?vin=...
         if len(segments) == 1 and segments[0] == "search":
@@ -790,6 +857,8 @@ def build_pages_router(
                         break
 
             if items:
+                if (redirect := _normalize_redirect()) is not None:
+                    return redirect
                 if len(items) == 1:
                     canonical = f"{site_origin}/inventory/{items[0][0].slug}/{items[0][1].slug}"
                 else:
@@ -811,6 +880,8 @@ def build_pages_router(
                     vin = validate_vin(raw_vin)
                 except ValueError, ApiError:
                     return _redirect_301("/")
+                if (redirect := _normalize_redirect()) is not None:
+                    return redirect
                 title, description = _DEFAULT_TITLE, _home_description(catalog)
                 og_image: str | None = None
                 raw_make = (request.query_params.get("make") or "").strip().lower()
@@ -842,10 +913,6 @@ def build_pages_router(
             return _redirect_301("/")
 
         # 5. Unknown non-app paths return real HTTP 404 without loading the app bundle.
-        return HTMLResponse(
-            content=_NOT_FOUND_HTML,
-            status_code=404,
-            headers=not_found_headers,
-        )
+        return _not_found_response()
 
     return router
