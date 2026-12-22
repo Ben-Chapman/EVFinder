@@ -1,5 +1,19 @@
 # Changelog
 
+## [2.4.0](https://github.com/Ben-Chapman/EVFinder/compare/v2.3.1...v2.4.0) (2026-12-22)
+
+
+### Features
+
+* **web:** add a /models directory listing all supported electric vehicles by manufacturer and body style ([c4f5f1a](https://github.com/Ben-Chapman/EVFinder/commit/c4f5f1a5c10a878b5c1ace2705bc54820272a8aa))
+
+
+### Bug Fixes
+
+* **seo:** exclude disabled models from sitemap.xml, omit daily lastmod, and declare the sitemap in robots.txt ([c4f5f1a](https://github.com/Ben-Chapman/EVFinder/commit/c4f5f1a5c10a878b5c1ace2705bc54820272a8aa))
+* **seo:** return HTTP 404 for unknown inventory URLs and consolidate legacy redirects to a single hop ([c4f5f1a](https://github.com/Ben-Chapman/EVFinder/commit/c4f5f1a5c10a878b5c1ace2705bc54820272a8aa))
+* **web:** stop duplicating meta description tags after hydration ([c4f5f1a](https://github.com/Ben-Chapman/EVFinder/commit/c4f5f1a5c10a878b5c1ace2705bc54820272a8aa))
+
 ## [2.3.1](https://github.com/Ben-Chapman/EVFinder/compare/v2.3.0...v2.3.1) (2026-12-20)
 
 
