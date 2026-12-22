@@ -404,11 +404,7 @@ def _render_sitemap(catalog: Catalog, *, site_origin: str) -> str:
             f"    <priority>1.0</priority>\n"
             f"  </url>"
         ),
-        (
-            f"  <url>\n"
-            f"    <loc>{html.escape(site_origin + '/models', quote=False)}</loc>\n"
-            f"  </url>"
-        ),
+        (f"  <url>\n    <loc>{html.escape(site_origin + '/models', quote=False)}</loc>\n  </url>"),
     ]
     for make in catalog.makes:
         if not make.enabled:
@@ -417,11 +413,7 @@ def _render_sitemap(catalog: Catalog, *, site_origin: str) -> str:
             if not model.enabled or model.lifecycle == "retired":
                 continue
             loc = f"{site_origin}/inventory/{make.slug}/{model.slug}"
-            urls.append(
-                f"  <url>\n"
-                f"    <loc>{html.escape(loc, quote=False)}</loc>\n"
-                f"  </url>"
-            )
+            urls.append(f"  <url>\n    <loc>{html.escape(loc, quote=False)}</loc>\n  </url>")
     body = "\n".join(urls)
     return (
         '<?xml version="1.0" encoding="UTF-8"?>\n'

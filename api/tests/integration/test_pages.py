@@ -357,9 +357,7 @@ async def test_legacy_year_paths_and_normalization(tmp_path: Path) -> None:
         assert res_old.headers["location"] == "/inventory/hyundai/ioniq-5?zipcode=90210&radius=25"
 
         # Out-of-window legacy year with trailing slash and uppercase resolves in a SINGLE 301 hop.
-        res_old_chain = await client.get(
-            "/inventory/2024/Hyundai/Ioniq-5/", follow_redirects=False
-        )
+        res_old_chain = await client.get("/inventory/2024/Hyundai/Ioniq-5/", follow_redirects=False)
         assert res_old_chain.status_code == 301
         assert res_old_chain.headers["location"] == "/inventory/hyundai/ioniq-5"
 
@@ -645,7 +643,7 @@ async def test_models_directory_route_prerender_redirects_and_404(tmp_path: Path
     import hashlib
 
     web_dir = _make_web_dir(tmp_path)
-    models_script = 'window.__MODELS__ = true;'
+    models_script = "window.__MODELS__ = true;"
     (web_dir / "models.html").write_text(
         _SAMPLE_SHELL.replace('window.__BOOT__ = { base: "" };', models_script).replace(
             "<body>", "<body><h1>Supported electric vehicles</h1>"
