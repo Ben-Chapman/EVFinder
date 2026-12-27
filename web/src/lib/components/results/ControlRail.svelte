@@ -1,13 +1,20 @@
 <script lang="ts">
 	import ArrowUpDown from '@lucide/svelte/icons/arrow-up-down';
 	import Building2 from '@lucide/svelte/icons/building-2';
+	import Info from '@lucide/svelte/icons/info';
 	import LayoutGrid from '@lucide/svelte/icons/layout-grid';
 	import MapIcon from '@lucide/svelte/icons/map';
 	import Rows3 from '@lucide/svelte/icons/rows-3';
 	import SlidersHorizontal from '@lucide/svelte/icons/sliders-horizontal';
+	import X from '@lucide/svelte/icons/x';
 	import { trackView } from '#lib/analytics/plausible.ts';
 	import type { SortDir, SortKey, View } from '#lib/api/types.ts';
 	import { count } from '#lib/format/format.ts';
+	import {
+		groupCapWarnings,
+		isCapWarningCode,
+		type CapWarningInput
+	} from '#lib/format/warnings.ts';
 	import { catalog } from '#lib/state/catalog.svelte.ts';
 	import { useResults } from '#lib/state/results.svelte.ts';
 	import { writeStoredView } from '#lib/state/ui.svelte.ts';
@@ -57,6 +64,102 @@
 	const filterBadge = $derived(results.activeFilterCount);
 	const shown = $derived(results.filtered.length);
 	const showSort = $derived(results.query.view !== 'dealers');
+
+	const CAP_TOAST_ID = 'cap-notice-toast';
+	const CAP_AUTO_HIDE_MS = 6500;
+
+	const capNotices = $derived.by(() => {
+		const raw: CapWarningInput[] = [];
+		for (const key of results.query.models) {
+			const meta = results.metaFor(key);
+			if (!meta?.warnings.length) continue;
+			const entry = catalog.get(key);
+			const make = entry?.make ?? null;
+			const model = entry ? plainName(entry.model) : key;
+			for (const w of meta.warnings) {
+				if (!isCapWarningCode(w.code)) continue;
+				raw.push({ key, make, model, code: w.code, message: w.message });
+			}
+		}
+		return groupCapWarnings(raw);
+	});
+
+	const capKey = $derived(
+		capNotices.length
+			? `${results.query.zip}|${results.query.radius}|${capNotices.map((n) => `${n.code}|${n.label}|${n.message}`).join('\n')}`
+			: ''
+	);
+
+	let capOpen = $state(false);
+	let capManual = $state(false);
+	let capPaused = $state(false);
+	let lastCapKey = '';
+	let capToastEl = $state<HTMLDivElement>();
+	let capToggleDesktopEl = $state<HTMLButtonElement>();
+	let capToggleMobileEl = $state<HTMLButtonElement>();
+
+	function toggleCapToast() {
+		if (capOpen) {
+			capOpen = false;
+			capManual = false;
+		} else {
+			capOpen = true;
+			capManual = true;
+		}
+	}
+
+	function dismissCapToast() {
+		capOpen = false;
+		capManual = false;
+	}
+
+	$effect(() => {
+		const key = capKey;
+		if (!key) {
+			lastCapKey = '';
+			capOpen = false;
+			capManual = false;
+			return;
+		}
+		if (key !== lastCapKey) {
+			lastCapKey = key;
+			capOpen = true;
+			capManual = false;
+		}
+	});
+
+	$effect(() => {
+		if (!capOpen || capManual || capPaused) return;
+		const timer = setTimeout(() => {
+			capOpen = false;
+		}, CAP_AUTO_HIDE_MS);
+		return () => clearTimeout(timer);
+	});
+
+	$effect(() => {
+		if (!capOpen) return;
+		const onKey = (e: KeyboardEvent) => {
+			if (e.key === 'Escape') dismissCapToast();
+		};
+		const onPointerDown = (e: PointerEvent) => {
+			const target = e.target as Node | null;
+			if (!target) return;
+			if (
+				capToastEl?.contains(target) ||
+				capToggleDesktopEl?.contains(target) ||
+				capToggleMobileEl?.contains(target)
+			) {
+				return;
+			}
+			dismissCapToast();
+		};
+		window.addEventListener('keydown', onKey);
+		window.addEventListener('pointerdown', onPointerDown, true);
+		return () => {
+			window.removeEventListener('keydown', onKey);
+			window.removeEventListener('pointerdown', onPointerDown, true);
+		};
+	});
 
 	let strip = $state<HTMLDivElement>();
 	let fadeRight = $state(false);
@@ -197,22 +300,93 @@
 					></span>
 				{/if}
 			</div>
-			<p class="num shrink-0 pl-2 text-[0.8125rem] text-ink-2 max-lg:hidden" aria-live="polite">
-				{#if results.loading && !shown}Loading…{:else}<b class="font-semibold text-ink">
+			<div class="flex shrink-0 items-center gap-1.5 pl-2 max-lg:hidden">
+				<p class="num text-[0.8125rem] text-ink-2" aria-live="polite">
+					{#if results.loading && !shown}Loading…{:else}<b class="font-semibold text-ink">
+							{count(shown)}
+						</b>
+						{shown === 1 ? 'vehicle' : 'vehicles'} shown{#if results.loading}{' · more loading…'}{/if}{/if}
+				</p>
+				{#if capNotices.length > 0}
+					<button
+						bind:this={capToggleDesktopEl}
+						type="button"
+						class="cap-info-btn"
+						data-cap-info-toggle
+						aria-label="About result limits"
+						aria-expanded={capOpen}
+						aria-controls={CAP_TOAST_ID}
+						onclick={toggleCapToast}
+					>
+						<Info size={13} strokeWidth={2.25} />
+					</button>
+				{/if}
+			</div>
+		</div>
+		<div
+			class="rail-count-mobile -mt-0.5 flex items-center gap-1.5 text-[0.75rem] text-ink-3 lg:hidden"
+		>
+			<p class="num" aria-live="polite">
+				{#if results.loading && !shown}Loading inventory…{:else}<b class="font-semibold text-ink">
 						{count(shown)}
 					</b>
-					{shown === 1 ? 'vehicle' : 'vehicles'} shown{#if results.loading}{' · more loading…'}{/if}{/if}
+					{shown === 1 ? 'vehicle' : 'vehicles'} shown{#if results.loading}{' · more loading…'}{/if}{results.focusModel
+						? ` · ${plainName(catalog.get(results.focusModel)?.model ?? '')} only`
+						: ''}{results.dealerFocus ? ' · dealer focus' : ''}{/if}
 			</p>
+			{#if capNotices.length > 0}
+				<button
+					bind:this={capToggleMobileEl}
+					type="button"
+					class="cap-info-btn"
+					data-cap-info-toggle
+					aria-label="About result limits"
+					aria-expanded={capOpen}
+					aria-controls={CAP_TOAST_ID}
+					onclick={toggleCapToast}
+				>
+					<Info size={13} strokeWidth={2.25} />
+				</button>
+			{/if}
 		</div>
-		<p class="rail-count-mobile num -mt-0.5 text-[0.75rem] text-ink-3 lg:hidden" aria-live="polite">
-			{#if results.loading && !shown}Loading inventory…{:else}<b class="font-semibold text-ink">
-					{count(shown)}
-				</b>
-				{shown === 1 ? 'vehicle' : 'vehicles'} shown{#if results.loading}{' · more loading…'}{/if}{results.focusModel
-					? ` · ${plainName(catalog.get(results.focusModel)?.model ?? '')} only`
-					: ''}{results.dealerFocus ? ' · dealer focus' : ''}{/if}
-		</p>
 	</div>
+
+	{#if capOpen && capNotices.length > 0}
+		<div class="cap-toast-wrap pointer-events-none">
+			<div
+				bind:this={capToastEl}
+				id={CAP_TOAST_ID}
+				class="cap-toast pointer-events-auto"
+				role="status"
+				data-cap-toast
+				onmouseenter={() => (capPaused = true)}
+				onmouseleave={() => (capPaused = false)}
+				onfocusin={() => (capPaused = true)}
+				onfocusout={(e) => {
+					const next = e.relatedTarget as Node | null;
+					if (!next || !e.currentTarget.contains(next)) capPaused = false;
+				}}
+			>
+				<Info size={16} class="cap-toast-icon mt-0.5 shrink-0" />
+				<div class="min-w-0 flex-1 space-y-1">
+					{#each capNotices as item (item.id)}
+						<p data-warning-code={item.code}>
+							<b>{item.label}:</b>
+							{item.message}
+						</p>
+					{/each}
+				</div>
+				<button
+					type="button"
+					class="cap-toast-close shrink-0"
+					aria-label="Dismiss notice"
+					onclick={dismissCapToast}
+				>
+					<X size={15} strokeWidth={2.25} />
+				</button>
+			</div>
+		</div>
+	{/if}
 </div>
 
 <style>
@@ -273,6 +447,124 @@
 	}
 	.fade-right {
 		background: linear-gradient(to left, var(--bg) 15%, transparent);
+	}
+	.cap-info-btn {
+		position: relative;
+		display: inline-grid;
+		place-items: center;
+		width: 20px;
+		height: 20px;
+		flex-shrink: 0;
+		border-radius: 999px;
+		background: var(--info-bg);
+		color: var(--info);
+		box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--info) 35%, transparent);
+		transition:
+			background 0.12s,
+			box-shadow 0.12s,
+			color 0.12s;
+	}
+	/* Generous mobile hit area without adding vertical height to the rail. */
+	.cap-info-btn::after {
+		content: '';
+		position: absolute;
+		inset: -10px;
+	}
+	.cap-info-btn:hover {
+		background: color-mix(in oklab, var(--info) 18%, var(--surface));
+		box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--info) 55%, transparent);
+	}
+	.cap-info-btn[aria-expanded='true'] {
+		background: color-mix(in oklab, var(--info) 20%, var(--surface));
+		box-shadow: inset 0 0 0 1.5px var(--info);
+	}
+	.cap-toast-wrap {
+		position: absolute;
+		top: calc(100% + 8px);
+		inset-inline: 0;
+		display: flex;
+		justify-content: center;
+		padding-inline: 12px;
+	}
+	@media (min-width: 768px) {
+		.cap-toast-wrap {
+			padding-inline: 24px;
+		}
+	}
+	@media (min-width: 1024px) {
+		.cap-toast-wrap {
+			max-width: 1920px;
+			margin-inline: auto;
+			padding-inline: 12px;
+		}
+	}
+	@media (min-width: 1280px) {
+		.cap-toast-wrap {
+			padding-inline: 16px;
+		}
+	}
+	.cap-toast {
+		display: flex;
+		align-items: flex-start;
+		gap: 9px;
+		width: 100%;
+		max-width: 560px;
+		padding: 10px 10px 10px 12px;
+		border-radius: 10px;
+		background: var(--surface);
+		color: var(--ink);
+		font-size: 0.8125rem;
+		line-height: 1.4;
+		box-shadow:
+			inset 3px 0 0 var(--info),
+			inset 0 0 0 1px var(--line-strong),
+			var(--shadow-lg);
+		animation: cap-toast-in 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+	}
+	@media (min-width: 640px) {
+		.cap-toast {
+			width: auto;
+		}
+	}
+	.cap-toast :global(.cap-toast-icon) {
+		color: var(--info);
+	}
+	.cap-toast-close {
+		position: relative;
+		display: inline-grid;
+		place-items: center;
+		width: 24px;
+		height: 24px;
+		margin: -2px -2px -2px 0;
+		border-radius: 6px;
+		color: var(--ink-3);
+		transition:
+			background 0.12s,
+			color 0.12s;
+	}
+	.cap-toast-close::after {
+		content: '';
+		position: absolute;
+		inset: -8px;
+	}
+	.cap-toast-close:hover {
+		background: var(--bg-sunken);
+		color: var(--ink);
+	}
+	@keyframes cap-toast-in {
+		from {
+			opacity: 0;
+			transform: translateY(-6px);
+		}
+		to {
+			opacity: 1;
+			transform: translateY(0);
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.cap-toast {
+			animation: none;
+		}
 	}
 	/* The focused <select> is invisible, so its chip carries the focus ring. */
 	.sort:has(select:focus-visible) {

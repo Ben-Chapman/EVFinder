@@ -112,11 +112,23 @@ test.describe('Rivian core E2E journeys', () => {
 		expect(await rows.count()).toBe(30);
 		expect(inventoryRequests.length).toBe(1);
 
-		// Cap notice says "First 30" (not distance-ordered "Nearest").
-		const capNotice = page.locator('[data-warning-code="UPSTREAM_WINDOW_CAP"]');
+		// Cap notice opens as a floating toast with "First 30" (not distance-ordered "Nearest")
+		// and can be dismissed and reopened via the (i) toggle next to the vehicle count.
+		const capToast = page.locator('[data-cap-toast]');
+		const capNotice = capToast.locator('[data-warning-code="UPSTREAM_WINDOW_CAP"]');
 		await expect(capNotice).toBeVisible();
 		await expect(capNotice).toContainText(/First 30/i);
 		await expect(capNotice).not.toContainText(/Nearest/i);
+
+		await capToast.getByRole('button', { name: 'Dismiss notice' }).click();
+		await expect(capToast).toBeHidden();
+
+		const capToggle = page.locator('[data-cap-info-toggle]:visible');
+		await expect(capToggle).toBeVisible();
+		await capToggle.click();
+		await expect(capNotice).toBeVisible();
+		await page.keyboard.press('Escape');
+		await expect(capToast).toBeHidden();
 
 		// Direct seller rendering and zero horizontal overflow on Compare.
 		await expect(rows.first()).toContainText('Rivian Direct');
