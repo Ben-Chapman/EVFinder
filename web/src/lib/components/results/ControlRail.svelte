@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { cubicOut } from 'svelte/easing';
+	import { fade, fly } from 'svelte/transition';
 	import ArrowUpDown from '@lucide/svelte/icons/arrow-up-down';
 	import Building2 from '@lucide/svelte/icons/building-2';
 	import Info from '@lucide/svelte/icons/info';
@@ -67,6 +69,8 @@
 
 	const CAP_TOAST_ID = 'cap-notice-toast';
 	const CAP_AUTO_HIDE_MS = 6500;
+	const prefersReducedMotion = () =>
+		typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 	const capNotices = $derived.by(() => {
 		const raw: CapWarningInput[] = [];
@@ -352,7 +356,18 @@
 	</div>
 
 	{#if capOpen && capNotices.length > 0}
-		<div class="cap-toast-wrap pointer-events-none">
+		<div
+			class="cap-toast-wrap pointer-events-none"
+			in:fly={{
+				y: prefersReducedMotion() ? 0 : -10,
+				duration: prefersReducedMotion() ? 0 : 240,
+				easing: cubicOut
+			}}
+			out:fade={{
+				duration: prefersReducedMotion() ? 0 : 260,
+				easing: cubicOut
+			}}
+		>
 			<div
 				bind:this={capToastEl}
 				id={CAP_TOAST_ID}
@@ -519,7 +534,6 @@
 			inset 3px 0 0 var(--info),
 			inset 0 0 0 1px var(--line-strong),
 			var(--shadow-lg);
-		animation: cap-toast-in 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
 	}
 	@media (min-width: 640px) {
 		.cap-toast {
@@ -550,21 +564,6 @@
 	.cap-toast-close:hover {
 		background: var(--bg-sunken);
 		color: var(--ink);
-	}
-	@keyframes cap-toast-in {
-		from {
-			opacity: 0;
-			transform: translateY(-6px);
-		}
-		to {
-			opacity: 1;
-			transform: translateY(0);
-		}
-	}
-	@media (prefers-reduced-motion: reduce) {
-		.cap-toast {
-			animation: none;
-		}
 	}
 	/* The focused <select> is invisible, so its chip carries the focus ring. */
 	.sort:has(select:focus-visible) {
