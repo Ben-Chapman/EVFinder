@@ -230,15 +230,13 @@
 		inset: 0;
 		z-index: 1;
 		pointer-events: none;
-		background:
-			linear-gradient(
-				180deg,
-				rgb(6 8 11 / 0.45) 0%,
-				transparent 20%,
-				transparent 40%,
-				rgb(6 8 11 / 0.88) 100%
-			),
-			linear-gradient(90deg, rgb(6 8 11 / 0.45), transparent 55%);
+		background: linear-gradient(
+			180deg,
+			rgb(6 8 11 / 0.2) 0%,
+			transparent 18%,
+			transparent 70%,
+			rgb(6 8 11 / 0.5) 100%
+		);
 	}
 	.content {
 		position: relative;
