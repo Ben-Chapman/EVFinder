@@ -5,7 +5,8 @@
 	import List from '@lucide/svelte/icons/list';
 	import type { UiVehicle } from '#lib/api/types.ts';
 	import { computeMapFitTarget } from '#lib/api/mappers.ts';
-	import { miles, money, plural } from '#lib/format/format.ts';
+	import { count, miles, money, plural } from '#lib/format/format.ts';
+	import { isCapWarningCode } from '#lib/format/warnings.ts';
 	import { catalog } from '#lib/state/catalog.svelte.ts';
 	import { effectivePrice, useResults } from '#lib/state/results.svelte.ts';
 	import { desktop, mapDealersPanel, theme } from '#lib/state/ui.svelte.ts';
@@ -70,23 +71,6 @@
 		return { lat: 39.8283, lon: -98.5795 };
 	});
 
-	/** Stable key of search origin + radius + all geolocated dealer pins so initial/new-search framing refits cleanly. */
-	const searchFitKey = $derived.by(() => {
-		const coords: string[] = [];
-		const seen = new Set<string>();
-		for (const v of results.all) {
-			const g = v.dealer.geo;
-			if (!g) continue;
-			const k = `${v.dealerCode ?? v.dealer.code}:${g.lat.toFixed(5)},${g.lon.toFixed(5)}`;
-			if (!seen.has(k)) {
-				seen.add(k);
-				coords.push(k);
-			}
-		}
-		coords.sort();
-		return `${origin ? `${origin.zip}:${origin.lat.toFixed(5)},${origin.lng.toFixed(5)}` : 'none'}|${results.query.radius}|${coords.join(';')}`;
-	});
-
 	const focusedVehicles = $derived(results.dealerFocus ? results.sorted : []);
 	const listDealers = $derived(
 		[...results.mapDealers].sort(
@@ -105,10 +89,33 @@
 			? results.mapDealers.filter((d) => results.dealerFocus!.includes(d.key))
 			: []
 	);
-	// Phone legend: what each searched model puts on the map (no-totals makes show their nearest window).
+
+	/** Stable key of search origin + radius + geolocated dealer pins + directOnly mode so framing and ring stay in sync. */
+	const searchFitKey = $derived.by(() => {
+		const coords: string[] = [];
+		const seen = new Set<string>();
+		for (const v of results.all) {
+			const g = v.dealer.geo;
+			if (!g) continue;
+			const k = `${v.dealerCode ?? v.dealer.code}:${g.lat.toFixed(5)},${g.lon.toFixed(5)}`;
+			if (!seen.has(k)) {
+				seen.add(k);
+				coords.push(k);
+			}
+		}
+		coords.sort();
+		return `${origin ? `${origin.zip}:${origin.lat.toFixed(5)},${origin.lng.toFixed(5)}` : 'none'}|${results.query.radius}|${directOnly ? 'direct' : 'pins'}|${coords.join(';')}`;
+	});
+
+	// Phone legend: what each searched model puts on the map (capped makes show their nearest/first window).
 	const modelCounts = $derived(
 		results.query.models.map((key) => {
 			const entry = catalog.get(key);
+			const meta = results.metaFor(key);
+			const capWarn = meta?.warnings.find((w) => isCapWarningCode(w.code));
+			const capped = !(meta?.totalsAllowed ?? true) || Boolean(capWarn);
+			const distanceOrdered =
+				(capWarn?.params as { distanceOrdered?: boolean } | null)?.distanceOrdered !== false;
 			return {
 				key,
 				name: entry ? plainName(entry.model) : key,
@@ -116,7 +123,8 @@
 					(sum, d) => sum + d.vehicles.filter((v) => v.modelKey === key).length,
 					0
 				),
-				totals: results.metaFor(key)?.totalsAllowed ?? true
+				capped,
+				capPrefix: distanceOrdered ? 'nearest' : 'first'
 			};
 		})
 	);
@@ -477,6 +485,11 @@
 		}
 	}
 
+	function openDirectSellers() {
+		results.dealerFocus = directDealers.length === 1 ? [directDealers[0].key] : null;
+		mapDealersPanel.set(true);
+	}
+
 	function focusDealer(d: DealerEntry) {
 		results.dealerFocus = [d.key];
 		if (map && d.dealer.geo)
@@ -497,6 +510,18 @@
 		return `${lot} on lot · ${d.vehicles.length - lot} arriving`;
 	};
 </script>
+
+{#snippet modelCountChips()}
+	{#if !desktop.current && modelCounts.length > 1}
+		<div class="legend-models label-micro">
+			{#each modelCounts as m (m.key)}
+				<span class="legend-model">
+					{m.name} <b class="num">{m.capped ? `${m.capPrefix} ${m.n}` : m.n}</b>
+				</span>
+			{/each}
+		</div>
+	{/if}
+{/snippet}
 
 {#snippet vehicleRow(v: UiVehicle)}
 	<li class="flex items-center rounded-md bg-surface-2">
@@ -669,19 +694,18 @@
 			{#if directOnly}
 				<div class="direct-card" role="status" data-map-direct-notice>
 					<p class="display text-[0.9375rem] leading-tight font-semibold text-ink">
-						Direct delivery to {results.query.zip}
+						Direct-to-consumer delivery
 					</p>
 					<p class="mt-1 text-[0.75rem] leading-snug text-ink-2">
-						Direct-to-consumer vehicles ship to your ZIP rather than stocking at local dealers.
+						Ships directly to {results.query.zip} rather than stocking at local dealers.
 					</p>
 					{#if !desktop.current && modelCounts.length > 1}
-						<div class="legend-models label-micro mt-2">
-							{#each modelCounts as m (m.key)}
-								<span class="legend-model">
-									{m.name} <b class="num">{m.totals ? m.n : `first ${m.n}`}</b>
-								</span>
-							{/each}
-						</div>
+						<div class="mt-2">{@render modelCountChips()}</div>
+					{/if}
+					{#if !dealersOpen}
+						<button type="button" class="direct-view-btn mt-2" onclick={openDirectSellers}>
+							View {plural(directVehicleCount, 'vehicle')}
+						</button>
 					{/if}
 				</div>
 			{:else}
@@ -690,15 +714,17 @@
 					<span><i class="lg hollow" aria-hidden="true"></i>Arriving only</span>
 					<span><i class="lg approx" aria-hidden="true"></i>Approx. location</span>
 					<span><i class="lg cluster" aria-hidden="true">2</i># dealers</span>
-					{#if !desktop.current && modelCounts.length > 1}
-						<div class="legend-models">
-							{#each modelCounts as m (m.key)}
-								<span class="legend-model">
-									{m.name} <b class="num">{m.totals ? m.n : `nearest ${m.n}`}</b>
-								</span>
-							{/each}
-						</div>
+					{#if directVehicleCount > 0}
+						<button
+							type="button"
+							class="legend-direct-btn"
+							data-map-direct-pill
+							onclick={openDirectSellers}
+						>
+							+{count(directVehicleCount)} direct delivery (no pin)
+						</button>
 					{/if}
+					{@render modelCountChips()}
 				</div>
 			{/if}
 			{#if loaded}
@@ -827,6 +853,38 @@
 		box-shadow:
 			inset 0 0 0 1px var(--line),
 			var(--shadow-sm);
+	}
+	.direct-view-btn {
+		display: inline-flex;
+		align-items: center;
+		min-height: 32px;
+		padding: 0 10px;
+		border-radius: 6px;
+		background: var(--bg-sunken);
+		color: var(--ink);
+		font-size: 0.75rem;
+		font-weight: 600;
+		box-shadow: inset 0 0 0 1px var(--line-strong);
+		transition: background 0.12s;
+	}
+	.direct-view-btn:hover {
+		background: var(--surface-2);
+	}
+	.legend-direct-btn {
+		display: inline-flex;
+		align-items: center;
+		padding: 2px 7px;
+		border-radius: 999px;
+		background: var(--info-bg);
+		color: var(--info);
+		font-size: 0.625rem;
+		font-weight: 700;
+		letter-spacing: 0.03em;
+		text-transform: uppercase;
+		transition: background 0.12s;
+	}
+	.legend-direct-btn:hover {
+		background: color-mix(in oklab, var(--info) 18%, var(--surface));
 	}
 	.legend {
 		position: absolute;

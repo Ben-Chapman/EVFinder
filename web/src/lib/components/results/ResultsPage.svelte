@@ -18,6 +18,7 @@
 		readStoredGroup,
 		readStoredView,
 		shortlist,
+		toasts,
 		wide
 	} from '#lib/state/ui.svelte.ts';
 	import { parseSearch, searchDescription, searchTitle } from '#lib/url/codec.ts';
@@ -133,7 +134,12 @@
 			const readyNow = !isNew && !results.loading && Object.keys(results.loads).length > 0;
 			void results.load(q);
 			if (isNew) {
-				shortlist.pruneToModels(q.models);
+				const pruned = shortlist.pruneToModels(q.models);
+				if (pruned > 0) {
+					toasts.show(
+						`Removed ${pruned} ${pruned === 1 ? 'vehicle' : 'vehicles'} from Comparator (no longer in search)`
+					);
+				}
 				trackSearch({ models: q.models, zip: q.zip, radius: q.radius, view: q.view });
 				trackView(q.view);
 				results.readFilters(url.search);

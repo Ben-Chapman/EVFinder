@@ -38,9 +38,7 @@
 		<a href="/" class="flex h-11 items-center rounded-md px-1" aria-label="The EVFinder home">
 			<Logo onPhoto />
 		</a>
-		<ThemeToggle
-			class="!border-transparent !bg-transparent !text-white drop-shadow-[0_1px_6px_rgb(0_0_0_/_0.55)] hover:!border-white/20 hover:!bg-black/25 hover:!text-white"
-		/>
+		<ThemeToggle onPhoto />
 	</header>
 
 	<main id="main" class="flex flex-1 flex-col">

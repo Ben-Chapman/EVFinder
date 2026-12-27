@@ -23,7 +23,6 @@ export function isCapWarningCode(code: string): boolean {
 }
 
 export interface CapWarningInput {
-	key: string;
 	make: string | null;
 	model: string;
 	code: string;
@@ -37,21 +36,28 @@ export interface GroupedCapWarning {
 	message: string;
 }
 
+function qualifyPerModel(message: string): string {
+	const trimmed = message.trim();
+	if (/\bper model\b/i.test(trimmed)) return trimmed;
+	if (trimmed.endsWith('.')) return `${trimmed.slice(0, -1)} (per model).`;
+	return `${trimmed} (per model)`;
+}
+
 /**
  * Group identical result-cap notices across models so multi-model searches of the same make
- * read concisely (e.g. "Make Model A, Model B: Showing the first 30 vehicles...").
+ * read concisely (e.g. "Make Model A, Model B: Showing the first 30 vehicles... (per model).").
  */
 export function groupCapWarnings(entries: CapWarningInput[]): GroupedCapWarning[] {
 	const groups = new Map<
 		string,
-		{ code: string; message: string; byMake: Map<string, string[]> }
+		{ code: string; message: string; byMake: Map<string, string[]>; modelCount: number }
 	>();
 
 	for (const entry of entries) {
 		const groupKey = `${entry.code}\0${entry.message}`;
 		let group = groups.get(groupKey);
 		if (!group) {
-			group = { code: entry.code, message: entry.message, byMake: new Map() };
+			group = { code: entry.code, message: entry.message, byMake: new Map(), modelCount: 0 };
 			groups.set(groupKey, group);
 		}
 		const makeKey = entry.make ?? '';
@@ -62,6 +68,7 @@ export function groupCapWarnings(entries: CapWarningInput[]): GroupedCapWarning[
 		}
 		if (!models.includes(entry.model)) {
 			models.push(entry.model);
+			group.modelCount += 1;
 		}
 	}
 
@@ -75,7 +82,7 @@ export function groupCapWarnings(entries: CapWarningInput[]): GroupedCapWarning[
 			id: groupKey,
 			code: group.code,
 			label: parts.join(' · '),
-			message: group.message
+			message: group.modelCount > 1 ? qualifyPerModel(group.message) : group.message
 		});
 	}
 	return out;

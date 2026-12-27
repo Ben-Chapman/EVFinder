@@ -307,15 +307,24 @@ test.describe('Rivian core E2E journeys', () => {
 		await page.keyboard.press('Escape');
 		await expect(comparator).toBeHidden();
 
-		// Map view shows dealer pins alongside "+30 direct" count.
+		// Map view shows dealer pins alongside "+30 direct" count and direct-delivery legend pill.
 		await page.getByRole('tab', { name: 'Map' }).click();
 		await expect(page).toHaveURL(/view=map/);
 		await expect(page.locator('[data-map-toolbar]')).toContainText('+30 direct');
+		await expect(page.locator('[data-map-direct-pill]')).toBeVisible();
 
-		// New search removing IONIQ 5 keeps the starred R1S in Comparator and drops IONIQ 5.
+		// New search removing IONIQ 5 keeps the starred R1S in Comparator, drops IONIQ 5,
+		// and groups both Rivian cap notices with "(per model)".
 		await page.goto('/search?models=rivian/r1s,rivian/r1t&zip=90210&radius=25&view=table');
 		const r1sRows = await resultRows(page);
 		await expect(r1sRows.first()).toBeVisible();
+		const groupedToast = page.locator('[data-cap-toast]');
+		await expect(groupedToast).toBeVisible();
+		await expect(groupedToast).toContainText('Rivian R1S, R1T:');
+		await expect(groupedToast).toContainText('(per model)');
+		await groupedToast.getByRole('button', { name: 'Dismiss notice' }).click();
+		await expect(groupedToast).toBeHidden();
+
 		const keptBtn = page.getByRole('button', { name: /Comparator \(1\)/i }).first();
 		await expect(keptBtn).toBeVisible();
 		await keptBtn.click();
@@ -325,7 +334,7 @@ test.describe('Rivian core E2E journeys', () => {
 		await page.keyboard.press('Escape');
 		await expect(prunedDialog).toBeHidden();
 
-		// New search removing R1S as well empties the Comparator completely.
+		// New search removing R1S and R1T empties the Comparator and notifies the shopper.
 		await page.goto('/inventory/hyundai/ioniq-5?zip=90210&radius=25&view=table');
 		await expect((await resultRows(page)).first()).toBeVisible();
 		await expect(page.getByRole('button', { name: /Comparator \(/i })).toHaveCount(0);

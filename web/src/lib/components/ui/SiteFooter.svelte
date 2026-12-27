@@ -6,7 +6,7 @@
 <!-- One centered band: two stacked lines below 768px, a single row from 768px up. -->
 <footer
 	class="shrink-0 overflow-clip border-t border-line pt-2 pb-[max(6px,env(safe-area-inset-bottom))] text-[0.75rem] leading-tight text-ink-3 md:py-3 md:text-[0.8125rem] md:leading-snug {overlay
-		? 'md:pointer-events-auto md:absolute md:inset-x-0 md:bottom-0 md:z-20 md:border-t-0 md:text-white/80 md:[text-shadow:0_1px_6px_rgb(0_0_0_/_0.55)]'
+		? 'md:absolute md:inset-x-0 md:bottom-0 md:z-20 md:border-t-0 md:text-white/80 md:[text-shadow:0_1px_6px_rgb(0_0_0_/_0.55)]'
 		: ''}"
 >
 	<div
@@ -30,6 +30,7 @@
 					width="16"
 					height="16"
 					fill="currentColor"
+					class={overlay ? 'md:drop-shadow-[0_1px_4px_rgb(0_0_0_/_0.55)]' : undefined}
 					aria-hidden="true"
 					focusable="false"
 				>

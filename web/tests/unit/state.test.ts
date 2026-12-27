@@ -958,18 +958,28 @@ describe('ShortlistState & localStorage privacy', () => {
 		expect(s.pins).toHaveLength(2);
 
 		// New search keeps Rivian R1S and drops Hyundai IONIQ 5 -> only R1S remains.
-		s.pruneToModels(['rivian/r1s', 'rivian/r1t']);
+		expect(s.pruneToModels(['rivian/r1s', 'rivian/r1t'])).toBe(1);
 		expect(s.vehicles.map((v) => v.id)).toEqual([r1s.id]);
 		expect(s.pins.map((p) => p.vin)).toEqual([r1s.id]);
 		expect(s.open).toBe(true);
 		expect(JSON.parse(localStorage.getItem('evf.pins.v1')!)).toHaveLength(1);
 
 		// New search with same kept model is a no-op -> R1S stays.
-		s.pruneToModels(['rivian/r1s']);
+		expect(s.pruneToModels(['rivian/r1s'])).toBe(0);
 		expect(s.vehicles.map((v) => v.id)).toEqual([r1s.id]);
 
+		// Pre-hydration: if pins remain while vehicles is empty, dismissed state is preserved.
+		s.dismiss();
+		s.vehicles = [];
+		s.toggle(ioniq);
+		s.dismiss();
+		s.vehicles = [];
+		expect(s.pruneToModels(['rivian/r1s'])).toBe(1);
+		expect(s.pins.map((p) => p.vin)).toEqual([r1s.id]);
+		expect(s.dismissed).toBe(true);
+
 		// New search removes Rivian R1S too -> Comparator empties, closes, and clears storage.
-		s.pruneToModels(['hyundai/ioniq-5']);
+		expect(s.pruneToModels(['hyundai/ioniq-5'])).toBe(1);
 		expect(s.vehicles).toHaveLength(0);
 		expect(s.pins).toHaveLength(0);
 		expect(s.open).toBe(false);

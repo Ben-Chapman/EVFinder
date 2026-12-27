@@ -115,25 +115,35 @@ describe('format', () => {
 
 		const grouped = groupCapWarnings([
 			{
-				key: 'rivian/r1t',
 				make: 'Rivian',
 				model: 'R1T',
 				code: 'UPSTREAM_WINDOW_CAP',
 				message: 'Showing the first 30 vehicles reported by Rivian.'
 			},
 			{
-				key: 'rivian/r1s',
 				make: 'Rivian',
 				model: 'R1S',
 				code: 'UPSTREAM_WINDOW_CAP',
 				message: 'Showing the first 30 vehicles reported by Rivian.'
 			},
 			{
-				key: 'ford/mustang-mach-e',
+				// Duplicate entry for same model is deduplicated cleanly
+				make: 'Rivian',
+				model: 'R1S',
+				code: 'UPSTREAM_WINDOW_CAP',
+				message: 'Showing the first 30 vehicles reported by Rivian.'
+			},
+			{
 				make: 'Ford',
 				model: 'Mustang Mach-E',
 				code: 'UPSTREAM_WINDOW_CAP',
 				message: 'Showing the nearest 50 vehicles.'
+			},
+			{
+				make: null,
+				model: 'custom-ev',
+				code: 'PAGE_CAP',
+				message: 'Showing the first 100 vehicles'
 			}
 		]);
 
@@ -142,13 +152,19 @@ describe('format', () => {
 				id: 'UPSTREAM_WINDOW_CAP\0Showing the first 30 vehicles reported by Rivian.',
 				code: 'UPSTREAM_WINDOW_CAP',
 				label: 'Rivian R1T, R1S',
-				message: 'Showing the first 30 vehicles reported by Rivian.'
+				message: 'Showing the first 30 vehicles reported by Rivian (per model).'
 			},
 			{
 				id: 'UPSTREAM_WINDOW_CAP\0Showing the nearest 50 vehicles.',
 				code: 'UPSTREAM_WINDOW_CAP',
 				label: 'Ford Mustang Mach-E',
 				message: 'Showing the nearest 50 vehicles.'
+			},
+			{
+				id: 'PAGE_CAP\0Showing the first 100 vehicles',
+				code: 'PAGE_CAP',
+				label: 'custom-ev',
+				message: 'Showing the first 100 vehicles'
 			}
 		]);
 	});

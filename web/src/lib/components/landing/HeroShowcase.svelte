@@ -64,17 +64,6 @@
 							<span class="display">{plainName(m.model)}</span>
 						</div>
 					{/if}
-					{#if !shownSingle && list.length > 0}
-						<figcaption>
-							{#if i === 0}
-								<span class="label-micro slice-kicker">Cross-shop · {list.length} EVs</span>
-							{/if}
-							<span class="display title slice-title">
-								<span class="slice-make max-md:sr-only">{m.make}</span>
-								<span class="slice-name">{plainName(m.model)}</span>
-							</span>
-						</figcaption>
-					{/if}
 				</figure>
 			{/each}
 		</div>
@@ -82,26 +71,41 @@
 	</div>
 
 	<div class="content">
-		<div class="headline" class:multi-sr={!single && list.length > 0}>
-			{#if list.length === 0}
+		{#if list.length === 0}
+			<div class="headline">
 				<p class="label-micro kicker">Find your new</p>
 				<h1 class="display title">
 					<span class="model">Electric Vehicle</span>
 				</h1>
-			{:else if single}
+			</div>
+		{:else if single}
+			<div class="headline">
 				<p class="label-micro kicker">Find your new</p>
 				<h1 class="display title">
 					<span class="make">{list[0].make}</span>
 					<span class="model">{plainName(list[0].model)}</span>
 				</h1>
-			{:else}
-				<h1 class="sr-only">
-					Cross-shop · {list.length} EVs: {list
-						.map((m) => `${m.make} ${plainName(m.model)}`)
-						.join(', ')}
-				</h1>
-			{/if}
-		</div>
+			</div>
+		{:else}
+			<h1 class="sr-only">
+				Cross-shop · {list.length} EVs: {list
+					.map((m) => `${m.make} ${plainName(m.model)}`)
+					.join(', ')}
+			</h1>
+			<div class="multi-titles" aria-hidden="true">
+				<p class="label-micro kicker multi-kicker">Cross-shop · {list.length} EVs</p>
+				<div class="multi-slices-row">
+					{#each shown as m (m.key)}
+						<div class="slice-caption">
+							<span class="display title slice-title">
+								<span class="slice-make max-md:sr-only">{m.make}</span>
+								<span class="slice-name">{plainName(m.model)}</span>
+							</span>
+						</div>
+					{/each}
+				</div>
+			</div>
+		{/if}
 		{@render children?.()}
 	</div>
 </section>
@@ -117,6 +121,7 @@
 	.media {
 		position: absolute;
 		inset: 0 0 auto;
+		z-index: 1;
 		height: var(--photo-h);
 		overflow: hidden;
 		background: #07090c;
@@ -178,26 +183,33 @@
 		line-height: 0.95;
 		padding: 0 1rem;
 	}
-	/* Bottom-left display title per slice in multi-model cross-shop mode. */
-	figcaption {
-		position: absolute;
-		bottom: 152px;
-		left: 24px;
-		right: 16px;
-		z-index: 3;
-		display: flex;
-		flex-direction: column;
-		align-items: flex-start;
-		gap: 2px;
-		max-width: calc(100% - 40px);
+	/* Bottom-left display title per slice in multi-model cross-shop mode,
+	   kept in normal flow inside .content above the Search Console so it never collides
+	   with taller tablet or wrapped-chip console states. */
+	.multi-titles {
+		width: 100%;
+		padding-bottom: 18px;
 		color: #fff;
+		pointer-events: none;
 	}
-	.slice-kicker {
-		color: #9df24a;
-		text-shadow: 0 1px 2px rgb(0 0 0 / 0.65);
+	.multi-kicker {
+		padding: 0 24px;
 		font-size: 0.9375rem;
 		margin-bottom: 6px;
-		white-space: nowrap;
+	}
+	.multi-slices-row {
+		display: flex;
+		gap: 3px;
+		width: 100%;
+	}
+	.slice-caption {
+		flex: 1 1 0;
+		min-width: 0;
+		padding: 0 16px 0 24px;
+		display: flex;
+		flex-direction: column;
+		justify-content: flex-end;
+		align-items: flex-start;
 	}
 	.slice-title {
 		display: flex;
@@ -238,37 +250,38 @@
 	.stage[data-slices='5'] .slice-name {
 		font-size: clamp(1.4rem, 2.4vw, 2.3rem);
 	}
-	.stage[data-slices='5'] figcaption {
-		left: 16px;
-		right: 10px;
-		max-width: calc(100% - 26px);
+	.stage[data-slices='5'] .slice-caption {
+		padding: 0 10px 0 16px;
+	}
+	.stage[data-slices='5'] .multi-kicker {
+		padding: 0 16px;
 	}
 	@media (max-width: 767px) {
-		.slice:first-child {
-			overflow: visible;
-		}
-		.slice:first-child picture {
-			position: absolute;
-			inset: 0;
-			display: block;
-			overflow: hidden;
-		}
-		figcaption {
-			bottom: 40px;
-			left: 10px;
-			right: 8px;
-			max-width: calc(100% - 18px);
-		}
-		.slice-kicker {
+		.multi-kicker {
+			padding: 0 12px;
 			font-size: 0.72rem;
 			margin-bottom: 4px;
 		}
+		.slice-caption {
+			padding: 0 6px 0 10px;
+		}
+		.stage[data-slices='5'] .slice-caption {
+			padding: 0 5px 0 8px;
+		}
+		.stage[data-slices='5'] .multi-kicker {
+			padding: 0 8px;
+		}
 		.slice-name {
+			display: -webkit-box;
+			-webkit-line-clamp: 2;
+			-webkit-box-orient: vertical;
+			white-space: normal;
+			line-height: 1.02;
 			font-size: clamp(1rem, 4.2vw, 1.35rem);
 		}
 		.stage[data-slices='4'] .slice-name,
 		.stage[data-slices='5'] .slice-name {
-			font-size: 0.95rem;
+			font-size: 0.9rem;
 		}
 	}
 	.scrim {
@@ -309,14 +322,11 @@
 			padding: 80px 34px 22px;
 		}
 	}
-	.headline.multi-sr {
-		min-height: 0;
-		padding: 0;
-		pointer-events: none;
-	}
 	.kicker {
 		color: #9df24a;
-		text-shadow: 0 1px 2px rgb(0 0 0 / 0.6);
+		text-shadow:
+			0 1px 4px rgb(0 0 0 / 0.85),
+			0 2px 12px rgb(0 0 0 / 0.6);
 		font-size: 1rem;
 	}
 	.title {
@@ -355,15 +365,16 @@
 		.content {
 			display: contents;
 		}
-		.headline {
+		.headline,
+		.multi-titles {
 			position: relative;
 			z-index: 2;
 			grid-area: 1 / 1;
 			align-self: end;
 			min-height: 0;
-			padding-bottom: 36px;
+			padding-bottom: 40px;
 		}
-		.content > :global(:not(.headline)) {
+		.content > :global(:not(.headline):not(.multi-titles):not(.sr-only)) {
 			grid-area: 2 / 1;
 		}
 	}
