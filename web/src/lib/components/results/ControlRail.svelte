@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { cubicOut } from 'svelte/easing';
+	import { quadOut, sineInOut } from 'svelte/easing';
 	import { fade, fly } from 'svelte/transition';
 	import ArrowUpDown from '@lucide/svelte/icons/arrow-up-down';
 	import Building2 from '@lucide/svelte/icons/building-2';
@@ -358,14 +358,15 @@
 	{#if capOpen && capNotices.length > 0}
 		<div
 			class="cap-toast-wrap pointer-events-none"
-			in:fly={{
+			in:fly|global={{
 				y: prefersReducedMotion() ? 0 : -10,
-				duration: prefersReducedMotion() ? 0 : 240,
-				easing: cubicOut
+				delay: prefersReducedMotion() || capManual ? 0 : 120,
+				duration: prefersReducedMotion() ? 0 : capManual ? 320 : 420,
+				easing: quadOut
 			}}
-			out:fade={{
-				duration: prefersReducedMotion() ? 0 : 260,
-				easing: cubicOut
+			out:fade|global={{
+				duration: prefersReducedMotion() ? 0 : 500,
+				easing: sineInOut
 			}}
 		>
 			<div
