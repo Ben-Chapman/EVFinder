@@ -1,0 +1,47 @@
+# Make catalog entry. Validated by catalog.schema.json.
+slug: rivian
+name: "Rivian"
+brandColor: "#1d4d3e"
+adapter: rivian
+availability:
+  enabled: true
+models:
+  - slug: "r1s"
+    displayName: "R1S"
+    bodyStyle: "SUV"
+    lifecycle: active
+    commercial: false
+    supportedYears: [2026, 2027]
+    aliases: ["r1s", "rivian r1s"]
+    showcase:
+      - {file: "2027-rivian-r1s-1", focus: "46% 72%"}
+    upstream:
+      model: "R1S"
+    capabilities: {hasDetail: true, hasWindowSticker: false, hasDealerVdp: false, needsGeo: false, directSales: true}
+  - slug: "r1t"
+    displayName: "R1T"
+    bodyStyle: "Pickup"
+    lifecycle: active
+    commercial: false
+    supportedYears: [2026, 2027]
+    aliases: ["r1t", "rivian r1t"]
+    showcase:
+      - {file: "2027-rivian-r1t-1", focus: "50% 60%"}
+    upstream:
+      model: "R1T"
+    capabilities: {hasDetail: true, hasWindowSticker: false, hasDealerVdp: false, needsGeo: false, directSales: true}
+  - slug: "r2"
+    displayName: "R2"
+    bodyStyle: "SUV"
+    lifecycle: active
+    commercial: false
+    supportedYears: [2026, 2027]
+    aliases: ["r2", "rivian r2"]
+    showcase: []
+    availability:
+      enabled: false
+      notice:
+        title: Not yet listed in Rivian Shop inventory
+        body: "The Rivian R2 is only available as build to order on rivian.com and does not yet have ready-to-deliver inventory."
+        url: "https://rivian.com/r2"
+    capabilities: {hasDetail: false, hasWindowSticker: false, hasDealerVdp: false, needsGeo: false, directSales: true}

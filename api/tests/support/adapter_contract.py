@@ -45,6 +45,7 @@ from evfinder.adapters.base import (
 from evfinder.catalog.models import Catalog, CatalogMake, CatalogModel
 from evfinder.clock import FixedClock
 from evfinder.core.observability import DriftTracker
+from evfinder.core.validation import normalize_listing_id
 from evfinder.normalize.geo import GeoResolver
 from evfinder.normalize.pipeline import normalize_inventory
 from evfinder.schemas.models import Links, Media
@@ -63,6 +64,7 @@ _BROWSER_UA_TOKENS_RE = re.compile(
 _PROTECTED_ORIGIN_HEADERS = frozenset({"origin", "referer"})
 _VALID_SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9_-]*$")
 _SAMPLE_VIN = "7YAKR4DA8VY083865"
+_SAMPLE_HEX32 = "945da45599a047cbd4a0c7144fa2b497"
 
 
 @dataclass(frozen=True, slots=True)
@@ -76,6 +78,7 @@ class AdapterFixtureSpec:
     radius_mi: int
     search_cassettes: tuple[Path, ...]
     empty_cassette: Path | None = None
+    empty_status_code: int = 200
     detail_vin: str | None = None
     detail_ref: dict[str, Any] | None = None
     detail_cassette: Path | None = None
@@ -288,6 +291,19 @@ ADAPTER_FIXTURE_SPECS: tuple[AdapterFixtureSpec, ...] = (
         detail_cassette=CASSETTES_ROOT / "nissan" / "vin_detail.json",
     ),
     AdapterFixtureSpec(
+        adapter_id="rivian",
+        make_slug="rivian",
+        model_slug="r1s",
+        search_zip="90210",
+        radius_mi=25,
+        search_cassettes=(CASSETTES_ROOT / "rivian" / "r1s_90210.json",),
+        empty_cassette=CASSETTES_ROOT / "rivian" / "r1s_99701_no_dc.json",
+        empty_status_code=400,
+        detail_vin="945da45599a047cbd4a0c7144fa2b497",
+        detail_ref={"model_slug": "r1s", "model_year": 2026},
+        detail_cassette=CASSETTES_ROOT / "rivian" / "r1s_detail.json",
+    ),
+    AdapterFixtureSpec(
         adapter_id="subaru",
         make_slug="subaru",
         model_slug="solterra",
@@ -451,7 +467,8 @@ def assert_adapter_detail_consistency(
             "model_year": model.supported_years[0],
         }
     )
-    req = adapter.build_detail_request(_SAMPLE_VIN, sample_ref, model=model)
+    sample_id = _SAMPLE_HEX32 if adapter.capabilities.listing_id_format == "hex32" else _SAMPLE_VIN
+    req = adapter.build_detail_request(sample_id, sample_ref, model=model)
     if ref is None and not adapter.capabilities.supports_vin_only_detail:
         assert req is None, (
             f"{adapter.id}: build_detail_request fabricated a request without a recorded detail ref"
@@ -496,8 +513,12 @@ def assert_parsed_inventory_conformance(
 ) -> None:
     """Verify parsed vehicles normalize cleanly, leak no raw fields, and pass JSON Schema."""
     assert len(parsed.vehicles) >= 1, f"{adapter.id}: fixture produced 0 vehicles"
+    id_fmt = adapter.capabilities.listing_id_format
     for rv in parsed.vehicles:
-        assert len(rv.vin) == 17, f"{adapter.id}: invalid VIN length {rv.vin!r}"
+        raw_id = rv.listing_id if rv.listing_id is not None else rv.vin
+        assert normalize_listing_id(raw_id, fmt=id_fmt) is not None, (
+            f"{adapter.id}: invalid listing id {raw_id!r} for format {id_fmt!r}"
+        )
         assert rv.model_year >= 2000, f"{adapter.id}: invalid model_year {rv.model_year}"
         assert isinstance(rv.media, Media)
         if adapter.policy.image_policy == "hotlink_only":

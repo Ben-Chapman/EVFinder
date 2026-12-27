@@ -58,7 +58,8 @@
         "hasDetail": { "type": "boolean" },
         "hasWindowSticker": { "type": "boolean" },
         "hasDealerVdp": { "type": "boolean" },
-        "needsGeo": { "type": "boolean" }
+        "needsGeo": { "type": "boolean" },
+        "directSales": { "type": "boolean" }
       }
     },
     "model": {

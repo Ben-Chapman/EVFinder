@@ -4,6 +4,7 @@
 	import Check from '@lucide/svelte/icons/check';
 	import ChevronDown from '@lucide/svelte/icons/chevron-down';
 	import TriangleAlert from '@lucide/svelte/icons/triangle-alert';
+	import { isDirect } from '#lib/api/mappers.ts';
 	import type { AvailabilityStatus, UiVehicle } from '#lib/api/types.ts';
 	import { count, formatPriceRange, miles, money } from '#lib/format/format.ts';
 	import { catalog } from '#lib/state/catalog.svelte.ts';
@@ -65,8 +66,13 @@
 	const dealers = $derived.by(() => {
 		const map = new Map<string, UiVehicle>();
 		for (const v of results.all) if (!map.has(dealerKey(v))) map.set(dealerKey(v), v);
-		return [...map.entries()].sort((a, b) => (a[1].distanceMiles ?? 0) - (b[1].distanceMiles ?? 0));
+		return [...map.entries()].sort(
+			(a, b) => (a[1].distanceMiles ?? Infinity) - (b[1].distanceMiles ?? Infinity)
+		);
 	});
+	const showDealerFacet = $derived(
+		dealers.length > 1 || (dealers.length === 1 && !isDirect(dealers[0][1]))
+	);
 	const bounds = $derived(results.priceBounds);
 	const priceSummary = $derived(
 		formatPriceRange(results.filters.minPrice, results.filters.maxPrice)
@@ -332,32 +338,34 @@
 		trimBody
 	)}
 
-	{#snippet dealerBody()}
-		{#each showAllDealers ? dealers : dealers.slice(0, 8) as [key, v] (key)}
-			{@render option(
-				'dealers',
-				key,
-				v.dealer.name,
-				undefined,
-				`${v.make} · ${miles(v.distanceMiles)}`
-			)}
-		{/each}
-		{#if dealers.length > 8}
-			<button
-				type="button"
-				class="mt-1 h-10 font-semibold text-volt-ink"
-				onclick={() => (showAllDealers = !showAllDealers)}
-			>
-				{showAllDealers ? 'Show fewer' : `Show all ${dealers.length} dealers`}
-			</button>
-		{/if}
-	{/snippet}
-	{@render facetSection(
-		'dealer',
-		'Dealer',
-		results.filters.dealers.length ? `${results.filters.dealers.length} on` : null,
-		dealerBody
-	)}
+	{#if showDealerFacet}
+		{#snippet dealerBody()}
+			{#each showAllDealers ? dealers : dealers.slice(0, 8) as [key, v] (key)}
+				{@render option(
+					'dealers',
+					key,
+					v.dealer.name,
+					undefined,
+					isDirect(v) ? 'Direct delivery' : `${v.make} · ${miles(v.distanceMiles)}`
+				)}
+			{/each}
+			{#if dealers.length > 8}
+				<button
+					type="button"
+					class="mt-1 h-10 font-semibold text-volt-ink"
+					onclick={() => (showAllDealers = !showAllDealers)}
+				>
+					{showAllDealers ? 'Show fewer' : `Show all ${dealers.length} dealers`}
+				</button>
+			{/if}
+		{/snippet}
+		{@render facetSection(
+			'dealer',
+			'Dealer',
+			results.filters.dealers.length ? `${results.filters.dealers.length} on` : null,
+			dealerBody
+		)}
+	{/if}
 </div>
 
 <style>

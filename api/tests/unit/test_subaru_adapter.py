@@ -166,7 +166,7 @@ def test_parse_recorded_inventory_maps_vehicles_with_dealer_distance(
     assert parsed.vehicles
     assert parsed.total_reported == len(parsed.vehicles)
     for v in parsed.vehicles:
-        assert v.vin.startswith("JTM") and len(v.vin) == 17
+        assert v.vin is not None and v.vin.startswith("JTM") and len(v.vin) == 17
         assert v.dealer is not None
         assert v.dealer.lat is not None and v.dealer.lon is not None
         assert v.distance_miles is not None and v.distance_miles <= query.radius_mi

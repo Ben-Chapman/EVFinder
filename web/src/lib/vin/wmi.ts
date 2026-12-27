@@ -65,6 +65,9 @@ export const WMI_TABLE: WmiTable = Object.freeze({
 	JN1: ['nissan'],
 	JN8: ['nissan'],
 	'1N4': ['nissan'],
+	// Rivian: Normal IL USA (7PD R1S/R1T/R2 passenger MPVs/trucks, 7FC commercial/trucks)
+	'7PD': ['rivian'],
+	'7FC': ['rivian'],
 	// Subaru BEVs (Solterra, Trailseeker, Uncharted) are Toyota-built in Japan: recorded Subaru BEV VINs all start with JTM.
 	// JTM is also Toyota's WMI: a future Toyota adapter must list it as a candidate make too.
 	JTM: ['subaru']
@@ -75,6 +78,26 @@ export const normalizeVin = (vin: string): string => vin.trim().toUpperCase();
 
 /** 17 characters, digits and letters excluding I, O and Q (ISO 3779; accepts lowercase). */
 export const isVin = (vin: string): boolean => /^[A-HJ-NPR-Z0-9]{17}$/.test(normalizeVin(vin));
+
+/** 32-character hexadecimal configuration / listing identifier (e.g. Rivian Shop configId). */
+export const isHex32Id = (id: string): boolean => /^[0-9a-f]{32}$/i.test(id.trim());
+
+/**
+ * Normalize a vehicle listing ID for cache keys, URL params, and API calls:
+ * 17-char ISO VINs uppercase; 32-char hex IDs lowercase; any other opaque ID trimmed as-is.
+ */
+export function normalizeListingId(id: string): string {
+	const trimmed = id.trim();
+	if (/^[A-HJ-NPR-Z0-9]{17}$/i.test(trimmed)) return trimmed.toUpperCase();
+	if (/^[0-9a-f]{32}$/i.test(trimmed)) return trimmed.toLowerCase();
+	return trimmed;
+}
+
+/** True when ``id`` is a valid 17-char VIN, or (with an explicit make) a valid 32-char hex ID. */
+export function isValidListingId(id: string, opts: { hasMake?: boolean } = {}): boolean {
+	if (isVin(id)) return true;
+	return Boolean(opts.hasMake && isHex32Id(id));
+}
 
 /** Ordered candidate make slugs for a VIN; empty for malformed VINs or unmapped WMIs. */
 export function candidateMakes(vin: string, table: WmiTable = WMI_TABLE): readonly string[] {

@@ -1,0 +1,20 @@
+{
+  "error": {
+    "clientErrors": [],
+    "graphQLErrors": [
+      {
+        "extensions": {
+          "classification": "DataFetchingException",
+          "code": "NO_DC"
+        },
+        "locations": [],
+        "message": "See server logs for error details"
+      }
+    ],
+    "message": "See server logs for error details",
+    "name": "ApolloError",
+    "networkError": null,
+    "protocolErrors": []
+  },
+  "type": "GQLError"
+}

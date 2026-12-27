@@ -257,7 +257,13 @@ def _format_description(items: list[tuple[CatalogMake, CatalogModel]], catalog: 
     if not items:
         return _home_description(catalog)
     names = [f"{mk.name} {md.display_name}" for mk, md in items]
+    all_direct = all(md.capabilities.direct_sales for _, md in items)
     if len(names) == 1:
+        if all_direct:
+            return (
+                f"Browse available new {names[0]} inventory for direct delivery to your ZIP "
+                "with the EVFinder."
+            )
         return (
             "Easily search hundreds of car dealers in your area to find your perfect new "
             f"{names[0]} with the EVFinder."
@@ -266,6 +272,11 @@ def _format_description(items: list[tuple[CatalogMake, CatalogModel]], catalog: 
         joined = f"{names[0]} and {names[1]}"
     else:
         joined = f"{', '.join(names[:-1])} and {names[-1]}"
+    if all_direct:
+        return (
+            f"Browse available new {joined} inventory for direct delivery to your ZIP "
+            "with the EVFinder."
+        )
     return (
         "Easily search hundreds of car dealers in your area to compare new "
         f"{joined} with the EVFinder."
@@ -319,11 +330,19 @@ def _vehicle_preview(
         if part
     )
     color = listing.exterior_color
+    is_direct = getattr(getattr(listing, "seller", None), "type", None) == "MANUFACTURER_DIRECT"
     where = listing.dealer.name if listing.dealer is not None else None
     description = f"{color} {name}" if color else name
     if where:
         description += f" at {where}"
-    description += ". See pricing, availability, window sticker and dealer details on The EVFinder."
+    elif is_direct:
+        description += f" direct from {listing.make}"
+    if is_direct:
+        description += ". See pricing, delivery availability and build details on The EVFinder."
+    else:
+        description += (
+            ". See pricing, availability, window sticker and dealer details on The EVFinder."
+        )
     primary: MediaPrimary | None = (detail.media.primary if detail.media else None) or (
         listing.media.primary
     )
@@ -868,15 +887,18 @@ def build_pages_router(
             # Standalone vehicle link — generic home head, noindex, no preload.
             raw_vin = request.query_params.get("vin")
             if raw_vin is not None:
+                raw_make = (request.query_params.get("make") or "").strip().lower()
                 try:
-                    vin = validate_vin(raw_vin)
+                    if vin_service is not None and raw_make and catalog.make(raw_make) is not None:
+                        vin = vin_service.validate_listing_id(raw_make, raw_vin)
+                    else:
+                        vin = validate_vin(raw_vin)
                 except ValueError, ApiError:
                     return _redirect_301("/")
                 if (redirect := _normalize_redirect()) is not None:
                     return redirect
                 title, description = _DEFAULT_TITLE, _home_description(catalog)
                 og_image: str | None = None
-                raw_make = (request.query_params.get("make") or "").strip().lower()
                 if vin_service is not None and raw_make:
                     # Link-preview crawlers read only this HTML: put the vehicle's image in og:image.
                     try:

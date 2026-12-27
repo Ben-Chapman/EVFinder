@@ -1,7 +1,7 @@
 <script lang="ts">
 	import ArrowDown from '@lucide/svelte/icons/arrow-down';
 	import ArrowUp from '@lucide/svelte/icons/arrow-up';
-	import { vehicleDisclaimer, vehicleDisclaimerSource } from '#lib/api/mappers.ts';
+	import { isDirect, vehicleDisclaimer, vehicleDisclaimerSource } from '#lib/api/mappers.ts';
 	import type { SortKey } from '#lib/api/types.ts';
 	import { miles, money } from '#lib/format/format.ts';
 	import { effectivePrice, useResults } from '#lib/state/results.svelte.ts';
@@ -18,15 +18,22 @@
 	let limit = $state(120);
 	// Cross-shopping: name the make so rows from different brands read apart without color codes.
 	const multi = $derived(results.query.models.length > 1);
+	const allDirect = $derived(results.sorted.length > 0 && results.sorted.every(isDirect));
+	const allNoVin = $derived(
+		results.sorted.length > 0 && results.sorted.every((v) => v.vin == null)
+	);
+	const anyNoVin = $derived(results.sorted.some((v) => v.vin == null));
 
 	// Header clicks drive the same sort as the rail's menu (results.setSort), so the two never disagree.
-	const COLS: {
-		id: string;
-		sort: SortKey | null;
-		label: string;
-		fullLabel?: string;
-		width: string;
-	}[] = [
+	const COLS = $derived<
+		{
+			id: string;
+			sort: SortKey | null;
+			label: string;
+			fullLabel?: string;
+			width: string;
+		}[]
+	>([
 		{ id: 'vehicle', sort: 'vehicle', label: 'Vehicle', width: '23%' },
 		{ id: 'color', sort: 'color', label: 'Exterior / Interior', width: '26%' },
 		{ id: 'drive', sort: 'drive', label: 'Drive', fullLabel: 'Drivetrain', width: '56px' },
@@ -34,9 +41,19 @@
 		// badge wraps under the MSRP instead of being clipped.
 		{ id: 'price', sort: 'price', label: 'Price', width: '192px' },
 		{ id: 'status', sort: 'stock', label: 'Availability', width: '25%' },
-		{ id: 'dealer', sort: 'distance', label: 'Dealer · Distance', width: '26%' },
-		{ id: 'vin', sort: null, label: 'VIN', width: '160px' }
-	];
+		{
+			id: 'dealer',
+			sort: 'distance',
+			label: allDirect ? 'Seller' : 'Dealer · Distance',
+			width: '26%'
+		},
+		{
+			id: 'vin',
+			sort: null,
+			label: allNoVin ? 'Listing ID' : anyNoVin ? 'VIN / ID' : 'VIN',
+			width: '160px'
+		}
+	]);
 	/** Column showing the current sort; the dealer column also stands for the menu's sort by dealer name. */
 	const activeId = $derived(
 		results.sort === 'dealer' ? 'dealer' : COLS.find((c) => c.sort === results.sort)?.id
@@ -107,10 +124,11 @@
 					</tr>
 				</thead>
 				<tbody>
-					{#each results.sorted.slice(0, limit) as v (v.vin)}
+					{#each results.sorted.slice(0, limit) as v (v.id)}
 						{@const rowMeta = results.metaFor(v.modelKey)}
 						{@const rowDisclaimer = vehicleDisclaimer(v, rowMeta)}
 						{@const rowDisclaimerSource = vehicleDisclaimerSource(v, rowMeta)}
+						{@const direct = isDirect(v)}
 						<tr class="group" onclick={() => (results.selected = v)}>
 							<td class="col-star w-11"><StarButton vehicle={v} /></td>
 							<td class="col-vehicle">
@@ -179,18 +197,32 @@
 							<td class="col-status text-ink-2"><Availability vehicle={v} /></td>
 							<td class="col-dealer">
 								<span class="block truncate font-medium">{v.dealer.name}</span>
-								<span class="num block truncate text-ink-3">
-									{miles(v.distanceMiles)}{v.dealer.city ? ` · ${v.dealer.city}` : ''}
-								</span>
+								{#if direct}
+									<span class="block truncate text-ink-3">Direct delivery</span>
+								{:else}
+									<span class="num block truncate text-ink-3">
+										{miles(v.distanceMiles)}{v.dealer.city ? ` · ${v.dealer.city}` : ''}
+									</span>
+								{/if}
 							</td>
 							<td class="col-vin" onclick={(e) => e.stopPropagation()}>
-								<span
-									class="num block whitespace-nowrap font-sans text-[0.8125rem] text-ink-2 select-text cursor-text"
-									data-table-vin
-									title={v.vin}
-								>
-									{v.vin}
-								</span>
+								{#if v.vin}
+									<span
+										class="num block whitespace-nowrap font-sans text-[0.8125rem] text-ink-2 select-text cursor-text"
+										data-table-vin
+										title={v.vin}
+									>
+										{v.vin}
+									</span>
+								{:else}
+									<span
+										class="num block whitespace-nowrap font-mono text-[0.8125rem] text-ink-2 select-text cursor-text"
+										data-table-vin
+										title="Listing ID: {v.id} (VIN assigned after order)"
+									>
+										{v.id.slice(0, 8)}…
+									</span>
+								{/if}
 							</td>
 						</tr>
 					{/each}

@@ -29,6 +29,7 @@ from evfinder.adapters.base import (
 )
 from evfinder.catalog.models import Catalog, CatalogMake, CatalogModel
 from evfinder.core.observability import DriftTracker
+from evfinder.core.validation import normalize_listing_id, normalize_vin
 from evfinder.normalize.color_family import (
     classify_color_family,
     resolve_exterior_swatch_hex,
@@ -107,6 +108,7 @@ def normalize_vehicle_core(
     model: CatalogModel,
     dealer_code: str | None,
     policy: TermsPolicy | None = None,
+    listing_id: str | None = None,
 ) -> VehicleCore:
     ext_color = title_case(raw.exterior_color)
     int_color = title_case(raw.interior_color)
@@ -127,8 +129,11 @@ def normalize_vehicle_core(
                 disclaimer=policy_disclaimer,
                 source_label=attribution.source_label,
             )
+    norm_vin = normalize_vin(raw.vin)
+    resolved_id = listing_id or raw.listing_id or norm_vin or (raw.vin.upper() if raw.vin else "")
     return VehicleCore(
-        vin=raw.vin.upper(),
+        id=resolved_id,
+        vin=norm_vin,
         make=make.name,
         make_slug=make.slug,
         model=model.display_name,
@@ -180,10 +185,16 @@ def sync_cap_warnings(warnings: list[Warning], *, returned: int, make_name: str)
         elif w.code == "UPSTREAM_WINDOW_CAP" and w.params is not None:
             params = dict(w.params)
             params["returned"] = returned
+            distance_ordered = bool(params.get("distanceOrdered", True))
+            message = (
+                f"Showing the nearest {returned} vehicles."
+                if distance_ordered
+                else f"Showing the first {returned} vehicles reported by {make_name}."
+            )
             synced.append(
                 Warning(
                     code=w.code,
-                    message=f"Showing the nearest {returned} vehicles.",
+                    message=message,
                     params=params,
                 )
             )
@@ -212,13 +223,15 @@ def normalize_inventory(
 
     supported_set = set(model.supported_years)
     search_geo = geo_resolver.lookup_zip(query.zip)
-    seen_vins: set[str] = set()
+    seen_ids: set[str] = set()
     vehicles: list[Vehicle] = []
     dealers: dict[str, Dealer] = {}
+    id_format = adapter.capabilities.listing_id_format
 
     for raw in parsed.vehicles:
-        vin = raw.vin.upper()
-        if len(vin) != 17 or vin in seen_vins:
+        raw_key = raw.listing_id if raw.listing_id is not None else raw.vin
+        canonical_id = normalize_listing_id(raw_key, fmt=id_format)
+        if canonical_id is None or canonical_id in seen_ids:
             continue
 
         # Drop vehicles below window start; keep & flag unlisted >= window start.
@@ -271,7 +284,7 @@ def normalize_inventory(
         if distance is not None and distance > query.radius_mi:
             continue
 
-        seen_vins.add(vin)
+        seen_ids.add(canonical_id)
         if dealer_code is not None and dealer_obj is not None:
             dealers[dealer_code] = dealer_obj
 
@@ -281,6 +294,7 @@ def normalize_inventory(
             model=model,
             dealer_code=dealer_code,
             policy=adapter.policy,
+            listing_id=canonical_id,
         )
         vehicles.append(
             Vehicle(

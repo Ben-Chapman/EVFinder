@@ -13,6 +13,7 @@ export interface Availability {
 }
 
 export interface CatalogCapabilities {
+	directSales?: boolean;
 	hasDealerVdp: boolean;
 	hasDetail: boolean;
 	hasWindowSticker: boolean;
@@ -157,6 +158,7 @@ export interface Listing {
 	exteriorColor: string | null;
 	exteriorColorFamily: "WHITE" | "BLACK" | "GRAY" | "SILVER" | "BLUE" | "RED" | "GREEN" | "BROWN" | "ORANGE_YELLOW" | "OTHER" | null;
 	exteriorSwatchHex: string | null;
+	id: string;
 	interiorColor: string | null;
 	interiorSwatchHex?: string | null;
 	links: Links;
@@ -173,7 +175,7 @@ export interface Listing {
 	seller: Seller;
 	trim: string | null;
 	upstreamDaysOnLot: number | null;
-	vin: string;
+	vin: string | null;
 }
 
 export interface MapConfig {
@@ -225,6 +227,7 @@ export interface Vehicle {
 	exteriorColor: string | null;
 	exteriorColorFamily: "WHITE" | "BLACK" | "GRAY" | "SILVER" | "BLUE" | "RED" | "GREEN" | "BROWN" | "ORANGE_YELLOW" | "OTHER" | null;
 	exteriorSwatchHex: string | null;
+	id: string;
 	interiorColor: string | null;
 	interiorSwatchHex?: string | null;
 	links: Links;
@@ -240,7 +243,7 @@ export interface Vehicle {
 	seller: Seller;
 	trim: string | null;
 	upstreamDaysOnLot: number | null;
-	vin: string;
+	vin: string | null;
 }
 
 export interface VersionResponse {
@@ -248,11 +251,12 @@ export interface VersionResponse {
 }
 
 export interface VinDetailResponse {
+	id: string;
 	items: DetailItem[];
 	links: Links;
 	listing: Listing;
 	media?: DetailMedia | null;
-	vin: string;
+	vin: string | null;
 }
 
 export interface Warning {

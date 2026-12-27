@@ -4095,6 +4095,100 @@
         }
       }
     },
+    "2027-rivian-r1s-1": {
+      "sourceSha256": "55e1ca4fe3a6f1b0ab2de6222ed92b93397347ca9f78141e22a7b28bfe1fa0ec",
+      "renditions": {
+        "480": {
+          "avif": {
+            "sha256": "0ece1df7156440495768a030ddba68ddd678348a1960ef5f62bfc4fda272007a",
+            "bytes": 11716,
+            "quality": 56,
+            "ssim2": 75.98
+          },
+          "webp": {
+            "sha256": "e042cdec234d099929b9d7cb2bd1c9924f171861529321e47de3661577b89955",
+            "bytes": 14340,
+            "quality": 73,
+            "ssim2": 72.46
+          }
+        },
+        "960": {
+          "avif": {
+            "sha256": "fbba0c3ac7a8dba34b01d021674874499145651fe9852836e83c193e23f977b7",
+            "bytes": 40831,
+            "quality": 58,
+            "ssim2": 75.44
+          },
+          "webp": {
+            "sha256": "22731cbe8538894cc68f75e9c64dcaa28427d7380b9aaec99305eac3878ef3f8",
+            "bytes": 53048,
+            "quality": 77,
+            "ssim2": 72.61
+          }
+        },
+        "1600": {
+          "avif": {
+            "sha256": "446dced3447def8f261a0acca5dea76b80b10b5c3946c98bd08bb4effd282335",
+            "bytes": 113463,
+            "quality": 59,
+            "ssim2": 75.13
+          },
+          "webp": {
+            "sha256": "ff712e9bdbc1af9a67b9afb67aae3a2a793b94c5516f7ae5edb14a72912fb732",
+            "bytes": 151228,
+            "quality": 79,
+            "ssim2": 72.61
+          }
+        }
+      }
+    },
+    "2027-rivian-r1t-1": {
+      "sourceSha256": "14af8e381a19bae7538fa59240daa80b60c8fc0ebf00be43debb04b25dc01588",
+      "renditions": {
+        "480": {
+          "avif": {
+            "sha256": "86485d4546dda781020855eac0d9fb304768b11b8f7573cca104deb511c1eab7",
+            "bytes": 2900,
+            "quality": 47,
+            "ssim2": 75.9
+          },
+          "webp": {
+            "sha256": "db5f236b24b1c1691adacb34afa6de5bdd4dc3a971c56156b5fd4adbb3732916",
+            "bytes": 3804,
+            "quality": 60,
+            "ssim2": 72.16
+          }
+        },
+        "960": {
+          "avif": {
+            "sha256": "2e4bb4397ac1e411aa4fa011bfda0c7690b8c468e4fb778a3e047d32881d01b6",
+            "bytes": 10882,
+            "quality": 55,
+            "ssim2": 75.86
+          },
+          "webp": {
+            "sha256": "10469c7fa0923ce1a67a4cc058942a6c99e3ff95fe03bf36e3e2425559a77324",
+            "bytes": 15000,
+            "quality": 77,
+            "ssim2": 72.51
+          }
+        },
+        "1600": {
+          "avif": {
+            "sha256": "78f8c168ca2983a4616b8098e6bacdbd8c0a436f0f97869d8ed98fcb93729190",
+            "bytes": 30728,
+            "quality": 59,
+            "ssim2": 75.54
+          },
+          "webp": {
+            "sha256": "adeac062dbcf25f23eac08b0e49ecff670ec585cdc0f004bad933fcf97ec6b12",
+            "bytes": 44324,
+            "quality": 82,
+            "ssim2": 72.48
+          }
+        }
+      }
+    },
     "2027-subaru-solterra-1": {
       "sourceSha256": "ca3f6969d75b39aaeccafb2bb8d5fa04eec83b7f09c5a5075a2930fafc37fa42",
       "renditions": {

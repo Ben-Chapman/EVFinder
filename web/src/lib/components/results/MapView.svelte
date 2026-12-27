@@ -90,9 +90,16 @@
 	const focusedVehicles = $derived(results.dealerFocus ? results.sorted : []);
 	const listDealers = $derived(
 		[...results.mapDealers].sort(
-			(a, b) => (a.vehicles[0].distanceMiles ?? 0) - (b.vehicles[0].distanceMiles ?? 0)
+			(a, b) =>
+				(a.vehicles[0].distanceMiles ?? Infinity) - (b.vehicles[0].distanceMiles ?? Infinity)
 		)
 	);
+	const pinDealers = $derived(
+		results.mapDealers.filter((d) => !d.isDirect && d.dealer.geo != null)
+	);
+	const directDealers = $derived(results.mapDealers.filter((d) => d.isDirect));
+	const directVehicleCount = $derived(directDealers.reduce((sum, d) => sum + d.vehicles.length, 0));
+	const directOnly = $derived(pinDealers.length === 0 && directVehicleCount > 0);
 	const focusedDealers = $derived(
 		results.dealerFocus
 			? results.mapDealers.filter((d) => results.dealerFocus!.includes(d.key))
@@ -483,6 +490,9 @@
 		const meta = results.metaFor(d.vehicles[0].modelKey);
 		if (meta && !meta.totalsAllowed) return 'Listings available';
 		const lot = d.vehicles.filter((v) => v.availability.status === 'IN_STOCK').length;
+		if (d.isDirect) {
+			return `${lot} in stock${d.vehicles.length - lot > 0 ? ` · ${d.vehicles.length - lot} arriving` : ''}`;
+		}
 		return `${lot} on lot · ${d.vehicles.length - lot} arriving`;
 	};
 </script>
@@ -543,7 +553,7 @@
 			</button>
 		</div>
 		<ul class="grid grid-cols-1 gap-1">
-			{#each focusedVehicles as v (v.vin)}{@render vehicleRow(v)}{/each}
+			{#each focusedVehicles as v (v.id)}{@render vehicleRow(v)}{/each}
 		</ul>
 	{:else if listDealers.length === 0}
 		<EmptyState />
@@ -567,15 +577,19 @@
 								{d.dealer.name}
 							</span>
 							<span class="block truncate text-[0.75rem] text-ink-3">
-								{dealerCounts(d)}{d.dealer.geo?.precision === 'ZIP'
-									? ' · Approximate location (ZIP area)'
-									: d.dealer.geo?.precision === 'CITY'
-										? ' · Approximate location (city area)'
-										: ''}
+								{#if d.isDirect}
+									{dealerCounts(d)} · Direct delivery to {results.query.zip}
+								{:else}
+									{dealerCounts(d)}{d.dealer.geo?.precision === 'ZIP'
+										? ' · Approximate location (ZIP area)'
+										: d.dealer.geo?.precision === 'CITY'
+											? ' · Approximate location (city area)'
+											: ''}
+								{/if}
 							</span>
 						</span>
 						<span class="num shrink-0 font-mono text-[0.8125rem] font-semibold">
-							{miles(d.vehicles[0].distanceMiles)}
+							{d.isDirect ? 'Direct' : miles(d.vehicles[0].distanceMiles)}
 						</span>
 					</button>
 				</li>
@@ -590,11 +604,20 @@
 			class="mx-auto flex w-full max-w-[1920px] items-center justify-between gap-2 px-3 py-1.5 md:px-6 lg:px-3 xl:px-4"
 		>
 			<p class="num min-w-0 truncate text-[0.8125rem] text-ink-3">
-				<b class="font-semibold text-ink-2">{plural(results.mapDealers.length, 'dealer')}</b><span
-					class="max-[380px]:hidden"
-				>
-					{' '}within {results.query.radius} mi of {results.query.zip}
-				</span><span class="min-[381px]:hidden">{' '}· {results.query.radius} mi</span>
+				{#if directOnly}
+					<b class="font-semibold text-ink-2">Direct delivery to {results.query.zip}</b> · {plural(
+						directVehicleCount,
+						'vehicle'
+					)}
+				{:else}
+					<b class="font-semibold text-ink-2">{plural(pinDealers.length, 'dealer')}</b><span
+						class="max-[380px]:hidden"
+					>
+						{' '}within {results.query.radius} mi of {results.query.zip}
+					</span><span class="min-[381px]:hidden">
+						{' '}· {results.query.radius} mi
+					</span>{#if directVehicleCount > 0}{' '}· +{directVehicleCount} direct{/if}
+				{/if}
 			</p>
 			<button
 				bind:this={dealersToggleEl}
@@ -608,7 +631,7 @@
 			>
 				<List size={15} strokeWidth={2} />
 				<span class="inline-flex items-center gap-1">
-					Dealers <span class="text-ink-3" aria-hidden="true">·</span>
+					{directOnly ? 'Sellers' : 'Dealers'} <span class="text-ink-3" aria-hidden="true">·</span>
 					<span class="num font-bold">{results.mapDealers.length}</span>
 				</span>
 			</button>
@@ -640,6 +663,18 @@
 			{#if failed}
 				<div class="absolute inset-0 grid place-items-center bg-sunken p-6 text-center text-ink-2">
 					Map unavailable. Use the Dealers view instead.
+				</div>
+			{/if}
+			{#if directOnly}
+				<div class="pointer-events-none absolute inset-x-4 top-4 z-[3] flex justify-center">
+					<div
+						class="pointer-events-auto max-w-[420px] rounded-[10px] border border-line bg-surface/95 px-4 py-3 text-center shadow-lift backdrop-blur"
+					>
+						<p class="display text-[1rem] font-semibold">Direct delivery to {results.query.zip}</p>
+						<p class="mt-1 text-[0.8125rem] text-ink-2">
+							Direct-to-consumer vehicles ship to your ZIP rather than stocking at local dealers.
+						</p>
+					</div>
 				</div>
 			{/if}
 			<div class="legend label-micro" role="region" aria-label="Map legend">

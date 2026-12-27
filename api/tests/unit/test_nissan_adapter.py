@@ -454,7 +454,7 @@ def test_nissan_browse_by_model_exact_match_false_contains_only_requested_model(
     )
     assert len(leaf_parsed.vehicles) == 24
     assert leaf_parsed.drift == ()
-    assert all(v.vin.startswith(("JN1", "1N4")) for v in leaf_parsed.vehicles)
+    assert all(v.vin is not None and v.vin.startswith(("JN1", "1N4")) for v in leaf_parsed.vehicles)
 
     ariya_rows = _cassette_doc("ariya_90210_p1.json")["data"]["Inventory"]["getInventory"]["models"]
     assert len(ariya_rows) == 3
@@ -464,7 +464,7 @@ def test_nissan_browse_by_model_exact_match_false_contains_only_requested_model(
     ariya_parsed = adapter.parse([ariya_resp], _query(catalog, "ariya", radius_mi=100))
     assert len(ariya_parsed.vehicles) == 3
     assert ariya_parsed.drift == ()
-    assert all(v.vin.startswith("JN8") for v in ariya_parsed.vehicles)
+    assert all(v.vin is not None and v.vin.startswith("JN8") for v in ariya_parsed.vehicles)
 
     # Cross-model guard: ARIYA rows fed to a LEAF query are dropped with WRONG_MODEL_ROW drift.
     cross = adapter.parse([ariya_resp], _query(catalog, "leaf", radius_mi=100))

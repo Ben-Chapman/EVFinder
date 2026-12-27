@@ -20,6 +20,7 @@
 import { MediaQuery } from 'svelte/reactivity';
 import type { UiVehicle, View } from '../api/types.ts';
 import { SHORTLIST_MAX } from '../url/codec.ts';
+import { normalizeListingId } from '../vin/wmi.ts';
 
 export { SHORTLIST_MAX };
 export type Theme = 'light' | 'dark';
@@ -168,40 +169,55 @@ export class ShortlistState {
 							typeof p.modelSlug === 'string' &&
 							typeof p.savedAt === 'string'
 					)
+					.map((p) => ({ ...p, vin: normalizeListingId(p.vin) }))
 					.slice(0, SHORTLIST_MAX);
 			}
 		} catch {}
 		try {
 			const rawVehicles = JSON.parse(sessionStorage.getItem(SESSION_VEHICLES_KEY) ?? '[]');
 			if (Array.isArray(rawVehicles)) {
+				const normalized = rawVehicles
+					.filter((v): v is UiVehicle => Boolean(v && typeof v === 'object'))
+					.map((v) => {
+						const rawId =
+							typeof v.id === 'string' && v.id ? v.id : typeof v.vin === 'string' ? v.vin : '';
+						return rawId ? { ...v, id: normalizeListingId(rawId) } : null;
+					})
+					.filter((v): v is UiVehicle => v !== null);
 				const pinSet = new Set(this.pins.map((p) => p.vin));
 				this.vehicles = pinSet.size
-					? rawVehicles.filter((v: UiVehicle) => pinSet.has(v.vin)).slice(0, SHORTLIST_MAX)
-					: rawVehicles.slice(0, SHORTLIST_MAX);
+					? normalized.filter((v) => pinSet.has(v.id)).slice(0, SHORTLIST_MAX)
+					: normalized.slice(0, SHORTLIST_MAX);
 			}
 			this.dismissed = sessionStorage.getItem(SESSION_HIDDEN_KEY) === '1';
 		} catch {}
 	}
 
-	has = (vin: string): boolean =>
-		this.vehicles.some((v) => v.vin === vin) || this.pins.some((p) => p.vin === vin);
+	has = (id: string): boolean => {
+		const norm = normalizeListingId(id);
+		return (
+			this.vehicles.some((v) => normalizeListingId(v.id) === norm) ||
+			this.pins.some((p) => normalizeListingId(p.vin) === norm)
+		);
+	};
 
 	toggle(v: UiVehicle): void {
-		if (this.has(v.vin)) {
-			this.vehicles = this.vehicles.filter((x) => x.vin !== v.vin);
-			this.pins = this.pins.filter((p) => p.vin !== v.vin);
+		const id = normalizeListingId(v.id);
+		if (this.has(id)) {
+			this.vehicles = this.vehicles.filter((x) => normalizeListingId(x.id) !== id);
+			this.pins = this.pins.filter((p) => normalizeListingId(p.vin) !== id);
 		} else if (this.pins.length >= SHORTLIST_MAX) {
 			toasts.show('You can compare up to 5 vehicles. Unstar one to add another.');
 			return;
 		} else {
 			const pin: PersistedPin = {
-				vin: v.vin,
+				vin: id,
 				makeSlug: v.makeSlug,
 				modelSlug: v.modelSlug,
 				savedAt: new Date().toISOString()
 			};
 			this.pins = [...this.pins, pin];
-			this.vehicles = [...this.vehicles.filter((x) => x.vin !== v.vin), v];
+			this.vehicles = [...this.vehicles.filter((x) => normalizeListingId(x.id) !== id), v];
 			this.dismissed = false;
 			toasts.show(`Added · ${this.pins.length} of ${SHORTLIST_MAX} in Comparator`);
 		}
@@ -214,7 +230,7 @@ export class ShortlistState {
 		const now = new Date().toISOString();
 		this.vehicles = trimmed;
 		this.pins = trimmed.map((v) => ({
-			vin: v.vin,
+			vin: normalizeListingId(v.id),
 			makeSlug: v.makeSlug,
 			modelSlug: v.modelSlug,
 			savedAt: now
@@ -226,11 +242,12 @@ export class ShortlistState {
 	/** Hydrate persisted pins from freshly loaded search results. */
 	hydrateFromResults(available: readonly UiVehicle[]): void {
 		if (!this.pins.length) return;
-		const byVin = new Map(available.map((v) => [v.vin, v]));
-		const existingByVin = new Map(this.vehicles.map((v) => [v.vin, v]));
+		const byId = new Map(available.map((v) => [normalizeListingId(v.id), v]));
+		const existingById = new Map(this.vehicles.map((v) => [normalizeListingId(v.id), v]));
 		const hydrated: UiVehicle[] = [];
 		for (const p of this.pins) {
-			const found = byVin.get(p.vin) ?? existingByVin.get(p.vin);
+			const key = normalizeListingId(p.vin);
+			const found = byId.get(key) ?? existingById.get(key);
 			if (found) hydrated.push(found);
 		}
 		this.vehicles = hydrated;

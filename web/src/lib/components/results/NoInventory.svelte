@@ -22,6 +22,9 @@
 			: (names[0] ?? 'EV');
 	});
 	const widest = $derived(q.radius >= MAX_RADIUS);
+	const allDirect = $derived(
+		q.models.length > 0 && q.models.every((k) => catalog.get(k)?.capabilities.directSales === true)
+	);
 </script>
 
 <section
@@ -35,10 +38,14 @@
 		No Inventory Available <span aria-hidden="true">😢</span>
 	</h2>
 	<p class="mt-2.5 max-w-[50ch] text-[0.9375rem] leading-relaxed text-pretty text-ink-2">
-		No new {modelList} vehicles were found within {q.radius} miles of {q.zip}.{#if !widest}{' '}Try
-			again with a larger search radius?{/if}
+		{#if allDirect}
+			No new {modelList} vehicles are currently available for delivery to {q.zip}.
+		{:else}
+			No new {modelList} vehicles were found within {q.radius} miles of {q.zip}.{#if !widest}{' '}Try
+				again with a larger search radius?{/if}
+		{/if}
 	</p>
-	{#if widest}
+	{#if allDirect || widest}
 		<button
 			type="button"
 			class="btn-volt mt-6 h-12 w-full px-8 sm:w-auto"

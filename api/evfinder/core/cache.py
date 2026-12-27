@@ -25,6 +25,7 @@ from datetime import datetime
 from typing import Protocol, TypeVar, runtime_checkable
 
 from evfinder.clock import Clock
+from evfinder.core.validation import normalize_vin
 from evfinder.schemas.models import Dealer, VehicleCore
 
 T = TypeVar("T")
@@ -183,14 +184,16 @@ class VinIndex:
     def put(self, make_slug: str, vin: str, entry: VinIndexEntry) -> None:
         if not entry.is_fresh(self._clock.now()):
             return
-        key = (make_slug, vin.upper())
+        norm_key = normalize_vin(vin) or vin
+        key = (make_slug, norm_key)
         self._entries[key] = entry
         self._entries.move_to_end(key)
         while len(self._entries) > self._max_entries:
             self._entries.popitem(last=False)
 
     def get(self, make_slug: str, vin: str) -> VinIndexEntry | None:
-        key = (make_slug, vin.upper())
+        norm_key = normalize_vin(vin) or vin
+        key = (make_slug, norm_key)
         entry = self._entries.get(key)
         if entry is None:
             return None

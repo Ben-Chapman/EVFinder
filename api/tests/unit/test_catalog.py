@@ -49,6 +49,7 @@ def test_catalog_loads_all_makes_in_alphabetical_order(catalog: Catalog) -> None
         "mercedes-benz",
         "mini",
         "nissan",
+        "rivian",
         "subaru",
         "volkswagen",
     ]

@@ -30,6 +30,7 @@ import {
 } from '#lib/api/client.ts';
 import {
 	computeMapFitTarget,
+	isDirect,
 	isPdfUrl,
 	mapColorFamily,
 	mapDealer,
@@ -135,6 +136,7 @@ const SAMPLE_INVENTORY: ApiInventoryResponse = {
 	query: { make: 'hyundai', model: 'ioniq-5', zip: '90210', radius: 25 },
 	vehicles: [
 		{
+			id: 'KM8KRDDF0SU123456',
 			vin: 'KM8KRDDF0SU123456',
 			make: 'Hyundai',
 			makeSlug: 'hyundai',
@@ -201,6 +203,7 @@ const SAMPLE_INVENTORY: ApiInventoryResponse = {
 };
 
 const SAMPLE_VIN_DETAIL: ApiVinDetailResponse = {
+	id: 'KM8KRDDF0SU123456',
 	vin: 'KM8KRDDF0SU123456',
 	listing: {
 		...SAMPLE_INVENTORY.vehicles[0],
@@ -692,5 +695,74 @@ describe('api/client & mappers', () => {
 			)
 		).toBe('Source: Online sales');
 		expect(vehicleDisclaimerSource({ attribution: null }, { scopeLabel: null })).toBeUndefined();
+	});
+
+	it('handles MANUFACTURER_DIRECT sellers, 32-hex configIds, and non-retryable MODEL_DISABLED', async () => {
+		expect(isDirect({ seller: { type: 'MANUFACTURER_DIRECT' } })).toBe(true);
+		expect(isDirect({ seller: { type: 'DEALER' } })).toBe(false);
+
+		const directDealer = mapDealer(null, null, { directMakeName: 'Rivian' });
+		expect(directDealer).toMatchObject({
+			code: 'direct',
+			name: 'Rivian Direct',
+			address: null,
+			geo: null
+		});
+		expect(mapDealer(null, null).name).toBe('Dealer not listed');
+
+		const configId = '945da45599a047cbd4a0c7144fa2b497';
+		const urls: string[] = [];
+		const directDetail: ApiVinDetailResponse = {
+			...SAMPLE_VIN_DETAIL,
+			id: configId,
+			vin: null,
+			listing: {
+				...SAMPLE_VIN_DETAIL.listing,
+				id: configId,
+				vin: null,
+				make: 'Rivian',
+				makeSlug: 'rivian',
+				model: 'R1S',
+				modelSlug: 'r1s',
+				seller: { type: 'MANUFACTURER_DIRECT' },
+				dealerCode: null,
+				dealer: null
+			}
+		};
+		const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
+			urls.push(String(input));
+			return jsonResponse(directDetail);
+		});
+
+		const detail = await loadVinDetail(configId.toUpperCase(), {
+			make: 'rivian',
+			fetchImpl: fetchMock
+		});
+		expect(urls).toEqual([`/api/v1/vin/rivian/${configId}`]);
+		expect(detail?.id).toBe(configId);
+		expect(detail?.vin).toBeNull();
+		expect(detail?.listing.dealer.name).toBe('Rivian Direct');
+		expect(cachedVinDetail(configId)).toBe(detail);
+
+		// Bare 32-hex configId without make makes zero calls (cannot resolve via WMI)
+		clearVinDetailCache();
+		const zeroFetch = vi.fn(async () => jsonResponse({}, 200));
+		expect(await loadVinDetail(configId, { fetchImpl: zeroFetch })).toBeNull();
+		expect(zeroFetch).not.toHaveBeenCalled();
+
+		// MODEL_DISABLED 503 is non-retryable
+		const modelDisabledFetch = vi.fn(async () =>
+			jsonResponse(
+				{ error: { code: 'MODEL_DISABLED', message: 'Coming soon', requestId: 'r-md' } },
+				503
+			)
+		);
+		await expect(
+			fetchInventory('rivian', 'r2', '90210', 25, { fetchImpl: modelDisabledFetch })
+		).rejects.toMatchObject({
+			status: 503,
+			code: 'MODEL_DISABLED',
+			retryable: false
+		});
 	});
 });

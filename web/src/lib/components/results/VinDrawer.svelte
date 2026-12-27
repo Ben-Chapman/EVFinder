@@ -12,6 +12,7 @@
 		reportClientError
 	} from '#lib/api/client.ts';
 	import {
+		isDirect,
 		isPdfUrl,
 		safeHttpUrl,
 		vehicleDisclaimer,
@@ -35,6 +36,7 @@
 		type ResultsState
 	} from '#lib/state/results.svelte.ts';
 	import { SITE_TITLE, makeSlugOf, plainName, vehicleHref } from '#lib/url/codec.ts';
+	import { isVin } from '#lib/vin/wmi.ts';
 	import Disclaimer from '../ui/Disclaimer.svelte';
 	import PaintChip from '../ui/PaintChip.svelte';
 	import ShareButton from '../ui/ShareButton.svelte';
@@ -117,9 +119,10 @@
 		};
 	});
 
-	const info = $derived(detail && detail.vin === shownVin ? detail : null);
+	const info = $derived(detail && detail.id === shownVin ? detail : null);
 	/** The listing: the search's row, else the detail's own snapshot. */
 	const v = $derived(searchRow ?? info?.listing ?? null);
+	const direct = $derived(v ? isDirect(v) : false);
 
 	// Gallery: VIN detail media takes precedence over inventory media.
 	const views = $derived.by(() => {
@@ -252,7 +255,7 @@
 	});
 
 	const mapsHref = $derived(
-		dealer && dealer.address
+		!direct && dealer && dealer.address
 			? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([dealer.name, dealer.address].filter(Boolean).join(', '))}`
 			: null
 	);
@@ -277,7 +280,7 @@
 		return l?.state === 'ready' ? l.response.fetchedAt : (info?.retrievedAt ?? null);
 	});
 	const title = $derived(
-		v ? `${v.modelYear} ${plainName(v.model)} ${v.trim ?? ''}`.trim() : `VIN ${shownVin ?? ''}`
+		v ? `${v.modelYear} ${plainName(v.model)} ${v.trim ?? ''}`.trim() : `Vehicle ${shownVin ?? ''}`
 	);
 	const shareUrl = () => (v ? location.origin + vehicleHref(v) : location.href);
 
@@ -465,7 +468,9 @@
 					</div>
 
 					<div>
-						<p class="label-micro">{v.pricing.advertised != null ? 'Dealer price' : 'MSRP'}</p>
+						<p class="label-micro">
+							{v.pricing.advertised != null ? (direct ? 'Direct price' : 'Dealer price') : 'MSRP'}
+						</p>
 						<p class="flex items-center gap-1.5">
 							<span class="display num text-[2rem] leading-none font-bold">
 								{money(effectivePrice(v))}
@@ -518,7 +523,7 @@
 						{/if}
 					</div>
 
-					<VinPlate vin={v.vin} />
+					<VinPlate vin={v.vin} id={v.id} />
 				</div>
 			</div>
 
@@ -566,9 +571,11 @@
 
 							{#if dealer}
 								<section class="sec" aria-labelledby="sec-dealer">
-									<h3 id="sec-dealer" class="sec-h">Dealer</h3>
+									<h3 id="sec-dealer" class="sec-h">{direct ? 'Seller' : 'Dealer'}</h3>
 									<p class="display text-[1.0625rem] leading-snug font-semibold">{dealer.name}</p>
-									{#if dealer.address}
+									{#if direct}
+										<p class="text-[0.8125rem] text-ink-2">Direct delivery from manufacturer</p>
+									{:else if dealer.address}
 										<p class="text-[0.8125rem] text-ink-2">
 											{dealer.address}{#if !dealer.street && (dealer.precision === 'ZIP' || dealer.precision === 'CITY')}<span
 													class="text-warn"
@@ -608,22 +615,24 @@
 					{/if}
 				</div>
 			{:else if status === 'missing'}
-				<p class="loader">No additional manufacturer details were returned for this VIN.</p>
+				<p class="loader">No additional manufacturer details were returned for this vehicle.</p>
 			{:else}
 				{@render pending()}
 			{/if}
 
 			<p class="source">
-				{`From ${v.make}'s public inventory${capturedAt ? ` on ${timestamp(capturedAt)}` : ''}. Status: ${v.availability.label} (${STATUS_LABEL[v.availability.status]}).`}
+				{`From ${v.make}'s public inventory${capturedAt ? ` on ${timestamp(capturedAt)}` : ''}. Status: ${v.availability.label} (${direct && v.availability.status === 'IN_STOCK' ? 'In stock' : STATUS_LABEL[v.availability.status]}).`}
 				{#if v.attribution?.sourceLabel}{` Inventory from ${v.attribution.sourceLabel}.`}{/if}
 				{#if scopeLabel}{` Scope: ${scopeLabel}.`}{/if}
-				{#if !standalone && modelMeta?.warnings.some((w) => w.code === 'UPSTREAM_WINDOW_CAP' || w.code === 'PAGE_CAP')}{' Results limited to the nearest vehicles per search.'}{/if}
+				{#if !standalone && modelMeta?.warnings.some((w) => w.code === 'UPSTREAM_WINDOW_CAP' || w.code === 'PAGE_CAP')}{direct
+						? ' Results limited to the first vehicles returned per search.'
+						: ' Results limited to the nearest vehicles per search.'}{/if}
 			</p>
 		</article>
 	{:else if shownVin}
-		<!-- Standalone vehicle-only link (or an in-search VIN that left the results). -->
+		<!-- Standalone vehicle-only link (or an in-search vehicle that left the results). -->
 		<div class="lookup">
-			<VinPlate vin={shownVin} />
+			<VinPlate vin={isVin(shownVin) ? shownVin : null} id={shownVin} />
 			{#if status === 'missing'}
 				<div class="gone" role="alert">
 					<p class="display text-[1.375rem] leading-tight font-semibold">

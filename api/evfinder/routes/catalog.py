@@ -70,6 +70,7 @@ def serialize_catalog(
                     has_window_sticker=m.capabilities.has_window_sticker,
                     has_dealer_vdp=m.capabilities.has_dealer_vdp,
                     needs_geo=m.capabilities.needs_geo,
+                    direct_sales=m.capabilities.direct_sales,
                 ),
                 enabled=make.enabled and m.enabled,
                 notice=_to_notice(m.notice or (None if make.enabled else make.notice)),

@@ -24,6 +24,7 @@ from urllib.parse import urlsplit
 
 from evfinder.catalog.models import CatalogModel
 from evfinder.clock import Clock
+from evfinder.core.validation import ListingIdFormat
 from evfinder.schemas.models import (
     Attribution,
     AvailabilityStatus,
@@ -140,6 +141,15 @@ class AdapterCapabilities:
     # Calls from cloud egress are blocked by the maker, so deployed envs must configure
     # the Cloudflare relay; app start-up refuses otherwise.
     requires_relay: bool = False
+    # Format of the canonical listing identifier emitted by this adapter ("vin" for 17-char ISO
+    # VINs, "hex32" for Rivian-style 32-char hex configIds or VINs).
+    listing_id_format: ListingIdFormat = "vin"
+    # True when upstream search depends only on the searcher ZIP (e.g. direct delivery) rather than
+    # search radius, so all radii share a single cache bucket.
+    radius_independent: bool = False
+    # Non-200 HTTP statuses (e.g. Rivian's HTTP 400 NO_DC) that InventoryService should pass to
+    # the adapter's next_requests/parse hooks instead of immediately treating as upstream failure.
+    accepted_non_200_statuses: tuple[int, ...] = ()
 
 
 @dataclass(frozen=True, slots=True)
@@ -173,7 +183,7 @@ class RawDealer:
 class RawVehicle:
     """Adapter-parsed vehicle record prior to shared normalization (color family, geo, window)."""
 
-    vin: str
+    vin: str | None
     model_year: int
     model_variant: str | None
     trim: str | None
@@ -197,6 +207,7 @@ class RawVehicle:
     detail_ref: str | None
     attribution: Attribution | None = None
     interior_swatch_hex: str | None = None
+    listing_id: str | None = None
 
 
 MALFORMED_PAGE = "MALFORMED_PAGE"
@@ -226,7 +237,7 @@ class ParsedInventory:
 class ParsedDetail:
     """Pure adapter VIN-detail output prior to dealer geo resolution and response assembly."""
 
-    vin: str
+    vin: str | None
     model_slug: str | None
     vehicle: RawVehicle | None
     items: tuple[DetailItem, ...]
@@ -234,6 +245,7 @@ class ParsedDetail:
     media: DetailMedia | None = None
     not_listed: bool = False
     drift: tuple[DriftObservation, ...] = ()
+    listing_id: str | None = None
 
 
 @runtime_checkable

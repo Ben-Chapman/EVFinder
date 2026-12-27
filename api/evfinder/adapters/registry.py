@@ -38,6 +38,7 @@ from evfinder.adapters.kia import KiaAdapter
 from evfinder.adapters.mercedes_benz import MercedesBenzAdapter
 from evfinder.adapters.mini import MiniAdapter
 from evfinder.adapters.nissan import NissanAdapter
+from evfinder.adapters.rivian import RivianAdapter
 from evfinder.adapters.subaru import SubaruAdapter
 from evfinder.adapters.volkswagen import VolkswagenAdapter
 from evfinder.catalog.models import Catalog
@@ -61,6 +62,7 @@ REGISTERED_ADAPTERS: tuple[AdapterFactory, ...] = (
     MercedesBenzAdapter,
     MiniAdapter,
     NissanAdapter,
+    RivianAdapter,
     SubaruAdapter,
     VolkswagenAdapter,
 )

@@ -38,6 +38,7 @@ class Capabilities:
     has_window_sticker: bool = False
     has_dealer_vdp: bool = False
     needs_geo: bool = False
+    direct_sales: bool = False
 
 
 @dataclass(frozen=True, slots=True)

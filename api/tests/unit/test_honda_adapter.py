@@ -111,7 +111,9 @@ def test_parse_maps_a_vehicle_end_to_end(catalog: Catalog) -> None:
     parsed = HondaAdapter().parse([_resp("prologue_2026_90210.json")], _query(catalog))
     vins = {v.vin for v in parsed.vehicles}
     assert len(vins) == len(parsed.vehicles)
-    assert all(v.vin.startswith("3GP") and len(v.vin) == 17 for v in parsed.vehicles)
+    assert all(
+        v.vin is not None and v.vin.startswith("3GP") and len(v.vin) == 17 for v in parsed.vehicles
+    )
     v = parsed.vehicles[0]
     assert v.model_year == 2026
     assert v.drivetrain in {"AWD", "FWD"}

@@ -1,0 +1,2289 @@
+{
+  "vehicleProduct": {
+    "latestAccessories": [
+      {
+        "id": "a3e2a64b-4fb3-4b47-97f0-ee1f522996fc",
+        "productCode": "PROC7DQTIG",
+        "sku": "PROCIWBD9G"
+      },
+      {
+        "id": "d6b2c79b-168d-4959-b45a-be48f7c15f5a",
+        "productCode": "PROCFTIBS9",
+        "sku": "PROCFTIBS9"
+      },
+      {
+        "id": "0749650f-fb95-4e80-94a8-be169a17feba",
+        "productCode": "PROC2PCY5T",
+        "sku": "PROC2PCY5T"
+      },
+      {
+        "id": "26e0f198-d300-44fe-9d76-b8b57566f399",
+        "productCode": "PROCMUH5EP",
+        "sku": "PROCMUH5EP"
+      },
+      {
+        "id": "31b0a89e-32ba-4a86-9c99-fcfcdc25f2d0",
+        "productCode": "PROCKPHW41",
+        "sku": "PROCKPHW41"
+      },
+      {
+        "id": "e4ff231f-6a8c-44ab-9c7e-4240cfb902e5",
+        "productCode": "PROCDERMLE",
+        "sku": "PROCDERMLE"
+      },
+      {
+        "id": "49155e1d-29ca-497f-a211-c07820b5026d",
+        "productCode": "PROC40WJ94",
+        "sku": "PROCCTG7CO"
+      },
+      {
+        "id": "7f754880-a372-47d6-910c-1345c53bb7cd",
+        "productCode": "PROCGR9EN2",
+        "sku": "PROCW0X413"
+      },
+      {
+        "id": "55cc4dde-f343-4adc-a422-a57f6ad20c89",
+        "productCode": "ACERKFT001",
+        "sku": "ACERKFT001"
+      },
+      {
+        "id": "6d5504e0-269c-4dc3-be86-6a4aef12964c",
+        "productCode": "ACERRPC001",
+        "sku": "PROCRL5688"
+      },
+      {
+        "id": "6c6054e1-b8f6-4b52-bb38-0384c1082f01",
+        "productCode": "PROCUG0ARL",
+        "sku": "PROCUG0ARL"
+      },
+      {
+        "id": "5d4ebecb-b5d2-4d44-a678-70483aca7d4a",
+        "productCode": "PROC0WQQP8",
+        "sku": "PROCV7DEFG"
+      },
+      {
+        "id": "da65653c-1235-4d77-9447-0f6a47964aa6",
+        "productCode": "PROC7AVMF3",
+        "sku": "PROC7UVD4C"
+      },
+      {
+        "id": "fec606c1-218f-4dc4-bf81-f5413a37321a",
+        "productCode": "PROCHZ5Z81",
+        "sku": "PROCFN7812"
+      },
+      {
+        "id": "949cf11f-c9d7-4147-a389-2f4e2cca25c1",
+        "productCode": "PROCDPFBCD",
+        "sku": "PROC9BINR2"
+      },
+      {
+        "id": "97405ea8-7e2b-4c0f-88b9-c5d4d86b7369",
+        "productCode": "PROCI6NGZX",
+        "sku": "PROCI6NGZX"
+      },
+      {
+        "id": "760047bc-a454-4d54-83e9-215162a52330",
+        "productCode": "PROCVPNA7O",
+        "sku": "PROC0CI4CY"
+      },
+      {
+        "id": "2c31b981-65d3-4382-99cd-6bfe166f5b3f",
+        "productCode": "PROC1195GT",
+        "sku": "PROC1195GT"
+      },
+      {
+        "id": "be9f00bb-07b0-4fea-bdd4-d4ae6d1146d0",
+        "productCode": "ACERCSB003",
+        "sku": "PROC4B8YX6"
+      },
+      {
+        "id": "04b73670-c66d-4a95-81d4-6bf400af83c3",
+        "productCode": "PROC36F3QD",
+        "sku": "PROC36F3QD"
+      },
+      {
+        "id": "e7dcae00-02d2-40b0-8cd6-7f325b2cb1c1",
+        "productCode": "ACEREGC001",
+        "sku": "ACEREGC001"
+      }
+    ],
+    "ruleset": {
+      "defaults": {
+        "basePrice": 79990,
+        "initialSelection": [
+          "GEN-2",
+          "2027",
+          "RGN-USA",
+          "BLD-DR1T",
+          "CHRG-NACS01",
+          "PKG-ADV"
+        ]
+      },
+      "groups": {
+        "ACCESSORIES": {
+          "fullName": {
+            "en-US": "Accessories"
+          },
+          "multiselect": true,
+          "options": [
+            "PROCHZ5Z81",
+            "ACERCSB003",
+            "PROC36F3QD",
+            "PROC0WQQP8",
+            "ACEREGC001",
+            "PROCI6NGZX",
+            "PROCDPFBCD",
+            "ACERKFT001",
+            "PROCGR9EN2",
+            "ACERRPC001",
+            "PROC40WJ94",
+            "PROC7DQTIG",
+            "PROC1195GT",
+            "PROCUG0ARL",
+            "PROCVPNA7O",
+            "PROCDERMLE",
+            "PROCKPHW41",
+            "PROCMUH5EP",
+            "PROC7AVMF3",
+            "PROC2PCY5T",
+            "PROCFTIBS9"
+          ],
+          "required": false
+        },
+        "ACTBDG": {
+          "fullName": {
+            "en-US": "Accents & Badging"
+          },
+          "multiselect": false,
+          "options": [
+            "ACTBDG-BRT",
+            "ACTBDG-DRK"
+          ],
+          "required": true
+        },
+        "ATP": {
+          "fullName": {
+            "en-US": "All-Terrain Upgrade"
+          },
+          "multiselect": false,
+          "options": [
+            "ATP-001"
+          ],
+          "required": false
+        },
+        "AUD": {
+          "fullName": {
+            "en-US": "Audio"
+          },
+          "multiselect": false,
+          "options": [
+            "AUD-P01"
+          ],
+          "required": false
+        },
+        "AUTO": {
+          "fullName": {
+            "en-US": "Autonomy"
+          },
+          "multiselect": false,
+          "options": [
+            "AUTO-RAP01"
+          ],
+          "required": false
+        },
+        "BAT": {
+          "fullName": {
+            "en-US": "Battery"
+          },
+          "multiselect": false,
+          "options": [
+            "BAT-B01",
+            "BAT-A01"
+          ],
+          "required": true
+        },
+        "BLD": {
+          "fullName": {
+            "en-US": "Build"
+          },
+          "multiselect": false,
+          "options": [
+            "BLD-DR1T",
+            "BLD-TR1T",
+            "BLD-QR1T"
+          ],
+          "required": true
+        },
+        "BUND": {
+          "fullName": {
+            "en-US": "Bundles"
+          },
+          "multiselect": true,
+          "options": [
+            "BUND-AR01",
+            "BUND-STL01",
+            "BUND-SRT01"
+          ],
+          "required": false
+        },
+        "CHRG": {
+          "fullName": {
+            "en-US": "Charging"
+          },
+          "multiselect": false,
+          "options": [
+            "CHRG-NACS01"
+          ],
+          "required": true
+        },
+        "CONN": {
+          "fullName": {
+            "en-US": "Connectivity"
+          },
+          "multiselect": false,
+          "options": [
+            "CONN-A01"
+          ],
+          "required": false
+        },
+        "DTN": {
+          "fullName": {
+            "en-US": "Drivetrain"
+          },
+          "multiselect": false,
+          "options": [
+            "DTN-201",
+            "DTN-202",
+            "DTN-301",
+            "DTN-401"
+          ],
+          "required": true
+        },
+        "EXP": {
+          "fullName": {
+            "en-US": "Exterior"
+          },
+          "multiselect": false,
+          "options": [
+            "EXP-ESV",
+            "EXP-GWT",
+            "EXP-FGR",
+            "EXP-MDN",
+            "EXP-CRD",
+            "EXP-RBL",
+            "EXP-SBL",
+            "EXP-HMG"
+          ],
+          "required": true
+        },
+        "INT": {
+          "fullName": {
+            "en-US": "Interior"
+          },
+          "multiselect": false,
+          "options": [
+            "INT-BMP",
+            "INT-GYP",
+            "INT-PBMP",
+            "INT-SSWW"
+          ],
+          "required": true
+        },
+        "MODEL_YEAR": {
+          "fullName": {
+            "en-US": "Model Year"
+          },
+          "multiselect": false,
+          "options": [
+            "2027"
+          ],
+          "required": true
+        },
+        "MOT": {
+          "fullName": {
+            "en-US": "Motor"
+          },
+          "multiselect": false,
+          "options": [
+            "MOT-201",
+            "MOT-301",
+            "MOT-401"
+          ],
+          "required": true
+        },
+        "PKG": {
+          "fullName": {
+            "en-US": "Trim"
+          },
+          "multiselect": false,
+          "options": [
+            "PKG-ADV",
+            "PKG-ASC"
+          ],
+          "required": true
+        },
+        "PPW": {
+          "fullName": {
+            "en-US": "Wraps"
+          },
+          "multiselect": false,
+          "options": [
+            "PPW-STL"
+          ],
+          "required": false
+        },
+        "RGN": {
+          "fullName": {
+            "en-US": "Region"
+          },
+          "multiselect": false,
+          "options": [
+            "RGN-USA"
+          ],
+          "required": true
+        },
+        "ROOF": {
+          "fullName": {
+            "en-US": "Roof"
+          },
+          "multiselect": false,
+          "options": [
+            "ROOF-FGP",
+            "ROOF-DGP"
+          ],
+          "required": true
+        },
+        "SWH": {
+          "fullName": {
+            "en-US": "Spare Tire"
+          },
+          "multiselect": false,
+          "options": [
+            "SWH-FSST"
+          ],
+          "required": false
+        },
+        "SWUP": {
+          "fullName": {
+            "en-US": "Software Upgrade"
+          },
+          "multiselect": false,
+          "options": [
+            "SWUP-PERF01"
+          ],
+          "required": false
+        },
+        "TON": {
+          "fullName": {
+            "en-US": "Tonneau"
+          },
+          "multiselect": false,
+          "options": [
+            "TON-P02"
+          ],
+          "required": false
+        },
+        "UND": {
+          "fullName": {
+            "en-US": "Underbody Shield"
+          },
+          "multiselect": false,
+          "options": [
+            "UND-SH01"
+          ],
+          "required": false
+        },
+        "UTL": {
+          "fullName": {
+            "en-US": "Utility"
+          },
+          "multiselect": false,
+          "options": [
+            "UTL-T01"
+          ],
+          "required": false
+        },
+        "V_GEN": {
+          "fullName": {
+            "en-US": "Vehicle Generation"
+          },
+          "multiselect": false,
+          "options": [
+            "GEN-2"
+          ],
+          "required": true
+        },
+        "WHL": {
+          "fullName": {
+            "en-US": "Wheels"
+          },
+          "multiselect": false,
+          "options": [
+            "WHL-0AAS",
+            "WHL-2SD",
+            "WHL-2AR",
+            "WHL-2SP",
+            "WHL-2SB",
+            "WHL-0DD",
+            "WHL-0AD"
+          ],
+          "required": true
+        },
+        "WHLPKG": {
+          "fullName": {
+            "en-US": "Wheel Package"
+          },
+          "multiselect": false,
+          "options": [
+            "WHLPKG-2SD",
+            "WHLPKG-0AD"
+          ],
+          "required": false
+        }
+      },
+      "meta": {
+        "availableLocales": [
+          "en-US"
+        ],
+        "country": "US",
+        "currency": "USD",
+        "effectiveDate": "2026-12-15T21:21:01.465808",
+        "locale": "en-US",
+        "rulesetId": "b42d56fa-5993-4d2c-b0f6-0684f3f617b4",
+        "segments": [
+          "R2C_AUGUST_2026_02"
+        ],
+        "storeId": "1",
+        "vehicle": "R1T",
+        "version": "VEHICLE_SHOP_34.1"
+      },
+      "options": {
+        "2027": {
+          "fullName": {
+            "en-US": "2027"
+          },
+          "hidden": true,
+          "price": 0,
+          "required": true
+        },
+        "ACERCSB003": {
+          "fullName": {
+            "en-US": "Cargo Crossbars (Bright)"
+          },
+          "limit": 2,
+          "orderItem": true,
+          "price": 700
+        },
+        "ACEREGC001": {
+          "fullName": {
+            "en-US": "Gear Guard Cable"
+          },
+          "price": 100
+        },
+        "ACERKFT001": {
+          "fullName": {
+            "en-US": "Key Fob"
+          },
+          "orderItem": true,
+          "price": 0
+        },
+        "ACERRPC001": {
+          "fullName": {
+            "en-US": "Rivian Portable Charger - NACS"
+          },
+          "orderItem": true,
+          "price": 400
+        },
+        "ACTBDG-BRT": {
+          "fullName": {
+            "en-US": "Bright Package"
+          },
+          "price": 0
+        },
+        "ACTBDG-DRK": {
+          "fullName": {
+            "en-US": "Darkout Package"
+          },
+          "price": 0
+        },
+        "ATP-001": {
+          "fullName": {
+            "en-US": "All-Terrain Package"
+          },
+          "price": 3950
+        },
+        "AUD-P01": {
+          "fullName": {
+            "en-US": "Rivian Premium Audio"
+          },
+          "hidden": true,
+          "price": 0
+        },
+        "AUTO-RAP01": {
+          "fullName": {
+            "en-US": "Autonomy+"
+          },
+          "price": 2500
+        },
+        "BAT-A01": {
+          "fullName": {
+            "en-US": "Max battery"
+          },
+          "hidden": true,
+          "price": 0
+        },
+        "BAT-B01": {
+          "fullName": {
+            "en-US": "Large battery"
+          },
+          "hidden": true,
+          "price": 0
+        },
+        "BLD-DR1T": {
+          "fullName": {
+            "en-US": "R1T Premium"
+          },
+          "price": 0
+        },
+        "BLD-QR1T": {
+          "fullName": {
+            "en-US": "R1T Quad"
+          },
+          "price": 36000
+        },
+        "BLD-TR1T": {
+          "fullName": {
+            "en-US": "R1T Performance"
+          },
+          "price": 21000
+        },
+        "BUND-AR01": {
+          "fullName": {
+            "en-US": "Sound + Vision Package"
+          },
+          "price": 0
+        },
+        "BUND-SRT01": {
+          "bundledOptionCodes": [
+            "PPW-STL",
+            "ACTBDG-DRK",
+            "WHL-2AR",
+            "WHL-2SD",
+            "PROC36F3QD"
+          ],
+          "fullName": {
+            "en-US": "Road Trip Package"
+          },
+          "price": 4800
+        },
+        "BUND-STL01": {
+          "bundledOptionCodes": [
+            "PPW-STL",
+            "ACTBDG-DRK",
+            "WHL-2SD"
+          ],
+          "fullName": {
+            "en-US": "Stealth Package"
+          },
+          "price": 0
+        },
+        "CHRG-NACS01": {
+          "fullName": {
+            "en-US": "NACS Charging Port"
+          },
+          "price": 0,
+          "required": true
+        },
+        "CONN-A01": {
+          "fullName": {
+            "en-US": "Connect+ Lifetime Upgrade"
+          },
+          "price": 0
+        },
+        "DTN-201": {
+          "fullName": {
+            "en-US": "Dual-motor AWD"
+          },
+          "price": 0
+        },
+        "DTN-202": {
+          "fullName": {
+            "en-US": "Dual-motor AWD Long Range"
+          },
+          "price": 7000
+        },
+        "DTN-301": {
+          "fullName": {
+            "en-US": "Tri-motor AWD"
+          },
+          "price": 0
+        },
+        "DTN-401": {
+          "fullName": {
+            "en-US": "Quad-motor AWD"
+          },
+          "price": 0
+        },
+        "EXP-CRD": {
+          "fullName": {
+            "en-US": "Red Canyon paint"
+          },
+          "price": 2500,
+          "visualExterior": true,
+          "visualInterior": true
+        },
+        "EXP-ESV": {
+          "fullName": {
+            "en-US": "Esker Silver paint"
+          },
+          "price": 0,
+          "visualExterior": true,
+          "visualInterior": true
+        },
+        "EXP-FGR": {
+          "fullName": {
+            "en-US": "Forest Green paint"
+          },
+          "price": 2500,
+          "visualExterior": true,
+          "visualInterior": true
+        },
+        "EXP-GWT": {
+          "fullName": {
+            "en-US": "Glacier White paint"
+          },
+          "price": 1950,
+          "visualExterior": true,
+          "visualInterior": true
+        },
+        "EXP-HMG": {
+          "fullName": {
+            "en-US": "Half Moon Grey"
+          },
+          "price": 2500,
+          "visualExterior": true,
+          "visualInterior": true
+        },
+        "EXP-MDN": {
+          "fullName": {
+            "en-US": "Midnight paint"
+          },
+          "price": 3000,
+          "visualExterior": true,
+          "visualInterior": true
+        },
+        "EXP-RBL": {
+          "fullName": {
+            "en-US": "Rivian Blue paint"
+          },
+          "price": 2500,
+          "visualExterior": true,
+          "visualInterior": true
+        },
+        "EXP-SBL": {
+          "fullName": {
+            "en-US": "Storm Blue paint"
+          },
+          "price": 3000,
+          "visualExterior": true,
+          "visualInterior": true
+        },
+        "GEN-2": {
+          "fullName": {
+            "en-US": "Generation Two"
+          },
+          "hidden": true,
+          "price": 0,
+          "required": true
+        },
+        "INT-BMP": {
+          "fullName": {
+            "en-US": "Black Mountain interior"
+          },
+          "price": 0,
+          "visualInterior": true
+        },
+        "INT-GYP": {
+          "fullName": {
+            "en-US": "Ocean Coast interior"
+          },
+          "price": 4500,
+          "visualInterior": true
+        },
+        "INT-PBMP": {
+          "fullName": {
+            "en-US": "Black Mountain Signature interior"
+          },
+          "price": 0,
+          "visualInterior": true
+        },
+        "INT-SSWW": {
+          "fullName": {
+            "en-US": "Slate Sky Signature interior"
+          },
+          "price": 3000,
+          "visualInterior": true
+        },
+        "MOT-201": {
+          "fullName": {
+            "en-US": "Dual"
+          },
+          "hidden": true,
+          "price": 0
+        },
+        "MOT-301": {
+          "fullName": {
+            "en-US": "Tri"
+          },
+          "hidden": true,
+          "price": 0
+        },
+        "MOT-401": {
+          "fullName": {
+            "en-US": "Quad"
+          },
+          "hidden": true,
+          "price": 0
+        },
+        "PKG-ADV": {
+          "fullName": {
+            "en-US": "Adventure trim"
+          },
+          "hidden": true,
+          "price": 0
+        },
+        "PKG-ASC": {
+          "fullName": {
+            "en-US": "Ascend trim"
+          },
+          "hidden": true,
+          "price": 0
+        },
+        "PPW-STL": {
+          "fullName": {
+            "en-US": "XPEL Stealth Paint Protection Film"
+          },
+          "price": 4500
+        },
+        "PROC0WQQP8": {
+          "fullName": {
+            "en-US": "Tailgate Pad"
+          },
+          "orderItem": true,
+          "price": 200
+        },
+        "PROC1195GT": {
+          "fullName": {
+            "en-US": "Center Console Organizer"
+          },
+          "orderItem": true,
+          "price": 50
+        },
+        "PROC2PCY5T": {
+          "fullName": {
+            "en-US": "R1T Rear Sunshade"
+          },
+          "orderItem": true,
+          "price": 150
+        },
+        "PROC36F3QD": {
+          "fullName": {
+            "en-US": "Cargo Crossbars (Dark)"
+          },
+          "limit": 2,
+          "orderItem": true,
+          "price": 800
+        },
+        "PROC40WJ94": {
+          "fullName": {
+            "en-US": "J1772 AC Adapter"
+          },
+          "orderItem": true,
+          "price": 0
+        },
+        "PROC7AVMF3": {
+          "fullName": {
+            "en-US": "Travel Kitchen"
+          },
+          "orderItem": true,
+          "price": 1400
+        },
+        "PROC7DQTIG": {
+          "fullName": {
+            "en-US": "Combo CCS1 Adapter"
+          },
+          "orderItem": true,
+          "price": 200
+        },
+        "PROCDERMLE": {
+          "fullName": {
+            "en-US": "Seatback Device Holder"
+          },
+          "limit": 2,
+          "orderItem": true,
+          "price": 150
+        },
+        "PROCDPFBCD": {
+          "fullName": {
+            "en-US": "Key Fob"
+          },
+          "orderItem": true,
+          "price": 250
+        },
+        "PROCFTIBS9": {
+          "fullName": {
+            "en-US": "R1T Glass Roof Sunshade"
+          },
+          "orderItem": true,
+          "price": 100
+        },
+        "PROCGR9EN2": {
+          "fullName": {
+            "en-US": "Rivian Wall Charger - NACS"
+          },
+          "orderItem": true,
+          "price": 800
+        },
+        "PROCHZ5Z81": {
+          "fullName": {
+            "en-US": "All-Weather Mats (R1T, Yellow)"
+          },
+          "orderItem": true,
+          "price": 225
+        },
+        "PROCI6NGZX": {
+          "fullName": {
+            "en-US": "Kammok Crosswing Awning"
+          },
+          "orderItem": true,
+          "price": 1300
+        },
+        "PROCKPHW41": {
+          "fullName": {
+            "en-US": "R1T Outdoor Car Cover"
+          },
+          "orderItem": true,
+          "price": 500
+        },
+        "PROCMUH5EP": {
+          "fullName": {
+            "en-US": "R1 Screen Protector"
+          },
+          "orderItem": true,
+          "price": 75
+        },
+        "PROCUG0ARL": {
+          "fullName": {
+            "en-US": "R1T Cargo Bed Net"
+          },
+          "orderItem": true,
+          "price": 225
+        },
+        "PROCVPNA7O": {
+          "fullName": {
+            "en-US": "R1 Front Sunshade"
+          },
+          "orderItem": true,
+          "price": 125
+        },
+        "RGN-USA": {
+          "fullName": {
+            "en-US": "United States of America"
+          },
+          "hidden": true,
+          "price": 0,
+          "required": true
+        },
+        "ROOF-DGP": {
+          "fullName": {
+            "en-US": "Dynamic Glass Roof"
+          },
+          "hidden": true,
+          "price": 0
+        },
+        "ROOF-FGP": {
+          "fullName": {
+            "en-US": "Panoramic Glass Roof"
+          },
+          "hidden": true,
+          "price": 0
+        },
+        "SWH-FSST": {
+          "fullName": {
+            "en-US": "Full-size spare tire"
+          },
+          "price": 0
+        },
+        "SWUP-PERF01": {
+          "fullName": {
+            "en-US": "Power Upgrade"
+          },
+          "price": 5000
+        },
+        "TON-P02": {
+          "fullName": {
+            "en-US": "Powered Tonneau Cover"
+          },
+          "price": 0
+        },
+        "UND-SH01": {
+          "fullName": {
+            "en-US": "Reinforced Underbody Shield"
+          },
+          "price": 0
+        },
+        "UTL-T01": {
+          "fullName": {
+            "en-US": "Utility Panel"
+          },
+          "price": 0
+        },
+        "WHL-0AAS": {
+          "fullName": {
+            "en-US": "20\" Adventure All-Season wheels"
+          },
+          "price": 0
+        },
+        "WHL-0AD": {
+          "fullName": {
+            "en-US": "20\" All-Terrain Dark wheels"
+          },
+          "price": 0
+        },
+        "WHL-0DD": {
+          "fullName": {
+            "en-US": "20\" Dune Satin Graphite All-Terrain wheels"
+          },
+          "price": 0
+        },
+        "WHL-2AR": {
+          "fullName": {
+            "en-US": "22\" Range wheels"
+          },
+          "price": 0
+        },
+        "WHL-2SB": {
+          "fullName": {
+            "en-US": "22\" Sport Burnished Bronze wheels"
+          },
+          "price": 0
+        },
+        "WHL-2SD": {
+          "fullName": {
+            "en-US": "22\" Sport Dark wheels"
+          },
+          "price": 1000
+        },
+        "WHL-2SP": {
+          "fullName": {
+            "en-US": "22\" Super Sport wheels"
+          },
+          "price": 0
+        },
+        "WHLPKG-0AD": {
+          "bundledOptionCodes": [
+            "WHL-0AD",
+            "ATP-001",
+            "ACTBDG-DRK",
+            "SWH-FSST"
+          ],
+          "fullName": {
+            "en-US": "20\" All-Terrain Dark Wheel Package"
+          },
+          "price": 4950
+        },
+        "WHLPKG-2SD": {
+          "bundledOptionCodes": [
+            "WHL-2SD",
+            "ACTBDG-DRK"
+          ],
+          "fullName": {
+            "en-US": "22\" Sport Dark Wheel Package"
+          },
+          "price": 1000
+        }
+      },
+      "rules": [
+        {
+          "then": {
+            "select": [
+              "EXP-ESV",
+              "BUND-AR01",
+              "ROOF-DGP",
+              "AUD-P01",
+              "WHL-2AR",
+              "ACTBDG-DRK",
+              "INT-PBMP",
+              "UTL-T01",
+              "TON-P02",
+              "PROC40WJ94",
+              "PKG-ASC",
+              "DTN-301"
+            ],
+            "unselect": [
+              "SWUP-PERF01"
+            ],
+            "update": [
+              {
+                "disabled": true,
+                "hidden": true,
+                "option": "MOT-201"
+              },
+              {
+                "disabled": true,
+                "hidden": true,
+                "option": "MOT-401"
+              },
+              {
+                "disabled": true,
+                "hidden": true,
+                "option": "BAT-B01"
+              },
+              {
+                "disabled": true,
+                "hidden": true,
+                "option": "ROOF-FGP"
+              },
+              {
+                "disabled": true,
+                "hidden": true,
+                "option": "WHL-2SP"
+              },
+              {
+                "disabled": true,
+                "hidden": true,
+                "option": "WHL-2SB"
+              },
+              {
+                "disabled": true,
+                "hidden": true,
+                "option": "WHL-0DD"
+              },
+              {
+                "disabled": true,
+                "hidden": true,
+                "option": "ACTBDG-BRT"
+              },
+              {
+                "disabled": true,
+                "hidden": true,
+                "option": "INT-BMP"
+              },
+              {
+                "disabled": true,
+                "hidden": true,
+                "option": "INT-GYP"
+              },
+              {
+                "disabled": true,
+                "hidden": true,
+                "option": "SWUP-PERF01"
+              },
+              {
+                "disabled": true,
+                "hidden": true,
+                "option": "CONN-A01"
+              },
+              {
+                "disabled": true,
+                "hidden": true,
+                "option": "ACERKFT001"
+              },
+              {
+                "disabled": true,
+                "hidden": true,
+                "option": "DTN-201"
+              },
+              {
+                "disabled": true,
+                "hidden": true,
+                "option": "DTN-202"
+              },
+              {
+                "disabled": true,
+                "hidden": true,
+                "option": "DTN-401"
+              },
+              {
+                "disabled": true,
+                "hidden": true,
+                "option": "BUND-SRT01"
+              },
+              {
+                "hidden": true,
+                "option": "AUD-P01",
+                "required": true
+              },
+              {
+                "option": "BUND-AR01",
+                "required": true
+              },
+              {
+                "option": "ROOF-DGP",
+                "required": true
+              },
+              {
+                "option": "ACTBDG-DRK",
+                "required": true
+              },
+              {
+                "option": "UTL-T01",
+                "required": true
+              },
+              {
+                "option": "TON-P02",
+                "required": true
+              },
+              {
+                "option": "PROC40WJ94",
+                "required": true
+              },
+              {
+                "option": "PKG-ASC",
+                "required": true
+              },
+              {
+                "option": "DTN-301",
+                "required": true
+              }
+            ]
+          },
+          "when": {
+            "is": "set",
+            "option": "BLD-TR1T"
+          }
+        },
+        {
+          "then": {
+            "select": [
+              "EXP-ESV",
+              "BUND-AR01",
+              "ROOF-DGP",
+              "AUD-P01",
+              "WHL-2SP",
+              "ACTBDG-DRK",
+              "INT-PBMP",
+              "UTL-T01",
+              "TON-P02",
+              "UND-SH01",
+              "PROC40WJ94",
+              "PROC7DQTIG",
+              "PKG-ASC",
+              "DTN-401"
+            ],
+            "unselect": [
+              "SWUP-PERF01"
+            ],
+            "update": [
+              {
+                "disabled": true,
+                "hidden": true,
+                "option": "MOT-201"
+              },
+              {
+                "disabled": true,
+                "hidden": true,
+                "option": "MOT-301"
+              },
+              {
+                "disabled": true,
+                "hidden": true,
+                "option": "BAT-B01"
+              },
+              {
+                "disabled": true,
+                "hidden": true,
+                "option": "ROOF-FGP"
+              },
+              {
+                "disabled": true,
+                "hidden": true,
+                "option": "WHL-0AAS"
+              },
+              {
+                "disabled": true,
+                "hidden": true,
+                "option": "WHL-2SD"
+              },
+              {
+                "disabled": true,
+                "hidden": true,
+                "option": "WHL-2AR"
+              },
+              {
+                "disabled": true,
+                "hidden": true,
+                "option": "WHL-0AD",
+                "price": 0
+              },
+              {
+                "disabled": true,
+                "hidden": true,
+                "option": "ATP-001"
+              },
+              {
+                "disabled": true,
+                "hidden": true,
+                "option": "ACTBDG-BRT"
+              },
+              {
+                "disabled": true,
+                "hidden": true,
+                "option": "INT-BMP"
+              },
+              {
+                "disabled": true,
+                "hidden": true,
+                "option": "INT-GYP"
+              },
+              {
+                "disabled": true,
+                "hidden": true,
+                "option": "SWUP-PERF01"
+              },
+              {
+                "disabled": true,
+                "hidden": true,
+                "option": "CONN-A01"
+              },
+              {
+                "disabled": true,
+                "hidden": true,
+                "option": "ACERKFT001"
+              },
+              {
+                "disabled": true,
+                "hidden": true,
+                "option": "DTN-201"
+              },
+              {
+                "disabled": true,
+                "hidden": true,
+                "option": "DTN-202"
+              },
+              {
+                "disabled": true,
+                "hidden": true,
+                "option": "DTN-301"
+              },
+              {
+                "disabled": true,
+                "hidden": true,
+                "option": "BUND-SRT01"
+              },
+              {
+                "hidden": true,
+                "option": "AUD-P01",
+                "required": true
+              },
+              {
+                "option": "BUND-AR01",
+                "required": true
+              },
+              {
+                "option": "ROOF-DGP",
+                "required": true
+              },
+              {
+                "option": "ACTBDG-DRK",
+                "required": true
+              },
+              {
+                "option": "UTL-T01",
+                "required": true
+              },
+              {
+                "option": "TON-P02",
+                "required": true
+              },
+              {
+                "option": "UND-SH01",
+                "required": true
+              },
+              {
+                "option": "PROC40WJ94",
+                "required": true
+              },
+              {
+                "option": "PROC7DQTIG",
+                "price": 0,
+                "required": true
+              },
+              {
+                "option": "PKG-ASC",
+                "required": true
+              },
+              {
+                "option": "DTN-401",
+                "required": true
+              }
+            ]
+          },
+          "when": {
+            "is": "set",
+            "option": "BLD-QR1T"
+          }
+        },
+        {
+          "then": {
+            "select": [
+              "EXP-ESV",
+              "ROOF-FGP",
+              "WHL-0AAS",
+              "ACTBDG-DRK",
+              "INT-BMP",
+              "UTL-T01",
+              "TON-P02",
+              "PROC40WJ94",
+              "PKG-ADV",
+              "DTN-201"
+            ],
+            "update": [
+              {
+                "disabled": true,
+                "hidden": true,
+                "option": "MOT-301"
+              },
+              {
+                "disabled": true,
+                "hidden": true,
+                "option": "MOT-401"
+              },
+              {
+                "disabled": true,
+                "hidden": true,
+                "option": "EXP-CRD"
+              },
+              {
+                "disabled": true,
+                "hidden": true,
+                "option": "EXP-SBL"
+              },
+              {
+                "disabled": true,
+                "hidden": true,
+                "option": "WHL-2SP"
+              },
+              {
+                "disabled": true,
+                "hidden": true,
+                "option": "WHL-2SB"
+              },
+              {
+                "disabled": true,
+                "hidden": true,
+                "option": "WHL-0DD"
+              },
+              {
+                "disabled": true,
+                "hidden": true,
+                "option": "ACTBDG-BRT"
+              },
+              {
+                "disabled": true,
+                "hidden": true,
+                "option": "INT-PBMP"
+              },
+              {
+                "disabled": true,
+                "hidden": true,
+                "option": "INT-SSWW"
+              },
+              {
+                "disabled": true,
+                "hidden": true,
+                "option": "CONN-A01"
+              },
+              {
+                "disabled": true,
+                "hidden": true,
+                "option": "ACERKFT001"
+              },
+              {
+                "disabled": true,
+                "hidden": true,
+                "option": "DTN-301"
+              },
+              {
+                "disabled": true,
+                "hidden": true,
+                "option": "DTN-401"
+              },
+              {
+                "hidden": true,
+                "option": "AUD-P01"
+              },
+              {
+                "option": "UTL-T01",
+                "required": true
+              },
+              {
+                "option": "TON-P02",
+                "required": true
+              },
+              {
+                "option": "PROC40WJ94",
+                "required": true
+              },
+              {
+                "option": "PKG-ADV",
+                "required": true
+              },
+              {
+                "option": "BUND-AR01",
+                "price": 2500
+              },
+              {
+                "option": "WHLPKG-2SD",
+                "price": 1000
+              },
+              {
+                "option": "WHL-2AR",
+                "price": 1000
+              }
+            ]
+          },
+          "when": {
+            "is": "set",
+            "option": "BLD-DR1T"
+          }
+        },
+        {
+          "then": {
+            "update": [
+              {
+                "disabled": true,
+                "option": "EXP-FGR"
+              },
+              {
+                "disabled": true,
+                "option": "EXP-CRD"
+              },
+              {
+                "disabled": true,
+                "option": "EXP-RBL"
+              }
+            ]
+          },
+          "when": {
+            "is": "set",
+            "option": "INT-SSWW"
+          }
+        },
+        {
+          "then": {
+            "unselect": [
+              "WHLPKG-2SD"
+            ],
+            "update": [
+              {
+                "disabled": true,
+                "option": "WHLPKG-2SD"
+              }
+            ]
+          },
+          "when": {
+            "is": "unset",
+            "option": "BLD-DR1T"
+          }
+        },
+        {
+          "then": {
+            "unselect": [
+              "WHLPKG-2SD"
+            ],
+            "update": [
+              {
+                "disabled": true,
+                "option": "WHLPKG-2SD"
+              }
+            ]
+          },
+          "when": {
+            "is": "unset",
+            "option": "WHL-2SD"
+          }
+        },
+        {
+          "then": {
+            "select": [
+              "PPW-STL",
+              "ACTBDG-DRK"
+            ],
+            "unselect": [
+              "WHLPKG-2SD"
+            ],
+            "update": [
+              {
+                "disabled": true,
+                "option": "WHLPKG-2SD"
+              },
+              {
+                "hidden": true,
+                "option": "PPW-STL",
+                "price": 0,
+                "required": true
+              },
+              {
+                "hidden": true,
+                "option": "ACTBDG-DRK",
+                "price": 0,
+                "required": true
+              },
+              {
+                "option": "WHL-2SD",
+                "price": 0
+              }
+            ]
+          },
+          "when": {
+            "is": "set",
+            "option": "BUND-STL01"
+          }
+        },
+        {
+          "then": {
+            "unselect": [
+              "WHLPKG-0AD"
+            ],
+            "update": [
+              {
+                "disabled": true,
+                "option": "WHLPKG-0AD"
+              }
+            ]
+          },
+          "whenAll": [
+            {
+              "is": "unset",
+              "option": "BLD-DR1T"
+            },
+            {
+              "is": "unset",
+              "option": "BLD-TR1T"
+            }
+          ]
+        },
+        {
+          "then": {
+            "unselect": [
+              "WHLPKG-0AD",
+              "ATP-001"
+            ],
+            "update": [
+              {
+                "disabled": true,
+                "option": "WHLPKG-0AD"
+              }
+            ]
+          },
+          "when": {
+            "is": "unset",
+            "option": "WHL-0AD"
+          }
+        },
+        {
+          "then": {
+            "select": [
+              "WHL-0AAS"
+            ],
+            "unselect": [
+              "WHLPKG-0AD"
+            ],
+            "update": [
+              {
+                "disabled": true,
+                "option": "WHL-0AD"
+              }
+            ]
+          },
+          "whenAll": [
+            {
+              "is": "set",
+              "option": "BLD-DR1T"
+            },
+            {
+              "is": "set",
+              "option": "BAT-B01"
+            }
+          ]
+        },
+        {
+          "then": {
+            "update": [
+              {
+                "disabled": true,
+                "option": "INT-SSWW"
+              }
+            ]
+          },
+          "when": {
+            "is": "set",
+            "option": "EXP-FGR"
+          }
+        },
+        {
+          "then": {
+            "update": [
+              {
+                "disabled": true,
+                "option": "INT-SSWW"
+              }
+            ]
+          },
+          "when": {
+            "is": "set",
+            "option": "EXP-RBL"
+          }
+        },
+        {
+          "then": {
+            "update": [
+              {
+                "disabled": true,
+                "option": "INT-SSWW"
+              }
+            ]
+          },
+          "when": {
+            "is": "set",
+            "option": "EXP-CRD"
+          }
+        },
+        {
+          "then": {
+            "unselect": [
+              "SWH-FSST"
+            ],
+            "update": [
+              {
+                "disabled": true,
+                "hidden": true,
+                "option": "SWH-FSST"
+              }
+            ]
+          },
+          "whenAll": [
+            {
+              "is": "unset",
+              "option": "UND-SH01"
+            },
+            {
+              "is": "unset",
+              "option": "BLD-QR1T"
+            }
+          ]
+        },
+        {
+          "then": {
+            "update": [
+              {
+                "disabled": true,
+                "hidden": true,
+                "option": "SWH-FSST"
+              }
+            ]
+          },
+          "whenAll": [
+            {
+              "is": "set",
+              "option": "BLD-QR1T"
+            },
+            {
+              "is": "unset",
+              "option": "WHL-0AD"
+            },
+            {
+              "is": "unset",
+              "option": "WHL-0DD"
+            }
+          ]
+        },
+        {
+          "then": {
+            "unselect": [
+              "UND-SH01"
+            ],
+            "update": [
+              {
+                "disabled": true,
+                "hidden": true,
+                "option": "UND-SH01"
+              }
+            ]
+          },
+          "whenAll": [
+            {
+              "is": "unset",
+              "option": "BLD-QR1T"
+            },
+            {
+              "is": "unset",
+              "option": "ATP-001"
+            }
+          ]
+        },
+        {
+          "then": {
+            "select": [
+              "PPW-STL",
+              "ACTBDG-DRK",
+              "PROC36F3QD"
+            ],
+            "update": [
+              {
+                "disabled": true,
+                "hidden": true,
+                "option": "ACERCSB003"
+              },
+              {
+                "option": "PPW-STL",
+                "price": 0,
+                "required": true
+              },
+              {
+                "option": "ACTBDG-DRK",
+                "price": 0,
+                "required": true
+              },
+              {
+                "option": "PROC36F3QD",
+                "price": 0,
+                "required": true
+              },
+              {
+                "option": "WHL-2AR",
+                "price": 0
+              },
+              {
+                "option": "WHL-2SD",
+                "price": 0
+              }
+            ]
+          },
+          "when": {
+            "is": "set",
+            "option": "BUND-SRT01"
+          }
+        },
+        {
+          "then": {
+            "unselect": [
+              "PROCI6NGZX"
+            ],
+            "update": [
+              {
+                "disabled": true,
+                "option": "PROCI6NGZX"
+              }
+            ]
+          },
+          "whenAll": [
+            {
+              "is": "unset",
+              "option": "ACERCSB003"
+            },
+            {
+              "is": "unset",
+              "option": "PROC36F3QD"
+            }
+          ]
+        },
+        {
+          "then": {
+            "select": [
+              "MOT-201",
+              "BAT-B01"
+            ]
+          },
+          "when": {
+            "is": "set",
+            "option": "DTN-201"
+          }
+        },
+        {
+          "then": {
+            "select": [
+              "MOT-201",
+              "BAT-A01"
+            ],
+            "unselect": [
+              "BAT-B01"
+            ],
+            "update": [
+              {
+                "option": "BAT-A01",
+                "required": true
+              }
+            ]
+          },
+          "when": {
+            "is": "set",
+            "option": "DTN-202"
+          }
+        },
+        {
+          "then": {
+            "select": [
+              "MOT-301",
+              "BAT-A01"
+            ],
+            "unselect": [
+              "BAT-B01"
+            ],
+            "update": [
+              {
+                "option": "MOT-301",
+                "required": true
+              },
+              {
+                "option": "BAT-A01",
+                "required": true
+              }
+            ]
+          },
+          "when": {
+            "is": "set",
+            "option": "DTN-301"
+          }
+        },
+        {
+          "then": {
+            "select": [
+              "MOT-401",
+              "BAT-A01"
+            ],
+            "unselect": [
+              "BAT-B01"
+            ],
+            "update": [
+              {
+                "option": "MOT-401",
+                "required": true
+              },
+              {
+                "option": "BAT-A01",
+                "required": true
+              }
+            ]
+          },
+          "when": {
+            "is": "set",
+            "option": "DTN-401"
+          }
+        },
+        {
+          "then": {
+            "select": [
+              "BUND-AR01"
+            ],
+            "update": [
+              {
+                "option": "BUND-AR01",
+                "price": 0,
+                "required": true
+              }
+            ]
+          },
+          "whenAll": [
+            {
+              "is": "set",
+              "option": "BLD-DR1T"
+            },
+            {
+              "is": "set",
+              "option": "INT-GYP"
+            }
+          ]
+        },
+        {
+          "then": {
+            "select": [
+              "ROOF-FGP"
+            ],
+            "unselect": [
+              "AUD-P01"
+            ]
+          },
+          "when": {
+            "is": "unset",
+            "option": "BUND-AR01"
+          }
+        },
+        {
+          "then": {
+            "select": [
+              "ROOF-DGP",
+              "AUD-P01"
+            ],
+            "update": [
+              {
+                "option": "ROOF-DGP",
+                "required": true
+              },
+              {
+                "option": "AUD-P01",
+                "required": true
+              }
+            ]
+          },
+          "when": {
+            "is": "set",
+            "option": "BUND-AR01"
+          }
+        },
+        {
+          "then": {
+            "select": [
+              "WHLPKG-0AD"
+            ],
+            "update": [
+              {
+                "option": "WHLPKG-0AD",
+                "required": true
+              },
+              {
+                "option": "ACTBDG-DRK",
+                "required": true
+              }
+            ]
+          },
+          "whenAll": [
+            {
+              "is": "set",
+              "option": "BLD-DR1T"
+            },
+            {
+              "is": "set",
+              "option": "WHL-0AD"
+            }
+          ]
+        },
+        {
+          "then": {
+            "select": [
+              "WHLPKG-0AD"
+            ],
+            "update": [
+              {
+                "option": "WHLPKG-0AD",
+                "required": true
+              }
+            ]
+          },
+          "whenAll": [
+            {
+              "is": "set",
+              "option": "BLD-TR1T"
+            },
+            {
+              "is": "set",
+              "option": "WHL-0AD"
+            }
+          ]
+        },
+        {
+          "then": {
+            "select": [
+              "ATP-001"
+            ],
+            "update": [
+              {
+                "option": "ATP-001",
+                "required": true
+              }
+            ]
+          },
+          "whenAll": [
+            {
+              "is": "set",
+              "option": "WHL-0AD"
+            },
+            {
+              "is": "unset",
+              "option": "BLD-QR1T"
+            }
+          ]
+        },
+        {
+          "then": {
+            "select": [
+              "UTL-T01",
+              "UND-SH01"
+            ],
+            "update": [
+              {
+                "option": "UTL-T01",
+                "required": true
+              },
+              {
+                "option": "UND-SH01",
+                "required": true
+              }
+            ]
+          },
+          "when": {
+            "is": "set",
+            "option": "ATP-001"
+          }
+        },
+        {
+          "then": {
+            "select": [
+              "SWH-FSST"
+            ],
+            "update": [
+              {
+                "option": "SWH-FSST",
+                "required": true
+              }
+            ]
+          },
+          "whenAll": [
+            {
+              "is": "set",
+              "option": "UND-SH01"
+            },
+            {
+              "is": "unset",
+              "option": "BLD-QR1T"
+            }
+          ]
+        },
+        {
+          "then": {
+            "select": [
+              "SWH-FSST"
+            ],
+            "update": [
+              {
+                "option": "SWH-FSST",
+                "required": true
+              }
+            ]
+          },
+          "whenAll": [
+            {
+              "is": "set",
+              "option": "BLD-QR1T"
+            },
+            {
+              "is": "set",
+              "option": "WHL-0DD"
+            }
+          ]
+        },
+        {
+          "then": {
+            "select": [
+              "SWH-FSST"
+            ],
+            "update": [
+              {
+                "option": "SWH-FSST",
+                "required": true
+              }
+            ]
+          },
+          "whenAll": [
+            {
+              "is": "set",
+              "option": "BLD-QR1T"
+            },
+            {
+              "is": "set",
+              "option": "WHL-0AD"
+            }
+          ]
+        },
+        {
+          "then": {
+            "unselect": [
+              "BUND-AR01"
+            ]
+          },
+          "whenAll": [
+            {
+              "is": "set",
+              "option": "BLD-DR1T"
+            },
+            {
+              "is": "unset",
+              "option": "INT-GYP"
+            }
+          ]
+        },
+        {
+          "then": {
+            "unselect": [
+              "PPW-STL",
+              "ACTBDG-DRK"
+            ]
+          },
+          "when": {
+            "is": "unset",
+            "option": "BUND-STL01"
+          }
+        },
+        {
+          "then": {
+            "unselect": [
+              "PPW-STL",
+              "WHL-2SD",
+              "WHL-2AR",
+              "ACTBDG-DRK",
+              "PROC36F3QD"
+            ]
+          },
+          "when": {
+            "is": "unset",
+            "option": "BUND-SRT01"
+          }
+        },
+        {
+          "then": {
+            "unselect": [
+              "SWH-FSST"
+            ]
+          },
+          "whenAll": [
+            {
+              "is": "set",
+              "option": "BLD-QR1T"
+            },
+            {
+              "is": "unset",
+              "option": "WHL-0DD"
+            }
+          ]
+        },
+        {
+          "then": {
+            "unselect": [
+              "SWH-FSST"
+            ]
+          },
+          "whenAll": [
+            {
+              "is": "set",
+              "option": "BLD-QR1T"
+            },
+            {
+              "is": "unset",
+              "option": "WHL-0AD"
+            }
+          ]
+        },
+        {
+          "then": {
+            "unselect": [
+              "ACERCSB003"
+            ]
+          },
+          "when": {
+            "is": "set",
+            "option": "PROC36F3QD"
+          }
+        },
+        {
+          "then": {
+            "unselect": [
+              "PROC36F3QD"
+            ]
+          },
+          "when": {
+            "is": "set",
+            "option": "ACERCSB003"
+          }
+        },
+        {
+          "then": {
+            "update": [
+              {
+                "option": "ACTBDG-DRK",
+                "required": true
+              }
+            ]
+          },
+          "whenAll": [
+            {
+              "is": "set",
+              "option": "BLD-DR1T"
+            },
+            {
+              "is": "set",
+              "option": "WHL-2SD"
+            }
+          ]
+        },
+        {
+          "then": {
+            "update": [
+              {
+                "option": "BUND-STL01",
+                "price": 4300
+              }
+            ]
+          },
+          "whenAll": [
+            {
+              "is": "set",
+              "option": "BUND-STL01"
+            },
+            {
+              "is": "set",
+              "option": "WHL-2SD"
+            }
+          ]
+        },
+        {
+          "then": {
+            "update": [
+              {
+                "option": "ATP-001",
+                "price": 0
+              },
+              {
+                "option": "WHL-0AD",
+                "price": 0
+              }
+            ]
+          },
+          "when": {
+            "is": "set",
+            "option": "WHLPKG-0AD"
+          }
+        },
+        {
+          "then": {
+            "update": [
+              {
+                "option": "WHL-2SD",
+                "price": 0
+              }
+            ]
+          },
+          "when": {
+            "is": "set",
+            "option": "WHLPKG-2SD"
+          }
+        },
+        {
+          "then": {
+            "update": [
+              {
+                "option": "PROCDERMLE",
+                "price": 125
+              }
+            ]
+          },
+          "when": {
+            "is": "quantity",
+            "option": "PROCDERMLE",
+            "quantity": 2
+          }
+        }
+      ]
+    }
+  }
+}

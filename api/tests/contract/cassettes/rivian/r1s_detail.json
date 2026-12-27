@@ -1,0 +1,270 @@
+{
+  "priceAdjustment": {},
+  "shopVehicle": {
+    "__typename": "NewShopVehicleDetails",
+    "basePrice": 76990,
+    "canLease": true,
+    "configId": "945da45599a047cbd4a0c7144fa2b497",
+    "deliveryTiming": {
+      "__typename": "DeliveryTimingResult",
+      "isInventory": true,
+      "lowerBoundary": 1,
+      "unit": "WEEKS",
+      "upperBoundary": 2
+    },
+    "leaseState": "NY",
+    "listingPrice": 127490,
+    "listingPriceWithoutDiscounts": 127490,
+    "marketingOptions": [
+      {
+        "__typename": "ShopMarketingOption",
+        "groupId": "V_GEN",
+        "optionId": "GEN-2"
+      },
+      {
+        "__typename": "ShopMarketingOption",
+        "groupId": "MODEL_YEAR",
+        "optionId": "2026"
+      },
+      {
+        "__typename": "ShopMarketingOption",
+        "groupId": "RGN",
+        "optionId": "RGN-USA"
+      },
+      {
+        "__typename": "ShopMarketingOption",
+        "groupId": "PKG",
+        "optionId": "PKG-ASC"
+      },
+      {
+        "__typename": "ShopMarketingOption",
+        "groupId": "MOT",
+        "optionId": "MOT-401"
+      },
+      {
+        "__typename": "ShopMarketingOption",
+        "groupId": "BLD",
+        "optionId": "BLD-QR1S"
+      },
+      {
+        "__typename": "ShopMarketingOption",
+        "groupId": "BAT",
+        "optionId": "BAT-A01"
+      },
+      {
+        "__typename": "ShopMarketingOption",
+        "groupId": "EXP",
+        "optionId": "EXP-SBL"
+      },
+      {
+        "__typename": "ShopMarketingOption",
+        "groupId": "ACTBDG",
+        "optionId": "ACTBDG-DRK"
+      },
+      {
+        "__typename": "ShopMarketingOption",
+        "groupId": "WHL",
+        "optionId": "WHL-2SP"
+      },
+      {
+        "__typename": "ShopMarketingOption",
+        "groupId": "INT",
+        "optionId": "INT-OCDW"
+      },
+      {
+        "__typename": "ShopMarketingOption",
+        "groupId": "ROOF",
+        "optionId": "ROOF-DGP"
+      },
+      {
+        "__typename": "ShopMarketingOption",
+        "groupId": "UTL",
+        "optionId": "UTL-S01"
+      },
+      {
+        "__typename": "ShopMarketingOption",
+        "groupId": "AUD",
+        "optionId": "AUD-P01"
+      },
+      {
+        "__typename": "ShopMarketingOption",
+        "groupId": "BUND",
+        "optionId": "BUND-AR01"
+      },
+      {
+        "__typename": "ShopMarketingOption",
+        "groupId": "CHRG",
+        "optionId": "CHRG-NACS01"
+      },
+      {
+        "__typename": "ShopMarketingOption",
+        "groupId": "UND",
+        "optionId": "UND-SH01"
+      }
+    ],
+    "model": "R1S",
+    "modelYear": 2026,
+    "optionsPricing": [
+      {
+        "groupId": "V_GEN",
+        "optionId": "GEN-2",
+        "price": {
+          "amount": 0,
+          "currency": "USD"
+        }
+      },
+      {
+        "groupId": "MODEL_YEAR",
+        "optionId": "2026",
+        "price": {
+          "amount": 0,
+          "currency": "USD"
+        }
+      },
+      {
+        "groupId": "RGN",
+        "optionId": "RGN-USA",
+        "price": {
+          "amount": 0,
+          "currency": "USD"
+        }
+      },
+      {
+        "groupId": "PKG",
+        "optionId": "PKG-ASC",
+        "price": {
+          "amount": 0,
+          "currency": "USD"
+        }
+      },
+      {
+        "groupId": "MOT",
+        "optionId": "MOT-401",
+        "price": {
+          "amount": 0,
+          "currency": "USD"
+        }
+      },
+      {
+        "groupId": "BLD",
+        "optionId": "BLD-QR1S",
+        "price": {
+          "amount": 45000,
+          "currency": "USD"
+        }
+      },
+      {
+        "groupId": "BAT",
+        "optionId": "BAT-A01",
+        "price": {
+          "amount": 0,
+          "currency": "USD"
+        }
+      },
+      {
+        "groupId": "EXP",
+        "optionId": "EXP-SBL",
+        "price": {
+          "amount": 3000,
+          "currency": "USD"
+        }
+      },
+      {
+        "groupId": "ACTBDG",
+        "optionId": "ACTBDG-DRK",
+        "price": {
+          "amount": 0,
+          "currency": "USD"
+        }
+      },
+      {
+        "groupId": "WHL",
+        "optionId": "WHL-2SP",
+        "price": {
+          "amount": 0,
+          "currency": "USD"
+        }
+      },
+      {
+        "groupId": "INT",
+        "optionId": "INT-OCDW",
+        "price": {
+          "amount": 2500,
+          "currency": "USD"
+        }
+      },
+      {
+        "groupId": "ROOF",
+        "optionId": "ROOF-DGP",
+        "price": {
+          "amount": 0,
+          "currency": "USD"
+        }
+      },
+      {
+        "groupId": "UTL",
+        "optionId": "UTL-S01",
+        "price": {
+          "amount": 0,
+          "currency": "USD"
+        }
+      },
+      {
+        "groupId": "AUD",
+        "optionId": "AUD-P01",
+        "price": {
+          "amount": 0,
+          "currency": "USD"
+        }
+      },
+      {
+        "groupId": "BUND",
+        "optionId": "BUND-AR01",
+        "price": {
+          "amount": 0,
+          "currency": "USD"
+        }
+      },
+      {
+        "groupId": "CHRG",
+        "optionId": "CHRG-NACS01",
+        "price": {
+          "amount": 0,
+          "currency": "USD"
+        }
+      },
+      {
+        "groupId": "UND",
+        "optionId": "UND-SH01",
+        "price": {
+          "amount": 0,
+          "currency": "USD"
+        }
+      }
+    ],
+    "postalCode": "10001",
+    "region": "US",
+    "ruleset": "VEHICLE_SHOP_33.1",
+    "shopRange": "Standard",
+    "shopState": "NY",
+    "shopType": "NEW_VEHICLE_CONFIG",
+    "tags": [
+      "ATTR002"
+    ],
+    "transferFee": {
+      "__typename": "ShopOptionPrice",
+      "amount": 450,
+      "currency": "USD"
+    },
+    "upgradeEligibility": {
+      "__typename": "UpgradeEligibility",
+      "autonomy": true,
+      "performance": false
+    },
+    "vehicleDiscountAmount": 8000,
+    "vehicleDiscountTitle": "Price reduction",
+    "vehicleDiscountTitleLocalized": {
+      "en_US": "Price reduction"
+    }
+  }
+}

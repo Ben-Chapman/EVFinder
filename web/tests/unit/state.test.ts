@@ -129,8 +129,11 @@ const CATALOG_RESPONSE: CatalogResponse = {
 const testCatalog = mapCatalogResponse(CATALOG_RESPONSE);
 
 function makeVehicle(overrides: Partial<UiVehicle> = {}): UiVehicle {
+	const vin = overrides.vin !== undefined ? overrides.vin : 'KM8KRDDF0SU000001';
+	const id = overrides.id ?? vin ?? '945da45599a047cbd4a0c7144fa2b497';
 	return {
-		vin: 'KM8KRDDF0SU000001',
+		id,
+		vin,
 		make: 'Hyundai',
 		makeSlug: 'hyundai',
 		model: 'IONIQ 5',
@@ -546,6 +549,158 @@ describe('ResultsState', () => {
 		});
 		expect(s4.allNonReadyFailed).toBe(true);
 		expect(s4.noInventory).toBe(false);
+
+		// Runtime 503 MODEL_DISABLED turns into disabled state
+		const modelDisabledFetcher = vi.fn().mockRejectedValue(
+			new ApiError({
+				status: 503,
+				code: 'MODEL_DISABLED',
+				message: 'Coming soon',
+				retryable: false
+			})
+		);
+		const s5 = new ResultsState({ catalog: testCatalog, fetchInventory: modelDisabledFetcher });
+		await s5.load({
+			models: ['hyundai/ioniq-5'],
+			zip: '90210',
+			radius: 25,
+			view: 'table',
+			year: null
+		});
+		expect(s5.allDisabled).toBe(true);
+	});
+
+	it('groups direct-sales listings alongside dealer listings with nulls-last distance and isDirect flags', async () => {
+		const directV = makeVehicle({
+			id: '945da45599a047cbd4a0c7144fa2b497',
+			vin: null,
+			make: 'Rivian',
+			makeSlug: 'rivian',
+			model: 'R1S',
+			modelSlug: 'r1s',
+			modelKey: 'rivian/r1s',
+			seller: { type: 'MANUFACTURER_DIRECT' },
+			dealerCode: null,
+			dealer: {
+				code: 'direct',
+				name: 'Rivian Direct',
+				address: null,
+				city: null,
+				state: null,
+				zip: null,
+				phone: null,
+				websiteUrl: null,
+				geo: null
+			},
+			distanceMiles: null,
+			msrp: 81900,
+			pricing: { advertised: null }
+		});
+		const dealerV = makeVehicle({
+			id: 'KM8KRDDF0SU000001',
+			vin: 'KM8KRDDF0SU000001',
+			distanceMiles: 8.2
+		});
+
+		const mixedCatalog = mapCatalogResponse({
+			...CATALOG_RESPONSE,
+			makes: [
+				...CATALOG_RESPONSE.makes,
+				{
+					slug: 'rivian',
+					name: 'Rivian',
+					brandColor: '#1d4d3e',
+					enabled: true,
+					models: [
+						{
+							slug: 'r1s',
+							displayName: 'R1S',
+							bodyStyle: 'SUV',
+							lifecycle: 'active',
+							commercial: false,
+							supportedYears: [2026, 2027],
+							aliases: [],
+							showcase: [],
+							capabilities: {
+								hasDetail: true,
+								hasWindowSticker: false,
+								hasDealerVdp: false,
+								needsGeo: false,
+								directSales: true
+							},
+							enabled: true
+						}
+					]
+				}
+			]
+		});
+
+		const fetcher = vi.fn(async (make: string, model: string) =>
+			make === 'rivian'
+				? makeInventory('rivian/r1s', [directV])
+				: makeInventory(`${make}/${model}`, [dealerV])
+		);
+
+		const state = new ResultsState({ catalog: mixedCatalog, fetchInventory: fetcher });
+		await state.load({
+			models: ['rivian/r1s', 'hyundai/ioniq-5'],
+			zip: '90210',
+			radius: 25,
+			view: 'table',
+			year: null
+		});
+
+		expect(state.all).toHaveLength(2);
+		// Distance sort puts geolocated dealer first, direct-sales nulls-last
+		state.setSort('distance', 1);
+		expect(state.sorted.map((v) => v.id)).toEqual([dealerV.id, directV.id]);
+
+		// Dealers grouping keeps dealer and direct seller distinct and marks isDirect
+		expect(state.dealers).toHaveLength(2);
+		const directGroup = state.dealers.find((d) => d.isDirect);
+		const dealerGroup = state.dealers.find((d) => !d.isDirect);
+		expect(directGroup?.dealer.name).toBe('Rivian Direct');
+		expect(directGroup?.distance).toBeNull();
+		expect(dealerGroup?.dealer.name).toBe('Alpha Hyundai');
+		// mapDealers keeps direct sellers for the Map side list (with geo: null) alongside geolocated pins
+		expect(state.mapDealers.map((d) => d.dealer.name)).toEqual(['Rivian Direct', 'Alpha Hyundai']);
+		expect(state.mapDealers.filter((d) => d.dealer.geo != null).map((d) => d.dealer.name)).toEqual([
+			'Alpha Hyundai'
+		]);
+
+		// ShortlistState preserves lowercase configId in evf.pins.v1 alongside uppercase VIN
+		localStorage.clear();
+		const shortlist = new ShortlistState();
+		shortlist.toggle(directV);
+		shortlist.toggle(dealerV);
+		expect(shortlist.has(directV.id)).toBe(true);
+		expect(shortlist.has(directV.id.toUpperCase())).toBe(true);
+		const persisted = JSON.parse(localStorage.getItem('evf.pins.v1')!) as { vin: string }[];
+		expect(persisted.map((p) => p.vin)).toEqual([directV.id, dealerV.id]);
+		const restored = new ShortlistState();
+		restored.hydrateFromResults([directV, dealerV]);
+		expect(restored.vehicles.map((v) => v.id)).toEqual([directV.id, dealerV.id]);
+
+		// Backward compat: legacy sessionStorage vehicle entries without `id` backfill from `vin`
+		const { id: _omitted, ...legacyVehicle } = dealerV;
+		sessionStorage.setItem('evf.pins.vehicles.v1', JSON.stringify([legacyVehicle]));
+		localStorage.setItem(
+			'evf.pins.v1',
+			JSON.stringify([
+				{
+					vin: dealerV.vin,
+					makeSlug: dealerV.makeSlug,
+					modelSlug: dealerV.modelSlug,
+					savedAt: new Date().toISOString()
+				}
+			])
+		);
+		const migrated = new ShortlistState();
+		expect(migrated.vehicles).toHaveLength(1);
+		expect(migrated.vehicles[0].id).toBe(dealerV.vin);
+		expect(migrated.has(dealerV.vin!)).toBe(true);
+		localStorage.clear();
+		sessionStorage.clear();
 	});
 
 	it('filters, cross-counts facets, sorts all keys, groups builds & dealers, and prunes empty legacy year', async () => {

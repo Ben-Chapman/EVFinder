@@ -114,6 +114,7 @@ def load_catalog(directory: Path, *, validate: bool = True) -> Catalog:
                         has_window_sticker=caps.get("hasWindowSticker", False),
                         has_dealer_vdp=caps.get("hasDealerVdp", False),
                         needs_geo=caps.get("needsGeo", False),
+                        direct_sales=caps.get("directSales", False),
                     ),
                 )
             )

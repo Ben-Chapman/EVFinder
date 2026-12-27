@@ -32,6 +32,7 @@ from evfinder.core.cache import Cache, CacheEntry, SingleFlight, VinIndex, VinIn
 from evfinder.core.errors import ApiError
 from evfinder.core.gcs_cache import CacheTierStatus, TieredCache
 from evfinder.core.observability import DriftTracker, MetricsRecorder, emit_event
+from evfinder.core.validation import validate_listing_id
 from evfinder.normalize.geo import GeoResolver
 from evfinder.normalize.pipeline import normalize_dealer, normalize_vehicle_core
 from evfinder.schemas.models import Dealer, Links, Listing, VinDetailResponse
@@ -107,6 +108,13 @@ class VinDetailService:
         if make is None:
             raise ApiError(404, "UNKNOWN_MAKE", f"Make '{make_slug}' is not supported.")
         return make
+
+    def validate_listing_id(self, make_slug: str, raw_id: str | None) -> str:
+        """Validate ``raw_id`` according to the make adapter's declared ``listing_id_format``."""
+        make = self.lookup_make(make_slug)
+        adapter = self._registry.get(make.adapter)
+        fmt = adapter.capabilities.listing_id_format if adapter is not None else "vin"
+        return validate_listing_id(raw_id, fmt=fmt)
 
     async def get_detail(
         self,
@@ -353,7 +361,7 @@ class VinDetailService:
                 "This vehicle is no longer listed.",
             )
 
-        resolved_model = model or (make.model(parsed.model_slug) if parsed.model_slug else None)
+        resolved_model = (make.model(parsed.model_slug) if parsed.model_slug else None) or model
         if resolved_model is None:
             self._metrics.record_vin_outcome(make=make.slug, outcome="not_listed", step=step)
             raise ApiError(404, "VIN_NOT_LISTED", "This vehicle is no longer listed.")
@@ -390,6 +398,7 @@ class VinDetailService:
             model=resolved_model,
             dealer_code=dealer_code,
             policy=adapter.policy,
+            listing_id=parsed.listing_id or vin,
         )
         # Preserve inventory media/swatch/links when the VIN detail endpoint omits them.
         if index_entry is not None:
@@ -419,7 +428,8 @@ class VinDetailService:
         )
         merged_detail_links = _merge_links(parsed.links, core.links)
         detail_resp = VinDetailResponse(
-            vin=vin,
+            id=core.id,
+            vin=core.vin,
             listing=listing,
             items=list(parsed.items),
             links=merged_detail_links,
@@ -509,6 +519,7 @@ class VinDetailService:
             retrieved_at=index_entry.fetched_at,
         )
         detail_resp = VinDetailResponse(
+            id=index_entry.vehicle.id,
             vin=index_entry.vehicle.vin,
             listing=listing,
             items=[],

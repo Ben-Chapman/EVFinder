@@ -27,7 +27,7 @@ import type {
 	View,
 	YearWindow
 } from '../api/types.ts';
-import { normalizeVin } from '../vin/wmi.ts';
+import { normalizeListingId } from '../vin/wmi.ts';
 
 export const DEFAULT_RADIUS = 25;
 export const MAX_RADIUS = 250;
@@ -235,19 +235,24 @@ export function searchDescription(
 	models: readonly string[],
 	catalog: Pick<CatalogLookup, 'get'>
 ): string {
-	const names = models
-		.map((k) => catalog.get(k))
-		.filter((m): m is CatalogModel => m != null)
-		.map((m) => `${m.make} ${m.model}`);
+	const resolved = models.map((k) => catalog.get(k)).filter((m): m is CatalogModel => m != null);
+	const names = resolved.map((m) => `${m.make} ${m.model}`);
 
 	if (names.length === 0) return DEFAULT_DESCRIPTION;
+	const allDirect = resolved.every((m) => m.capabilities.directSales === true);
 	if (names.length === 1) {
+		if (allDirect) {
+			return `Browse available new ${names[0]} inventory for direct delivery to your ZIP with the EVFinder.`;
+		}
 		return `Easily search hundreds of car dealers in your area to find your perfect new ${names[0]} with the EVFinder.`;
 	}
 	const list =
 		names.length === 2
 			? `${names[0]} and ${names[1]}`
 			: `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`;
+	if (allDirect) {
+		return `Browse available new ${list} inventory for direct delivery to your ZIP with the EVFinder.`;
+	}
 	return `Easily search hundreds of car dealers in your area to compare new ${list} with the EVFinder.`;
 }
 
@@ -282,11 +287,16 @@ export const makeSlugOf = (v: Pick<UiVehicle, 'modelKey'> & { makeSlug?: string 
  * Vehicle-only share link: `/search?vin={VIN}&make={makeSlug}[&ref={detailRef}]`.
  * Built strictly from the record — never carries models, zip, radius, view, filters, sort or pins.
  */
-export function vehicleHref(
-	v: Pick<UiVehicle, 'vin' | 'modelKey' | 'detailRef'> & { makeSlug?: string }
-): string {
+export function vehicleHref(v: {
+	id?: string;
+	vin?: string | null;
+	modelKey: string;
+	detailRef?: string | null;
+	makeSlug?: string;
+}): string {
+	const rawId = v.id ?? v.vin ?? '';
 	const parts = [
-		`vin=${encodeURIComponent(normalizeVin(v.vin))}`,
+		`vin=${encodeURIComponent(normalizeListingId(rawId))}`,
 		`make=${encodeURIComponent(makeSlugOf(v))}`
 	];
 	if (v.detailRef) parts.push(`ref=${encodeURIComponent(v.detailRef)}`);
@@ -308,7 +318,7 @@ export function comparatorHref(opts: {
 		radius: opts.radius,
 		view: opts.view ?? 'table'
 	});
-	const pins = opts.pins.slice(0, SHORTLIST_MAX).map(normalizeVin);
+	const pins = opts.pins.slice(0, SHORTLIST_MAX).map(normalizeListingId);
 	return `${base}&pins=${pins.join(',')}&compare=1`;
 }
 
@@ -589,7 +599,7 @@ export function buildResultsUrl(opts: {
 	if (!opts.groupBuilds) extras.push(['group', '0']);
 	if (f.interiors.length) extras.push(['interior', encodeFilterList(f.interiors)]);
 	if (opts.focusModel) extras.push(['only', encodeFilterItem(opts.focusModel)]);
-	if (opts.pins?.length) extras.push(['pins', opts.pins.map(normalizeVin).join(',')]);
+	if (opts.pins?.length) extras.push(['pins', opts.pins.map(normalizeListingId).join(',')]);
 	if (f.minPrice != null || f.maxPrice != null) {
 		extras.push(['price', `${f.minPrice ?? ''}-${f.maxPrice ?? ''}`]);
 	}
@@ -600,7 +610,7 @@ export function buildResultsUrl(opts: {
 		extras.push(['trim', encodeFilterList(f.trims.map((t) => t.replace('|', '~')))]);
 	}
 	if (f.includeUnspecifiedInterior) extras.push(['unspec', 'interior']);
-	if (opts.vin) extras.push(['vin', normalizeVin(opts.vin)]);
+	if (opts.vin) extras.push(['vin', normalizeListingId(opts.vin)]);
 	if (f.years.length) extras.push(['years', encodeFilterList(f.years.map(String))]);
 
 	if (extras.length === 0) return base;

@@ -183,7 +183,8 @@ export interface UiDealer {
 }
 
 export interface UiVehicle {
-	vin: string;
+	id: string;
+	vin: string | null;
 	make: string;
 	makeSlug: string;
 	model: string;
@@ -235,7 +236,8 @@ export interface UiInventoryResponse {
 }
 
 export interface UiVinDetail {
-	vin: string;
+	id: string;
+	vin: string | null;
 	listing: UiVehicle;
 	retrievedAt: string;
 	items: DetailItem[];

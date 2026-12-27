@@ -24,12 +24,15 @@
 	const ranked = $derived.by(() => {
 		const list = [...results.dealers];
 		if (rank === 'stock')
-			list.sort((a, b) => b.onLot - a.onLot || (a.distance ?? 0) - (b.distance ?? 0));
+			list.sort((a, b) => b.onLot - a.onLot || (a.distance ?? Infinity) - (b.distance ?? Infinity));
 		else if (rank === 'discount')
 			list.sort((a, b) => (a.avgDiscount ?? Infinity) - (b.avgDiscount ?? Infinity));
-		else list.sort((a, b) => (a.distance ?? 0) - (b.distance ?? 0));
+		else list.sort((a, b) => (a.distance ?? Infinity) - (b.distance ?? Infinity));
 		return list;
 	});
+
+	const hasLocation = (d: DealerGroup) =>
+		!d.isDirect && Boolean(d.dealer.address || d.dealer.city || d.dealer.geo);
 
 	const mapsHref = (d: DealerGroup) =>
 		`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([d.dealer.name, d.dealer.address, d.dealer.city, d.dealer.state, d.dealer.zip].filter(Boolean).join(', '))}`;
@@ -97,12 +100,16 @@
 								{d.dealer.name}
 							</h3>
 							<p class="truncate text-[0.8125rem] text-ink-3">
-								{[d.dealer.address, d.dealer.city, d.dealer.zip].filter(Boolean).join(', ') ||
-									'Address not provided by manufacturer'}
+								{#if d.isDirect}
+									Direct delivery to {results.query.zip}
+								{:else}
+									{[d.dealer.address, d.dealer.city, d.dealer.zip].filter(Boolean).join(', ') ||
+										'Address not provided by manufacturer'}
+								{/if}
 							</p>
 						</div>
 						<p class="num shrink-0 text-right font-mono text-[0.9375rem] font-bold">
-							{miles(d.distance)}
+							{d.isDirect ? 'Direct' : miles(d.distance)}
 						</p>
 					</div>
 
@@ -119,7 +126,10 @@
 									></span>{/if}
 							</div>
 							<p class="num mt-1.5 flex flex-wrap gap-x-3 text-[0.8125rem] text-ink-2">
-								<span><b class="text-volt-ink">{d.onLot}</b> on lot</span>
+								<span>
+									<b class="text-volt-ink">{d.onLot}</b>
+									{d.isDirect ? 'in stock' : 'on lot'}
+								</span>
 								<span><b class="text-ink">{d.inTransit}</b> in transit</span>
 								{#if d.inProduction}<span>
 										<b class="text-ink">{d.inProduction}</b> in production
@@ -159,9 +169,14 @@
 								: 'View listings'}
 							<ChevronDown size={15} class="transition-transform {isOpen ? 'rotate-180' : ''}" />
 						</button>
-						<a class="chip-toggle" href={mapsHref(d)} target="_blank" rel="noopener noreferrer">
-							<Navigation size={14} />Directions
-						</a>
+						{#if hasLocation(d)}<a
+								class="chip-toggle"
+								href={mapsHref(d)}
+								target="_blank"
+								rel="noopener noreferrer"
+							>
+								<Navigation size={14} />Directions
+							</a>{/if}
 						{#if d.dealer.phone}<a
 								class="chip-toggle"
 								href="tel:{d.dealer.phone.replace(/\D/g, '')}"
@@ -180,7 +195,7 @@
 
 					{#if isOpen}
 						<ul class="grid grid-cols-1 gap-1 px-3 pb-3" transition:slide={{ duration: 180 }}>
-							{#each d.vehicles as v (v.vin)}
+							{#each d.vehicles as v (v.id)}
 								<li class="flex items-center rounded-md bg-surface-2">
 									<button
 										type="button"

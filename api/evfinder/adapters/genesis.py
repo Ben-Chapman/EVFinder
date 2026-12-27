@@ -366,7 +366,7 @@ class GenesisAdapter:
                 if not isinstance(item, dict):
                     continue
                 parsed_v = self._parse_item(item, q, today=today, drift=drift)
-                if parsed_v is not None and parsed_v.vin not in seen_vins:
+                if parsed_v is not None and parsed_v.vin and parsed_v.vin not in seen_vins:
                     seen_vins.add(parsed_v.vin)
                     vehicles.append(parsed_v)
 
