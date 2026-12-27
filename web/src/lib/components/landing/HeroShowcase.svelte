@@ -34,7 +34,7 @@
 	}
 </script>
 
-<section class="stage">
+<section class="stage" data-slices={shown.length}>
 	<div class="media">
 		<div class="slices" role="group" aria-label="Selected vehicles">
 			{#each shown as m, i (m.key)}
@@ -66,8 +66,13 @@
 					{/if}
 					{#if !shownSingle && list.length > 0}
 						<figcaption>
-							<span class="kicker-make max-md:sr-only">{m.make}</span>
-							<span class="display name">{plainName(m.model)}</span>
+							{#if i === 0}
+								<span class="label-micro slice-kicker">Cross-shop · {list.length} EVs</span>
+							{/if}
+							<span class="display title slice-title">
+								<span class="slice-make max-md:sr-only">{m.make}</span>
+								<span class="slice-name">{plainName(m.model)}</span>
+							</span>
 						</figcaption>
 					{/if}
 				</figure>
@@ -77,7 +82,7 @@
 	</div>
 
 	<div class="content">
-		<div class="headline">
+		<div class="headline" class:multi-sr={!single && list.length > 0}>
 			{#if list.length === 0}
 				<p class="label-micro kicker">Find your new</p>
 				<h1 class="display title">
@@ -90,14 +95,10 @@
 					<span class="model">{plainName(list[0].model)}</span>
 				</h1>
 			{:else}
-				<p class="label-micro kicker">
-					Cross-shop · {list.length} EVs · one search
-				</p>
-				<h1 class="display title multi" class:dense={list.length >= 4}>
-					{#each list as m, i (m.key)}<span class="whitespace-nowrap">
-							{plainName(m.model)}
-						</span>{#if i < list.length - 1}<span class="sep" aria-hidden="true"> / </span><wbr
-							/><span class="sr-only">, </span>{/if}{/each}
+				<h1 class="sr-only">
+					Cross-shop · {list.length} EVs: {list
+						.map((m) => `${m.make} ${plainName(m.model)}`)
+						.join(', ')}
 				</h1>
 			{/if}
 		</div>
@@ -177,52 +178,97 @@
 		line-height: 0.95;
 		padding: 0 1rem;
 	}
-	/* Frosted Make · Model badge per slice (typographic; no color coding). */
+	/* Bottom-left display title per slice in multi-model cross-shop mode. */
 	figcaption {
 		position: absolute;
-		top: 72px;
-		left: 12px;
+		bottom: 152px;
+		left: 24px;
+		right: 16px;
 		z-index: 3;
-		display: inline-flex;
-		align-items: baseline;
-		gap: 7px;
-		max-width: calc(100% - 24px);
-		padding: 6px 11px 7px;
-		border-radius: 7px;
-		background: rgb(8 8 8 / 0.56);
-		backdrop-filter: blur(8px) saturate(1.2);
-		box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14);
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 2px;
+		max-width: calc(100% - 40px);
 		color: #fff;
-		line-height: 1;
+	}
+	.slice-kicker {
+		color: #9df24a;
+		text-shadow: 0 1px 2px rgb(0 0 0 / 0.65);
+		font-size: 0.9375rem;
+		margin-bottom: 6px;
 		white-space: nowrap;
 	}
-	.kicker-make {
-		flex: none;
-		font-size: 0.6875rem;
-		font-weight: 600;
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
-		color: rgb(255 255 255 / 0.74);
+	.slice-title {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		max-width: 100%;
+		margin-top: 0;
+		text-shadow: 0 2px 18px rgb(0 0 0 / 0.55);
 	}
-	.name {
-		min-width: 0;
+	.slice-make {
+		font-size: clamp(0.95rem, 1.6vw, 1.4rem);
+		font-weight: 500;
+		letter-spacing: 0.02em;
+		line-height: 1.05;
+		color: rgb(255 255 255 / 0.88);
+	}
+	.slice-name {
+		max-width: 100%;
 		overflow: hidden;
 		text-overflow: ellipsis;
-		font-size: 1.0625rem;
-		font-weight: 600;
-		letter-spacing: 0.01em;
+		white-space: nowrap;
+		font-size: clamp(2.1rem, 4.6vw, 4.5rem);
+		font-weight: 700;
+		letter-spacing: -0.01em;
+		line-height: 0.92;
+	}
+	.stage[data-slices='3'] .slice-make {
+		font-size: clamp(0.875rem, 1.3vw, 1.2rem);
+	}
+	.stage[data-slices='3'] .slice-name {
+		font-size: clamp(1.75rem, 3.6vw, 3.4rem);
+	}
+	.stage[data-slices='4'] .slice-make,
+	.stage[data-slices='5'] .slice-make {
+		font-size: clamp(0.75rem, 1vw, 0.95rem);
+	}
+	.stage[data-slices='4'] .slice-name,
+	.stage[data-slices='5'] .slice-name {
+		font-size: clamp(1.4rem, 2.4vw, 2.3rem);
+	}
+	.stage[data-slices='5'] figcaption {
+		left: 16px;
+		right: 10px;
+		max-width: calc(100% - 26px);
 	}
 	@media (max-width: 767px) {
-		figcaption {
-			top: 60px;
-			left: 50%;
-			translate: -50% 0;
-			max-width: calc(100% - 12px);
-			padding: 5px 9px 6px;
-			border-radius: 999px;
+		.slice:first-child {
+			overflow: visible;
 		}
-		.name {
-			font-size: 0.875rem;
+		.slice:first-child picture {
+			position: absolute;
+			inset: 0;
+			display: block;
+			overflow: hidden;
+		}
+		figcaption {
+			bottom: 40px;
+			left: 10px;
+			right: 8px;
+			max-width: calc(100% - 18px);
+		}
+		.slice-kicker {
+			font-size: 0.72rem;
+			margin-bottom: 4px;
+		}
+		.slice-name {
+			font-size: clamp(1rem, 4.2vw, 1.35rem);
+		}
+		.stage[data-slices='4'] .slice-name,
+		.stage[data-slices='5'] .slice-name {
+			font-size: 0.95rem;
 		}
 	}
 	.scrim {
@@ -263,6 +309,11 @@
 			padding: 80px 34px 22px;
 		}
 	}
+	.headline.multi-sr {
+		min-height: 0;
+		padding: 0;
+		pointer-events: none;
+	}
 	.kicker {
 		color: #9df24a;
 		text-shadow: 0 1px 2px rgb(0 0 0 / 0.6);
@@ -285,25 +336,6 @@
 		font-size: clamp(3rem, 10vw, 7rem);
 		font-weight: 700;
 		letter-spacing: -0.005em;
-	}
-	.multi {
-		font-size: clamp(1.4rem, 4.8vw, 4rem);
-		font-weight: 700;
-		line-height: 1.08;
-	}
-	.multi.dense {
-		font-size: clamp(1.25rem, 4.2vw, 3.5rem);
-	}
-	@media (min-width: 768px) {
-		.multi {
-			max-width: 24ch;
-			line-height: 1.02;
-		}
-	}
-	.sep {
-		margin: 0 0.16em;
-		color: #9df24a;
-		font-weight: 500;
 	}
 	/* Phones: the stage fills the space between header and footer. The photo and headline share
 	   the stretchy first row; the console sits in the second row, pinned to the footer. */
