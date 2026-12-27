@@ -205,6 +205,17 @@ test.describe('Ford Mustang Mach-E journey', () => {
 			new RegExp(`^https://www\\.ford\\.com/inventory/details/mach-e/vin/${firstVin}/`)
 		);
 		await expect(dialog.getByRole('link', { name: 'Online purchase' })).toHaveCount(0);
+		// Every footer CTA link must wrap cleanly rather than crushing text past its button border.
+		const footerOverflows = await dialog.locator('a.btn-volt, a.btn-ghost').evaluateAll((els) =>
+			els
+				.filter((el) => el.scrollWidth > el.clientWidth + 1)
+				.map((el) => ({
+					text: el.textContent?.trim(),
+					scrollWidth: el.scrollWidth,
+					clientWidth: el.clientWidth
+				}))
+		);
+		expect(footerOverflows, 'Window Sticker footer button text overflowed its box').toEqual([]);
 		// The sticker drawer and the Ford Compare rows never overflow the viewport or zoom on focus.
 		await assertZeroHorizontalOverflow(page, 'ford-window-sticker');
 		const isPhone = (page.viewportSize()?.width ?? 1280) <= 430;

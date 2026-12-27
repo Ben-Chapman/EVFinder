@@ -665,7 +665,7 @@
 			<div class="flex flex-wrap gap-2">
 				{#if dealerListingUrl}
 					<a
-						class="btn-volt h-12 min-w-0 flex-1 px-3 text-[0.9375rem] tracking-[0.04em]"
+						class="btn-volt h-12 flex-1 px-3 text-[0.9375rem] tracking-[0.04em]"
 						href={dealerListingUrl}
 						target="_blank"
 						rel="noopener noreferrer"
@@ -675,7 +675,7 @@
 				{/if}
 				{#if onlineSalesUrl}
 					<a
-						class="{dealerListingUrl ? 'btn-ghost' : 'btn-volt'} h-12 min-w-0 flex-1 px-4"
+						class="{dealerListingUrl ? 'btn-ghost' : 'btn-volt'} h-12 flex-1 px-4"
 						href={onlineSalesUrl}
 						target="_blank"
 						rel="noopener noreferrer"
