@@ -123,7 +123,7 @@
 	@media (min-width: 768px) {
 		.stage {
 			flex: 1 1 auto;
-			min-height: 540px;
+			min-height: max(540px, 100dvh);
 		}
 		.media {
 			bottom: 0;
@@ -180,7 +180,7 @@
 	/* Frosted Make · Model badge per slice (typographic; no color coding). */
 	figcaption {
 		position: absolute;
-		top: 14px;
+		top: 72px;
 		left: 12px;
 		z-index: 3;
 		display: inline-flex;
@@ -214,7 +214,7 @@
 	}
 	@media (max-width: 767px) {
 		figcaption {
-			top: 12px;
+			top: 60px;
 			left: 50%;
 			translate: -50% 0;
 			max-width: calc(100% - 12px);
@@ -232,10 +232,10 @@
 		pointer-events: none;
 		background: linear-gradient(
 			180deg,
-			rgb(6 8 11 / 0.2) 0%,
+			rgb(6 8 11 / 0.34) 0%,
 			transparent 18%,
-			transparent 70%,
-			rgb(6 8 11 / 0.5) 100%
+			transparent 68%,
+			rgb(6 8 11 / 0.58) 100%
 		);
 	}
 	.content {
@@ -254,13 +254,13 @@
 		max-width: 1240px;
 		min-height: var(--photo-h);
 		margin: 0 auto;
-		padding: 0 20px 56px;
+		padding: 64px 20px 56px;
 		color: #fff;
 	}
 	@media (min-width: 768px) {
 		.headline {
 			min-height: 0;
-			padding: 48px 34px 22px;
+			padding: 80px 34px 22px;
 		}
 	}
 	.kicker {
