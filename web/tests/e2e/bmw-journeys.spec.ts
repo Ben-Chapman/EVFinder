@@ -154,7 +154,9 @@ test.describe('BMW core E2E journeys', () => {
 	test('i3 and iX3 reach inventory search', async ({ page }) => {
 		await installOfflineRoutes(page);
 		for (const slug of ['i3', 'ix3']) {
-			const response = page.waitForResponse((res) => res.url().includes(`/api/v1/inventory/bmw/${slug}`));
+			const response = page.waitForResponse((res) =>
+				res.url().includes(`/api/v1/inventory/bmw/${slug}`)
+			);
 			await page.goto(`/inventory/bmw/${slug}?zip=90210&radius=25`);
 			expect((await response).status()).toBe(200);
 			await expect((await resultRows(page)).first()).toBeVisible();

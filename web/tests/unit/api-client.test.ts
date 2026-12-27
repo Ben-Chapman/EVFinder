@@ -76,7 +76,12 @@ const SAMPLE_CATALOG: CatalogResponse = {
 					supportedYears: [2026],
 					aliases: [],
 					showcase: [],
-					capabilities: { hasDetail: true, hasWindowSticker: false, hasDealerVdp: true, needsGeo: false },
+					capabilities: {
+						hasDetail: true,
+						hasWindowSticker: false,
+						hasDealerVdp: true,
+						needsGeo: false
+					},
 					enabled: false
 				},
 				{
@@ -88,7 +93,12 @@ const SAMPLE_CATALOG: CatalogResponse = {
 					supportedYears: [2026],
 					aliases: [],
 					showcase: [],
-					capabilities: { hasDetail: true, hasWindowSticker: false, hasDealerVdp: true, needsGeo: false },
+					capabilities: {
+						hasDetail: true,
+						hasWindowSticker: false,
+						hasDealerVdp: true,
+						needsGeo: false
+					},
 					enabled: false
 				}
 			]
@@ -108,7 +118,12 @@ const SAMPLE_CATALOG: CatalogResponse = {
 					supportedYears: [2025, 2026, 2027],
 					aliases: ['ioniq5'],
 					showcase: [{ file: '2023-ioniq5-2', focus: '42% 74%' }],
-					capabilities: { hasDetail: true, hasWindowSticker: false, hasDealerVdp: true, needsGeo: false },
+					capabilities: {
+						hasDetail: true,
+						hasWindowSticker: false,
+						hasDealerVdp: true,
+						needsGeo: false
+					},
 					enabled: true
 				}
 			]
@@ -302,7 +317,9 @@ describe('api/client & mappers', () => {
 			}
 		};
 		const originFetch = vi.fn(async () => jsonResponse(withOrigin));
-		const invOrigin = await fetchInventory('hyundai', 'ioniq-5', '90210', 25, { fetchImpl: originFetch });
+		const invOrigin = await fetchInventory('hyundai', 'ioniq-5', '90210', 25, {
+			fetchImpl: originFetch
+		});
 		expect(invOrigin.origin).toEqual({ zip: '90210', lat: 34.10052, lng: -118.41463 });
 		expect(invOrigin.center).toEqual({ lat: 34.10052, lon: -118.41463 });
 	});
@@ -442,7 +459,10 @@ describe('api/client & mappers', () => {
 				)
 			)
 			.mockResolvedValueOnce(
-				jsonResponse({ error: { code: 'VIN_NOT_LISTED', message: 'Not listed', requestId: 'r-404' } }, 404)
+				jsonResponse(
+					{ error: { code: 'VIN_NOT_LISTED', message: 'Not listed', requestId: 'r-404' } },
+					404
+				)
 			);
 		expect(await loadVinDetail('5XYKRDDF0SU111222', { fetchImpl: disabledAnd404 })).toBeNull();
 	});
@@ -454,7 +474,9 @@ describe('api/client & mappers', () => {
 		expect(zeroFetch).not.toHaveBeenCalled();
 
 		// All candidates 404 -> null ("not listed")
-		const all404 = vi.fn(async () => jsonResponse({ error: { code: 'VIN_UNRESOLVABLE', message: 'nope', requestId: 'r2' } }, 404));
+		const all404 = vi.fn(async () =>
+			jsonResponse({ error: { code: 'VIN_UNRESOLVABLE', message: 'nope', requestId: 'r2' } }, 404)
+		);
 		expect(await loadVinDetail('5XYKRDDF0SU123456', { fetchImpl: all404 })).toBeNull();
 		expect(all404).toHaveBeenCalledTimes(2);
 
@@ -462,14 +484,20 @@ describe('api/client & mappers', () => {
 		const transient503 = vi
 			.fn()
 			.mockResolvedValueOnce(
-				jsonResponse({ error: { code: 'UPSTREAM_ERROR', message: 'Upstream down', requestId: 'r3' } }, 503)
+				jsonResponse(
+					{ error: { code: 'UPSTREAM_ERROR', message: 'Upstream down', requestId: 'r3' } },
+					503
+				)
 			)
 			.mockResolvedValueOnce(
-				jsonResponse({ error: { code: 'VIN_NOT_LISTED', message: 'Not listed', requestId: 'r4' } }, 404)
+				jsonResponse(
+					{ error: { code: 'VIN_NOT_LISTED', message: 'Not listed', requestId: 'r4' } },
+					404
+				)
 			);
-		await expect(loadVinDetail('5XYKRDDF0SU123456', { fetchImpl: transient503 })).rejects.toBeInstanceOf(
-			ApiError
-		);
+		await expect(
+			loadVinDetail('5XYKRDDF0SU123456', { fetchImpl: transient503 })
+		).rejects.toBeInstanceOf(ApiError);
 		expect(cachedVinDetail('5XYKRDDF0SU123456')).toBeNull();
 	});
 
@@ -488,9 +516,9 @@ describe('api/client & mappers', () => {
 				verBodies.push(String(init?.body ?? ''));
 				return jsonResponse({ status: 'OK' }, 202);
 			});
-			expect(
-				await reportClientError('Versioned err', { nowMs: 15000, fetchImpl: verFetch })
-			).toBe(true);
+			expect(await reportClientError('Versioned err', { nowMs: 15000, fetchImpl: verFetch })).toBe(
+				true
+			);
 			expect(JSON.parse(verBodies[0])).toMatchObject({ appVersion: 'v2.0.0-rc1' });
 		} finally {
 			vi.unstubAllEnvs();
@@ -499,7 +527,9 @@ describe('api/client & mappers', () => {
 		const failFetch = vi.fn(async () => {
 			throw new Error('offline');
 		});
-		expect(await reportClientError('Other error', { nowMs: 20000, fetchImpl: failFetch })).toBe(false);
+		expect(await reportClientError('Other error', { nowMs: 20000, fetchImpl: failFetch })).toBe(
+			false
+		);
 	});
 
 	it('maps color families, missing dealers, and image priority tiers', () => {
@@ -545,12 +575,12 @@ describe('api/client & mappers', () => {
 			variants: v.media.profileVariants,
 			kind: 'RENDER'
 		});
-		expect(
-			resolveVehicleImage(v, { failedUrl: 'https://img.example/render.png', photos })
-		).toEqual({
-			tier: 'catalog',
-			photo: photos[0]
-		});
+		expect(resolveVehicleImage(v, { failedUrl: 'https://img.example/render.png', photos })).toEqual(
+			{
+				tier: 'catalog',
+				photo: photos[0]
+			}
+		);
 		expect(
 			resolveVehicleImage(v, { failedUrl: 'https://img.example/render.png', photos: [] })
 		).toEqual({ tier: 'fallback' });

@@ -17,20 +17,35 @@
 			const m = catalog.get(k);
 			return m ? `${m.make} ${plainName(m.model)}` : k;
 		});
-		return names.length > 1 ? `${names.slice(0, -1).join(', ')} or ${names.at(-1)}` : (names[0] ?? 'EV');
+		return names.length > 1
+			? `${names.slice(0, -1).join(', ')} or ${names.at(-1)}`
+			: (names[0] ?? 'EV');
 	});
 	const widest = $derived(q.radius >= MAX_RADIUS);
 </script>
 
-<section class="card mx-auto mt-4 flex max-w-[600px] flex-col items-center rounded-[12px] bg-surface px-5 pt-8 pb-6 text-center md:mt-8 md:px-10 md:pt-10 md:pb-8" aria-labelledby="no-inventory-title">
-	<h2 id="no-inventory-title" class="display text-[1.5rem] leading-tight font-semibold md:text-[1.75rem]">
+<section
+	class="card mx-auto mt-4 flex max-w-[600px] flex-col items-center rounded-[12px] bg-surface px-5 pt-8 pb-6 text-center md:mt-8 md:px-10 md:pt-10 md:pb-8"
+	aria-labelledby="no-inventory-title"
+>
+	<h2
+		id="no-inventory-title"
+		class="display text-[1.5rem] leading-tight font-semibold md:text-[1.75rem]"
+	>
 		No Inventory Available <span aria-hidden="true">😢</span>
 	</h2>
 	<p class="mt-2.5 max-w-[50ch] text-[0.9375rem] leading-relaxed text-pretty text-ink-2">
-		No new {modelList} vehicles were found within {q.radius} miles of {q.zip}.{#if !widest}{' '}Try again with a larger search radius?{/if}
+		No new {modelList} vehicles were found within {q.radius} miles of {q.zip}.{#if !widest}{' '}Try
+			again with a larger search radius?{/if}
 	</p>
 	{#if widest}
-		<button type="button" class="btn-volt mt-6 h-12 w-full px-8 sm:w-auto" onclick={() => (results.editSearch = 'radius')}>Edit search</button>
+		<button
+			type="button"
+			class="btn-volt mt-6 h-12 w-full px-8 sm:w-auto"
+			onclick={() => (results.editSearch = 'radius')}
+		>
+			Edit search
+		</button>
 	{:else}
 		<RadiusSelector
 			mode="action"

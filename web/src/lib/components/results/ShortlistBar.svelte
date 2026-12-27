@@ -67,7 +67,9 @@
 	const best = $derived.by(() => {
 		const comparablePrices =
 			list.length > 1 &&
-			list.every((v) => v.pricing.advertised != null && (results.metaFor(v.modelKey)?.totalsAllowed ?? true));
+			list.every(
+				(v) => v.pricing.advertised != null && (results.metaFor(v.modelKey)?.totalsAllowed ?? true)
+			);
 		const prices = comparablePrices
 			? list.map((v) => v.pricing.advertised).filter((p): p is number => p != null)
 			: [];
@@ -83,24 +85,56 @@
 			price: minPrice != null && maxPrice != null && maxPrice > minPrice ? minPrice : null,
 			dist: uniqueNearest && maxDist != null && maxDist > minDist ? minDist : null,
 			range:
-				sortedRanges.length > 1 && sortedRanges[0] - sortedRanges[1] >= 5
-					? sortedRanges[0]
-					: null
+				sortedRanges.length > 1 && sortedRanges[0] - sortedRanges[1] >= 5 ? sortedRanges[0] : null
 		};
 	});
 
-	const ROWS: { label: string; cell: (v: UiVehicle) => string; best?: (v: UiVehicle) => boolean }[] = [
-		{ label: 'Price', cell: (v) => money(effectivePrice(v)), best: (v) => best.price != null && v.pricing.advertised === best.price },
+	const ROWS: {
+		label: string;
+		cell: (v: UiVehicle) => string;
+		best?: (v: UiVehicle) => boolean;
+	}[] = [
+		{
+			label: 'Price',
+			cell: (v) => money(effectivePrice(v)),
+			best: (v) => best.price != null && v.pricing.advertised === best.price
+		},
 		{ label: 'MSRP', cell: (v) => money(v.msrp) },
-		{ label: 'vs MSRP', cell: (v) => { const d = priceDelta(v); return d == null ? 'MSRP only' : d === 0 ? 'At MSRP' : delta(d); } },
+		{
+			label: 'vs MSRP',
+			cell: (v) => {
+				const d = priceDelta(v);
+				return d == null ? 'MSRP only' : d === 0 ? 'At MSRP' : delta(d);
+			}
+		},
 		{ label: 'Trim', cell: (v) => v.trim ?? 'Not listed' },
-		{ label: 'Drivetrain', cell: (v) => (v.drivetrain === 'UNKNOWN' ? 'Not listed' : (v.drivetrainLabel || v.drivetrain)) },
-		{ label: 'EPA range', cell: (v) => { const r = rangeOf(v); return r ? `${r} mi` : 'Not listed'; }, best: (v) => best.range != null && rangeOf(v) === best.range },
-		{ label: 'Horsepower', cell: (v) => { const hp = hpOf(v); return hp ? `${hp} hp` : 'Not listed'; } },
+		{
+			label: 'Drivetrain',
+			cell: (v) => (v.drivetrain === 'UNKNOWN' ? 'Not listed' : v.drivetrainLabel || v.drivetrain)
+		},
+		{
+			label: 'EPA range',
+			cell: (v) => {
+				const r = rangeOf(v);
+				return r ? `${r} mi` : 'Not listed';
+			},
+			best: (v) => best.range != null && rangeOf(v) === best.range
+		},
+		{
+			label: 'Horsepower',
+			cell: (v) => {
+				const hp = hpOf(v);
+				return hp ? `${hp} hp` : 'Not listed';
+			}
+		},
 		{ label: 'Interior', cell: (v) => v.interiorColor ?? 'Not listed' },
 		{ label: 'Status', cell: () => '' },
 		{ label: 'Dealer', cell: (v) => v.dealer.name },
-		{ label: 'Distance', cell: (v) => miles(v.distanceMiles), best: (v) => best.dist != null && v.distanceMiles === best.dist },
+		{
+			label: 'Distance',
+			cell: (v) => miles(v.distanceMiles),
+			best: (v) => best.dist != null && v.distanceMiles === best.dist
+		},
 		{ label: 'VIN', cell: (v) => v.vin }
 	];
 
@@ -121,9 +155,18 @@
 </script>
 
 {#if list.length && !shortlist.dismissed}
-	<div class="pointer-events-none fixed inset-x-0 bottom-0 z-40 flex justify-center px-3 pb-[max(12px,env(safe-area-inset-bottom))]" transition:fly={{ y: 40, duration: 220 }}>
-		<div class="pointer-events-auto flex max-w-full items-center gap-1 rounded-[12px] bg-[#0c0f14] p-1.5 text-white shadow-lift ring-1 ring-white/10">
-			<button type="button" class="btn-volt h-11 px-4 text-[0.9375rem]" onclick={() => (shortlist.open = true)}>
+	<div
+		class="pointer-events-none fixed inset-x-0 bottom-0 z-40 flex justify-center px-3 pb-[max(12px,env(safe-area-inset-bottom))]"
+		transition:fly={{ y: 40, duration: 220 }}
+	>
+		<div
+			class="pointer-events-auto flex max-w-full items-center gap-1 rounded-[12px] bg-[#0c0f14] p-1.5 text-white shadow-lift ring-1 ring-white/10"
+		>
+			<button
+				type="button"
+				class="btn-volt h-11 px-4 text-[0.9375rem]"
+				onclick={() => (shortlist.open = true)}
+			>
 				<Star size={16} fill="currentColor" /> Comparator ({list.length})
 			</button>
 			<button
@@ -144,10 +187,17 @@
 	title="Compare {list.length} of {SHORTLIST_MAX} VINs"
 	kicker="Comparator"
 	variant="center"
-	width={list.length ? `min(max(60vw, calc(116px + ${list.length} * 260px)), 94vw)` : 'min(560px, 94vw)'}
+	width={list.length
+		? `min(max(60vw, calc(116px + ${list.length} * 260px)), 94vw)`
+		: 'min(560px, 94vw)'}
 >
 	{#snippet actions()}
-		{#if list.length}<ShareButton url={shareUrl} target="comparator" message="Comparator link copied to clipboard" ariaLabel="Share Comparator link" />{/if}
+		{#if list.length}<ShareButton
+				url={shareUrl}
+				target="comparator"
+				message="Comparator link copied to clipboard"
+				ariaLabel="Share Comparator link"
+			/>{/if}
 	{/snippet}
 
 	{#if list.length}
@@ -163,13 +213,26 @@
 						{#each list as v (v.vin)}
 							<th scope="col" class="vcol">
 								<div class="relative">
-									<button type="button" class="block w-full min-w-0 text-left" onclick={() => { shortlist.open = false; results.selected = v; }}>
+									<button
+										type="button"
+										class="block w-full min-w-0 text-left"
+										onclick={() => {
+											shortlist.open = false;
+											results.selected = v;
+										}}
+									>
 										<VehicleMedia vehicle={v} size="thumb" class="w-full rounded-[8px]" />
 										<span class="label-micro mt-2 block truncate">{v.make} · {v.modelYear}</span>
-										<span class="display block text-[1.0625rem] leading-tight font-semibold">{plainName(v.model)}</span>
-										<span class="mt-1 flex min-w-0 items-center gap-1.5 text-[0.75rem] font-medium text-ink-2">
+										<span class="display block text-[1.0625rem] leading-tight font-semibold">
+											{plainName(v.model)}
+										</span>
+										<span
+											class="mt-1 flex min-w-0 items-center gap-1.5 text-[0.75rem] font-medium text-ink-2"
+										>
 											<PaintChip swatch={v.exteriorSwatch} size={12} />
-											<span class="min-w-0 truncate" title={v.exteriorColor ?? undefined}>{v.exteriorColor ?? 'Not listed'}</span>
+											<span class="min-w-0 truncate" title={v.exteriorColor ?? undefined}>
+												{v.exteriorColor ?? 'Not listed'}
+											</span>
 										</span>
 									</button>
 									<button
@@ -178,7 +241,11 @@
 										aria-label="Remove {v.vin} from Comparator"
 										onclick={() => shortlist.toggle(v)}
 									>
-										<span class="grid size-8 place-items-center rounded-full bg-surface/90 shadow-hair"><X size={15} /></span>
+										<span
+											class="grid size-8 place-items-center rounded-full bg-surface/90 shadow-hair"
+										>
+											<X size={15} />
+										</span>
 									</button>
 								</div>
 							</th>
@@ -200,20 +267,33 @@
 												{@const sourceLabel = v.attribution?.sourceLabel ?? undefined}
 												<span class="msrp-tag">MSRP</span>
 												{#if disclaimer}
-													<Disclaimer text={disclaimer} source={sourceLabel ? `Source: ${sourceLabel}` : undefined} />
+													<Disclaimer
+														text={disclaimer}
+														source={sourceLabel ? `Source: ${sourceLabel}` : undefined}
+													/>
 												{/if}
 											{/if}
 										</span>
 									{:else if r.label === 'Status'}
-										<span class="block min-w-0 [&>span]:whitespace-normal"><Availability vehicle={v} /></span>
+										<span class="block min-w-0 [&>span]:whitespace-normal">
+											<Availability vehicle={v} />
+										</span>
 									{:else if r.label === 'Interior'}
-										<span class="flex min-w-0 items-center gap-1.5" title={v.interiorColor ?? 'Not listed'}>
-											<PaintChip swatch={v.interiorSwatch ? { hex: v.interiorSwatch } : null} size={12} />
+										<span
+											class="flex min-w-0 items-center gap-1.5"
+											title={v.interiorColor ?? 'Not listed'}
+										>
+											<PaintChip
+												swatch={v.interiorSwatch ? { hex: v.interiorSwatch } : null}
+												size={12}
+											/>
 											<span class="min-w-0 line-clamp-2">{r.cell(v)}</span>
 										</span>
 									{:else if r.label === 'VIN'}
 										<span class="inline-flex items-center gap-1.5">
-											<span class="whitespace-nowrap text-ink" data-comparator-vin>{r.cell(v)}</span>
+											<span class="whitespace-nowrap text-ink" data-comparator-vin>
+												{r.cell(v)}
+											</span>
 											<button
 												type="button"
 												class="inline-flex size-7 shrink-0 items-center justify-center rounded text-ink-3 hover:bg-volt-soft hover:text-volt-ink"
@@ -240,7 +320,9 @@
 	{/if}
 	{#snippet footer()}
 		<div class="flex justify-end">
-			<button type="button" class="btn-ghost h-11 px-4" onclick={() => shortlist.clear()}>Clear all</button>
+			<button type="button" class="btn-ghost h-11 px-4" onclick={() => shortlist.clear()}>
+				Clear all
+			</button>
 		</div>
 	{/snippet}
 </Sheet>

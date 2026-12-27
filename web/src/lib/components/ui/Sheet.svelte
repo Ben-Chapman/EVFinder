@@ -70,7 +70,10 @@
 			<Title class="display truncate text-[1.25rem] leading-tight font-semibold">{title}</Title>
 		</div>
 		{@render actions?.()}
-		<Close class="-mr-2 grid size-11 shrink-0 place-items-center rounded-md text-ink-2 hover:bg-surface-2 hover:text-ink" aria-label="Close">
+		<Close
+			class="-mr-2 grid size-11 shrink-0 place-items-center rounded-md text-ink-2 hover:bg-surface-2 hover:text-ink"
+			aria-label="Close"
+		>
 			<X size={20} strokeWidth={1.75} />
 		</Close>
 	</div>
@@ -79,7 +82,9 @@
 {#if desktop.current}
 	<Dialog.Root bind:open onOpenChangeComplete={(o) => !o && closed()}>
 		<Dialog.Portal>
-			<Dialog.Overlay class="anim-fade fixed inset-0 z-[60] bg-[rgb(var(--scrim)/0.55)] backdrop-blur-[2px]" />
+			<Dialog.Overlay
+				class="anim-fade fixed inset-0 z-[60] bg-[rgb(var(--scrim)/0.55)] backdrop-blur-[2px]"
+			/>
 			{#if variant === 'side'}
 				<Dialog.Content
 					id={panelId}
@@ -89,8 +94,16 @@
 					style="width: {width ?? 'min(560px, 100vw)'}"
 				>
 					{@render header(Dialog.Title, Dialog.Close)}
-					<div class="min-h-0 flex-1 overflow-y-auto overscroll-contain {scrollbarGutter ? '[scrollbar-gutter:stable]' : ''}">{@render children()}</div>
-					{#if footer}<div class="border-t border-line bg-surface px-5 py-3">{@render footer()}</div>{/if}
+					<div
+						class="min-h-0 flex-1 overflow-y-auto overscroll-contain {scrollbarGutter
+							? '[scrollbar-gutter:stable]'
+							: ''}"
+					>
+						{@render children()}
+					</div>
+					{#if footer}<div class="border-t border-line bg-surface px-5 py-3">
+							{@render footer()}
+						</div>{/if}
 				</Dialog.Content>
 			{:else}
 				<Dialog.Content
@@ -118,11 +131,20 @@
 				class="fixed inset-x-0 bottom-0 z-[61] flex max-h-[94dvh] w-full max-w-full flex-col overflow-x-hidden rounded-t-[14px] border-t border-line bg-surface shadow-lift outline-none"
 				onanimationend={(e) => e.target === e.currentTarget && closed()}
 			>
-				<div class="mx-auto mt-2 h-1.5 w-11 shrink-0 rounded-full bg-line-strong" aria-hidden="true"></div>
+				<div
+					class="mx-auto mt-2 h-1.5 w-11 shrink-0 rounded-full bg-line-strong"
+					aria-hidden="true"
+				></div>
 				{@render header(Drawer.Title, Drawer.Close)}
-				<div class="min-h-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain">{@render children()}</div>
+				<div class="min-h-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain">
+					{@render children()}
+				</div>
 				{#if footer}
-					<div class="border-t border-line bg-surface px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))]">{@render footer()}</div>
+					<div
+						class="border-t border-line bg-surface px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))]"
+					>
+						{@render footer()}
+					</div>
 				{/if}
 			</Drawer.Content>
 		</Drawer.Portal>

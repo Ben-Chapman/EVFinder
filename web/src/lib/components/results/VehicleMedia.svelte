@@ -13,7 +13,13 @@
 		size = 'card',
 		eager = false,
 		class: klass = ''
-	}: { vehicle: UiVehicle; angle?: 'render' | 'profile'; size?: 'card' | 'hero' | 'thumb'; eager?: boolean; class?: string } = $props();
+	}: {
+		vehicle: UiVehicle;
+		angle?: 'render' | 'profile';
+		size?: 'card' | 'hero' | 'thumb';
+		eager?: boolean;
+		class?: string;
+	} = $props();
 
 	let failedSrc = $state<string | null>(null);
 	const photos = $derived(catalog.get(vehicle.modelKey)?.photos ?? []);
@@ -35,7 +41,8 @@
 		<img
 			src={upstream.src}
 			srcset={upstream.srcset}
-			alt="{vehicle.modelYear} {vehicle.make} {vehicle.model} {vehicle.trim ?? ''} in {vehicle.exteriorColor ?? 'unlisted color'}"
+			alt="{vehicle.modelYear} {vehicle.make} {vehicle.model} {vehicle.trim ??
+				''} in {vehicle.exteriorColor ?? 'unlisted color'}"
 			loading={eager ? 'eager' : 'lazy'}
 			decoding="async"
 			referrerpolicy="no-referrer"
@@ -56,7 +63,11 @@
 		<span class="rep label-micro">Representative photo</span>
 	{:else}
 		<span class="plinth absolute inset-0"></span>
-		<span class="fallback" role="img" aria-label="{vehicle.make} {plainName(vehicle.model)} — image unavailable">
+		<span
+			class="fallback"
+			role="img"
+			aria-label="{vehicle.make} {plainName(vehicle.model)} — image unavailable"
+		>
 			<span class="display fallback-name">{vehicle.make} {plainName(vehicle.model)}</span>
 			{#if size !== 'thumb'}
 				<span class="label-micro fallback-sub">Image unavailable</span>

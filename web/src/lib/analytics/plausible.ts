@@ -27,7 +27,10 @@ let enabled = false;
 
 export function isTrackableHost(hostname: string, domain: string): boolean {
 	const host = hostname.trim().toLowerCase();
-	const apex = domain.trim().toLowerCase().replace(/^www\./, '');
+	const apex = domain
+		.trim()
+		.toLowerCase()
+		.replace(/^www\./, '');
 	if (!host || !apex) return false;
 	return host === apex || host === `www.${apex}`;
 }
@@ -42,7 +45,8 @@ export function initAnalytics(opts?: {
 
 	const domain = opts?.domain || import.meta.env.VITE_PLAUSIBLE_DOMAIN || DEFAULT_DOMAIN;
 	const endpoint = opts?.endpoint || import.meta.env.VITE_PLAUSIBLE_ENDPOINT || DEFAULT_ENDPOINT;
-	const hostname = opts?.hostname ?? (typeof window !== 'undefined' ? window.location.hostname : '');
+	const hostname =
+		opts?.hostname ?? (typeof window !== 'undefined' ? window.location.hostname : '');
 	const force = opts?.force ?? import.meta.env.VITE_PLAUSIBLE_FORCE === 'true';
 
 	if (!force && !isTrackableHost(hostname, domain)) {
@@ -84,7 +88,12 @@ function send(eventName: string, props?: Record<string, string>): void {
 	}
 }
 
-export function trackSearch(q: { models: string[]; zip: string; radius: number; view: View }): void {
+export function trackSearch(q: {
+	models: string[];
+	zip: string;
+	radius: number;
+	view: View;
+}): void {
 	send('Search', {
 		models: q.models.join(','),
 		model_count: String(q.models.length),

@@ -53,7 +53,8 @@ const ABORTED_FONT_LOAD = /downloadable font: download failed .*status=215239885
 function probePage(page: Page): PageProbe {
 	const probe: PageProbe = { consoleErrors: [], pageErrors: [], inventoryRequests: [] };
 	page.on('console', (msg) => {
-		if (msg.type() === 'error' && !ABORTED_FONT_LOAD.test(msg.text())) probe.consoleErrors.push(msg.text());
+		if (msg.type() === 'error' && !ABORTED_FONT_LOAD.test(msg.text()))
+			probe.consoleErrors.push(msg.text());
 	});
 	page.on('pageerror', (err) => probe.pageErrors.push(err.message));
 	page.on('request', (req) => {
@@ -88,7 +89,9 @@ test.describe('edge cases', () => {
 
 				await page.goto('/');
 				await expect(page.getByText('Find your new', { exact: true })).toBeVisible();
-				const hero = page.locator('section.stage [aria-label="Selected vehicles"] figure img').first();
+				const hero = page
+					.locator('section.stage [aria-label="Selected vehicles"] figure img')
+					.first();
 				await expect(hero).toBeVisible();
 				await expect
 					.poll(() => hero.evaluate((img: HTMLImageElement) => img.naturalWidth))
@@ -101,7 +104,10 @@ test.describe('edge cases', () => {
 						x: document.documentElement.scrollWidth - document.documentElement.clientWidth,
 						y: document.documentElement.scrollHeight - document.documentElement.clientHeight
 					}));
-					expect(overflow, `seed ${seed}: landing overflows the desktop viewport`).toEqual({ x: 0, y: 0 });
+					expect(overflow, `seed ${seed}: landing overflows the desktop viewport`).toEqual({
+						x: 0,
+						y: 0
+					});
 				}
 
 				const trigger = page.locator('[data-model-picker]');
@@ -232,7 +238,10 @@ test.describe('edge cases', () => {
 		const rows = await resultRows(page);
 		await expect(rows.first()).toBeVisible();
 		expect(await rows.count()).toBeGreaterThan(0);
-		await expect(page.getByRole('tab', { name: 'Compare' })).toHaveAttribute('aria-selected', 'true');
+		await expect(page.getByRole('tab', { name: 'Compare' })).toHaveAttribute(
+			'aria-selected',
+			'true'
+		);
 		// Only the valid params reach the API, and the bogus ones never turn into a second model's search.
 		const requested = new Set(
 			probe.inventoryRequests.map((url) => `${new URL(url).pathname}${new URL(url).search}`)
@@ -276,7 +285,9 @@ test.describe('edge cases', () => {
 		await picker.getByRole('button', { name: /^Done/ }).click();
 		await expect(picker).toBeHidden();
 		// The hero filmstrip renders one slice per selected model.
-		await expect(page.locator('section.stage [aria-label="Selected vehicles"] figure')).toHaveCount(5);
+		await expect(page.locator('section.stage [aria-label="Selected vehicles"] figure')).toHaveCount(
+			5
+		);
 
 		// Removing a chip frees the cap again.
 		await trigger.click();
@@ -354,9 +365,14 @@ test.describe('edge cases', () => {
 		await expect(sheet).toBeVisible();
 		await sheet.getByRole('button', { name: /^Remove / }).click();
 		for (const name of ['A6 Sportback e-tron', 'S6 Sportback e-tron']) {
-			await sheet.locator('button[aria-pressed="false"]', { hasText: `Audi ${name}` }).first().click();
+			await sheet
+				.locator('button[aria-pressed="false"]', { hasText: `Audi ${name}` })
+				.first()
+				.click();
 		}
-		await expect(sheet.getByRole('group', { name: 'Selected vehicles' }).locator('span.num')).toHaveText('2/5');
+		await expect(
+			sheet.getByRole('group', { name: 'Selected vehicles' }).locator('span.num')
+		).toHaveText('2/5');
 		await sheet.getByRole('button', { name: /^Done/ }).click();
 		await expect(sheet).toBeHidden();
 		await expect(trigger).toContainText('A6 Sportback e-tron, S6 Sportback e-tron');
@@ -381,7 +397,9 @@ test.describe('edge cases', () => {
 		);
 	});
 
-	test('on phones the search console is pinned to the footer and the photo reaches it', async ({ page }) => {
+	test('on phones the search console is pinned to the footer and the photo reaches it', async ({
+		page
+	}) => {
 		test.skip(isDesktop(page), 'the pinned stage is a phone layout');
 		await installOfflineRoutes(page);
 		await page.goto('/');
@@ -399,7 +417,10 @@ test.describe('edge cases', () => {
 				overflowY: root.scrollHeight - root.clientHeight
 			};
 		});
-		expect(g.footerTop - g.consoleBottom, 'no dead band between console and footer').toBeLessThanOrEqual(16);
+		expect(
+			g.footerTop - g.consoleBottom,
+			'no dead band between console and footer'
+		).toBeLessThanOrEqual(16);
 		expect(g.mediaBottom, 'photo meets the console top').toBeGreaterThanOrEqual(g.consoleTop - 1);
 		expect(g.overflowX).toBeLessThanOrEqual(0);
 		expect(g.overflowY).toBeLessThanOrEqual(0);
@@ -450,7 +471,9 @@ test.describe('edge cases', () => {
 		const rows = await resultRows(page);
 		await expect(rows.first()).toBeVisible();
 		for (const make of ['Audi', 'Ford', 'Hyundai']) {
-			expect(await rows.filter({ hasText: make }).count(), `${make} rows render`).toBeGreaterThan(0);
+			expect(await rows.filter({ hasText: make }).count(), `${make} rows render`).toBeGreaterThan(
+				0
+			);
 		}
 
 		await page.getByRole('tab', { name: 'Builds' }).click();
@@ -537,19 +560,29 @@ test.describe('edge cases', () => {
 		await installOfflineRoutes(page);
 
 		await page.goto('/models');
-		await expect(page.getByRole('heading', { level: 1, name: 'Supported electric vehicles' })).toBeVisible();
+		await expect(
+			page.getByRole('heading', { level: 1, name: 'Supported electric vehicles' })
+		).toBeVisible();
 		await expect(page).toHaveTitle('Supported Electric Vehicles | The EV Finder');
 		expect(await page.locator('head title').count()).toBe(1);
 		expect(await page.locator('head meta[name="description"]').count()).toBe(1);
 
-		const modelLinks = page.locator('nav[aria-label="Electric vehicles by manufacturer"] a[href^="/inventory/"]');
+		const modelLinks = page.locator(
+			'nav[aria-label="Electric vehicles by manufacturer"] a[href^="/inventory/"]'
+		);
 		const totalCount = await modelLinks.count();
 		expect(totalCount).toBeGreaterThanOrEqual(60);
 
 		// Body-style filter narrows the list; clicking All restores every model link.
-		await page.getByRole('group', { name: 'Filter by body style' }).getByRole('button', { name: /^Pickup\b/ }).click();
+		await page
+			.getByRole('group', { name: 'Filter by body style' })
+			.getByRole('button', { name: /^Pickup\b/ })
+			.click();
 		expect(await modelLinks.count()).toBeLessThan(totalCount);
-		await page.getByRole('group', { name: 'Filter by body style' }).getByRole('button', { name: /^All\b/ }).click();
+		await page
+			.getByRole('group', { name: 'Filter by body style' })
+			.getByRole('button', { name: /^All\b/ })
+			.click();
 		expect(await modelLinks.count()).toBe(totalCount);
 
 		// Zero horizontal overflow at current viewport width.

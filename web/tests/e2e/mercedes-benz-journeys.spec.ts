@@ -111,7 +111,9 @@ test.describe('Mercedes-Benz core E2E journeys', () => {
 		} else {
 			const sheet = page.getByRole('dialog');
 			await expect(sheet).toBeVisible();
-			const headings = (await sheet.locator('h3, h4, .make-h').allInnerTexts()).map((t) => t.trim());
+			const headings = (await sheet.locator('h3, h4, .make-h').allInnerTexts()).map((t) =>
+				t.trim()
+			);
 			const kiaIdx = headings.findIndex((h) => /^Kia\b/.test(h));
 			const mbIdx = headings.findIndex((h) => /^Mercedes-Benz\b/.test(h));
 			const vwIdx = headings.findIndex((h) => /^Volkswagen\b/.test(h));
@@ -156,7 +158,12 @@ test.describe('Mercedes-Benz core E2E journeys', () => {
 		const cardImg = page.locator('.media.card img.render').first();
 		await expect(cardImg).toBeVisible();
 		await expect(cardImg).toHaveAttribute('src', new RegExp(`^https://${MB_IMAGE_HOST}/`));
-		const buildChip = page.getByRole('list', { name: 'Builds' }).locator('li').first().locator('.chip').first();
+		const buildChip = page
+			.getByRole('list', { name: 'Builds' })
+			.locator('li')
+			.first()
+			.locator('.chip')
+			.first();
 		await expect(buildChip).toBeVisible();
 		await expect(buildChip).not.toHaveClass(/\bnone\b/);
 
@@ -180,7 +187,7 @@ test.describe('Mercedes-Benz core E2E journeys', () => {
 				pins.map((pin) => ({
 					precision: pin.getAttribute('data-precision'),
 					text: (pin.textContent ?? '').trim(),
-					hasNonCountableBadge: pin.querySelector('b.nc') !== null,
+					hasNonCountableBadge: pin.querySelector('b.nc') !== null
 				}))
 			);
 			expect(pinSummary.length).toBeGreaterThan(0);

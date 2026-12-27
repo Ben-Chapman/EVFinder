@@ -154,7 +154,9 @@ export class CatalogState implements CatalogLookup {
 		this.error = null;
 	}
 
-	async load(opts: { fetchImpl?: typeof fetch; force?: boolean } = {}): Promise<CatalogLookup | null> {
+	async load(
+		opts: { fetchImpl?: typeof fetch; force?: boolean } = {}
+	): Promise<CatalogLookup | null> {
 		if (!opts.force && this.status === 'ready') return this.#data;
 		this.status = 'loading';
 		this.error = null;

@@ -3,7 +3,11 @@
 	import Info from '@lucide/svelte/icons/info';
 
 	// Pricing disclaimer popover (e.g. Ford, shown next to every MSRP).
-	let { text, source, label = 'Pricing disclaimer' }: { text: string; source?: string; label?: string } = $props();
+	let {
+		text,
+		source,
+		label = 'Pricing disclaimer'
+	}: { text: string; source?: string; label?: string } = $props();
 </script>
 
 <Popover.Root>

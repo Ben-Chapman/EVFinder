@@ -94,6 +94,10 @@ jobs:
         working-directory: web
         run: npm ci
 
+      - name: Prettier format check
+        working-directory: web
+        run: npm run format:check
+
       - name: Run svelte-check
         working-directory: web
         run: npm run check
@@ -236,9 +240,37 @@ jobs:
         working-directory: relay/upstream-relay
         run: npm test
 
+  format:
+    name: Format (YAML & Markdown)
+    if: >-
+      ${{
+        !(github.event_name == 'pull_request' && startsWith(github.head_ref, 'release-please--'))
+        && !(github.event_name == 'push' && startsWith(github.event.head_commit.message, 'chore(main): release '))
+      }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up uv and Python
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: '3.14'
+          enable-cache: true
+          cache-dependency-glob: .pre-commit-config.yaml
+
+      - name: YAML format check
+        run: uvx pre-commit run yamlfmt --all-files --show-diff-on-failure
+
+      - name: Markdown format check
+        run: uvx pre-commit run mdformat --all-files --show-diff-on-failure
+
   ci-ok:
     name: ci-ok
-    needs: [api, web, e2e, relay]
+    needs: [api, web, e2e, relay, format]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -255,11 +287,12 @@ jobs:
           WEB_RESULT: ${{ needs.web.result }}
           E2E_RESULT: ${{ needs.e2e.result }}
           RELAY_RESULT: ${{ needs.relay.result }}
+          FORMAT_RESULT: ${{ needs.format.result }}
         run: |
           set -euo pipefail
-          echo "api=${API_RESULT} web=${WEB_RESULT} e2e=${E2E_RESULT} relay=${RELAY_RESULT} release_please=${IS_RELEASE_PLEASE}"
+          echo "api=${API_RESULT} web=${WEB_RESULT} e2e=${E2E_RESULT} relay=${RELAY_RESULT} format=${FORMAT_RESULT} release_please=${IS_RELEASE_PLEASE}"
 
-          for result in "${API_RESULT}" "${WEB_RESULT}" "${E2E_RESULT}" "${RELAY_RESULT}"; do
+          for result in "${API_RESULT}" "${WEB_RESULT}" "${E2E_RESULT}" "${RELAY_RESULT}" "${FORMAT_RESULT}"; do
             if [ "${IS_RELEASE_PLEASE}" = "true" ]; then
               case "${result}" in
                 success|skipped) ;;
@@ -270,7 +303,7 @@ jobs:
               esac
             else
               if [ "${result}" != "success" ]; then
-                echo "::error::One or more CI jobs did not succeed (api=${API_RESULT}, web=${WEB_RESULT}, e2e=${E2E_RESULT}, relay=${RELAY_RESULT})."
+                echo "::error::One or more CI jobs did not succeed (api=${API_RESULT}, web=${WEB_RESULT}, e2e=${E2E_RESULT}, relay=${RELAY_RESULT}, format=${FORMAT_RESULT})."
                 exit 1
               fi
             fi

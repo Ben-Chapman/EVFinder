@@ -23,7 +23,9 @@
 		})
 	);
 	const pickerHint = $derived(
-		selected.length === 0 ? 'Select at least one EV to continue.' : 'Pick up to five EVs to cross-shop in one search.'
+		selected.length === 0
+			? 'Select at least one EV to continue.'
+			: 'Pick up to five EVs to cross-shop in one search.'
 	);
 
 	function focusDialog(e: Event) {
@@ -33,16 +35,26 @@
 </script>
 
 {#snippet face()}
-	<span class="label-micro block">Vehicles <span class="num normal-case">· {selected.length} of {MAX_MODELS}</span></span>
+	<span class="label-micro block">
+		Vehicles <span class="num normal-case">· {selected.length} of {MAX_MODELS}</span>
+	</span>
 	<span class="mt-1 flex min-w-0 items-center gap-2">
 		<!-- ≥768px: one chip per vehicle. Phones: compact "IONIQ 5, EV6 +1". -->
 		<span class="chips flex min-w-0 flex-1 items-center gap-1.5 overflow-hidden max-md:hidden">
 			{#each selected as key, i (key)}<span class="model-chip">{names[i]}</span>{/each}
-			{#if selected.length === 0}<span class="truncate text-[1.0625rem] leading-tight font-semibold text-ink-3">Select EVs</span>{/if}
+			{#if selected.length === 0}<span
+					class="truncate text-[1.0625rem] leading-tight font-semibold text-ink-3"
+				>
+					Select EVs
+				</span>{/if}
 		</span>
 		<span class="flex min-w-0 flex-1 items-baseline gap-1.5 md:hidden">
-			<span class="truncate text-[1.0625rem] leading-tight font-semibold text-ink">{names.slice(0, 2).join(', ') || 'Select EVs'}</span>
-			{#if names.length > 2}<span class="num shrink-0 text-[0.9375rem] font-semibold text-ink-3">+{names.length - 2}</span>{/if}
+			<span class="truncate text-[1.0625rem] leading-tight font-semibold text-ink">
+				{names.slice(0, 2).join(', ') || 'Select EVs'}
+			</span>
+			{#if names.length > 2}<span class="num shrink-0 text-[0.9375rem] font-semibold text-ink-3">
+					+{names.length - 2}
+				</span>{/if}
 		</span>
 		<ChevronDown size={18} class="shrink-0 text-ink-3" />
 	</span>
@@ -62,7 +74,9 @@
 	</button>
 	<Dialog.Root bind:open>
 		<Dialog.Portal>
-			<Dialog.Overlay class="anim-fade fixed inset-0 z-[70] bg-[rgb(var(--scrim)/0.55)] backdrop-blur-[2px]" />
+			<Dialog.Overlay
+				class="anim-fade fixed inset-0 z-[70] bg-[rgb(var(--scrim)/0.55)] backdrop-blur-[2px]"
+			/>
 			<Dialog.Content
 				id={dialogId}
 				tabindex={-1}
@@ -73,23 +87,34 @@
 				<div class="flex min-h-14 shrink-0 items-center gap-2 border-b border-line px-5 py-2">
 					<div class="min-w-0 flex-1">
 						<p class="label-micro truncate">Vehicles</p>
-						<Dialog.Title class="display truncate text-[1.25rem] leading-tight font-semibold">Choose 1–5 EVs</Dialog.Title>
+						<Dialog.Title class="display truncate text-[1.25rem] leading-tight font-semibold">
+							Choose 1–5 EVs
+						</Dialog.Title>
 					</div>
-					<Dialog.Close class="-mr-2 grid size-11 shrink-0 place-items-center rounded-md text-ink-2 hover:bg-surface-2 hover:text-ink" aria-label="Close">
+					<Dialog.Close
+						class="-mr-2 grid size-11 shrink-0 place-items-center rounded-md text-ink-2 hover:bg-surface-2 hover:text-ink"
+						aria-label="Close"
+					>
 						<X size={20} strokeWidth={1.75} />
 					</Dialog.Close>
 				</div>
 				<ModelPicker bind:selected layout="two-pane" fill />
 				<div class="flex shrink-0 items-center justify-between border-t border-line px-5 py-3">
 					<p class="text-[0.8125rem] text-ink-3">{pickerHint}</p>
-					<Dialog.Close class="btn-volt h-10 px-5" disabled={selected.length === 0}>Done</Dialog.Close>
+					<Dialog.Close class="btn-volt h-10 px-5" disabled={selected.length === 0}>
+						Done
+					</Dialog.Close>
 				</div>
 			</Dialog.Content>
 		</Dialog.Portal>
 	</Dialog.Root>
 {:else if desktop.current}
 	<Popover.Root bind:open>
-		<Popover.Trigger class="field {klass}" data-model-picker aria-label="Vehicles: {fullNames.join(', ') || 'None selected'}. Change">
+		<Popover.Trigger
+			class="field {klass}"
+			data-model-picker
+			aria-label="Vehicles: {fullNames.join(', ') || 'None selected'}. Change"
+		>
 			{@render face()}
 		</Popover.Trigger>
 		<Popover.Portal>
@@ -102,19 +127,32 @@
 				<ModelPicker bind:selected layout="two-pane" autofocus />
 				<div class="flex shrink-0 items-center justify-between border-t border-line px-5 py-3">
 					<p class="text-[0.8125rem] text-ink-3">{pickerHint}</p>
-					<Popover.Close class="btn-volt h-10 px-5" disabled={selected.length === 0}>Done</Popover.Close>
+					<Popover.Close class="btn-volt h-10 px-5" disabled={selected.length === 0}>
+						Done
+					</Popover.Close>
 				</div>
 			</Popover.Content>
 		</Popover.Portal>
 	</Popover.Root>
 {:else}
-	<button type="button" class="field {klass}" data-model-picker onclick={() => (open = true)} aria-haspopup="dialog">
+	<button
+		type="button"
+		class="field {klass}"
+		data-model-picker
+		onclick={() => (open = true)}
+		aria-haspopup="dialog"
+	>
 		{@render face()}
 	</button>
 	<Sheet bind:open title="Choose 1–5 EVs" kicker="Vehicles">
 		<ModelPicker bind:selected layout="sheet" />
 		{#snippet footer()}
-			<button type="button" class="btn-volt h-12 w-full" disabled={selected.length === 0} onclick={() => (open = false)}>
+			<button
+				type="button"
+				class="btn-volt h-12 w-full"
+				disabled={selected.length === 0}
+				onclick={() => (open = false)}
+			>
 				Done · {selected.length} selected
 			</button>
 		{/snippet}

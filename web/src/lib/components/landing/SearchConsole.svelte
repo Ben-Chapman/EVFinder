@@ -64,11 +64,24 @@
 </script>
 
 <!-- GET /search works before hydration (progressive enhancement); hydrated submits route client-side. -->
-<form class="console {layout}" method="GET" action="/search" onsubmit={submit} novalidate aria-label="Search EV inventory">
+<form
+	class="console {layout}"
+	method="GET"
+	action="/search"
+	onsubmit={submit}
+	novalidate
+	aria-label="Search EV inventory"
+>
 	<input type="hidden" name="models" value={models.join(',')} />
 	<div class="vehicles">
 		<VehiclesField bind:selected={models} {pickerPresentation} class="h-full" />
-		{#if modelsError}<p id="models-err-{layout}" class="mt-1 text-[0.75rem] font-medium text-markup" role="alert">{modelsError}</p>{/if}
+		{#if modelsError}<p
+				id="models-err-{layout}"
+				class="mt-1 text-[0.75rem] font-medium text-markup"
+				role="alert"
+			>
+				{modelsError}
+			</p>{/if}
 	</div>
 
 	<div class="field zip" class:invalid={!!zipError}>
@@ -90,16 +103,36 @@
 				class="num w-full min-w-0 bg-transparent text-[1.125rem] leading-none font-semibold text-ink placeholder:text-ink-3/60 focus:outline-none"
 			/>
 		</div>
-		{#if zipError}<p id="zip-err-{layout}" class="mt-1 text-[0.75rem] font-medium text-markup" role="alert">{zipError}</p>{/if}
+		{#if zipError}<p
+				id="zip-err-{layout}"
+				class="mt-1 text-[0.75rem] font-medium text-markup"
+				role="alert"
+			>
+				{zipError}
+			</p>{/if}
 	</div>
 
 	<fieldset class="field radius" class:invalid={!!radiusError} data-radius bind:this={radiusField}>
 		<legend class="label-micro float-left w-full">Radius · miles</legend>
-		<RadiusSelector bind:value={radius} describedby={radiusError ? `radius-err-${layout}` : undefined} class="mt-1.5 clear-both" />
-		{#if radiusError}<p id="radius-err-{layout}" class="mt-1.5 text-[0.75rem] font-medium text-markup" role="alert">{radiusError}</p>{/if}
+		<RadiusSelector
+			bind:value={radius}
+			describedby={radiusError ? `radius-err-${layout}` : undefined}
+			class="mt-1.5 clear-both"
+		/>
+		{#if radiusError}<p
+				id="radius-err-{layout}"
+				class="mt-1.5 text-[0.75rem] font-medium text-markup"
+				role="alert"
+			>
+				{radiusError}
+			</p>{/if}
 	</fieldset>
 
-	<button type="submit" class="btn-volt submit" aria-disabled={models.length === 0 || !isZip(zip) || !!radiusError}>
+	<button
+		type="submit"
+		class="btn-volt submit"
+		aria-disabled={models.length === 0 || !isZip(zip) || !!radiusError}
+	>
 		{submitLabel}
 		<ArrowRight size={19} strokeWidth={2.5} />
 	</button>

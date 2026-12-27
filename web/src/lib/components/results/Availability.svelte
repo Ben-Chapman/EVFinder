@@ -14,6 +14,10 @@
 >
 	<StatusIcon status={a.status} size={13} />
 	<span class={detailed ? 'truncate' : ''}>
-		<span class={a.status === 'IN_STOCK' ? 'font-semibold text-ink' : ''}>{detailed ? a.label : STATUS_LABEL[a.status]}</span>{#if a.date}<span class="num text-ink-3">{` · ${detailed ? `ETA ${shortDate(a.date)}` : shortDate(a.date)}`}</span>{/if}
+		<span class={a.status === 'IN_STOCK' ? 'font-semibold text-ink' : ''}>
+			{detailed ? a.label : STATUS_LABEL[a.status]}
+		</span>{#if a.date}<span class="num text-ink-3">
+				{` · ${detailed ? `ETA ${shortDate(a.date)}` : shortDate(a.date)}`}
+			</span>{/if}
 	</span>
 </span>

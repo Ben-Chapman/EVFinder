@@ -71,7 +71,12 @@ const CATALOG_RESPONSE: CatalogResponse = {
 					supportedYears: [2026],
 					aliases: ['mach e'],
 					showcase: [],
-					capabilities: { hasDetail: true, hasWindowSticker: false, hasDealerVdp: true, needsGeo: false },
+					capabilities: {
+						hasDetail: true,
+						hasWindowSticker: false,
+						hasDealerVdp: true,
+						needsGeo: false
+					},
 					enabled: false
 				}
 			]
@@ -91,7 +96,12 @@ const CATALOG_RESPONSE: CatalogResponse = {
 					supportedYears: [2025, 2026, 2027],
 					aliases: ['ioniq5'],
 					showcase: [{ file: '2023-ioniq5-2', focus: '42% 74%' }],
-					capabilities: { hasDetail: true, hasWindowSticker: false, hasDealerVdp: true, needsGeo: false },
+					capabilities: {
+						hasDetail: true,
+						hasWindowSticker: false,
+						hasDealerVdp: true,
+						needsGeo: false
+					},
 					enabled: true
 				},
 				{
@@ -103,7 +113,12 @@ const CATALOG_RESPONSE: CatalogResponse = {
 					supportedYears: [2025],
 					aliases: ['ioniq6'],
 					showcase: [],
-					capabilities: { hasDetail: true, hasWindowSticker: false, hasDealerVdp: true, needsGeo: false },
+					capabilities: {
+						hasDetail: true,
+						hasWindowSticker: false,
+						hasDealerVdp: true,
+						needsGeo: false
+					},
 					enabled: true
 				}
 			]
@@ -150,7 +165,13 @@ function makeVehicle(overrides: Partial<UiVehicle> = {}): UiVehicle {
 		distanceMiles: 5.0,
 		upstreamDaysOnLot: 8,
 		links: {},
-		media: { kind: 'RENDER', render: 'https://img.example/1.png', profile: null, hotlinkOnly: true, attribution: null },
+		media: {
+			kind: 'RENDER',
+			render: 'https://img.example/1.png',
+			profile: null,
+			hotlinkOnly: true,
+			attribution: null
+		},
 		attribution: null,
 		detailRef: 'ref-1',
 		...overrides
@@ -273,7 +294,12 @@ describe('CatalogState', () => {
 			supportedYears: [2026],
 			aliases: [],
 			showcase,
-			capabilities: { hasDetail: true, hasWindowSticker: false, hasDealerVdp: true, needsGeo: false },
+			capabilities: {
+				hasDetail: true,
+				hasWindowSticker: false,
+				hasDealerVdp: true,
+				needsGeo: false
+			},
 			enabled
 		});
 		const build = (models: ModelRow[]) =>
@@ -291,7 +317,9 @@ describe('CatalogState', () => {
 		expect(state.pickRandomModelKey(() => 0.49)).toBe('acme/a');
 		expect(state.pickRandomModelKey(() => 0.5)).toBe('acme/c');
 		expect(state.pickRandomModelKey(() => 0.999)).toBe('acme/c');
-		const seen = new Set(Array.from({ length: 20 }, (_, i) => state.pickRandomModelKey(() => i / 20)));
+		const seen = new Set(
+			Array.from({ length: 20 }, (_, i) => state.pickRandomModelKey(() => i / 20))
+		);
 		expect(seen).toEqual(new Set(['acme/a', 'acme/c']));
 
 		// No model has photos: any selectable model, never a disabled one.
@@ -331,17 +359,27 @@ describe('ResultsState', () => {
 		let resolveFirst!: (v: UiInventoryResponse) => void;
 		let capturedFirstSignal: AbortSignal | undefined;
 
-		const fetcher = vi.fn((make: string, model: string, zip: string, _radius: number, opts?: { signal?: AbortSignal }) => {
-			if (zip === '90210') {
-				capturedFirstSignal = opts?.signal;
-				return new Promise<UiInventoryResponse>((resolve) => {
-					resolveFirst = resolve;
-				});
+		const fetcher = vi.fn(
+			(
+				make: string,
+				model: string,
+				zip: string,
+				_radius: number,
+				opts?: { signal?: AbortSignal }
+			) => {
+				if (zip === '90210') {
+					capturedFirstSignal = opts?.signal;
+					return new Promise<UiInventoryResponse>((resolve) => {
+						resolveFirst = resolve;
+					});
+				}
+				return Promise.resolve(
+					makeInventory(`${make}/${model}`, [
+						makeVehicle({ vin: 'KM8KRDDF0SU999999', msrp: 48000 })
+					])
+				);
 			}
-			return Promise.resolve(
-				makeInventory(`${make}/${model}`, [makeVehicle({ vin: 'KM8KRDDF0SU999999', msrp: 48000 })])
-			);
-		});
+		);
 
 		const state = new ResultsState({ catalog: testCatalog, fetchInventory: fetcher });
 		const firstLoad = state.load({
@@ -383,7 +421,11 @@ describe('ResultsState', () => {
 				});
 			}
 			return makeInventory(key, [
-				makeVehicle({ vin: key === 'hyundai/ioniq-5' ? 'KM8KRDDF0SU000001' : 'KM8KRDDF0SU000002', modelKey: key, modelSlug: model })
+				makeVehicle({
+					vin: key === 'hyundai/ioniq-5' ? 'KM8KRDDF0SU000001' : 'KM8KRDDF0SU000002',
+					modelKey: key,
+					modelSlug: model
+				})
 			]);
 		});
 
@@ -453,7 +495,12 @@ describe('ResultsState', () => {
 
 		// Runtime 503 MAKE_DISABLED turns into disabled state
 		const disabledFetcher = vi.fn().mockRejectedValue(
-			new ApiError({ status: 503, code: 'MAKE_DISABLED', message: 'Disabled now', retryable: false })
+			new ApiError({
+				status: 503,
+				code: 'MAKE_DISABLED',
+				message: 'Disabled now',
+				retryable: false
+			})
 		);
 		const s2 = new ResultsState({ catalog: testCatalog, fetchInventory: disabledFetcher });
 		await s2.load({
@@ -482,7 +529,9 @@ describe('ResultsState', () => {
 		// Mixed error + disabled sets allNonReadyFailed=true (never filter EmptyState)
 		const errFetcher = vi
 			.fn()
-			.mockRejectedValue(new ApiError({ status: 502, code: 'UPSTREAM_ERROR', message: 'Boom', retryable: true }));
+			.mockRejectedValue(
+				new ApiError({ status: 502, code: 'UPSTREAM_ERROR', message: 'Boom', retryable: true })
+			);
 		const s4 = new ResultsState({
 			catalog: testCatalog,
 			fetchInventory: errFetcher,
@@ -613,7 +662,17 @@ describe('ResultsState', () => {
 		state.clearFilters();
 
 		// Exercise every sort key in both directions
-		for (const key of ['distance', 'price', 'savings', 'stock', 'year', 'vehicle', 'color', 'drive', 'dealer'] as const) {
+		for (const key of [
+			'distance',
+			'price',
+			'savings',
+			'stock',
+			'year',
+			'vehicle',
+			'color',
+			'drive',
+			'dealer'
+		] as const) {
 			state.setSort(key, 1);
 			expect(state.sorted).toHaveLength(3);
 			state.setSort(key);
@@ -652,7 +711,9 @@ describe('ResultsState', () => {
 			year: null
 		});
 		// Restore URL filters containing both valid and absent facet values plus exact legacy ext color
-		state.readFilters('?ext=Atlas+White&drive=AWD,FWD&trim=Limited,NonExistent&dealer=hyundai:CA001,hyundai:MISSING');
+		state.readFilters(
+			'?ext=Atlas+White&drive=AWD,FWD&trim=Limited,NonExistent&dealer=hyundai:CA001,hyundai:MISSING'
+		);
 		await loadPromise;
 
 		expect(state.filters.families).toEqual(['white']);

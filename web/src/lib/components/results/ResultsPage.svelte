@@ -261,7 +261,9 @@
 </svelte:head>
 
 <!-- Desktop Map is an app shell: the page stops scrolling and the map fills everything below the rail. -->
-<div class="flex min-h-dvh flex-col bg-bg {view === 'map' && desktop.current && !bare ? 'h-dvh' : ''}">
+<div
+	class="flex min-h-dvh flex-col bg-bg {view === 'map' && desktop.current && !bare ? 'h-dvh' : ''}"
+>
 	<SummaryBar />
 	{#if bare || !(view === 'map' && !desktop.current)}<ModelStrip />{/if}
 	<Notices />
@@ -269,8 +271,13 @@
 		<main id="main" class="mx-auto w-full max-w-[1920px] px-3 pb-28 md:px-6 lg:px-3 xl:px-4">
 			{#if results.allDisabled && primaryNotice}
 				<!-- Disabled-model informational card: plain text + sanitized link, zero raw HTML. -->
-				<section class="mx-auto mt-4 flex max-w-[600px] flex-col items-center rounded-[12px] bg-surface px-5 pt-8 pb-6 text-center shadow-[inset_0_0_0_1px_var(--line)] md:mt-8 md:px-10 md:pt-10 md:pb-8" role="status">
-					<span class="grid size-11 place-items-center rounded-full bg-info-bg text-info"><Info size={22} /></span>
+				<section
+					class="mx-auto mt-4 flex max-w-[600px] flex-col items-center rounded-[12px] bg-surface px-5 pt-8 pb-6 text-center shadow-[inset_0_0_0_1px_var(--line)] md:mt-8 md:px-10 md:pt-10 md:pb-8"
+					role="status"
+				>
+					<span class="grid size-11 place-items-center rounded-full bg-info-bg text-info">
+						<Info size={22} />
+					</span>
 					<h2 class="display mt-3 text-[1.5rem] leading-tight font-semibold md:text-[1.75rem]">
 						{primaryNotice.notice?.title ?? 'Inventory Not Available'}
 					</h2>
@@ -279,15 +286,25 @@
 							`Inventory information for the ${primaryNotice.model ? `${primaryNotice.model.make} ${primaryNotice.model.model}` : 'selected vehicle'} is not available at this time.`}
 					</p>
 					{#if safeNoticeUrl}
-						<a href={safeNoticeUrl} target="_blank" rel="noopener noreferrer" class="btn-volt mt-5 h-11 px-5">
+						<a
+							href={safeNoticeUrl}
+							target="_blank"
+							rel="noopener noreferrer"
+							class="btn-volt mt-5 h-11 px-5"
+						>
 							Visit manufacturer site <ExternalLink size={15} />
 						</a>
 					{/if}
 				</section>
 			{:else if results.allFailed || results.allNonReadyFailed}
 				<!-- All-failed error card -->
-				<section class="mx-auto mt-4 flex max-w-[600px] flex-col items-center rounded-[12px] bg-surface px-5 pt-8 pb-6 text-center shadow-[inset_0_0_0_1px_var(--line)] md:mt-8 md:px-10 md:pt-10 md:pb-8" role="alert">
-					<span class="grid size-11 place-items-center rounded-full bg-markup-bg text-markup"><TriangleAlert size={22} /></span>
+				<section
+					class="mx-auto mt-4 flex max-w-[600px] flex-col items-center rounded-[12px] bg-surface px-5 pt-8 pb-6 text-center shadow-[inset_0_0_0_1px_var(--line)] md:mt-8 md:px-10 md:pt-10 md:pb-8"
+					role="alert"
+				>
+					<span class="grid size-11 place-items-center rounded-full bg-markup-bg text-markup">
+						<TriangleAlert size={22} />
+					</span>
 					<h2 class="display mt-3 text-[1.5rem] leading-tight font-semibold md:text-[1.75rem]">
 						Hmm, There's Been an Error
 					</h2>
@@ -296,15 +313,28 @@
 					</p>
 					<p class="mt-1 text-[0.875rem] text-ink-3">Please adjust your search and retry.</p>
 					<div class="mt-5 flex flex-wrap items-center justify-center gap-2">
-						<button type="button" class="btn-volt h-11 px-6" onclick={() => void results.retryAll()}>Retry</button>
+						<button
+							type="button"
+							class="btn-volt h-11 px-6"
+							onclick={() => void results.retryAll()}
+						>
+							Retry
+						</button>
 						{#if primaryError?.code || primaryError?.requestId}
-							<button type="button" class="btn-ghost h-11 px-4" aria-expanded={showErrorDetail} onclick={() => (showErrorDetail = !showErrorDetail)}>
+							<button
+								type="button"
+								class="btn-ghost h-11 px-4"
+								aria-expanded={showErrorDetail}
+								onclick={() => (showErrorDetail = !showErrorDetail)}
+							>
 								{showErrorDetail ? 'Hide details' : 'Details'}
 							</button>
 						{/if}
 					</div>
 					{#if showErrorDetail && primaryError}
-						<p class="num mt-4 rounded-md bg-surface-2 px-3 py-2 font-mono text-[0.75rem] text-ink-3">
+						<p
+							class="num mt-4 rounded-md bg-surface-2 px-3 py-2 font-mono text-[0.75rem] text-ink-3"
+						>
 							{primaryError.code}{primaryError.requestId ? ` · ${primaryError.requestId}` : ''}
 						</p>
 					{/if}
@@ -325,13 +355,17 @@
 			<main id="main" class="flex min-h-0 flex-1 flex-col" aria-busy={results.loading}>
 				<!-- Lazy-loaded only when the Map view is opened so maplibre-gl never enters the initial bundle. -->
 				{#await import('./MapView.svelte')}
-					<div class="grid flex-1 place-items-center bg-sunken text-ink-3"><p class="label-micro">Loading map…</p></div>
+					<div class="grid flex-1 place-items-center bg-sunken text-ink-3">
+						<p class="label-micro">Loading map…</p>
+					</div>
 				{:then mod}
 					<mod.default />
 				{/await}
 			</main>
 		{:else}
-			<div class="results-shell mx-auto flex w-full max-w-[1920px] items-start gap-6 px-3 pb-28 md:px-6 lg:px-3 xl:px-4">
+			<div
+				class="results-shell mx-auto flex w-full max-w-[1920px] items-start gap-6 px-3 pb-28 md:px-6 lg:px-3 xl:px-4"
+			>
 				<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
 				<aside
 					id={FILTERS_SIDEBAR_ID}

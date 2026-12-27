@@ -277,7 +277,8 @@ test.describe('Nissan core E2E journeys', () => {
 
 		const firstOutage = page.waitForResponse(
 			(res) =>
-				res.url().includes('/api/v1/inventory/nissan/leaf') && res.url().includes(`zip=${OUTAGE_ZIP}`)
+				res.url().includes('/api/v1/inventory/nissan/leaf') &&
+				res.url().includes(`zip=${OUTAGE_ZIP}`)
 		);
 		await page.goto(`/inventory/nissan/leaf?zip=${OUTAGE_ZIP}&radius=25`);
 		expect((await firstOutage).status()).toBe(502);
@@ -291,7 +292,8 @@ test.describe('Nissan core E2E journeys', () => {
 
 		const retriedOutage = page.waitForResponse(
 			(res) =>
-				res.url().includes('/api/v1/inventory/nissan/leaf') && res.url().includes(`zip=${OUTAGE_ZIP}`)
+				res.url().includes('/api/v1/inventory/nissan/leaf') &&
+				res.url().includes(`zip=${OUTAGE_ZIP}`)
 		);
 		await retryBtn.click();
 		expect((await retriedOutage).status()).toBe(502);

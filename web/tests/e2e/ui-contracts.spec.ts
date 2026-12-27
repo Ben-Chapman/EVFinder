@@ -145,7 +145,10 @@ test.describe('Make-agnostic UI contracts', () => {
 		if (isDesktop) {
 			await page.locator('tbody tr td.col-vehicle button').first().click();
 		} else {
-			await page.getByRole('button', { name: /Open details/ }).first().click();
+			await page
+				.getByRole('button', { name: /Open details/ })
+				.first()
+				.click();
 		}
 		const dialog = page.getByRole('dialog');
 		await expect(dialog).toBeVisible();
@@ -278,11 +281,18 @@ test.describe('Make-agnostic UI contracts', () => {
 		page
 	}) => {
 		// The two-pane picker only renders at the desktop breakpoint; the phone sheet groups every make.
-		test.skip((page.viewportSize()?.width ?? 0) < 768, 'Two-pane picker requires the desktop layout');
+		test.skip(
+			(page.viewportSize()?.width ?? 0) < 768,
+			'Two-pane picker requires the desktop layout'
+		);
 		await installOfflineRoutes(page);
 
 		const cases = [
-			{ path: '/inventory/hyundai/ioniq-5?zip=90210&radius=25', make: 'Hyundai', model: /IONIQ 5 N/i },
+			{
+				path: '/inventory/hyundai/ioniq-5?zip=90210&radius=25',
+				make: 'Hyundai',
+				model: /IONIQ 5 N/i
+			},
 			{ path: '/inventory/kia/ev6?zip=90210&radius=25', make: 'Kia', model: /EV9|Niro EV/i }
 		] as const;
 

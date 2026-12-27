@@ -288,14 +288,7 @@ export class ShortlistState {
 export const shortlist = new ShortlistState();
 
 export type FacetSectionId =
-	| 'years'
-	| 'price'
-	| 'color'
-	| 'interior'
-	| 'drivetrain'
-	| 'availability'
-	| 'trim'
-	| 'dealer';
+	'years' | 'price' | 'color' | 'interior' | 'drivetrain' | 'availability' | 'trim' | 'dealer';
 
 /**
  * Session-scoped collapsed facet sections.

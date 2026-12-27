@@ -45,7 +45,9 @@ test.describe('WebKit iPhone mobile fit, overflow & focus-zoom suite', () => {
 
 		const result = await findHorizontalOverflow(page);
 		expect(result.offenders.length).toBeGreaterThan(0);
-		expect(result.offenders.some((o) => o.position === 'fixed' && o.right > result.vw + 0.5)).toBe(true);
+		expect(result.offenders.some((o) => o.position === 'fixed' && o.right > result.vw + 0.5)).toBe(
+			true
+		);
 	});
 
 	for (const width of IPHONE_WIDTHS) {
@@ -78,7 +80,10 @@ test.describe('WebKit iPhone mobile fit, overflow & focus-zoom suite', () => {
 			await assertNoFocusZoomAndMinFontSize(page, `results-compare@${width}px`);
 
 			// Open in-search Window Sticker on mobile and verify zero horizontal overflow within 100vw.
-			await page.getByRole('button', { name: /Open details/ }).first().click();
+			await page
+				.getByRole('button', { name: /Open details/ })
+				.first()
+				.click();
 			await expect(page.getByRole('dialog')).toBeVisible();
 			await expect(page.getByRole('dialog')).toContainText('MSRP');
 			await assertZeroHorizontalOverflow(page, `in-search-sticker@${width}px`);
@@ -114,8 +119,14 @@ test.describe('WebKit iPhone mobile fit, overflow & focus-zoom suite', () => {
 			await expect(page.getByRole('dialog')).toBeHidden();
 
 			// 3. Star two vehicles so the fixed floating Comparator bar is visible, then open Comparator modal.
-			await page.getByRole('button', { name: /Add to Comparator/ }).nth(0).click();
-			await page.getByRole('button', { name: /Add to Comparator/ }).nth(1).click();
+			await page
+				.getByRole('button', { name: /Add to Comparator/ })
+				.nth(0)
+				.click();
+			await page
+				.getByRole('button', { name: /Add to Comparator/ })
+				.nth(1)
+				.click();
 			const floatingComp = page.locator('button.btn-volt', { hasText: 'Comparator (2)' });
 			await expect(floatingComp).toBeVisible();
 			await assertZeroHorizontalOverflow(page, `comparator-bar@${width}px`);

@@ -111,7 +111,9 @@ export function sha256File(path: string): string {
 /** Showcase photo base names (`file:` entries) referenced by the make catalog. */
 export function catalogHeroFiles(catalogDir: string): Set<string> {
 	const files = new Set<string>();
-	for (const entry of readdirSync(catalogDir).filter((f) => f.endsWith('.yaml')).sort()) {
+	for (const entry of readdirSync(catalogDir)
+		.filter((f) => f.endsWith('.yaml'))
+		.sort()) {
 		const raw = readFileSync(join(catalogDir, entry), 'utf8');
 		for (const match of raw.matchAll(/file:\s*"([^"]+)"/g)) files.add(match[1]);
 	}
@@ -133,7 +135,12 @@ export function normalizeTargets(targets?: Partial<TargetMap> | null): TargetMap
 }
 
 export function emptyManifest(targets: TargetMap = DEFAULT_TARGETS): ImageManifest {
-	return { version: OPTIMIZER_VERSION, targets: normalizeTargets(targets), heroes: {}, standalone: {} };
+	return {
+		version: OPTIMIZER_VERSION,
+		targets: normalizeTargets(targets),
+		heroes: {},
+		standalone: {}
+	};
 }
 
 export function serializeManifest(manifest: ImageManifest): string {
@@ -176,7 +183,9 @@ export function readManifest(path: string, targets: TargetMap = DEFAULT_TARGETS)
 	}
 	const record = (parsed ?? {}) as Partial<ImageManifest> & { targetSsim2?: unknown };
 	const legacy =
-		record.targets === undefined && typeof record.targetSsim2 === 'number' ? record.targetSsim2 : null;
+		record.targets === undefined && typeof record.targetSsim2 === 'number'
+			? record.targetSsim2
+			: null;
 	return {
 		version: typeof record.version === 'number' ? record.version : OPTIMIZER_VERSION,
 		targets:

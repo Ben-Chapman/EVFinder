@@ -95,7 +95,10 @@ export function mapColorFamily(family: ApiVehicle['exteriorColorFamily']): strin
 	return COLOR_FAMILY_MAP[family] ?? 'other';
 }
 
-export function mapDealer(dealer: ApiDealer | null | undefined, fallbackCode: string | null): UiDealer {
+export function mapDealer(
+	dealer: ApiDealer | null | undefined,
+	fallbackCode: string | null
+): UiDealer {
 	if (!dealer) {
 		return {
 			code: fallbackCode ?? 'unknown',
@@ -259,7 +262,10 @@ function parseNumberFromValue(value: string, pattern: RegExp): number | null {
 	return Number.isFinite(n) && n > 0 ? n : null;
 }
 
-export function mapVinDetailResponse(res: ApiVinDetailResponse, ref: string | null = null): UiVinDetail {
+export function mapVinDetailResponse(
+	res: ApiVinDetailResponse,
+	ref: string | null = null
+): UiVinDetail {
 	const listing = mapListing(res.listing, ref);
 	const mergedLinks = {
 		dealerVehiclePage: res.links.dealerVehiclePage ?? listing.links.dealerVehiclePage ?? null,

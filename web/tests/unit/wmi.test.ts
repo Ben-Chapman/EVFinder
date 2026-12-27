@@ -111,7 +111,11 @@ describe('vin/wmi', () => {
 			'5XY': ['kia', 'hyundai', 'genesis'],
 			ZZZ: ['audi', 'volkswagen']
 		};
-		expect(candidateMakes('5XYKRDDF0SU123456', fixtureTable)).toEqual(['kia', 'hyundai', 'genesis']);
+		expect(candidateMakes('5XYKRDDF0SU123456', fixtureTable)).toEqual([
+			'kia',
+			'hyundai',
+			'genesis'
+		]);
 		expect(candidateMakes('zzzkrddf0su123456', fixtureTable)).toEqual(['audi', 'volkswagen']);
 	});
 

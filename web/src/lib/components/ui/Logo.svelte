@@ -13,7 +13,9 @@
 		</g>
 	</svg>
 	{#if !compact}
-		<span class="display text-[1.75rem] leading-none font-semibold">The <span class="ev uppercase">EV</span>Finder</span>
+		<span class="display text-[1.75rem] leading-none font-semibold">
+			The <span class="ev uppercase">EV</span>Finder
+		</span>
 	{/if}
 </span>
 

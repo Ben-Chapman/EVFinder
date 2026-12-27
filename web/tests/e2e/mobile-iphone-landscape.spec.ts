@@ -58,8 +58,11 @@ test.describe('Phone landscape layout, sticky CompareTable, 3-4 col Builds, and 
 			const chromeMetrics = await page.evaluate(() => {
 				const header = document.querySelector('header.summary-bar');
 				const strip = document.querySelector('section[aria-label="Selected models"]');
-				const visibleThumbs = [...document.querySelectorAll('section[aria-label="Selected models"] .strip-thumb')]
-					.filter((el) => getComputedStyle(el).display !== 'none' && el.getBoundingClientRect().width > 0);
+				const visibleThumbs = [
+					...document.querySelectorAll('section[aria-label="Selected models"] .strip-thumb')
+				].filter(
+					(el) => getComputedStyle(el).display !== 'none' && el.getBoundingClientRect().width > 0
+				);
 				return {
 					headerH: header ? Math.round(header.getBoundingClientRect().height) : 999,
 					stripH: strip ? Math.round(strip.getBoundingClientRect().height) : 999,
@@ -103,13 +106,20 @@ test.describe('Phone landscape layout, sticky CompareTable, 3-4 col Builds, and 
 			expect(stickyCheck.overflowX).toBe('auto');
 			expect(stickyCheck.canScroll, `table scrolls inside container @${vp.name}`).toBe(true);
 			expect(stickyCheck.afterScrollLeft).toBeGreaterThan(20);
-			expect(stickyCheck.vehicleDelta, `vehicle column stays pinned @${vp.name}`).toBeLessThanOrEqual(1);
-			expect(stickyCheck.colorShift, `non-sticky column scrolls left @${vp.name}`).toBeGreaterThan(20);
+			expect(
+				stickyCheck.vehicleDelta,
+				`vehicle column stays pinned @${vp.name}`
+			).toBeLessThanOrEqual(1);
+			expect(stickyCheck.colorShift, `non-sticky column scrolls left @${vp.name}`).toBeGreaterThan(
+				20
+			);
 
 			// All 7 column headings (including Drive and far-right VIN) stay strictly single-line,
 			// and VIN renders in its own far-right column (never inside Vehicle).
 			const headerAudit = await page.evaluate(() => {
-				const vinEl = document.querySelector('tbody td.col-vin [data-table-vin]') as HTMLElement | null;
+				const vinEl = document.querySelector(
+					'tbody td.col-vin [data-table-vin]'
+				) as HTMLElement | null;
 				const vehicleVin = document.querySelector('tbody td.col-vehicle [data-table-vin]');
 				return {
 					headers: [...document.querySelectorAll('thead th .th-label')].map((el) => {
@@ -127,7 +137,10 @@ test.describe('Phone landscape layout, sticky CompareTable, 3-4 col Builds, and 
 			expect(headerAudit.headers.length).toBe(7);
 			expect(headerAudit.headers[headerAudit.headers.length - 1].label).toBe('VIN');
 			for (const h of headerAudit.headers) {
-				expect(Math.abs(h.h - h.lh), `landscape heading "${h.label}" single-line @${vp.name}`).toBeLessThanOrEqual(1.5);
+				expect(
+					Math.abs(h.h - h.lh),
+					`landscape heading "${h.label}" single-line @${vp.name}`
+				).toBeLessThanOrEqual(1.5);
 			}
 			expect(headerAudit.vinInVehicle).toBe(false);
 			expect(headerAudit.vinText).toMatch(/^[A-HJ-NPR-Z0-9]{17}$/);
@@ -165,7 +178,8 @@ test.describe('Phone landscape layout, sticky CompareTable, 3-4 col Builds, and 
 				const cards = [...document.querySelectorAll('.builds-grid > li')];
 				if (!cards.length) return 0;
 				const topY = Math.round(cards[0].getBoundingClientRect().top);
-				return cards.filter((c) => Math.abs(Math.round(c.getBoundingClientRect().top) - topY) <= 4).length;
+				return cards.filter((c) => Math.abs(Math.round(c.getBoundingClientRect().top) - topY) <= 4)
+					.length;
 			});
 			expect(firstRowCols, `Builds columns @${vp.name}`).toBe(vp.expectedBuildCols);
 			expect(firstRowCols).toBeGreaterThanOrEqual(3);

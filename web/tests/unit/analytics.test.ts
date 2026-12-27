@@ -199,7 +199,9 @@ describe('analytics/plausible', () => {
 			'Dealer'
 		]);
 		expect(activeFilterCategories({ ...emptyFilters(), minPrice: 30000 })).toEqual(['Price']);
-		expect(activeFilterCategories({ ...emptyFilters(), includeUnspecifiedInterior: true })).toEqual([]);
+		expect(activeFilterCategories({ ...emptyFilters(), includeUnspecifiedInterior: true })).toEqual(
+			[]
+		);
 	});
 
 	it('sends a Filter goal only when a category turns on, not for restored filters', () => {
@@ -219,10 +221,18 @@ describe('analytics/plausible', () => {
 		tracker.update({ ...emptyFilters(), years: [2025, 2026], trims: ['SE'] });
 		expect(mockTrack).not.toHaveBeenCalled();
 
-		tracker.update({ ...emptyFilters(), years: [2025, 2026], trims: ['SE'], interiors: ['Black'], maxPrice: 45000 });
+		tracker.update({
+			...emptyFilters(),
+			years: [2025, 2026],
+			trims: ['SE'],
+			interiors: ['Black'],
+			maxPrice: 45000
+		});
 		expect(mockTrack).toHaveBeenCalledTimes(2);
 		expect(mockTrack).toHaveBeenNthCalledWith(1, 'Filter', { props: { category: 'Price' } });
-		expect(mockTrack).toHaveBeenNthCalledWith(2, 'Filter', { props: { category: 'Interior Color' } });
+		expect(mockTrack).toHaveBeenNthCalledWith(2, 'Filter', {
+			props: { category: 'Interior Color' }
+		});
 
 		// Clearing sends nothing; turning a category back on sends again.
 		tracker.update(emptyFilters());

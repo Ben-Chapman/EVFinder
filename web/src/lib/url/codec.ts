@@ -85,11 +85,11 @@ export const sortLabel = (key: SortKey, dir: SortDir): string => SORTS[key][dir 
 /** Strip trademark symbols for compact display. */
 export const plainName = (name: string): string => name.replace(/[®™]/g, '');
 
-export const fullName = (m: Pick<CatalogModel, 'make' | 'model'>): string =>
-	`${m.make} ${m.model}`;
+export const fullName = (m: Pick<CatalogModel, 'make' | 'model'>): string => `${m.make} ${m.model}`;
 
 /** Five digits from 00501 to 99950 (USPS range), leading zeros preserved. */
-export const isZip = (z: string): boolean => /^\d{5}$/.test(z) && Number(z) >= 501 && Number(z) <= 99950;
+export const isZip = (z: string): boolean =>
+	/^\d{5}$/.test(z) && Number(z) >= 501 && Number(z) <= 99950;
 
 /** Whole miles from 1 to 250. */
 export const isRadius = (r: number): boolean => Number.isInteger(r) && r >= 1 && r <= MAX_RADIUS;
@@ -302,7 +302,12 @@ export function comparatorHref(opts: {
 	view?: View;
 }): string {
 	const models = [...new Set(opts.models)].slice(0, MAX_MODELS);
-	const base = resultsHref({ models, zip: opts.zip, radius: opts.radius, view: opts.view ?? 'table' });
+	const base = resultsHref({
+		models,
+		zip: opts.zip,
+		radius: opts.radius,
+		view: opts.view ?? 'table'
+	});
 	const pins = opts.pins.slice(0, SHORTLIST_MAX).map(normalizeVin);
 	return `${base}&pins=${pins.join(',')}&compare=1`;
 }
@@ -326,13 +331,7 @@ export interface Filters {
 }
 
 export type FacetKey =
-	| 'years'
-	| 'families'
-	| 'interiors'
-	| 'drivetrains'
-	| 'availability'
-	| 'trims'
-	| 'dealers';
+	'years' | 'families' | 'interiors' | 'drivetrains' | 'availability' | 'trims' | 'dealers';
 
 export const emptyFilters = (): Filters => ({
 	years: [],
@@ -351,7 +350,10 @@ export const emptyFilters = (): Filters => ({
 
 /** Encode a single filter item for a comma-delimited query value (single `%2C` for commas). */
 function encodeFilterItem(value: string): string {
-	return encodeURIComponent(value).replace(/%2F/gi, '/').replace(/%7E/gi, '~').replace(/%3A/gi, ':');
+	return encodeURIComponent(value)
+		.replace(/%2F/gi, '/')
+		.replace(/%7E/gi, '~')
+		.replace(/%3A/gi, ':');
 }
 
 /** Encode a list of filter values joined by literal `,`, with internal commas as `%2C`. */

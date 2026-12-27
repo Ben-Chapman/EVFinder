@@ -162,12 +162,14 @@ export function clearCatalogCache(): void {
 	catalogCache = null;
 }
 
-export function fetchCatalog(opts: {
-	fetchImpl?: typeof fetch;
-	signal?: AbortSignal;
-	force?: boolean;
-	timeoutMs?: number;
-} = {}): Promise<CatalogLookup> {
+export function fetchCatalog(
+	opts: {
+		fetchImpl?: typeof fetch;
+		signal?: AbortSignal;
+		force?: boolean;
+		timeoutMs?: number;
+	} = {}
+): Promise<CatalogLookup> {
 	if (!opts.force && catalogCache) return catalogCache;
 
 	const pending = (async () => {
@@ -366,7 +368,9 @@ export async function reportClientError(
 
 	const payload: ClientErrorIn = {
 		errorMessage: trimmed,
-		userAgent: (opts.userAgent ?? (typeof navigator !== 'undefined' ? navigator.userAgent : 'unknown')).slice(0, 1024),
+		userAgent: (
+			opts.userAgent ?? (typeof navigator !== 'undefined' ? navigator.userAgent : 'unknown')
+		).slice(0, 1024),
 		appVersion: (opts.appVersion ?? envVersion ?? '2.0.0').slice(0, 128)
 	};
 

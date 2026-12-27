@@ -67,7 +67,10 @@ test.describe('Visual regression baselines (Playwright toHaveScreenshot)', () =>
 	test('IONIQ 5 builds view (light)', async ({ page }, testInfo) => {
 		await prepVisualPage(page, 'light');
 		await page.goto('/inventory/hyundai/ioniq-5?zip=90210&radius=25&view=builds');
-		await expect(page.getByRole('tab', { name: 'Builds' })).toHaveAttribute('aria-selected', 'true');
+		await expect(page.getByRole('tab', { name: 'Builds' })).toHaveAttribute(
+			'aria-selected',
+			'true'
+		);
 		await expect(page.getByText(/Group identical builds/i)).toBeVisible();
 		await expect(page.getByText(/from \d+ vehicles?/i)).toBeVisible();
 		await page.evaluate(() => document.fonts.ready);
@@ -99,7 +102,10 @@ test.describe('Percy visual snapshots (chromium)', () => {
 	test('IONIQ 5 builds ungrouped view (light)', async ({ page }, testInfo) => {
 		await prepVisualPage(page, 'light');
 		await page.goto('/inventory/hyundai/ioniq-5?zip=90210&radius=25&view=builds');
-		await expect(page.getByRole('tab', { name: 'Builds' })).toHaveAttribute('aria-selected', 'true');
+		await expect(page.getByRole('tab', { name: 'Builds' })).toHaveAttribute(
+			'aria-selected',
+			'true'
+		);
 		const groupSwitch = page.getByRole('switch', { name: 'Group identical builds' });
 		await expect(groupSwitch).toHaveAttribute('aria-checked', 'true');
 		await groupSwitch.click();

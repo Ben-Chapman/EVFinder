@@ -95,15 +95,7 @@ export type GeoPrecision = Geo['precision'];
 
 export type View = 'table' | 'builds' | 'map' | 'dealers';
 export type SortKey =
-	| 'distance'
-	| 'price'
-	| 'savings'
-	| 'stock'
-	| 'year'
-	| 'vehicle'
-	| 'color'
-	| 'drive'
-	| 'dealer';
+	'distance' | 'price' | 'savings' | 'stock' | 'year' | 'vehicle' | 'color' | 'drive' | 'dealer';
 export type SortDir = 1 | -1;
 
 export type DetailSection = NonNullable<DetailItem['section']>;
