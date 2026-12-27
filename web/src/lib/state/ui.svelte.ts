@@ -239,6 +239,31 @@ export class ShortlistState {
 		this.#persist();
 	}
 
+	/**
+	 * Keep only Comparator entries belonging to the active search's model keys (`"make/model"`).
+	 * Called when a search starts or its selected models change so removed models leave the
+	 * Comparator, while models still in the new search retain their previously starred vehicles.
+	 */
+	pruneToModels(modelKeys: readonly string[]): void {
+		const allowed = new Set(modelKeys.map((k) => k.toLowerCase()));
+		const nextPins = this.pins.filter((p) =>
+			allowed.has(`${p.makeSlug}/${p.modelSlug}`.toLowerCase())
+		);
+		const nextVehicles = this.vehicles.filter((v) =>
+			allowed.has((v.modelKey || `${v.makeSlug}/${v.modelSlug}`).toLowerCase())
+		);
+		if (nextPins.length === this.pins.length && nextVehicles.length === this.vehicles.length) {
+			return;
+		}
+		this.pins = nextPins;
+		this.vehicles = nextVehicles;
+		if (this.vehicles.length === 0) {
+			this.open = false;
+			this.dismissed = false;
+		}
+		this.#persist();
+	}
+
 	/** Hydrate persisted pins from freshly loaded search results. */
 	hydrateFromResults(available: readonly UiVehicle[]): void {
 		if (!this.pins.length) return;

@@ -936,6 +936,48 @@ describe('ShortlistState & localStorage privacy', () => {
 		expect(localStorage.getItem('evf.pins.v1')).toBeNull();
 	});
 
+	it('prunes Comparator entries for models removed from a new search while keeping remaining models', () => {
+		const s = new ShortlistState();
+		const ioniq = makeVehicle({
+			vin: 'KM8KRDDF0SU000011',
+			makeSlug: 'hyundai',
+			modelSlug: 'ioniq-5',
+			modelKey: 'hyundai/ioniq-5'
+		});
+		const r1s = makeVehicle({
+			vin: '7PDSGABA0SN000022',
+			makeSlug: 'rivian',
+			modelSlug: 'r1s',
+			modelKey: 'rivian/r1s'
+		});
+
+		s.toggle(ioniq);
+		s.toggle(r1s);
+		s.open = true;
+		expect(s.vehicles).toHaveLength(2);
+		expect(s.pins).toHaveLength(2);
+
+		// New search keeps Rivian R1S and drops Hyundai IONIQ 5 -> only R1S remains.
+		s.pruneToModels(['rivian/r1s', 'rivian/r1t']);
+		expect(s.vehicles.map((v) => v.id)).toEqual([r1s.id]);
+		expect(s.pins.map((p) => p.vin)).toEqual([r1s.id]);
+		expect(s.open).toBe(true);
+		expect(JSON.parse(localStorage.getItem('evf.pins.v1')!)).toHaveLength(1);
+
+		// New search with same kept model is a no-op -> R1S stays.
+		s.pruneToModels(['rivian/r1s']);
+		expect(s.vehicles.map((v) => v.id)).toEqual([r1s.id]);
+
+		// New search removes Rivian R1S too -> Comparator empties, closes, and clears storage.
+		s.pruneToModels(['hyundai/ioniq-5']);
+		expect(s.vehicles).toHaveLength(0);
+		expect(s.pins).toHaveLength(0);
+		expect(s.open).toBe(false);
+		expect(s.dismissed).toBe(false);
+		expect(localStorage.getItem('evf.pins.v1')).toBeNull();
+		expect(sessionStorage.getItem('evf.comparator.vehicles')).toBeNull();
+	});
+
 	it('stores view and group preferences without touching ZIP, and supports theme, set, showBar and copyText', async () => {
 		expect(readStoredView()).toBe('table');
 		writeStoredView('builds');

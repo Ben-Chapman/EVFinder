@@ -133,6 +133,7 @@
 			const readyNow = !isNew && !results.loading && Object.keys(results.loads).length > 0;
 			void results.load(q);
 			if (isNew) {
+				shortlist.pruneToModels(q.models);
 				trackSearch({ models: q.models, zip: q.zip, radius: q.radius, view: q.view });
 				trackView(q.view);
 				results.readFilters(url.search);

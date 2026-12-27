@@ -312,6 +312,25 @@ test.describe('Rivian core E2E journeys', () => {
 		await expect(page).toHaveURL(/view=map/);
 		await expect(page.locator('[data-map-toolbar]')).toContainText('+30 direct');
 
+		// New search removing IONIQ 5 keeps the starred R1S in Comparator and drops IONIQ 5.
+		await page.goto('/search?models=rivian/r1s,rivian/r1t&zip=90210&radius=25&view=table');
+		const r1sRows = await resultRows(page);
+		await expect(r1sRows.first()).toBeVisible();
+		const keptBtn = page.getByRole('button', { name: /Comparator \(1\)/i }).first();
+		await expect(keptBtn).toBeVisible();
+		await keptBtn.click();
+		const prunedDialog = page.getByRole('dialog');
+		await expect(prunedDialog).toContainText('R1S');
+		await expect(prunedDialog).not.toContainText('IONIQ 5');
+		await page.keyboard.press('Escape');
+		await expect(prunedDialog).toBeHidden();
+
+		// New search removing R1S as well empties the Comparator completely.
+		await page.goto('/inventory/hyundai/ioniq-5?zip=90210&radius=25&view=table');
+		await expect((await resultRows(page)).first()).toBeVisible();
+		await expect(page.getByRole('button', { name: /Comparator \(/i })).toHaveCount(0);
+		expect(page.url()).not.toContain('pins=');
+
 		expect(pageErrors).toEqual([]);
 		expect(consoleErrors).toEqual([]);
 	});
