@@ -25,7 +25,7 @@
 		"test:e2e": "playwright test",
 		"test:e2e:update-snapshots": "playwright test --update-snapshots",
 		"test:e2e:browserstack": "npx --yes browserstack-node-sdk playwright test -c playwright.browserstack.config.ts",
-		"test:percy": "percy exec -- playwright test tests/e2e/visual.spec.ts --project=chromium"
+		"test:percy": "percy exec -- playwright test tests/e2e/percy.spec.ts --project=chromium"
 	},
 	"devDependencies": {
 		"@fontsource-variable/dm-sans": "^5.3.1",

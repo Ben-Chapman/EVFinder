@@ -183,11 +183,9 @@ jobs:
           PROJECT: ${{ matrix.project }}
         run: |
           set -euo pipefail
-          # Percy's workflow covers visual.spec.ts on Chromium; every other project checks its committed
-          # baselines here (playwright.config.ts decides which projects run which screenshot specs).
-          exclude=()
-          if [ "$PROJECT" = chromium ]; then exclude=(! -name 'visual.spec.ts'); fi
-          mapfile -t specs < <(find tests/e2e -type f -name '*.spec.ts' "${exclude[@]}" | sort)
+          # Percy's workflow runs percy.spec.ts; every project checks its committed baselines here
+          # (playwright.config.ts decides which projects run which screenshot specs).
+          mapfile -t specs < <(find tests/e2e -type f -name '*.spec.ts' ! -name 'percy.spec.ts' | sort)
           if [ "${#specs[@]}" -eq 0 ]; then
             echo "::error::No Playwright E2E spec files found."
             exit 1
