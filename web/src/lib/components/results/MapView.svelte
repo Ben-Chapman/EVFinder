@@ -171,7 +171,8 @@
 	function addRing(force = false) {
 		if (!map) return;
 		if (!force && !map.isStyleLoaded()) return;
-		const data = origin ? circle(origin.lng, origin.lat, results.query.radius) : EMPTY_FC;
+		const data =
+			origin && !directOnly ? circle(origin.lng, origin.lat, results.query.radius) : EMPTY_FC;
 		const src = map.getSource('radius') as GeoJSONSource | undefined;
 		if (src) {
 			src.setData(data);
@@ -666,34 +667,47 @@
 				</div>
 			{/if}
 			{#if directOnly}
-				<div class="pointer-events-none absolute inset-x-4 top-4 z-[3] flex justify-center">
-					<div
-						class="pointer-events-auto max-w-[420px] rounded-[10px] border border-line bg-surface/95 px-4 py-3 text-center shadow-lift backdrop-blur"
-					>
-						<p class="display text-[1rem] font-semibold">Direct delivery to {results.query.zip}</p>
-						<p class="mt-1 text-[0.8125rem] text-ink-2">
-							Direct-to-consumer vehicles ship to your ZIP rather than stocking at local dealers.
-						</p>
-					</div>
+				<div class="direct-card" role="status" data-map-direct-notice>
+					<p class="display text-[0.9375rem] leading-tight font-semibold text-ink">
+						Direct delivery to {results.query.zip}
+					</p>
+					<p class="mt-1 text-[0.75rem] leading-snug text-ink-2">
+						Direct-to-consumer vehicles ship to your ZIP rather than stocking at local dealers.
+					</p>
+					{#if !desktop.current && modelCounts.length > 1}
+						<div class="legend-models label-micro mt-2">
+							{#each modelCounts as m (m.key)}
+								<span class="legend-model">
+									{m.name} <b class="num">{m.totals ? m.n : `first ${m.n}`}</b>
+								</span>
+							{/each}
+						</div>
+					{/if}
+				</div>
+			{:else}
+				<div class="legend label-micro" role="region" aria-label="Map legend">
+					<span><i class="lg solid" aria-hidden="true"></i>On lot</span>
+					<span><i class="lg hollow" aria-hidden="true"></i>Arriving only</span>
+					<span><i class="lg approx" aria-hidden="true"></i>Approx. location</span>
+					<span><i class="lg cluster" aria-hidden="true">2</i># dealers</span>
+					{#if !desktop.current && modelCounts.length > 1}
+						<div class="legend-models">
+							{#each modelCounts as m (m.key)}
+								<span class="legend-model">
+									{m.name} <b class="num">{m.totals ? m.n : `nearest ${m.n}`}</b>
+								</span>
+							{/each}
+						</div>
+					{/if}
 				</div>
 			{/if}
-			<div class="legend label-micro" role="region" aria-label="Map legend">
-				<span><i class="lg solid" aria-hidden="true"></i>On lot</span>
-				<span><i class="lg hollow" aria-hidden="true"></i>Arriving only</span>
-				<span><i class="lg approx" aria-hidden="true"></i>Approx. location</span>
-				<span><i class="lg cluster" aria-hidden="true">2</i># dealers</span>
-				{#if !desktop.current && modelCounts.length > 1}
-					<div class="legend-models">
-						{#each modelCounts as m (m.key)}
-							<span class="legend-model">
-								{m.name} <b class="num">{m.totals ? m.n : `nearest ${m.n}`}</b>
-							</span>
-						{/each}
-					</div>
-				{/if}
-			</div>
 			{#if loaded}
-				<button type="button" class="recenter" onclick={fit} aria-label="Recenter on search radius">
+				<button
+					type="button"
+					class="recenter"
+					onclick={fit}
+					aria-label={directOnly ? 'Recenter on ZIP' : 'Recenter on search radius'}
+				>
 					<Crosshair size={18} />
 				</button>
 			{/if}
@@ -799,6 +813,20 @@
 	.dealer-row:hover,
 	.dealer-row.hot {
 		box-shadow: inset 0 0 0 1.5px var(--volt-ink);
+	}
+	.direct-card {
+		position: absolute;
+		left: 10px;
+		top: 10px;
+		z-index: 4;
+		max-width: min(360px, calc(100% - 70px));
+		padding: 10px 12px;
+		border-radius: 8px;
+		background: color-mix(in oklab, var(--surface) 94%, transparent);
+		backdrop-filter: blur(6px);
+		box-shadow:
+			inset 0 0 0 1px var(--line),
+			var(--shadow-sm);
 	}
 	.legend {
 		position: absolute;

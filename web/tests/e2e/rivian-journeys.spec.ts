@@ -143,11 +143,13 @@ test.describe('Rivian core E2E journeys', () => {
 		await expect(page.getByText('Direct delivery to 90210')).toBeVisible();
 		await expect(page.getByRole('link', { name: /Directions/ })).toHaveCount(0);
 
-		// 5. Map view: direct-delivery toolbar copy, no dealer pins.
+		// 5. Map view: direct-delivery toolbar copy, no dealer pins, no overlapping dealer-pin legend.
 		await page.getByRole('tab', { name: 'Map' }).click();
 		await expect(page).toHaveURL(/view=map/);
 		await expect(page.locator('[data-map-toolbar]')).toContainText('Direct delivery to 90210');
 		await expect(page.locator('button.evf-pin')).toHaveCount(0);
+		await expect(page.locator('[data-map-direct-notice]')).toBeVisible();
+		await expect(page.getByRole('region', { name: 'Map legend' })).toHaveCount(0);
 
 		// 6. Compare -> open Window Sticker for the first vehicle.
 		await page.getByRole('tab', { name: 'Compare' }).click();
