@@ -1,8 +1,8 @@
 version: 2
 snapshot:
+  # Default desktop width; tests/e2e/percy.spec.ts resizes Playwright to each breakpoint and passes
+  # explicit single-width options so Svelte MediaQuery branches render their real DOM in Percy.
   widths:
-    - 390
-    - 768
     - 1280
   minHeight: 800
   percyCSS: |

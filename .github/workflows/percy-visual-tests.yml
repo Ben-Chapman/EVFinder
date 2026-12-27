@@ -1,9 +1,8 @@
 name: Percy Visual Tests
 
 on:
+  # Every PR, including PRs stacked on another feature branch.
   pull_request:
-    branches:
-      - main
     paths:
       - 'web/**'
       - 'api/**'
@@ -46,7 +45,8 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          fetch-depth: 2
+          # Full history lets Percy resolve the exact merge-base against the PR target branch.
+          fetch-depth: 0
           persist-credentials: false
 
       - name: Set up Node.js
@@ -81,12 +81,13 @@ jobs:
         env:
           EVF_E2E_PORT: '18765'
           PERCY_TOKEN: ${{ secrets.PERCY_TOKEN }}
+          PERCY_TARGET_BRANCH: ${{ github.base_ref }}
         run: |
           if [ -z "${PERCY_TOKEN:-}" ]; then
-            echo "::notice::PERCY_TOKEN is not set (e.g. fork PR); running Playwright visual tests without Percy upload."
-            npx playwright test tests/e2e/visual.spec.ts --project=chromium
+            echo "::notice::PERCY_TOKEN is not set (e.g. fork PR); running Percy spec without upload."
+            npx playwright test tests/e2e/percy.spec.ts --project=chromium
           else
-            npx percy exec -- npx playwright test tests/e2e/visual.spec.ts --project=chromium
+            npx percy exec -- npx playwright test tests/e2e/percy.spec.ts --project=chromium
           fi
 
       - name: Upload Playwright report on failure
