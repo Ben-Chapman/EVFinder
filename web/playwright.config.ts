@@ -67,7 +67,8 @@ export default defineConfig({
 		},
 		{
 			name: 'firefox',
-			testIgnore: /(mobile-iphone(?:-landscape)?|ipad-picker|ipad-portrait-table|visual)\.spec\.ts/,
+			testIgnore:
+				/(mobile-iphone(?:-landscape)?|ipad-picker|ipad-portrait-table|visual|percy)\.spec\.ts/,
 			use: {
 				...devices['Desktop Firefox'],
 				viewport: { width: 1280, height: 800 }
@@ -75,7 +76,7 @@ export default defineConfig({
 		},
 		{
 			name: 'webkit',
-			testIgnore: /(mobile-iphone(?:-landscape)?|ipad-portrait-table|visual)\.spec\.ts/,
+			testIgnore: /(mobile-iphone(?:-landscape)?|ipad-portrait-table|visual|percy)\.spec\.ts/,
 			use: {
 				...devices['Desktop Safari'],
 				viewport: { width: 1280, height: 800 },
@@ -85,7 +86,7 @@ export default defineConfig({
 		{
 			name: 'webkit-iphone',
 			testIgnore:
-				/(mobile-iphone-landscape|mobile-desktop-engines|ipad-picker|ipad-portrait-table|compare-table)\.spec\.ts/,
+				/(mobile-iphone-landscape|mobile-desktop-engines|ipad-picker|ipad-portrait-table|compare-table|percy)\.spec\.ts/,
 			use: {
 				...devices['iPhone 14'],
 				browserName: 'webkit',

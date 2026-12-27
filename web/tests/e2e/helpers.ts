@@ -19,6 +19,23 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { expect, type Locator, type Page } from '@playwright/test';
 
+export const FIXED_BROWSER_TIME = new Date('2026-12-07T15:05:00Z');
+
+/**
+ * Installs a fixed browser clock, offline route stubs, and deterministic theme for visual specs.
+ * Offline routes (incl. the landing-model pin init script) go first: WebKit bundles init scripts
+ * into one, and the theme script below throws before `<html>` exists, which would skip any script
+ * registered after it.
+ */
+export async function prepVisualPage(page: Page, theme: 'light' | 'dark' = 'light'): Promise<void> {
+	await page.clock.install({ time: FIXED_BROWSER_TIME });
+	await installOfflineRoutes(page);
+	await page.addInitScript((mode) => {
+		localStorage.setItem('evf.theme', mode);
+		document.documentElement.dataset.theme = mode;
+	}, theme);
+}
+
 const LOCAL_VEHICLE_WEBP = readFileSync(
 	resolve(import.meta.dirname, '../fixtures/2023-ioniq5-2-480.webp')
 );
