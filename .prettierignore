@@ -1,0 +1,11 @@
+# Generated files
+web/src/lib/api/schema.generated.ts
+
+# Build outputs, caches, and dependencies
+node_modules/
+.venv/
+web/.svelte-kit/
+web/build/
+web/coverage/
+web/playwright-report/
+web/test-results/

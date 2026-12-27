@@ -75,11 +75,18 @@
 		{#if results.prunedYearNotice != null}
 			<div class="notice info" role="status">
 				<Info size={17} class="mt-0.5 shrink-0" />
-				<p class="flex-1">No {results.prunedYearNotice} listings were found; showing all model years.</p>
+				<p class="flex-1">
+					No {results.prunedYearNotice} listings were found; showing all model years.
+				</p>
 			</div>
 		{/if}
 		{#each partialErrors as item (item.key)}
-			<div class="notice warn items-center" role="alert" data-notice="partial-error" data-model-key={item.key}>
+			<div
+				class="notice warn items-center"
+				role="alert"
+				data-notice="partial-error"
+				data-model-key={item.key}
+			>
 				<TriangleAlert size={17} class="shrink-0" />
 				<p class="flex-1">
 					<b>{item.modelLabel}:</b>

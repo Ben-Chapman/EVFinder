@@ -38,8 +38,14 @@ test.describe('mobile overflow on desktop engines', () => {
 			await assertZeroHorizontalOverflow(page, `results-compare@${vp.width}x${vp.height}`);
 
 			if (vp.width === 320) {
-				await page.getByRole('button', { name: /Add to Comparator/ }).nth(0).click();
-				await page.getByRole('button', { name: /Add to Comparator/ }).nth(1).click();
+				await page
+					.getByRole('button', { name: /Add to Comparator/ })
+					.nth(0)
+					.click();
+				await page
+					.getByRole('button', { name: /Add to Comparator/ })
+					.nth(1)
+					.click();
 				await page.locator('button.btn-volt', { hasText: 'Comparator (2)' }).click();
 				await expect(page.getByRole('dialog')).toBeVisible();
 				await assertZeroHorizontalOverflow(page, `comparator@${vp.width}x${vp.height}`);

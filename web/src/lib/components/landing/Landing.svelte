@@ -17,7 +17,8 @@
 	let {
 		prefill,
 		deterministic = false
-	}: { prefill?: Pick<SearchQuery, 'models' | 'zip' | 'radius'>; deterministic?: boolean } = $props();
+	}: { prefill?: Pick<SearchQuery, 'models' | 'zip' | 'radius'>; deterministic?: boolean } =
+		$props();
 	const initial = untrack(() => prefill);
 	// A fresh visit to `/` shows a random selectable EV (the app is client-only, so no hydration mismatch).
 	const startModels = untrack(() => {
@@ -31,7 +32,9 @@
 </script>
 
 <div class="flex min-h-dvh flex-col">
-	<header class="relative z-10 flex h-14 shrink-0 items-center justify-between px-3 md:h-16 md:px-6 lg:px-3">
+	<header
+		class="relative z-10 flex h-14 shrink-0 items-center justify-between px-3 md:h-16 md:px-6 lg:px-3"
+	>
 		<a href="/" class="flex h-11 items-center rounded-md px-1" aria-label="The EVFinder home">
 			<Logo />
 		</a>
@@ -40,8 +43,15 @@
 
 	<main id="main" class="flex flex-1 flex-col">
 		<HeroShowcase {models}>
-			<div class="relative z-[2] mx-auto -mt-6 w-full max-w-[1240px] px-3 pb-2 md:mt-0 md:px-6 md:pb-7 lg:px-3">
-				<SearchConsole bind:models bind:zip bind:radius onsubmit={() => goto(resultsHref({ models, zip, radius, view: readStoredView() }))} />
+			<div
+				class="relative z-[2] mx-auto -mt-6 w-full max-w-[1240px] px-3 pb-2 md:mt-0 md:px-6 md:pb-7 lg:px-3"
+			>
+				<SearchConsole
+					bind:models
+					bind:zip
+					bind:radius
+					onsubmit={() => goto(resultsHref({ models, zip, radius, view: readStoredView() }))}
+				/>
 			</div>
 		</HeroShowcase>
 	</main>

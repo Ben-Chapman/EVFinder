@@ -4,8 +4,19 @@
 	import ExternalLink from '@lucide/svelte/icons/external-link';
 	import FileText from '@lucide/svelte/icons/file-text';
 	import Navigation from '@lucide/svelte/icons/navigation';
-	import { ApiError, cachedVinDetail, isAbortError, loadVinDetail, reportClientError } from '#lib/api/client.ts';
-	import { isPdfUrl, safeHttpUrl, vehicleDisclaimer, vehicleDisclaimerSource } from '#lib/api/mappers.ts';
+	import {
+		ApiError,
+		cachedVinDetail,
+		isAbortError,
+		loadVinDetail,
+		reportClientError
+	} from '#lib/api/client.ts';
+	import {
+		isPdfUrl,
+		safeHttpUrl,
+		vehicleDisclaimer,
+		vehicleDisclaimerSource
+	} from '#lib/api/mappers.ts';
 	import {
 		DETAIL_LEFT_SECTIONS,
 		DETAIL_RIGHT_SECTIONS,
@@ -16,7 +27,13 @@
 		type UiVinDetail
 	} from '#lib/api/types.ts';
 	import { delta, miles, money, timestamp, updatedAgo } from '#lib/format/format.ts';
-	import { STATUS_LABEL, effectivePrice, priceDelta, useResults, type ResultsState } from '#lib/state/results.svelte.ts';
+	import {
+		STATUS_LABEL,
+		effectivePrice,
+		priceDelta,
+		useResults,
+		type ResultsState
+	} from '#lib/state/results.svelte.ts';
 	import { SITE_TITLE, makeSlugOf, plainName, vehicleHref } from '#lib/url/codec.ts';
 	import Disclaimer from '../ui/Disclaimer.svelte';
 	import PaintChip from '../ui/PaintChip.svelte';
@@ -122,9 +139,11 @@
 					? (detailPrimary.profileVariants ?? undefined)
 					: v.media.profileVariants
 			],
-			...(info?.media?.angles ?? []).map(
-				(url, idx): [string, string, undefined] => [`Angle ${idx + 2}`, url, undefined]
-			)
+			...(info?.media?.angles ?? []).map((url, idx): [string, string, undefined] => [
+				`Angle ${idx + 2}`,
+				url,
+				undefined
+			])
 		];
 		for (const [label, url, variants] of candidates) {
 			if (url && !out.some((o) => o.url === url)) out.push({ label, url, variants });
@@ -142,7 +161,10 @@
 		if (!views.length) return [{ url: '', vehicle }];
 		return views.map((g) => ({
 			url: g.url,
-			vehicle: { ...vehicle, media: { ...vehicle.media, render: g.url, renderVariants: g.variants } }
+			vehicle: {
+				...vehicle,
+				media: { ...vehicle.media, render: g.url, renderVariants: g.variants }
+			}
 		}));
 	});
 
@@ -175,12 +197,16 @@
 
 	/** Newline-separated option lists (e.g. Audi categories) render one option per line. */
 	/** One multi-line item makes the whole section a subheading + list layout (same shape for 1-option categories). */
-	const hasOptionLists = (items: DetailItem[]): boolean => items.some((x) => x.value.includes("\n"));
+	const hasOptionLists = (items: DetailItem[]): boolean =>
+		items.some((x) => x.value.includes('\n'));
 	const optionLines = (value: string): string[] =>
-		value.split('\n').map((l) => l.trim()).filter(Boolean);
+		value
+			.split('\n')
+			.map((l) => l.trim())
+			.filter(Boolean);
 
 	const d = $derived(v ? priceDelta(v) : null);
-	const modelMeta = $derived(v ? results?.metaFor(v.modelKey) ?? null : null);
+	const modelMeta = $derived(v ? (results?.metaFor(v.modelKey) ?? null) : null);
 	const disclaimer = $derived(v ? vehicleDisclaimer(v, modelMeta) : undefined);
 	const disclaimerSource = $derived(v ? vehicleDisclaimerSource(v, modelMeta) : undefined);
 	const scopeLabel = $derived(modelMeta?.scopeLabel?.trim() || undefined);
@@ -274,13 +300,29 @@
 </script>
 
 <svelte:head>
-	{#if standalone}<title>{v ? `${v.modelYear} ${v.make} ${plainName(v.model)}${v.trim ? ` ${v.trim}` : ''}` : `VIN ${shownVin ?? ''}`} · {SITE_TITLE}</title>{/if}
+	{#if standalone}<title
+			>{v
+				? `${v.modelYear} ${v.make} ${plainName(v.model)}${v.trim ? ` ${v.trim}` : ''}`
+				: `VIN ${shownVin ?? ''}`} · {SITE_TITLE}</title
+		>{/if}
 </svelte:head>
 
-{#snippet row(label: string, value: string, opts: { strong?: boolean; tone?: 'save' | 'markup' } = {})}
+{#snippet row(
+	label: string,
+	value: string,
+	opts: { strong?: boolean; tone?: 'save' | 'markup' } = {}
+)}
 	<div class="row {opts.strong ? 'strong' : ''}">
 		<span>{label}</span>
-		<span class="num value {opts.tone === 'save' ? 'text-savings' : opts.tone === 'markup' ? 'text-markup' : ''}">{value}</span>
+		<span
+			class="num value {opts.tone === 'save'
+				? 'text-savings'
+				: opts.tone === 'markup'
+					? 'text-markup'
+					: ''}"
+		>
+			{value}
+		</span>
 	</div>
 {/snippet}
 
@@ -307,7 +349,12 @@
 >
 	{#snippet actions()}
 		{#if v}
-			<ShareButton url={shareUrl} target="vehicle" message="Link copied" ariaLabel="Share link to this vehicle" />
+			<ShareButton
+				url={shareUrl}
+				target="vehicle"
+				message="Link copied"
+				ariaLabel="Share link to this vehicle"
+			/>
 			<StarButton vehicle={v} />
 		{/if}
 	{/snippet}
@@ -343,34 +390,57 @@
 									aria-hidden={i === active ? undefined : 'true'}
 									inert={i !== active}
 								>
-									<VehicleMedia vehicle={s.vehicle} size="hero" eager={views.length <= 6 || i === active || i === (active + 1) % views.length || i === (active - 1 + views.length) % views.length} />
+									<VehicleMedia
+										vehicle={s.vehicle}
+										size="hero"
+										eager={views.length <= 6 ||
+											i === active ||
+											i === (active + 1) % views.length ||
+											i === (active - 1 + views.length) % views.length}
+									/>
 								</div>
 							{/each}
 						</div>
-						<span class="absolute top-3 left-3 rounded-full bg-surface/85 px-2.5 py-1 text-[0.6875rem] font-semibold tracking-[0.08em] text-ink uppercase shadow-[inset_0_0_0_1px_var(--line)] backdrop-blur">
+						<span
+							class="absolute top-3 left-3 rounded-full bg-surface/85 px-2.5 py-1 text-[0.6875rem] font-semibold tracking-[0.08em] text-ink uppercase shadow-[inset_0_0_0_1px_var(--line)] backdrop-blur"
+						>
 							{v.make}
 						</span>
 						{#if views.length > 1}
-							<button type="button" class="nav nav-prev" aria-label="Previous photo" onclick={() => go(active - 1)}>
+							<button
+								type="button"
+								class="nav nav-prev"
+								aria-label="Previous photo"
+								onclick={() => go(active - 1)}
+							>
 								<ChevronLeft size={18} strokeWidth={2.25} aria-hidden="true" />
 							</button>
-							<button type="button" class="nav nav-next" aria-label="Next photo" onclick={() => go(active + 1)}>
+							<button
+								type="button"
+								class="nav nav-next"
+								aria-label="Next photo"
+								onclick={() => go(active + 1)}
+							>
 								<ChevronRight size={18} strokeWidth={2.25} aria-hidden="true" />
 							</button>
 							<div class="dots" class:compact={views.length > 2}>
 								{#if views.length <= MAX_DOTS}
-										{#each views as g, i (g.url)}
+									{#each views as g, i (g.url)}
 										<button
 											type="button"
 											class="dot"
 											aria-label="Photo {i + 1} of {views.length}: {g.label}"
 											aria-current={active === i ? 'true' : undefined}
 											onclick={() => go(i)}
-										><span></span></button>
+										>
+											<span></span>
+										</button>
 									{/each}
 								{/if}
 								{#if views.length > 2}
-									<span class="count num" class:opt={views.length <= MAX_DOTS} aria-live="polite">{active + 1} / {views.length}</span>
+									<span class="count num" class:opt={views.length <= MAX_DOTS} aria-live="polite">
+										{active + 1} / {views.length}
+									</span>
 								{/if}
 							</div>
 						{/if}
@@ -379,24 +449,41 @@
 
 				<div class="summary">
 					<div>
-						<div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[0.875rem]">
+						<div
+							class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[0.875rem]"
+						>
 							<span class="min-w-0 text-ink-2"><Availability vehicle={v} detailed /></span>
 							{#if v.upstreamDaysOnLot != null}
-								<span class="num text-[0.8125rem] text-ink-3">{v.upstreamDaysOnLot} days on lot</span>
+								<span class="num text-[0.8125rem] text-ink-3">
+									{v.upstreamDaysOnLot} days on lot
+								</span>
 							{/if}
 						</div>
-						{#if standalone && info}<p class="num mt-1 text-[0.8125rem] text-ink-3">{updatedAgo(info.retrievedAt)}</p>{/if}
+						{#if standalone && info}<p class="num mt-1 text-[0.8125rem] text-ink-3">
+								{updatedAgo(info.retrievedAt)}
+							</p>{/if}
 					</div>
 
 					<div>
 						<p class="label-micro">{v.pricing.advertised != null ? 'Dealer price' : 'MSRP'}</p>
 						<p class="flex items-center gap-1.5">
-							<span class="display num text-[2rem] leading-none font-bold">{money(effectivePrice(v))}</span>
-							{#if v.pricing.advertised == null && disclaimer}<Disclaimer text={disclaimer} source={disclaimerSource} />{/if}
+							<span class="display num text-[2rem] leading-none font-bold">
+								{money(effectivePrice(v))}
+							</span>
+							{#if v.pricing.advertised == null && disclaimer}<Disclaimer
+									text={disclaimer}
+									source={disclaimerSource}
+								/>{/if}
 						</p>
 						{#if v.pricing.advertised != null}
 							<p class="num mt-1.5 text-[0.8125rem] text-ink-2">
-								{#if disclaimer}<span class="inline-flex items-center gap-0.5">MSRP {money(v.msrp)}<Disclaimer text={disclaimer} source={disclaimerSource} /></span>{:else}MSRP {money(v.msrp)}{/if}{#if d}<span class={d < 0 ? 'font-semibold text-savings' : 'font-semibold text-markup'}>{` · ${delta(d)} vs MSRP`}</span>{/if}
+								{#if disclaimer}<span class="inline-flex items-center gap-0.5">
+										MSRP {money(v.msrp)}<Disclaimer text={disclaimer} source={disclaimerSource} />
+									</span>{:else}MSRP {money(v.msrp)}{/if}{#if d}<span
+										class={d < 0 ? 'font-semibold text-savings' : 'font-semibold text-markup'}
+									>
+										{` · ${delta(d)} vs MSRP`}
+									</span>{/if}
 							</p>
 						{/if}
 					</div>
@@ -407,8 +494,14 @@
 								<PaintChip swatch={v.exteriorSwatch} size={24} />
 								<span class="min-w-0">
 									<span class="label-micro block">Exterior</span>
-									<span class="block text-[0.875rem] leading-snug font-semibold">{v.exteriorColor}</span>
-									{#if v.exteriorSwatch?.finish}<span class="block text-[0.6875rem] text-ink-3 capitalize">{v.exteriorSwatch.finish}{v.exteriorSwatch.roof ? ' · two-tone' : ''}</span>{/if}
+									<span class="block text-[0.875rem] leading-snug font-semibold">
+										{v.exteriorColor}
+									</span>
+									{#if v.exteriorSwatch?.finish}<span
+											class="block text-[0.6875rem] text-ink-3 capitalize"
+										>
+											{v.exteriorSwatch.finish}{v.exteriorSwatch.roof ? ' · two-tone' : ''}
+										</span>{/if}
 								</span>
 							</div>
 						{/if}
@@ -417,7 +510,9 @@
 								<PaintChip swatch={v.interiorSwatch ? { hex: v.interiorSwatch } : null} size={24} />
 								<span class="min-w-0">
 									<span class="label-micro block">Interior</span>
-									<span class="block text-[0.875rem] leading-snug font-semibold">{v.interiorColor}</span>
+									<span class="block text-[0.875rem] leading-snug font-semibold">
+										{v.interiorColor}
+									</span>
 								</span>
 							</div>
 						{/if}
@@ -475,16 +570,32 @@
 									<p class="display text-[1.0625rem] leading-snug font-semibold">{dealer.name}</p>
 									{#if dealer.address}
 										<p class="text-[0.8125rem] text-ink-2">
-											{dealer.address}{#if !dealer.street && (dealer.precision === 'ZIP' || dealer.precision === 'CITY')}<span class="text-warn">{dealer.precision === 'ZIP' ? ' · Approximate location (ZIP area)' : ' · Approximate location (city area)'}</span>{/if}
+											{dealer.address}{#if !dealer.street && (dealer.precision === 'ZIP' || dealer.precision === 'CITY')}<span
+													class="text-warn"
+												>
+													{dealer.precision === 'ZIP'
+														? ' · Approximate location (ZIP area)'
+														: ' · Approximate location (city area)'}
+												</span>{/if}
 										</p>
 									{/if}
 									{#if (distanceFrom && v.distanceMiles != null) || dealer.phone}
 										<p class="num mt-1 text-[0.8125rem] text-ink-3">
-											{#if distanceFrom && v.distanceMiles != null}{`${miles(v.distanceMiles)} from ${distanceFrom}`}{#if dealer.phone}{' · '}{/if}{/if}{#if dealer.phone}<a class="font-semibold text-ink-2 underline underline-offset-4" href="tel:{dealer.phone.replace(/\D/g, '')}">{dealer.phone}</a>{/if}
+											{#if distanceFrom && v.distanceMiles != null}{`${miles(v.distanceMiles)} from ${distanceFrom}`}{#if dealer.phone}{' · '}{/if}{/if}{#if dealer.phone}<a
+													class="font-semibold text-ink-2 underline underline-offset-4"
+													href="tel:{dealer.phone.replace(/\D/g, '')}"
+												>
+													{dealer.phone}
+												</a>{/if}
 										</p>
 									{/if}
 									{#if dealer.website}
-										<a class="mt-1 inline-flex min-h-11 items-center gap-1.5 text-[0.8125rem] font-semibold text-ink-2 underline underline-offset-4 hover:text-ink" href={dealer.website} target="_blank" rel="noopener noreferrer">
+										<a
+											class="mt-1 inline-flex min-h-11 items-center gap-1.5 text-[0.8125rem] font-semibold text-ink-2 underline underline-offset-4 hover:text-ink"
+											href={dealer.website}
+											target="_blank"
+											rel="noopener noreferrer"
+										>
 											{dealer.website.replace(/^https?:\/\/(www\.)?/, '')}<ExternalLink size={13} />
 										</a>
 									{/if}
@@ -516,7 +627,9 @@
 			{#if status === 'missing'}
 				<div class="gone" role="alert">
 					<p class="display text-[1.375rem] leading-tight font-semibold">
-						{standalone ? 'This vehicle is no longer listed' : 'This vehicle is no longer in the results'}
+						{standalone
+							? 'This vehicle is no longer listed'
+							: 'This vehicle is no longer in the results'}
 					</p>
 					<p class="mt-1 text-ink-3">It may have sold, or the dealer removed the listing.</p>
 					{#if standalone}
@@ -526,8 +639,10 @@
 							onclick={(e) => {
 								e.preventDefault();
 								onclose();
-							}}>Start a search</a
+							}}
 						>
+							Start a search
+						</a>
 					{/if}
 				</div>
 			{:else}
@@ -540,22 +655,47 @@
 		{#if v && (dealerListingUrl || onlineSalesUrl || windowStickerUrl || mapsHref)}
 			<div class="flex flex-wrap gap-2">
 				{#if dealerListingUrl}
-					<a class="btn-volt h-12 min-w-0 flex-1 px-3 text-[0.9375rem] tracking-[0.04em]" href={dealerListingUrl} target="_blank" rel="noopener noreferrer">
+					<a
+						class="btn-volt h-12 min-w-0 flex-1 px-3 text-[0.9375rem] tracking-[0.04em]"
+						href={dealerListingUrl}
+						target="_blank"
+						rel="noopener noreferrer"
+					>
 						Dealer listing <ExternalLink size={16} />
 					</a>
 				{/if}
 				{#if onlineSalesUrl}
-					<a class="{dealerListingUrl ? 'btn-ghost' : 'btn-volt'} h-12 min-w-0 flex-1 px-4" href={onlineSalesUrl} target="_blank" rel="noopener noreferrer">
+					<a
+						class="{dealerListingUrl ? 'btn-ghost' : 'btn-volt'} h-12 min-w-0 flex-1 px-4"
+						href={onlineSalesUrl}
+						target="_blank"
+						rel="noopener noreferrer"
+					>
 						Online purchase <ExternalLink size={16} />
 					</a>
 				{/if}
 				{#if windowStickerUrl}
-					<a class="btn-ghost h-12 flex-1 px-4" href={windowStickerUrl} target="_blank" rel="noopener noreferrer">
-						<FileText size={16} /> {windowStickerIsPdf ? 'Window sticker (PDF)' : 'Window sticker'}
+					<a
+						class="btn-ghost h-12 flex-1 px-4"
+						href={windowStickerUrl}
+						target="_blank"
+						rel="noopener noreferrer"
+					>
+						<FileText size={16} />
+						{windowStickerIsPdf ? 'Window sticker (PDF)' : 'Window sticker'}
 					</a>
 				{/if}
 				{#if mapsHref}
-					<a class="btn-ghost h-12 flex-1 px-4 {dealerListingUrl || onlineSalesUrl || windowStickerUrl ? '' : 'basis-full'}" href={mapsHref} target="_blank" rel="noopener noreferrer">
+					<a
+						class="btn-ghost h-12 flex-1 px-4 {dealerListingUrl ||
+						onlineSalesUrl ||
+						windowStickerUrl
+							? ''
+							: 'basis-full'}"
+						href={mapsHref}
+						target="_blank"
+						rel="noopener noreferrer"
+					>
 						<Navigation size={16} /> Directions
 					</a>
 				{/if}

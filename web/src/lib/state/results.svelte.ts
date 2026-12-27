@@ -89,8 +89,7 @@ export const effectivePrice = (v: UiVehicle): number | null => v.pricing.adverti
 export const priceDelta = (v: UiVehicle): number | null =>
 	v.pricing.advertised != null && v.msrp != null ? v.pricing.advertised - v.msrp : null;
 
-export const dealerKey = (v: UiVehicle): string =>
-	v.dealerCode ?? `${v.makeSlug}:${v.dealer.code}`;
+export const dealerKey = (v: UiVehicle): string => v.dealerCode ?? `${v.makeSlug}:${v.dealer.code}`;
 
 export const buildKey = (v: UiVehicle): string =>
 	`${v.modelYear}|${v.modelKey}|${v.trim ?? ''}|${v.drivetrain}|${v.exteriorColor ?? ''}`;
@@ -133,7 +132,8 @@ const byDistance: Cmp = (a, b) => nullsLast(a.distanceMiles, b.distanceMiles);
 /** One sorter per SortKey and direction. */
 export const SORTERS: Record<SortKey, (dir: SortDir) => Cmp> = {
 	distance: (d) => (a, b) =>
-		nullsLast(a.distanceMiles, b.distanceMiles, d) || nullsLast(effectivePrice(a), effectivePrice(b)),
+		nullsLast(a.distanceMiles, b.distanceMiles, d) ||
+		nullsLast(effectivePrice(a), effectivePrice(b)),
 	price: (d) => (a, b) => nullsLast(effectivePrice(a), effectivePrice(b), d) || byDistance(a, b),
 	savings: (d) => (a, b) => nullsLast(priceDelta(a), priceDelta(b), d) || byDistance(a, b),
 	stock: (d) => (a, b) =>
@@ -143,10 +143,18 @@ export const SORTERS: Record<SortKey, (dir: SortDir) => Cmp> = {
 	year: (d) => (a, b) =>
 		(b.modelYear - a.modelYear) * d || nullsLast(effectivePrice(a), effectivePrice(b)),
 	vehicle: (d) => (a, b) =>
-		str(`${a.modelKey} ${a.modelYear} ${a.trim ?? ''}`, `${b.modelKey} ${b.modelYear} ${b.trim ?? ''}`, d),
+		str(
+			`${a.modelKey} ${a.modelYear} ${a.trim ?? ''}`,
+			`${b.modelKey} ${b.modelYear} ${b.trim ?? ''}`,
+			d
+		),
 	color: (d) => (a, b) => str(a.exteriorColor, b.exteriorColor, d),
 	drive: (d) => (a, b) =>
-		str(a.drivetrain === 'UNKNOWN' ? null : a.drivetrain, b.drivetrain === 'UNKNOWN' ? null : b.drivetrain, d),
+		str(
+			a.drivetrain === 'UNKNOWN' ? null : a.drivetrain,
+			b.drivetrain === 'UNKNOWN' ? null : b.drivetrain,
+			d
+		),
 	dealer: (d) => (a, b) => str(a.dealer.name, b.dealer.name, d) || byDistance(a, b)
 };
 
@@ -232,8 +240,7 @@ export class ResultsState {
 
 	/** Every selected model failed to fetch. */
 	allFailed = $derived(
-		this.query.models.length > 0 &&
-			this.query.models.every((k) => this.loads[k]?.state === 'error')
+		this.query.models.length > 0 && this.query.models.every((k) => this.loads[k]?.state === 'error')
 	);
 
 	/** Mixed disabled + failed outcome where zero models succeeded (never renders filter EmptyState). */
@@ -255,7 +262,8 @@ export class ResultsState {
 
 	/** Multi-make partial failure: models that failed while the overall search is not all-failed. */
 	partialFailedModels = $derived.by(() => {
-		if (this.allFailed || this.allNonReadyFailed) return [] as { key: string; error: ApiErrorInfo }[];
+		if (this.allFailed || this.allNonReadyFailed)
+			return [] as { key: string; error: ApiErrorInfo }[];
 		const out: { key: string; error: ApiErrorInfo }[] = [];
 		for (const key of this.query.models) {
 			const load = this.loads[key];
@@ -684,7 +692,9 @@ export class ResultsState {
 		this.focusModel = decoded.focusModel;
 	}
 
-	buildUrl(extras: { vin?: string | null; pins?: readonly string[] | null; compare?: boolean } = {}): string {
+	buildUrl(
+		extras: { vin?: string | null; pins?: readonly string[] | null; compare?: boolean } = {}
+	): string {
 		return buildResultsUrl({
 			models: this.query.models,
 			zip: this.query.zip,

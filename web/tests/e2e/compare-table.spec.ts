@@ -136,7 +136,10 @@ test.describe('CompareTable VIN column, narrow Drive, and default-closed Filters
 				expect(metrics.vinFullyVisible, `VIN fully visible @${vp.width}`).toBe(true);
 				expect(metrics.vinClipped, `VIN not clipped @${vp.width}`).toBe(false);
 				expect(metrics.vinHeightDelta, `VIN stays single-line @${vp.width}`).toBeLessThanOrEqual(2);
-				expect(metrics.priceSubHeight, `Price sub-line stays single-line @${vp.width}`).toBeLessThanOrEqual(26);
+				expect(
+					metrics.priceSubHeight,
+					`Price sub-line stays single-line @${vp.width}`
+				).toBeLessThanOrEqual(26);
 
 				// Drive heading is narrowed to content with full Drivetrain a11y metadata.
 				const driveHeader = metrics.headers.find((h) => h.label === 'Drive');
@@ -227,10 +230,12 @@ test.describe('CompareTable VIN column, narrow Drive, and default-closed Filters
 				await page.route(/\/api\/v1\/inventory\//, async (route) => {
 					const res = await route.fetch();
 					const body = await res.json();
-					body.vehicles.forEach((v: { msrp: number; pricing: { advertised: number | null } }, i: number) => {
-						v.msrp = 100_390 + i;
-						v.pricing.advertised = i % 2 ? 85_448 : 95_448;
-					});
+					body.vehicles.forEach(
+						(v: { msrp: number; pricing: { advertised: number | null } }, i: number) => {
+							v.msrp = 100_390 + i;
+							v.pricing.advertised = i % 2 ? 85_448 : 95_448;
+						}
+					);
 					if (disclaimer) body.meta.disclaimers = ['MSRP excludes destination and dealer fees.'];
 					await route.fulfill({ response: res, json: body });
 				});
@@ -241,7 +246,9 @@ test.describe('CompareTable VIN column, narrow Drive, and default-closed Filters
 
 				const cells = await page.evaluate(() =>
 					[...document.querySelectorAll('tbody td.col-price')].map((td) => {
-						const sub = (td.querySelector('.badge') as HTMLElement).closest('.mt-0\\.5') as HTMLElement;
+						const sub = (td.querySelector('.badge') as HTMLElement).closest(
+							'.mt-0\\.5'
+						) as HTMLElement;
 						const tdR = td.getBoundingClientRect();
 						const contentRight = tdR.right - parseFloat(getComputedStyle(td).paddingRight);
 						const rights = [...sub.children].map((c) => c.getBoundingClientRect().right);
@@ -257,7 +264,8 @@ test.describe('CompareTable VIN column, narrow Drive, and default-closed Filters
 				for (const c of cells) {
 					expect(c.hasDisclaimer, `"${c.text}" disclaimer shown @${width}`).toBe(disclaimer);
 					expect(c.overflow, `"${c.text}" fits @${width}`).toBeLessThanOrEqual(0.5);
-					if (!disclaimer) expect(c.height, `"${c.text}" stays on one line @${width}`).toBeLessThanOrEqual(26);
+					if (!disclaimer)
+						expect(c.height, `"${c.text}" stays on one line @${width}`).toBeLessThanOrEqual(26);
 				}
 			});
 		}
@@ -282,14 +290,18 @@ test.describe('CompareTable VIN column, narrow Drive, and default-closed Filters
 		const audit = await page.evaluate(() => {
 			const row = document.querySelector('tbody tr') as HTMLTableRowElement;
 			const vehicleTd = row.querySelector('td.col-vehicle') as HTMLElement;
-			const vehicleLines = [...vehicleTd.querySelectorAll('span.block')].map((el) => el.textContent?.trim() ?? '');
+			const vehicleLines = [...vehicleTd.querySelectorAll('span.block')].map(
+				(el) => el.textContent?.trim() ?? ''
+			);
 			const vinTd = row.querySelector('td.col-vin') as HTMLElement;
 			const vinEl = vinTd.querySelector('[data-table-vin]') as HTMLElement;
 			const vinCs = getComputedStyle(vinEl);
 
 			const colorTd = row.querySelector('td.col-color') as HTMLElement;
 			const colorGrid = colorTd.querySelector('.color-grid') as HTMLElement;
-			const microLabels = [...colorGrid.querySelectorAll('.label-micro')].map((el) => el.textContent?.trim());
+			const microLabels = [...colorGrid.querySelectorAll('.label-micro')].map((el) =>
+				el.textContent?.trim()
+			);
 			const chips = [...colorGrid.querySelectorAll('.chip')].map((el) => {
 				const r = el.getBoundingClientRect();
 				return { w: Math.round(r.width), h: Math.round(r.height), left: r.left };
@@ -323,7 +335,12 @@ test.describe('CompareTable VIN column, narrow Drive, and default-closed Filters
 				if (el.children.length > 0) continue;
 				const txt = el.textContent?.trim();
 				if (!txt) continue;
-				if (el.closest('.label-micro') || el.closest('.sr-only') || el.classList.contains('sr-only')) continue;
+				if (
+					el.closest('.label-micro') ||
+					el.closest('.sr-only') ||
+					el.classList.contains('sr-only')
+				)
+					continue;
 				const fs = parseFloat(getComputedStyle(el).fontSize);
 				if (fs < 12.9) {
 					undersized.push({ text: txt, fontSize: fs });
@@ -337,7 +354,10 @@ test.describe('CompareTable VIN column, narrow Drive, and default-closed Filters
 				vinFontFamily: vinCs.fontFamily,
 				vinFontSize: parseFloat(vinCs.fontSize),
 				vinWhiteSpace: vinCs.whiteSpace,
-				vinUserSelect: vinCs.userSelect || (vinCs as CSSStyleDeclaration & { webkitUserSelect?: string }).webkitUserSelect || '',
+				vinUserSelect:
+					vinCs.userSelect ||
+					(vinCs as CSSStyleDeclaration & { webkitUserSelect?: string }).webkitUserSelect ||
+					'',
 				vinInsideButton: !!vinEl.closest('button'),
 				vinHasCopyButton: !!vinTd.querySelector('button'),
 				microLabels,
@@ -474,7 +494,10 @@ test.describe('CompareTable VIN column, narrow Drive, and default-closed Filters
 			await installOfflineRoutes(freshPage);
 			await freshPage.goto('/inventory/hyundai/ioniq-5?zip=90210&radius=25&view=table');
 			await expect(freshPage.locator('table tbody tr').first()).toBeVisible();
-			await expect(freshPage.locator('[data-filters-toggle]')).toHaveAttribute('aria-expanded', 'false');
+			await expect(freshPage.locator('[data-filters-toggle]')).toHaveAttribute(
+				'aria-expanded',
+				'false'
+			);
 			await expect(freshPage.locator('#filters-sidebar')).toBeHidden();
 		} finally {
 			await freshCtx.close();
@@ -508,7 +531,9 @@ test.describe('CompareTable VIN column, narrow Drive, and default-closed Filters
 			const pPage = await phoneCtx.newPage();
 			await installOfflineRoutes(pPage);
 			await pPage.goto('/inventory/hyundai/ioniq-5?zip=90210&radius=25&view=table');
-			await expect(pPage.getByRole('list', { name: 'Vehicles' }).locator('li').first()).toBeVisible();
+			await expect(
+				pPage.getByRole('list', { name: 'Vehicles' }).locator('li').first()
+			).toBeVisible();
 			const pToggle = pPage.locator('[data-filters-toggle]');
 			await expect(pToggle).toHaveAttribute('aria-expanded', 'false');
 			await pToggle.click();

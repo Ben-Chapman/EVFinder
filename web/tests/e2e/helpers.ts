@@ -70,10 +70,13 @@ export async function pinLandingModel(page: Page, modelKey = 'hyundai/ioniq-5'):
 	expect(idx, `${modelKey} is a selectable model with photos`).toBeGreaterThanOrEqual(0);
 	// Pinned only while the document is on `/` (the landing draw); every other route keeps the real
 	// Math.random so libraries that rely on it (maplibre) behave normally.
-	await page.addInitScript((r) => {
-		const real = Math.random.bind(Math);
-		Math.random = () => (location.pathname === '/' ? r : real());
-	}, (idx + 0.5) / pool.length);
+	await page.addInitScript(
+		(r) => {
+			const real = Math.random.bind(Math);
+			Math.random = () => (location.pathname === '/' ? r : real());
+		},
+		(idx + 0.5) / pool.length
+	);
 }
 
 /**
@@ -171,7 +174,8 @@ export async function findHorizontalOverflow(page: Page): Promise<{
 
 		try {
 			const vw = window.visualViewport?.width ?? document.documentElement.clientWidth;
-			const docOverflow = document.documentElement.scrollWidth - document.documentElement.clientWidth;
+			const docOverflow =
+				document.documentElement.scrollWidth - document.documentElement.clientWidth;
 			const bodyOverflow = document.body.scrollWidth - document.body.clientWidth;
 			const offenders: OverflowOffender[] = [];
 
@@ -203,7 +207,9 @@ export async function findHorizontalOverflow(page: Page): Promise<{
 
 				const isFixed = cs.position === 'fixed';
 				if (!isFixed && isInsideFittingAncestor(el, SCROLLERS)) continue;
-				const isTransformed = [cs.transform, cs.scale, cs.translate, cs.rotate].some((v) => v && v !== 'none');
+				const isTransformed = [cs.transform, cs.scale, cs.translate, cs.rotate].some(
+					(v) => v && v !== 'none'
+				);
 				if (!isFixed && isTransformed && isInsideFittingAncestor(el, CLIPPERS)) continue;
 
 				if (rect.left < -0.5 || rect.right > vw + 0.5) {
@@ -277,7 +283,9 @@ export async function assertNoFocusZoomAndMinFontSize(page: Page, context: strin
 			scale: window.visualViewport?.scale ?? 1,
 			scrollX: window.scrollX
 		}));
-		expect(vp.scale, `${context}: visualViewport.scale stays 1 after focusing control #${i}`).toBe(1);
+		expect(vp.scale, `${context}: visualViewport.scale stays 1 after focusing control #${i}`).toBe(
+			1
+		);
 		expect(vp.scrollX, `${context}: scrollX stays 0 after focusing control #${i}`).toBe(0);
 		await assertZeroHorizontalOverflow(page, `${context}:focused-control#${i}`);
 	}

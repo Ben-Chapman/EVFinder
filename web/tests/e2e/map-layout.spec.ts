@@ -126,7 +126,9 @@ test.describe('Map view full-width default and Dealers · N toggle', () => {
 				panelBoxOpen.y,
 				`Dealer panel y=${panelBoxOpen.y} should be BELOW map bottom=${stageBoxOpen.y + stageBoxOpen.height}`
 			).toBeGreaterThanOrEqual(stageBoxOpen.y + stageBoxOpen.height - 2);
-			expect(stageBoxOpen.height, 'Phone map keeps usable height >= 260px').toBeGreaterThanOrEqual(260);
+			expect(stageBoxOpen.height, 'Phone map keeps usable height >= 260px').toBeGreaterThanOrEqual(
+				260
+			);
 			expect(Math.abs(stageBoxOpen.width - bodyBoxOpen.width)).toBeLessThanOrEqual(2);
 			if (hasCanvas) {
 				await expect

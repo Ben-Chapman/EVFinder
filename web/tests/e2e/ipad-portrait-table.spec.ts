@@ -82,8 +82,13 @@ test.describe('iPad portrait CompareTable layout & sticky vehicle column (WebKit
 			expect(stickyCheck.overflowX).toBe('auto');
 			expect(stickyCheck.canScroll, `table scrolls inside container @${vp.name}`).toBe(true);
 			expect(stickyCheck.afterScrollLeft).toBeGreaterThan(20);
-			expect(stickyCheck.vehicleDelta, `vehicle column stays pinned @${vp.name}`).toBeLessThanOrEqual(1);
-			expect(stickyCheck.colorShift, `non-sticky column scrolls left @${vp.name}`).toBeGreaterThan(20);
+			expect(
+				stickyCheck.vehicleDelta,
+				`vehicle column stays pinned @${vp.name}`
+			).toBeLessThanOrEqual(1);
+			expect(stickyCheck.colorShift, `non-sticky column scrolls left @${vp.name}`).toBeGreaterThan(
+				20
+			);
 
 			// Filters starts closed on tablet portrait and its toggle meets the 44px target height.
 			const filtersToggle = page.locator('[data-filters-toggle]');
@@ -94,7 +99,9 @@ test.describe('iPad portrait CompareTable layout & sticky vehicle column (WebKit
 			// All 7 column headings (including Drive and far-right VIN) stay strictly single-line at 14px,
 			// and VIN renders in its own far-right column at 13px site sans.
 			const headerAudit = await page.evaluate(() => {
-				const vinEl = document.querySelector('tbody td.col-vin [data-table-vin]') as HTMLElement | null;
+				const vinEl = document.querySelector(
+					'tbody td.col-vin [data-table-vin]'
+				) as HTMLElement | null;
 				const vehicleVin = document.querySelector('tbody td.col-vehicle [data-table-vin]');
 				return {
 					headers: [...document.querySelectorAll('thead th .th-label')].map((el) => {
@@ -115,7 +122,10 @@ test.describe('iPad portrait CompareTable layout & sticky vehicle column (WebKit
 			expect(headerAudit.headers.map((h) => h.label)).toContain('Drive');
 			expect(headerAudit.headers[headerAudit.headers.length - 1].label).toBe('VIN');
 			for (const h of headerAudit.headers) {
-				expect(Math.abs(h.h - h.lh), `tablet heading "${h.label}" single-line @${vp.name}`).toBeLessThanOrEqual(1.5);
+				expect(
+					Math.abs(h.h - h.lh),
+					`tablet heading "${h.label}" single-line @${vp.name}`
+				).toBeLessThanOrEqual(1.5);
 			}
 			expect(headerAudit.vinInVehicle).toBe(false);
 			expect(headerAudit.vinText).toMatch(/^[A-HJ-NPR-Z0-9]{17}$/);

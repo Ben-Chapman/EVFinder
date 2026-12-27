@@ -168,7 +168,9 @@ test.describe('Audi e-tron core E2E journeys', () => {
 
 	test('Sportback model reaches inventory search', async ({ page }) => {
 		await installOfflineRoutes(page);
-		const response = page.waitForResponse((res) => res.url().includes('/api/v1/inventory/audi/sq6-sportback-etron'));
+		const response = page.waitForResponse((res) =>
+			res.url().includes('/api/v1/inventory/audi/sq6-sportback-etron')
+		);
 		await page.goto('/inventory/audi/sq6-sportback-etron?zip=90210&radius=25');
 		expect((await response).status()).toBe(200);
 		await expect(page.getByRole('heading', { name: /No Inventory Available/i })).toBeVisible();

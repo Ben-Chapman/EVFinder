@@ -3,7 +3,11 @@
 
 	// Flat paint chip: the listing's color as an example swatch (no gloss; the finish is named in text where
 	// it matters), with an optional two-tone roof.
-	let { swatch, size = 16, class: klass = '' }: { swatch: Pick<Swatch, 'hex' | 'roof'> | null; size?: number; class?: string } = $props();
+	let {
+		swatch,
+		size = 16,
+		class: klass = ''
+	}: { swatch: Pick<Swatch, 'hex' | 'roof'> | null; size?: number; class?: string } = $props();
 </script>
 
 {#if swatch}

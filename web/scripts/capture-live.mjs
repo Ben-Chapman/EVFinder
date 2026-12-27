@@ -65,7 +65,11 @@ const pickHyundai = (v) => ({
 	msrp: v.msrp,
 	dealerInternetPrice: v.dealerInternetPrice,
 	freight: v.freights?.[0]?.price ?? null,
-	addOns: (v.addOns ?? []).map((a) => ({ code: a.accessoryCode, name: a.accessoryName, price: a.price })),
+	addOns: (v.addOns ?? []).map((a) => ({
+		code: a.accessoryCode,
+		name: a.accessoryName,
+		price: a.price
+	})),
 	inventoryStatusCode: v.inventoryStatusCode,
 	plannedDeliveryDate: v.plannedDeliveryDate,
 	createDate: v.createDate,
@@ -110,7 +114,11 @@ async function captureHyundai() {
 		if (!dealerDirectory.length) {
 			dealerDirectory = json.filters.filters
 				.find((f) => f.filterTags === 'dealers')
-				.options.map((o) => ({ code: o.code, name: o.displayName, distance: o.distanceFromOrigin }));
+				.options.map((o) => ({
+					code: o.code,
+					name: o.displayName,
+					distance: o.distanceFromOrigin
+				}));
 		}
 		console.log('hyundai', year, dealer, json.data.items.length, '/', json.data.total);
 		await sleep(700);
@@ -122,7 +130,14 @@ async function captureHyundai() {
 		totals[year] = json.data.total;
 		await sleep(700);
 	}
-	return { capturedAt: new Date().toISOString(), zip: ZIP, radius: RADIUS, totals, dealerDirectory, items };
+	return {
+		capturedAt: new Date().toISOString(),
+		zip: ZIP,
+		radius: RADIUS,
+		totals,
+		dealerDirectory,
+		items
+	};
 }
 
 async function captureKia() {

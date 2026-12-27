@@ -26,7 +26,9 @@
 </script>
 
 {#snippet pill(extraClass: string)}
-	<span class="badge {badge.tone} {extraClass}">{#if badge.sr}<span class="sr-only">{badge.sr}</span>{/if}{badge.label}</span>
+	<span class="badge {badge.tone} {extraClass}">
+		{#if badge.sr}<span class="sr-only">{badge.sr}</span>{/if}{badge.label}
+	</span>
 {/snippet}
 
 {#if withWrapper}

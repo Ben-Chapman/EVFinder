@@ -41,5 +41,11 @@
 
 <Landing deterministic />
 {#if isVin(vin)}
-	<VinDrawer vin={dismissed ? null : vin} lookup={{ make, ref }} standalone onclose={() => (dismissed = true)} onclosed={leave} />
+	<VinDrawer
+		vin={dismissed ? null : vin}
+		lookup={{ make, ref }}
+		standalone
+		onclose={() => (dismissed = true)}
+		onclosed={leave}
+	/>
 {/if}

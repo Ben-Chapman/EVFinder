@@ -4,7 +4,11 @@
 	import { plainName } from '#lib/url/codec.ts';
 
 	// Real model photography thumbnail; typographic plate when the catalog has no photo yet.
-	let { model, class: klass = '', eager = false }: { model: CatalogModel; class?: string; eager?: boolean } = $props();
+	let {
+		model,
+		class: klass = '',
+		eager = false
+	}: { model: CatalogModel; class?: string; eager?: boolean } = $props();
 	// Wide scenes leave the car small at thumbnail size: scale the photo up around its focus point.
 	// A catalog `zoom` on the photo overrides this (1 = none).
 	const THUMB_ZOOM = 1.3;
@@ -21,7 +25,8 @@
 				alt=""
 				loading={eager ? 'eager' : 'lazy'}
 				decoding="async"
-				style="object-position: {photo.focus}; transform-origin: {photo.focus}; transform: scale({photo.zoom ?? THUMB_ZOOM})"
+				style="object-position: {photo.focus}; transform-origin: {photo.focus}; transform: scale({photo.zoom ??
+					THUMB_ZOOM})"
 				class="size-full object-cover"
 			/>
 		</picture>
@@ -55,7 +60,8 @@
 		text-transform: uppercase;
 		color: var(--ink-3);
 		background:
-			repeating-linear-gradient(90deg, var(--tick) 0 1px, transparent 1px 8px) bottom / 100% 5px no-repeat,
+			repeating-linear-gradient(90deg, var(--tick) 0 1px, transparent 1px 8px) bottom / 100% 5px
+				no-repeat,
 			linear-gradient(180deg, var(--surface-2), var(--bg-sunken));
 	}
 	.plate.long {

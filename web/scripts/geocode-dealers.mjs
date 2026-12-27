@@ -80,9 +80,18 @@ for (const [key, q, precision, fallback] of DEALERS) {
 			? new URLSearchParams({ postalcode: q, country: 'us', format: 'jsonv2', limit: '1' })
 			: new URLSearchParams({ q, countrycodes: 'us', format: 'jsonv2', limit: '1' })
 	);
-	if (!hit && fallback) hit = await geocode(new URLSearchParams({ q: fallback, countrycodes: 'us', format: 'jsonv2', limit: '1' }));
+	if (!hit && fallback)
+		hit = await geocode(
+			new URLSearchParams({ q: fallback, countrycodes: 'us', format: 'jsonv2', limit: '1' })
+		);
 	out[key] = hit
-		? { lat: +(+hit.lat).toFixed(5), lng: +(+hit.lon).toFixed(5), precision, query: q, label: hit.display_name }
+		? {
+				lat: +(+hit.lat).toFixed(5),
+				lng: +(+hit.lon).toFixed(5),
+				precision,
+				query: q,
+				label: hit.display_name
+			}
 		: null;
 	console.log(key, hit ? `${hit.lat},${hit.lon}` : 'MISS');
 }

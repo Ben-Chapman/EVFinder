@@ -24,7 +24,20 @@ const usd = new Intl.NumberFormat('en-US', {
 	maximumFractionDigits: 0
 });
 const int = new Intl.NumberFormat('en-US');
-const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'] as const;
+const MONTHS = [
+	'Jan',
+	'Feb',
+	'Mar',
+	'Apr',
+	'May',
+	'Jun',
+	'Jul',
+	'Aug',
+	'Sep',
+	'Oct',
+	'Nov',
+	'Dec'
+] as const;
 
 export const money = (n: number | null | undefined): string =>
 	n == null || !Number.isFinite(n) ? 'N/A' : usd.format(Math.round(n));

@@ -87,7 +87,10 @@ for (const gm of GM_MAKES) {
 			await page.locator('[data-model-picker]').click();
 			await pickerSearch.fill(gm.model);
 			await page
-				.getByRole('button', { pressed: false, name: new RegExp(`^${gm.make} ${gm.model}(?!-)\\b`) })
+				.getByRole('button', {
+					pressed: false,
+					name: new RegExp(`^${gm.make} ${gm.model}(?!-)\\b`)
+				})
 				.first()
 				.click();
 			// Drop every preselected vehicle except the one under test (the default model may share the make).
@@ -121,7 +124,10 @@ for (const gm of GM_MAKES) {
 			await page.getByRole('tab', { name: 'Builds' }).click();
 			await expect(page).toHaveURL(/view=builds/);
 			const cardImg = page.locator('.media.card img.render').first();
-			await expect(cardImg).toHaveAttribute('src', new RegExp(`^https://${gm.imageHost.replace(/\./g, '\\.')}/`));
+			await expect(cardImg).toHaveAttribute(
+				'src',
+				new RegExp(`^https://${gm.imageHost.replace(/\./g, '\\.')}/`)
+			);
 
 			// Map view: origin marker and ZIP-precision dealer pins.
 			await page.getByRole('tab', { name: 'Map' }).click();

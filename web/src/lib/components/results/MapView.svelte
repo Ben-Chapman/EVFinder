@@ -89,9 +89,15 @@
 
 	const focusedVehicles = $derived(results.dealerFocus ? results.sorted : []);
 	const listDealers = $derived(
-		[...results.mapDealers].sort((a, b) => (a.vehicles[0].distanceMiles ?? 0) - (b.vehicles[0].distanceMiles ?? 0))
+		[...results.mapDealers].sort(
+			(a, b) => (a.vehicles[0].distanceMiles ?? 0) - (b.vehicles[0].distanceMiles ?? 0)
+		)
 	);
-	const focusedDealers = $derived(results.dealerFocus ? results.mapDealers.filter((d) => results.dealerFocus!.includes(d.key)) : []);
+	const focusedDealers = $derived(
+		results.dealerFocus
+			? results.mapDealers.filter((d) => results.dealerFocus!.includes(d.key))
+			: []
+	);
 	// Phone legend: what each searched model puts on the map (no-totals makes show their nearest window).
 	const modelCounts = $derived(
 		results.query.models.map((key) => {
@@ -99,7 +105,10 @@
 			return {
 				key,
 				name: entry ? plainName(entry.model) : key,
-				n: results.mapDealers.reduce((sum, d) => sum + d.vehicles.filter((v) => v.modelKey === key).length, 0),
+				n: results.mapDealers.reduce(
+					(sum, d) => sum + d.vehicles.filter((v) => v.modelKey === key).length,
+					0
+				),
 				totals: results.metaFor(key)?.totalsAllowed ?? true
 			};
 		})
@@ -113,7 +122,11 @@
 			const t = (i / steps) * 2 * Math.PI;
 			coords.push([lng + dLng * Math.cos(t), lat + dLat * Math.sin(t)]);
 		}
-		return { type: 'Feature' as const, properties: {}, geometry: { type: 'Polygon' as const, coordinates: [coords] } };
+		return {
+			type: 'Feature' as const,
+			properties: {},
+			geometry: { type: 'Polygon' as const, coordinates: [coords] }
+		};
 	}
 
 	const EMPTY_FC = { type: 'FeatureCollection' as const, features: [] };
@@ -158,12 +171,21 @@
 			return;
 		}
 		map.addSource('radius', { type: 'geojson', data });
-		map.addLayer({ id: 'radius-fill', type: 'fill', source: 'radius', paint: { 'fill-color': '#70e000', 'fill-opacity': 0.06 } });
+		map.addLayer({
+			id: 'radius-fill',
+			type: 'fill',
+			source: 'radius',
+			paint: { 'fill-color': '#70e000', 'fill-opacity': 0.06 }
+		});
 		map.addLayer({
 			id: 'radius-line',
 			type: 'line',
 			source: 'radius',
-			paint: { 'line-color': theme.current === 'dark' ? '#70e000' : '#1f7a00', 'line-width': 1.5, 'line-dasharray': [3, 2] }
+			paint: {
+				'line-color': theme.current === 'dark' ? '#70e000' : '#1f7a00',
+				'line-width': 1.5,
+				'line-dasharray': [3, 2]
+			}
 		});
 	}
 
@@ -201,13 +223,24 @@
 		for (const pt of pts) {
 			const c = out.find((c) => Math.hypot(c.p.x - pt.p.x, c.p.y - pt.p.y) < 44);
 			if (c) c.members.push(pt.d);
-			else out.push({ id: '', p: pt.p, lngLat: [pt.d.dealer.geo!.lon, pt.d.dealer.geo!.lat], members: [pt.d] });
+			else
+				out.push({
+					id: '',
+					p: pt.p,
+					lngLat: [pt.d.dealer.geo!.lon, pt.d.dealer.geo!.lat],
+					members: [pt.d]
+				});
 		}
-		for (const c of out) c.id = c.members.map((m) => m.key).sort().join('+');
+		for (const c of out)
+			c.id = c.members
+				.map((m) => m.key)
+				.sort()
+				.join('+');
 		clusters = out.map(({ id, lngLat, members }) => ({ id, lngLat, members }));
 	}
 
-	const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+	const esc = (s: string) =>
+		s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 
 	function pinState(c: Cluster) {
 		let onLot = 0;
@@ -227,7 +260,8 @@
 	// One Volt language for every make: solid = something on the lot, hollow = arriving only.
 	function renderPin(el: HTMLButtonElement, c: Cluster) {
 		const s = pinState(c);
-		const focused = !!results.dealerFocus && c.members.every((m) => results.dealerFocus!.includes(m.key));
+		const focused =
+			!!results.dealerFocus && c.members.every((m) => results.dealerFocus!.includes(m.key));
 		el.classList.add('evf-pin');
 		el.classList.toggle('solid', s.onLot > 0);
 		el.classList.toggle('hollow', s.onLot === 0);
@@ -278,13 +312,17 @@
 				const keys = c.members.map((m) => m.key);
 				el.addEventListener('click', (e) => {
 					e.stopPropagation();
-					const same = results.dealerFocus?.length === keys.length && keys.every((k) => results.dealerFocus!.includes(k));
+					const same =
+						results.dealerFocus?.length === keys.length &&
+						keys.every((k) => results.dealerFocus!.includes(k));
 					results.dealerFocus = same ? null : keys;
 					if (!same && !mapDealersPanel.open) mapDealersPanel.set(true);
 				});
 				el.addEventListener('mouseenter', () => (hovered = keys[0]));
 				el.addEventListener('mouseleave', () => (hovered = null));
-				const marker = new MarkerCtor({ element: el, anchor: 'bottom' }).setLngLat(c.lngLat).addTo(map);
+				const marker = new MarkerCtor({ element: el, anchor: 'bottom' })
+					.setLngLat(c.lngLat)
+					.addTo(map);
 				entry = { marker, el };
 				markers.set(c.id, entry);
 			}
@@ -433,7 +471,12 @@
 
 	function focusDealer(d: DealerEntry) {
 		results.dealerFocus = [d.key];
-		if (map && d.dealer.geo) map.easeTo({ center: [d.dealer.geo.lon, d.dealer.geo.lat], zoom: Math.max(map.getZoom(), 11), duration: 450 });
+		if (map && d.dealer.geo)
+			map.easeTo({
+				center: [d.dealer.geo.lon, d.dealer.geo.lat],
+				zoom: Math.max(map.getZoom(), 11),
+				duration: 450
+			});
 	}
 
 	const dealerCounts = (d: DealerEntry) => {
@@ -446,12 +489,22 @@
 
 {#snippet vehicleRow(v: UiVehicle)}
 	<li class="flex items-center rounded-md bg-surface-2">
-		<button type="button" class="flex min-h-12 min-w-0 flex-1 items-center gap-2 px-2.5 py-1.5 text-left" onclick={() => (results.selected = v)}>
+		<button
+			type="button"
+			class="flex min-h-12 min-w-0 flex-1 items-center gap-2 px-2.5 py-1.5 text-left"
+			onclick={() => (results.selected = v)}
+		>
 			<PaintChip swatch={v.exteriorSwatch} size={14} />
 			<span class="min-w-0 flex-1">
 				<span class="flex items-center gap-1.5 text-[0.875rem] font-semibold">
-					<span class="min-w-0 truncate"><span class="num text-ink-3">{v.modelYear}</span> {plainName(v.model)} {v.trim ?? ''}</span>
-					{#if v.drivetrain !== 'UNKNOWN'}<span class="drive-tag shrink-0">{v.drivetrain}</span>{/if}
+					<span class="min-w-0 truncate">
+						<span class="num text-ink-3">{v.modelYear}</span>
+						{plainName(v.model)}
+						{v.trim ?? ''}
+					</span>
+					{#if v.drivetrain !== 'UNKNOWN'}<span class="drive-tag shrink-0">
+							{v.drivetrain}
+						</span>{/if}
 				</span>
 				<span class="mt-0.5 flex items-center gap-1 text-[0.75rem] text-ink-3">
 					<Availability vehicle={v} />
@@ -472,14 +525,26 @@
 	{#if results.dealerFocus}
 		<div class="flex items-center justify-between gap-2 px-1 pb-2">
 			<div class="min-w-0">
-				<p class="label-micro truncate">{[...new Set(focusedDealers.map((d) => d.make))].join(' · ')}</p>
+				<p class="label-micro truncate">
+					{[...new Set(focusedDealers.map((d) => d.make))].join(' · ')}
+				</p>
 				<p class="truncate text-[0.8125rem] text-ink-2">
-					<b class="text-ink">{plural(focusedVehicles.length, 'vehicle')}</b> at {focusedDealers.map((d) => d.dealer.name).join(', ') || 'selected dealer'}
+					<b class="text-ink">{plural(focusedVehicles.length, 'vehicle')}</b> at {focusedDealers
+						.map((d) => d.dealer.name)
+						.join(', ') || 'selected dealer'}
 				</p>
 			</div>
-			<button type="button" class="chip-toggle shrink-0" onclick={() => (results.dealerFocus = null)}>All dealers</button>
+			<button
+				type="button"
+				class="chip-toggle shrink-0"
+				onclick={() => (results.dealerFocus = null)}
+			>
+				All dealers
+			</button>
 		</div>
-		<ul class="grid grid-cols-1 gap-1">{#each focusedVehicles as v (v.vin)}{@render vehicleRow(v)}{/each}</ul>
+		<ul class="grid grid-cols-1 gap-1">
+			{#each focusedVehicles as v (v.vin)}{@render vehicleRow(v)}{/each}
+		</ul>
 	{:else if listDealers.length === 0}
 		<EmptyState />
 	{:else}
@@ -488,14 +553,19 @@
 				<li>
 					<button
 						type="button"
-						class="dealer-row flex min-h-[60px] w-full items-center gap-3 rounded-[8px] px-3 py-2 text-left {hovered === d.key ? 'hot' : ''}"
+						class="dealer-row flex min-h-[60px] w-full items-center gap-3 rounded-[8px] px-3 py-2 text-left {hovered ===
+						d.key
+							? 'hot'
+							: ''}"
 						onmouseenter={() => (hovered = d.key)}
 						onmouseleave={() => (hovered = null)}
 						onclick={() => focusDealer(d)}
 					>
 						<span class="min-w-0 flex-1">
 							<span class="label-micro block truncate">{d.make}</span>
-							<span class="display block truncate text-[1.0625rem] leading-tight font-semibold">{d.dealer.name}</span>
+							<span class="display block truncate text-[1.0625rem] leading-tight font-semibold">
+								{d.dealer.name}
+							</span>
 							<span class="block truncate text-[0.75rem] text-ink-3">
 								{dealerCounts(d)}{d.dealer.geo?.precision === 'ZIP'
 									? ' · Approximate location (ZIP area)'
@@ -504,7 +574,9 @@
 										: ''}
 							</span>
 						</span>
-						<span class="num shrink-0 font-mono text-[0.8125rem] font-semibold">{miles(d.vehicles[0].distanceMiles)}</span>
+						<span class="num shrink-0 font-mono text-[0.8125rem] font-semibold">
+							{miles(d.vehicles[0].distanceMiles)}
+						</span>
 					</button>
 				</li>
 			{/each}
@@ -514,9 +586,15 @@
 
 <div class="mapview" data-map-view>
 	<div class="map-toolbar shrink-0 border-b border-line bg-bg" data-map-toolbar>
-		<div class="mx-auto flex w-full max-w-[1920px] items-center justify-between gap-2 px-3 py-1.5 md:px-6 lg:px-3 xl:px-4">
+		<div
+			class="mx-auto flex w-full max-w-[1920px] items-center justify-between gap-2 px-3 py-1.5 md:px-6 lg:px-3 xl:px-4"
+		>
 			<p class="num min-w-0 truncate text-[0.8125rem] text-ink-3">
-				<b class="font-semibold text-ink-2">{plural(results.mapDealers.length, 'dealer')}</b><span class="max-[380px]:hidden">{' '}within {results.query.radius} mi of {results.query.zip}</span><span class="min-[381px]:hidden">{' '}· {results.query.radius} mi</span>
+				<b class="font-semibold text-ink-2">{plural(results.mapDealers.length, 'dealer')}</b><span
+					class="max-[380px]:hidden"
+				>
+					{' '}within {results.query.radius} mi of {results.query.zip}
+				</span><span class="min-[381px]:hidden">{' '}· {results.query.radius} mi</span>
 			</p>
 			<button
 				bind:this={dealersToggleEl}
@@ -529,12 +607,19 @@
 				onclick={toggleDealers}
 			>
 				<List size={15} strokeWidth={2} />
-				<span class="inline-flex items-center gap-1">Dealers <span class="text-ink-3" aria-hidden="true">·</span> <span class="num font-bold">{results.mapDealers.length}</span></span>
+				<span class="inline-flex items-center gap-1">
+					Dealers <span class="text-ink-3" aria-hidden="true">·</span>
+					<span class="num font-bold">{results.mapDealers.length}</span>
+				</span>
 			</button>
 		</div>
 	</div>
 
-	<div class="map-body {desktop.current ? 'desktop' : 'phone'}" class:has-list={dealersOpen} data-map-body>
+	<div
+		class="map-body {desktop.current ? 'desktop' : 'phone'}"
+		class:has-list={dealersOpen}
+		data-map-body
+	>
 		<div class="map-stage" data-map-stage>
 			<!-- MapLibre sets position: relative on its container, so size it with width/height, not insets. -->
 			<div
@@ -542,14 +627,20 @@
 				class="map-canvas-host"
 				role="region"
 				aria-label="Dealer map"
-				data-map-center={mapCenter ? `${mapCenter.lat.toFixed(5)},${mapCenter.lng.toFixed(5)}` : undefined}
+				data-map-center={mapCenter
+					? `${mapCenter.lat.toFixed(5)},${mapCenter.lng.toFixed(5)}`
+					: undefined}
 				data-map-zoom={mapZoom != null ? mapZoom.toFixed(2) : undefined}
 			></div>
 			{#if !loaded && !failed}
-				<div class="absolute inset-0 grid animate-pulse place-items-center bg-sunken text-ink-3"><p class="label-micro">Loading map…</p></div>
+				<div class="absolute inset-0 grid animate-pulse place-items-center bg-sunken text-ink-3">
+					<p class="label-micro">Loading map…</p>
+				</div>
 			{/if}
 			{#if failed}
-				<div class="absolute inset-0 grid place-items-center bg-sunken p-6 text-center text-ink-2">Map unavailable. Use the Dealers view instead.</div>
+				<div class="absolute inset-0 grid place-items-center bg-sunken p-6 text-center text-ink-2">
+					Map unavailable. Use the Dealers view instead.
+				</div>
 			{/if}
 			<div class="legend label-micro" role="region" aria-label="Map legend">
 				<span><i class="lg solid" aria-hidden="true"></i>On lot</span>
@@ -559,13 +650,17 @@
 				{#if !desktop.current && modelCounts.length > 1}
 					<div class="legend-models">
 						{#each modelCounts as m (m.key)}
-							<span class="legend-model">{m.name} <b class="num">{m.totals ? m.n : `nearest ${m.n}`}</b></span>
+							<span class="legend-model">
+								{m.name} <b class="num">{m.totals ? m.n : `nearest ${m.n}`}</b>
+							</span>
 						{/each}
 					</div>
 				{/if}
 			</div>
 			{#if loaded}
-				<button type="button" class="recenter" onclick={fit} aria-label="Recenter on search radius"><Crosshair size={18} /></button>
+				<button type="button" class="recenter" onclick={fit} aria-label="Recenter on search radius">
+					<Crosshair size={18} />
+				</button>
 			{/if}
 		</div>
 

@@ -18,7 +18,11 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { expect, test, type Locator, type Page } from '@playwright/test';
-import { assertNoFocusZoomAndMinFontSize, assertZeroHorizontalOverflow, installOfflineRoutes } from './helpers.ts';
+import {
+	assertNoFocusZoomAndMinFontSize,
+	assertZeroHorizontalOverflow,
+	installOfflineRoutes
+} from './helpers.ts';
 
 /**
  * Ford (Mustang Mach-E) journey on the offline cassette fixture server:
@@ -89,7 +93,9 @@ test.describe('Ford Mustang Mach-E journey', () => {
 		const catalogSearch = page.getByRole('searchbox', { name: 'Search the EV catalog' });
 		await expect(catalogSearch).toBeVisible();
 		await catalogSearch.fill('E-Transit');
-		await expect(page.locator('li > button[aria-pressed]', { hasText: 'Ford E-Transit' })).toBeVisible();
+		await expect(
+			page.locator('li > button[aria-pressed]', { hasText: 'Ford E-Transit' })
+		).toBeVisible();
 		await catalogSearch.fill('Ford');
 		// The catalog row carries aria-pressed; the selected-chip "Remove ..." button shares the same name.
 		const macheRow = page.locator('li > button[aria-pressed]', { hasText: 'Ford Mustang Mach-E' });
@@ -175,7 +181,10 @@ test.describe('Ford Mustang Mach-E journey', () => {
 		if (await isWideLayout(page)) {
 			await page.locator('tbody tr').first().click();
 		} else {
-			await page.getByRole('button', { name: /Open details/ }).first().click();
+			await page
+				.getByRole('button', { name: /Open details/ })
+				.first()
+				.click();
 		}
 		const dialog = page.getByRole('dialog');
 		await expect(dialog).toBeVisible();

@@ -35,7 +35,14 @@
 	<div class="seg {klass}">
 		{#each RADII as r (r)}
 			<label>
-				<input type="radio" {name} value={r} bind:group={value} class="sr-only" aria-describedby={describedby} />
+				<input
+					type="radio"
+					{name}
+					value={r}
+					bind:group={value}
+					class="sr-only"
+					aria-describedby={describedby}
+				/>
 				<span class="opt num">{r}</span>
 			</label>
 		{/each}
@@ -43,7 +50,13 @@
 {:else}
 	<div class="seg {klass}" role="group" aria-label={label}>
 		{#each RADII as r (r)}
-			<button type="button" class="opt num" aria-pressed={r === value} disabled={r <= value} onclick={() => onpick?.(r)}>
+			<button
+				type="button"
+				class="opt num"
+				aria-pressed={r === value}
+				disabled={r <= value}
+				onclick={() => onpick?.(r)}
+			>
 				{r}
 			</button>
 		{/each}

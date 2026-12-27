@@ -83,7 +83,9 @@ function renderType(node, indent = 0) {
 			return inner.includes(' | ') ? `(${inner})[]` : `${inner}[]`;
 		}
 		case 'object': {
-			const props = /** @type {Record<string, Record<string, unknown>> | undefined} */ (node.properties);
+			const props = /** @type {Record<string, Record<string, unknown>> | undefined} */ (
+				node.properties
+			);
 			if (props && Object.keys(props).length > 0) {
 				const required = new Set(Array.isArray(node.required) ? node.required : []);
 				const pad = '\t'.repeat(indent + 1);
@@ -101,7 +103,10 @@ function renderType(node, indent = 0) {
 				return 'Record<string, unknown>';
 			}
 			if (node.additionalProperties && typeof node.additionalProperties === 'object') {
-				const valType = renderType(/** @type {Record<string, unknown>} */ (node.additionalProperties), indent);
+				const valType = renderType(
+					/** @type {Record<string, unknown>} */ (node.additionalProperties),
+					indent
+				);
 				return `Record<string, ${valType}>`;
 			}
 			return 'Record<string, unknown>';

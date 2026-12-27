@@ -61,7 +61,12 @@ const SAMPLE_CATALOG_RESPONSE: CatalogResponse = {
 					supportedYears: [2025, 2026, 2027],
 					aliases: [],
 					showcase: [],
-					capabilities: { hasDetail: true, hasWindowSticker: false, hasDealerVdp: true, needsGeo: true },
+					capabilities: {
+						hasDetail: true,
+						hasWindowSticker: false,
+						hasDealerVdp: true,
+						needsGeo: true
+					},
 					enabled: false
 				}
 			]
@@ -81,7 +86,12 @@ const SAMPLE_CATALOG_RESPONSE: CatalogResponse = {
 					supportedYears: [2025, 2026, 2027],
 					aliases: [],
 					showcase: [],
-					capabilities: { hasDetail: true, hasWindowSticker: false, hasDealerVdp: true, needsGeo: false },
+					capabilities: {
+						hasDetail: true,
+						hasWindowSticker: false,
+						hasDealerVdp: true,
+						needsGeo: false
+					},
 					enabled: false
 				}
 			]
@@ -101,7 +111,12 @@ const SAMPLE_CATALOG_RESPONSE: CatalogResponse = {
 					supportedYears: [2025, 2026, 2027],
 					aliases: [],
 					showcase: [],
-					capabilities: { hasDetail: true, hasWindowSticker: false, hasDealerVdp: true, needsGeo: false },
+					capabilities: {
+						hasDetail: true,
+						hasWindowSticker: false,
+						hasDealerVdp: true,
+						needsGeo: false
+					},
 					enabled: false
 				}
 			]
@@ -121,7 +136,12 @@ const SAMPLE_CATALOG_RESPONSE: CatalogResponse = {
 					supportedYears: [2026],
 					aliases: [],
 					showcase: [],
-					capabilities: { hasDetail: true, hasWindowSticker: false, hasDealerVdp: true, needsGeo: false },
+					capabilities: {
+						hasDetail: true,
+						hasWindowSticker: false,
+						hasDealerVdp: true,
+						needsGeo: false
+					},
 					enabled: false
 				},
 				{
@@ -133,7 +153,12 @@ const SAMPLE_CATALOG_RESPONSE: CatalogResponse = {
 					supportedYears: [2026, 2027],
 					aliases: [],
 					showcase: [],
-					capabilities: { hasDetail: true, hasWindowSticker: false, hasDealerVdp: true, needsGeo: false },
+					capabilities: {
+						hasDetail: true,
+						hasWindowSticker: false,
+						hasDealerVdp: true,
+						needsGeo: false
+					},
 					enabled: false
 				}
 			]
@@ -153,7 +178,12 @@ const SAMPLE_CATALOG_RESPONSE: CatalogResponse = {
 					supportedYears: [2025, 2026, 2027],
 					aliases: ['ioniq5'],
 					showcase: [],
-					capabilities: { hasDetail: true, hasWindowSticker: false, hasDealerVdp: true, needsGeo: false },
+					capabilities: {
+						hasDetail: true,
+						hasWindowSticker: false,
+						hasDealerVdp: true,
+						needsGeo: false
+					},
 					enabled: true
 				}
 			]
@@ -173,7 +203,12 @@ const SAMPLE_CATALOG_RESPONSE: CatalogResponse = {
 					supportedYears: [2025, 2026, 2027],
 					aliases: [],
 					showcase: [],
-					capabilities: { hasDetail: true, hasWindowSticker: false, hasDealerVdp: true, needsGeo: false },
+					capabilities: {
+						hasDetail: true,
+						hasWindowSticker: false,
+						hasDealerVdp: true,
+						needsGeo: false
+					},
 					enabled: false
 				}
 			]
@@ -193,7 +228,12 @@ const SAMPLE_CATALOG_RESPONSE: CatalogResponse = {
 					supportedYears: [2025],
 					aliases: [],
 					showcase: [],
-					capabilities: { hasDetail: true, hasWindowSticker: false, hasDealerVdp: true, needsGeo: true },
+					capabilities: {
+						hasDetail: true,
+						hasWindowSticker: false,
+						hasDealerVdp: true,
+						needsGeo: true
+					},
 					enabled: false
 				}
 			]
@@ -232,7 +272,9 @@ describe('url/codec (shared vectors)', () => {
 
 	it('matches every shared models list vector', () => {
 		for (const vec of vectors.models) {
-			const url = new URL(`https://theevfinder.com/search?models=${encodeURIComponent(vec.raw)}&zip=90210`);
+			const url = new URL(
+				`https://theevfinder.com/search?models=${encodeURIComponent(vec.raw)}&zip=90210`
+			);
 			const q = parseSearch(url, {}, catalog);
 			expect(q.models, `raw=${vec.raw}`).toEqual(vec.expected);
 			expect(q.truncated, `raw=${vec.raw}`).toBe(vec.truncated);
@@ -291,7 +333,12 @@ describe('url/codec builders & titles', () => {
 			'/inventory/hyundai/ioniq-5?zip=00501&radius=25&view=table'
 		);
 		expect(
-			resultsHref({ models: ['hyundai/ioniq-5', 'kia/ev6'], zip: '90210', radius: 30, view: 'builds' })
+			resultsHref({
+				models: ['hyundai/ioniq-5', 'kia/ev6'],
+				zip: '90210',
+				radius: 30,
+				view: 'builds'
+			})
 		).toBe('/search?models=hyundai/ioniq-5,kia/ev6&zip=90210&radius=30&view=builds');
 		expect(
 			resultsHref({ models: ['hyundai/ioniq-5'], zip: '90210', radius: 25, view: 'table' })
@@ -300,8 +347,18 @@ describe('url/codec builders & titles', () => {
 
 	it('builds vehicle-only Share Window Sticker links carrying zero search or filter keys', () => {
 		const matrix = [
-			{ vin: 'km8krddf0su123456', modelKey: 'hyundai/ioniq-5', makeSlug: 'hyundai', detailRef: 'opaque-ref-1' },
-			{ vin: '7YAKR4DA8VY083865', modelKey: 'hyundai/ioniq-5', makeSlug: 'hyundai', detailRef: null },
+			{
+				vin: 'km8krddf0su123456',
+				modelKey: 'hyundai/ioniq-5',
+				makeSlug: 'hyundai',
+				detailRef: 'opaque-ref-1'
+			},
+			{
+				vin: '7YAKR4DA8VY083865',
+				modelKey: 'hyundai/ioniq-5',
+				makeSlug: 'hyundai',
+				detailRef: null
+			},
 			{ vin: '3FMTK3R77TMA11633', modelKey: 'ford/mustang-mach-e', detailRef: 'a/b+c=d' },
 			{
 				vin: 'WA1L2BGE0TA012345',
@@ -388,7 +445,9 @@ describe('url/codec builders & titles', () => {
 			'Easily search hundreds of car dealers in your area to find your perfect new BMW iX with the EVFinder.'
 		);
 
-		expect(searchTitle(['bmw/ix', 'kia/ev6'], catalog)).toBe('BMW iX + Kia EV6 Inventory | The EV Finder');
+		expect(searchTitle(['bmw/ix', 'kia/ev6'], catalog)).toBe(
+			'BMW iX + Kia EV6 Inventory | The EV Finder'
+		);
 		expect(searchDescription(['bmw/ix', 'kia/ev6'], catalog)).toBe(
 			'Easily search hundreds of car dealers in your area to compare new BMW iX and Kia EV6 with the EVFinder.'
 		);
@@ -396,9 +455,7 @@ describe('url/codec builders & titles', () => {
 		expect(
 			searchTitle(['bmw/ix', 'kia/ev6', 'hyundai/ioniq-5', 'ford/mustang-mach-e'], catalog)
 		).toBe('BMW iX, Kia EV6 + 2 More Inventory | The EV Finder');
-		expect(
-			searchDescription(['bmw/ix', 'kia/ev6', 'hyundai/ioniq-5'], catalog)
-		).toBe(
+		expect(searchDescription(['bmw/ix', 'kia/ev6', 'hyundai/ioniq-5'], catalog)).toBe(
 			'Easily search hundreds of car dealers in your area to compare new BMW iX, Kia EV6 and Hyundai IONIQ 5 with the EVFinder.'
 		);
 	});
@@ -483,10 +540,9 @@ describe('url/codec builders & titles', () => {
 		expect(canonical).toContain('dealer=Smith%2C%20Jones');
 
 		// Also handles a URLSearchParams instance directly without breaking comma-separated lists
-		const fromSp = decodeFilterParams(
-			new URLSearchParams('color=BLUE,WHITE&drive=AWD,RWD'),
-			['hyundai/ioniq-5']
-		);
+		const fromSp = decodeFilterParams(new URLSearchParams('color=BLUE,WHITE&drive=AWD,RWD'), [
+			'hyundai/ioniq-5'
+		]);
 		expect(fromSp.filters.families).toEqual(['blue', 'white']);
 		expect(fromSp.filters.drivetrains).toEqual(['AWD', 'RWD']);
 	});

@@ -80,9 +80,18 @@
 	});
 </script>
 
-<div class="rail-bar sticky top-[52px] z-30 border-b border-line bg-bg/92 backdrop-blur-md" data-rail>
-	<div class="rail-inner mx-auto flex max-w-[1920px] flex-col gap-2 px-3 py-2 md:px-6 lg:flex-row-reverse lg:items-center lg:gap-4 lg:px-3 lg:py-1.5 xl:px-4">
-		<div class="seg grid grid-cols-4 lg:w-[400px] lg:shrink-0" role="tablist" aria-label="Results view">
+<div
+	class="rail-bar sticky top-[52px] z-30 border-b border-line bg-bg/92 backdrop-blur-md"
+	data-rail
+>
+	<div
+		class="rail-inner mx-auto flex max-w-[1920px] flex-col gap-2 px-3 py-2 md:px-6 lg:flex-row-reverse lg:items-center lg:gap-4 lg:px-3 lg:py-1.5 xl:px-4"
+	>
+		<div
+			class="seg grid grid-cols-4 lg:w-[400px] lg:shrink-0"
+			role="tablist"
+			aria-label="Results view"
+		>
 			{#each VIEWS as v (v.id)}
 				<button
 					type="button"
@@ -113,7 +122,13 @@
 				onclick={onfilters}
 			>
 				<SlidersHorizontal size={15} strokeWidth={2} />
-				<span class="inline-flex items-center gap-1">Filters{#if filterBadge}{' '}<span class="text-ink-3">·</span>{' '}<span class="badge num">{filterBadge}</span>{/if}</span>
+				<span class="inline-flex items-center gap-1">
+					Filters{#if filterBadge}{' '}<span class="text-ink-3">·</span>{' '}<span
+							class="badge num"
+						>
+							{filterBadge}
+						</span>{/if}
+				</span>
 			</button>
 			<div class="relative min-w-0 flex-1">
 				<div
@@ -124,10 +139,15 @@
 					{#if showSort}
 						<!-- The chip shows the sort's name; an invisible 16px <select> over it takes the tap, so the chip
 						     sizes to the current name in every engine and iOS never zooms on focus. -->
-						<label class="sort chip-toggle relative shrink-0" data-active={results.sort !== 'distance' || results.sortDir !== 1}>
+						<label
+							class="sort chip-toggle relative shrink-0"
+							data-active={results.sort !== 'distance' || results.sortDir !== 1}
+						>
 							<ArrowUpDown size={15} strokeWidth={2} />
 							<span class="sr-only">Sort by</span>
-							<span class="font-semibold text-ink" aria-hidden="true">{sortLabel(results.sort, results.sortDir)}</span>
+							<span class="font-semibold text-ink" aria-hidden="true">
+								{sortLabel(results.sort, results.sortDir)}
+							</span>
 							<select
 								class="absolute inset-0 size-full cursor-pointer appearance-none text-base opacity-0"
 								value="{results.sort}:{results.sortDir}"
@@ -136,11 +156,18 @@
 									results.setSort(key as SortKey, Number(dir) as SortDir);
 								}}
 							>
-								{#each sortOptions as [k, d] (`${k}:${d}`)}<option value="{k}:{d}">{sortLabel(k, d)}</option>{/each}
+								{#each sortOptions as [k, d] (`${k}:${d}`)}<option value="{k}:{d}">
+										{sortLabel(k, d)}
+									</option>{/each}
 							</select>
 						</label>
 					{/if}
-					<button type="button" class="chip-toggle shrink-0" aria-pressed={results.onLot} onclick={() => results.toggleOnLot()}>
+					<button
+						type="button"
+						class="chip-toggle shrink-0"
+						aria-pressed={results.onLot}
+						onclick={() => results.toggleOnLot()}
+					>
 						<StatusIcon status="IN_STOCK" size={13} />On lot
 					</button>
 					<button
@@ -152,19 +179,38 @@
 						Below MSRP
 					</button>
 					{#if filterBadge || results.quickCount || results.dealerFocus || results.focusModel}
-						<button type="button" class="chip-toggle shrink-0 text-ink-3" onclick={() => { results.clearFilters(); }}>Clear all</button>
+						<button
+							type="button"
+							class="chip-toggle shrink-0 text-ink-3"
+							onclick={() => {
+								results.clearFilters();
+							}}
+						>
+							Clear all
+						</button>
 					{/if}
 				</div>
 				{#if fadeRight}
-					<span class="fade-right pointer-events-none absolute inset-y-0 right-0 w-7 lg:hidden" aria-hidden="true"></span>
+					<span
+						class="fade-right pointer-events-none absolute inset-y-0 right-0 w-7 lg:hidden"
+						aria-hidden="true"
+					></span>
 				{/if}
 			</div>
 			<p class="num shrink-0 pl-2 text-[0.8125rem] text-ink-2 max-lg:hidden" aria-live="polite">
-				{#if results.loading && !shown}Loading…{:else}<b class="font-semibold text-ink">{count(shown)}</b> {shown === 1 ? 'vehicle' : 'vehicles'} shown{#if results.loading}{' · more loading…'}{/if}{/if}
+				{#if results.loading && !shown}Loading…{:else}<b class="font-semibold text-ink">
+						{count(shown)}
+					</b>
+					{shown === 1 ? 'vehicle' : 'vehicles'} shown{#if results.loading}{' · more loading…'}{/if}{/if}
 			</p>
 		</div>
 		<p class="rail-count-mobile num -mt-0.5 text-[0.75rem] text-ink-3 lg:hidden" aria-live="polite">
-			{#if results.loading && !shown}Loading inventory…{:else}<b class="font-semibold text-ink">{count(shown)}</b> {shown === 1 ? 'vehicle' : 'vehicles'} shown{#if results.loading}{' · more loading…'}{/if}{results.focusModel ? ` · ${plainName(catalog.get(results.focusModel)?.model ?? '')} only` : ''}{results.dealerFocus ? ' · dealer focus' : ''}{/if}
+			{#if results.loading && !shown}Loading inventory…{:else}<b class="font-semibold text-ink">
+					{count(shown)}
+				</b>
+				{shown === 1 ? 'vehicle' : 'vehicles'} shown{#if results.loading}{' · more loading…'}{/if}{results.focusModel
+					? ` · ${plainName(catalog.get(results.focusModel)?.model ?? '')} only`
+					: ''}{results.dealerFocus ? ' · dealer focus' : ''}{/if}
 		</p>
 	</div>
 </div>

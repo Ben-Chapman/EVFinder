@@ -55,7 +55,12 @@ function fallbackPipeline(src: string, width: Width, format: ImageFormat): Sharp
 		.toColourspace('srgb');
 	return format === 'avif'
 		? pipeline.avif({ quality: FALLBACK_QUALITY.avif, effort: 4, chromaSubsampling: '4:2:0' })
-		: pipeline.webp({ quality: FALLBACK_QUALITY.webp, effort: 5, preset: 'photo', smartSubsample: true });
+		: pipeline.webp({
+				quality: FALLBACK_QUALITY.webp,
+				effort: 5,
+				preset: 'photo',
+				smartSubsample: true
+			});
 }
 
 const photos = catalogHeroFiles(join(repoRoot, 'catalog', 'makes'));

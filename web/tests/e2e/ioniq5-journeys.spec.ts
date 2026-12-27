@@ -36,7 +36,10 @@ async function openFirstVehicle(page: Page): Promise<void> {
 	if (await isWideLayout(page)) {
 		await page.locator('tbody tr').first().click();
 	} else {
-		await page.getByRole('button', { name: /Open details/ }).first().click();
+		await page
+			.getByRole('button', { name: /Open details/ })
+			.first()
+			.click();
 	}
 }
 
@@ -93,7 +96,9 @@ test.describe('Hyundai IONIQ 5 core E2E journeys', () => {
 			'aria-pressed',
 			'true'
 		);
-		await expect(page.locator('section[aria-label="Selected models"]').getByText('ONLY', { exact: true })).toBeVisible();
+		await expect(
+			page.locator('section[aria-label="Selected models"]').getByText('ONLY', { exact: true })
+		).toBeVisible();
 		await page.getByRole('button', { name: 'Show all models' }).click();
 
 		// Switch views (Builds + grouped ×N chip + responsive 640/1280 srcset, Dealers, Map + zero CSP violations, Compare) with zero refetches.
@@ -170,9 +175,10 @@ test.describe('Hyundai IONIQ 5 core E2E journeys', () => {
 				Math.sin(dLat / 2) ** 2 +
 				Math.cos(toRad(34.10052)) * Math.cos(toRad(centerLat)) * Math.sin(dLng / 2) ** 2;
 			const distMiles = 3958.8 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(Math.max(0, 1 - a)));
-			expect(distMiles, `Map center (${rawCenter}) should be within 25 mi of 90210 centroid`).toBeLessThanOrEqual(
-				25
-			);
+			expect(
+				distMiles,
+				`Map center (${rawCenter}) should be within 25 mi of 90210 centroid`
+			).toBeLessThanOrEqual(25);
 		}
 		// ZIP code is never sent to external tile/style hosts.
 		for (const extUrl of externalUrls) {
@@ -235,7 +241,10 @@ test.describe('Hyundai IONIQ 5 core E2E journeys', () => {
 			await expect(current).toHaveAttribute('aria-label', /^Photo 2 of /);
 			await dialog.getByRole('button', { name: 'Previous photo' }).click();
 			await dialog.getByRole('button', { name: 'Previous photo' }).click();
-			await expect(current).toHaveAttribute('aria-label', new RegExp(`^Photo ${await dots.count()} of `));
+			await expect(current).toHaveAttribute(
+				'aria-label',
+				new RegExp(`^Photo ${await dots.count()} of `)
+			);
 			await dialog.getByRole('group', { name: 'Vehicle photos' }).focus();
 			await page.keyboard.press('ArrowRight');
 			await expect(current).toHaveAttribute('aria-label', /^Photo 1 of /);
@@ -254,7 +263,9 @@ test.describe('Hyundai IONIQ 5 core E2E journeys', () => {
 			});
 		});
 		await dialog.getByRole('button', { name: 'Share link to this vehicle' }).click();
-		const sharedUrl = await page.evaluate(() => (window as unknown as { __copied?: string }).__copied ?? '');
+		const sharedUrl = await page.evaluate(
+			() => (window as unknown as { __copied?: string }).__copied ?? ''
+		);
 		expect(sharedUrl).toContain(`/search?vin=${firstVin}&make=hyundai`);
 		expect(sharedUrl).not.toContain('zip=');
 		expect(sharedUrl).not.toContain('radius=');
@@ -331,10 +342,9 @@ test.describe('Hyundai IONIQ 5 core E2E journeys', () => {
 		await page.goto('/search?vin=KM8KRDDF0SU000404');
 		await expect(page.getByRole('dialog')).toBeVisible();
 		await expect(page.getByRole('dialog')).toContainText('This vehicle is no longer listed');
-		await expect(page.getByRole('dialog').getByRole('link', { name: 'Start a search' })).toHaveAttribute(
-			'href',
-			'/'
-		);
+		await expect(
+			page.getByRole('dialog').getByRole('link', { name: 'Start a search' })
+		).toHaveAttribute('href', '/');
 		expect(inventoryCalls).toEqual([]);
 
 		// 3. Upstream 503 on VIN detail shows retryable error, NEVER "no longer listed".
@@ -389,7 +399,9 @@ test.describe('Hyundai IONIQ 5 core E2E journeys', () => {
 
 		// 3b. Legacy in-window year URL with 0 matching vehicles (2026) prunes years=2026 with notice.
 		await page.goto('/inventory/2026/hyundai/ioniq-5?zipcode=90210&radius=25');
-		await expect(page.getByText('No 2026 listings were found; showing all model years.')).toBeVisible();
+		await expect(
+			page.getByText('No 2026 listings were found; showing all model years.')
+		).toBeVisible();
 		await expect(page).toHaveURL(/\/inventory\/hyundai\/ioniq-5\?zip=90210&radius=25/);
 
 		// 4. Legacy out-of-window year URL redirects 301 to yearless URL without years filter.
@@ -418,8 +430,14 @@ test.describe('Hyundai IONIQ 5 core E2E journeys', () => {
 		await expect(rows.nth(2)).toBeVisible();
 
 		// Star first two IONIQ 5 vehicles.
-		await rows.nth(0).getByRole('button', { name: /Add to Comparator/ }).click();
-		await rows.nth(1).getByRole('button', { name: /Add to Comparator/ }).click();
+		await rows
+			.nth(0)
+			.getByRole('button', { name: /Add to Comparator/ })
+			.click();
+		await rows
+			.nth(1)
+			.getByRole('button', { name: /Add to Comparator/ })
+			.click();
 
 		const floatingCompBtn = page.locator('button.btn-volt', { hasText: 'Comparator (2)' });
 		await expect(floatingCompBtn).toBeVisible();
@@ -446,7 +464,10 @@ test.describe('Hyundai IONIQ 5 core E2E journeys', () => {
 		await expect(rows.nth(0).getByRole('button', { name: /Remove from Comparator/ })).toBeVisible();
 
 		// Starring a 3rd vehicle brings the floating bar back.
-		await rows.nth(2).getByRole('button', { name: /Add to Comparator/ }).click();
+		await rows
+			.nth(2)
+			.getByRole('button', { name: /Add to Comparator/ })
+			.click();
 		const floatingCompBtn3 = page.locator('button.btn-volt', { hasText: 'Comparator (3)' });
 		await expect(floatingCompBtn3).toBeVisible();
 
@@ -505,7 +526,9 @@ test.describe('Hyundai IONIQ 5 core E2E journeys', () => {
 		expect(comparatorAudit.vinFont.toLowerCase()).not.toContain('mono');
 		expect(comparatorAudit.vinFont.toLowerCase()).not.toContain('inconsolata');
 		expect(comparatorAudit.vinSize).toBe(comparatorAudit.trimSize);
-		expect(Math.max(...comparatorAudit.colWidths) - Math.min(...comparatorAudit.colWidths)).toBeLessThanOrEqual(1);
+		expect(
+			Math.max(...comparatorAudit.colWidths) - Math.min(...comparatorAudit.colWidths)
+		).toBeLessThanOrEqual(1);
 		expect(
 			Math.max(...comparatorAudit.mediaBoxes.map((b) => b.w)) -
 				Math.min(...comparatorAudit.mediaBoxes.map((b) => b.w))
@@ -676,12 +699,20 @@ test.describe('Hyundai IONIQ 5 core E2E journeys', () => {
 		await installOfflineRoutes(page);
 
 		// Multi-model search: IONIQ 5 returns 14 vehicles; IONIQ 6 returns 0 vehicles from offline fixture server.
-		await page.goto('/search?models=hyundai/ioniq-5,hyundai/ioniq-6&zip=90210&radius=25&view=table');
+		await page.goto(
+			'/search?models=hyundai/ioniq-5,hyundai/ioniq-6&zip=90210&radius=25&view=table'
+		);
 		await expect((await resultRows(page)).first()).toBeVisible();
 
 		// Interior swatches are resolved server-side (no hatched disc on known Hyundai interior colors).
 		if (await isWideLayout(page)) {
-			const firstInteriorChip = page.locator('tbody tr').first().locator('td').nth(2).locator('.chip').nth(1);
+			const firstInteriorChip = page
+				.locator('tbody tr')
+				.first()
+				.locator('td')
+				.nth(2)
+				.locator('.chip')
+				.nth(1);
 			await expect(firstInteriorChip).not.toHaveClass(/\bnone\b/);
 		}
 
@@ -692,7 +723,10 @@ test.describe('Hyundai IONIQ 5 core E2E journeys', () => {
 		await zeroOnlyBtn.click();
 
 		await expect(page).toHaveURL(/only=hyundai\/ioniq-6/);
-		await expect(page.getByRole('button', { name: 'Show all models' })).toHaveAttribute('aria-pressed', 'true');
+		await expect(page.getByRole('button', { name: 'Show all models' })).toHaveAttribute(
+			'aria-pressed',
+			'true'
+		);
 		await expect(page.getByText('No Hyundai IONIQ 6 vehicles within 25 miles')).toBeVisible();
 
 		// Clear filters resets ONLY isolation and restores IONIQ 5 vehicles.

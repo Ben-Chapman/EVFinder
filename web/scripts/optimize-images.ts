@@ -90,7 +90,11 @@ interface CliOptions {
  * Reads an option's value and reports whether it consumed the next argv entry: `--flag=value`
  * carries its own value, so the loop must not skip the argument that follows it.
  */
-function optionValue(argv: string[], index: number, flag: string): { value: string; consumedNext: boolean } {
+function optionValue(
+	argv: string[],
+	index: number,
+	flag: string
+): { value: string; consumedNext: boolean } {
 	const arg = argv[index];
 	const equals = arg.indexOf('=');
 	if (equals >= 0) return { value: arg.slice(equals + 1), consumedNext: false };
@@ -132,7 +136,10 @@ export function parseArgs(argv: string[]): CliOptions {
 		} else if (arg.startsWith('-')) throw new Error(`Unknown option: ${arg}`);
 		else options.paths.push(arg);
 	}
-	if (options.target !== null && (!Number.isFinite(options.target) || options.target <= 0 || options.target > 100)) {
+	if (
+		options.target !== null &&
+		(!Number.isFinite(options.target) || options.target <= 0 || options.target > 100)
+	) {
 		throw new Error(`--target must be a number in (0, 100], got ${options.target}`);
 	}
 	if (!Number.isFinite(options.concurrency) || options.concurrency < 1) {
@@ -146,13 +153,20 @@ type WorkItem =
 	| { kind: 'standalone'; abs: string }
 	| { kind: 'skip'; path: string; reason: string };
 
-function planWork(options: CliOptions, layout: ImageLayout, catalog: Set<string>, manifest: ImageManifest): WorkItem[] {
+function planWork(
+	options: CliOptions,
+	layout: ImageLayout,
+	catalog: Set<string>,
+	manifest: ImageManifest
+): WorkItem[] {
 	if (options.all) {
 		const items: WorkItem[] = [...catalog].sort().map((file) => ({ kind: 'hero', file }));
 		for (const abs of scanStandaloneImages(layout)) items.push({ kind: 'standalone', abs });
 		const pruned = pruneManifest(manifest, layout, catalog);
 		if (pruned.length > 0) {
-			console.log(`pruned ${pruned.length} stale manifest entr${pruned.length === 1 ? 'y' : 'ies'}`);
+			console.log(
+				`pruned ${pruned.length} stale manifest entr${pruned.length === 1 ? 'y' : 'ies'}`
+			);
 		}
 		return items;
 	}
@@ -295,31 +309,38 @@ async function main(): Promise<void> {
 	};
 
 	try {
-		const outcomes = await runPool(items, options.concurrency, async (item): Promise<Outcome> => {
-			if (item.kind === 'skip') return { kind: 'skip', path: item.path, reason: item.reason };
-			const shared = { layout, manifest, scorer, tmpDir: scratch, targets, force: options.force };
-			if (item.kind === 'hero') {
-				const outcome = await optimizeHero(item.file, shared);
+		const outcomes = await runPool(
+			items,
+			options.concurrency,
+			async (item): Promise<Outcome> => {
+				if (item.kind === 'skip') return { kind: 'skip', path: item.path, reason: item.reason };
+				const shared = { layout, manifest, scorer, tmpDir: scratch, targets, force: options.force };
+				if (item.kind === 'hero') {
+					const outcome = await optimizeHero(item.file, shared);
+					console.log(
+						outcome.optimized === 0 && outcome.reason === 'up to date'
+							? `skip hero ${outcome.file}: up to date`
+							: `optimized hero ${outcome.file}: ${outcome.optimized} files written (${outcome.reason}), ${outcome.previousBytes} → ${outcome.bytes} B, ssim2 min ${outcome.ssim2Min}`
+					);
+					return outcome;
+				}
+				const outcome = await optimizeStandalone(item.abs, shared);
 				console.log(
-					outcome.optimized === 0 && outcome.reason === 'up to date'
-						? `skip hero ${outcome.file}: up to date`
-						: `optimized hero ${outcome.file}: ${outcome.optimized} files written (${outcome.reason}), ${outcome.previousBytes} → ${outcome.bytes} B, ssim2 min ${outcome.ssim2Min}`
+					outcome.kind === 'skip' || outcome.optimized === 0
+						? `skip ${outcome.path}: ${outcome.reason}`
+						: `optimized ${outcome.path}: ${outcome.beforeBytes} → ${outcome.bytes} B (${percent(outcome.beforeBytes, outcome.bytes)}), q${outcome.quality}, ssim2 ${outcome.ssim2}`
 				);
 				return outcome;
-			}
-			const outcome = await optimizeStandalone(item.abs, shared);
-			console.log(
-				outcome.kind === 'skip' || outcome.optimized === 0
-					? `skip ${outcome.path}: ${outcome.reason}`
-					: `optimized ${outcome.path}: ${outcome.beforeBytes} → ${outcome.bytes} B (${percent(outcome.beforeBytes, outcome.bytes)}), q${outcome.quality}, ssim2 ${outcome.ssim2}`
-			);
-			return outcome;
-		}, (_outcome, done, total) => checkpoint(done, total));
+			},
+			(_outcome, done, total) => checkpoint(done, total)
+		);
 
 		manifest.targets = nextTargets(manifest.targets, targets, options.all);
 		manifestWritten = (await writeManifest(layout.manifestPath, manifest)) || manifestWritten;
 		const rows = collectRows(outcomes);
-		const files = outcomes.filter((outcome) => outcome.kind !== 'skip' && outcome.optimized > 0).length;
+		const files = outcomes.filter(
+			(outcome) => outcome.kind !== 'skip' && outcome.optimized > 0
+		).length;
 		const renditionFiles = outcomes.reduce(
 			(total, outcome) => total + (outcome.kind === 'hero' ? outcome.optimized : 0),
 			0
@@ -328,7 +349,9 @@ async function main(): Promise<void> {
 			(total, outcome) => total + (outcome.kind === 'standalone' ? outcome.optimized : 0),
 			0
 		);
-		const unchanged = outcomes.filter((outcome) => outcome.kind === 'skip' || outcome.optimized === 0).length;
+		const unchanged = outcomes.filter(
+			(outcome) => outcome.kind === 'skip' || outcome.optimized === 0
+		).length;
 
 		if (rows.length === 0) {
 			console.log('All committed images are already optimized - no changes needed.');

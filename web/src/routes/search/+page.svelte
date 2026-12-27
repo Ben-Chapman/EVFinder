@@ -7,7 +7,8 @@
 
 	// A VIN with no valid vehicles to search is a vehicle-only share link: its Window Sticker over the landing page.
 	const standalone = $derived(
-		page.url.searchParams.has('vin') && !parseSearch(new URL(page.url.href), page.params, catalog).models.length
+		page.url.searchParams.has('vin') &&
+			!parseSearch(new URL(page.url.href), page.params, catalog).models.length
 	);
 </script>
 

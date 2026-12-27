@@ -14,7 +14,7 @@
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 // Kept out of worker.js: a Worker's main module may export only handlers.
-export const RELAY_KEY_HEADER = "x-evf-relay-key";
+export const RELAY_KEY_HEADER = 'x-evf-relay-key';
 export const MAX_BODY_BYTES = 16 * 1024;
 // Longest value a query-carrying route forwards for one allow-listed parameter.
 export const MAX_QUERY_VALUE_LENGTH = 32;

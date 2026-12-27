@@ -50,10 +50,9 @@ describe('web architecture boundaries', () => {
 	});
 
 	it('holds no hardcoded make names or make slugs inside UI components', () => {
-		const uiFiles = allSrcFiles.filter(
-			(f) => f.includes('/components/') || f.includes('/routes/')
-		);
-		const makePattern = /\b(hyundai|kia|ford|bmw|chevrolet|audi|cadillac|genesis|gmc|honda|mini|nissan|volkswagen)\b/i;
+		const uiFiles = allSrcFiles.filter((f) => f.includes('/components/') || f.includes('/routes/'));
+		const makePattern =
+			/\b(hyundai|kia|ford|bmw|chevrolet|audi|cadillac|genesis|gmc|honda|mini|nissan|volkswagen)\b/i;
 
 		for (const file of uiFiles) {
 			// Strip comments before checking executable/template text
@@ -79,7 +78,9 @@ describe('web architecture boundaries', () => {
 			dependencies?: Record<string, string>;
 			devDependencies?: Record<string, string>;
 		};
-		const percyDevDeps = Object.keys(pkg.devDependencies ?? {}).filter((name) => /percy/i.test(name));
+		const percyDevDeps = Object.keys(pkg.devDependencies ?? {}).filter((name) =>
+			/percy/i.test(name)
+		);
 		expect(percyDevDeps.length).toBeGreaterThan(0);
 		for (const name of percyDevDeps) {
 			expect(approvedPercyDevDeps, `${name} is not an approved Percy package`).toContain(name);

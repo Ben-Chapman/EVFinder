@@ -88,7 +88,10 @@ async function openFirstVehicle(page: Page): Promise<void> {
 	if (await isWideLayout(page)) {
 		await page.locator('tbody tr').first().click();
 	} else {
-		await page.getByRole('button', { name: /Open details/ }).first().click();
+		await page
+			.getByRole('button', { name: /Open details/ })
+			.first()
+			.click();
 	}
 }
 
@@ -132,7 +135,9 @@ test.describe('Hyundai Motor Group journeys', () => {
 				if (req.url().includes('/api/v1/inventory/')) inventoryRequests.push(req.url());
 			});
 
-			await page.goto(`/inventory/${journey.make}/${journey.model}?zip=${zip}&radius=${journey.radius}`);
+			await page.goto(
+				`/inventory/${journey.make}/${journey.model}?zip=${zip}&radius=${journey.radius}`
+			);
 			const rows = await resultRows(page);
 			await expect(rows.first()).toBeVisible();
 			expect(await rows.count()).toBeGreaterThan(0);
@@ -190,14 +195,18 @@ test.describe('Hyundai Motor Group journeys', () => {
 			await expect(dialog).toContainText('MSRP');
 			const heroImg = dialog.locator('.media.hero img.render').first();
 			await expect(heroImg).toBeVisible();
-			expect(await heroImg.evaluate((img) => (img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+			expect(
+				await heroImg.evaluate((img) => (img as HTMLImageElement).naturalWidth)
+			).toBeGreaterThan(0);
 
 			const sticker = dialog.getByRole('link', { name: /Window sticker/ });
 			const dealerListing = dialog.getByRole('link', { name: 'Dealer listing' });
 			if (journey.windowStickerHost) {
 				await expect(sticker).toHaveAttribute(
 					'href',
-					new RegExp(`^https://${journey.windowStickerHost.replaceAll('.', '\\.')}/.*[?&]VIN=${vin}`)
+					new RegExp(
+						`^https://${journey.windowStickerHost.replaceAll('.', '\\.')}/.*[?&]VIN=${vin}`
+					)
 				);
 			} else {
 				await expect(sticker).toHaveCount(0);
@@ -252,7 +261,9 @@ test.describe('Hyundai Motor Group journeys', () => {
 		});
 	}
 
-	test('picker lists makes alphabetically (Genesis before Hyundai before Kia)', async ({ page }) => {
+	test('picker lists makes alphabetically (Genesis before Hyundai before Kia)', async ({
+		page
+	}) => {
 		await installOfflineRoutes(page);
 		await page.goto('/');
 		await page.locator('[data-model-picker]').click();

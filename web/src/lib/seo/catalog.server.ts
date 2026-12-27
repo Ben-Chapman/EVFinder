@@ -34,7 +34,12 @@ type RawModel = {
 	supportedYears: number[];
 	availability?: { enabled: boolean };
 };
-type RawMake = { slug: string; name: string; availability: { enabled: boolean }; models: RawModel[] };
+type RawMake = {
+	slug: string;
+	name: string;
+	availability: { enabled: boolean };
+	models: RawModel[];
+};
 
 let rawMakes: RawMake[] | undefined;
 let cached: SeoCatalog | undefined;
@@ -49,7 +54,9 @@ function readMakes(): RawMake[] {
 
 /** Every catalog model, including retired and disabled ones the API still answers for. */
 export function catalogModelPaths(): { make: string; model: string }[] {
-	return readMakes().flatMap((make) => make.models.map((model) => ({ make: make.slug, model: model.slug })));
+	return readMakes().flatMap((make) =>
+		make.models.map((model) => ({ make: make.slug, model: model.slug }))
+	);
 }
 
 /** Enabled makes and non-retired, searchable models, ordered like the picker (makes A–Z, passenger before commercial). */

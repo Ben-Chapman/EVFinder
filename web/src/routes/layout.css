@@ -246,7 +246,9 @@
 	}
 	.num {
 		font-variant-numeric: tabular-nums lining-nums;
-		font-feature-settings: 'tnum' 1, 'lnum' 1;
+		font-feature-settings:
+			'tnum' 1,
+			'lnum' 1;
 	}
 	.display {
 		font-family: var(--font-display);
@@ -257,7 +259,8 @@
 		height: 6px;
 		background:
 			linear-gradient(var(--line-strong), var(--line-strong)) bottom / 100% 1px no-repeat,
-			repeating-linear-gradient(90deg, var(--tick) 0 1px, transparent 1px 8px) bottom / 100% 4px no-repeat;
+			repeating-linear-gradient(90deg, var(--tick) 0 1px, transparent 1px 8px) bottom / 100% 4px
+				no-repeat;
 	}
 	/* Showroom plinth behind transparent studio renders. */
 	.plinth {

@@ -34,7 +34,12 @@
 	});
 </script>
 
-<a href="#main" class="sr-only-focusable fixed top-2 left-2 z-[200] rounded-md bg-volt px-3 py-2 font-semibold text-volt-on">Skip to content</a>
+<a
+	href="#main"
+	class="sr-only-focusable fixed top-2 left-2 z-[200] rounded-md bg-volt px-3 py-2 font-semibold text-volt-on"
+>
+	Skip to content
+</a>
 
 {#if catalog.ready || page.data.modelsCatalog}
 	{@render children()}
@@ -45,14 +50,23 @@
 		<p class="mt-2 max-w-[44ch] text-[0.9375rem] text-ink-2">
 			{catalog.error?.message ?? 'Could not load the vehicle catalog.'}
 		</p>
-		<button type="button" class="btn-volt mt-5 h-11 px-6" onclick={() => void catalog.load({ force: true })}>
+		<button
+			type="button"
+			class="btn-volt mt-5 h-11 px-6"
+			onclick={() => void catalog.load({ force: true })}
+		>
 			Retry
 		</button>
 	</div>
 {:else if page.data.seo}
 	<SeoShell seo={page.data.seo} />
 {:else}
-	<div id="main" class="flex min-h-dvh flex-col bg-bg" aria-busy="true" aria-label="Loading The EVFinder"></div>
+	<div
+		id="main"
+		class="flex min-h-dvh flex-col bg-bg"
+		aria-busy="true"
+		aria-label="Loading The EVFinder"
+	></div>
 {/if}
 
 <Toaster />

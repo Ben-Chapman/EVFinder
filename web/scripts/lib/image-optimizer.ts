@@ -178,7 +178,12 @@ export interface EncodeResult {
 	ssim2: number;
 }
 
-function encode(reference: Buffer, format: EncodeFormat, quality: number, effort: number): Promise<Buffer> {
+function encode(
+	reference: Buffer,
+	format: EncodeFormat,
+	quality: number,
+	effort: number
+): Promise<Buffer> {
 	const pipeline = sharp(reference);
 	if (format === 'avif') {
 		return pipeline.avif({ quality, effort, chromaSubsampling: '4:2:0' }).toBuffer();
@@ -205,7 +210,11 @@ export async function encodeToTarget(
 		const cached = effort === config.searchEffort ? searched.get(quality) : undefined;
 		if (cached) return cached;
 		const buffer = await encode(reference, format, quality, effort);
-		const result: EncodeResult = { buffer, quality, ssim2: await scorer.score(referencePath, buffer) };
+		const result: EncodeResult = {
+			buffer,
+			quality,
+			ssim2: await scorer.score(referencePath, buffer)
+		};
 		if (effort === config.searchEffort) searched.set(quality, result);
 		return result;
 	};
@@ -299,8 +308,10 @@ export function checkHero(
 		const renditions = record.renditions?.[String(width)];
 		for (const format of FORMATS) {
 			const dest = join(layout.outDir, `${file}-${width}.${format}`);
-			if (!existsSync(dest)) return { needed: true, sourceSha256, reason: `${width}/${format} missing` };
-			if (!renditions?.[format]) return { needed: true, sourceSha256, reason: `${width}/${format} unrecorded` };
+			if (!existsSync(dest))
+				return { needed: true, sourceSha256, reason: `${width}/${format} missing` };
+			if (!renditions?.[format])
+				return { needed: true, sourceSha256, reason: `${width}/${format} unrecorded` };
 			if (sha256File(dest) !== renditions[format].sha256) {
 				return { needed: true, sourceSha256, reason: `${width}/${format} drifted` };
 			}
@@ -354,7 +365,13 @@ export async function optimizeHero(file: string, options: HeroOptions): Promise<
 				webp: { sha256: '', bytes: 0, quality: 0, ssim2: 0 }
 			};
 			for (const format of FORMATS) {
-				const result = await encodeToTarget(reference, referencePath, format, options.targets[format], options.scorer);
+				const result = await encodeToTarget(
+					reference,
+					referencePath,
+					format,
+					options.targets[format],
+					options.scorer
+				);
 				const hash = sha256(result.buffer);
 				const dest = join(options.layout.outDir, `${file}-${width}.${format}`);
 				const written = !isSameFile(dest, hash);
@@ -421,7 +438,10 @@ export interface StandaloneOptions {
 }
 
 /** Re-encodes a web-static image in place, keeping it only when it gets meaningfully smaller. */
-export async function optimizeStandalone(absPath: string, options: StandaloneOptions): Promise<StandaloneOutcome | SkipOutcome> {
+export async function optimizeStandalone(
+	absPath: string,
+	options: StandaloneOptions
+): Promise<StandaloneOutcome | SkipOutcome> {
 	const format = encodeFormatFor(absPath);
 	const key = manifestKey(options.layout, absPath);
 	if (!format) return { kind: 'skip', path: key, reason: 'not an optimizable image format' };
@@ -433,11 +453,20 @@ export async function optimizeStandalone(absPath: string, options: StandaloneOpt
 	}
 
 	const reference = await sharp(absPath).rotate().toColourspace('srgb').png().toBuffer();
-	const referencePath = join(options.tmpDir, `standalone-${sha256(Buffer.from(key)).slice(0, 12)}.png`);
+	const referencePath = join(
+		options.tmpDir,
+		`standalone-${sha256(Buffer.from(key)).slice(0, 12)}.png`
+	);
 	await writeFile(referencePath, reference);
 	let result: EncodeResult;
 	try {
-		result = await encodeToTarget(reference, referencePath, format, options.targets[format], options.scorer);
+		result = await encodeToTarget(
+			reference,
+			referencePath,
+			format,
+			options.targets[format],
+			options.scorer
+		);
 	} finally {
 		await unlink(referencePath).catch(() => {});
 	}
@@ -503,10 +532,16 @@ function renditionHero(abs: string, layout: ImageLayout): string | null {
 }
 
 /** Routes a CLI path to a showcase hero, a standalone static image, or a clean skip. */
-export function classifyPath(input: string, layout: ImageLayout, catalog: Set<string>): PathClassification {
+export function classifyPath(
+	input: string,
+	layout: ImageLayout,
+	catalog: Set<string>
+): PathClassification {
 	const abs = resolveInput(input, layout);
 	// A deleted rendition still names work to redo from the master; every other missing path skips.
-	const candidates = abs ? [abs] : [resolve(layout.repoRoot, input), resolve(layout.webRoot, input)];
+	const candidates = abs
+		? [abs]
+		: [resolve(layout.repoRoot, input), resolve(layout.webRoot, input)];
 	const rendition = candidates.map((candidate) => renditionHero(candidate, layout)).find(Boolean);
 	if (rendition) {
 		if (!catalog.has(rendition)) {
@@ -522,7 +557,8 @@ export function classifyPath(input: string, layout: ImageLayout, catalog: Set<st
 	}
 	if (abs.startsWith(layout.assetsDir + sep) && extname(abs).toLowerCase() === '.jpg') {
 		const file = abs.slice(layout.assetsDir.length + 1, -'.jpg'.length);
-		if (!catalog.has(file)) return { kind: 'skip', reason: `master not referenced by any catalog entry (${file})` };
+		if (!catalog.has(file))
+			return { kind: 'skip', reason: `master not referenced by any catalog entry (${file})` };
 		return { kind: 'hero', abs, heroFile: file, reason: 'master photo' };
 	}
 	if (abs.startsWith(layout.outDir + sep)) {
@@ -555,7 +591,11 @@ export function scanStandaloneImages(layout: ImageLayout): string[] {
 }
 
 /** Drops manifest entries for catalog photos and static files that no longer exist. */
-export function pruneManifest(manifest: ImageManifest, layout: ImageLayout, catalog: Set<string>): string[] {
+export function pruneManifest(
+	manifest: ImageManifest,
+	layout: ImageLayout,
+	catalog: Set<string>
+): string[] {
 	const pruned: string[] = [];
 	for (const file of Object.keys(manifest.heroes)) {
 		if (!catalog.has(file)) {
@@ -588,19 +628,24 @@ export async function runPool<T, R>(
 	const results = new Array<R>(items.length);
 	let next = 0;
 	let done = 0;
-	const runners = Array.from({ length: Math.max(1, Math.min(concurrency, items.length)) }, async () => {
-		for (;;) {
-			const index = next++;
-			if (index >= items.length) return;
-			const result = await worker(items[index], index);
-			results[index] = result;
-			await onSettled?.(result, ++done, items.length);
+	const runners = Array.from(
+		{ length: Math.max(1, Math.min(concurrency, items.length)) },
+		async () => {
+			for (;;) {
+				const index = next++;
+				if (index >= items.length) return;
+				const result = await worker(items[index], index);
+				results[index] = result;
+				await onSettled?.(result, ++done, items.length);
+			}
 		}
-	});
+	);
 	// Settle every runner before surfacing a failure: a rejected runner stops pulling new items, but
 	// the work already in flight has to finish before the caller deletes the scratch directory.
 	const settled = await Promise.allSettled(runners);
-	const failed = settled.find((result): result is PromiseRejectedResult => result.status === 'rejected');
+	const failed = settled.find(
+		(result): result is PromiseRejectedResult => result.status === 'rejected'
+	);
 	if (failed) throw failed.reason;
 	return results;
 }

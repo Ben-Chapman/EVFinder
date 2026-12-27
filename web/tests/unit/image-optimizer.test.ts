@@ -63,7 +63,10 @@ let masterPath: string;
 let masterSha: string;
 
 async function photo(width: number, quality: number): Promise<Buffer> {
-	return sharp(REAL_MASTER).resize({ width, withoutEnlargement: true }).jpeg({ quality }).toBuffer();
+	return sharp(REAL_MASTER)
+		.resize({ width, withoutEnlargement: true })
+		.jpeg({ quality })
+		.toBuffer();
 }
 
 async function runHero(force = false, targets: TargetMap = TARGETS) {
@@ -81,7 +84,13 @@ beforeAll(async () => {
 
 	await writeFile(
 		join(layout.catalogDir, 'fixture.yaml'),
-		['slug: fixture', 'models:', '  - slug: "one"', '    showcase:', `      - {file: "${HERO}"}`].join('\n')
+		[
+			'slug: fixture',
+			'models:',
+			'  - slug: "one"',
+			'    showcase:',
+			`      - {file: "${HERO}"}`
+		].join('\n')
 	);
 	masterPath = join(layout.assetsDir, `${HERO}.jpg`);
 	await writeFile(masterPath, await photo(400, 90));
@@ -89,9 +98,18 @@ beforeAll(async () => {
 
 	// Standalone fixtures: what an unoptimized web asset looks like, plus paths we must never touch.
 	await writeFile(join(layout.staticDir, 'promo.jpg'), await photo(400, 98));
-	await writeFile(join(layout.staticDir, 'hero.webp'), await sharp(REAL_MASTER).resize({ width: 400 }).webp({ quality: 100 }).toBuffer());
-	await writeFile(join(layout.staticDir, 'brand', 'logo.svg'), '<svg xmlns="http://www.w3.org/2000/svg"/>');
-	await writeFile(join(layout.staticDir, 'favicon.png'), await sharp(REAL_MASTER).resize({ width: 32 }).png().toBuffer());
+	await writeFile(
+		join(layout.staticDir, 'hero.webp'),
+		await sharp(REAL_MASTER).resize({ width: 400 }).webp({ quality: 100 }).toBuffer()
+	);
+	await writeFile(
+		join(layout.staticDir, 'brand', 'logo.svg'),
+		'<svg xmlns="http://www.w3.org/2000/svg"/>'
+	);
+	await writeFile(
+		join(layout.staticDir, 'favicon.png'),
+		await sharp(REAL_MASTER).resize({ width: 32 }).png().toBuffer()
+	);
 	await writeFile(join(layout.webRoot, 'tests', 'fixtures', 'pic.jpg'), await photo(64, 90));
 
 	scorer = new Ssimulacra2Scorer(root);
@@ -106,17 +124,23 @@ describe('image optimizer path routing', () => {
 	it('routes masters, renditions and static images, and skips everything else', () => {
 		const catalog = new Set([HERO]);
 		expect(classifyPath(masterPath, layout, catalog).kind).toBe('hero');
-		expect(classifyPath(join(layout.outDir, `${HERO}-960.avif`), layout, catalog).heroFile).toBe(HERO);
-		expect(classifyPath(join(layout.staticDir, 'promo.jpg'), layout, catalog).kind).toBe('standalone');
+		expect(classifyPath(join(layout.outDir, `${HERO}-960.avif`), layout, catalog).heroFile).toBe(
+			HERO
+		);
+		expect(classifyPath(join(layout.staticDir, 'promo.jpg'), layout, catalog).kind).toBe(
+			'standalone'
+		);
 
-		expect(classifyPath(join(layout.staticDir, 'brand', 'logo.svg'), layout, catalog).kind).toBe('skip');
+		expect(classifyPath(join(layout.staticDir, 'brand', 'logo.svg'), layout, catalog).kind).toBe(
+			'skip'
+		);
 		expect(classifyPath(join(layout.staticDir, 'favicon.png'), layout, catalog).kind).toBe('skip');
-		expect(classifyPath(join(layout.webRoot, 'tests', 'fixtures', 'pic.jpg'), layout, catalog).reason).toContain(
-			'never optimized'
-		);
-		expect(classifyPath(join(layout.repoRoot, 'web/assets/heroes/deleted.jpg'), layout, catalog).reason).toContain(
-			'does not exist'
-		);
+		expect(
+			classifyPath(join(layout.webRoot, 'tests', 'fixtures', 'pic.jpg'), layout, catalog).reason
+		).toContain('never optimized');
+		expect(
+			classifyPath(join(layout.repoRoot, 'web/assets/heroes/deleted.jpg'), layout, catalog).reason
+		).toContain('does not exist');
 	});
 
 	it('scans standalone static images but never the generated model renditions', () => {
@@ -128,12 +152,17 @@ describe('image optimizer path routing', () => {
 describe('per-format targets', () => {
 	it('ships the approved floors and writes them with sorted keys', () => {
 		expect(DEFAULT_TARGETS).toEqual({ avif: 75, webp: 72, jpeg: 75 });
-		expect(serializeManifest(emptyManifest())).toContain('"targets": {\n    "avif": 75,\n    "jpeg": 75,\n    "webp": 72\n  }');
+		expect(serializeManifest(emptyManifest())).toContain(
+			'"targets": {\n    "avif": 75,\n    "jpeg": 75,\n    "webp": 72\n  }'
+		);
 	});
 
 	it('reads a manifest written before per-format targets as one uniform target', async () => {
 		const legacy = join(root, 'legacy-manifest.json');
-		await writeFile(legacy, JSON.stringify({ version: 1, targetSsim2: 85, heroes: {}, standalone: {} }));
+		await writeFile(
+			legacy,
+			JSON.stringify({ version: 1, targetSsim2: 85, heroes: {}, standalone: {} })
+		);
 		expect(readManifest(legacy).targets).toEqual({ avif: 85, webp: 85, jpeg: 85 });
 		expect(readManifest(join(root, 'absent-manifest.json')).targets).toEqual(DEFAULT_TARGETS);
 	});
@@ -157,7 +186,11 @@ describe('CLI arguments', () => {
 			concurrency: 4,
 			paths: ['web/static/d.jpg']
 		});
-		expect(parseArgs(['--target', '80', '--all'])).toMatchObject({ target: 80, all: true, paths: [] });
+		expect(parseArgs(['--target', '80', '--all'])).toMatchObject({
+			target: 80,
+			all: true,
+			paths: []
+		});
 		expect(parseArgs(['--', '--all'])).toMatchObject({ all: false, paths: ['--all'] });
 	});
 
@@ -165,7 +198,9 @@ describe('CLI arguments', () => {
 		expect(() => parseArgs(['--nope'])).toThrow('Unknown option');
 		expect(() => parseArgs(['--target'])).toThrow('--target requires a value');
 		expect(() => parseArgs(['--target=0'])).toThrow('--target must be a number');
-		expect(() => parseArgs(['--concurrency=0'])).toThrow('--concurrency must be a positive integer');
+		expect(() => parseArgs(['--concurrency=0'])).toThrow(
+			'--concurrency must be a positive integer'
+		);
 	});
 
 	it('advances the recorded targets only for a complete --all pass', () => {
@@ -219,7 +254,8 @@ describe('hero optimization', () => {
 
 			for (const rendition of outcome.renditions) {
 				const path = join(layout.outDir, `${HERO}-${rendition.width}.${rendition.format}`);
-				const expected = manifest.heroes[HERO].renditions[String(rendition.width)][rendition.format];
+				const expected =
+					manifest.heroes[HERO].renditions[String(rendition.width)][rendition.format];
 				expect(sha256(await readFile(path))).toBe(expected.sha256);
 				expect(rendition.bytes).toBe(expected.bytes);
 				// Below the search ceiling the score must clear that format's floor; at it, it may not.

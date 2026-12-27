@@ -13,7 +13,9 @@
 	// copies of the search: the search itself (and everything worded from it) changes only on Update.
 	const results = useResults();
 	const open = $derived(results.editSearch != null);
-	const initialFocus = $derived(results.editSearch === 'radius' ? '[data-radius] input:checked' : undefined);
+	const initialFocus = $derived(
+		results.editSearch === 'radius' ? '[data-radius] input:checked' : undefined
+	);
 
 	let models = $state<string[]>([]);
 	let zip = $state('');
@@ -52,13 +54,31 @@
 </script>
 
 {#if desktop.current}
-	<Sheet bind:open={() => open, (o) => !o && (results.editSearch = null)} {initialFocus} title="Edit search" kicker="Vehicles · ZIP · Radius" variant="center">
+	<Sheet
+		bind:open={() => open, (o) => !o && (results.editSearch = null)}
+		{initialFocus}
+		title="Edit search"
+		kicker="Vehicles · ZIP · Radius"
+		variant="center"
+	>
 		<div class="p-5">
-			<SearchConsole bind:models bind:zip bind:radius onsubmit={submit} submitLabel="Update" pickerPresentation="dialog" />
+			<SearchConsole
+				bind:models
+				bind:zip
+				bind:radius
+				onsubmit={submit}
+				submitLabel="Update"
+				pickerPresentation="dialog"
+			/>
 		</div>
 	</Sheet>
 {:else}
-	<Sheet bind:open={() => open, (o) => !o && (results.editSearch = null)} {initialFocus} title="Edit search" kicker="Vehicles · ZIP · Radius">
+	<Sheet
+		bind:open={() => open, (o) => !o && (results.editSearch = null)}
+		{initialFocus}
+		title="Edit search"
+		kicker="Vehicles · ZIP · Radius"
+	>
 		<div class="grid grid-cols-1 gap-3 border-b border-line px-4 py-3">
 			<div class="field" class:invalid={!!zipError}>
 				<label for={zipId} class="label-micro block">ZIP code</label>
@@ -74,7 +94,13 @@
 					aria-describedby={zipError ? `${zipId}-err` : undefined}
 					class="num mt-1 w-full bg-transparent text-[1.125rem] font-semibold text-ink focus:outline-none"
 				/>
-				{#if zipError}<p id="{zipId}-err" class="mt-1 text-[0.75rem] font-medium text-markup" role="alert">{zipError}</p>{/if}
+				{#if zipError}<p
+						id="{zipId}-err"
+						class="mt-1 text-[0.75rem] font-medium text-markup"
+						role="alert"
+					>
+						{zipError}
+					</p>{/if}
 			</div>
 			<fieldset data-radius>
 				<legend class="label-micro mb-1.5">Radius · miles</legend>
@@ -83,11 +109,24 @@
 		</div>
 		<ModelPicker bind:selected={models} layout="sheet" />
 		{#snippet footer()}
-			{#if modelsError}<p class="mb-2 text-center text-[0.75rem] font-medium text-markup" role="alert">{modelsError}</p>{/if}
-			<button type="button" class="btn-volt h-12 w-full" aria-disabled={models.length === 0 || !isZip(zip)} onclick={submit}>
+			{#if modelsError}<p
+					class="mb-2 text-center text-[0.75rem] font-medium text-markup"
+					role="alert"
+				>
+					{modelsError}
+				</p>{/if}
+			<button
+				type="button"
+				class="btn-volt h-12 w-full"
+				aria-disabled={models.length === 0 || !isZip(zip)}
+				onclick={submit}
+			>
 				Update
-				<span class="num font-sans text-[0.875rem] font-semibold tracking-normal normal-case opacity-80">
-					{models.length} {models.length === 1 ? 'EV' : 'EVs'} · {zip} · {radius} mi
+				<span
+					class="num font-sans text-[0.875rem] font-semibold tracking-normal normal-case opacity-80"
+				>
+					{models.length}
+					{models.length === 1 ? 'EV' : 'EVs'} · {zip} · {radius} mi
 				</span>
 			</button>
 		{/snippet}

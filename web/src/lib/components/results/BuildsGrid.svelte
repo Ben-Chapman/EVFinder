@@ -5,7 +5,12 @@
 	import ChevronRight from '@lucide/svelte/icons/chevron-right';
 	import { vehicleDisclaimer, vehicleDisclaimerSource } from '#lib/api/mappers.ts';
 	import { buildCountTier, count, delta, miles, money, plural } from '#lib/format/format.ts';
-	import { effectivePrice, priceDelta, useResults, type BuildGroup } from '#lib/state/results.svelte.ts';
+	import {
+		effectivePrice,
+		priceDelta,
+		useResults,
+		type BuildGroup
+	} from '#lib/state/results.svelte.ts';
 	import { writeStoredGroup } from '#lib/state/ui.svelte.ts';
 	import { plainName } from '#lib/url/codec.ts';
 	import Disclaimer from '../ui/Disclaimer.svelte';
@@ -31,12 +36,17 @@
 			onCheckedChange={(v) => writeStoredGroup(v)}
 			class="relative inline-flex h-6 w-11 shrink-0 items-center rounded-full bg-line-strong p-0.5 transition-colors data-[state=checked]:bg-volt-ink"
 		>
-			<Switch.Thumb class="block size-5 rounded-full bg-surface shadow-hair transition-transform data-[state=checked]:translate-x-5" />
+			<Switch.Thumb
+				class="block size-5 rounded-full bg-surface shadow-hair transition-transform data-[state=checked]:translate-x-5"
+			/>
 		</Switch.Root>
 		Group identical builds
 	</label>
 	<p class="num text-[0.8125rem] text-ink-3">
-		{#if results.groupBuilds}{plural(results.groups.length, 'build')} from {plural(results.sorted.length, 'vehicle')}{:else}Every VIN · {plural(results.sorted.length, 'vehicle')}{/if}
+		{#if results.groupBuilds}{plural(results.groups.length, 'build')} from {plural(
+				results.sorted.length,
+				'vehicle'
+			)}{:else}Every VIN · {plural(results.sorted.length, 'vehicle')}{/if}
 	</p>
 </div>
 
@@ -47,7 +57,11 @@
 	{#if !g.totalsAllowed}
 		<p class="num flex flex-wrap items-center gap-x-1.5 text-ink-2">
 			<span class="inline-flex items-center gap-0.5">
-				<span>{g.vehicles.length > 1 ? 'From ' : ''}<b class="font-semibold text-ink">{money(g.minPrice)}</b> <span class="font-mono text-[0.6875rem] tracking-[0.06em] text-ink-3">MSRP</span></span>
+				<span>
+					{g.vehicles.length > 1 ? 'From ' : ''}<b class="font-semibold text-ink">
+						{money(g.minPrice)}
+					</b> <span class="font-mono text-[0.6875rem] tracking-[0.06em] text-ink-3">MSRP</span>
+				</span>
 				{#if disclaimer}
 					<Disclaimer text={disclaimer} source={disclaimerSource} />
 				{/if}
@@ -60,8 +74,22 @@
 	{:else}
 		<div class="num text-ink-2">
 			<p class="flex flex-wrap gap-x-1.5">
-				<span><b class="font-semibold text-ink">{g.vehicles.length}</b> matching {g.vehicles.length === 1 ? 'vehicle' : 'vehicles'}</span>
-				<span class="text-ink-3">·</span>{#if disclaimer}<span class="inline-flex items-center gap-0.5"><span>From <b class="font-semibold text-ink">{money(g.minPrice)}</b></span><Disclaimer text={disclaimer} source={disclaimerSource} /></span>{:else}<span>From <b class="font-semibold text-ink">{money(g.minPrice)}</b></span>{/if}
+				<span>
+					<b class="font-semibold text-ink">{g.vehicles.length}</b> matching {g.vehicles.length ===
+					1
+						? 'vehicle'
+						: 'vehicles'}
+				</span>
+				<span class="text-ink-3">·</span>{#if disclaimer}<span
+						class="inline-flex items-center gap-0.5"
+					>
+						<span>From <b class="font-semibold text-ink">{money(g.minPrice)}</b></span><Disclaimer
+							text={disclaimer}
+							source={disclaimerSource}
+						/>
+					</span>{:else}<span>
+						From <b class="font-semibold text-ink">{money(g.minPrice)}</b>
+					</span>{/if}
 			</p>
 			<p class="flex flex-wrap gap-x-1.5">
 				<span class={g.onLot ? 'text-volt-ink font-semibold' : ''}>{g.onLot} on lot</span>
@@ -74,20 +102,33 @@
 <!-- Columns follow the grid's own width, so opening or closing the filter rail re-flows the cards. -->
 <div class="@container">
 	{#if results.loading && !items.length}
-		<div class="builds-grid mt-3 grid grid-cols-1 gap-3 @[600px]:grid-cols-2 @[900px]:grid-cols-3 @[1180px]:grid-cols-4" aria-hidden="true">
-			{#each Array(6) as _, i (i)}<div class="aspect-[16/14] animate-pulse rounded-[12px] bg-surface"></div>{/each}
+		<div
+			class="builds-grid mt-3 grid grid-cols-1 gap-3 @[600px]:grid-cols-2 @[900px]:grid-cols-3 @[1180px]:grid-cols-4"
+			aria-hidden="true"
+		>
+			{#each Array(6) as _, i (i)}<div
+					class="aspect-[16/14] animate-pulse rounded-[12px] bg-surface"
+				></div>{/each}
 		</div>
 	{:else if !items.length}
 		<EmptyState />
 	{:else}
-		<ul class="builds-grid mt-3 grid grid-cols-1 gap-3 @[600px]:grid-cols-2 @[900px]:grid-cols-3 @[1180px]:grid-cols-4" aria-label={results.groupBuilds ? 'Builds' : 'Vehicles'}>
+		<ul
+			class="builds-grid mt-3 grid grid-cols-1 gap-3 @[600px]:grid-cols-2 @[900px]:grid-cols-3 @[1180px]:grid-cols-4"
+			aria-label={results.groupBuilds ? 'Builds' : 'Vehicles'}
+		>
 			{#if results.groupBuilds}
 				{#each results.groups.slice(0, limit) as g (g.key)}
 					{@const v = g.lead}
 					{@const single = g.vehicles.length === 1}
 					{@const open = !!expanded[g.key]}
 					<li class="card group flex flex-col">
-						<button type="button" class="block text-left" onclick={() => (single ? (results.selected = v) : (expanded[g.key] = !open))} aria-expanded={single ? undefined : open}>
+						<button
+							type="button"
+							class="block text-left"
+							onclick={() => (single ? (results.selected = v) : (expanded[g.key] = !open))}
+							aria-expanded={single ? undefined : open}
+						>
 							<span class="relative block">
 								<VehicleMedia vehicle={v} />
 								<span class="tag-pill tag-year num">{v.modelYear}</span>
@@ -97,23 +138,36 @@
 										data-tier={buildCountTier(g.vehicles.length)}
 										role="img"
 										aria-label="{g.vehicles.length} identical builds"
-									>×{g.vehicles.length}</span>
+									>
+										×{g.vehicles.length}
+									</span>
 								{/if}
 							</span>
 							<span class="builds-card-body block px-3.5 pt-3">
 								<span class="label-micro block">{v.make}</span>
-								<span class="builds-card-title display block text-[1.25rem] leading-tight font-semibold">
-									{plainName(v.model)} {v.trim ?? ''} <span class="text-ink-3">{v.drivetrain === 'UNKNOWN' ? '' : v.drivetrain}</span>
+								<span
+									class="builds-card-title display block text-[1.25rem] leading-tight font-semibold"
+								>
+									{plainName(v.model)}
+									{v.trim ?? ''}
+									<span class="text-ink-3">{v.drivetrain === 'UNKNOWN' ? '' : v.drivetrain}</span>
 								</span>
 								<span class="mt-1 flex items-center gap-1.5 text-[0.8125rem] text-ink-2">
-									<PaintChip swatch={v.exteriorSwatch} size={14} />{v.exteriorColor ?? 'Color not listed'}
+									<PaintChip swatch={v.exteriorSwatch} size={14} />{v.exteriorColor ??
+										'Color not listed'}
 								</span>
 							</span>
 						</button>
 						<div class="builds-card-foot mt-auto px-3.5 pt-2 pb-3 text-[0.8125rem]">
 							{@render groupSummary(g)}
 							{#if single}
-								<p class="mt-1 flex items-center gap-1.5 text-ink-3"><Availability vehicle={v} /><span class="shrink-0">·</span><span class="min-w-0 truncate">{v.dealer.name}</span></p>
+								<p class="mt-1 flex items-center gap-1.5 text-ink-3">
+									<Availability vehicle={v} /><span class="shrink-0">·</span><span
+										class="min-w-0 truncate"
+									>
+										{v.dealer.name}
+									</span>
+								</p>
 							{:else}
 								<button
 									type="button"
@@ -128,10 +182,16 @@
 									<ul class="mt-2 grid grid-cols-1 gap-1" transition:slide={{ duration: 180 }}>
 										{#each g.vehicles as x (x.vin)}
 											<li class="flex items-center gap-1 rounded-md bg-surface-2">
-												<button type="button" class="flex min-h-11 min-w-0 flex-1 items-center gap-2 px-2.5 py-1.5 text-left" onclick={() => (results.selected = x)}>
+												<button
+													type="button"
+													class="flex min-h-11 min-w-0 flex-1 items-center gap-2 px-2.5 py-1.5 text-left"
+													onclick={() => (results.selected = x)}
+												>
 													<span class="min-w-0 flex-1">
 														<span class="block truncate font-medium">{x.dealer.name}</span>
-														<span class="num flex items-center gap-1.5 text-[0.75rem] text-ink-3"><Availability vehicle={x} /> · {miles(x.distanceMiles)}</span>
+														<span class="num flex items-center gap-1.5 text-[0.75rem] text-ink-3">
+															<Availability vehicle={x} /> · {miles(x.distanceMiles)}
+														</span>
 													</span>
 													<span class="text-right">
 														<span class="num block font-bold">{money(effectivePrice(x))}</span>
@@ -159,26 +219,48 @@
 								<span class="ribbon num">
 									<span class="truncate">{v.dealer.name}</span>
 									<span>{miles(v.distanceMiles)}</span>
-									<span class={d == null ? 'text-white/70' : d < 0 ? 'text-[#9ff26a]' : d > 0 ? 'text-[#ffb199]' : ''}>{d == null ? 'MSRP only' : d === 0 ? 'At MSRP' : delta(d)}</span>
+									<span
+										class={d == null
+											? 'text-white/70'
+											: d < 0
+												? 'text-[#9ff26a]'
+												: d > 0
+													? 'text-[#ffb199]'
+													: ''}
+									>
+										{d == null ? 'MSRP only' : d === 0 ? 'At MSRP' : delta(d)}
+									</span>
 								</span>
 							</span>
 							<span class="builds-card-body block px-3.5 pt-3 pb-3">
 								<span class="label-micro block">{v.make}</span>
-								<span class="builds-card-title display block text-[1.1875rem] leading-tight font-semibold">{plainName(v.model)} {v.trim ?? ''} <span class="text-ink-3">{v.drivetrain === 'UNKNOWN' ? '' : v.drivetrain}</span></span>
-								<span class="mt-1 flex items-center gap-1.5 text-[0.8125rem] text-ink-2"><PaintChip swatch={v.exteriorSwatch} size={14} />{v.exteriorColor}</span>
+								<span
+									class="builds-card-title display block text-[1.1875rem] leading-tight font-semibold"
+								>
+									{plainName(v.model)}
+									{v.trim ?? ''}
+									<span class="text-ink-3">{v.drivetrain === 'UNKNOWN' ? '' : v.drivetrain}</span>
+								</span>
+								<span class="mt-1 flex items-center gap-1.5 text-[0.8125rem] text-ink-2">
+									<PaintChip swatch={v.exteriorSwatch} size={14} />{v.exteriorColor}
+								</span>
 								<span class="num mt-1.5 flex items-center justify-between text-[0.8125rem]">
 									<Availability vehicle={v} />
 									<b class="text-[1rem]">{money(effectivePrice(v))}</b>
 								</span>
 							</span>
 						</button>
-						<div class="absolute top-1.5 right-1.5"><StarButton vehicle={v} class="bg-surface/80 backdrop-blur" /></div>
+						<div class="absolute top-1.5 right-1.5">
+							<StarButton vehicle={v} class="bg-surface/80 backdrop-blur" />
+						</div>
 					</li>
 				{/each}
 			{/if}
 		</ul>
 		{#if items.length > limit}
-			<button type="button" class="btn-ghost mt-3 h-12 w-full" onclick={() => (limit += 48)}>Show more ({count(items.length - limit)} left)</button>
+			<button type="button" class="btn-ghost mt-3 h-12 w-full" onclick={() => (limit += 48)}>
+				Show more ({count(items.length - limit)} left)
+			</button>
 		{/if}
 	{/if}
 </div>

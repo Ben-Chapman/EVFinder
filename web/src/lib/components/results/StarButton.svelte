@@ -9,9 +9,14 @@
 
 <button
 	type="button"
-	class="grid size-11 shrink-0 place-items-center rounded-md transition-colors hover:bg-surface-2 {on ? 'text-star' : 'text-ink-3 hover:text-ink'} {klass}"
+	class="grid size-11 shrink-0 place-items-center rounded-md transition-colors hover:bg-surface-2 {on
+		? 'text-star'
+		: 'text-ink-3 hover:text-ink'} {klass}"
 	aria-pressed={on}
-	aria-label="{on ? 'Remove from' : 'Add to'} Comparator: {vehicle.modelYear} {vehicle.model} {vehicle.trim ?? ''}, VIN {vehicle.vin}"
+	aria-label="{on
+		? 'Remove from'
+		: 'Add to'} Comparator: {vehicle.modelYear} {vehicle.model} {vehicle.trim ??
+		''}, VIN {vehicle.vin}"
 	onclick={(e) => {
 		e.stopPropagation();
 		shortlist.toggle(vehicle);

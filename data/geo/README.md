@@ -1,7 +1,7 @@
 # Offline Geo Datasets
 
-Offline server-side datasets loaded once at start-up by `GeoResolver`.
-Zero network geocoding occurs at runtime.
+Offline server-side datasets loaded once at start-up by `GeoResolver`. Zero
+network geocoding occurs at runtime.
 
 - **`zip5.csv.gz`**: 5-digit US ZIP Code Tabulation Area (ZCTA) centroids
   (`zip,lat,lon`), derived from the U.S. Census Bureau 2025 National ZCTA
@@ -22,8 +22,8 @@ Zero network geocoding occurs at runtime.
   `scripts/geo/makes.json` using Overture Maps Places GeoParquet (public S3
   release pinned in each file's `release` field, currently `2026-11-18.0`).
   Matched at runtime primarily by normalized dealer name (with street, website
-  domain, distance, and category tie-breakers, gated by a distance sanity
-  check) and emitted at `ADDRESS` precision.
+  domain, distance, and category tie-breakers, gated by a distance sanity check)
+  and emitted at `ADDRESS` precision.
   - Only makes configured with `include: true` in `scripts/geo/makes.json` are
     generated and committed. Ford uses the Overture registry only; the hand-kept
     `dealers/*.json` overrides hold no Ford entries.
