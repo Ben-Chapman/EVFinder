@@ -14,7 +14,7 @@ models:
     supportedYears: [2026, 2027]
     aliases: ["r1s", "rivian r1s"]
     showcase:
-      - {file: "2027-rivian-r1s-1", focus: "46% 72%"}
+      - {file: "2027-rivian-r1s-1", focus: "59% 61%"}
     upstream:
       model: "R1S"
     capabilities: {hasDetail: true, hasWindowSticker: false, hasDealerVdp: false, needsGeo: false, directSales: true}
@@ -26,7 +26,7 @@ models:
     supportedYears: [2026, 2027]
     aliases: ["r1t", "rivian r1t"]
     showcase:
-      - {file: "2027-rivian-r1t-1", focus: "50% 60%"}
+      - {file: "2027-rivian-r1t-1", focus: "51% 64%"}
     upstream:
       model: "R1T"
     capabilities: {hasDetail: true, hasWindowSticker: false, hasDealerVdp: false, needsGeo: false, directSales: true}

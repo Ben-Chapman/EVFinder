@@ -4096,95 +4096,95 @@
       }
     },
     "2027-rivian-r1s-1": {
-      "sourceSha256": "55e1ca4fe3a6f1b0ab2de6222ed92b93397347ca9f78141e22a7b28bfe1fa0ec",
+      "sourceSha256": "750be1930bbd1e20e8bec34c63b214f095dd0c20d87c3f5f31ecbdcdc84e9b8e",
       "renditions": {
         "480": {
           "avif": {
-            "sha256": "0ece1df7156440495768a030ddba68ddd678348a1960ef5f62bfc4fda272007a",
-            "bytes": 11716,
-            "quality": 56,
-            "ssim2": 75.98
+            "sha256": "a3aecb4369f73ad3434e8e5f0c9c8a1a06e10f9c32a7e5c474f8e315aa25d5ae",
+            "bytes": 17306,
+            "quality": 58,
+            "ssim2": 76.23
           },
           "webp": {
-            "sha256": "e042cdec234d099929b9d7cb2bd1c9924f171861529321e47de3661577b89955",
-            "bytes": 14340,
-            "quality": 73,
-            "ssim2": 72.46
+            "sha256": "5493c12bcbcaca49900aa72957c83dd83a28aaf17166c38043f8bdef7a3365d9",
+            "bytes": 20026,
+            "quality": 55,
+            "ssim2": 72.12
           }
         },
         "960": {
           "avif": {
-            "sha256": "fbba0c3ac7a8dba34b01d021674874499145651fe9852836e83c193e23f977b7",
-            "bytes": 40831,
-            "quality": 58,
-            "ssim2": 75.44
+            "sha256": "ddc6473d3662b6267c7736cd9e3144260ef244c9baf39c90c558d2210bb825dd",
+            "bytes": 46520,
+            "quality": 56,
+            "ssim2": 75.86
           },
           "webp": {
-            "sha256": "22731cbe8538894cc68f75e9c64dcaa28427d7380b9aaec99305eac3878ef3f8",
-            "bytes": 53048,
-            "quality": 77,
-            "ssim2": 72.61
+            "sha256": "0efb42d9feccab001879ed8e8a0ea7370b6903aaadf2cb47b6c60dd4e1f81998",
+            "bytes": 58150,
+            "quality": 62,
+            "ssim2": 72.11
           }
         },
         "1600": {
           "avif": {
-            "sha256": "446dced3447def8f261a0acca5dea76b80b10b5c3946c98bd08bb4effd282335",
-            "bytes": 113463,
-            "quality": 59,
-            "ssim2": 75.13
+            "sha256": "b8de166a71b07f6ed599604f31669756d0c07fa12b1e5ca81ea1bcbeea86141c",
+            "bytes": 90706,
+            "quality": 55,
+            "ssim2": 75.54
           },
           "webp": {
-            "sha256": "ff712e9bdbc1af9a67b9afb67aae3a2a793b94c5516f7ae5edb14a72912fb732",
-            "bytes": 151228,
-            "quality": 79,
-            "ssim2": 72.61
+            "sha256": "6a08b8ce17a44997b14e61bdf05f4755f92566ebcb5d1e7895070a249da2f3a9",
+            "bytes": 119974,
+            "quality": 68,
+            "ssim2": 72.01
           }
         }
       }
     },
     "2027-rivian-r1t-1": {
-      "sourceSha256": "14af8e381a19bae7538fa59240daa80b60c8fc0ebf00be43debb04b25dc01588",
+      "sourceSha256": "d73d5cc71e9cef3494a1e2282813304ce72750df80258f68f8bed5df1f90d27f",
       "renditions": {
         "480": {
           "avif": {
-            "sha256": "86485d4546dda781020855eac0d9fb304768b11b8f7573cca104deb511c1eab7",
-            "bytes": 2900,
-            "quality": 47,
-            "ssim2": 75.9
+            "sha256": "2475f6c4f551dc5ef09f500a416142a933e7ad78521afcca7975c2de3886a814",
+            "bytes": 20014,
+            "quality": 60,
+            "ssim2": 75.69
           },
           "webp": {
-            "sha256": "db5f236b24b1c1691adacb34afa6de5bdd4dc3a971c56156b5fd4adbb3732916",
-            "bytes": 3804,
-            "quality": 60,
-            "ssim2": 72.16
+            "sha256": "ac44d01e64bb8087debb6ffd4498ab24307de6496961c1c5b809861acf807475",
+            "bytes": 20804,
+            "quality": 67,
+            "ssim2": 72.34
           }
         },
         "960": {
           "avif": {
-            "sha256": "2e4bb4397ac1e411aa4fa011bfda0c7690b8c468e4fb778a3e047d32881d01b6",
-            "bytes": 10882,
-            "quality": 55,
-            "ssim2": 75.86
+            "sha256": "91faa184c9673fae13a4ed884d6fa5d82c07b0d5719fb84c03b13b60a42af4d9",
+            "bytes": 67896,
+            "quality": 60,
+            "ssim2": 75.82
           },
           "webp": {
-            "sha256": "10469c7fa0923ce1a67a4cc058942a6c99e3ff95fe03bf36e3e2425559a77324",
-            "bytes": 15000,
-            "quality": 77,
-            "ssim2": 72.51
+            "sha256": "988a57a8f55e1a532bf4f13614514e001109d31d5f7a5db88edcb37335aa38a6",
+            "bytes": 75648,
+            "quality": 75,
+            "ssim2": 72.27
           }
         },
         "1600": {
           "avif": {
-            "sha256": "78f8c168ca2983a4616b8098e6bacdbd8c0a436f0f97869d8ed98fcb93729190",
-            "bytes": 30728,
-            "quality": 59,
-            "ssim2": 75.54
+            "sha256": "904ffb9ec0f1646518a87218c2ab2fbf6fa9773bdc7e023b7ad7846e6672b477",
+            "bytes": 151882,
+            "quality": 60,
+            "ssim2": 75.96
           },
           "webp": {
-            "sha256": "adeac062dbcf25f23eac08b0e49ecff670ec585cdc0f004bad933fcf97ec6b12",
-            "bytes": 44324,
-            "quality": 82,
-            "ssim2": 72.48
+            "sha256": "bcda4c201d65a063ed77963129373046133b0123983fa4aebe83e9694773f82f",
+            "bytes": 178614,
+            "quality": 77,
+            "ssim2": 72.2
           }
         }
       }
