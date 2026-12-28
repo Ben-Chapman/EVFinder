@@ -1,5 +1,22 @@
 # Changelog
 
+## [2.5.0](https://github.com/Ben-Chapman/EVFinder/compare/v2.4.0...v2.5.0) (2026-12-28)
+
+
+### Features
+
+* **rivian:** add Rivian R1S and R1T ready-to-deliver inventory with pricing, options, paint swatches, and multi-angle renders ([86c5106](https://github.com/Ben-Chapman/EVFinder/commit/86c5106d200b43691a80c999e908d9213c3fe908))
+* **rivian:** show a build-to-order notice linking to rivian.com/r2 on the Rivian R2 page ([86c5106](https://github.com/Ben-Chapman/EVFinder/commit/86c5106d200b43691a80c999e908d9213c3fe908))
+* **web:** extend the landing showcase hero full-bleed behind a transparent header and footer ([86c5106](https://github.com/Ben-Chapman/EVFinder/commit/86c5106d200b43691a80c999e908d9213c3fe908))
+* **web:** replace stacked result-cap banners with an auto-hiding floating toast and info toggle ([86c5106](https://github.com/Ben-Chapman/EVFinder/commit/86c5106d200b43691a80c999e908d9213c3fe908))
+* **web:** support direct-to-consumer manufacturers and VIN-less listing IDs across Compare, Builds, Map, Dealers, Comparator, and vehicle details ([86c5106](https://github.com/Ben-Chapman/EVFinder/commit/86c5106d200b43691a80c999e908d9213c3fe908))
+
+
+### Bug Fixes
+
+* **web:** remove Comparator vehicles for models dropped from a new search while keeping remaining models ([86c5106](https://github.com/Ben-Chapman/EVFinder/commit/86c5106d200b43691a80c999e908d9213c3fe908))
+* **web:** wrap Window Sticker footer action buttons cleanly on mobile without overflowing button borders ([86c5106](https://github.com/Ben-Chapman/EVFinder/commit/86c5106d200b43691a80c999e908d9213c3fe908))
+
 ## [2.4.0](https://github.com/Ben-Chapman/EVFinder/compare/v2.3.1...v2.4.0) (2026-12-22)
 
 
