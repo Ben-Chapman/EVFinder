@@ -1,10 +1,13 @@
 <script lang="ts">
+	let { overlay = false }: { overlay?: boolean } = $props();
 	const year = new Date().getFullYear();
 </script>
 
 <!-- One centered band: two stacked lines below 768px, a single row from 768px up. -->
 <footer
-	class="shrink-0 overflow-clip border-t border-line pt-2 pb-[max(6px,env(safe-area-inset-bottom))] text-[0.75rem] leading-tight text-ink-3 md:py-3 md:text-[0.8125rem] md:leading-snug"
+	class="shrink-0 overflow-clip border-t border-line pt-2 pb-[max(6px,env(safe-area-inset-bottom))] text-[0.75rem] leading-tight text-ink-3 md:py-3 md:text-[0.8125rem] md:leading-snug {overlay
+		? 'md:absolute md:inset-x-0 md:bottom-0 md:z-20 md:border-t-0 md:text-white/80 md:[text-shadow:0_1px_6px_rgb(0_0_0_/_0.55)]'
+		: ''}"
 >
 	<div
 		class="mx-auto flex max-w-[1240px] flex-col items-center justify-center gap-0.5 px-3 text-center md:flex-row md:gap-2 md:px-6"
@@ -13,7 +16,9 @@
 			<span>© 2022–{year} The EVFinder</span>
 			<span aria-hidden="true">·</span>
 			<a
-				class="hit relative -m-1.5 inline-flex items-center justify-center rounded-md p-1.5 text-ink-2 transition-colors hover:text-ink focus-visible:ring-2 focus-visible:ring-[var(--focus)] focus-visible:outline-none"
+				class="hit relative -m-1.5 inline-flex items-center justify-center rounded-md p-1.5 transition-colors focus-visible:ring-2 focus-visible:ring-[var(--focus)] focus-visible:outline-none {overlay
+					? 'text-ink-2 hover:text-ink md:text-white/90 md:hover:text-white'
+					: 'text-ink-2 hover:text-ink'}"
 				href="https://github.com/Ben-Chapman/EVFinder"
 				rel="noopener noreferrer"
 				target="_blank"
@@ -25,6 +30,7 @@
 					width="16"
 					height="16"
 					fill="currentColor"
+					class={overlay ? 'md:drop-shadow-[0_1px_4px_rgb(0_0_0_/_0.55)]' : undefined}
 					aria-hidden="true"
 					focusable="false"
 				>

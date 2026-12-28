@@ -104,7 +104,8 @@
 					{/each}
 				</dl>
 				<p class="mt-3 text-[0.8125rem] leading-snug text-ink-3">
-					Real VINs &amp; window stickers · Filter by trim, color &amp; price · No account required
+					Live inventory &amp; window stickers · Filter by trim, color &amp; price · No account
+					required
 				</p>
 			</div>
 		</section>

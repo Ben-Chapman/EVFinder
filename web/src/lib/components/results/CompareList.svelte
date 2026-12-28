@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { isDirect } from '#lib/api/mappers.ts';
 	import { miles, money } from '#lib/format/format.ts';
 	import { effectivePrice, useResults } from '#lib/state/results.svelte.ts';
 	import { plainName } from '#lib/url/codec.ts';
@@ -25,7 +26,8 @@
 	<EmptyState />
 {:else}
 	<ul class="mt-2 grid grid-cols-1 gap-1.5" aria-label="Vehicles">
-		{#each results.sorted.slice(0, limit) as v (v.vin)}
+		{#each results.sorted.slice(0, limit) as v (v.id)}
+			{@const direct = isDirect(v)}
 			<li class="row relative rounded-[10px] bg-surface">
 				<button
 					type="button"
@@ -33,9 +35,9 @@
 					aria-label="{v.modelYear} {v.make} {plainName(v.model)} {v.trim ?? ''}{v.drivetrain !==
 					'UNKNOWN'
 						? ` ${v.drivetrain}`
-						: ''}, {v.exteriorColor ?? ''}, {money(effectivePrice(v))}, {v.dealer.name}, {miles(
-						v.distanceMiles
-					)}. Open details"
+						: ''}, {v.exteriorColor ?? ''}, {money(effectivePrice(v))}, {v.dealer.name}{direct
+						? ', Direct delivery'
+						: `, ${miles(v.distanceMiles)}`}. Open details"
 					onclick={() => (results.selected = v)}
 				></button>
 				<div class="pointer-events-none grid grid-cols-1 gap-[3px] py-2.5 pr-12 pl-3">
@@ -69,7 +71,7 @@
 						<Availability vehicle={v} />
 						<span class="shrink-0 text-ink-3">·</span>
 						<span class="min-w-0 truncate">{v.dealer.name}</span>
-						<span class="num shrink-0 text-ink-3">{miles(v.distanceMiles)}</span>
+						{#if !direct}<span class="num shrink-0 text-ink-3">{miles(v.distanceMiles)}</span>{/if}
 					</p>
 				</div>
 				<div class="absolute top-1/2 right-1 z-[1] -translate-y-1/2">

@@ -42,10 +42,15 @@
 		}
 		const windowCap = meta.warnings.find((w) => w.code === 'UPSTREAM_WINDOW_CAP');
 		if (windowCap || !meta.totalsAllowed) {
+			const ordered =
+				(windowCap?.params as { distanceOrdered?: boolean } | null)?.distanceOrdered !== false;
 			return {
-				prefix: 'Nearest',
+				prefix: ordered ? 'Nearest' : 'First',
 				note:
-					windowCap?.message ?? `Showing the nearest ${n} vehicles returned by the manufacturer.`,
+					windowCap?.message ??
+					(ordered
+						? `Showing the nearest ${n} vehicles returned by the manufacturer.`
+						: `Showing the first ${n} vehicles returned by the manufacturer.`),
 				scope
 			};
 		}

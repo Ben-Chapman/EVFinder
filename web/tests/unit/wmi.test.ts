@@ -17,7 +17,16 @@
 
 import { describe, expect, it } from 'vitest';
 import vectors from '../../../catalog/validation-vectors.json';
-import { WMI_TABLE, candidateMakes, isVin, normalizeVin, type WmiTable } from '#lib/vin/wmi.ts';
+import {
+	WMI_TABLE,
+	candidateMakes,
+	isHex32Id,
+	isValidListingId,
+	isVin,
+	normalizeListingId,
+	normalizeVin,
+	type WmiTable
+} from '#lib/vin/wmi.ts';
 
 describe('vin/wmi', () => {
 	it('validates every shared VIN vector', () => {
@@ -64,6 +73,8 @@ describe('vin/wmi', () => {
 			JN1: ['nissan'],
 			JN8: ['nissan'],
 			'1N4': ['nissan'],
+			'7PD': ['rivian'],
+			'7FC': ['rivian'],
 			JTM: ['subaru']
 		};
 
@@ -93,6 +104,22 @@ describe('vin/wmi', () => {
 		expect(candidateMakes('JN1AZ2CA8TM302856')).toEqual(['nissan']);
 		expect(candidateMakes('JN8BF0BE0SM463952')).toEqual(['nissan']);
 		expect(candidateMakes('1N4AZ1BV0SC123456')).toEqual(['nissan']);
+	});
+
+	it('resolves representative Rivian BEV VINs to rivian and validates hex32 listing IDs', () => {
+		expect(candidateMakes('7PDSGABA0TN012345')).toEqual(['rivian']);
+		expect(candidateMakes('7FCTGAAA0TN012345')).toEqual(['rivian']);
+
+		const hex = '945da45599a047cbd4a0c7144fa2b497';
+		expect(isVin(hex)).toBe(false);
+		expect(isHex32Id(hex)).toBe(true);
+		expect(isHex32Id(hex.toUpperCase())).toBe(true);
+		expect(normalizeListingId(hex.toUpperCase())).toBe(hex);
+		expect(normalizeListingId('km8krddf0su123456')).toBe('KM8KRDDF0SU123456');
+		expect(isValidListingId(hex, { hasMake: false })).toBe(false);
+		expect(isValidListingId(hex, { hasMake: true })).toBe(true);
+		expect(isValidListingId('KM8KRDDF0SU123456', { hasMake: false })).toBe(true);
+		expect(isValidListingId('SHORT', { hasMake: true })).toBe(false);
 	});
 
 	it('resolves representative Subaru BEV VINs to subaru', () => {

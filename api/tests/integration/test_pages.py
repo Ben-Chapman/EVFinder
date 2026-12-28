@@ -1017,3 +1017,14 @@ async def test_prerendered_pages_get_head_injection_and_their_own_csp_hash(
         for raw in ("/inventory/hyundai/ioniq-5.html", "/index.html"):
             r_raw = await client.get(raw, follow_redirects=False)
             assert "<title>" not in r_raw.text or r_raw.status_code != 200
+
+        # Standalone VIN link with an unknown make still serves 200 (client falls back to WMI).
+        r_bogus_make = await client.get(
+            "/search?vin=7YAKR4DA8VY083865&make=bogus", follow_redirects=False
+        )
+        assert r_bogus_make.status_code == 200
+        # Bare 32-hex configId with an unknown make redirects 301 to / (not a 17-char VIN).
+        r_bogus_hex = await client.get(
+            "/search?vin=945da45599a047cbd4a0c7144fa2b497&make=bogus", follow_redirects=False
+        )
+        assert r_bogus_hex.status_code == 301

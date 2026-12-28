@@ -52,6 +52,7 @@ test.describe('Make-agnostic UI contracts', () => {
 			];
 			// Exercise MSRP-only row with all three outbound link types, placed first by distance.
 			if (json.vehicles.length > 0) {
+				json.vehicles[0].id = vin;
 				json.vehicles[0].vin = vin;
 				json.vehicles[0].distanceMiles = 0.1;
 				json.vehicles[0].pricing = { advertised: null };
@@ -70,8 +71,10 @@ test.describe('Make-agnostic UI contracts', () => {
 				status: 200,
 				contentType: 'application/json',
 				body: JSON.stringify({
+					id: vin,
 					vin,
 					listing: {
+						id: vin,
 						vin,
 						make: 'Hyundai',
 						makeSlug: 'hyundai',

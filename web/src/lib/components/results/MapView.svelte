@@ -5,7 +5,8 @@
 	import List from '@lucide/svelte/icons/list';
 	import type { UiVehicle } from '#lib/api/types.ts';
 	import { computeMapFitTarget } from '#lib/api/mappers.ts';
-	import { miles, money, plural } from '#lib/format/format.ts';
+	import { count, miles, money, plural } from '#lib/format/format.ts';
+	import { isCapWarningCode } from '#lib/format/warnings.ts';
 	import { catalog } from '#lib/state/catalog.svelte.ts';
 	import { effectivePrice, useResults } from '#lib/state/results.svelte.ts';
 	import { desktop, mapDealersPanel, theme } from '#lib/state/ui.svelte.ts';
@@ -70,7 +71,26 @@
 		return { lat: 39.8283, lon: -98.5795 };
 	});
 
-	/** Stable key of search origin + radius + all geolocated dealer pins so initial/new-search framing refits cleanly. */
+	const focusedVehicles = $derived(results.dealerFocus ? results.sorted : []);
+	const listDealers = $derived(
+		[...results.mapDealers].sort(
+			(a, b) =>
+				(a.vehicles[0].distanceMiles ?? Infinity) - (b.vehicles[0].distanceMiles ?? Infinity)
+		)
+	);
+	const pinDealers = $derived(
+		results.mapDealers.filter((d) => !d.isDirect && d.dealer.geo != null)
+	);
+	const directDealers = $derived(results.mapDealers.filter((d) => d.isDirect));
+	const directVehicleCount = $derived(directDealers.reduce((sum, d) => sum + d.vehicles.length, 0));
+	const directOnly = $derived(pinDealers.length === 0 && directVehicleCount > 0);
+	const focusedDealers = $derived(
+		results.dealerFocus
+			? results.mapDealers.filter((d) => results.dealerFocus!.includes(d.key))
+			: []
+	);
+
+	/** Stable key of search origin + radius + geolocated dealer pins + directOnly mode so framing and ring stay in sync. */
 	const searchFitKey = $derived.by(() => {
 		const coords: string[] = [];
 		const seen = new Set<string>();
@@ -84,24 +104,18 @@
 			}
 		}
 		coords.sort();
-		return `${origin ? `${origin.zip}:${origin.lat.toFixed(5)},${origin.lng.toFixed(5)}` : 'none'}|${results.query.radius}|${coords.join(';')}`;
+		return `${origin ? `${origin.zip}:${origin.lat.toFixed(5)},${origin.lng.toFixed(5)}` : 'none'}|${results.query.radius}|${directOnly ? 'direct' : 'pins'}|${coords.join(';')}`;
 	});
 
-	const focusedVehicles = $derived(results.dealerFocus ? results.sorted : []);
-	const listDealers = $derived(
-		[...results.mapDealers].sort(
-			(a, b) => (a.vehicles[0].distanceMiles ?? 0) - (b.vehicles[0].distanceMiles ?? 0)
-		)
-	);
-	const focusedDealers = $derived(
-		results.dealerFocus
-			? results.mapDealers.filter((d) => results.dealerFocus!.includes(d.key))
-			: []
-	);
-	// Phone legend: what each searched model puts on the map (no-totals makes show their nearest window).
+	// Phone legend: what each searched model puts on the map (capped makes show their nearest/first window).
 	const modelCounts = $derived(
 		results.query.models.map((key) => {
 			const entry = catalog.get(key);
+			const meta = results.metaFor(key);
+			const capWarn = meta?.warnings.find((w) => isCapWarningCode(w.code));
+			const capped = !(meta?.totalsAllowed ?? true) || Boolean(capWarn);
+			const distanceOrdered =
+				(capWarn?.params as { distanceOrdered?: boolean } | null)?.distanceOrdered !== false;
 			return {
 				key,
 				name: entry ? plainName(entry.model) : key,
@@ -109,7 +123,8 @@
 					(sum, d) => sum + d.vehicles.filter((v) => v.modelKey === key).length,
 					0
 				),
-				totals: results.metaFor(key)?.totalsAllowed ?? true
+				capped,
+				capPrefix: distanceOrdered ? 'nearest' : 'first'
 			};
 		})
 	);
@@ -164,7 +179,8 @@
 	function addRing(force = false) {
 		if (!map) return;
 		if (!force && !map.isStyleLoaded()) return;
-		const data = origin ? circle(origin.lng, origin.lat, results.query.radius) : EMPTY_FC;
+		const data =
+			origin && !directOnly ? circle(origin.lng, origin.lat, results.query.radius) : EMPTY_FC;
 		const src = map.getSource('radius') as GeoJSONSource | undefined;
 		if (src) {
 			src.setData(data);
@@ -469,6 +485,11 @@
 		}
 	}
 
+	function openDirectSellers() {
+		results.dealerFocus = directDealers.length === 1 ? [directDealers[0].key] : null;
+		mapDealersPanel.set(true);
+	}
+
 	function focusDealer(d: DealerEntry) {
 		results.dealerFocus = [d.key];
 		if (map && d.dealer.geo)
@@ -483,9 +504,24 @@
 		const meta = results.metaFor(d.vehicles[0].modelKey);
 		if (meta && !meta.totalsAllowed) return 'Listings available';
 		const lot = d.vehicles.filter((v) => v.availability.status === 'IN_STOCK').length;
+		if (d.isDirect) {
+			return `${lot} in stock${d.vehicles.length - lot > 0 ? ` · ${d.vehicles.length - lot} arriving` : ''}`;
+		}
 		return `${lot} on lot · ${d.vehicles.length - lot} arriving`;
 	};
 </script>
+
+{#snippet modelCountChips()}
+	{#if !desktop.current && modelCounts.length > 1}
+		<div class="legend-models label-micro">
+			{#each modelCounts as m (m.key)}
+				<span class="legend-model">
+					{m.name} <b class="num">{m.capped ? `${m.capPrefix} ${m.n}` : m.n}</b>
+				</span>
+			{/each}
+		</div>
+	{/if}
+{/snippet}
 
 {#snippet vehicleRow(v: UiVehicle)}
 	<li class="flex items-center rounded-md bg-surface-2">
@@ -543,7 +579,7 @@
 			</button>
 		</div>
 		<ul class="grid grid-cols-1 gap-1">
-			{#each focusedVehicles as v (v.vin)}{@render vehicleRow(v)}{/each}
+			{#each focusedVehicles as v (v.id)}{@render vehicleRow(v)}{/each}
 		</ul>
 	{:else if listDealers.length === 0}
 		<EmptyState />
@@ -567,15 +603,19 @@
 								{d.dealer.name}
 							</span>
 							<span class="block truncate text-[0.75rem] text-ink-3">
-								{dealerCounts(d)}{d.dealer.geo?.precision === 'ZIP'
-									? ' · Approximate location (ZIP area)'
-									: d.dealer.geo?.precision === 'CITY'
-										? ' · Approximate location (city area)'
-										: ''}
+								{#if d.isDirect}
+									{dealerCounts(d)} · Direct delivery to {results.query.zip}
+								{:else}
+									{dealerCounts(d)}{d.dealer.geo?.precision === 'ZIP'
+										? ' · Approximate location (ZIP area)'
+										: d.dealer.geo?.precision === 'CITY'
+											? ' · Approximate location (city area)'
+											: ''}
+								{/if}
 							</span>
 						</span>
 						<span class="num shrink-0 font-mono text-[0.8125rem] font-semibold">
-							{miles(d.vehicles[0].distanceMiles)}
+							{d.isDirect ? 'Direct' : miles(d.vehicles[0].distanceMiles)}
 						</span>
 					</button>
 				</li>
@@ -590,11 +630,20 @@
 			class="mx-auto flex w-full max-w-[1920px] items-center justify-between gap-2 px-3 py-1.5 md:px-6 lg:px-3 xl:px-4"
 		>
 			<p class="num min-w-0 truncate text-[0.8125rem] text-ink-3">
-				<b class="font-semibold text-ink-2">{plural(results.mapDealers.length, 'dealer')}</b><span
-					class="max-[380px]:hidden"
-				>
-					{' '}within {results.query.radius} mi of {results.query.zip}
-				</span><span class="min-[381px]:hidden">{' '}· {results.query.radius} mi</span>
+				{#if directOnly}
+					<b class="font-semibold text-ink-2">Direct delivery to {results.query.zip}</b> · {plural(
+						directVehicleCount,
+						'vehicle'
+					)}
+				{:else}
+					<b class="font-semibold text-ink-2">{plural(pinDealers.length, 'dealer')}</b><span
+						class="max-[380px]:hidden"
+					>
+						{' '}within {results.query.radius} mi of {results.query.zip}
+					</span><span class="min-[381px]:hidden">
+						{' '}· {results.query.radius} mi
+					</span>{#if directVehicleCount > 0}{' '}· +{directVehicleCount} direct{/if}
+				{/if}
 			</p>
 			<button
 				bind:this={dealersToggleEl}
@@ -608,7 +657,7 @@
 			>
 				<List size={15} strokeWidth={2} />
 				<span class="inline-flex items-center gap-1">
-					Dealers <span class="text-ink-3" aria-hidden="true">·</span>
+					{directOnly ? 'Sellers' : 'Dealers'} <span class="text-ink-3" aria-hidden="true">·</span>
 					<span class="num font-bold">{results.mapDealers.length}</span>
 				</span>
 			</button>
@@ -642,23 +691,49 @@
 					Map unavailable. Use the Dealers view instead.
 				</div>
 			{/if}
-			<div class="legend label-micro" role="region" aria-label="Map legend">
-				<span><i class="lg solid" aria-hidden="true"></i>On lot</span>
-				<span><i class="lg hollow" aria-hidden="true"></i>Arriving only</span>
-				<span><i class="lg approx" aria-hidden="true"></i>Approx. location</span>
-				<span><i class="lg cluster" aria-hidden="true">2</i># dealers</span>
-				{#if !desktop.current && modelCounts.length > 1}
-					<div class="legend-models">
-						{#each modelCounts as m (m.key)}
-							<span class="legend-model">
-								{m.name} <b class="num">{m.totals ? m.n : `nearest ${m.n}`}</b>
-							</span>
-						{/each}
-					</div>
-				{/if}
-			</div>
+			{#if directOnly}
+				<div class="direct-card" role="status" data-map-direct-notice>
+					<p class="display text-[0.9375rem] leading-tight font-semibold text-ink">
+						Direct-to-consumer delivery
+					</p>
+					<p class="mt-1 text-[0.75rem] leading-snug text-ink-2">
+						Ships directly to {results.query.zip} rather than stocking at local dealers.
+					</p>
+					{#if !desktop.current && modelCounts.length > 1}
+						<div class="mt-2">{@render modelCountChips()}</div>
+					{/if}
+					{#if !dealersOpen}
+						<button type="button" class="direct-view-btn mt-2" onclick={openDirectSellers}>
+							View {plural(directVehicleCount, 'vehicle')}
+						</button>
+					{/if}
+				</div>
+			{:else}
+				<div class="legend label-micro" role="region" aria-label="Map legend">
+					<span><i class="lg solid" aria-hidden="true"></i>On lot</span>
+					<span><i class="lg hollow" aria-hidden="true"></i>Arriving only</span>
+					<span><i class="lg approx" aria-hidden="true"></i>Approx. location</span>
+					<span><i class="lg cluster" aria-hidden="true">2</i># dealers</span>
+					{#if directVehicleCount > 0}
+						<button
+							type="button"
+							class="legend-direct-btn"
+							data-map-direct-pill
+							onclick={openDirectSellers}
+						>
+							+{count(directVehicleCount)} direct delivery (no pin)
+						</button>
+					{/if}
+					{@render modelCountChips()}
+				</div>
+			{/if}
 			{#if loaded}
-				<button type="button" class="recenter" onclick={fit} aria-label="Recenter on search radius">
+				<button
+					type="button"
+					class="recenter"
+					onclick={fit}
+					aria-label={directOnly ? 'Recenter on ZIP' : 'Recenter on search radius'}
+				>
 					<Crosshair size={18} />
 				</button>
 			{/if}
@@ -764,6 +839,52 @@
 	.dealer-row:hover,
 	.dealer-row.hot {
 		box-shadow: inset 0 0 0 1.5px var(--volt-ink);
+	}
+	.direct-card {
+		position: absolute;
+		left: 10px;
+		top: 10px;
+		z-index: 4;
+		max-width: min(360px, calc(100% - 70px));
+		padding: 10px 12px;
+		border-radius: 8px;
+		background: color-mix(in oklab, var(--surface) 94%, transparent);
+		backdrop-filter: blur(6px);
+		box-shadow:
+			inset 0 0 0 1px var(--line),
+			var(--shadow-sm);
+	}
+	.direct-view-btn {
+		display: inline-flex;
+		align-items: center;
+		min-height: 32px;
+		padding: 0 10px;
+		border-radius: 6px;
+		background: var(--bg-sunken);
+		color: var(--ink);
+		font-size: 0.75rem;
+		font-weight: 600;
+		box-shadow: inset 0 0 0 1px var(--line-strong);
+		transition: background 0.12s;
+	}
+	.direct-view-btn:hover {
+		background: var(--surface-2);
+	}
+	.legend-direct-btn {
+		display: inline-flex;
+		align-items: center;
+		padding: 2px 7px;
+		border-radius: 999px;
+		background: var(--info-bg);
+		color: var(--info);
+		font-size: 0.625rem;
+		font-weight: 700;
+		letter-spacing: 0.03em;
+		text-transform: uppercase;
+		transition: background 0.12s;
+	}
+	.legend-direct-btn:hover {
+		background: color-mix(in oklab, var(--info) 18%, var(--surface));
 	}
 	.legend {
 		position: absolute;

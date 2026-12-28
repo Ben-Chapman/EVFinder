@@ -546,7 +546,7 @@ class KiaAdapter:
                 if dropped_radius:
                     had_out_of_radius = True
                     continue
-                if parsed_v is not None and parsed_v.vin not in seen_vins:
+                if parsed_v is not None and parsed_v.vin and parsed_v.vin not in seen_vins:
                     seen_vins.add(parsed_v.vin)
                     vehicles.append(parsed_v)
 

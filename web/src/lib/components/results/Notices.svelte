@@ -2,12 +2,14 @@
 	import Info from '@lucide/svelte/icons/info';
 	import RotateCw from '@lucide/svelte/icons/rotate-cw';
 	import TriangleAlert from '@lucide/svelte/icons/triangle-alert';
+	import { isCapWarningCode } from '#lib/format/warnings.ts';
 	import { catalog } from '#lib/state/catalog.svelte.ts';
 	import { useResults } from '#lib/state/results.svelte.ts';
 	import { MODELS_MAX_MESSAGE, plainName } from '#lib/url/codec.ts';
 
-	// API-driven notices: truncated model list, pruned legacy year, upstream warnings (partial/capped),
-	// inventory scope labels, mixed-search disabled models, and per-make partial failures.
+	// API-driven in-flow notices: truncated model list, pruned legacy year, non-cap upstream
+	// warnings (e.g. PARTIAL_RESULTS), mixed-search disabled models, and per-make partial failures.
+	// Result-cap notices (UPSTREAM_WINDOW_CAP, PAGE_CAP) render in ControlRail's floating toast.
 	const results = useResults();
 
 	function labelFor(key: string): string {
@@ -28,6 +30,7 @@
 			if (!meta?.warnings.length) continue;
 			const modelLabel = labelFor(key);
 			for (const w of meta.warnings) {
+				if (isCapWarningCode(w.code)) continue;
 				out.push({
 					id: `${key}:${w.code}`,
 					code: w.code,

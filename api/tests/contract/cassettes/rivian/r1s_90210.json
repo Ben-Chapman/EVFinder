@@ -1,0 +1,3639 @@
+{
+  "shopSearch": {
+    "__typename": "ShopSearchResult",
+    "postalCode": "90210",
+    "results": [
+      {
+        "__typename": "NewShopVehicle",
+        "configId": "945da45599a047cbd4a0c7144fa2b497",
+        "deliveryTiming": {
+          "__typename": "DeliveryTimingResult",
+          "isInventory": true,
+          "lowerBoundary": 1,
+          "unit": "WEEKS",
+          "upperBoundary": 2
+        },
+        "finalPrice": 119490,
+        "leaseEstimate": 1963,
+        "listingPrice": 127490,
+        "marketingOptions": [
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "V_GEN",
+            "optionId": "GEN-2"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "MODEL_YEAR",
+            "optionId": "2026"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "RGN",
+            "optionId": "RGN-USA"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "PKG",
+            "optionId": "PKG-ASC"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "MOT",
+            "optionId": "MOT-401"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "BLD",
+            "optionId": "BLD-QR1S"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "BAT",
+            "optionId": "BAT-A01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "EXP",
+            "optionId": "EXP-SBL"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "ACTBDG",
+            "optionId": "ACTBDG-DRK"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "WHL",
+            "optionId": "WHL-2SP"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "INT",
+            "optionId": "INT-OCDW"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "ROOF",
+            "optionId": "ROOF-DGP"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "UTL",
+            "optionId": "UTL-S01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "AUD",
+            "optionId": "AUD-P01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "BUND",
+            "optionId": "BUND-AR01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "CHRG",
+            "optionId": "CHRG-NACS01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "UND",
+            "optionId": "UND-SH01"
+          }
+        ],
+        "model": "R1S",
+        "modelYear": 2026,
+        "range": 338,
+        "region": "US",
+        "ruleset": "VEHICLE_SHOP_33.1",
+        "shopType": "NEW_VEHICLE_CONFIG",
+        "tags": [
+          "ATTR002"
+        ],
+        "transferFee": {
+          "__typename": "ShopOptionPrice",
+          "amount": 1600,
+          "currency": "USD"
+        },
+        "vehicleDiscountAmount": 8000
+      },
+      {
+        "__typename": "NewShopVehicle",
+        "configId": "ac2051d77e3de9aec4af4ce3b5e577ab",
+        "deliveryTiming": {
+          "__typename": "DeliveryTimingResult",
+          "isInventory": true,
+          "lowerBoundary": 1,
+          "unit": "WEEKS",
+          "upperBoundary": 2
+        },
+        "finalPrice": 114690,
+        "leaseEstimate": 1799,
+        "listingPrice": 116690,
+        "marketingOptions": [
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "V_GEN",
+            "optionId": "GEN-2"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "MODEL_YEAR",
+            "optionId": "2026"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "RGN",
+            "optionId": "RGN-USA"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "PKG",
+            "optionId": "PKG-ASC"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "MOT",
+            "optionId": "MOT-301"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "BLD",
+            "optionId": "BLD-TR1S"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "BAT",
+            "optionId": "BAT-A01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "EXP",
+            "optionId": "EXP-HMG"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "ACTBDG",
+            "optionId": "ACTBDG-DRK"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "WHLPKG",
+            "optionId": "WHLPKG-0AD"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "WHL",
+            "optionId": "WHL-0AD"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "SWH",
+            "optionId": "SWH-CST"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "ATP",
+            "optionId": "ATP-001"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "INT",
+            "optionId": "INT-OCDW"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "ROOF",
+            "optionId": "ROOF-DGP"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "UTL",
+            "optionId": "UTL-S01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "AUD",
+            "optionId": "AUD-P01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "BUND",
+            "optionId": "BUND-AR01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "CHRG",
+            "optionId": "CHRG-NACS01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "UND",
+            "optionId": "UND-SH01"
+          }
+        ],
+        "model": "R1S",
+        "modelYear": 2026,
+        "range": 329,
+        "region": "US",
+        "ruleset": "VEHICLE_SHOP_33.1",
+        "shopType": "NEW_VEHICLE_CONFIG",
+        "tags": [
+          "ATTR002"
+        ],
+        "transferFee": {
+          "__typename": "ShopOptionPrice",
+          "amount": 450,
+          "currency": "USD"
+        },
+        "vehicleDiscountAmount": 2000
+      },
+      {
+        "__typename": "NewShopVehicle",
+        "configId": "b705d57c9cfab32d9c636e443b897de6",
+        "deliveryTiming": {
+          "__typename": "DeliveryTimingResult",
+          "isInventory": true,
+          "lowerBoundary": 1,
+          "unit": "WEEKS",
+          "upperBoundary": 2
+        },
+        "finalPrice": 118940,
+        "leaseEstimate": 1952,
+        "listingPrice": 126940,
+        "marketingOptions": [
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "V_GEN",
+            "optionId": "GEN-2"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "MODEL_YEAR",
+            "optionId": "2026"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "RGN",
+            "optionId": "RGN-USA"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "PKG",
+            "optionId": "PKG-ASC"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "MOT",
+            "optionId": "MOT-401"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "BLD",
+            "optionId": "BLD-QR1S"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "BAT",
+            "optionId": "BAT-A01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "EXP",
+            "optionId": "EXP-GWT"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "ACTBDG",
+            "optionId": "ACTBDG-DRK"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "WHL",
+            "optionId": "WHL-2SP"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "INT",
+            "optionId": "INT-SSWW"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "ROOF",
+            "optionId": "ROOF-DGP"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "UTL",
+            "optionId": "UTL-S01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "AUD",
+            "optionId": "AUD-P01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "BUND",
+            "optionId": "BUND-AR01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "CHRG",
+            "optionId": "CHRG-NACS01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "UND",
+            "optionId": "UND-SH01"
+          }
+        ],
+        "model": "R1S",
+        "modelYear": 2026,
+        "range": 338,
+        "region": "US",
+        "ruleset": "VEHICLE_SHOP_33.1",
+        "shopType": "NEW_VEHICLE_CONFIG",
+        "tags": [
+          "ATTR002"
+        ],
+        "transferFee": {
+          "__typename": "ShopOptionPrice",
+          "amount": 450,
+          "currency": "USD"
+        },
+        "vehicleDiscountAmount": 8000
+      },
+      {
+        "__typename": "NewShopVehicle",
+        "configId": "6883b6e595deb7fb61120623a6ac9bf7",
+        "deliveryTiming": {
+          "__typename": "DeliveryTimingResult",
+          "isInventory": true,
+          "lowerBoundary": 2,
+          "unit": "WEEKS",
+          "upperBoundary": 5
+        },
+        "finalPrice": 99140,
+        "leaseEstimate": 1482,
+        "listingPrice": 101140,
+        "marketingOptions": [
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "V_GEN",
+            "optionId": "GEN-2"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "MODEL_YEAR",
+            "optionId": "2026"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "RGN",
+            "optionId": "RGN-USA"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "PKG",
+            "optionId": "PKG-ADV"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "MOT",
+            "optionId": "MOT-201"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "BLD",
+            "optionId": "BLD-DR1S"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "BAT",
+            "optionId": "BAT-A01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "EXP",
+            "optionId": "EXP-GWT"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "ACTBDG",
+            "optionId": "ACTBDG-DRK"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "WHLPKG",
+            "optionId": "WHLPKG-0AD"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "WHL",
+            "optionId": "WHL-0AD"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "SWH",
+            "optionId": "SWH-CST"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "ATP",
+            "optionId": "ATP-001"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "INT",
+            "optionId": "INT-BMP"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "ROOF",
+            "optionId": "ROOF-DGP"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "UTL",
+            "optionId": "UTL-S01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "AUD",
+            "optionId": "AUD-P01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "BUND",
+            "optionId": "BUND-AR01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "CHRG",
+            "optionId": "CHRG-NACS01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "UND",
+            "optionId": "UND-SH01"
+          }
+        ],
+        "model": "R1S",
+        "modelYear": 2026,
+        "range": 370,
+        "region": "US",
+        "ruleset": "VEHICLE_SHOP_33.1",
+        "shopType": "NEW_VEHICLE_CONFIG",
+        "tags": [
+          "ATTR001"
+        ],
+        "transferFee": {
+          "__typename": "ShopOptionPrice",
+          "amount": 450,
+          "currency": "USD"
+        },
+        "vehicleDiscountAmount": 2000
+      },
+      {
+        "__typename": "NewShopVehicle",
+        "configId": "08ce3bc2cfda651be738f73e7a11ece4",
+        "deliveryTiming": {
+          "__typename": "DeliveryTimingResult",
+          "isInventory": true,
+          "lowerBoundary": 2,
+          "unit": "WEEKS",
+          "upperBoundary": 5
+        },
+        "finalPrice": 104140,
+        "leaseEstimate": 1495,
+        "listingPrice": 106140,
+        "marketingOptions": [
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "V_GEN",
+            "optionId": "GEN-2"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "MODEL_YEAR",
+            "optionId": "2026"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "RGN",
+            "optionId": "RGN-USA"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "PKG",
+            "optionId": "PKG-ADV"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "MOT",
+            "optionId": "MOT-201"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "SWUP",
+            "optionId": "SWUP-PERF01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "BLD",
+            "optionId": "BLD-DR1S"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "BAT",
+            "optionId": "BAT-A01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "EXP",
+            "optionId": "EXP-GWT"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "ACTBDG",
+            "optionId": "ACTBDG-DRK"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "WHLPKG",
+            "optionId": "WHLPKG-0AD"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "WHL",
+            "optionId": "WHL-0AD"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "SWH",
+            "optionId": "SWH-CST"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "ATP",
+            "optionId": "ATP-001"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "INT",
+            "optionId": "INT-BMP"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "ROOF",
+            "optionId": "ROOF-DGP"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "UTL",
+            "optionId": "UTL-S01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "AUD",
+            "optionId": "AUD-P01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "BUND",
+            "optionId": "BUND-AR01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "CHRG",
+            "optionId": "CHRG-NACS01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "UND",
+            "optionId": "UND-SH01"
+          }
+        ],
+        "model": "R1S",
+        "modelYear": 2026,
+        "range": 370,
+        "region": "US",
+        "ruleset": "VEHICLE_SHOP_33.1",
+        "shopType": "NEW_VEHICLE_CONFIG",
+        "tags": [
+          "ATTR001"
+        ],
+        "transferFee": {
+          "__typename": "ShopOptionPrice",
+          "amount": 450,
+          "currency": "USD"
+        },
+        "vehicleDiscountAmount": 2000
+      },
+      {
+        "__typename": "NewShopVehicle",
+        "configId": "296811622550398c13924fefcf8ff89d",
+        "deliveryTiming": {
+          "__typename": "DeliveryTimingResult",
+          "isInventory": true,
+          "lowerBoundary": 2,
+          "unit": "WEEKS",
+          "upperBoundary": 5
+        },
+        "finalPrice": 123440,
+        "leaseEstimate": 2036,
+        "listingPrice": 131440,
+        "marketingOptions": [
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "V_GEN",
+            "optionId": "GEN-2"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "MODEL_YEAR",
+            "optionId": "2026"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "RGN",
+            "optionId": "RGN-USA"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "PKG",
+            "optionId": "PKG-ASC"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "MOT",
+            "optionId": "MOT-401"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "BLD",
+            "optionId": "BLD-QR1S"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "BAT",
+            "optionId": "BAT-A01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "EXP",
+            "optionId": "EXP-GWT"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "ACTBDG",
+            "optionId": "ACTBDG-DRK"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "WHL",
+            "optionId": "WHL-2SP"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "INT",
+            "optionId": "INT-SSWW"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "ROOF",
+            "optionId": "ROOF-DGP"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "UTL",
+            "optionId": "UTL-S01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "AUD",
+            "optionId": "AUD-P01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "PPW",
+            "optionId": "PPW-STL"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "BUND",
+            "optionId": "BUND-AR01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "CHRG",
+            "optionId": "CHRG-NACS01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "UND",
+            "optionId": "UND-SH01"
+          }
+        ],
+        "model": "R1S",
+        "modelYear": 2026,
+        "range": 338,
+        "region": "US",
+        "ruleset": "VEHICLE_SHOP_33.1",
+        "shopType": "NEW_VEHICLE_CONFIG",
+        "tags": [
+          "ATTR002"
+        ],
+        "transferFee": {
+          "__typename": "ShopOptionPrice",
+          "amount": 0,
+          "currency": "USD"
+        },
+        "vehicleDiscountAmount": 8000
+      },
+      {
+        "__typename": "NewShopVehicle",
+        "configId": "d43f61d6e2f27e8f26ecea7305a74582",
+        "deliveryTiming": {
+          "__typename": "DeliveryTimingResult",
+          "isInventory": true,
+          "unit": "WEEKS",
+          "upperBoundary": 1
+        },
+        "finalPrice": 93990,
+        "leaseEstimate": 1309,
+        "listingPrice": 93990,
+        "marketingOptions": [
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "V_GEN",
+            "optionId": "GEN-2"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "MODEL_YEAR",
+            "optionId": "2027"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "RGN",
+            "optionId": "RGN-USA"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "PKG",
+            "optionId": "PKG-ADV"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "MOT",
+            "optionId": "MOT-201"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "DTN",
+            "optionId": "DTN-201"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "SWUP",
+            "optionId": "SWUP-PERF01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "BLD",
+            "optionId": "BLD-DR1S"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "BAT",
+            "optionId": "BAT-B01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "EXP",
+            "optionId": "EXP-FGR"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "ACTBDG",
+            "optionId": "ACTBDG-BRT"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "WHL",
+            "optionId": "WHL-2AR"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "INT",
+            "optionId": "INT-BMP"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "ROOF",
+            "optionId": "ROOF-DGP"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "UTL",
+            "optionId": "UTL-S01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "AUD",
+            "optionId": "AUD-P01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "BUND",
+            "optionId": "BUND-AR01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "CHRG",
+            "optionId": "CHRG-NACS01"
+          }
+        ],
+        "model": "R1S",
+        "modelYear": 2027,
+        "range": 329,
+        "region": "US",
+        "ruleset": "VEHICLE_SHOP_34.1",
+        "shopType": "NEW_VEHICLE_CONFIG",
+        "tags": [
+          "ATTR001"
+        ],
+        "transferFee": {
+          "__typename": "ShopOptionPrice",
+          "amount": 0,
+          "currency": "USD"
+        }
+      },
+      {
+        "__typename": "NewShopVehicle",
+        "configId": "ac30d5901b117d9a92b7f97b58015fc2",
+        "deliveryTiming": {
+          "__typename": "DeliveryTimingResult",
+          "isInventory": true,
+          "unit": "WEEKS",
+          "upperBoundary": 1
+        },
+        "finalPrice": 88990,
+        "leaseEstimate": 1291,
+        "listingPrice": 88990,
+        "marketingOptions": [
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "V_GEN",
+            "optionId": "GEN-2"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "MODEL_YEAR",
+            "optionId": "2027"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "RGN",
+            "optionId": "RGN-USA"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "PKG",
+            "optionId": "PKG-ADV"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "MOT",
+            "optionId": "MOT-201"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "DTN",
+            "optionId": "DTN-201"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "BLD",
+            "optionId": "BLD-DR1S"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "BAT",
+            "optionId": "BAT-B01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "EXP",
+            "optionId": "EXP-FGR"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "ACTBDG",
+            "optionId": "ACTBDG-BRT"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "WHL",
+            "optionId": "WHL-2AR"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "INT",
+            "optionId": "INT-BMP"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "ROOF",
+            "optionId": "ROOF-DGP"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "UTL",
+            "optionId": "UTL-S01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "AUD",
+            "optionId": "AUD-P01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "BUND",
+            "optionId": "BUND-AR01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "CHRG",
+            "optionId": "CHRG-NACS01"
+          }
+        ],
+        "model": "R1S",
+        "modelYear": 2027,
+        "range": 329,
+        "region": "US",
+        "ruleset": "VEHICLE_SHOP_34.1",
+        "shopType": "NEW_VEHICLE_CONFIG",
+        "tags": [
+          "ATTR001"
+        ],
+        "transferFee": {
+          "__typename": "ShopOptionPrice",
+          "amount": 0,
+          "currency": "USD"
+        }
+      },
+      {
+        "__typename": "NewShopVehicle",
+        "configId": "33a0544f056c4fc7a33fc2d25f162811",
+        "deliveryTiming": {
+          "__typename": "DeliveryTimingResult",
+          "isInventory": true,
+          "unit": "WEEKS",
+          "upperBoundary": 1
+        },
+        "finalPrice": 105490,
+        "leaseEstimate": 1545,
+        "listingPrice": 105490,
+        "marketingOptions": [
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "V_GEN",
+            "optionId": "GEN-2"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "MODEL_YEAR",
+            "optionId": "2027"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "RGN",
+            "optionId": "RGN-USA"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "PKG",
+            "optionId": "PKG-ADV"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "MOT",
+            "optionId": "MOT-201"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "DTN",
+            "optionId": "DTN-202"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "SWUP",
+            "optionId": "SWUP-PERF01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "BLD",
+            "optionId": "BLD-DR1S"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "BAT",
+            "optionId": "BAT-A01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "EXP",
+            "optionId": "EXP-MDN"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "ACTBDG",
+            "optionId": "ACTBDG-DRK"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "WHLPKG",
+            "optionId": "WHLPKG-2SD"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "WHL",
+            "optionId": "WHL-2SD"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "INT",
+            "optionId": "INT-GYP"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "ROOF",
+            "optionId": "ROOF-DGP"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "UTL",
+            "optionId": "UTL-S01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "AUD",
+            "optionId": "AUD-P01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "BUND",
+            "optionId": "BUND-AR01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "CHRG",
+            "optionId": "CHRG-NACS01"
+          }
+        ],
+        "model": "R1S",
+        "modelYear": 2027,
+        "range": 410,
+        "region": "US",
+        "ruleset": "VEHICLE_SHOP_34.1",
+        "shopType": "NEW_VEHICLE_CONFIG",
+        "tags": [
+          "ATTR001"
+        ],
+        "transferFee": {
+          "__typename": "ShopOptionPrice",
+          "amount": 0,
+          "currency": "USD"
+        }
+      },
+      {
+        "__typename": "NewShopVehicle",
+        "configId": "3233f1039fcf13fb1b7503dec57e1231",
+        "deliveryTiming": {
+          "__typename": "DeliveryTimingResult",
+          "isInventory": true,
+          "unit": "WEEKS",
+          "upperBoundary": 1
+        },
+        "finalPrice": 100490,
+        "leaseEstimate": 1532,
+        "listingPrice": 100490,
+        "marketingOptions": [
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "V_GEN",
+            "optionId": "GEN-2"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "MODEL_YEAR",
+            "optionId": "2027"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "RGN",
+            "optionId": "RGN-USA"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "PKG",
+            "optionId": "PKG-ADV"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "MOT",
+            "optionId": "MOT-201"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "DTN",
+            "optionId": "DTN-202"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "BLD",
+            "optionId": "BLD-DR1S"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "BAT",
+            "optionId": "BAT-A01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "EXP",
+            "optionId": "EXP-MDN"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "ACTBDG",
+            "optionId": "ACTBDG-DRK"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "WHLPKG",
+            "optionId": "WHLPKG-2SD"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "WHL",
+            "optionId": "WHL-2SD"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "INT",
+            "optionId": "INT-GYP"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "ROOF",
+            "optionId": "ROOF-DGP"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "UTL",
+            "optionId": "UTL-S01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "AUD",
+            "optionId": "AUD-P01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "BUND",
+            "optionId": "BUND-AR01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "CHRG",
+            "optionId": "CHRG-NACS01"
+          }
+        ],
+        "model": "R1S",
+        "modelYear": 2027,
+        "range": 410,
+        "region": "US",
+        "ruleset": "VEHICLE_SHOP_34.1",
+        "shopType": "NEW_VEHICLE_CONFIG",
+        "tags": [
+          "ATTR001"
+        ],
+        "transferFee": {
+          "__typename": "ShopOptionPrice",
+          "amount": 0,
+          "currency": "USD"
+        }
+      },
+      {
+        "__typename": "NewShopVehicle",
+        "configId": "c361227847b20e0fcc6072e1ec56390b",
+        "deliveryTiming": {
+          "__typename": "DeliveryTimingResult",
+          "isInventory": true,
+          "unit": "WEEKS",
+          "upperBoundary": 1
+        },
+        "finalPrice": 96490,
+        "leaseEstimate": 1464,
+        "listingPrice": 96490,
+        "marketingOptions": [
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "V_GEN",
+            "optionId": "GEN-2"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "MODEL_YEAR",
+            "optionId": "2027"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "RGN",
+            "optionId": "RGN-USA"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "PKG",
+            "optionId": "PKG-ADV"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "MOT",
+            "optionId": "MOT-201"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "DTN",
+            "optionId": "DTN-202"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "BLD",
+            "optionId": "BLD-DR1S"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "BAT",
+            "optionId": "BAT-A01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "EXP",
+            "optionId": "EXP-MDN"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "ACTBDG",
+            "optionId": "ACTBDG-BRT"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "WHL",
+            "optionId": "WHL-2AR"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "INT",
+            "optionId": "INT-BMP"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "ROOF",
+            "optionId": "ROOF-DGP"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "UTL",
+            "optionId": "UTL-S01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "AUD",
+            "optionId": "AUD-P01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "BUND",
+            "optionId": "BUND-AR01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "CHRG",
+            "optionId": "CHRG-NACS01"
+          }
+        ],
+        "model": "R1S",
+        "modelYear": 2027,
+        "range": 410,
+        "region": "US",
+        "ruleset": "VEHICLE_SHOP_34.1",
+        "shopType": "NEW_VEHICLE_CONFIG",
+        "tags": [
+          "ATTR001"
+        ],
+        "transferFee": {
+          "__typename": "ShopOptionPrice",
+          "amount": 0,
+          "currency": "USD"
+        }
+      },
+      {
+        "__typename": "NewShopVehicle",
+        "configId": "3883faef0fa4dbae3a9f1a2c85595720",
+        "deliveryTiming": {
+          "__typename": "DeliveryTimingResult",
+          "isInventory": true,
+          "unit": "WEEKS",
+          "upperBoundary": 1
+        },
+        "finalPrice": 101490,
+        "leaseEstimate": 1479,
+        "listingPrice": 101490,
+        "marketingOptions": [
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "V_GEN",
+            "optionId": "GEN-2"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "MODEL_YEAR",
+            "optionId": "2027"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "RGN",
+            "optionId": "RGN-USA"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "PKG",
+            "optionId": "PKG-ADV"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "MOT",
+            "optionId": "MOT-201"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "DTN",
+            "optionId": "DTN-202"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "SWUP",
+            "optionId": "SWUP-PERF01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "BLD",
+            "optionId": "BLD-DR1S"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "BAT",
+            "optionId": "BAT-A01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "EXP",
+            "optionId": "EXP-MDN"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "ACTBDG",
+            "optionId": "ACTBDG-BRT"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "WHL",
+            "optionId": "WHL-2AR"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "INT",
+            "optionId": "INT-BMP"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "ROOF",
+            "optionId": "ROOF-DGP"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "UTL",
+            "optionId": "UTL-S01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "AUD",
+            "optionId": "AUD-P01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "BUND",
+            "optionId": "BUND-AR01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "CHRG",
+            "optionId": "CHRG-NACS01"
+          }
+        ],
+        "model": "R1S",
+        "modelYear": 2027,
+        "range": 410,
+        "region": "US",
+        "ruleset": "VEHICLE_SHOP_34.1",
+        "shopType": "NEW_VEHICLE_CONFIG",
+        "tags": [
+          "ATTR001"
+        ],
+        "transferFee": {
+          "__typename": "ShopOptionPrice",
+          "amount": 0,
+          "currency": "USD"
+        }
+      },
+      {
+        "__typename": "NewShopVehicle",
+        "configId": "9e800d71d63992c1768c189031ec985d",
+        "deliveryTiming": {
+          "__typename": "DeliveryTimingResult",
+          "isInventory": true,
+          "lowerBoundary": 1,
+          "unit": "WEEKS",
+          "upperBoundary": 2
+        },
+        "finalPrice": 94440,
+        "leaseEstimate": 1315,
+        "listingPrice": 94440,
+        "marketingOptions": [
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "V_GEN",
+            "optionId": "GEN-2"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "MODEL_YEAR",
+            "optionId": "2027"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "RGN",
+            "optionId": "RGN-USA"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "PKG",
+            "optionId": "PKG-ADV"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "MOT",
+            "optionId": "MOT-201"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "DTN",
+            "optionId": "DTN-201"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "SWUP",
+            "optionId": "SWUP-PERF01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "BLD",
+            "optionId": "BLD-DR1S"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "BAT",
+            "optionId": "BAT-B01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "EXP",
+            "optionId": "EXP-GWT"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "ACTBDG",
+            "optionId": "ACTBDG-BRT"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "WHL",
+            "optionId": "WHL-2SS"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "INT",
+            "optionId": "INT-BMP"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "ROOF",
+            "optionId": "ROOF-DGP"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "UTL",
+            "optionId": "UTL-S01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "AUD",
+            "optionId": "AUD-P01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "BUND",
+            "optionId": "BUND-AR01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "CHRG",
+            "optionId": "CHRG-NACS01"
+          }
+        ],
+        "model": "R1S",
+        "modelYear": 2027,
+        "range": 329,
+        "region": "US",
+        "ruleset": "VEHICLE_SHOP_34.1",
+        "shopType": "NEW_VEHICLE_CONFIG",
+        "tags": [
+          "ATTR001"
+        ],
+        "transferFee": {
+          "__typename": "ShopOptionPrice",
+          "amount": 0,
+          "currency": "USD"
+        }
+      },
+      {
+        "__typename": "NewShopVehicle",
+        "configId": "87ef7ef14d96771844ab8dc54a94d334",
+        "deliveryTiming": {
+          "__typename": "DeliveryTimingResult",
+          "isInventory": true,
+          "lowerBoundary": 1,
+          "unit": "WEEKS",
+          "upperBoundary": 2
+        },
+        "finalPrice": 89440,
+        "leaseEstimate": 1299,
+        "listingPrice": 89440,
+        "marketingOptions": [
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "V_GEN",
+            "optionId": "GEN-2"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "MODEL_YEAR",
+            "optionId": "2027"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "RGN",
+            "optionId": "RGN-USA"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "PKG",
+            "optionId": "PKG-ADV"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "MOT",
+            "optionId": "MOT-201"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "DTN",
+            "optionId": "DTN-201"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "BLD",
+            "optionId": "BLD-DR1S"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "BAT",
+            "optionId": "BAT-B01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "EXP",
+            "optionId": "EXP-GWT"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "ACTBDG",
+            "optionId": "ACTBDG-BRT"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "WHL",
+            "optionId": "WHL-2SS"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "INT",
+            "optionId": "INT-BMP"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "ROOF",
+            "optionId": "ROOF-DGP"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "UTL",
+            "optionId": "UTL-S01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "AUD",
+            "optionId": "AUD-P01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "BUND",
+            "optionId": "BUND-AR01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "CHRG",
+            "optionId": "CHRG-NACS01"
+          }
+        ],
+        "model": "R1S",
+        "modelYear": 2027,
+        "range": 329,
+        "region": "US",
+        "ruleset": "VEHICLE_SHOP_34.1",
+        "shopType": "NEW_VEHICLE_CONFIG",
+        "tags": [
+          "ATTR001"
+        ],
+        "transferFee": {
+          "__typename": "ShopOptionPrice",
+          "amount": 0,
+          "currency": "USD"
+        }
+      },
+      {
+        "__typename": "NewShopVehicle",
+        "configId": "8ef219aaedaa5c417b7c3bc2cf59525d",
+        "deliveryTiming": {
+          "__typename": "DeliveryTimingResult",
+          "isInventory": true,
+          "lowerBoundary": 1,
+          "unit": "WEEKS",
+          "upperBoundary": 2
+        },
+        "finalPrice": 95440,
+        "leaseEstimate": 1331,
+        "listingPrice": 95440,
+        "marketingOptions": [
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "V_GEN",
+            "optionId": "GEN-2"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "MODEL_YEAR",
+            "optionId": "2027"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "RGN",
+            "optionId": "RGN-USA"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "PKG",
+            "optionId": "PKG-ADV"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "MOT",
+            "optionId": "MOT-201"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "DTN",
+            "optionId": "DTN-201"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "SWUP",
+            "optionId": "SWUP-PERF01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "BLD",
+            "optionId": "BLD-DR1S"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "BAT",
+            "optionId": "BAT-B01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "EXP",
+            "optionId": "EXP-GWT"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "ACTBDG",
+            "optionId": "ACTBDG-DRK"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "WHLPKG",
+            "optionId": "WHLPKG-2SD"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "WHL",
+            "optionId": "WHL-2SD"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "INT",
+            "optionId": "INT-BMP"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "ROOF",
+            "optionId": "ROOF-DGP"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "UTL",
+            "optionId": "UTL-S01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "AUD",
+            "optionId": "AUD-P01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "BUND",
+            "optionId": "BUND-AR01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "CHRG",
+            "optionId": "CHRG-NACS01"
+          }
+        ],
+        "model": "R1S",
+        "modelYear": 2027,
+        "range": 329,
+        "region": "US",
+        "ruleset": "VEHICLE_SHOP_34.1",
+        "shopType": "NEW_VEHICLE_CONFIG",
+        "tags": [
+          "ATTR001"
+        ],
+        "transferFee": {
+          "__typename": "ShopOptionPrice",
+          "amount": 0,
+          "currency": "USD"
+        }
+      },
+      {
+        "__typename": "NewShopVehicle",
+        "configId": "031809ab053b6ebd2cf1ac9505101eeb",
+        "deliveryTiming": {
+          "__typename": "DeliveryTimingResult",
+          "isInventory": true,
+          "lowerBoundary": 1,
+          "unit": "WEEKS",
+          "upperBoundary": 2
+        },
+        "finalPrice": 90440,
+        "leaseEstimate": 1315,
+        "listingPrice": 90440,
+        "marketingOptions": [
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "V_GEN",
+            "optionId": "GEN-2"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "MODEL_YEAR",
+            "optionId": "2027"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "RGN",
+            "optionId": "RGN-USA"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "PKG",
+            "optionId": "PKG-ADV"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "MOT",
+            "optionId": "MOT-201"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "DTN",
+            "optionId": "DTN-201"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "BLD",
+            "optionId": "BLD-DR1S"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "BAT",
+            "optionId": "BAT-B01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "EXP",
+            "optionId": "EXP-GWT"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "ACTBDG",
+            "optionId": "ACTBDG-DRK"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "WHLPKG",
+            "optionId": "WHLPKG-2SD"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "WHL",
+            "optionId": "WHL-2SD"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "INT",
+            "optionId": "INT-BMP"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "ROOF",
+            "optionId": "ROOF-DGP"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "UTL",
+            "optionId": "UTL-S01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "AUD",
+            "optionId": "AUD-P01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "BUND",
+            "optionId": "BUND-AR01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "CHRG",
+            "optionId": "CHRG-NACS01"
+          }
+        ],
+        "model": "R1S",
+        "modelYear": 2027,
+        "range": 329,
+        "region": "US",
+        "ruleset": "VEHICLE_SHOP_34.1",
+        "shopType": "NEW_VEHICLE_CONFIG",
+        "tags": [
+          "ATTR001"
+        ],
+        "transferFee": {
+          "__typename": "ShopOptionPrice",
+          "amount": 0,
+          "currency": "USD"
+        }
+      },
+      {
+        "__typename": "NewShopVehicle",
+        "configId": "fafa346ace001176fcb0c61423af7d5a",
+        "deliveryTiming": {
+          "__typename": "DeliveryTimingResult",
+          "isInventory": true,
+          "lowerBoundary": 2,
+          "unit": "WEEKS",
+          "upperBoundary": 5
+        },
+        "finalPrice": 115490,
+        "leaseEstimate": 1837,
+        "listingPrice": 115490,
+        "marketingOptions": [
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "V_GEN",
+            "optionId": "GEN-2"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "MODEL_YEAR",
+            "optionId": "2027"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "RGN",
+            "optionId": "RGN-USA"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "PKG",
+            "optionId": "PKG-ASC"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "MOT",
+            "optionId": "MOT-301"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "DTN",
+            "optionId": "DTN-301"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "BLD",
+            "optionId": "BLD-TR1S"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "BAT",
+            "optionId": "BAT-A01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "EXP",
+            "optionId": "EXP-SBL"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "ACTBDG",
+            "optionId": "ACTBDG-DRK"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "WHL",
+            "optionId": "WHL-2SD"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "INT",
+            "optionId": "INT-SSWW"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "ROOF",
+            "optionId": "ROOF-DGP"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "UTL",
+            "optionId": "UTL-S01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "AUD",
+            "optionId": "AUD-P01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "BUND",
+            "optionId": "BUND-AR01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "SEAT",
+            "optionId": "SEAT-CAPT"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "CHRG",
+            "optionId": "CHRG-NACS01"
+          }
+        ],
+        "model": "R1S",
+        "modelYear": 2027,
+        "range": 371,
+        "region": "US",
+        "ruleset": "VEHICLE_SHOP_34.1",
+        "shopType": "NEW_VEHICLE_CONFIG",
+        "tags": [
+          "ATTR001"
+        ],
+        "transferFee": {
+          "__typename": "ShopOptionPrice",
+          "amount": 0,
+          "currency": "USD"
+        }
+      },
+      {
+        "__typename": "NewShopVehicle",
+        "configId": "a2dafa9ba8c709eb7c44be0eebdf9836",
+        "deliveryTiming": {
+          "__typename": "DeliveryTimingResult",
+          "isInventory": true,
+          "lowerBoundary": 2,
+          "unit": "WEEKS",
+          "upperBoundary": 5
+        },
+        "finalPrice": 94990,
+        "leaseEstimate": 1324,
+        "listingPrice": 94990,
+        "marketingOptions": [
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "V_GEN",
+            "optionId": "GEN-2"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "MODEL_YEAR",
+            "optionId": "2027"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "RGN",
+            "optionId": "RGN-USA"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "PKG",
+            "optionId": "PKG-ADV"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "MOT",
+            "optionId": "MOT-201"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "DTN",
+            "optionId": "DTN-201"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "SWUP",
+            "optionId": "SWUP-PERF01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "BLD",
+            "optionId": "BLD-DR1S"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "BAT",
+            "optionId": "BAT-B01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "EXP",
+            "optionId": "EXP-FGR"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "ACTBDG",
+            "optionId": "ACTBDG-BRT"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "WHL",
+            "optionId": "WHL-2SS"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "INT",
+            "optionId": "INT-BMP"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "ROOF",
+            "optionId": "ROOF-DGP"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "UTL",
+            "optionId": "UTL-S01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "AUD",
+            "optionId": "AUD-P01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "BUND",
+            "optionId": "BUND-AR01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "CHRG",
+            "optionId": "CHRG-NACS01"
+          }
+        ],
+        "model": "R1S",
+        "modelYear": 2027,
+        "range": 329,
+        "region": "US",
+        "ruleset": "VEHICLE_SHOP_34.1",
+        "shopType": "NEW_VEHICLE_CONFIG",
+        "tags": [
+          "ATTR001"
+        ],
+        "transferFee": {
+          "__typename": "ShopOptionPrice",
+          "amount": 0,
+          "currency": "USD"
+        }
+      },
+      {
+        "__typename": "NewShopVehicle",
+        "configId": "6691f061af62d0b8f8ef27cee5384f95",
+        "deliveryTiming": {
+          "__typename": "DeliveryTimingResult",
+          "isInventory": true,
+          "lowerBoundary": 2,
+          "unit": "WEEKS",
+          "upperBoundary": 5
+        },
+        "finalPrice": 114990,
+        "leaseEstimate": 1829,
+        "listingPrice": 114990,
+        "marketingOptions": [
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "V_GEN",
+            "optionId": "GEN-2"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "MODEL_YEAR",
+            "optionId": "2027"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "RGN",
+            "optionId": "RGN-USA"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "PKG",
+            "optionId": "PKG-ASC"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "MOT",
+            "optionId": "MOT-301"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "DTN",
+            "optionId": "DTN-301"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "BLD",
+            "optionId": "BLD-TR1S"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "BAT",
+            "optionId": "BAT-A01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "EXP",
+            "optionId": "EXP-SBL"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "ACTBDG",
+            "optionId": "ACTBDG-DRK"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "WHL",
+            "optionId": "WHL-2SD"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "INT",
+            "optionId": "INT-OCDW"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "ROOF",
+            "optionId": "ROOF-DGP"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "UTL",
+            "optionId": "UTL-S01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "AUD",
+            "optionId": "AUD-P01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "BUND",
+            "optionId": "BUND-AR01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "SEAT",
+            "optionId": "SEAT-CAPT"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "CHRG",
+            "optionId": "CHRG-NACS01"
+          }
+        ],
+        "model": "R1S",
+        "modelYear": 2027,
+        "range": 371,
+        "region": "US",
+        "ruleset": "VEHICLE_SHOP_34.1",
+        "shopType": "NEW_VEHICLE_CONFIG",
+        "tags": [
+          "ATTR001"
+        ],
+        "transferFee": {
+          "__typename": "ShopOptionPrice",
+          "amount": 0,
+          "currency": "USD"
+        }
+      },
+      {
+        "__typename": "NewShopVehicle",
+        "configId": "6ba544d3c26903883a08124e24c2d88c",
+        "deliveryTiming": {
+          "__typename": "DeliveryTimingResult",
+          "isInventory": true,
+          "lowerBoundary": 2,
+          "unit": "WEEKS",
+          "upperBoundary": 5
+        },
+        "finalPrice": 114490,
+        "leaseEstimate": 1819,
+        "listingPrice": 114490,
+        "marketingOptions": [
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "V_GEN",
+            "optionId": "GEN-2"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "MODEL_YEAR",
+            "optionId": "2027"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "RGN",
+            "optionId": "RGN-USA"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "PKG",
+            "optionId": "PKG-ASC"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "MOT",
+            "optionId": "MOT-301"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "DTN",
+            "optionId": "DTN-301"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "BLD",
+            "optionId": "BLD-TR1S"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "BAT",
+            "optionId": "BAT-A01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "EXP",
+            "optionId": "EXP-FGR"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "ACTBDG",
+            "optionId": "ACTBDG-DRK"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "WHL",
+            "optionId": "WHL-2SD"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "INT",
+            "optionId": "INT-OCDW"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "ROOF",
+            "optionId": "ROOF-DGP"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "UTL",
+            "optionId": "UTL-S01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "AUD",
+            "optionId": "AUD-P01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "BUND",
+            "optionId": "BUND-AR01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "SEAT",
+            "optionId": "SEAT-CAPT"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "CHRG",
+            "optionId": "CHRG-NACS01"
+          }
+        ],
+        "model": "R1S",
+        "modelYear": 2027,
+        "range": 371,
+        "region": "US",
+        "ruleset": "VEHICLE_SHOP_34.1",
+        "shopType": "NEW_VEHICLE_CONFIG",
+        "tags": [
+          "ATTR001"
+        ],
+        "transferFee": {
+          "__typename": "ShopOptionPrice",
+          "amount": 0,
+          "currency": "USD"
+        }
+      },
+      {
+        "__typename": "NewShopVehicle",
+        "configId": "1104d935bc25b4622b40f48138548de3",
+        "deliveryTiming": {
+          "__typename": "DeliveryTimingResult",
+          "isInventory": true,
+          "lowerBoundary": 2,
+          "unit": "WEEKS",
+          "upperBoundary": 5
+        },
+        "finalPrice": 89990,
+        "leaseEstimate": 1308,
+        "listingPrice": 89990,
+        "marketingOptions": [
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "V_GEN",
+            "optionId": "GEN-2"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "MODEL_YEAR",
+            "optionId": "2027"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "RGN",
+            "optionId": "RGN-USA"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "PKG",
+            "optionId": "PKG-ADV"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "MOT",
+            "optionId": "MOT-201"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "DTN",
+            "optionId": "DTN-201"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "BLD",
+            "optionId": "BLD-DR1S"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "BAT",
+            "optionId": "BAT-B01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "EXP",
+            "optionId": "EXP-FGR"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "ACTBDG",
+            "optionId": "ACTBDG-BRT"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "WHL",
+            "optionId": "WHL-2SS"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "INT",
+            "optionId": "INT-BMP"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "ROOF",
+            "optionId": "ROOF-DGP"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "UTL",
+            "optionId": "UTL-S01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "AUD",
+            "optionId": "AUD-P01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "BUND",
+            "optionId": "BUND-AR01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "CHRG",
+            "optionId": "CHRG-NACS01"
+          }
+        ],
+        "model": "R1S",
+        "modelYear": 2027,
+        "range": 329,
+        "region": "US",
+        "ruleset": "VEHICLE_SHOP_34.1",
+        "shopType": "NEW_VEHICLE_CONFIG",
+        "tags": [
+          "ATTR001"
+        ],
+        "transferFee": {
+          "__typename": "ShopOptionPrice",
+          "amount": 0,
+          "currency": "USD"
+        }
+      },
+      {
+        "__typename": "NewShopVehicle",
+        "configId": "d471d8c225684c5c40e06ef0460301ca",
+        "deliveryTiming": {
+          "__typename": "DeliveryTimingResult",
+          "isInventory": true,
+          "lowerBoundary": 2,
+          "unit": "WEEKS",
+          "upperBoundary": 5
+        },
+        "finalPrice": 95490,
+        "leaseEstimate": 1332,
+        "listingPrice": 95490,
+        "marketingOptions": [
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "V_GEN",
+            "optionId": "GEN-2"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "MODEL_YEAR",
+            "optionId": "2027"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "RGN",
+            "optionId": "RGN-USA"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "PKG",
+            "optionId": "PKG-ADV"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "MOT",
+            "optionId": "MOT-201"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "DTN",
+            "optionId": "DTN-201"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "SWUP",
+            "optionId": "SWUP-PERF01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "BLD",
+            "optionId": "BLD-DR1S"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "BAT",
+            "optionId": "BAT-B01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "EXP",
+            "optionId": "EXP-MDN"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "ACTBDG",
+            "optionId": "ACTBDG-BRT"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "WHL",
+            "optionId": "WHL-2SS"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "INT",
+            "optionId": "INT-BMP"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "ROOF",
+            "optionId": "ROOF-DGP"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "UTL",
+            "optionId": "UTL-S01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "AUD",
+            "optionId": "AUD-P01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "BUND",
+            "optionId": "BUND-AR01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "CHRG",
+            "optionId": "CHRG-NACS01"
+          }
+        ],
+        "model": "R1S",
+        "modelYear": 2027,
+        "range": 329,
+        "region": "US",
+        "ruleset": "VEHICLE_SHOP_34.1",
+        "shopType": "NEW_VEHICLE_CONFIG",
+        "tags": [
+          "ATTR001"
+        ],
+        "transferFee": {
+          "__typename": "ShopOptionPrice",
+          "amount": 0,
+          "currency": "USD"
+        }
+      },
+      {
+        "__typename": "NewShopVehicle",
+        "configId": "81378f89553bd6f46ba7e33028849bdf",
+        "deliveryTiming": {
+          "__typename": "DeliveryTimingResult",
+          "isInventory": true,
+          "lowerBoundary": 2,
+          "unit": "WEEKS",
+          "upperBoundary": 5
+        },
+        "finalPrice": 113940,
+        "leaseEstimate": 1810,
+        "listingPrice": 113940,
+        "marketingOptions": [
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "V_GEN",
+            "optionId": "GEN-2"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "MODEL_YEAR",
+            "optionId": "2027"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "RGN",
+            "optionId": "RGN-USA"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "PKG",
+            "optionId": "PKG-ASC"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "MOT",
+            "optionId": "MOT-301"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "DTN",
+            "optionId": "DTN-301"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "BLD",
+            "optionId": "BLD-TR1S"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "BAT",
+            "optionId": "BAT-A01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "EXP",
+            "optionId": "EXP-GWT"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "ACTBDG",
+            "optionId": "ACTBDG-DRK"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "WHL",
+            "optionId": "WHL-2SD"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "INT",
+            "optionId": "INT-OCDW"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "ROOF",
+            "optionId": "ROOF-DGP"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "UTL",
+            "optionId": "UTL-S01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "AUD",
+            "optionId": "AUD-P01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "BUND",
+            "optionId": "BUND-AR01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "SEAT",
+            "optionId": "SEAT-CAPT"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "CHRG",
+            "optionId": "CHRG-NACS01"
+          }
+        ],
+        "model": "R1S",
+        "modelYear": 2027,
+        "range": 371,
+        "region": "US",
+        "ruleset": "VEHICLE_SHOP_34.1",
+        "shopType": "NEW_VEHICLE_CONFIG",
+        "tags": [
+          "ATTR001"
+        ],
+        "transferFee": {
+          "__typename": "ShopOptionPrice",
+          "amount": 0,
+          "currency": "USD"
+        }
+      },
+      {
+        "__typename": "NewShopVehicle",
+        "configId": "a77a6a19dc4c47ed763ec6a06553b132",
+        "deliveryTiming": {
+          "__typename": "DeliveryTimingResult",
+          "isInventory": true,
+          "lowerBoundary": 2,
+          "unit": "WEEKS",
+          "upperBoundary": 5
+        },
+        "finalPrice": 90490,
+        "leaseEstimate": 1316,
+        "listingPrice": 90490,
+        "marketingOptions": [
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "V_GEN",
+            "optionId": "GEN-2"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "MODEL_YEAR",
+            "optionId": "2027"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "RGN",
+            "optionId": "RGN-USA"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "PKG",
+            "optionId": "PKG-ADV"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "MOT",
+            "optionId": "MOT-201"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "DTN",
+            "optionId": "DTN-201"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "BLD",
+            "optionId": "BLD-DR1S"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "BAT",
+            "optionId": "BAT-B01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "EXP",
+            "optionId": "EXP-MDN"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "ACTBDG",
+            "optionId": "ACTBDG-BRT"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "WHL",
+            "optionId": "WHL-2SS"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "INT",
+            "optionId": "INT-BMP"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "ROOF",
+            "optionId": "ROOF-DGP"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "UTL",
+            "optionId": "UTL-S01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "AUD",
+            "optionId": "AUD-P01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "BUND",
+            "optionId": "BUND-AR01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "CHRG",
+            "optionId": "CHRG-NACS01"
+          }
+        ],
+        "model": "R1S",
+        "modelYear": 2027,
+        "range": 329,
+        "region": "US",
+        "ruleset": "VEHICLE_SHOP_34.1",
+        "shopType": "NEW_VEHICLE_CONFIG",
+        "tags": [
+          "ATTR001"
+        ],
+        "transferFee": {
+          "__typename": "ShopOptionPrice",
+          "amount": 0,
+          "currency": "USD"
+        }
+      },
+      {
+        "__typename": "NewShopVehicle",
+        "configId": "574f3113e401768e4ea91e89494afa29",
+        "deliveryTiming": {
+          "__typename": "DeliveryTimingResult",
+          "isInventory": true,
+          "lowerBoundary": 2,
+          "unit": "WEEKS",
+          "upperBoundary": 5
+        },
+        "finalPrice": 115490,
+        "leaseEstimate": 1837,
+        "listingPrice": 115490,
+        "marketingOptions": [
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "V_GEN",
+            "optionId": "GEN-2"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "MODEL_YEAR",
+            "optionId": "2027"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "RGN",
+            "optionId": "RGN-USA"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "PKG",
+            "optionId": "PKG-ASC"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "MOT",
+            "optionId": "MOT-301"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "DTN",
+            "optionId": "DTN-301"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "BLD",
+            "optionId": "BLD-TR1S"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "BAT",
+            "optionId": "BAT-A01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "EXP",
+            "optionId": "EXP-MDN"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "ACTBDG",
+            "optionId": "ACTBDG-DRK"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "WHL",
+            "optionId": "WHL-2SD"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "INT",
+            "optionId": "INT-SSWW"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "ROOF",
+            "optionId": "ROOF-DGP"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "UTL",
+            "optionId": "UTL-S01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "AUD",
+            "optionId": "AUD-P01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "BUND",
+            "optionId": "BUND-AR01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "SEAT",
+            "optionId": "SEAT-CAPT"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "CHRG",
+            "optionId": "CHRG-NACS01"
+          }
+        ],
+        "model": "R1S",
+        "modelYear": 2027,
+        "range": 371,
+        "region": "US",
+        "ruleset": "VEHICLE_SHOP_34.1",
+        "shopType": "NEW_VEHICLE_CONFIG",
+        "tags": [
+          "ATTR001"
+        ],
+        "transferFee": {
+          "__typename": "ShopOptionPrice",
+          "amount": 0,
+          "currency": "USD"
+        }
+      },
+      {
+        "__typename": "NewShopVehicle",
+        "configId": "a83073b908ec4770578c2c9ba598465c",
+        "deliveryTiming": {
+          "__typename": "DeliveryTimingResult",
+          "isInventory": true,
+          "lowerBoundary": 2,
+          "unit": "WEEKS",
+          "upperBoundary": 5
+        },
+        "finalPrice": 114440,
+        "leaseEstimate": 1819,
+        "listingPrice": 114440,
+        "marketingOptions": [
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "V_GEN",
+            "optionId": "GEN-2"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "MODEL_YEAR",
+            "optionId": "2027"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "RGN",
+            "optionId": "RGN-USA"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "PKG",
+            "optionId": "PKG-ASC"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "MOT",
+            "optionId": "MOT-301"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "DTN",
+            "optionId": "DTN-301"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "BLD",
+            "optionId": "BLD-TR1S"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "BAT",
+            "optionId": "BAT-A01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "EXP",
+            "optionId": "EXP-GWT"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "ACTBDG",
+            "optionId": "ACTBDG-DRK"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "WHL",
+            "optionId": "WHL-2SD"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "INT",
+            "optionId": "INT-SSWW"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "ROOF",
+            "optionId": "ROOF-DGP"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "UTL",
+            "optionId": "UTL-S01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "AUD",
+            "optionId": "AUD-P01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "BUND",
+            "optionId": "BUND-AR01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "SEAT",
+            "optionId": "SEAT-CAPT"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "CHRG",
+            "optionId": "CHRG-NACS01"
+          }
+        ],
+        "model": "R1S",
+        "modelYear": 2027,
+        "range": 371,
+        "region": "US",
+        "ruleset": "VEHICLE_SHOP_34.1",
+        "shopType": "NEW_VEHICLE_CONFIG",
+        "tags": [
+          "ATTR001"
+        ],
+        "transferFee": {
+          "__typename": "ShopOptionPrice",
+          "amount": 0,
+          "currency": "USD"
+        }
+      },
+      {
+        "__typename": "NewShopVehicle",
+        "configId": "eb259da177388888dae389fdd3eeab72",
+        "deliveryTiming": {
+          "__typename": "DeliveryTimingResult",
+          "isInventory": true,
+          "lowerBoundary": 2,
+          "unit": "WEEKS",
+          "upperBoundary": 5
+        },
+        "finalPrice": 98240,
+        "leaseEstimate": 1376,
+        "listingPrice": 98240,
+        "marketingOptions": [
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "V_GEN",
+            "optionId": "GEN-2"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "MODEL_YEAR",
+            "optionId": "2027"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "RGN",
+            "optionId": "RGN-USA"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "PKG",
+            "optionId": "PKG-ADV"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "MOT",
+            "optionId": "MOT-201"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "DTN",
+            "optionId": "DTN-201"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "SWUP",
+            "optionId": "SWUP-PERF01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "BLD",
+            "optionId": "BLD-DR1S"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "BAT",
+            "optionId": "BAT-B01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "EXP",
+            "optionId": "EXP-GWT"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "ACTBDG",
+            "optionId": "ACTBDG-DRK"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "WHL",
+            "optionId": "WHL-2SD"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "INT",
+            "optionId": "INT-BMP"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "ROOF",
+            "optionId": "ROOF-DGP"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "UTL",
+            "optionId": "UTL-S01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "AUD",
+            "optionId": "AUD-P01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "PPW",
+            "optionId": "PPW-STL"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "BUND",
+            "optionId": "BUND-AR01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "BUND",
+            "optionId": "BUND-SRT01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "CHRG",
+            "optionId": "CHRG-NACS01"
+          }
+        ],
+        "model": "R1S",
+        "modelYear": 2027,
+        "range": 329,
+        "region": "US",
+        "ruleset": "VEHICLE_SHOP_34.1",
+        "shopType": "NEW_VEHICLE_CONFIG",
+        "tags": [
+          "ATTR001"
+        ],
+        "transferFee": {
+          "__typename": "ShopOptionPrice",
+          "amount": 450,
+          "currency": "USD"
+        }
+      },
+      {
+        "__typename": "NewShopVehicle",
+        "configId": "ad507a0c05ae2de2f7b882420a440bdd",
+        "deliveryTiming": {
+          "__typename": "DeliveryTimingResult",
+          "isInventory": true,
+          "lowerBoundary": 2,
+          "unit": "WEEKS",
+          "upperBoundary": 5
+        },
+        "finalPrice": 93240,
+        "leaseEstimate": 1362,
+        "listingPrice": 93240,
+        "marketingOptions": [
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "V_GEN",
+            "optionId": "GEN-2"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "MODEL_YEAR",
+            "optionId": "2027"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "RGN",
+            "optionId": "RGN-USA"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "PKG",
+            "optionId": "PKG-ADV"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "MOT",
+            "optionId": "MOT-201"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "DTN",
+            "optionId": "DTN-201"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "BLD",
+            "optionId": "BLD-DR1S"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "BAT",
+            "optionId": "BAT-B01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "EXP",
+            "optionId": "EXP-GWT"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "ACTBDG",
+            "optionId": "ACTBDG-DRK"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "WHL",
+            "optionId": "WHL-2SD"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "INT",
+            "optionId": "INT-BMP"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "ROOF",
+            "optionId": "ROOF-DGP"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "UTL",
+            "optionId": "UTL-S01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "AUD",
+            "optionId": "AUD-P01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "PPW",
+            "optionId": "PPW-STL"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "BUND",
+            "optionId": "BUND-AR01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "BUND",
+            "optionId": "BUND-SRT01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "CHRG",
+            "optionId": "CHRG-NACS01"
+          }
+        ],
+        "model": "R1S",
+        "modelYear": 2027,
+        "range": 329,
+        "region": "US",
+        "ruleset": "VEHICLE_SHOP_34.1",
+        "shopType": "NEW_VEHICLE_CONFIG",
+        "tags": [
+          "ATTR001"
+        ],
+        "transferFee": {
+          "__typename": "ShopOptionPrice",
+          "amount": 450,
+          "currency": "USD"
+        }
+      },
+      {
+        "__typename": "NewShopVehicle",
+        "configId": "6db40071c2ad7a54f419b5e9844553c9",
+        "deliveryTiming": {
+          "__typename": "DeliveryTimingResult",
+          "isInventory": true,
+          "lowerBoundary": 2,
+          "unit": "WEEKS",
+          "upperBoundary": 5
+        },
+        "finalPrice": 97440,
+        "leaseEstimate": 1479,
+        "listingPrice": 97440,
+        "marketingOptions": [
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "V_GEN",
+            "optionId": "GEN-2"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "MODEL_YEAR",
+            "optionId": "2027"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "RGN",
+            "optionId": "RGN-USA"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "PKG",
+            "optionId": "PKG-ADV"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "MOT",
+            "optionId": "MOT-201"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "DTN",
+            "optionId": "DTN-202"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "BLD",
+            "optionId": "BLD-DR1S"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "BAT",
+            "optionId": "BAT-A01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "EXP",
+            "optionId": "EXP-GWT"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "ACTBDG",
+            "optionId": "ACTBDG-DRK"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "WHLPKG",
+            "optionId": "WHLPKG-2SD"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "WHL",
+            "optionId": "WHL-2SD"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "INT",
+            "optionId": "INT-BMP"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "ROOF",
+            "optionId": "ROOF-DGP"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "UTL",
+            "optionId": "UTL-S01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "AUD",
+            "optionId": "AUD-P01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "BUND",
+            "optionId": "BUND-AR01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "CHRG",
+            "optionId": "CHRG-NACS01"
+          }
+        ],
+        "model": "R1S",
+        "modelYear": 2027,
+        "range": 410,
+        "region": "US",
+        "ruleset": "VEHICLE_SHOP_34.1",
+        "shopType": "NEW_VEHICLE_CONFIG",
+        "tags": [
+          "ATTR001"
+        ],
+        "transferFee": {
+          "__typename": "ShopOptionPrice",
+          "amount": 0,
+          "currency": "USD"
+        }
+      },
+      {
+        "__typename": "NewShopVehicle",
+        "configId": "616bfa3aa985cf7079586968640266e0",
+        "deliveryTiming": {
+          "__typename": "DeliveryTimingResult",
+          "isInventory": true,
+          "lowerBoundary": 2,
+          "unit": "WEEKS",
+          "upperBoundary": 5
+        },
+        "finalPrice": 102440,
+        "leaseEstimate": 1495,
+        "listingPrice": 102440,
+        "marketingOptions": [
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "V_GEN",
+            "optionId": "GEN-2"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "MODEL_YEAR",
+            "optionId": "2027"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "RGN",
+            "optionId": "RGN-USA"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "PKG",
+            "optionId": "PKG-ADV"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "MOT",
+            "optionId": "MOT-201"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "DTN",
+            "optionId": "DTN-202"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "SWUP",
+            "optionId": "SWUP-PERF01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "BLD",
+            "optionId": "BLD-DR1S"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "BAT",
+            "optionId": "BAT-A01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "EXP",
+            "optionId": "EXP-GWT"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "ACTBDG",
+            "optionId": "ACTBDG-DRK"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "WHLPKG",
+            "optionId": "WHLPKG-2SD"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "WHL",
+            "optionId": "WHL-2SD"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "INT",
+            "optionId": "INT-BMP"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "ROOF",
+            "optionId": "ROOF-DGP"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "UTL",
+            "optionId": "UTL-S01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "AUD",
+            "optionId": "AUD-P01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "BUND",
+            "optionId": "BUND-AR01"
+          },
+          {
+            "__typename": "ShopMarketingOption",
+            "groupId": "CHRG",
+            "optionId": "CHRG-NACS01"
+          }
+        ],
+        "model": "R1S",
+        "modelYear": 2027,
+        "range": 410,
+        "region": "US",
+        "ruleset": "VEHICLE_SHOP_34.1",
+        "shopType": "NEW_VEHICLE_CONFIG",
+        "tags": [
+          "ATTR001"
+        ],
+        "transferFee": {
+          "__typename": "ShopOptionPrice",
+          "amount": 0,
+          "currency": "USD"
+        }
+      }
+    ],
+    "similarResults": []
+  }
+}

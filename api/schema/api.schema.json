@@ -72,6 +72,11 @@
     "CatalogCapabilities": {
       "additionalProperties": false,
       "properties": {
+        "directSales": {
+          "default": false,
+          "title": "Directsales",
+          "type": "boolean"
+        },
         "hasDealerVdp": {
           "title": "Hasdealervdp",
           "type": "boolean"
@@ -956,6 +961,10 @@
           ],
           "title": "Exteriorswatchhex"
         },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
         "interiorColor": {
           "anyOf": [
             {
@@ -1061,11 +1070,19 @@
           "title": "Upstreamdaysonlot"
         },
         "vin": {
-          "title": "Vin",
-          "type": "string"
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Vin"
         }
       },
       "required": [
+        "id",
         "vin",
         "make",
         "makeSlug",
@@ -1421,6 +1438,10 @@
           ],
           "title": "Exteriorswatchhex"
         },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
         "interiorColor": {
           "anyOf": [
             {
@@ -1521,11 +1542,19 @@
           "title": "Upstreamdaysonlot"
         },
         "vin": {
-          "title": "Vin",
-          "type": "string"
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Vin"
         }
       },
       "required": [
+        "id",
         "vin",
         "make",
         "makeSlug",
@@ -1572,6 +1601,10 @@
     "VinDetailResponse": {
       "additionalProperties": false,
       "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
         "items": {
           "items": {
             "$ref": "#/$defs/DetailItem"
@@ -1597,11 +1630,19 @@
           "default": null
         },
         "vin": {
-          "title": "Vin",
-          "type": "string"
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Vin"
         }
       },
       "required": [
+        "id",
         "vin",
         "listing",
         "items",

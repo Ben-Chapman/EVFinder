@@ -3,7 +3,7 @@
 	import { slide } from 'svelte/transition';
 	import ChevronDown from '@lucide/svelte/icons/chevron-down';
 	import ChevronRight from '@lucide/svelte/icons/chevron-right';
-	import { vehicleDisclaimer, vehicleDisclaimerSource } from '#lib/api/mappers.ts';
+	import { isDirect, vehicleDisclaimer, vehicleDisclaimerSource } from '#lib/api/mappers.ts';
 	import { buildCountTier, count, delta, miles, money, plural } from '#lib/format/format.ts';
 	import {
 		effectivePrice,
@@ -27,6 +27,7 @@
 	let expanded = $state<Record<string, boolean>>({});
 	let limit = $state(48);
 	const items = $derived(results.groupBuilds ? results.groups : results.sorted);
+	const anyNoVin = $derived(results.sorted.some((v) => v.vin == null));
 </script>
 
 <div class="builds-toolbar mt-3 flex flex-wrap items-center justify-between gap-2">
@@ -46,7 +47,10 @@
 		{#if results.groupBuilds}{plural(results.groups.length, 'build')} from {plural(
 				results.sorted.length,
 				'vehicle'
-			)}{:else}Every VIN · {plural(results.sorted.length, 'vehicle')}{/if}
+			)}{:else}{anyNoVin ? 'Every listing' : 'Every VIN'} · {plural(
+				results.sorted.length,
+				'vehicle'
+			)}{/if}
 	</p>
 </div>
 
@@ -54,6 +58,7 @@
 	{@const groupMeta = results.metaFor(g.lead.modelKey)}
 	{@const disclaimer = vehicleDisclaimer(g.lead, groupMeta)}
 	{@const disclaimerSource = vehicleDisclaimerSource(g.lead, groupMeta)}
+	{@const groupDirect = g.nearest == null && isDirect(g.lead)}
 	{#if !g.totalsAllowed}
 		<p class="num flex flex-wrap items-center gap-x-1.5 text-ink-2">
 			<span class="inline-flex items-center gap-0.5">
@@ -69,7 +74,7 @@
 			<span class="text-ink-3">·</span>
 			<span>{g.vehicles.length > 1 ? 'Multiple nearby' : 'Nearby listing'}</span>
 			<span class="text-ink-3">·</span>
-			<span>Nearest {miles(g.nearest)}</span>
+			<span>{groupDirect ? 'Direct delivery' : `Nearest ${miles(g.nearest)}`}</span>
 		</p>
 	{:else}
 		<div class="num text-ink-2">
@@ -92,8 +97,13 @@
 					</span>{/if}
 			</p>
 			<p class="flex flex-wrap gap-x-1.5">
-				<span class={g.onLot ? 'text-volt-ink font-semibold' : ''}>{g.onLot} on lot</span>
-				<span class="text-ink-3">·</span><span>Nearest {miles(g.nearest)}</span>
+				<span class={g.onLot ? 'text-volt-ink font-semibold' : ''}>
+					{g.onLot}
+					{groupDirect ? 'in stock' : 'on lot'}
+				</span>
+				<span class="text-ink-3">·</span><span>
+					{groupDirect ? 'Direct delivery' : `Nearest ${miles(g.nearest)}`}
+				</span>
 			</p>
 		</div>
 	{/if}
@@ -175,12 +185,16 @@
 									aria-expanded={open}
 									onclick={() => (expanded[g.key] = !open)}
 								>
-									{open ? 'Hide' : 'Choose'} exact VIN &amp; dealer
+									{#if g.vehicles.every(isDirect)}
+										{open ? 'Hide' : 'Choose'} configuration
+									{:else}
+										{open ? 'Hide' : 'Choose'} exact VIN &amp; dealer
+									{/if}
 									<ChevronDown size={16} class="transition-transform {open ? 'rotate-180' : ''}" />
 								</button>
 								{#if open}
 									<ul class="mt-2 grid grid-cols-1 gap-1" transition:slide={{ duration: 180 }}>
-										{#each g.vehicles as x (x.vin)}
+										{#each g.vehicles as x (x.id)}
 											<li class="flex items-center gap-1 rounded-md bg-surface-2">
 												<button
 													type="button"
@@ -188,9 +202,12 @@
 													onclick={() => (results.selected = x)}
 												>
 													<span class="min-w-0 flex-1">
-														<span class="block truncate font-medium">{x.dealer.name}</span>
+														<span class="block truncate font-medium">
+															{isDirect(x) ? (x.interiorColor ?? x.dealer.name) : x.dealer.name}
+														</span>
 														<span class="num flex items-center gap-1.5 text-[0.75rem] text-ink-3">
-															<Availability vehicle={x} /> · {miles(x.distanceMiles)}
+															<Availability vehicle={x} detailed={isDirect(x)} />{#if !isDirect(x)}
+																· {miles(x.distanceMiles)}{/if}
 														</span>
 													</span>
 													<span class="text-right">
@@ -209,7 +226,7 @@
 					</li>
 				{/each}
 			{:else}
-				{#each results.sorted.slice(0, limit) as v (v.vin)}
+				{#each results.sorted.slice(0, limit) as v (v.id)}
 					{@const d = priceDelta(v)}
 					<li class="card group relative flex flex-col">
 						<button type="button" class="block text-left" onclick={() => (results.selected = v)}>
@@ -218,7 +235,7 @@
 								<span class="tag-pill tag-year num">{v.modelYear}</span>
 								<span class="ribbon num">
 									<span class="truncate">{v.dealer.name}</span>
-									<span>{miles(v.distanceMiles)}</span>
+									<span>{isDirect(v) ? 'Direct' : miles(v.distanceMiles)}</span>
 									<span
 										class={d == null
 											? 'text-white/70'

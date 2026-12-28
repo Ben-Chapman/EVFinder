@@ -22,7 +22,6 @@ from fastapi import APIRouter, Request, Response
 from evfinder.clock import Clock
 from evfinder.core.errors import request_id_for
 from evfinder.core.http_cache import cached_json_response
-from evfinder.core.validation import validate_vin
 from evfinder.services.vin_detail import VinDetailService
 
 
@@ -33,11 +32,10 @@ def build_vin_router(*, service: VinDetailService, clock: Clock) -> APIRouter:
     async def get_vin_detail(
         request: Request, make: str, vin: str, ref: str | None = None
     ) -> Response:
-        service.lookup_make(make)
-        normalized_vin = validate_vin(vin)
+        normalized_id = service.validate_listing_id(make, vin)
         result = await service.get_detail(
             make_slug=make,
-            vin=normalized_vin,
+            vin=normalized_id,
             raw_ref=ref,
             request_id=request_id_for(request),
         )

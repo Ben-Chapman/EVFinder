@@ -95,11 +95,29 @@ export function mapColorFamily(family: ApiVehicle['exteriorColorFamily']): strin
 	return COLOR_FAMILY_MAP[family] ?? 'other';
 }
 
+export function isDirect(vehicle: Pick<UiVehicle, 'seller'>): boolean {
+	return vehicle.seller.type === 'MANUFACTURER_DIRECT';
+}
+
 export function mapDealer(
 	dealer: ApiDealer | null | undefined,
-	fallbackCode: string | null
+	fallbackCode: string | null,
+	opts: { directMakeName?: string | null } = {}
 ): UiDealer {
 	if (!dealer) {
+		if (opts.directMakeName) {
+			return {
+				code: fallbackCode ?? 'direct',
+				name: `${opts.directMakeName} Direct`,
+				address: null,
+				city: null,
+				state: null,
+				zip: null,
+				phone: null,
+				websiteUrl: null,
+				geo: null
+			};
+		}
 		return {
 			code: fallbackCode ?? 'unknown',
 			name: 'Dealer not listed',
@@ -150,8 +168,11 @@ function mapMedia(media: ApiVehicle['media']): UiVehicle['media'] {
 }
 
 export function mapVehicle(v: ApiVehicle, dealers: Record<string, ApiDealer>): UiVehicle {
-	const dealer = mapDealer(v.dealerCode ? dealers[v.dealerCode] : null, v.dealerCode);
+	const dealer = mapDealer(v.dealerCode ? dealers[v.dealerCode] : null, v.dealerCode, {
+		directMakeName: v.seller.type === 'MANUFACTURER_DIRECT' ? v.make : null
+	});
 	return {
+		id: v.id ?? v.vin ?? '',
 		vin: v.vin,
 		make: v.make,
 		makeSlug: v.makeSlug,
@@ -184,8 +205,11 @@ export function mapVehicle(v: ApiVehicle, dealers: Record<string, ApiDealer>): U
 }
 
 export function mapListing(listing: Listing, ref: string | null): UiVehicle {
-	const dealer = mapDealer(listing.dealer, listing.dealerCode);
+	const dealer = mapDealer(listing.dealer, listing.dealerCode, {
+		directMakeName: listing.seller.type === 'MANUFACTURER_DIRECT' ? listing.make : null
+	});
 	return {
+		id: listing.id ?? listing.vin ?? '',
 		vin: listing.vin,
 		make: listing.make,
 		makeSlug: listing.makeSlug,
@@ -304,6 +328,7 @@ export function mapVinDetailResponse(
 	}
 
 	return {
+		id: res.id ?? res.vin ?? listing.id,
 		vin: res.vin,
 		listing,
 		retrievedAt: res.listing.retrievedAt,

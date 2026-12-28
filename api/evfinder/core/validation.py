@@ -18,12 +18,16 @@
 from __future__ import annotations
 
 import re
+from typing import Literal
 
 from evfinder.core.errors import ApiError
+
+ListingIdFormat = Literal["vin", "hex32"]
 
 _ZIP_RE = re.compile(r"^\d{5}$")
 _RADIUS_RE = re.compile(r"^\d+$")
 _VIN_RE = re.compile(r"^[A-HJ-NPR-Z0-9]{17}$")
+_HEX32_RE = re.compile(r"^[0-9a-f]{32}$")
 
 ZIP_MIN = 501
 ZIP_MAX = 99950
@@ -91,5 +95,36 @@ def validate_vin(value: str | None) -> str:
             "VALIDATION_ERROR",
             "Please provide a valid 17-character VIN.",
             detail={"fields": [{"field": "path.vin", "message": "Invalid VIN format."}]},
+        )
+    return normalized
+
+
+def normalize_listing_id(value: str | None, *, fmt: ListingIdFormat = "vin") -> str | None:
+    """Normalize a vehicle listing identifier according to the adapter's declared format."""
+    if not isinstance(value, str):
+        return None
+    stripped = value.strip()
+    if not stripped:
+        return None
+    if fmt == "vin":
+        return normalize_vin(stripped)
+    vin = normalize_vin(stripped)
+    if vin is not None:
+        return vin
+    lowered = stripped.lower()
+    return lowered if _HEX32_RE.fullmatch(lowered) else None
+
+
+def validate_listing_id(value: str | None, *, fmt: ListingIdFormat = "vin") -> str:
+    """Validate a vehicle listing identifier or raise HTTP 422 ``VALIDATION_ERROR``."""
+    if fmt == "vin":
+        return validate_vin(value)
+    normalized = normalize_listing_id(value, fmt=fmt)
+    if normalized is None:
+        raise ApiError(
+            422,
+            "VALIDATION_ERROR",
+            "Please provide a valid vehicle listing ID.",
+            detail={"fields": [{"field": "path.vin", "message": "Invalid listing ID format."}]},
         )
     return normalized

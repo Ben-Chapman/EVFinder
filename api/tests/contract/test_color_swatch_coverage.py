@@ -47,6 +47,7 @@ from tests.support.cassettes import CASSETTES_ROOT
 
 _REPO_ROOT = Path(__file__).resolve().parents[3]
 _VIN_RE = re.compile(rb"\b[A-HJ-NPR-Z0-9]{17}\b")
+_CONFIG_ID_RE = re.compile(rb'"configId"\s*:\s*"([0-9a-f]{32})"')
 
 
 @dataclass(frozen=True, slots=True)
@@ -101,14 +102,18 @@ def _parse_search(
 
 def _parse_detail(adapter: Adapter, model: CatalogModel, path: Path) -> RawVehicle | None:
     body = path.read_bytes()
-    vin = _VIN_RE.search(body)
-    if vin is None:
+    vin_match = _VIN_RE.search(body)
+    if vin_match is not None:
+        listing_id = vin_match.group().decode()
+    elif (cfg_match := _CONFIG_ID_RE.search(body)) is not None:
+        listing_id = cfg_match.group(1).decode()
+    else:
         return None
     ref: dict[str, Any] = {"model_slug": model.slug}
     if model.supported_years:
         ref["model_year"] = model.supported_years[-1]
     try:
-        detail = adapter.parse_detail(vin.group().decode(), _response(path), ref=ref, model=model)
+        detail = adapter.parse_detail(listing_id, _response(path), ref=ref, model=model)
     except Exception:  # noqa: BLE001 - not-found and error cassettes add no colors
         return None
     return detail.vehicle

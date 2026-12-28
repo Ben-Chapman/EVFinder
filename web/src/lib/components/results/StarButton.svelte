@@ -4,7 +4,7 @@
 	import { shortlist } from '#lib/state/ui.svelte.ts';
 
 	let { vehicle, class: klass = '' }: { vehicle: UiVehicle; class?: string } = $props();
-	const on = $derived(shortlist.has(vehicle.vin));
+	const on = $derived(shortlist.has(vehicle.id));
 </script>
 
 <button
@@ -15,8 +15,9 @@
 	aria-pressed={on}
 	aria-label="{on
 		? 'Remove from'
-		: 'Add to'} Comparator: {vehicle.modelYear} {vehicle.model} {vehicle.trim ??
-		''}, VIN {vehicle.vin}"
+		: 'Add to'} Comparator: {vehicle.modelYear} {vehicle.model} {vehicle.trim ?? ''}, {vehicle.vin
+		? `VIN ${vehicle.vin}`
+		: `ID ${vehicle.id}`}"
 	onclick={(e) => {
 		e.stopPropagation();
 		shortlist.toggle(vehicle);

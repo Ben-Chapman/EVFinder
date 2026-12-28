@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { isDirect } from '#lib/api/mappers.ts';
 	import type { UiVehicle } from '#lib/api/types.ts';
 	import { shortDate } from '#lib/format/format.ts';
 	import { STATUS_LABEL } from '#lib/state/results.svelte.ts';
@@ -6,6 +7,9 @@
 
 	let { vehicle, detailed = false }: { vehicle: UiVehicle; detailed?: boolean } = $props();
 	const a = $derived(vehicle.availability);
+	const compactLabel = $derived(
+		isDirect(vehicle) && a.status === 'IN_STOCK' ? 'In stock' : STATUS_LABEL[a.status]
+	);
 </script>
 
 <span
@@ -15,7 +19,7 @@
 	<StatusIcon status={a.status} size={13} />
 	<span class={detailed ? 'truncate' : ''}>
 		<span class={a.status === 'IN_STOCK' ? 'font-semibold text-ink' : ''}>
-			{detailed ? a.label : STATUS_LABEL[a.status]}
+			{detailed ? a.label : compactLabel}
 		</span>{#if a.date}<span class="num text-ink-3">
 				{` · ${detailed ? `ETA ${shortDate(a.date)}` : shortDate(a.date)}`}
 			</span>{/if}

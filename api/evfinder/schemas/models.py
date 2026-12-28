@@ -25,7 +25,7 @@ from __future__ import annotations
 from datetime import date, datetime
 from typing import Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 from pydantic.alias_generators import to_camel
 
 
@@ -130,7 +130,8 @@ class Attribution(Wire):
 
 
 class VehicleCore(Wire):
-    vin: str
+    id: str
+    vin: str | None
     make: str
     make_slug: str
     model: str
@@ -154,6 +155,14 @@ class VehicleCore(Wire):
     media: Media
     links: Links
     attribution: Attribution | None
+
+    @model_validator(mode="before")
+    @classmethod
+    def _backfill_id_from_vin(cls, data: Any) -> Any:
+        # Backfill id from vin when deserializing pre-upgrade L2 cache entries.
+        if isinstance(data, dict) and "id" not in data and isinstance(data.get("vin"), str):
+            return {**data, "id": data["vin"]}
+        return data
 
 
 class Vehicle(VehicleCore):
@@ -220,11 +229,20 @@ class DetailItem(Wire):
 
 
 class VinDetailResponse(Wire):
-    vin: str
+    id: str
+    vin: str | None
     listing: Listing
     items: list[DetailItem]
     links: Links
     media: DetailMedia | None = _omit()
+
+    @model_validator(mode="before")
+    @classmethod
+    def _backfill_id_from_vin(cls, data: Any) -> Any:
+        # Backfill id from vin when deserializing pre-upgrade L2 cache entries.
+        if isinstance(data, dict) and "id" not in data and isinstance(data.get("vin"), str):
+            return {**data, "id": data["vin"]}
+        return data
 
 
 # Catalog -----------------------------------------------------------------------------------
@@ -241,6 +259,7 @@ class CatalogCapabilities(Wire):
     has_window_sticker: bool
     has_dealer_vdp: bool
     needs_geo: bool
+    direct_sales: bool = False
 
 
 class CatalogPhoto(Wire):

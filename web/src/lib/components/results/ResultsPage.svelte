@@ -18,10 +18,11 @@
 		readStoredGroup,
 		readStoredView,
 		shortlist,
+		toasts,
 		wide
 	} from '#lib/state/ui.svelte.ts';
 	import { parseSearch, searchDescription, searchTitle } from '#lib/url/codec.ts';
-	import { isVin } from '#lib/vin/wmi.ts';
+	import { isValidListingId, normalizeListingId } from '#lib/vin/wmi.ts';
 	import BuildsGrid from './BuildsGrid.svelte';
 	import CompareList from './CompareList.svelte';
 	import CompareTable from './CompareTable.svelte';
@@ -54,16 +55,20 @@
 
 	function applyOverlayFromUrl(url: URL, isNew: boolean, readyNow: boolean) {
 		const sp = url.searchParams;
-		const urlVin = sp.get('vin')?.trim().toUpperCase() || null;
-		const urlPins = sp.get('pins')?.split(',').filter(Boolean).slice(0, SHORTLIST_MAX) ?? null;
+		const rawUrlVin = sp.get('vin')?.trim() || '';
+		const urlVin = rawUrlVin ? normalizeListingId(rawUrlVin) : null;
+		const urlPins =
+			sp.get('pins')?.split(',').map(normalizeListingId).filter(Boolean).slice(0, SHORTLIST_MAX) ??
+			null;
 		const urlCompare = sp.get('compare') === '1';
+		const singleMake = results.query.models.length === 1;
 
 		if (urlPins && !shortlist.open) {
 			if (readyNow) {
-				const curVins = shortlist.vehicles.map((v) => v.vin).join(',');
-				if (curVins !== urlPins.join(',')) {
-					const byVin = new Map(results.all.map((v) => [v.vin, v]));
-					const list = urlPins.map((vin) => byVin.get(vin)).filter((v): v is UiVehicle => !!v);
+				const curIds = shortlist.vehicles.map((v) => v.id).join(',');
+				if (curIds !== urlPins.join(',')) {
+					const byId = new Map(results.all.map((v) => [v.id, v]));
+					const list = urlPins.map((id) => byId.get(id)).filter((v): v is UiVehicle => !!v);
 					if (list.length) shortlist.set(list);
 				}
 				pendingPins = null;
@@ -90,15 +95,15 @@
 			pendingVin = null;
 			results.selected = null;
 			lookupVin = null;
-		} else if (results.selected?.vin === urlVin || lookupVin === urlVin) {
+		} else if (results.selected?.id === urlVin || lookupVin === urlVin) {
 			pendingVin = null;
 		} else {
-			const hit = !isNew ? results.all.find((v) => v.vin === urlVin) : undefined;
+			const hit = !isNew ? results.all.find((v) => v.id === urlVin) : undefined;
 			if (hit) {
 				results.selected = hit;
 				lookupVin = null;
 				pendingVin = null;
-			} else if (readyNow && isVin(urlVin)) {
+			} else if (readyNow && isValidListingId(urlVin, { hasMake: singleMake })) {
 				results.selected = null;
 				lookupVin = urlVin;
 				pendingVin = null;
@@ -129,6 +134,12 @@
 			const readyNow = !isNew && !results.loading && Object.keys(results.loads).length > 0;
 			void results.load(q);
 			if (isNew) {
+				const pruned = shortlist.pruneToModels(q.models);
+				if (pruned > 0) {
+					toasts.show(
+						`Removed ${pruned} ${pruned === 1 ? 'vehicle' : 'vehicles'} from Comparator (no longer in search)`
+					);
+				}
 				trackSearch({ models: q.models, zip: q.zip, radius: q.radius, view: q.view });
 				trackView(q.view);
 				results.readFilters(url.search);
@@ -148,8 +159,8 @@
 		untrack(() => {
 			if (allVehicles.length) shortlist.hydrateFromResults(allVehicles);
 			if (pendingPins) {
-				const byVin = new Map(allVehicles.map((v) => [v.vin, v]));
-				const list = pendingPins.map((vin) => byVin.get(vin)).filter((v): v is UiVehicle => !!v);
+				const byId = new Map(allVehicles.map((v) => [v.id, v]));
+				const list = pendingPins.map((id) => byId.get(id)).filter((v): v is UiVehicle => !!v);
 				if (list.length) shortlist.set(list);
 				pendingPins = null;
 			}
@@ -158,9 +169,11 @@
 				pendingCompare = false;
 			}
 			if (pendingVin) {
-				const hit = allVehicles.find((v) => v.vin === pendingVin);
+				const hit = allVehicles.find((v) => v.id === pendingVin);
 				if (hit) results.selected = hit;
-				else if (isVin(pendingVin)) lookupVin = pendingVin;
+				else if (isValidListingId(pendingVin, { hasMake: results.query.models.length === 1 })) {
+					lookupVin = pendingVin;
+				}
 				pendingVin = null;
 			}
 		});
@@ -171,10 +184,10 @@
 	// view, filter, sort, grouping, and close updates use history replace.
 	$effect(() => {
 		if (!results.query.models.length) return;
-		const vin = results.selected?.vin ?? lookupVin ?? pendingVin;
+		const vin = results.selected?.id ?? lookupVin ?? pendingVin;
 		const compare = shortlist.open || pendingCompare;
 		const pins =
-			pendingPins ?? (shortlist.vehicles.length ? shortlist.vehicles.map((v) => v.vin) : null);
+			pendingPins ?? (shortlist.vehicles.length ? shortlist.vehicles.map((v) => v.id) : null);
 		const next = results.buildUrl({ vin, pins, compare });
 		const current = location.pathname + location.search;
 		if (next === current) return;
@@ -404,8 +417,12 @@
 		}
 	/>
 	<VinDrawer
-		vin={results.selected?.vin ?? lookupVin}
+		vin={results.selected?.id ?? lookupVin}
 		vehicle={results.selected}
+		lookup={{
+			make: results.query.models.length === 1 ? results.query.models[0].split('/')[0] : null,
+			ref: null
+		}}
 		onclose={() => {
 			results.selected = null;
 			lookupVin = null;

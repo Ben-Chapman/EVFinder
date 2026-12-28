@@ -191,7 +191,11 @@ class InventoryService:
                 cache_status="BYPASS",
             )
 
-        bucket = self._catalog.radius_bucket(radius, adapter.capabilities.max_radius)
+        bucket = (
+            self._catalog.max_radius
+            if adapter.capabilities.radius_independent
+            else self._catalog.radius_bucket(radius, adapter.capabilities.max_radius)
+        )
         cache_key = f"inv:{make.slug}:{model.slug}:{zip_code}:{bucket}"
 
         # Fast L1-only check before entering SingleFlight so concurrent cold-L1 callers coalesce L2 reads.
@@ -321,7 +325,7 @@ class InventoryService:
             core_data = v.model_dump(exclude={"distance_miles", "detail_ref"})
             self._vin_index.put(
                 make_slug,
-                v.vin,
+                v.id,
                 VinIndexEntry(
                     vehicle=VehicleCore(**core_data),
                     dealer=normalized.dealers.get(v.dealer_code) if v.dealer_code else None,
@@ -465,7 +469,10 @@ class InventoryService:
                 f"{make.name} inventory service returned an error.",
             ) from exc
 
-        if first_resp.status_code != 200:
+        if (
+            first_resp.status_code != 200
+            and first_resp.status_code not in adapter.capabilities.accepted_non_200_statuses
+        ):
             breaker.record_failure()
             self._metrics.adapter_errors[(make.slug, f"http_{first_resp.status_code}")] += 1
             raise ApiError(
@@ -576,7 +583,7 @@ class InventoryService:
 
         try:
             parsed = adapter.parse(responses, query)
-        except UpstreamPayloadError as exc:
+        except (UpstreamPayloadError, UpstreamStatusError) as exc:
             breaker.record_failure()
             self._metrics.adapter_errors[(make.slug, "payload")] += 1
             raise ApiError(
@@ -617,13 +624,20 @@ class InventoryService:
         if parsed.window_capped:
             complete = False
             self._metrics.adapter_window_caps[make.slug] += 1
-            window_params: dict[str, int] = {"returned": len(parsed.vehicles)}
+            window_params: dict[str, int | bool] = {"returned": len(parsed.vehicles)}
             if adapter.capabilities.result_window_cap is not None:
                 window_params["cap"] = adapter.capabilities.result_window_cap
+            if not adapter.capabilities.distance_ordered:
+                window_params["distanceOrdered"] = False
+            window_msg = (
+                f"Showing the nearest {len(parsed.vehicles)} vehicles."
+                if adapter.capabilities.distance_ordered
+                else f"Showing the first {len(parsed.vehicles)} vehicles reported by {make.name}."
+            )
             warnings.append(
                 Warning(
                     code="UPSTREAM_WINDOW_CAP",
-                    message=f"Showing the nearest {len(parsed.vehicles)} vehicles.",
+                    message=window_msg,
                     params=window_params,
                 )
             )

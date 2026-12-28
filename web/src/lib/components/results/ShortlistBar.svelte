@@ -6,6 +6,7 @@
 	import X from '@lucide/svelte/icons/x';
 	import { trackComparatorOpen } from '#lib/analytics/plausible.ts';
 	import { cachedVinDetail, loadVinDetail } from '#lib/api/client.ts';
+	import { isDirect } from '#lib/api/mappers.ts';
 	import type { UiVehicle, UiVinDetail } from '#lib/api/types.ts';
 	import { delta, miles, money } from '#lib/format/format.ts';
 	import { effectivePrice, priceDelta, useResults } from '#lib/state/results.svelte.ts';
@@ -39,16 +40,16 @@
 		const current = untrack(() => details);
 		let next: Record<string, UiVinDetail> | null = null;
 		for (const v of list) {
-			const cached = cachedVinDetail(v.vin);
+			const cached = cachedVinDetail(v.id);
 			if (cached) {
-				if (current[v.vin] !== cached) {
-					next = { ...(next ?? current), [v.vin]: cached };
+				if (current[v.id] !== cached) {
+					next = { ...(next ?? current), [v.id]: cached };
 				}
 				continue;
 			}
-			void loadVinDetail(v.vin, { make: v.makeSlug, ref: v.detailRef }).then(
+			void loadVinDetail(v.id, { make: v.makeSlug, ref: v.detailRef }).then(
 				(d) => {
-					if (live && d) details = { ...untrack(() => details), [v.vin]: d };
+					if (live && d) details = { ...untrack(() => details), [v.id]: d };
 				},
 				() => {}
 			);
@@ -60,9 +61,11 @@
 	});
 
 	const rangeOf = (v: UiVehicle): number | null =>
-		details[v.vin]?.extracted.rangeMiles ?? cachedVinDetail(v.vin)?.extracted.rangeMiles ?? null;
+		details[v.id]?.extracted.rangeMiles ?? cachedVinDetail(v.id)?.extracted.rangeMiles ?? null;
 	const hpOf = (v: UiVehicle): number | null =>
-		details[v.vin]?.extracted.horsepower ?? cachedVinDetail(v.vin)?.extracted.horsepower ?? null;
+		details[v.id]?.extracted.horsepower ?? cachedVinDetail(v.id)?.extracted.horsepower ?? null;
+	const allHaveVin = $derived(list.every((v) => v.vin != null));
+	const anyDirect = $derived(list.some(isDirect));
 
 	const best = $derived.by(() => {
 		const comparablePrices =
@@ -132,13 +135,13 @@
 		{ label: 'Dealer', cell: (v) => v.dealer.name },
 		{
 			label: 'Distance',
-			cell: (v) => miles(v.distanceMiles),
+			cell: (v) => (isDirect(v) ? 'Direct delivery' : miles(v.distanceMiles)),
 			best: (v) => best.dist != null && v.distanceMiles === best.dist
 		},
-		{ label: 'VIN', cell: (v) => v.vin }
+		{ label: 'VIN', cell: (v) => v.vin ?? `${v.id.slice(0, 8)}…` }
 	];
 
-	// A shared link carries the pinned VINs plus every model needed to load them (pinned models first).
+	// A shared link carries the pinned listing IDs plus every model needed to load them (pinned models first).
 	function shareUrl() {
 		const models = [...new Set([...list.map((v) => v.modelKey), ...results.query.models])];
 		return (
@@ -148,7 +151,7 @@
 				zip: results.query.zip,
 				radius: results.query.radius,
 				view: results.query.view,
-				pins: list.map((v) => v.vin)
+				pins: list.map((v) => v.id)
 			})
 		);
 	}
@@ -184,7 +187,7 @@
 <!-- Desktop width: at least 60vw, growing with 260px per vehicle (plus the label column), capped at 94vw. -->
 <Sheet
 	bind:open={shortlist.open}
-	title="Compare {list.length} of {SHORTLIST_MAX} VINs"
+	title="Compare {list.length} of {SHORTLIST_MAX} {allHaveVin ? 'VINs' : 'vehicles'}"
 	kicker="Comparator"
 	variant="center"
 	width={list.length
@@ -205,12 +208,12 @@
 			<table class="border-separate border-spacing-0 text-[0.8125rem]">
 				<colgroup>
 					<col class="label-col" />
-					{#each list as v (v.vin)}<col />{/each}
+					{#each list as v (v.id)}<col />{/each}
 				</colgroup>
 				<thead>
 					<tr>
 						<th class="corner" scope="col"><span class="sr-only">Attribute</span></th>
-						{#each list as v (v.vin)}
+						{#each list as v (v.id)}
 							<th scope="col" class="vcol">
 								<div class="relative">
 									<button
@@ -238,7 +241,7 @@
 									<button
 										type="button"
 										class="absolute -top-1.5 -right-1.5 grid size-11 place-items-center text-ink-2 hover:text-ink"
-										aria-label="Remove {v.vin} from Comparator"
+										aria-label="Remove {v.vin ?? v.id} from Comparator"
 										onclick={() => shortlist.toggle(v)}
 									>
 										<span
@@ -255,8 +258,11 @@
 				<tbody>
 					{#each ROWS as r (r.label)}
 						<tr>
-							<th scope="row" class="rowh label-micro">{r.label}</th>
-							{#each list as v (v.vin)}
+							<th scope="row" class="rowh label-micro">
+								{#if r.label === 'Dealer' && anyDirect}Seller{:else if r.label === 'VIN' && !allHaveVin}VIN
+									/ ID{:else}{r.label}{/if}
+							</th>
+							{#each list as v (v.id)}
 								{@const isBest = r.best?.(v) ?? false}
 								<td class="num {isBest ? 'best' : ''}">
 									{#if r.label === 'Price'}
@@ -291,15 +297,23 @@
 										</span>
 									{:else if r.label === 'VIN'}
 										<span class="inline-flex items-center gap-1.5">
-											<span class="whitespace-nowrap text-ink" data-comparator-vin>
+											<span
+												class="whitespace-nowrap text-ink"
+												data-comparator-vin
+												title={v.vin ?? `Listing ID: ${v.id} (VIN assigned after order)`}
+											>
 												{r.cell(v)}
 											</span>
 											<button
 												type="button"
 												class="inline-flex size-7 shrink-0 items-center justify-center rounded text-ink-3 hover:bg-volt-soft hover:text-volt-ink"
-												aria-label="Copy VIN {v.vin}"
-												title="Copy VIN"
-												onclick={() => copyText(v.vin, `VIN ${v.vin} copied`)}
+												aria-label={v.vin ? `Copy VIN ${v.vin}` : `Copy listing ID ${v.id}`}
+												title={v.vin ? 'Copy VIN' : 'Copy listing ID'}
+												onclick={() =>
+													copyText(
+														v.id,
+														v.vin ? `VIN ${v.vin} copied` : `Listing ID ${v.id} copied`
+													)}
 											>
 												<Copy size={13} strokeWidth={2} />
 											</button>

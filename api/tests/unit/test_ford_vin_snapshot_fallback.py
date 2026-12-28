@@ -111,7 +111,7 @@ async def test_in_stock_etransit_404_detail_is_served_from_fresh_search_snapshot
     svc.transport.reset_counts()
 
     with_ref = await svc.vin.get_detail(
-        make_slug="ford", vin=row.vin, raw_ref=row.detail_ref, request_id="req-ref"
+        make_slug="ford", vin=row.id, raw_ref=row.detail_ref, request_id="req-ref"
     )
 
     listing = with_ref.response.listing
@@ -131,7 +131,7 @@ async def test_in_stock_etransit_404_detail_is_served_from_fresh_search_snapshot
 
     # Served again from the VIN cache: no second upstream detail call.
     again = await svc.vin.get_detail(
-        make_slug="ford", vin=row.vin, raw_ref=row.detail_ref, request_id="req-again"
+        make_slug="ford", vin=row.id, raw_ref=row.detail_ref, request_id="req-again"
     )
     assert again.response == with_ref.response
     assert svc.detail_calls() == [row.vin]
@@ -139,7 +139,7 @@ async def test_in_stock_etransit_404_detail_is_served_from_fresh_search_snapshot
     # A bare VIN lookup (no ref) resolves through the same fallback.
     other = search.response.vehicles[1]
     bare = await svc.vin.get_detail(
-        make_slug="ford", vin=other.vin, raw_ref=None, request_id="req-bare"
+        make_slug="ford", vin=other.id, raw_ref=None, request_id="req-bare"
     )
     assert bare.response.listing.vin == other.vin
 
@@ -149,7 +149,7 @@ async def test_etransit_404_detail_is_honest_not_listed_after_snapshot_expires(
 ) -> None:
     svc = _Services(catalog, fixed_clock)
     search = await svc.search_etransit()
-    vin = search.response.vehicles[0].vin
+    vin = search.response.vehicles[0].id
 
     fixed_clock.set(fixed_clock.now() + timedelta(seconds=901))
     with pytest.raises(ApiError) as exc_info:
@@ -183,7 +183,7 @@ async def test_adapter_without_snapshot_opt_in_keeps_strict_not_listed(
 
     with pytest.raises(ApiError) as exc_info:
         await svc.vin.get_detail(
-            make_slug="ford", vin=search.response.vehicles[0].vin, raw_ref=None, request_id="req-1"
+            make_slug="ford", vin=search.response.vehicles[0].id, raw_ref=None, request_id="req-1"
         )
 
     assert exc_info.value.code == "VIN_NOT_LISTED"
@@ -195,7 +195,7 @@ async def test_mache_404_detail_stays_not_listed_even_when_the_vin_is_in_a_fresh
     """Only E-Transit is exempt: a sold Mach-E (upstream VEHICLE_NOT_FOUND) is never reported as listed."""
     svc = _Services(catalog, fixed_clock)
     search = await svc.search_mache()
-    vin = search.response.vehicles[0].vin
+    vin = search.response.vehicles[0].id
     svc.transport.inject_fault(
         "status",
         host="www.ford.com",

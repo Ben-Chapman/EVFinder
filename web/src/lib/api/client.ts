@@ -16,7 +16,7 @@
  */
 
 // Typed same-origin API client.
-import { candidateMakes, normalizeVin, type WmiTable } from '../vin/wmi.ts';
+import { candidateMakes, isVin, normalizeListingId, type WmiTable } from '../vin/wmi.ts';
 import { mapCatalogResponse, mapInventoryResponse, mapVinDetailResponse } from './mappers.ts';
 import type {
 	ApiErrorInfo,
@@ -95,7 +95,8 @@ async function parseErrorResponse(res: Response): Promise<ApiError> {
 		message,
 		detail,
 		requestId,
-		retryable: isRetryableStatus(res.status) && code !== 'MAKE_DISABLED'
+		retryable:
+			isRetryableStatus(res.status) && code !== 'MAKE_DISABLED' && code !== 'MODEL_DISABLED'
 	});
 }
 
@@ -219,7 +220,7 @@ const vinReadyCache = new Map<string, UiVinDetail>();
 const vinInflight = new Map<string, Promise<UiVinDetail | null>>();
 
 export function cachedVinDetail(vin: string): UiVinDetail | null {
-	return vinReadyCache.get(normalizeVin(vin)) ?? null;
+	return vinReadyCache.get(normalizeListingId(vin)) ?? null;
 }
 
 export function clearVinDetailCache(): void {
@@ -237,7 +238,7 @@ export async function fetchVinDetail(
 		timeoutMs?: number;
 	} = {}
 ): Promise<UiVinDetail | null> {
-	const norm = normalizeVin(vin);
+	const norm = normalizeListingId(vin);
 	const qs = opts.ref ? `?ref=${encodeURIComponent(opts.ref)}` : '';
 	const url = `/api/v1/vin/${encodeURIComponent(makeSlug)}/${encodeURIComponent(norm)}${qs}`;
 	const res = await fetchWithTimeout(
@@ -262,7 +263,7 @@ export function loadVinDetail(
 		wmiTable?: WmiTable;
 	} = {}
 ): Promise<UiVinDetail | null> {
-	const norm = normalizeVin(vin);
+	const norm = normalizeListingId(vin);
 	const hit = vinReadyCache.get(norm);
 	if (hit) return Promise.resolve(hit);
 
@@ -286,7 +287,8 @@ export function loadVinDetail(
 			return detail;
 		}
 
-		// Bare ?vin= fallback tries WMI candidate makes in declared order.
+		// Bare ?vin= fallback tries WMI candidate makes in declared order (17-char VINs only).
+		if (!isVin(norm)) return null;
 		const candidates = candidateMakes(norm, opts.wmiTable);
 		if (candidates.length === 0) return null;
 

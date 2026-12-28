@@ -554,4 +554,65 @@ describe('url/codec builders & titles', () => {
 		expect(sortLabel('price', 1)).toBe('Lowest price');
 		expect(sortLabel('price', -1)).toBe('Highest price');
 	});
+
+	it('preserves lowercase 32-hex listing IDs in vehicleHref/comparatorHref and uses direct-sales description', () => {
+		const configId = '945da45599a047cbd4a0c7144fa2b497';
+		const href = vehicleHref({
+			id: configId.toUpperCase(),
+			vin: null,
+			modelKey: 'rivian/r1s',
+			makeSlug: 'rivian',
+			detailRef: null
+		});
+		expect(href).toBe(`/search?vin=${configId}&make=rivian`);
+
+		const cmp = comparatorHref({
+			models: ['rivian/r1s', 'hyundai/ioniq-5'],
+			zip: '90210',
+			radius: 25,
+			pins: [configId.toUpperCase(), 'km8krddf0su123456']
+		});
+		expect(cmp).toBe(
+			`/search?models=rivian/r1s,hyundai/ioniq-5&zip=90210&radius=25&view=table&pins=${configId},KM8KRDDF0SU123456&compare=1`
+		);
+
+		const directCatalog = mapCatalogResponse({
+			...SAMPLE_CATALOG_RESPONSE,
+			makes: [
+				...SAMPLE_CATALOG_RESPONSE.makes,
+				{
+					slug: 'rivian',
+					name: 'Rivian',
+					brandColor: '#1d4d3e',
+					enabled: true,
+					models: [
+						{
+							slug: 'r1s',
+							displayName: 'R1S',
+							bodyStyle: 'SUV',
+							lifecycle: 'active',
+							commercial: false,
+							supportedYears: [2026, 2027],
+							aliases: [],
+							showcase: [],
+							capabilities: {
+								hasDetail: true,
+								hasWindowSticker: false,
+								hasDealerVdp: false,
+								needsGeo: false,
+								directSales: true
+							},
+							enabled: true
+						}
+					]
+				}
+			]
+		});
+		expect(searchDescription(['rivian/r1s'], directCatalog)).toContain('direct delivery');
+		expect(searchDescription(['rivian/r1s'], directCatalog)).not.toContain('car dealers');
+		// Mixed direct + dealer search keeps the dealer comparison wording
+		expect(searchDescription(['rivian/r1s', 'hyundai/ioniq-5'], directCatalog)).toContain(
+			'car dealers'
+		);
+	});
 });

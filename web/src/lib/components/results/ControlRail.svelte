@@ -1,6 +1,7 @@
 <script lang="ts">
 	import ArrowUpDown from '@lucide/svelte/icons/arrow-up-down';
 	import Building2 from '@lucide/svelte/icons/building-2';
+	import Info from '@lucide/svelte/icons/info';
 	import LayoutGrid from '@lucide/svelte/icons/layout-grid';
 	import MapIcon from '@lucide/svelte/icons/map';
 	import Rows3 from '@lucide/svelte/icons/rows-3';
@@ -13,6 +14,7 @@
 	import { writeStoredView } from '#lib/state/ui.svelte.ts';
 	import { plainName, sortLabel } from '#lib/url/codec.ts';
 	import StatusIcon from '../ui/StatusIcon.svelte';
+	import CapToast from './CapToast.svelte';
 
 	// Two-tier control: view switcher + quick rail (sort, 1-tap toggles, Filters · N, live count).
 	let {
@@ -57,6 +59,19 @@
 	const filterBadge = $derived(results.activeFilterCount);
 	const shown = $derived(results.filtered.length);
 	const showSort = $derived(results.query.view !== 'dealers');
+
+	const CAP_TOAST_ID = 'cap-notice-toast';
+	let capToast = $state<CapToast>();
+	let capOpen = $state(false);
+	let capHasNotices = $state(false);
+	let capToggleDesktopEl = $state<HTMLButtonElement>();
+	let capToggleMobileEl = $state<HTMLButtonElement>();
+
+	function visibleCapToggle(): HTMLButtonElement | undefined {
+		if (capToggleDesktopEl && capToggleDesktopEl.offsetParent !== null) return capToggleDesktopEl;
+		if (capToggleMobileEl && capToggleMobileEl.offsetParent !== null) return capToggleMobileEl;
+		return undefined;
+	}
 
 	let strip = $state<HTMLDivElement>();
 	let fadeRight = $state(false);
@@ -197,22 +212,67 @@
 					></span>
 				{/if}
 			</div>
-			<p class="num shrink-0 pl-2 text-[0.8125rem] text-ink-2 max-lg:hidden" aria-live="polite">
-				{#if results.loading && !shown}Loading…{:else}<b class="font-semibold text-ink">
+			<div class="flex shrink-0 items-center gap-1.5 pl-2 max-lg:hidden">
+				<p class="num text-[0.8125rem] text-ink-2" aria-live="polite">
+					{#if results.loading && !shown}Loading…{:else}<b class="font-semibold text-ink">
+							{count(shown)}
+						</b>
+						{shown === 1 ? 'vehicle' : 'vehicles'} shown{#if results.loading}{' · more loading…'}{/if}{/if}
+				</p>
+				{#if capHasNotices}
+					<button
+						bind:this={capToggleDesktopEl}
+						type="button"
+						class="cap-info-btn"
+						data-cap-info-toggle
+						aria-label="About result limits"
+						title="About result limits"
+						aria-expanded={capOpen}
+						aria-controls={capOpen ? CAP_TOAST_ID : undefined}
+						onclick={() => capToast?.toggle()}
+					>
+						<Info size={15} strokeWidth={2} />
+					</button>
+				{/if}
+			</div>
+		</div>
+		<div
+			class="rail-count-mobile -mt-0.5 flex items-center gap-1.5 text-[0.75rem] text-ink-3 lg:hidden"
+			class:has-cap={capHasNotices}
+		>
+			<p class="rail-count-text num" aria-live="polite">
+				{#if results.loading && !shown}Loading inventory…{:else}<b class="font-semibold text-ink">
 						{count(shown)}
 					</b>
-					{shown === 1 ? 'vehicle' : 'vehicles'} shown{#if results.loading}{' · more loading…'}{/if}{/if}
+					{shown === 1 ? 'vehicle' : 'vehicles'} shown{#if results.loading}{' · more loading…'}{/if}{results.focusModel
+						? ` · ${plainName(catalog.get(results.focusModel)?.model ?? '')} only`
+						: ''}{results.dealerFocus ? ' · dealer focus' : ''}{/if}
 			</p>
+			{#if capHasNotices}
+				<button
+					bind:this={capToggleMobileEl}
+					type="button"
+					class="cap-info-btn"
+					data-cap-info-toggle
+					aria-label="About result limits"
+					title="About result limits"
+					aria-expanded={capOpen}
+					aria-controls={capOpen ? CAP_TOAST_ID : undefined}
+					onclick={() => capToast?.toggle()}
+				>
+					<Info size={15} strokeWidth={2} />
+				</button>
+			{/if}
 		</div>
-		<p class="rail-count-mobile num -mt-0.5 text-[0.75rem] text-ink-3 lg:hidden" aria-live="polite">
-			{#if results.loading && !shown}Loading inventory…{:else}<b class="font-semibold text-ink">
-					{count(shown)}
-				</b>
-				{shown === 1 ? 'vehicle' : 'vehicles'} shown{#if results.loading}{' · more loading…'}{/if}{results.focusModel
-					? ` · ${plainName(catalog.get(results.focusModel)?.model ?? '')} only`
-					: ''}{results.dealerFocus ? ' · dealer focus' : ''}{/if}
-		</p>
 	</div>
+
+	<CapToast
+		bind:this={capToast}
+		toastId={CAP_TOAST_ID}
+		bind:open={capOpen}
+		bind:hasNotices={capHasNotices}
+		getVisibleToggle={visibleCapToggle}
+	/>
 </div>
 
 <style>
@@ -274,6 +334,31 @@
 	.fade-right {
 		background: linear-gradient(to left, var(--bg) 15%, transparent);
 	}
+	.cap-info-btn {
+		position: relative;
+		display: inline-grid;
+		place-items: center;
+		width: 22px;
+		height: 22px;
+		flex-shrink: 0;
+		border-radius: 999px;
+		color: var(--info);
+		transition:
+			background 0.12s,
+			color 0.12s;
+	}
+	/* 44x44px mobile hit target without adding vertical height to the rail. */
+	.cap-info-btn::after {
+		content: '';
+		position: absolute;
+		inset: -11px;
+	}
+	.cap-info-btn:hover {
+		background: var(--info-bg);
+	}
+	.cap-info-btn[aria-expanded='true'] {
+		background: color-mix(in oklab, var(--info) 18%, var(--surface));
+	}
 	/* The focused <select> is invisible, so its chip carries the focus ring. */
 	.sort:has(select:focus-visible) {
 		outline: 2px solid var(--focus);
@@ -308,6 +393,13 @@
 			font-size: 0.75rem;
 		}
 		.rail-count-mobile {
+			display: none;
+		}
+		.rail-count-mobile.has-cap {
+			display: flex;
+			margin-top: 0;
+		}
+		.rail-count-mobile.has-cap .rail-count-text {
 			display: none;
 		}
 	}

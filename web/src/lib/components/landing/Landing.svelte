@@ -31,20 +31,20 @@
 	let radius = $state(initial?.radius ?? DEFAULT_RADIUS);
 </script>
 
-<div class="flex min-h-dvh flex-col">
+<div class="relative flex min-h-dvh flex-col">
 	<header
-		class="relative z-10 flex h-14 shrink-0 items-center justify-between px-3 md:h-16 md:px-6 lg:px-3"
+		class="absolute inset-x-0 top-0 z-20 flex h-14 shrink-0 items-center justify-between px-3 md:h-16 md:px-6 lg:px-3"
 	>
 		<a href="/" class="flex h-11 items-center rounded-md px-1" aria-label="The EVFinder home">
-			<Logo />
+			<Logo onPhoto />
 		</a>
-		<ThemeToggle />
+		<ThemeToggle onPhoto />
 	</header>
 
 	<main id="main" class="flex flex-1 flex-col">
 		<HeroShowcase {models}>
 			<div
-				class="relative z-[2] mx-auto -mt-6 w-full max-w-[1240px] px-3 pb-2 md:mt-0 md:px-6 md:pb-7 lg:px-3"
+				class="relative z-[2] mx-auto -mt-6 w-full max-w-[1240px] px-3 pb-2 md:mt-0 md:px-6 md:pb-[54px] lg:px-3"
 			>
 				<SearchConsole
 					bind:models
@@ -56,5 +56,5 @@
 		</HeroShowcase>
 	</main>
 
-	<SiteFooter />
+	<SiteFooter overlay />
 </div>

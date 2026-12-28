@@ -18,6 +18,7 @@
 // Results state for one search.
 import { getContext, setContext } from 'svelte';
 import { ApiError, fetchInventory, isAbortError, reportClientError } from '../api/client.ts';
+import { isDirect } from '../api/mappers.ts';
 import type {
 	ApiErrorInfo,
 	AvailabilityStatus,
@@ -108,6 +109,7 @@ export interface DealerGroup {
 	key: string;
 	dealer: UiVehicle['dealer'];
 	make: string;
+	isDirect: boolean;
 	distance: number | null;
 	vehicles: UiVehicle[];
 	onLot: number;
@@ -337,7 +339,7 @@ export class ResultsState {
 	sorted = $derived.by(() => {
 		const cmp = SORTERS[this.sort](this.sortDir);
 		return [...this.filtered].sort(
-			(a, b) => cmp(a, b) || byDistance(a, b) || a.vin.localeCompare(b.vin)
+			(a, b) => cmp(a, b) || byDistance(a, b) || a.id.localeCompare(b.id)
 		);
 	});
 
@@ -448,6 +450,7 @@ export class ResultsState {
 				key,
 				dealer: first.dealer,
 				make: first.make,
+				isDirect: isDirect(first),
 				distance: dists.length ? Math.min(...dists) : null,
 				vehicles,
 				onLot: vehicles.filter((v) => v.availability.status === 'IN_STOCK').length,
@@ -465,14 +468,27 @@ export class ResultsState {
 	mapDealers = $derived.by(() => {
 		const map = new Map<
 			string,
-			{ key: string; dealer: UiVehicle['dealer']; make: string; vehicles: UiVehicle[] }
+			{
+				key: string;
+				dealer: UiVehicle['dealer'];
+				make: string;
+				isDirect: boolean;
+				vehicles: UiVehicle[];
+			}
 		>();
 		for (const v of this.all) {
 			if (!this.#passes(v, this.filters, null, true)) continue;
 			const k = dealerKey(v);
 			const e = map.get(k);
 			if (e) e.vehicles.push(v);
-			else map.set(k, { key: k, dealer: v.dealer, make: v.make, vehicles: [v] });
+			else
+				map.set(k, {
+					key: k,
+					dealer: v.dealer,
+					make: v.make,
+					isDirect: isDirect(v),
+					vehicles: [v]
+				});
 		}
 		return [...map.values()];
 	});
@@ -491,7 +507,10 @@ export class ResultsState {
 			this.loads = { ...this.loads, [key]: { state: 'ready', response } };
 		} catch (err) {
 			if (token !== this.#token || signal.aborted || isAbortError(err)) return;
-			if (err instanceof ApiError && err.code === 'MAKE_DISABLED') {
+			if (
+				err instanceof ApiError &&
+				(err.code === 'MAKE_DISABLED' || err.code === 'MODEL_DISABLED')
+			) {
 				const entry = this.#catalog.get(key);
 				const notice: CatalogNotice = entry?.notice ?? {
 					title: 'Inventory Not Available',

@@ -130,6 +130,7 @@ def test_vin_index_enforces_freshness_and_capacity(fixed_clock: FixedClock) -> N
     idx = VinIndex(clock=fixed_clock, max_entries=1)
     now = fixed_clock.now()
     core = VehicleCore(
+        id="7YAKR4DA8VY083865",
         vin="7YAKR4DA8VY083865",
         make="Hyundai",
         make_slug="hyundai",
@@ -161,8 +162,8 @@ def test_vin_index_enforces_freshness_and_capacity(fixed_clock: FixedClock) -> N
         fetched_at=now,
         expires_at=now + timedelta(seconds=900),
     )
-    idx.put("hyundai", core.vin, entry)
-    assert idx.get("hyundai", core.vin.lower()) == entry
+    idx.put("hyundai", core.id, entry)
+    assert idx.get("hyundai", core.id.lower()) == entry
 
     fixed_clock.set(now + timedelta(seconds=901))
-    assert idx.get("hyundai", core.vin) is None
+    assert idx.get("hyundai", core.id) is None

@@ -29,6 +29,7 @@ import {
 	timestamp,
 	updatedAgo
 } from '#lib/format/format.ts';
+import { groupCapWarnings, isCapWarningCode } from '#lib/format/warnings.ts';
 
 describe('format', () => {
 	it('formats money and handles missing/non-finite numbers', () => {
@@ -105,5 +106,66 @@ describe('format', () => {
 		// Defensive floor for values below 2
 		expect(buildCountTier(1)).toBe(1);
 		expect(buildCountTier(0)).toBe(1);
+	});
+
+	it('classifies cap warnings and groups identical notices by make', () => {
+		expect(isCapWarningCode('UPSTREAM_WINDOW_CAP')).toBe(true);
+		expect(isCapWarningCode('PAGE_CAP')).toBe(true);
+		expect(isCapWarningCode('PARTIAL_RESULTS')).toBe(false);
+
+		const grouped = groupCapWarnings([
+			{
+				make: 'Rivian',
+				model: 'R1T',
+				code: 'UPSTREAM_WINDOW_CAP',
+				message: 'Showing the first 30 vehicles reported by Rivian.'
+			},
+			{
+				make: 'Rivian',
+				model: 'R1S',
+				code: 'UPSTREAM_WINDOW_CAP',
+				message: 'Showing the first 30 vehicles reported by Rivian.'
+			},
+			{
+				// Duplicate entry for same model is deduplicated cleanly
+				make: 'Rivian',
+				model: 'R1S',
+				code: 'UPSTREAM_WINDOW_CAP',
+				message: 'Showing the first 30 vehicles reported by Rivian.'
+			},
+			{
+				make: 'Ford',
+				model: 'Mustang Mach-E',
+				code: 'UPSTREAM_WINDOW_CAP',
+				message: 'Showing the nearest 50 vehicles.'
+			},
+			{
+				make: null,
+				model: 'custom-ev',
+				code: 'PAGE_CAP',
+				message: 'Showing the first 100 vehicles'
+			}
+		]);
+
+		expect(grouped).toEqual([
+			{
+				id: 'UPSTREAM_WINDOW_CAP\0Showing the first 30 vehicles reported by Rivian.',
+				code: 'UPSTREAM_WINDOW_CAP',
+				label: 'Rivian R1T, R1S',
+				message: 'Showing the first 30 vehicles reported by Rivian (per model).'
+			},
+			{
+				id: 'UPSTREAM_WINDOW_CAP\0Showing the nearest 50 vehicles.',
+				code: 'UPSTREAM_WINDOW_CAP',
+				label: 'Ford Mustang Mach-E',
+				message: 'Showing the nearest 50 vehicles.'
+			},
+			{
+				id: 'PAGE_CAP\0Showing the first 100 vehicles',
+				code: 'PAGE_CAP',
+				label: 'custom-ev',
+				message: 'Showing the first 100 vehicles'
+			}
+		]);
 	});
 });
