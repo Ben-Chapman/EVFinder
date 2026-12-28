@@ -33,7 +33,7 @@
 
 <div class="relative flex min-h-dvh flex-col">
 	<header
-		class="absolute inset-x-0 top-0 z-20 flex h-14 shrink-0 items-center justify-between px-3 md:h-16 md:px-6 lg:px-3"
+		class="landing-header absolute inset-x-0 top-0 z-20 flex h-14 shrink-0 items-center justify-between px-3 md:h-16 md:px-6 lg:px-3"
 	>
 		<a href="/" class="flex h-11 items-center rounded-md px-1" aria-label="The EVFinder home">
 			<Logo onPhoto />
@@ -44,7 +44,7 @@
 	<main id="main" class="flex flex-1 flex-col">
 		<HeroShowcase {models}>
 			<div
-				class="relative z-[2] mx-auto -mt-6 w-full max-w-[1240px] px-3 pb-2 md:mt-0 md:px-6 md:pb-[54px] lg:px-3"
+				class="landing-console relative z-[2] mx-auto -mt-6 w-full max-w-[1240px] px-3 pb-2 md:mt-0 md:px-6 md:pb-[54px] lg:px-3"
 			>
 				<SearchConsole
 					bind:models
@@ -58,3 +58,17 @@
 
 	<SiteFooter overlay />
 </div>
+
+<style>
+	/* Phone landscape (667x375, 844x390, 932x430): overlap the hero stage bottom cleanly above the
+	   non-overlay footer instead of reserving space for a desktop overlay footer. */
+	@media (orientation: landscape) and (max-height: 500px) {
+		.landing-header {
+			height: 3.5rem;
+		}
+		.landing-console {
+			margin-top: -1.5rem;
+			padding-bottom: 0.5rem;
+		}
+	}
+</style>

@@ -145,4 +145,87 @@ test.describe('WebKit iPhone mobile fit, overflow & focus-zoom suite', () => {
 			await assertZeroHorizontalOverflow(page, `standalone-sticker@${width}px`);
 		});
 	}
+
+	test('multi-vehicle landing mosaic uses varied-square 100% fill (2, 3, 4B, 5 EVs) with zero overflow', async ({
+		page
+	}) => {
+		await installOfflineRoutes(page);
+		const models = [
+			'subaru/trailseeker',
+			'audi/a6-sportback-etron',
+			'audi/s6-sportback-etron',
+			'audi/etron-gt',
+			'audi/rs-etron-gt'
+		];
+
+		for (const vp of [
+			{ width: 320, height: 844 },
+			{ width: 375, height: 667 },
+			{ width: 390, height: 844 }
+		] as const) {
+			const { width, height } = vp;
+			await page.setViewportSize({ width, height });
+
+			for (const count of [2, 3, 4, 5] as const) {
+				await page.goto(`/search?models=${models.slice(0, count).join(',')}`);
+				const slices = page.locator('section.stage figure.slice');
+				await expect(slices).toHaveCount(count);
+				await expect(page.locator('section.stage .mobile-kicker')).toBeVisible();
+				await expect(page.locator('section.stage .multi-titles')).toBeHidden();
+				await expect(page.locator('section.stage .tile-caption')).toHaveCount(count);
+				await assertZeroHorizontalOverflow(page, `portrait-mosaic-${count}@${width}x${height}`);
+
+				const layout = await page.evaluate(() => {
+					const logo = document.querySelector('header a')!.getBoundingClientRect();
+					const kicker = document
+						.querySelector('section.stage .mobile-kicker')!
+						.getBoundingClientRect();
+					const form = document.querySelector('form.console')!.getBoundingClientRect();
+					const tiles = [...document.querySelectorAll('section.stage figure.slice')].map((el) => {
+						const r = el.getBoundingClientRect();
+						const name = el.querySelector('.tile-name')!.getBoundingClientRect();
+						return { x: r.x, y: r.y, w: r.width, h: r.height, nameBottom: name.bottom };
+					});
+					return { logoBottom: logo.bottom, kickerTop: kicker.top, formTop: form.top, tiles };
+				});
+
+				// Kicker clears header logo and every tile's model label clears the floating SearchConsole.
+				expect(layout.kickerTop).toBeGreaterThanOrEqual(layout.logoBottom);
+				for (const tile of layout.tiles) {
+					expect(tile.nameBottom).toBeLessThanOrEqual(layout.formTop + 2);
+				}
+
+				const boxes = layout.tiles;
+
+				if (count === 2) {
+					// Stacked 2-up: both span full viewport width, tile 2 below tile 1.
+					expect(boxes[0].w).toBeGreaterThan(width - 4);
+					expect(boxes[1].w).toBeGreaterThan(width - 4);
+					expect(boxes[1].y).toBeGreaterThan(boxes[0].y + 80);
+				} else if (count === 3) {
+					// 1 full-width hero on top + 2 equal squares side-by-side below.
+					expect(boxes[0].w).toBeGreaterThan(width - 4);
+					expect(Math.abs(boxes[1].y - boxes[2].y)).toBeLessThanOrEqual(2);
+					expect(boxes[1].y).toBeGreaterThan(boxes[0].y + 80);
+					expect(boxes[2].x).toBeGreaterThan(boxes[1].x + 80);
+				} else if (count === 4) {
+					// Option B: 1 full-width hero on top + 3 equal squares side-by-side below.
+					expect(boxes[0].w).toBeGreaterThan(width - 4);
+					expect(Math.abs(boxes[1].y - boxes[2].y)).toBeLessThanOrEqual(2);
+					expect(Math.abs(boxes[2].y - boxes[3].y)).toBeLessThanOrEqual(2);
+					expect(boxes[1].y).toBeGreaterThan(boxes[0].y + 100);
+					expect(boxes[1].x).toBeLessThan(boxes[2].x);
+					expect(boxes[2].x).toBeLessThan(boxes[3].x);
+				} else {
+					// 5 EVs: 6x7 Mondrian — tile 1 top-left (4x4), tiles 2 & 3 stacked right (2x2), tiles 4 & 5 bottom (3x3).
+					expect(boxes[0].w).toBeGreaterThan(boxes[1].w * 1.8);
+					expect(Math.abs(boxes[1].x - boxes[2].x)).toBeLessThanOrEqual(2);
+					expect(boxes[2].y).toBeGreaterThan(boxes[1].y + 40);
+					expect(Math.abs(boxes[3].y - boxes[4].y)).toBeLessThanOrEqual(2);
+					expect(boxes[3].y).toBeGreaterThan(boxes[0].y + 100);
+					expect(boxes[4].x).toBeGreaterThan(boxes[3].x + 80);
+				}
+			}
+		}
+	});
 });

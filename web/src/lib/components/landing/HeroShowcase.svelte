@@ -25,7 +25,18 @@
 	const shown = $derived(list.length > 0 ? list : retained);
 	const shownSingle = $derived(shown.length === 1);
 
+	function isMosaicViewport(): boolean {
+		return (
+			typeof window !== 'undefined' &&
+			window.matchMedia('(max-width: 767px), (orientation: landscape) and (max-height: 500px)')
+				.matches
+		);
+	}
+
 	function grow(_node: Element, { duration = 420 } = {}) {
+		if (isMosaicViewport()) {
+			return { duration: 0, css: () => '' };
+		}
 		return {
 			duration,
 			easing: cubicOut,
@@ -64,10 +75,22 @@
 							<span class="display">{plainName(m.model)}</span>
 						</div>
 					{/if}
+					{#if list.length > 1}
+						<figcaption class="tile-caption" aria-hidden="true">
+							<span class="display tile-make">{m.make}</span>
+							<span class="display tile-name">{plainName(m.model)}</span>
+						</figcaption>
+					{/if}
 				</figure>
 			{/each}
 		</div>
-		<div class="scrim" aria-hidden="true"></div>
+		<div class="scrim" class:multi-active={list.length > 1} aria-hidden="true"></div>
+		{#if list.length > 1}
+			<p class="mobile-kicker" aria-hidden="true">
+				<span class="mobile-kicker-dot"></span>
+				Cross-shop · {list.length} EVs
+			</p>
+		{/if}
 	</div>
 
 	<div class="content">
@@ -98,7 +121,7 @@
 					{#each shown as m (m.key)}
 						<div class="slice-caption">
 							<span class="display title slice-title">
-								<span class="slice-make max-md:sr-only">{m.make}</span>
+								<span class="slice-make">{m.make}</span>
 								<span class="slice-name">{plainName(m.model)}</span>
 							</span>
 						</div>
@@ -162,6 +185,82 @@
 	}
 	.slice:hover img {
 		transform: scale(1.02);
+	}
+	/* Per-tile captions & frosted kicker pill: shown on mobile portrait and phone landscape
+	   where multi-vehicle slices become a full-bleed mosaic; desktop keeps .multi-titles below. */
+	.tile-caption,
+	.mobile-kicker {
+		display: none;
+	}
+	.tile-caption {
+		position: absolute;
+		inset: auto 0 0;
+		z-index: 2;
+		flex-direction: column;
+		align-items: flex-start;
+		padding: 28px 10px 9px;
+		color: #fff;
+		pointer-events: none;
+		background: linear-gradient(
+			180deg,
+			transparent 0%,
+			rgb(6 8 11 / 0.56) 38%,
+			rgb(6 8 11 / 0.88) 100%
+		);
+	}
+	.tile-make {
+		max-width: 100%;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+		font-size: 0.72rem;
+		font-weight: 500;
+		letter-spacing: 0.02em;
+		line-height: 1.05;
+		color: rgb(255 255 255 / 0.82);
+		text-shadow: 0 1px 8px rgb(0 0 0 / 0.8);
+	}
+	.tile-name {
+		max-width: 100%;
+		overflow: hidden;
+		overflow-wrap: break-word;
+		display: -webkit-box;
+		-webkit-line-clamp: 2;
+		line-clamp: 2;
+		-webkit-box-orient: vertical;
+		font-size: 1.125rem;
+		font-weight: 700;
+		letter-spacing: -0.005em;
+		line-height: 1;
+		text-shadow: 0 1px 12px rgb(0 0 0 / 0.82);
+	}
+	.mobile-kicker {
+		position: absolute;
+		top: 56px;
+		left: 12px;
+		z-index: 3;
+		align-items: center;
+		gap: 6px;
+		padding: 4px 9px;
+		border-radius: 5px;
+		background: rgb(8 11 15 / 0.72);
+		backdrop-filter: blur(8px);
+		border: 1px solid rgb(255 255 255 / 0.14);
+		font-family: var(--font-mono);
+		font-size: 0.6875rem;
+		font-weight: 700;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: #9df24a;
+		pointer-events: none;
+	}
+	.mobile-kicker-dot {
+		width: 6px;
+		height: 6px;
+		border-radius: 9999px;
+		background: var(--volt);
+		box-shadow: 0 0 6px var(--volt);
+		flex-shrink: 0;
 	}
 	.poster {
 		position: absolute;
@@ -256,34 +355,6 @@
 	.stage[data-slices='5'] .multi-kicker {
 		padding: 0 16px;
 	}
-	@media (max-width: 767px) {
-		.multi-kicker {
-			padding: 0 12px;
-			font-size: 0.72rem;
-			margin-bottom: 4px;
-		}
-		.slice-caption {
-			padding: 0 6px 0 10px;
-		}
-		.stage[data-slices='5'] .slice-caption {
-			padding: 0 5px 0 8px;
-		}
-		.stage[data-slices='5'] .multi-kicker {
-			padding: 0 8px;
-		}
-		.slice-name {
-			display: -webkit-box;
-			-webkit-line-clamp: 2;
-			-webkit-box-orient: vertical;
-			white-space: normal;
-			line-height: 1.02;
-			font-size: clamp(1rem, 4.2vw, 1.35rem);
-		}
-		.stage[data-slices='4'] .slice-name,
-		.stage[data-slices='5'] .slice-name {
-			font-size: 0.9rem;
-		}
-	}
 	.scrim {
 		position: absolute;
 		inset: 0;
@@ -348,13 +419,23 @@
 		letter-spacing: -0.005em;
 	}
 	/* Phones: the stage fills the space between header and footer. The photo and headline share
-	   the stretchy first row; the console sits in the second row, pinned to the footer. */
+	   the stretchy first row; the console sits in the second row, pinned to the footer.
+	   Multi-vehicle cross-shop switches from vertical slices to a 100%-fill varied-square mosaic. */
 	@media (max-width: 767px) {
 		.stage {
 			flex: 1 1 auto;
 			display: grid;
 			grid-template-columns: minmax(0, 1fr);
 			grid-template-rows: minmax(220px, 1fr) auto;
+		}
+		.stage[data-slices='2'],
+		.stage[data-slices='3'],
+		.stage[data-slices='4'],
+		.stage[data-slices='5'] {
+			grid-template-rows: minmax(340px, 1fr) auto;
+		}
+		.stage:not([data-slices='1']) .poster span {
+			display: none;
 		}
 		.media {
 			position: relative;
@@ -365,8 +446,7 @@
 		.content {
 			display: contents;
 		}
-		.headline,
-		.multi-titles {
+		.headline {
 			position: relative;
 			z-index: 2;
 			grid-area: 1 / 1;
@@ -374,8 +454,327 @@
 			min-height: 0;
 			padding-bottom: 40px;
 		}
+		.multi-titles {
+			display: none;
+		}
+		.tile-caption {
+			display: flex;
+		}
+		.mobile-kicker {
+			display: inline-flex;
+		}
+		.scrim.multi-active {
+			background: linear-gradient(180deg, rgb(6 8 11 / 0.62) 0%, transparent 22%);
+		}
 		.content > :global(:not(.headline):not(.multi-titles):not(.sr-only)) {
 			grid-area: 2 / 1;
+		}
+
+		/* 2 EVs portrait: full-bleed stacked 2-up (bottom row absorbs the 24px console overlap). */
+		.stage[data-slices='2'] .slices {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr);
+			grid-template-rows: minmax(0, 1fr) minmax(0, 1.12fr);
+		}
+		.stage[data-slices='2'] .tile-caption {
+			padding: 32px 14px 11px;
+		}
+		.stage[data-slices='2'] .slice:nth-child(2) .tile-caption {
+			padding-bottom: 34px;
+		}
+		.stage[data-slices='2'] .tile-make {
+			font-size: 0.8125rem;
+		}
+		.stage[data-slices='2'] .tile-name {
+			font-size: clamp(1.35rem, 6.2vw, 1.65rem);
+		}
+
+		/* 3 EVs portrait: 1 wide hero on top + 2 squares below. */
+		.stage[data-slices='3'] .slices {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			grid-template-rows: minmax(0, 1.08fr) minmax(0, 1fr);
+		}
+		.stage[data-slices='3'] .slice:nth-child(1) {
+			grid-column: 1 / 3;
+		}
+		.stage[data-slices='3'] .slice:nth-child(1) .tile-caption {
+			padding: 32px 14px 11px;
+		}
+		.stage[data-slices='3'] .slice:nth-child(1) .tile-make {
+			font-size: 0.8125rem;
+		}
+		.stage[data-slices='3'] .slice:nth-child(1) .tile-name {
+			font-size: clamp(1.4rem, 6.4vw, 1.7rem);
+		}
+		.stage[data-slices='3'] .slice:nth-child(n + 2) .tile-caption {
+			padding: 28px 10px 34px;
+		}
+		.stage[data-slices='3'] .slice:nth-child(n + 2) .tile-name {
+			font-size: clamp(0.95rem, 4.4vw, 1.15rem);
+		}
+
+		/* 4 EVs portrait (Option B): 1 large hero on top + 3 equal squares below. */
+		.stage[data-slices='4'] .slices {
+			display: grid;
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			grid-template-rows: minmax(0, 1.9fr) minmax(0, 1fr);
+		}
+		.stage[data-slices='4'] .slice:nth-child(1) {
+			grid-column: 1 / 4;
+		}
+		.stage[data-slices='4'] .slice:nth-child(1) .tile-caption {
+			padding: 36px 14px 12px;
+		}
+		.stage[data-slices='4'] .slice:nth-child(1) .tile-make {
+			font-size: 0.875rem;
+		}
+		.stage[data-slices='4'] .slice:nth-child(1) .tile-name {
+			font-size: clamp(1.55rem, 7.2vw, 1.95rem);
+		}
+		.stage[data-slices='4'] .slice:nth-child(n + 2) .tile-caption {
+			padding: 24px 7px 30px;
+		}
+		.stage[data-slices='4'] .slice:nth-child(n + 2) .tile-make {
+			font-size: 0.625rem;
+		}
+		.stage[data-slices='4'] .slice:nth-child(n + 2) .tile-name {
+			font-size: clamp(0.75rem, 3.3vw, 0.875rem);
+		}
+
+		/* 5 EVs portrait: exact 6x7 Mondrian tiling (4x4, two 2x2, two 3x3). */
+		.stage[data-slices='5'] .slices {
+			display: grid;
+			grid-template-columns: repeat(6, minmax(0, 1fr));
+			grid-template-rows: repeat(7, minmax(0, 1fr));
+		}
+		.stage[data-slices='5'] .slice:nth-child(1) {
+			grid-column: 1 / 5;
+			grid-row: 1 / 5;
+		}
+		.stage[data-slices='5'] .slice:nth-child(1) .tile-caption {
+			padding: 32px 12px 10px;
+		}
+		.stage[data-slices='5'] .slice:nth-child(1) .tile-make {
+			font-size: 0.8125rem;
+		}
+		.stage[data-slices='5'] .slice:nth-child(1) .tile-name {
+			font-size: clamp(1.25rem, 5.8vw, 1.55rem);
+		}
+		.stage[data-slices='5'] .slice:nth-child(2) {
+			grid-column: 5 / 7;
+			grid-row: 1 / 3;
+		}
+		.stage[data-slices='5'] .slice:nth-child(3) {
+			grid-column: 5 / 7;
+			grid-row: 3 / 5;
+		}
+		.stage[data-slices='5'] .slice:nth-child(2) .tile-caption,
+		.stage[data-slices='5'] .slice:nth-child(3) .tile-caption {
+			padding: 20px 7px 6px;
+		}
+		.stage[data-slices='5'] .slice:nth-child(2) .tile-make,
+		.stage[data-slices='5'] .slice:nth-child(3) .tile-make {
+			font-size: 0.625rem;
+		}
+		.stage[data-slices='5'] .slice:nth-child(2) .tile-name,
+		.stage[data-slices='5'] .slice:nth-child(3) .tile-name {
+			font-size: clamp(0.72rem, 3.1vw, 0.82rem);
+		}
+		.stage[data-slices='5'] .slice:nth-child(4) {
+			grid-column: 1 / 4;
+			grid-row: 5 / 8;
+		}
+		.stage[data-slices='5'] .slice:nth-child(5) {
+			grid-column: 4 / 7;
+			grid-row: 5 / 8;
+		}
+		.stage[data-slices='5'] .slice:nth-child(4) .tile-caption,
+		.stage[data-slices='5'] .slice:nth-child(5) .tile-caption {
+			padding: 28px 10px 34px;
+		}
+		.stage[data-slices='5'] .slice:nth-child(4) .tile-name,
+		.stage[data-slices='5'] .slice:nth-child(5) .tile-name {
+			font-size: clamp(0.95rem, 4.4vw, 1.125rem);
+		}
+	}
+
+	/* Phone landscape (667x375, 844x390, 932x430): hero sits cleanly above the SearchConsole so
+	   bottom-row mosaic tiles are never buried behind the card, and asymmetric layouts rotate
+	   horizontally (Left Hero + Right Stack) to preserve natural landscape car framing. */
+	@media (orientation: landscape) and (max-height: 500px) {
+		.stage,
+		.stage[data-slices] {
+			flex: 1 1 auto;
+			min-height: 0;
+			display: grid;
+			grid-template-columns: minmax(0, 1fr);
+			grid-template-rows: clamp(280px, 84dvh, 356px) auto;
+		}
+		.media {
+			position: relative;
+			inset: auto;
+			grid-area: 1 / 1;
+			height: auto;
+		}
+		.content {
+			display: contents;
+		}
+		.headline {
+			position: relative;
+			z-index: 2;
+			grid-area: 1 / 1;
+			align-self: end;
+			min-height: 0;
+			padding: 64px 20px 38px;
+		}
+		.multi-titles {
+			display: none;
+		}
+		.tile-caption {
+			display: flex;
+		}
+		.mobile-kicker {
+			display: inline-flex;
+			top: 56px;
+			left: 16px;
+		}
+		.stage:not([data-slices='1']) .poster span {
+			display: none;
+		}
+		.scrim.multi-active {
+			background: linear-gradient(180deg, rgb(6 8 11 / 0.62) 0%, transparent 24%);
+		}
+		.content > :global(:not(.headline):not(.multi-titles):not(.sr-only)) {
+			grid-area: 2 / 1;
+		}
+		/* Reset portrait grid placements (e.g. 667x375 matches both max-width: 767px and landscape). */
+		.stage[data-slices] .slice:nth-child(n) {
+			grid-column: auto;
+			grid-row: auto;
+		}
+
+		/* 2 EVs landscape: side-by-side 2-up. */
+		.stage[data-slices='2'] .slices {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			grid-template-rows: minmax(0, 1fr);
+		}
+		.stage[data-slices='2'] .slice:nth-child(n) .tile-caption {
+			padding: 36px 16px 32px;
+		}
+		.stage[data-slices='2'] .slice:nth-child(1) .tile-caption {
+			padding-left: 20px;
+		}
+		.stage[data-slices='2'] .tile-make {
+			font-size: 0.85rem;
+		}
+		.stage[data-slices='2'] .tile-name {
+			font-size: clamp(1.35rem, 3.2vw, 1.75rem);
+		}
+
+		/* 3 EVs landscape: rotated 1+2 (left hero + 2 stacked right). */
+		.stage[data-slices='3'] .slices {
+			display: grid;
+			grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+			grid-template-rows: minmax(0, 1fr) minmax(0, 1.12fr);
+		}
+		.stage[data-slices='3'] .slice:nth-child(1) {
+			grid-column: 1 / 2;
+			grid-row: 1 / 3;
+		}
+		.stage[data-slices='3'] .slice:nth-child(1) .tile-caption {
+			padding: 36px 16px 32px 20px;
+		}
+		.stage[data-slices='3'] .slice:nth-child(1) .tile-make {
+			font-size: 0.875rem;
+		}
+		.stage[data-slices='3'] .slice:nth-child(1) .tile-name {
+			font-size: clamp(1.5rem, 3.6vw, 2rem);
+		}
+		.stage[data-slices='3'] .slice:nth-child(2) .tile-caption {
+			padding: 24px 12px 9px;
+		}
+		.stage[data-slices='3'] .slice:nth-child(3) .tile-caption {
+			padding: 24px 12px 32px;
+		}
+		.stage[data-slices='3'] .slice:nth-child(n + 2) .tile-make {
+			font-size: 0.6875rem;
+		}
+		.stage[data-slices='3'] .slice:nth-child(n + 2) .tile-name {
+			font-size: clamp(0.95rem, 2.1vw, 1.15rem);
+		}
+
+		/* 4 EVs landscape (Option B Rotated): 1 large hero left + 3 stacked right. */
+		.stage[data-slices='4'] .slices {
+			display: grid;
+			grid-template-columns: minmax(0, 2.85fr) minmax(0, 1fr);
+			grid-template-rows: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.2fr);
+		}
+		.stage[data-slices='4'] .slice:nth-child(1) {
+			grid-column: 1 / 2;
+			grid-row: 1 / 4;
+		}
+		.stage[data-slices='4'] .slice:nth-child(1) .tile-caption {
+			padding: 36px 16px 32px 20px;
+		}
+		.stage[data-slices='4'] .slice:nth-child(1) .tile-make {
+			font-size: 0.875rem;
+		}
+		.stage[data-slices='4'] .slice:nth-child(1) .tile-name {
+			font-size: clamp(1.5rem, 3.6vw, 2rem);
+		}
+		.stage[data-slices='4'] .slice:nth-child(2) .tile-caption,
+		.stage[data-slices='4'] .slice:nth-child(3) .tile-caption {
+			padding: 18px 10px 7px;
+		}
+		.stage[data-slices='4'] .slice:nth-child(4) .tile-caption {
+			padding: 18px 10px 30px;
+		}
+		.stage[data-slices='4'] .slice:nth-child(n + 2) .tile-make {
+			font-size: 0.625rem;
+		}
+		.stage[data-slices='4'] .slice:nth-child(n + 2) .tile-name {
+			font-size: clamp(0.8rem, 1.75vw, 0.925rem);
+		}
+
+		/* 5 EVs landscape: left hero + 2x2 grid on the right. */
+		.stage[data-slices='5'] .slices {
+			display: grid;
+			grid-template-columns: minmax(0, 2.15fr) repeat(2, minmax(0, 1fr));
+			grid-template-rows: minmax(0, 1fr) minmax(0, 1.14fr);
+		}
+		.stage[data-slices='5'] .slice:nth-child(1) {
+			grid-column: 1 / 2;
+			grid-row: 1 / 3;
+		}
+		.stage[data-slices='5'] .slice:nth-child(1) .tile-caption {
+			padding: 36px 16px 32px 20px;
+		}
+		.stage[data-slices='5'] .slice:nth-child(1) .tile-make {
+			font-size: 0.875rem;
+		}
+		.stage[data-slices='5'] .slice:nth-child(1) .tile-name {
+			font-size: clamp(1.45rem, 3.4vw, 1.9rem);
+		}
+		.stage[data-slices='5'] .slice:nth-child(2) .tile-caption,
+		.stage[data-slices='5'] .slice:nth-child(3) .tile-caption {
+			padding: 20px 10px 8px;
+		}
+		.stage[data-slices='5'] .slice:nth-child(4) .tile-caption,
+		.stage[data-slices='5'] .slice:nth-child(5) .tile-caption {
+			padding: 20px 10px 30px;
+		}
+		.stage[data-slices='5'] .slice:nth-child(n + 2) .tile-make {
+			font-size: 0.625rem;
+		}
+		.stage[data-slices='5'] .slice:nth-child(n + 2) .tile-name {
+			font-size: clamp(0.8rem, 1.8vw, 0.95rem);
+		}
+	}
+	@media (orientation: landscape) and (max-height: 500px) and (min-width: 768px) {
+		.mobile-kicker {
+			left: 24px;
 		}
 	}
 </style>

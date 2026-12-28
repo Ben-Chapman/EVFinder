@@ -335,4 +335,34 @@ test.describe('Make-agnostic UI contracts', () => {
 		).toBeVisible();
 		expect(inventoryRequests).toEqual([]);
 	});
+
+	test('desktop multi-vehicle landing keeps vertical filmstrip slices and desktop captions', async ({
+		page
+	}) => {
+		const vp = page.viewportSize();
+		test.skip((vp?.width ?? 0) < 768 || (vp?.height ?? 0) <= 500, 'Desktop/tablet tall viewport');
+		await installOfflineRoutes(page);
+
+		await page.goto(
+			'/search?models=subaru/trailseeker,audi/a6-sportback-etron,audi/s6-sportback-etron,audi/etron-gt'
+		);
+
+		const slices = page.locator('section.stage figure.slice');
+		await expect(slices).toHaveCount(4);
+		await expect(page.locator('section.stage .multi-titles')).toBeVisible();
+		await expect(page.locator('section.stage .mobile-kicker')).toBeHidden();
+		await expect(page.locator('section.stage .tile-caption').first()).toBeHidden();
+
+		const boxes = await slices.evaluateAll((els) =>
+			els.map((el) => {
+				const r = el.getBoundingClientRect();
+				return { x: r.x, y: r.y, h: r.height };
+			})
+		);
+		for (let i = 1; i < boxes.length; i++) {
+			expect(Math.abs(boxes[i].y - boxes[0].y)).toBeLessThanOrEqual(2);
+			expect(Math.abs(boxes[i].h - boxes[0].h)).toBeLessThanOrEqual(2);
+			expect(boxes[i].x).toBeGreaterThan(boxes[i - 1].x);
+		}
+	});
 });
