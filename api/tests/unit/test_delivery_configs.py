@@ -104,6 +104,7 @@ def test_dockerignore_and_gcloudignore_exclude_private_docs_and_local_artifacts(
         for required in (
             ".git",
             ".env",
+            "gha-creds-*.json",
             "paseo.json",
             "docs/",
             "deploy/",
@@ -113,6 +114,15 @@ def test_dockerignore_and_gcloudignore_exclude_private_docs_and_local_artifacts(
             "web/tests",
         ):
             assert required in lines, f"{required} missing from {filename}"
+
+    gcloudignore_lines = {
+        line.strip()
+        for line in (_REPO_ROOT / ".gcloudignore").read_text(encoding="utf-8").splitlines()
+        if line.strip() and not line.strip().startswith("#")
+    }
+    # .gcloudignore uses gitignore matching: unanchored `scripts/` would also exclude `web/scripts/`.
+    assert "scripts/" not in gcloudignore_lines
+    assert "/scripts/" in gcloudignore_lines
 
 
 def test_cloudbuild_pr_never_touches_production_service_or_traffic() -> None:
