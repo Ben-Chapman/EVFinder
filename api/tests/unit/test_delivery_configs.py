@@ -352,3 +352,76 @@ def test_cloudbuild_release_purges_cloudflare_after_deploy() -> None:
         "versionName": "projects/${PROJECT_ID}/secrets/CFPURGE/versions/latest",
         "env": "CF_API_TOKEN",
     } in cfg["availableSecrets"]["secretManager"]
+
+
+def test_evfinder_pr_workflow_skips_release_please_and_uses_wif() -> None:
+    """PR dev deploy workflow replaces the Cloud Build GitHub trigger and skips release-please."""
+    workflow_path = _REPO_ROOT / ".github" / "workflows" / "evfinder-pr.yml"
+    raw = workflow_path.read_text(encoding="utf-8")
+    cfg = _load_yaml(workflow_path)
+
+    # Keep GCP project IDs, bucket names, and service account emails out of the public repository.
+    assert "iam.gserviceaccount.com" not in raw
+    assert not re.search(r"--project=[a-z0-9-]+", raw)
+    assert not re.search(r"gs://[a-z0-9_-]+_cloudbuild", raw)
+
+    triggers = cfg.get("on") or cfg.get(True)
+    assert isinstance(triggers, dict)
+    assert triggers["pull_request"]["branches"] == ["main"]
+    assert "workflow_dispatch" in triggers
+    assert "pull_request_target" not in triggers
+
+    assert cfg["permissions"] == {"contents": "read", "id-token": "write"}
+
+    concurrency = cfg["concurrency"]
+    assert concurrency["group"].startswith("evfinder-pr-")
+    assert "github.event_name == 'pull_request'" in str(concurrency["cancel-in-progress"])
+
+    job = cfg["jobs"]["deploy-dev"]
+    job_if = str(job["if"])
+    assert "!startsWith(github.head_ref, 'release-please--')" in job_if
+    assert "github.event.pull_request.head.repo.full_name == github.repository" in job_if
+
+    sha_pin_pattern = re.compile(
+        r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_./-]+)?@[0-9a-f]{40}$"
+    )
+    uses_refs: list[str] = []
+    run_blocks: list[str] = []
+    has_checkout_no_persist = False
+    has_wif_auth = False
+
+    for step in job["steps"]:
+        if "uses" in step:
+            uses = str(step["uses"])
+            uses_refs.append(uses)
+            assert sha_pin_pattern.fullmatch(uses), f"Action not SHA-pinned: {uses}"
+            if uses.startswith("actions/checkout@"):
+                assert step.get("with", {}).get("persist-credentials") is False
+                has_checkout_no_persist = True
+            if uses.startswith("google-github-actions/auth@"):
+                with_args = step.get("with", {})
+                assert with_args["workload_identity_provider"] == (
+                    "${{ secrets.GCP_WORKLOAD_IDENTITY_PROVIDER }}"
+                )
+                assert with_args["service_account"] == "${{ secrets.GCP_PR_BUILD_SUBMITTER_SA }}"
+                has_wif_auth = True
+        if "run" in step:
+            script = str(step["run"])
+            run_blocks.append(script)
+            assert "${{" not in script, "Never interpolate GitHub expressions inside run:"
+            env = step.get("env", {})
+            assert env["GCP_PROJECT_ID"] == "${{ steps.auth.outputs.project_id }}"
+            assert env["CLOUD_BUILD_SA"] == "${{ secrets.GCP_CLOUD_BUILD_SA }}"
+
+    assert len(uses_refs) == 3
+    assert has_checkout_no_persist
+    assert has_wif_auth
+
+    submit_script = "\n".join(run_blocks)
+    assert "gcloud builds submit ." in submit_script
+    assert '--project="${GCP_PROJECT_ID}"' in submit_script
+    assert "--region=us-central1" in submit_script
+    assert "--config=cloudbuild-pr.yaml" in submit_script
+    assert '--gcs-source-staging-dir="gs://${GCP_PROJECT_ID}_cloudbuild/source"' in submit_script
+    assert '--service-account="${CLOUD_BUILD_SA}"' in submit_script
+    assert '--substitutions="_PR_NUMBER=${PR_NUMBER},SHORT_SHA=${SHORT_SHA}"' in submit_script
