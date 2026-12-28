@@ -5,6 +5,7 @@
 .gcloudignore
 .env
 .env.*
+gha-creds-*.json
 paseo.json
 docs/
 deploy/

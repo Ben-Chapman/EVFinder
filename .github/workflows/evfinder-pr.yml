@@ -1,0 +1,63 @@
+name: evfinder-pr
+
+on:
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: evfinder-pr-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  deploy-dev:
+    name: Deploy dev preview
+    # Release-please PRs only bump versions and the changelog; fork PRs have no GCP OIDC credentials.
+    if: >-
+      ${{
+        github.event_name == 'workflow_dispatch'
+        || (github.event_name == 'pull_request'
+          && github.event.pull_request.head.repo.full_name == github.repository
+          && !startsWith(github.head_ref, 'release-please--'))
+      }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+
+      - name: Authenticate to Google Cloud
+        id: auth
+        uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77 # v3.1.0
+        with:
+          workload_identity_provider: ${{ secrets.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ secrets.GCP_PR_BUILD_SUBMITTER_SA }}
+
+      - name: Set up Cloud SDK
+        uses: google-github-actions/setup-gcloud@aa5489c8933f4cc7a4f7d45035b3b1440c9c10db # v3.0.1
+
+      - name: Submit Cloud Build PR deploy
+        shell: bash
+        env:
+          GCP_PROJECT_ID: ${{ steps.auth.outputs.project_id }}
+          CLOUD_BUILD_SA: ${{ secrets.GCP_CLOUD_BUILD_SA }}
+          PR_NUMBER: ${{ github.event_name == 'pull_request' && github.event.pull_request.number || '0' }}
+          COMMIT_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          SHORT_SHA="${COMMIT_SHA:0:7}"
+          gcloud builds submit . \
+            --project="${GCP_PROJECT_ID}" \
+            --region=us-central1 \
+            --config=cloudbuild-pr.yaml \
+            --gcs-source-staging-dir="gs://${GCP_PROJECT_ID}_cloudbuild/source" \
+            --service-account="${CLOUD_BUILD_SA}" \
+            --substitutions="_PR_NUMBER=${PR_NUMBER},SHORT_SHA=${SHORT_SHA}"

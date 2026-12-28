@@ -4,10 +4,11 @@
 .gitignore
 .env
 .env.*
+gha-creds-*.json
 paseo.json
 docs/
 deploy/
-scripts/
+/scripts/
 
 # Python caches, test suites and local virtual environments.
 api/.venv
