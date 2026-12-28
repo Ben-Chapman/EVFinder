@@ -300,12 +300,14 @@
 	.tag-pill {
 		position: absolute;
 		top: 10px;
-		padding: 3px 8px;
+		padding: 4px 11px;
 		border-radius: 99px;
 		background: color-mix(in oklab, var(--surface) 88%, transparent);
 		backdrop-filter: blur(6px);
 		font-family: var(--font-mono);
-		font-size: 0.75rem;
+		font-size: 0.9375rem;
+		line-height: 1.2;
+		letter-spacing: 0.01em;
 		font-weight: 700;
 		box-shadow: inset 0 0 0 1px var(--line);
 	}
@@ -319,22 +321,30 @@
 	.tag-count[data-tier='1'] {
 		background: var(--count-t1-bg);
 		color: var(--count-t1-fg);
-		box-shadow: inset 0 0 0 1px var(--count-t1-border);
+		box-shadow:
+			var(--shadow-sm),
+			inset 0 0 0 1.5px var(--count-t1-border);
 	}
 	.tag-count[data-tier='2'] {
 		background: var(--count-t2-bg);
 		color: var(--count-t2-fg);
-		box-shadow: inset 0 0 0 1px var(--count-t2-border);
+		box-shadow:
+			var(--shadow-sm),
+			inset 0 0 0 1.5px var(--count-t2-border);
 	}
 	.tag-count[data-tier='3'] {
 		background: var(--count-t3-bg);
 		color: var(--count-t3-fg);
-		box-shadow: inset 0 0 0 1px var(--count-t3-border);
+		box-shadow:
+			var(--shadow-sm),
+			inset 0 0 0 1.5px var(--count-t3-border);
 	}
 	.tag-count[data-tier='4'] {
 		background: var(--count-t4-bg);
 		color: var(--count-t4-fg);
-		box-shadow: inset 0 0 0 1px var(--count-t4-border);
+		box-shadow:
+			var(--shadow-sm),
+			inset 0 0 0 1.5px var(--count-t4-border);
 	}
 	/* Phone landscape (667x375, 844x390, 932x430): 3–4 dense build columns; portrait/tablet/desktop unchanged. */
 	@media (orientation: landscape) and (max-height: 500px) {
@@ -367,8 +377,8 @@
 		}
 		.tag-pill {
 			top: 6px;
-			padding: 2px 6px;
-			font-size: 0.6875rem;
+			padding: 3px 8px;
+			font-size: 0.8125rem;
 		}
 		.tag-year {
 			left: 6px;

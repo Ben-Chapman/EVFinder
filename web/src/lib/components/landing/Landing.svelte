@@ -2,7 +2,7 @@
 	import { untrack } from 'svelte';
 	import { goto } from '$app/navigation';
 	import { catalog } from '#lib/state/catalog.svelte.ts';
-	import { readStoredView } from '#lib/state/ui.svelte.ts';
+	import { phoneLandscape, readStoredView } from '#lib/state/ui.svelte.ts';
 	import { DEFAULT_RADIUS, resultsHref, type SearchQuery } from '#lib/url/codec.ts';
 	import Logo from '../ui/Logo.svelte';
 	import SiteFooter from '../ui/SiteFooter.svelte';
@@ -31,7 +31,10 @@
 	let radius = $state(initial?.radius ?? DEFAULT_RADIUS);
 </script>
 
-<div class="relative flex min-h-dvh flex-col">
+<div
+	class="landing-shell relative flex min-h-dvh flex-col"
+	data-phone-landscape={phoneLandscape.current ? '' : undefined}
+>
 	<header
 		class="landing-header absolute inset-x-0 top-0 z-20 flex h-14 shrink-0 items-center justify-between px-3 md:h-16 md:px-6 lg:px-3"
 	>
@@ -61,7 +64,15 @@
 
 <style>
 	/* Phone landscape (667x375, 844x390, 932x430): overlap the hero stage bottom cleanly above the
-	   non-overlay footer instead of reserving space for a desktop overlay footer. */
+	   non-overlay footer instead of reserving space for a desktop overlay footer. Mirror via
+	   data-phone-landscape so static Percy Cloud captures preserve the landscape branch. */
+	.landing-shell[data-phone-landscape] .landing-header {
+		height: 3.5rem;
+	}
+	.landing-shell[data-phone-landscape] .landing-console {
+		margin-top: -1.5rem;
+		padding-bottom: 0.5rem;
+	}
 	@media (orientation: landscape) and (max-height: 500px) {
 		.landing-header {
 			height: 3.5rem;

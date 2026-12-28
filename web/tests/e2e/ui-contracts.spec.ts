@@ -350,7 +350,7 @@ test.describe('Make-agnostic UI contracts', () => {
 		const slices = page.locator('section.stage figure.slice');
 		await expect(slices).toHaveCount(4);
 		await expect(page.locator('section.stage .multi-titles')).toBeVisible();
-		await expect(page.locator('section.stage .mobile-kicker')).toBeHidden();
+		await expect(page.locator('section.stage .mobile-kicker')).toHaveCount(0);
 		await expect(page.locator('section.stage .tile-caption').first()).toBeHidden();
 
 		const boxes = await slices.evaluateAll((els) =>

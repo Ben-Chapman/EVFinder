@@ -1,14 +1,13 @@
 <script lang="ts">
 	import { type Snippet, untrack } from 'svelte';
-	import { flip } from 'svelte/animate';
-	import { cubicOut } from 'svelte/easing';
+	import { cubicInOut } from 'svelte/easing';
 	import type { CatalogModel } from '#lib/api/types.ts';
 	import { catalog, photoSrc, photoSrcset } from '#lib/state/catalog.svelte.ts';
+	import { phoneLandscape } from '#lib/state/ui.svelte.ts';
 	import { plainName } from '#lib/url/codec.ts';
 
-	// Editorial showroom stage: one model full-bleed, morphing into a 2–5 slice filmstrip.
-	// Below 768px the photo and headline stretch above the search console, which sits pinned to the
-	// footer; from 768px the stage fills the viewport and the console docks over its lower edge.
+	// Editorial showroom stage: one model full-bleed, morphing into a 2–5 slice filmstrip on desktop
+	// or a full-bleed varied-square mosaic on mobile portrait and phone landscape.
 	let { models, children }: { models: string[]; children?: Snippet } = $props();
 
 	const list = $derived(
@@ -25,32 +24,154 @@
 	const shown = $derived(list.length > 0 ? list : retained);
 	const shownSingle = $derived(shown.length === 1);
 
-	function isMosaicViewport(): boolean {
+	function prefersReducedMotion(): boolean {
 		return (
-			typeof window !== 'undefined' &&
-			window.matchMedia('(max-width: 767px), (orientation: landscape) and (max-height: 500px)')
-				.matches
+			typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 		);
 	}
 
-	function grow(_node: Element, { duration = 420 } = {}) {
+	function isMosaicViewport(): boolean {
+		return (
+			phoneLandscape.current ||
+			(typeof window !== 'undefined' && window.matchMedia('(max-width: 767px)').matches)
+		);
+	}
+
+	function clearPinnedExitStyles(el: HTMLElement): void {
+		delete el.dataset.exiting;
+		el.style.removeProperty('position');
+		el.style.removeProperty('left');
+		el.style.removeProperty('top');
+		el.style.removeProperty('right');
+		el.style.removeProperty('bottom');
+		el.style.removeProperty('width');
+		el.style.removeProperty('height');
+		el.style.removeProperty('z-index');
+		el.style.removeProperty('pointer-events');
+		el.style.removeProperty('grid-column');
+		el.style.removeProperty('grid-row');
+		el.style.removeProperty('transform');
+	}
+
+	/**
+	 * Smoothly morphs surviving tiles between CSS Grid mosaic layouts (position + size with live
+	 * object-fit: cover re-framing and zero aspect distortion) and horizontally on desktop flex.
+	 */
+	function tileMorph(
+		node: Element,
+		{ from, to }: { from: DOMRect; to: DOMRect },
+		{ duration = 420 } = {}
+	) {
+		if (prefersReducedMotion()) return { duration: 0 };
+
+		const dx = from.left - to.left;
+		const dy = from.top - to.top;
+		const dw = from.width - to.width;
+		const dh = from.height - to.height;
+		if (Math.abs(dx) < 0.5 && Math.abs(dy) < 0.5 && Math.abs(dw) < 0.5 && Math.abs(dh) < 0.5) {
+			return { duration: 0 };
+		}
+
+		if (!isMosaicViewport()) {
+			return {
+				duration,
+				easing: cubicInOut,
+				css: (_t: number, u: number) => `transform: translate(${dx * u}px, ${dy * u}px);`
+			};
+		}
+
+		const parent = node.parentElement;
+		if (!parent) return { duration: 0 };
+		const parentRect = parent.getBoundingClientRect();
+		const fromX = from.left - parentRect.left;
+		const fromY = from.top - parentRect.top;
+		const toX = to.left - parentRect.left;
+		const toY = to.top - parentRect.top;
+
+		// Reset grid-column/grid-row to auto during the abspos morph so the containing block is
+		// always `.slices` (CSS Grid Level 1 §9.1), never a non-zero-origin grid area.
+		return {
+			duration,
+			easing: cubicInOut,
+			css: (t: number) => {
+				const left = fromX + (toX - fromX) * t;
+				const top = fromY + (toY - fromY) * t;
+				const width = from.width + (to.width - from.width) * t;
+				const height = from.height + (to.height - from.height) * t;
+				return `position: absolute; grid-column: auto; grid-row: auto; right: auto; bottom: auto; left: ${left}px; top: ${top}px; width: ${width}px; height: ${height}px; z-index: 2;`;
+			}
+		};
+	}
+
+	function tileEnter(node: Element, { duration = 420 } = {}) {
+		if (node instanceof HTMLElement) clearPinnedExitStyles(node);
+		if (prefersReducedMotion()) return { duration: 0 };
 		if (isMosaicViewport()) {
-			return { duration: 0, css: () => '' };
+			return {
+				duration,
+				easing: cubicInOut,
+				css: (t: number) => `opacity: ${t}; transform: scale(${0.94 + 0.06 * t});`
+			};
 		}
 		return {
 			duration,
-			easing: cubicOut,
-			css: (t: number) => `flex-grow: ${t}; opacity: ${0.4 + 0.6 * t}`
+			easing: cubicInOut,
+			css: (t: number) => `flex-grow: ${t}; opacity: ${0.4 + 0.6 * t};`
+		};
+	}
+
+	function tileExit(node: Element, { duration = 300 } = {}) {
+		if (prefersReducedMotion()) return { duration: 0 };
+		if (isMosaicViewport() && node instanceof HTMLElement) {
+			// Measure visual rect before cancelling any in-flight animations or Svelte's flip transform,
+			// then take the exiting tile out of CSS Grid flow at its exact on-screen coordinates.
+			const parent = node.parentElement;
+			const rect = node.getBoundingClientRect();
+			const parentRect = parent?.getBoundingClientRect();
+			for (const anim of node.getAnimations()) anim.cancel();
+			node.dataset.exiting = 'true';
+			node.style.removeProperty('transform');
+			node.style.position = 'absolute';
+			node.style.gridColumn = 'auto';
+			node.style.gridRow = 'auto';
+			node.style.right = 'auto';
+			node.style.bottom = 'auto';
+			node.style.left = `${parentRect ? rect.left - parentRect.left : node.offsetLeft}px`;
+			node.style.top = `${parentRect ? rect.top - parentRect.top : node.offsetTop}px`;
+			node.style.width = `${rect.width}px`;
+			node.style.height = `${rect.height}px`;
+			node.style.zIndex = '1';
+			node.style.pointerEvents = 'none';
+			return {
+				duration,
+				easing: cubicInOut,
+				css: (t: number) => `opacity: ${t}; transform: scale(${0.94 + 0.06 * t});`
+			};
+		}
+		return {
+			duration,
+			easing: cubicInOut,
+			css: (t: number) => `opacity: ${t};`
 		};
 	}
 </script>
 
-<section class="stage" data-slices={shown.length}>
+<section
+	class="stage"
+	data-slices={shown.length}
+	data-phone-landscape={phoneLandscape.current ? '' : undefined}
+>
 	<div class="media">
 		<div class="slices" role="group" aria-label="Selected vehicles">
 			{#each shown as m, i (m.key)}
 				{@const photo = m.photos[0]}
-				<figure class="slice" animate:flip={{ duration: 380 }} in:grow out:grow={{ duration: 260 }}>
+				<figure
+					class="slice"
+					data-slot={i + 1}
+					animate:tileMorph={{ duration: 420 }}
+					in:tileEnter={{ duration: 420 }}
+					out:tileExit={{ duration: 300 }}
+				>
 					{#if photo}
 						{@const sizes = shownSingle ? '100vw' : 'min(960px, 100vw)'}
 						<picture>
@@ -85,12 +206,6 @@
 			{/each}
 		</div>
 		<div class="scrim" class:multi-active={list.length > 1} aria-hidden="true"></div>
-		{#if list.length > 1}
-			<p class="mobile-kicker" aria-hidden="true">
-				<span class="mobile-kicker-dot"></span>
-				Cross-shop · {list.length} EVs
-			</p>
-		{/if}
 	</div>
 
 	<div class="content">
@@ -186,13 +301,10 @@
 	.slice:hover img {
 		transform: scale(1.02);
 	}
-	/* Per-tile captions & frosted kicker pill: shown on mobile portrait and phone landscape
-	   where multi-vehicle slices become a full-bleed mosaic; desktop keeps .multi-titles below. */
-	.tile-caption,
-	.mobile-kicker {
-		display: none;
-	}
+	/* Per-tile captions: shown on mobile portrait and phone landscape where multi-vehicle slices
+	   become a full-bleed mosaic; desktop keeps .multi-titles below. */
 	.tile-caption {
+		display: none;
 		position: absolute;
 		inset: auto 0 0;
 		z-index: 2;
@@ -207,6 +319,7 @@
 			rgb(6 8 11 / 0.56) 38%,
 			rgb(6 8 11 / 0.88) 100%
 		);
+		transition: padding 320ms cubic-bezier(0.45, 0, 0.55, 1);
 	}
 	.tile-make {
 		max-width: 100%;
@@ -219,6 +332,7 @@
 		line-height: 1.05;
 		color: rgb(255 255 255 / 0.82);
 		text-shadow: 0 1px 8px rgb(0 0 0 / 0.8);
+		transition: font-size 320ms cubic-bezier(0.45, 0, 0.55, 1);
 	}
 	.tile-name {
 		max-width: 100%;
@@ -233,34 +347,7 @@
 		letter-spacing: -0.005em;
 		line-height: 1;
 		text-shadow: 0 1px 12px rgb(0 0 0 / 0.82);
-	}
-	.mobile-kicker {
-		position: absolute;
-		top: 56px;
-		left: 12px;
-		z-index: 3;
-		align-items: center;
-		gap: 6px;
-		padding: 4px 9px;
-		border-radius: 5px;
-		background: rgb(8 11 15 / 0.72);
-		backdrop-filter: blur(8px);
-		border: 1px solid rgb(255 255 255 / 0.14);
-		font-family: var(--font-mono);
-		font-size: 0.6875rem;
-		font-weight: 700;
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
-		color: #9df24a;
-		pointer-events: none;
-	}
-	.mobile-kicker-dot {
-		width: 6px;
-		height: 6px;
-		border-radius: 9999px;
-		background: var(--volt);
-		box-shadow: 0 0 6px var(--volt);
-		flex-shrink: 0;
+		transition: font-size 320ms cubic-bezier(0.45, 0, 0.55, 1);
 	}
 	.poster {
 		position: absolute;
@@ -460,9 +547,6 @@
 		.tile-caption {
 			display: flex;
 		}
-		.mobile-kicker {
-			display: inline-flex;
-		}
 		.scrim.multi-active {
 			background: linear-gradient(180deg, rgb(6 8 11 / 0.62) 0%, transparent 22%);
 		}
@@ -479,7 +563,7 @@
 		.stage[data-slices='2'] .tile-caption {
 			padding: 32px 14px 11px;
 		}
-		.stage[data-slices='2'] .slice:nth-child(2) .tile-caption {
+		.stage[data-slices='2'] .slice[data-slot='2']:not([data-exiting]) .tile-caption {
 			padding-bottom: 34px;
 		}
 		.stage[data-slices='2'] .tile-make {
@@ -495,22 +579,22 @@
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 			grid-template-rows: minmax(0, 1.08fr) minmax(0, 1fr);
 		}
-		.stage[data-slices='3'] .slice:nth-child(1) {
+		.stage[data-slices='3'] .slice[data-slot='1']:not([data-exiting]) {
 			grid-column: 1 / 3;
 		}
-		.stage[data-slices='3'] .slice:nth-child(1) .tile-caption {
+		.stage[data-slices='3'] .slice[data-slot='1']:not([data-exiting]) .tile-caption {
 			padding: 32px 14px 11px;
 		}
-		.stage[data-slices='3'] .slice:nth-child(1) .tile-make {
+		.stage[data-slices='3'] .slice[data-slot='1']:not([data-exiting]) .tile-make {
 			font-size: 0.8125rem;
 		}
-		.stage[data-slices='3'] .slice:nth-child(1) .tile-name {
+		.stage[data-slices='3'] .slice[data-slot='1']:not([data-exiting]) .tile-name {
 			font-size: clamp(1.4rem, 6.4vw, 1.7rem);
 		}
-		.stage[data-slices='3'] .slice:nth-child(n + 2) .tile-caption {
+		.stage[data-slices='3'] .slice:not([data-slot='1']):not([data-exiting]) .tile-caption {
 			padding: 28px 10px 34px;
 		}
-		.stage[data-slices='3'] .slice:nth-child(n + 2) .tile-name {
+		.stage[data-slices='3'] .slice:not([data-slot='1']):not([data-exiting]) .tile-name {
 			font-size: clamp(0.95rem, 4.4vw, 1.15rem);
 		}
 
@@ -520,25 +604,25 @@
 			grid-template-columns: repeat(3, minmax(0, 1fr));
 			grid-template-rows: minmax(0, 1.9fr) minmax(0, 1fr);
 		}
-		.stage[data-slices='4'] .slice:nth-child(1) {
+		.stage[data-slices='4'] .slice[data-slot='1']:not([data-exiting]) {
 			grid-column: 1 / 4;
 		}
-		.stage[data-slices='4'] .slice:nth-child(1) .tile-caption {
+		.stage[data-slices='4'] .slice[data-slot='1']:not([data-exiting]) .tile-caption {
 			padding: 36px 14px 12px;
 		}
-		.stage[data-slices='4'] .slice:nth-child(1) .tile-make {
+		.stage[data-slices='4'] .slice[data-slot='1']:not([data-exiting]) .tile-make {
 			font-size: 0.875rem;
 		}
-		.stage[data-slices='4'] .slice:nth-child(1) .tile-name {
+		.stage[data-slices='4'] .slice[data-slot='1']:not([data-exiting]) .tile-name {
 			font-size: clamp(1.55rem, 7.2vw, 1.95rem);
 		}
-		.stage[data-slices='4'] .slice:nth-child(n + 2) .tile-caption {
+		.stage[data-slices='4'] .slice:not([data-slot='1']):not([data-exiting]) .tile-caption {
 			padding: 24px 7px 30px;
 		}
-		.stage[data-slices='4'] .slice:nth-child(n + 2) .tile-make {
+		.stage[data-slices='4'] .slice:not([data-slot='1']):not([data-exiting]) .tile-make {
 			font-size: 0.625rem;
 		}
-		.stage[data-slices='4'] .slice:nth-child(n + 2) .tile-name {
+		.stage[data-slices='4'] .slice:not([data-slot='1']):not([data-exiting]) .tile-name {
 			font-size: clamp(0.75rem, 3.3vw, 0.875rem);
 		}
 
@@ -548,233 +632,275 @@
 			grid-template-columns: repeat(6, minmax(0, 1fr));
 			grid-template-rows: repeat(7, minmax(0, 1fr));
 		}
-		.stage[data-slices='5'] .slice:nth-child(1) {
+		.stage[data-slices='5'] .slice[data-slot='1']:not([data-exiting]) {
 			grid-column: 1 / 5;
 			grid-row: 1 / 5;
 		}
-		.stage[data-slices='5'] .slice:nth-child(1) .tile-caption {
+		.stage[data-slices='5'] .slice[data-slot='1']:not([data-exiting]) .tile-caption {
 			padding: 32px 12px 10px;
 		}
-		.stage[data-slices='5'] .slice:nth-child(1) .tile-make {
+		.stage[data-slices='5'] .slice[data-slot='1']:not([data-exiting]) .tile-make {
 			font-size: 0.8125rem;
 		}
-		.stage[data-slices='5'] .slice:nth-child(1) .tile-name {
+		.stage[data-slices='5'] .slice[data-slot='1']:not([data-exiting]) .tile-name {
 			font-size: clamp(1.25rem, 5.8vw, 1.55rem);
 		}
-		.stage[data-slices='5'] .slice:nth-child(2) {
+		.stage[data-slices='5'] .slice[data-slot='2']:not([data-exiting]) {
 			grid-column: 5 / 7;
 			grid-row: 1 / 3;
 		}
-		.stage[data-slices='5'] .slice:nth-child(3) {
+		.stage[data-slices='5'] .slice[data-slot='3']:not([data-exiting]) {
 			grid-column: 5 / 7;
 			grid-row: 3 / 5;
 		}
-		.stage[data-slices='5'] .slice:nth-child(2) .tile-caption,
-		.stage[data-slices='5'] .slice:nth-child(3) .tile-caption {
+		.stage[data-slices='5'] .slice[data-slot='2']:not([data-exiting]) .tile-caption,
+		.stage[data-slices='5'] .slice[data-slot='3']:not([data-exiting]) .tile-caption {
 			padding: 20px 7px 6px;
 		}
-		.stage[data-slices='5'] .slice:nth-child(2) .tile-make,
-		.stage[data-slices='5'] .slice:nth-child(3) .tile-make {
+		.stage[data-slices='5'] .slice[data-slot='2']:not([data-exiting]) .tile-make,
+		.stage[data-slices='5'] .slice[data-slot='3']:not([data-exiting]) .tile-make {
 			font-size: 0.625rem;
 		}
-		.stage[data-slices='5'] .slice:nth-child(2) .tile-name,
-		.stage[data-slices='5'] .slice:nth-child(3) .tile-name {
+		.stage[data-slices='5'] .slice[data-slot='2']:not([data-exiting]) .tile-name,
+		.stage[data-slices='5'] .slice[data-slot='3']:not([data-exiting]) .tile-name {
 			font-size: clamp(0.72rem, 3.1vw, 0.82rem);
 		}
-		.stage[data-slices='5'] .slice:nth-child(4) {
+		.stage[data-slices='5'] .slice[data-slot='4']:not([data-exiting]) {
 			grid-column: 1 / 4;
 			grid-row: 5 / 8;
 		}
-		.stage[data-slices='5'] .slice:nth-child(5) {
+		.stage[data-slices='5'] .slice[data-slot='5']:not([data-exiting]) {
 			grid-column: 4 / 7;
 			grid-row: 5 / 8;
 		}
-		.stage[data-slices='5'] .slice:nth-child(4) .tile-caption,
-		.stage[data-slices='5'] .slice:nth-child(5) .tile-caption {
+		.stage[data-slices='5'] .slice[data-slot='4']:not([data-exiting]) .tile-caption,
+		.stage[data-slices='5'] .slice[data-slot='5']:not([data-exiting]) .tile-caption {
 			padding: 28px 10px 34px;
 		}
-		.stage[data-slices='5'] .slice:nth-child(4) .tile-name,
-		.stage[data-slices='5'] .slice:nth-child(5) .tile-name {
+		.stage[data-slices='5'] .slice[data-slot='4']:not([data-exiting]) .tile-name,
+		.stage[data-slices='5'] .slice[data-slot='5']:not([data-exiting]) .tile-name {
 			font-size: clamp(0.95rem, 4.4vw, 1.125rem);
 		}
 	}
 
-	/* Phone landscape (667x375, 844x390, 932x430): hero sits cleanly above the SearchConsole so
-	   bottom-row mosaic tiles are never buried behind the card, and asymmetric layouts rotate
-	   horizontally (Left Hero + Right Stack) to preserve natural landscape car framing. */
-	@media (orientation: landscape) and (max-height: 500px) {
-		.stage,
-		.stage[data-slices] {
-			flex: 1 1 auto;
-			min-height: 0;
-			display: grid;
-			grid-template-columns: minmax(0, 1fr);
-			grid-template-rows: clamp(280px, 84dvh, 356px) auto;
-		}
-		.media {
-			position: relative;
-			inset: auto;
-			grid-area: 1 / 1;
-			height: auto;
-		}
-		.content {
-			display: contents;
-		}
-		.headline {
-			position: relative;
-			z-index: 2;
-			grid-area: 1 / 1;
-			align-self: end;
-			min-height: 0;
-			padding: 64px 20px 38px;
-		}
-		.multi-titles {
-			display: none;
-		}
-		.tile-caption {
-			display: flex;
-		}
-		.mobile-kicker {
-			display: inline-flex;
-			top: 56px;
-			left: 16px;
-		}
-		.stage:not([data-slices='1']) .poster span {
-			display: none;
-		}
-		.scrim.multi-active {
-			background: linear-gradient(180deg, rgb(6 8 11 / 0.62) 0%, transparent 24%);
-		}
-		.content > :global(:not(.headline):not(.multi-titles):not(.sr-only)) {
-			grid-area: 2 / 1;
-		}
-		/* Reset portrait grid placements (e.g. 667x375 matches both max-width: 767px and landscape). */
-		.stage[data-slices] .slice:nth-child(n) {
-			grid-column: auto;
-			grid-row: auto;
-		}
-
-		/* 2 EVs landscape: side-by-side 2-up. */
-		.stage[data-slices='2'] .slices {
-			display: grid;
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-			grid-template-rows: minmax(0, 1fr);
-		}
-		.stage[data-slices='2'] .slice:nth-child(n) .tile-caption {
-			padding: 36px 16px 32px;
-		}
-		.stage[data-slices='2'] .slice:nth-child(1) .tile-caption {
-			padding-left: 20px;
-		}
-		.stage[data-slices='2'] .tile-make {
-			font-size: 0.85rem;
-		}
-		.stage[data-slices='2'] .tile-name {
-			font-size: clamp(1.35rem, 3.2vw, 1.75rem);
-		}
-
-		/* 3 EVs landscape: rotated 1+2 (left hero + 2 stacked right). */
-		.stage[data-slices='3'] .slices {
-			display: grid;
-			grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-			grid-template-rows: minmax(0, 1fr) minmax(0, 1.12fr);
-		}
-		.stage[data-slices='3'] .slice:nth-child(1) {
-			grid-column: 1 / 2;
-			grid-row: 1 / 3;
-		}
-		.stage[data-slices='3'] .slice:nth-child(1) .tile-caption {
-			padding: 36px 16px 32px 20px;
-		}
-		.stage[data-slices='3'] .slice:nth-child(1) .tile-make {
-			font-size: 0.875rem;
-		}
-		.stage[data-slices='3'] .slice:nth-child(1) .tile-name {
-			font-size: clamp(1.5rem, 3.6vw, 2rem);
-		}
-		.stage[data-slices='3'] .slice:nth-child(2) .tile-caption {
-			padding: 24px 12px 9px;
-		}
-		.stage[data-slices='3'] .slice:nth-child(3) .tile-caption {
-			padding: 24px 12px 32px;
-		}
-		.stage[data-slices='3'] .slice:nth-child(n + 2) .tile-make {
-			font-size: 0.6875rem;
-		}
-		.stage[data-slices='3'] .slice:nth-child(n + 2) .tile-name {
-			font-size: clamp(0.95rem, 2.1vw, 1.15rem);
-		}
-
-		/* 4 EVs landscape (Option B Rotated): 1 large hero left + 3 stacked right. */
-		.stage[data-slices='4'] .slices {
-			display: grid;
-			grid-template-columns: minmax(0, 2.85fr) minmax(0, 1fr);
-			grid-template-rows: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.2fr);
-		}
-		.stage[data-slices='4'] .slice:nth-child(1) {
-			grid-column: 1 / 2;
-			grid-row: 1 / 4;
-		}
-		.stage[data-slices='4'] .slice:nth-child(1) .tile-caption {
-			padding: 36px 16px 32px 20px;
-		}
-		.stage[data-slices='4'] .slice:nth-child(1) .tile-make {
-			font-size: 0.875rem;
-		}
-		.stage[data-slices='4'] .slice:nth-child(1) .tile-name {
-			font-size: clamp(1.5rem, 3.6vw, 2rem);
-		}
-		.stage[data-slices='4'] .slice:nth-child(2) .tile-caption,
-		.stage[data-slices='4'] .slice:nth-child(3) .tile-caption {
-			padding: 18px 10px 7px;
-		}
-		.stage[data-slices='4'] .slice:nth-child(4) .tile-caption {
-			padding: 18px 10px 30px;
-		}
-		.stage[data-slices='4'] .slice:nth-child(n + 2) .tile-make {
-			font-size: 0.625rem;
-		}
-		.stage[data-slices='4'] .slice:nth-child(n + 2) .tile-name {
-			font-size: clamp(0.8rem, 1.75vw, 0.925rem);
-		}
-
-		/* 5 EVs landscape: left hero + 2x2 grid on the right. */
-		.stage[data-slices='5'] .slices {
-			display: grid;
-			grid-template-columns: minmax(0, 2.15fr) repeat(2, minmax(0, 1fr));
-			grid-template-rows: minmax(0, 1fr) minmax(0, 1.14fr);
-		}
-		.stage[data-slices='5'] .slice:nth-child(1) {
-			grid-column: 1 / 2;
-			grid-row: 1 / 3;
-		}
-		.stage[data-slices='5'] .slice:nth-child(1) .tile-caption {
-			padding: 36px 16px 32px 20px;
-		}
-		.stage[data-slices='5'] .slice:nth-child(1) .tile-make {
-			font-size: 0.875rem;
-		}
-		.stage[data-slices='5'] .slice:nth-child(1) .tile-name {
-			font-size: clamp(1.45rem, 3.4vw, 1.9rem);
-		}
-		.stage[data-slices='5'] .slice:nth-child(2) .tile-caption,
-		.stage[data-slices='5'] .slice:nth-child(3) .tile-caption {
-			padding: 20px 10px 8px;
-		}
-		.stage[data-slices='5'] .slice:nth-child(4) .tile-caption,
-		.stage[data-slices='5'] .slice:nth-child(5) .tile-caption {
-			padding: 20px 10px 30px;
-		}
-		.stage[data-slices='5'] .slice:nth-child(n + 2) .tile-make {
-			font-size: 0.625rem;
-		}
-		.stage[data-slices='5'] .slice:nth-child(n + 2) .tile-name {
-			font-size: clamp(0.8rem, 1.8vw, 0.95rem);
-		}
+	/* Phone landscape (667x375, 768x450, 844x390, 932x430): keyed off data-phone-landscape (driven
+	   by the reactive phoneLandscape MediaQuery) so both live browsers and static full-page Percy
+	   Cloud snapshots render the rotated landscape mosaic cleanly above the SearchConsole. */
+	.stage[data-phone-landscape],
+	.stage[data-phone-landscape][data-slices] {
+		flex: 1 1 auto;
+		min-height: 0;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-rows: clamp(280px, 84dvh, 356px) auto;
 	}
-	@media (orientation: landscape) and (max-height: 500px) and (min-width: 768px) {
-		.mobile-kicker {
-			left: 24px;
-		}
+	.stage[data-phone-landscape] .media {
+		position: relative;
+		inset: auto;
+		grid-area: 1 / 1;
+		height: auto;
+	}
+	.stage[data-phone-landscape] .content {
+		display: contents;
+	}
+	.stage[data-phone-landscape] .headline {
+		position: relative;
+		z-index: 2;
+		grid-area: 1 / 1;
+		align-self: end;
+		min-height: 0;
+		padding: 64px 20px 38px;
+	}
+	.stage[data-phone-landscape] .multi-titles {
+		display: none;
+	}
+	.stage[data-phone-landscape] .tile-caption {
+		display: flex;
+	}
+	.stage[data-phone-landscape]:not([data-slices='1']) .poster span {
+		display: none;
+	}
+	.stage[data-phone-landscape] .scrim.multi-active {
+		background: linear-gradient(180deg, rgb(6 8 11 / 0.62) 0%, transparent 24%);
+	}
+	.stage[data-phone-landscape]
+		.content
+		> :global(:not(.headline):not(.multi-titles):not(.sr-only)) {
+		grid-area: 2 / 1;
+	}
+	/* Reset portrait grid placements (e.g. 667x375 matches both max-width: 767px and landscape). */
+	.stage[data-phone-landscape][data-slices] .slice[data-slot]:not([data-exiting]) {
+		grid-column: auto;
+		grid-row: auto;
+	}
+
+	/* 2 EVs landscape: side-by-side 2-up. */
+	.stage[data-phone-landscape][data-slices='2'] .slices {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		grid-template-rows: minmax(0, 1fr);
+	}
+	.stage[data-phone-landscape][data-slices='2']
+		.slice[data-slot]:not([data-exiting])
+		.tile-caption {
+		padding: 36px 16px 32px;
+	}
+	.stage[data-phone-landscape][data-slices='2']
+		.slice[data-slot='1']:not([data-exiting])
+		.tile-caption {
+		padding-left: 20px;
+	}
+	.stage[data-phone-landscape][data-slices='2'] .tile-make {
+		font-size: 0.85rem;
+	}
+	.stage[data-phone-landscape][data-slices='2'] .tile-name {
+		font-size: clamp(1.35rem, 3.2vw, 1.75rem);
+	}
+
+	/* 3 EVs landscape: rotated 1+2 (left hero + 2 stacked right). */
+	.stage[data-phone-landscape][data-slices='3'] .slices {
+		display: grid;
+		grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+		grid-template-rows: minmax(0, 1fr) minmax(0, 1.12fr);
+	}
+	.stage[data-phone-landscape][data-slices='3'] .slice[data-slot='1']:not([data-exiting]) {
+		grid-column: 1 / 2;
+		grid-row: 1 / 3;
+	}
+	.stage[data-phone-landscape][data-slices='3']
+		.slice[data-slot='1']:not([data-exiting])
+		.tile-caption {
+		padding: 36px 16px 32px 20px;
+	}
+	.stage[data-phone-landscape][data-slices='3']
+		.slice[data-slot='1']:not([data-exiting])
+		.tile-make {
+		font-size: 0.875rem;
+	}
+	.stage[data-phone-landscape][data-slices='3']
+		.slice[data-slot='1']:not([data-exiting])
+		.tile-name {
+		font-size: clamp(1.5rem, 3.6vw, 2rem);
+	}
+	.stage[data-phone-landscape][data-slices='3']
+		.slice[data-slot='2']:not([data-exiting])
+		.tile-caption {
+		padding: 24px 12px 9px;
+	}
+	.stage[data-phone-landscape][data-slices='3']
+		.slice[data-slot='3']:not([data-exiting])
+		.tile-caption {
+		padding: 24px 12px 32px;
+	}
+	.stage[data-phone-landscape][data-slices='3']
+		.slice:not([data-slot='1']):not([data-exiting])
+		.tile-make {
+		font-size: 0.6875rem;
+	}
+	.stage[data-phone-landscape][data-slices='3']
+		.slice:not([data-slot='1']):not([data-exiting])
+		.tile-name {
+		font-size: clamp(0.95rem, 2.1vw, 1.15rem);
+	}
+
+	/* 4 EVs landscape (Option B Rotated): 1 large hero left + 3 stacked right. */
+	.stage[data-phone-landscape][data-slices='4'] .slices {
+		display: grid;
+		grid-template-columns: minmax(0, 2.85fr) minmax(0, 1fr);
+		grid-template-rows: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.2fr);
+	}
+	.stage[data-phone-landscape][data-slices='4'] .slice[data-slot='1']:not([data-exiting]) {
+		grid-column: 1 / 2;
+		grid-row: 1 / 4;
+	}
+	.stage[data-phone-landscape][data-slices='4']
+		.slice[data-slot='1']:not([data-exiting])
+		.tile-caption {
+		padding: 36px 16px 32px 20px;
+	}
+	.stage[data-phone-landscape][data-slices='4']
+		.slice[data-slot='1']:not([data-exiting])
+		.tile-make {
+		font-size: 0.875rem;
+	}
+	.stage[data-phone-landscape][data-slices='4']
+		.slice[data-slot='1']:not([data-exiting])
+		.tile-name {
+		font-size: clamp(1.5rem, 3.6vw, 2rem);
+	}
+	.stage[data-phone-landscape][data-slices='4']
+		.slice[data-slot='2']:not([data-exiting])
+		.tile-caption,
+	.stage[data-phone-landscape][data-slices='4']
+		.slice[data-slot='3']:not([data-exiting])
+		.tile-caption {
+		padding: 18px 10px 7px;
+	}
+	.stage[data-phone-landscape][data-slices='4']
+		.slice[data-slot='4']:not([data-exiting])
+		.tile-caption {
+		padding: 18px 10px 30px;
+	}
+	.stage[data-phone-landscape][data-slices='4']
+		.slice:not([data-slot='1']):not([data-exiting])
+		.tile-make {
+		font-size: 0.625rem;
+	}
+	.stage[data-phone-landscape][data-slices='4']
+		.slice:not([data-slot='1']):not([data-exiting])
+		.tile-name {
+		font-size: clamp(0.8rem, 1.75vw, 0.925rem);
+	}
+
+	/* 5 EVs landscape: left hero + 2x2 grid on the right. */
+	.stage[data-phone-landscape][data-slices='5'] .slices {
+		display: grid;
+		grid-template-columns: minmax(0, 2.15fr) repeat(2, minmax(0, 1fr));
+		grid-template-rows: minmax(0, 1fr) minmax(0, 1.14fr);
+	}
+	.stage[data-phone-landscape][data-slices='5'] .slice[data-slot='1']:not([data-exiting]) {
+		grid-column: 1 / 2;
+		grid-row: 1 / 3;
+	}
+	.stage[data-phone-landscape][data-slices='5']
+		.slice[data-slot='1']:not([data-exiting])
+		.tile-caption {
+		padding: 36px 16px 32px 20px;
+	}
+	.stage[data-phone-landscape][data-slices='5']
+		.slice[data-slot='1']:not([data-exiting])
+		.tile-make {
+		font-size: 0.875rem;
+	}
+	.stage[data-phone-landscape][data-slices='5']
+		.slice[data-slot='1']:not([data-exiting])
+		.tile-name {
+		font-size: clamp(1.45rem, 3.4vw, 1.9rem);
+	}
+	.stage[data-phone-landscape][data-slices='5']
+		.slice[data-slot='2']:not([data-exiting])
+		.tile-caption,
+	.stage[data-phone-landscape][data-slices='5']
+		.slice[data-slot='3']:not([data-exiting])
+		.tile-caption {
+		padding: 20px 10px 8px;
+	}
+	.stage[data-phone-landscape][data-slices='5']
+		.slice[data-slot='4']:not([data-exiting])
+		.tile-caption,
+	.stage[data-phone-landscape][data-slices='5']
+		.slice[data-slot='5']:not([data-exiting])
+		.tile-caption {
+		padding: 20px 10px 30px;
+	}
+	.stage[data-phone-landscape][data-slices='5']
+		.slice:not([data-slot='1']):not([data-exiting])
+		.tile-make {
+		font-size: 0.625rem;
+	}
+	.stage[data-phone-landscape][data-slices='5']
+		.slice:not([data-slot='1']):not([data-exiting])
+		.tile-name {
+		font-size: clamp(0.8rem, 1.8vw, 0.95rem);
 	}
 </style>

@@ -120,6 +120,11 @@ export const theme = new ThemeState();
 /** md breakpoint (768px): bottom sheets below, popovers/drawers at and above. */
 export const desktop = new MediaQuery('min-width: 768px', false);
 export const wide = new MediaQuery('min-width: 1024px', false);
+/** Phone landscape (667x375, 844x390, 932x430): short landscape viewport. */
+export const phoneLandscape = new MediaQuery(
+	'(orientation: landscape) and (max-height: 500px)',
+	false
+);
 /** Compact horizontal-scrolling CompareTable with sticky Vehicle column: phone landscape or tablet portrait (768–1023px). */
 export const compactTable = new MediaQuery(
 	'(orientation: landscape) and (max-height: 500px), (min-width: 768px) and (max-width: 1023px)',

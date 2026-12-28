@@ -1,10 +1,13 @@
 <script lang="ts">
+	import { phoneLandscape } from '#lib/state/ui.svelte.ts';
+
 	let { overlay = false }: { overlay?: boolean } = $props();
 	const year = new Date().getFullYear();
 </script>
 
 <!-- One centered band: two stacked lines below 768px, a single row from 768px up. -->
 <footer
+	data-phone-landscape={phoneLandscape.current ? '' : undefined}
 	class="shrink-0 overflow-clip border-t border-line pt-2 pb-[max(6px,env(safe-area-inset-bottom))] text-[0.75rem] leading-tight text-ink-3 md:py-3 md:text-[0.8125rem] md:leading-snug {overlay
 		? 'footer-overlay md:absolute md:inset-x-0 md:bottom-0 md:z-20 md:border-t-0 md:text-white/80 md:[text-shadow:0_1px_6px_rgb(0_0_0_/_0.55)]'
 		: ''}"
@@ -47,7 +50,25 @@
 
 <style>
 	/* Phone landscape (667x375, 844x390, 932x430): landing stage stacks the hero above the console,
-	   so the overlay footer reverts to standard grounded surface contrast. */
+	   so the overlay footer reverts to standard grounded surface contrast. Mirror via
+	   data-phone-landscape so static Percy Cloud captures preserve grounded footer styling. */
+	.footer-overlay[data-phone-landscape] {
+		position: static;
+		inset: auto;
+		z-index: auto;
+		border-top-width: 1px;
+		color: var(--ink-3);
+		text-shadow: none;
+	}
+	.footer-overlay[data-phone-landscape] a {
+		color: var(--ink-2);
+	}
+	.footer-overlay[data-phone-landscape] a:hover {
+		color: var(--ink);
+	}
+	.footer-overlay[data-phone-landscape] svg {
+		filter: none;
+	}
 	@media (orientation: landscape) and (max-height: 500px) {
 		.footer-overlay {
 			position: static;

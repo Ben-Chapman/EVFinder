@@ -170,27 +170,22 @@ test.describe('WebKit iPhone mobile fit, overflow & focus-zoom suite', () => {
 				await page.goto(`/search?models=${models.slice(0, count).join(',')}`);
 				const slices = page.locator('section.stage figure.slice');
 				await expect(slices).toHaveCount(count);
-				await expect(page.locator('section.stage .mobile-kicker')).toBeVisible();
+				await expect(page.locator('section.stage .mobile-kicker')).toHaveCount(0);
 				await expect(page.locator('section.stage .multi-titles')).toBeHidden();
 				await expect(page.locator('section.stage .tile-caption')).toHaveCount(count);
 				await assertZeroHorizontalOverflow(page, `portrait-mosaic-${count}@${width}x${height}`);
 
 				const layout = await page.evaluate(() => {
-					const logo = document.querySelector('header a')!.getBoundingClientRect();
-					const kicker = document
-						.querySelector('section.stage .mobile-kicker')!
-						.getBoundingClientRect();
 					const form = document.querySelector('form.console')!.getBoundingClientRect();
 					const tiles = [...document.querySelectorAll('section.stage figure.slice')].map((el) => {
 						const r = el.getBoundingClientRect();
 						const name = el.querySelector('.tile-name')!.getBoundingClientRect();
 						return { x: r.x, y: r.y, w: r.width, h: r.height, nameBottom: name.bottom };
 					});
-					return { logoBottom: logo.bottom, kickerTop: kicker.top, formTop: form.top, tiles };
+					return { formTop: form.top, tiles };
 				});
 
-				// Kicker clears header logo and every tile's model label clears the floating SearchConsole.
-				expect(layout.kickerTop).toBeGreaterThanOrEqual(layout.logoBottom);
+				// Every tile's model label clears the floating SearchConsole.
 				for (const tile of layout.tiles) {
 					expect(tile.nameBottom).toBeLessThanOrEqual(layout.formTop + 2);
 				}
@@ -227,5 +222,105 @@ test.describe('WebKit iPhone mobile fit, overflow & focus-zoom suite', () => {
 				}
 			}
 		}
+	});
+
+	test('multi-vehicle mosaic animates smoothly between layouts and settles with clean grid styles', async ({
+		page
+	}) => {
+		await installOfflineRoutes(page);
+		await page.emulateMedia({ reducedMotion: 'no-preference' });
+		await page.setViewportSize({ width: 390, height: 844 });
+
+		const waitForSettled = () =>
+			expect
+				.poll(() =>
+					page.evaluate(() =>
+						[...document.querySelectorAll('section.stage figure.slice')].reduce(
+							(sum, el) => sum + el.getAnimations().length,
+							0
+						)
+					)
+				)
+				.toBe(0);
+
+		await page.goto(
+			'/search?models=subaru/trailseeker,audi/a6-sportback-etron,audi/s6-sportback-etron,audi/etron-gt'
+		);
+		await expect(page.locator('section.stage figure.slice')).toHaveCount(4);
+
+		// 1. Add 5th vehicle (4 -> 5): verify animations run and every tile stays inside .media mid-flight.
+		await page.locator('[data-model-picker]').click();
+		const dialog = page.getByRole('dialog');
+		await expect(dialog).toBeVisible();
+
+		await dialog.getByRole('button', { name: /RS e-tron GT/i }).click();
+		const midFlight = await page.evaluate(() => {
+			const media = document.querySelector('section.stage .media')!.getBoundingClientRect();
+			const tiles = [...document.querySelectorAll('section.stage figure.slice')].map((el) => {
+				const r = el.getBoundingClientRect();
+				return {
+					anims: el.getAnimations().length,
+					left: r.left,
+					right: r.right,
+					top: r.top,
+					bottom: r.bottom
+				};
+			});
+			return { media, tiles };
+		});
+		expect(midFlight.tiles.reduce((sum, t) => sum + t.anims, 0)).toBeGreaterThan(0);
+		for (const t of midFlight.tiles) {
+			expect(t.left).toBeGreaterThanOrEqual(midFlight.media.left - 2);
+			expect(t.right).toBeLessThanOrEqual(midFlight.media.right + 2);
+			expect(t.top).toBeGreaterThanOrEqual(midFlight.media.top - 2);
+			expect(t.bottom).toBeLessThanOrEqual(midFlight.media.bottom + 2);
+		}
+		await waitForSettled();
+
+		// 2. Settled removal of tile 1 (5 -> 4): surviving slot 1 promotes to full-width hero cleanly.
+		await dialog.getByRole('button', { name: 'Remove Subaru Trailseeker' }).click();
+		// Rapid remove -> re-add of a tile mid-exit should clear all pinned exit styles cleanly.
+		await dialog.getByRole('button', { name: 'Remove Audi RS e-tron GT performance' }).click();
+		await dialog.getByRole('button', { name: /RS e-tron GT/i }).click();
+		await dialog.getByRole('button', { name: /Done/i }).click();
+		await expect(dialog).toBeHidden();
+
+		await waitForSettled();
+		await expect(page.locator('section.stage figure.slice')).toHaveCount(4);
+		const settled = await page.evaluate(() =>
+			[...document.querySelectorAll('section.stage figure.slice')].map((el) => {
+				const h = el as HTMLElement;
+				const r = h.getBoundingClientRect();
+				return {
+					exiting: h.dataset.exiting ?? '',
+					inlineCss: h.getAttribute('style') ?? '',
+					x: r.x,
+					y: r.y,
+					w: r.width,
+					h: r.height
+				};
+			})
+		);
+		for (const tile of settled) {
+			expect(tile.exiting).toBe('');
+			expect(tile.inlineCss).toBe('');
+		}
+		// Option B (4 EVs): new tile 1 spans full width above 3 side-by-side squares.
+		expect(settled[0].w).toBeGreaterThan(386);
+		expect(Math.abs(settled[1].y - settled[2].y)).toBeLessThanOrEqual(2);
+		expect(Math.abs(settled[2].y - settled[3].y)).toBeLessThanOrEqual(2);
+
+		// 3. prefers-reduced-motion: reduce suppresses mosaic transition animations.
+		await page.emulateMedia({ reducedMotion: 'reduce' });
+		await page.locator('[data-model-picker]').click();
+		await expect(dialog).toBeVisible();
+		await dialog.getByRole('button', { name: 'Remove Audi RS e-tron GT performance' }).click();
+		const reducedAnims = await page.evaluate(() =>
+			[...document.querySelectorAll('section.stage figure.slice')].reduce(
+				(sum, el) => sum + el.getAnimations().length,
+				0
+			)
+		);
+		expect(reducedAnims).toBe(0);
 	});
 });

@@ -228,15 +228,11 @@ test.describe('Phone landscape layout, sticky CompareTable, 3-4 col Builds, and 
 				await page.goto(`/search?models=${models.slice(0, count).join(',')}`);
 				const slices = page.locator('section.stage figure.slice');
 				await expect(slices).toHaveCount(count);
-				await expect(page.locator('section.stage .mobile-kicker')).toBeVisible();
+				await expect(page.locator('section.stage .mobile-kicker')).toHaveCount(0);
 				await expect(page.locator('section.stage .multi-titles')).toBeHidden();
 				await assertZeroHorizontalOverflow(page, `landscape-mosaic-${count}@${vp.name}`);
 
 				const metrics = await page.evaluate(() => {
-					const logo = document.querySelector('header a')!.getBoundingClientRect();
-					const kicker = document
-						.querySelector('section.stage .mobile-kicker')!
-						.getBoundingClientRect();
 					const media = document.querySelector('section.stage .media')!.getBoundingClientRect();
 					const form = document.querySelector('form.console')!.getBoundingClientRect();
 					const footer = document.querySelector('footer')!;
@@ -246,8 +242,6 @@ test.describe('Phone landscape layout, sticky CompareTable, 3-4 col Builds, and 
 						return { x: r.x, y: r.y, w: r.width, h: r.height, nameBottom: name.bottom };
 					});
 					return {
-						logoBottom: logo.bottom,
-						kickerTop: kicker.top,
 						mediaBottom: media.bottom,
 						formTop: form.top,
 						footerPosition: getComputedStyle(footer).position,
@@ -255,8 +249,7 @@ test.describe('Phone landscape layout, sticky CompareTable, 3-4 col Builds, and 
 					};
 				});
 
-				// Kicker clears header logo, hero mosaic sits above SearchConsole, labels clear console, and footer is static.
-				expect(metrics.kickerTop).toBeGreaterThanOrEqual(metrics.logoBottom);
+				// Hero mosaic sits above SearchConsole, labels clear console, and footer is static.
 				expect(metrics.formTop).toBeGreaterThan(metrics.mediaBottom - 36);
 				expect(metrics.footerPosition).toBe('static');
 				for (const tile of metrics.tiles) {
