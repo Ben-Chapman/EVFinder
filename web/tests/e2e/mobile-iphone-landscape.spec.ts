@@ -210,7 +210,7 @@ test.describe('Phone landscape layout, sticky CompareTable, 3-4 col Builds, and 
 		...LANDSCAPE_VIEWPORTS,
 		{ name: '768x450', width: 768, height: 450, expectedBuildCols: 3 }
 	]) {
-		test(`${vp.name}: multi-vehicle landing mosaic rotates cleanly (2, 3, 4B rotated, 5 EVs) above console & grounded footer`, async ({
+		test(`${vp.name}: multi-vehicle landing mosaic rotates cleanly (2–5 EVs) above console & grounded footer`, async ({
 			page
 		}) => {
 			await installOfflineRoutes(page);
@@ -267,7 +267,7 @@ test.describe('Phone landscape layout, sticky CompareTable, 3-4 col Builds, and 
 					expect(Math.abs(t[1].x - t[2].x)).toBeLessThanOrEqual(2);
 					expect(t[2].y).toBeGreaterThan(t[1].y + 80);
 				} else if (count === 4) {
-					// Option B Rotated: 1 large hero on left + 3 stacked vertically on right.
+					// 4 EVs: 1 large hero on left + 3 stacked vertically on right.
 					expect(t[0].w).toBeGreaterThan(t[1].w * 2.2);
 					expect(t[0].h).toBeGreaterThan(t[1].h * 2.4);
 					expect(Math.abs(t[1].x - t[2].x)).toBeLessThanOrEqual(2);

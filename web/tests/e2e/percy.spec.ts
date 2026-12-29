@@ -157,7 +157,7 @@ test.describe('Percy visual review snapshots (chromium)', () => {
 				expect(tiles[0].h).toBeGreaterThan(tiles[1].h * 1.6);
 				expect(tiles[2].y).toBeGreaterThan(tiles[1].y + 80);
 			} else if (count === 4) {
-				// Option B rotated (1 large left + 3 stacked vertically right).
+				// 4 EVs landscape: 1 large left + 3 stacked vertically right.
 				expect(tiles[0].w).toBeGreaterThan(tiles[1].w * 2.2);
 				expect(tiles[1].y).toBeLessThan(tiles[2].y);
 				expect(tiles[2].y).toBeLessThan(tiles[3].y);

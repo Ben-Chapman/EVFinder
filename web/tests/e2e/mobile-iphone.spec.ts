@@ -146,7 +146,7 @@ test.describe('WebKit iPhone mobile fit, overflow & focus-zoom suite', () => {
 		});
 	}
 
-	test('multi-vehicle landing mosaic uses varied-square 100% fill (2, 3, 4B, 5 EVs) with zero overflow', async ({
+	test('multi-vehicle landing mosaic uses varied-square 100% fill (2–5 EVs) with zero overflow', async ({
 		page
 	}) => {
 		await installOfflineRoutes(page);
@@ -204,7 +204,7 @@ test.describe('WebKit iPhone mobile fit, overflow & focus-zoom suite', () => {
 					expect(boxes[1].y).toBeGreaterThan(boxes[0].y + 80);
 					expect(boxes[2].x).toBeGreaterThan(boxes[1].x + 80);
 				} else if (count === 4) {
-					// Option B: 1 full-width hero on top + 3 equal squares side-by-side below.
+					// 4 EVs: 1 full-width hero on top + 3 equal squares side-by-side below.
 					expect(boxes[0].w).toBeGreaterThan(width - 4);
 					expect(Math.abs(boxes[1].y - boxes[2].y)).toBeLessThanOrEqual(2);
 					expect(Math.abs(boxes[2].y - boxes[3].y)).toBeLessThanOrEqual(2);
@@ -305,7 +305,7 @@ test.describe('WebKit iPhone mobile fit, overflow & focus-zoom suite', () => {
 			expect(tile.exiting).toBe('');
 			expect(tile.inlineCss).toBe('');
 		}
-		// Option B (4 EVs): new tile 1 spans full width above 3 side-by-side squares.
+		// 4 EVs: new tile 1 spans full width above 3 side-by-side squares.
 		expect(settled[0].w).toBeGreaterThan(386);
 		expect(Math.abs(settled[1].y - settled[2].y)).toBeLessThanOrEqual(2);
 		expect(Math.abs(settled[2].y - settled[3].y)).toBeLessThanOrEqual(2);

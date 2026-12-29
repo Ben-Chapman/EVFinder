@@ -89,7 +89,7 @@
 		const toY = to.top - parentRect.top;
 
 		// Reset grid-column/grid-row to auto during the abspos morph so the containing block is
-		// always `.slices` (CSS Grid Level 1, Section 9.1), never a non-zero-origin grid area.
+		// always `.slices`, never an explicit grid area with a non-zero origin.
 		return {
 			duration,
 			easing: cubicInOut,
@@ -598,7 +598,7 @@
 			font-size: clamp(0.95rem, 4.4vw, 1.15rem);
 		}
 
-		/* 4 EVs portrait (Option B): 1 large hero on top + 3 equal squares below. */
+		/* 4 EVs portrait: 1 large hero on top + 3 equal squares below. */
 		.stage[data-slices='4'] .slices {
 			display: grid;
 			grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -803,7 +803,7 @@
 		font-size: clamp(0.95rem, 2.1vw, 1.15rem);
 	}
 
-	/* 4 EVs landscape (Option B Rotated): 1 large hero left + 3 stacked right. */
+	/* 4 EVs landscape: 1 large hero left + 3 stacked right. */
 	.stage[data-phone-landscape][data-slices='4'] .slices {
 		display: grid;
 		grid-template-columns: minmax(0, 2.85fr) minmax(0, 1fr);
