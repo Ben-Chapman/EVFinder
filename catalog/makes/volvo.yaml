@@ -38,7 +38,7 @@ models:
     supportedYears: [2027]
     aliases: ["ex60", "volvo ex60"]
     showcase:
-      - {file: "2027-volvo-ex60-1", focus: "46% 68%"}
+      - {file: "2027-volvo-ex60-1", focus: "46% 65%"}
     upstream:
       modelKey: "ex60-bev"
     capabilities: {hasDetail: true, hasWindowSticker: false, hasDealerVdp: true, needsGeo: true}
