@@ -18,7 +18,9 @@
 from __future__ import annotations
 
 import json
+import os
 import re
+import subprocess
 import tomllib
 from pathlib import Path
 from typing import Any
@@ -435,3 +437,56 @@ def test_evfinder_pr_workflow_skips_release_please_and_uses_wif() -> None:
     assert '--gcs-source-staging-dir="gs://${GCP_PROJECT_ID}_cloudbuild/source"' in submit_script
     assert '--service-account="${CLOUD_BUILD_SA}"' in submit_script
     assert '--substitutions="_PR_NUMBER=${PR_NUMBER},SHORT_SHA=${SHORT_SHA}"' in submit_script
+
+
+def test_playwright_workflows_use_resilient_cached_installer() -> None:
+    """Playwright CI workflows use the cached, timeout-bounded, mirror-failover composite action."""
+    workflows_dir = _REPO_ROOT / ".github" / "workflows"
+    expected_workflows = {"ci.yml", "update-snapshots.yml", "percy-visual-tests.yml"}
+    bare_install_re = re.compile(r"\bplaywright\s+(?:install(?:-deps)?)\b")
+    uses_action: set[str] = set()
+
+    for path in sorted(workflows_dir.glob("*.yml")):
+        raw = path.read_text(encoding="utf-8")
+        assert not bare_install_re.search(raw), (
+            f"{path.name} invokes `playwright install` / `install-deps` directly; "
+            "use ./.github/actions/install-playwright instead."
+        )
+        cfg = _load_yaml(path)
+        for job in cfg.get("jobs", {}).values():
+            for step in job.get("steps", []):
+                if step.get("uses") == "./.github/actions/install-playwright":
+                    assert step.get("with", {}).get("browser"), (
+                        f"{path.name} invokes install-playwright without `with.browser`."
+                    )
+                    uses_action.add(path.name)
+
+    assert uses_action == expected_workflows
+
+    action_path = _REPO_ROOT / ".github" / "actions" / "install-playwright" / "action.yml"
+    action_cfg = _load_yaml(action_path)
+    sha_pin_pattern = re.compile(
+        r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_./-]+)?@[0-9a-f]{40}$"
+    )
+    cache_keys: list[str] = []
+    for step in action_cfg["runs"]["steps"]:
+        if "uses" in step:
+            uses = str(step["uses"])
+            assert sha_pin_pattern.fullmatch(uses), f"Action not SHA-pinned: {uses}"
+            if uses.startswith("actions/cache@"):
+                cache_keys.append(str(step["with"]["key"]))
+        if "run" in step:
+            assert "${{" not in str(step["run"]), "Never interpolate GitHub expressions inside run:"
+    assert len(cache_keys) == 2
+    assert all("steps.runner-image.outputs.os" in k for k in cache_keys)
+
+    script_path = _REPO_ROOT / ".github" / "scripts" / "install-playwright.sh"
+    assert os.access(script_path, os.X_OK), "install-playwright.sh must be executable"
+    syntax = subprocess.run(["bash", "-n", str(script_path)], check=False, capture_output=True)
+    assert syntax.returncode == 0, syntax.stderr.decode("utf-8", errors="replace")
+
+    script = script_path.read_text(encoding="utf-8")
+    assert 'APT::Keep-Downloaded-Packages "true";' in script
+    assert "timeout --kill-after=" in script
+    assert "archive.ubuntu.com" in script
+    assert "us.archive.ubuntu.com" in script
