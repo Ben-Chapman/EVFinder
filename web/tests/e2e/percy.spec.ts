@@ -20,7 +20,7 @@ import percySnapshot from '@percy/playwright';
 import { openFirstVehicle, prepVisualPage, resultRows } from './helpers.ts';
 
 interface Viewport {
-	label: 'desktop' | 'tablet' | 'phone';
+	label: 'desktop' | 'tablet' | 'phone' | 'phone-landscape';
 	width: number;
 	height: number;
 }
@@ -28,6 +28,15 @@ interface Viewport {
 const DESKTOP: Viewport = { label: 'desktop', width: 1280, height: 800 };
 const TABLET: Viewport = { label: 'tablet', width: 820, height: 1180 };
 const PHONE: Viewport = { label: 'phone', width: 390, height: 844 };
+const PHONE_LANDSCAPE: Viewport = { label: 'phone-landscape', width: 844, height: 390 };
+
+const CROSS_SHOP_MODELS = [
+	'subaru/trailseeker',
+	'audi/a6-sportback-etron',
+	'audi/s6-sportback-etron',
+	'audi/etron-gt',
+	'audi/rs-etron-gt'
+] as const;
 
 /**
  * Decoupled from Playwright `toHaveScreenshot` baselines (`visual.spec.ts`) so intentional UI
@@ -101,6 +110,75 @@ test.describe('Percy visual review snapshots (chromium)', () => {
 			await capturePercy(page, 'Model Picker (light)', vp);
 		});
 	}
+
+	for (const count of [2, 3, 4, 5] as const) {
+		test(`Landing Cross-Shop ${count} EVs (light) [phone]`, async ({ page }) => {
+			await prepPercyPage(page, PHONE, 'light');
+			await page.goto(`/search?models=${CROSS_SHOP_MODELS.slice(0, count).join(',')}`);
+			await expect(page.locator('section.stage figure.slice')).toHaveCount(count);
+			await expect(page.locator('section.stage .tile-caption')).toHaveCount(count);
+			await expect(page.locator('section.stage .multi-titles')).toBeHidden();
+			await expect(page.getByLabel('ZIP code')).toBeVisible();
+			await capturePercy(page, `Landing Cross-Shop ${count} EVs (light)`, PHONE);
+		});
+	}
+
+	test('Landing Cross-Shop 4 EVs (dark) [phone]', async ({ page }) => {
+		await prepPercyPage(page, PHONE, 'dark');
+		await page.goto(`/search?models=${CROSS_SHOP_MODELS.slice(0, 4).join(',')}`);
+		await expect(page.locator('section.stage figure.slice')).toHaveCount(4);
+		await expect(page.locator('section.stage .tile-caption')).toHaveCount(4);
+		await expect(page.locator('section.stage .multi-titles')).toBeHidden();
+		await expect(page.getByLabel('ZIP code')).toBeVisible();
+		await capturePercy(page, 'Landing Cross-Shop 4 EVs (dark)', PHONE);
+	});
+
+	for (const count of [2, 3, 4, 5] as const) {
+		test(`Landing Cross-Shop ${count} EVs (light) [phone-landscape]`, async ({ page }) => {
+			await prepPercyPage(page, PHONE_LANDSCAPE, 'light');
+			await page.goto(`/search?models=${CROSS_SHOP_MODELS.slice(0, count).join(',')}`);
+			const stage = page.locator('section.stage');
+			const slices = stage.locator('figure.slice');
+			await expect(stage).toHaveAttribute('data-phone-landscape', '');
+			await expect(slices).toHaveCount(count);
+			await expect(stage.locator('.tile-caption')).toHaveCount(count);
+			await expect(stage.locator('.multi-titles')).toBeHidden();
+			await expect(page.getByLabel('ZIP code')).toBeVisible();
+			const tiles = await slices.evaluateAll((els) =>
+				els.map((el) => {
+					const r = el.getBoundingClientRect();
+					return { x: r.x, y: r.y, w: r.width, h: r.height };
+				})
+			);
+			if (count === 2) {
+				expect(Math.abs(tiles[0].y - tiles[1].y)).toBeLessThanOrEqual(2);
+				expect(tiles[1].x).toBeGreaterThan(tiles[0].x + 200);
+			} else if (count === 3) {
+				expect(tiles[0].h).toBeGreaterThan(tiles[1].h * 1.6);
+				expect(tiles[2].y).toBeGreaterThan(tiles[1].y + 80);
+			} else if (count === 4) {
+				// 4 EVs landscape: 1 large left + 3 stacked vertically right.
+				expect(tiles[0].w).toBeGreaterThan(tiles[1].w * 2.2);
+				expect(tiles[1].y).toBeLessThan(tiles[2].y);
+				expect(tiles[2].y).toBeLessThan(tiles[3].y);
+			} else {
+				// 5 EVs: left hero + 2x2 grid on right.
+				expect(tiles[0].h).toBeGreaterThan(tiles[1].h * 1.6);
+				expect(Math.abs(tiles[1].y - tiles[2].y)).toBeLessThanOrEqual(2);
+				expect(tiles[3].y).toBeGreaterThan(tiles[1].y + 80);
+			}
+			await capturePercy(page, `Landing Cross-Shop ${count} EVs (light)`, PHONE_LANDSCAPE);
+		});
+	}
+
+	test('Landing Cross-Shop 4 EVs (light) [desktop]', async ({ page }) => {
+		await prepPercyPage(page, DESKTOP, 'light');
+		await page.goto(`/search?models=${CROSS_SHOP_MODELS.slice(0, 4).join(',')}`);
+		await expect(page.locator('section.stage figure.slice')).toHaveCount(4);
+		await expect(page.locator('section.stage .multi-titles')).toBeVisible();
+		await expect(page.locator('section.stage .tile-caption').first()).toBeHidden();
+		await capturePercy(page, 'Landing Cross-Shop 4 EVs (light)', DESKTOP);
+	});
 
 	for (const theme of ['light', 'dark'] as const) {
 		test(`IONIQ 5 Compare (${theme}) [desktop]`, async ({ page }) => {

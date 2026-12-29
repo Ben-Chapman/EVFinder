@@ -205,4 +205,84 @@ test.describe('Phone landscape layout, sticky CompareTable, 3-4 col Builds, and 
 		await page.evaluate(() => document.fonts.ready);
 		await expect(page).toHaveScreenshot('results-builds-light.png');
 	});
+
+	for (const vp of [
+		...LANDSCAPE_VIEWPORTS,
+		{ name: '768x450', width: 768, height: 450, expectedBuildCols: 3 }
+	]) {
+		test(`${vp.name}: multi-vehicle landing mosaic rotates cleanly (2–5 EVs) above console & grounded footer`, async ({
+			page
+		}) => {
+			await installOfflineRoutes(page);
+			await page.setViewportSize({ width: vp.width, height: vp.height });
+
+			const models = [
+				'subaru/trailseeker',
+				'hyundai/ioniq-5',
+				'kia/ev6',
+				'audi/etron-gt',
+				'rivian/r1s'
+			];
+
+			for (const count of [2, 3, 4, 5] as const) {
+				await page.goto(`/search?models=${models.slice(0, count).join(',')}`);
+				const slices = page.locator('section.stage figure.slice');
+				await expect(slices).toHaveCount(count);
+				await expect(page.locator('section.stage .mobile-kicker')).toHaveCount(0);
+				await expect(page.locator('section.stage .multi-titles')).toBeHidden();
+				await assertZeroHorizontalOverflow(page, `landscape-mosaic-${count}@${vp.name}`);
+
+				const metrics = await page.evaluate(() => {
+					const media = document.querySelector('section.stage .media')!.getBoundingClientRect();
+					const form = document.querySelector('form.console')!.getBoundingClientRect();
+					const footer = document.querySelector('footer')!;
+					const tiles = [...document.querySelectorAll('section.stage figure.slice')].map((el) => {
+						const r = el.getBoundingClientRect();
+						const name = el.querySelector('.tile-name')!.getBoundingClientRect();
+						return { x: r.x, y: r.y, w: r.width, h: r.height, nameBottom: name.bottom };
+					});
+					return {
+						mediaBottom: media.bottom,
+						formTop: form.top,
+						footerPosition: getComputedStyle(footer).position,
+						tiles
+					};
+				});
+
+				// Hero mosaic sits above SearchConsole, labels clear console, and footer is static.
+				expect(metrics.formTop).toBeGreaterThan(metrics.mediaBottom - 36);
+				expect(metrics.footerPosition).toBe('static');
+				for (const tile of metrics.tiles) {
+					expect(tile.nameBottom).toBeLessThanOrEqual(metrics.formTop + 2);
+				}
+
+				const t = metrics.tiles;
+				if (count === 2) {
+					// Side-by-side 2-up.
+					expect(Math.abs(t[0].y - t[1].y)).toBeLessThanOrEqual(2);
+					expect(t[1].x).toBeGreaterThan(t[0].x + 200);
+				} else if (count === 3) {
+					// Rotated 1+2: left hero spans full height + 2 stacked right.
+					expect(t[0].h).toBeGreaterThan(t[1].h * 1.6);
+					expect(Math.abs(t[1].x - t[2].x)).toBeLessThanOrEqual(2);
+					expect(t[2].y).toBeGreaterThan(t[1].y + 80);
+				} else if (count === 4) {
+					// 4 EVs: 1 large hero on left + 3 stacked vertically on right.
+					expect(t[0].w).toBeGreaterThan(t[1].w * 2.2);
+					expect(t[0].h).toBeGreaterThan(t[1].h * 2.4);
+					expect(Math.abs(t[1].x - t[2].x)).toBeLessThanOrEqual(2);
+					expect(Math.abs(t[2].x - t[3].x)).toBeLessThanOrEqual(2);
+					expect(t[1].y).toBeLessThan(t[2].y);
+					expect(t[2].y).toBeLessThan(t[3].y);
+				} else {
+					// 5 EVs: left hero + 2x2 grid on right.
+					expect(t[0].h).toBeGreaterThan(t[1].h * 1.6);
+					expect(Math.abs(t[1].y - t[2].y)).toBeLessThanOrEqual(2);
+					expect(Math.abs(t[3].y - t[4].y)).toBeLessThanOrEqual(2);
+					expect(t[3].y).toBeGreaterThan(t[1].y + 80);
+					expect(t[2].x).toBeGreaterThan(t[1].x + 80);
+				}
+			}
+		});
+	}
 });
