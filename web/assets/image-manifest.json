@@ -2826,6 +2826,147 @@
         }
       }
     },
+    "2026-volvo-ex30-1": {
+      "sourceSha256": "e33e1d4c2fc211557bc5a41e2e9a025a5984d84dd395331e59052b9bf3e55012",
+      "renditions": {
+        "480": {
+          "avif": {
+            "sha256": "c3ece92df948970dc006d70e3959a614f9cec5ad45ff88e08fc431ddf30a1ea3",
+            "bytes": 1893,
+            "quality": 45,
+            "ssim2": 78.28
+          },
+          "webp": {
+            "sha256": "159021c384438a86233437b6050175dbd34693ad9358cc2957d1d9d49b553caa",
+            "bytes": 2532,
+            "quality": 55,
+            "ssim2": 73.01
+          }
+        },
+        "960": {
+          "avif": {
+            "sha256": "2411b611118faf6df49c2678fb988ed3c0736c17eb3c512f76b190903149dffd",
+            "bytes": 5048,
+            "quality": 45,
+            "ssim2": 77.15
+          },
+          "webp": {
+            "sha256": "69feaeacb0d85df14a6358b4a0e2b6f22d0962fad69f269146cf657b66f37a1e",
+            "bytes": 7218,
+            "quality": 64,
+            "ssim2": 72.24
+          }
+        },
+        "1600": {
+          "avif": {
+            "sha256": "ce6cc7882edb0b510879a9860082340d3d70072fd3d241a0334609775b943ef4",
+            "bytes": 10512,
+            "quality": 47,
+            "ssim2": 75.22
+          },
+          "webp": {
+            "sha256": "5b05125a5903bd3fd6f752b00b2a6fea6145b550ae03d87d882eea076f6d2abe",
+            "bytes": 19222,
+            "quality": 76,
+            "ssim2": 72.26
+          }
+        }
+      }
+    },
+    "2026-volvo-ex40-1": {
+      "sourceSha256": "a034d432b375156783d92c81b3afb84fca5534fc1a973a7f1d3abc04343f252e",
+      "renditions": {
+        "480": {
+          "avif": {
+            "sha256": "6cfd005ceba1fd6a22c1b6221fd6af5271ad6f6b5e82afef50b20fad54e7c9e0",
+            "bytes": 1678,
+            "quality": 42,
+            "ssim2": 76.16
+          },
+          "webp": {
+            "sha256": "55d85f8d421dbf9dc0b50a0d48e86ac148277fb7f7588adcc2b25f08811d4fc4",
+            "bytes": 2118,
+            "quality": 55,
+            "ssim2": 72.94
+          }
+        },
+        "960": {
+          "avif": {
+            "sha256": "4a5ae1230f4a5efcfbf203c549f27700d684ca52ac243689e037f38baf07e094",
+            "bytes": 4384,
+            "quality": 47,
+            "ssim2": 75.43
+          },
+          "webp": {
+            "sha256": "d28fd4e125bbd1362c32907ea747f85cc04735095fa07e4671186746323f39d4",
+            "bytes": 6792,
+            "quality": 75,
+            "ssim2": 72.89
+          }
+        },
+        "1600": {
+          "avif": {
+            "sha256": "54f7106ded81f85428a342a3f77f19f49dc97b702ed7037974d31beb747ddded",
+            "bytes": 12201,
+            "quality": 55,
+            "ssim2": 75.26
+          },
+          "webp": {
+            "sha256": "698a599b563831d35e93eaf68c894c6940e598157e7ceb73e2f71e385c680cc9",
+            "bytes": 20486,
+            "quality": 81,
+            "ssim2": 72.37
+          }
+        }
+      }
+    },
+    "2026-volvo-ex90-1": {
+      "sourceSha256": "fa9af24641af4103c85384cc9c91de98f777c2e445e8beaa45addc14fb05e2cc",
+      "renditions": {
+        "480": {
+          "avif": {
+            "sha256": "6cd22ea2641859356ccd840b8e3784d0d0751d547a1dd0ffc087676bba8f1f9c",
+            "bytes": 11461,
+            "quality": 58,
+            "ssim2": 75.56
+          },
+          "webp": {
+            "sha256": "34dc9084041a8e1dafc210821eff3966e21c11aad0838946c3ac45564f73210f",
+            "bytes": 12574,
+            "quality": 73,
+            "ssim2": 72
+          }
+        },
+        "960": {
+          "avif": {
+            "sha256": "28f51956c898bb53d20aed4a382342b76b96b7854b6e29ca041a5fbb25d8c939",
+            "bytes": 51271,
+            "quality": 62,
+            "ssim2": 76.59
+          },
+          "webp": {
+            "sha256": "dfcac43d8418d9029e547c3c8ea998af9874790f47a340de34e85cfdd79ddcdf",
+            "bytes": 56776,
+            "quality": 78,
+            "ssim2": 72.28
+          }
+        },
+        "1600": {
+          "avif": {
+            "sha256": "4ffcd130e4b3620471bd2c2fad725ee9d9dcd89285aed5c5531e8cf8ea1970d3",
+            "bytes": 134517,
+            "quality": 62,
+            "ssim2": 75.56
+          },
+          "webp": {
+            "sha256": "e9091888d861be2de6ec70eadb802221476575b5715209c878aefcda8bdc7e5a",
+            "bytes": 157100,
+            "quality": 80,
+            "ssim2": 72.07
+          }
+        }
+      }
+    },
     "2027-audi-q6-sportback-etron-1": {
       "sourceSha256": "76dcbc1e5050f539c44c66527b32936c404ac8c6cf29fde38da729ff2c7289e8",
       "renditions": {
@@ -4232,6 +4373,53 @@
             "bytes": 274384,
             "quality": 79,
             "ssim2": 73.55
+          }
+        }
+      }
+    },
+    "2027-volvo-ex60-1": {
+      "sourceSha256": "b33dc4eb25208f67f84d3de2fae6ba560d488b83b94a4f2b54f4e4ce9df4095d",
+      "renditions": {
+        "480": {
+          "avif": {
+            "sha256": "10383208aa1410b1b03dcb112f8aca5d7eaf50fadbe96d4572cfcd93500012b0",
+            "bytes": 6932,
+            "quality": 54,
+            "ssim2": 76.17
+          },
+          "webp": {
+            "sha256": "d0c5062fa8c395ab678706d92696e7c89fc710bda6774559ad54ab01ad316e20",
+            "bytes": 8656,
+            "quality": 63,
+            "ssim2": 72.49
+          }
+        },
+        "960": {
+          "avif": {
+            "sha256": "d0ba66e45b5ef334d8cf0ae6fc856ed6985e70897020b1ece38f9af519437a32",
+            "bytes": 18132,
+            "quality": 54,
+            "ssim2": 75.3
+          },
+          "webp": {
+            "sha256": "a9ce44d6a84ead76f0166b6033d4569f581897523838c9bad3432f1891a60623",
+            "bytes": 25632,
+            "quality": 75,
+            "ssim2": 73.02
+          }
+        },
+        "1600": {
+          "avif": {
+            "sha256": "a0690cb003a6aa9abe068d06b0eed99cba61f545a17a0bea1157c158e893f9fa",
+            "bytes": 32163,
+            "quality": 52,
+            "ssim2": 75.86
+          },
+          "webp": {
+            "sha256": "38f3aef07f9fb4407b4df4e72a8fe2c697a6b4e2e91e2f86787de9eb3df12392",
+            "bytes": 51140,
+            "quality": 78,
+            "ssim2": 73.18
           }
         }
       }

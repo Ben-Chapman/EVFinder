@@ -1,0 +1,1260 @@
+{
+  "data": {
+    "stockCars": {
+      "hits": [
+        {
+          "vehicle": {
+            "availability": {
+              "available": true
+            },
+            "dealer": {
+              "addresses": [
+                {
+                  "addressLine1": "11201 Washington Blvd",
+                  "city": "Culver City",
+                  "countryCode": "US",
+                  "district": "California",
+                  "language": "en",
+                  "postalCode": "90230"
+                }
+              ],
+              "doingBusinessAs": "Culver City Motor Cars, Inc.",
+              "id": "6US5182",
+              "location": {
+                "lat": 34.00711,
+                "lon": -118.4133
+              },
+              "names": [
+                {
+                  "language": "en",
+                  "text": "Culver City Volvo Cars"
+                }
+              ],
+              "parmaPartnerCode": "ADXSW"
+            },
+            "distributionChannelType": "StockCar",
+            "id": "djdivdj1",
+            "order": {
+              "commonSalesType": "30A",
+              "customerDeliveryLeadTime": {
+                "units": "DAYS",
+                "value": 0
+              },
+              "deliveryDate": "2026-06-30",
+              "isDealerStock": true,
+              "isNsc": false
+            },
+            "pricePerMarket": [
+              {
+                "marketCode": "US",
+                "msrpAmount": 81880
+              }
+            ],
+            "specification": {
+              "carKeyExpanded": {
+                "carType": "356",
+                "modelYear": 2026
+              },
+              "color": {
+                "code": "70700",
+                "content": {
+                  "baseColor": {
+                    "value": "WHITE"
+                  },
+                  "baseColour": {
+                    "value": "WHITE"
+                  },
+                  "displayName": {
+                    "value": "Crystal White"
+                  },
+                  "hex": {
+                    "value": "#F2F2F2"
+                  }
+                }
+              },
+              "commercialModelYear": {
+                "name": "2026"
+              },
+              "driveline": {
+                "content": {
+                  "displayName": {
+                    "value": "Single Motor"
+                  },
+                  "driveType": {
+                    "formatted": "RWD",
+                    "value": "RWD"
+                  }
+                }
+              },
+              "edition": null,
+              "engine": {
+                "content": {
+                  "engineType": {
+                    "formatted": "Fully electric",
+                    "value": "BEV"
+                  },
+                  "fuelType": {
+                    "formatted": "Fully electric",
+                    "value": "PURE_ELECTRIC"
+                  },
+                  "shortName": {
+                    "value": "Single Motor"
+                  }
+                }
+              },
+              "features": [
+                {
+                  "code": "FH02",
+                  "content": {
+                    "displayName": {
+                      "value": "Dawn headlining"
+                    }
+                  }
+                },
+                {
+                  "code": "NC07",
+                  "content": {
+                    "displayName": {
+                      "value": "Birch decor"
+                    }
+                  }
+                },
+                {
+                  "code": "NG11",
+                  "content": {
+                    "displayName": {
+                      "value": "Nordico upholstery with ventilation"
+                    }
+                  }
+                },
+                {
+                  "code": "NK02",
+                  "content": {
+                    "displayName": {
+                      "value": "Ventilated seats"
+                    }
+                  }
+                },
+                {
+                  "code": "CB01",
+                  "content": {
+                    "displayName": null
+                  }
+                },
+                {
+                  "code": "CI06",
+                  "content": {
+                    "displayName": null
+                  }
+                },
+                {
+                  "code": "CJ02",
+                  "content": {
+                    "displayName": null
+                  }
+                },
+                {
+                  "code": "CK55",
+                  "content": {
+                    "displayName": null
+                  }
+                },
+                {
+                  "code": "CS03",
+                  "content": {
+                    "displayName": null
+                  }
+                },
+                {
+                  "code": "DB03",
+                  "content": {
+                    "displayName": {
+                      "value": "Shift-by-wire single speed transmission"
+                    }
+                  }
+                },
+                {
+                  "code": "EC02",
+                  "content": {
+                    "displayName": {
+                      "value": "Third row air conditioning"
+                    }
+                  }
+                },
+                {
+                  "code": "ED02",
+                  "content": {
+                    "displayName": {
+                      "value": "Four-zone climate system"
+                    }
+                  }
+                },
+                {
+                  "code": "EO01",
+                  "content": {
+                    "displayName": null
+                  }
+                },
+                {
+                  "code": "EP02",
+                  "content": {
+                    "displayName": {
+                      "value": "Heat pump"
+                    }
+                  }
+                },
+                {
+                  "code": "EQ04",
+                  "content": {
+                    "displayName": {
+                      "value": "Knee airbags, driver and front passenger"
+                    }
+                  }
+                },
+                {
+                  "code": "ES02",
+                  "content": {
+                    "displayName": {
+                      "value": "Occupant Weight Sensor"
+                    }
+                  }
+                },
+                {
+                  "code": "EV04",
+                  "content": {
+                    "displayName": {
+                      "value": "Electrochromic panoramic roof"
+                    }
+                  }
+                },
+                {
+                  "code": "E501",
+                  "content": {
+                    "displayName": null
+                  }
+                },
+                {
+                  "code": "HA03",
+                  "content": {
+                    "displayName": null
+                  }
+                },
+                {
+                  "code": "HE02",
+                  "content": {
+                    "displayName": {
+                      "value": "Heated grille emblem"
+                    }
+                  }
+                },
+                {
+                  "code": "JB05",
+                  "content": {
+                    "displayName": {
+                      "value": "LED headlights"
+                    }
+                  }
+                },
+                {
+                  "code": "JG02",
+                  "content": {
+                    "displayName": {
+                      "value": "Headlamp Cleaners"
+                    }
+                  }
+                },
+                {
+                  "code": "KE02",
+                  "content": {
+                    "displayName": {
+                      "value": "Google built-in"
+                    }
+                  }
+                },
+                {
+                  "code": "KG05",
+                  "content": {
+                    "displayName": {
+                      "value": "Pilot Assist"
+                    }
+                  }
+                },
+                {
+                  "code": "KH05",
+                  "content": {
+                    "displayName": {
+                      "value": "Head-up display"
+                    }
+                  }
+                },
+                {
+                  "code": "KZ09",
+                  "content": {
+                    "displayName": null
+                  }
+                },
+                {
+                  "code": "K203",
+                  "content": {
+                    "displayName": {
+                      "value": "HD Radio & SiriusXM Satellite Radio"
+                    }
+                  }
+                },
+                {
+                  "code": "K502",
+                  "content": {
+                    "displayName": {
+                      "value": "Bose Premium sound system"
+                    }
+                  }
+                },
+                {
+                  "code": "K902",
+                  "content": {
+                    "displayName": {
+                      "value": "Wireless phone charging"
+                    }
+                  }
+                },
+                {
+                  "code": "LF05",
+                  "content": {
+                    "displayName": {
+                      "value": "Door mirror covers, high-gloss black"
+                    }
+                  }
+                },
+                {
+                  "code": "LR02",
+                  "content": {
+                    "displayName": {
+                      "value": "Tinted rear windows"
+                    }
+                  }
+                },
+                {
+                  "code": "LW02",
+                  "content": {
+                    "displayName": {
+                      "value": "BLIS™ (Blind Spot Information System)"
+                    }
+                  }
+                },
+                {
+                  "code": "L102",
+                  "content": {
+                    "displayName": {
+                      "value": "Alarm"
+                    }
+                  }
+                },
+                {
+                  "code": "L201",
+                  "content": {
+                    "displayName": null
+                  }
+                },
+                {
+                  "code": "L302",
+                  "content": {
+                    "displayName": null
+                  }
+                },
+                {
+                  "code": "L402",
+                  "content": {
+                    "displayName": null
+                  }
+                },
+                {
+                  "code": "L902",
+                  "content": {
+                    "displayName": {
+                      "value": "Power tailgate"
+                    }
+                  }
+                },
+                {
+                  "code": "MC05",
+                  "content": {
+                    "displayName": {
+                      "value": "Air purifier and remote cabin pre-cleaning"
+                    }
+                  }
+                },
+                {
+                  "code": "MM66",
+                  "content": {
+                    "displayName": null
+                  }
+                },
+                {
+                  "code": "MO0A",
+                  "content": {
+                    "displayName": null
+                  }
+                },
+                {
+                  "code": "MS0F",
+                  "content": {
+                    "displayName": null
+                  }
+                },
+                {
+                  "code": "NE02",
+                  "content": {
+                    "displayName": {
+                      "value": "Tailored dashboard and door panels"
+                    }
+                  }
+                },
+                {
+                  "code": "NI02",
+                  "content": {
+                    "displayName": {
+                      "value": "Power driver seat with memory"
+                    }
+                  }
+                },
+                {
+                  "code": "NJ02",
+                  "content": {
+                    "displayName": {
+                      "value": "Power passenger seat"
+                    }
+                  }
+                },
+                {
+                  "code": "NM02",
+                  "content": {
+                    "displayName": {
+                      "value": "Heated front seats"
+                    }
+                  }
+                },
+                {
+                  "code": "NN02",
+                  "content": {
+                    "displayName": {
+                      "value": "Heated rear seats"
+                    }
+                  }
+                },
+                {
+                  "code": "NP02",
+                  "content": {
+                    "displayName": {
+                      "value": "7 seats"
+                    }
+                  }
+                },
+                {
+                  "code": "NV02",
+                  "content": {
+                    "displayName": {
+                      "value": "Power 4-way lumbar support"
+                    }
+                  }
+                },
+                {
+                  "code": "NY03",
+                  "content": {
+                    "displayName": null
+                  }
+                },
+                {
+                  "code": "N902",
+                  "content": {
+                    "displayName": {
+                      "value": "Integrated booster cushion"
+                    }
+                  }
+                },
+                {
+                  "code": "PD03",
+                  "content": {
+                    "displayName": {
+                      "value": "Interior illumination, high level"
+                    }
+                  }
+                },
+                {
+                  "code": "PN04",
+                  "content": {
+                    "displayName": {
+                      "value": "Auto-dim rearview mirrors"
+                    }
+                  }
+                },
+                {
+                  "code": "PO02",
+                  "content": {
+                    "displayName": null
+                  }
+                },
+                {
+                  "code": "PU02",
+                  "content": {
+                    "displayName": {
+                      "value": "Manual cushion extensions, driver and passenger"
+                    }
+                  }
+                },
+                {
+                  "code": "RA03",
+                  "content": {
+                    "displayName": {
+                      "value": "Dynamic Chassis"
+                    }
+                  }
+                },
+                {
+                  "code": "RE03",
+                  "content": {
+                    "displayName": null
+                  }
+                },
+                {
+                  "code": "RG02",
+                  "content": {
+                    "displayName": null
+                  }
+                },
+                {
+                  "code": "RK03",
+                  "content": {
+                    "displayName": null
+                  }
+                },
+                {
+                  "code": "RR04",
+                  "content": {
+                    "displayName": {
+                      "value": "Power adjustable steering column"
+                    }
+                  }
+                },
+                {
+                  "code": "RT02",
+                  "content": {
+                    "displayName": {
+                      "value": "Heated Steering Wheel"
+                    }
+                  }
+                },
+                {
+                  "code": "RU02",
+                  "content": {
+                    "displayName": {
+                      "value": "Tailored steering wheel"
+                    }
+                  }
+                },
+                {
+                  "code": "R008",
+                  "content": {
+                    "displayName": null
+                  }
+                },
+                {
+                  "code": "R110",
+                  "content": {
+                    "displayName": {
+                      "value": "21-inch 8-Spoke Glossy Black Diamond Cut Wheels"
+                    }
+                  }
+                },
+                {
+                  "code": "R40T",
+                  "content": {
+                    "displayName": {
+                      "value": "All-season tires"
+                    }
+                  }
+                },
+                {
+                  "code": "R502",
+                  "content": {
+                    "displayName": null
+                  }
+                },
+                {
+                  "code": "R602",
+                  "content": {
+                    "displayName": {
+                      "value": "Temporary mobility kit"
+                    }
+                  }
+                },
+                {
+                  "code": "R802",
+                  "content": {
+                    "displayName": null
+                  }
+                },
+                {
+                  "code": "TB02",
+                  "content": {
+                    "displayName": {
+                      "value": "Wiper blades with integrated washers"
+                    }
+                  }
+                },
+                {
+                  "code": "TC01",
+                  "content": {
+                    "displayName": {
+                      "value": " Body-colored door handles"
+                    }
+                  }
+                },
+                {
+                  "code": "TJ01",
+                  "content": {
+                    "displayName": null
+                  }
+                },
+                {
+                  "code": "TM02",
+                  "content": {
+                    "displayName": {
+                      "value": "High-gloss black side window trim"
+                    }
+                  }
+                },
+                {
+                  "code": "TP03",
+                  "content": {
+                    "displayName": {
+                      "value": "Roof rails, glossy black"
+                    }
+                  }
+                },
+                {
+                  "code": "TR02",
+                  "content": {
+                    "displayName": {
+                      "value": "Lower door moldings, High-Gloss Black"
+                    }
+                  }
+                },
+                {
+                  "code": "T001",
+                  "content": {
+                    "displayName": null
+                  }
+                },
+                {
+                  "code": "T601",
+                  "content": {
+                    "displayName": {
+                      "value": "Tempered side and rear windows"
+                    }
+                  }
+                },
+                {
+                  "code": "VP05",
+                  "content": {
+                    "displayName": null
+                  }
+                },
+                {
+                  "code": "0Q02",
+                  "content": {
+                    "displayName": null
+                  }
+                },
+                {
+                  "code": "0007",
+                  "content": {
+                    "displayName": {
+                      "value": "Whiplash injury protection"
+                    }
+                  }
+                },
+                {
+                  "code": "0008",
+                  "content": {
+                    "displayName": {
+                      "value": "Inflatable Curtain"
+                    }
+                  }
+                },
+                {
+                  "code": "0028",
+                  "content": {
+                    "displayName": {
+                      "value": "Side impact protection"
+                    }
+                  }
+                },
+                {
+                  "code": "0068",
+                  "content": {
+                    "displayName": {
+                      "value": "High positioned rear brake lights"
+                    }
+                  }
+                },
+                {
+                  "code": "0072",
+                  "content": {
+                    "displayName": {
+                      "value": "ISOFIX mounting points, rear seat"
+                    }
+                  }
+                },
+                {
+                  "code": "0074",
+                  "content": {
+                    "displayName": {
+                      "value": "Seat belts"
+                    }
+                  }
+                },
+                {
+                  "code": "0083",
+                  "content": {
+                    "displayName": {
+                      "value": "Rain sensor"
+                    }
+                  }
+                },
+                {
+                  "code": "0085",
+                  "content": {
+                    "displayName": {
+                      "value": "Humidity sensor"
+                    }
+                  }
+                },
+                {
+                  "code": "0088",
+                  "content": {
+                    "displayName": {
+                      "value": "Bluetooth® connection"
+                    }
+                  }
+                },
+                {
+                  "code": "0101",
+                  "content": {
+                    "displayName": {
+                      "value": "Door opening alert"
+                    }
+                  }
+                },
+                {
+                  "code": "0103",
+                  "content": {
+                    "displayName": {
+                      "value": "Digital key plus"
+                    }
+                  }
+                },
+                {
+                  "code": "0104",
+                  "content": {
+                    "displayName": {
+                      "value": "NFC smart card key"
+                    }
+                  }
+                },
+                {
+                  "code": "0106",
+                  "content": {
+                    "displayName": {
+                      "value": "Jewel-design media rotary knob"
+                    }
+                  }
+                },
+                {
+                  "code": "0107",
+                  "content": {
+                    "displayName": {
+                      "value": "Jewel-design air intake controls"
+                    }
+                  }
+                },
+                {
+                  "code": "0108",
+                  "content": {
+                    "displayName": {
+                      "value": "Front load compartment"
+                    }
+                  }
+                },
+                {
+                  "code": "0109",
+                  "content": {
+                    "displayName": {
+                      "value": "Body-colored covered grille"
+                    }
+                  }
+                },
+                {
+                  "code": "0110",
+                  "content": {
+                    "displayName": {
+                      "value": "Thor's hammer headlight design"
+                    }
+                  }
+                },
+                {
+                  "code": "0111",
+                  "content": {
+                    "displayName": {
+                      "value": "Core computing"
+                    }
+                  }
+                },
+                {
+                  "code": "0112",
+                  "content": {
+                    "displayName": {
+                      "value": "Over-the-air updates (OTA)"
+                    }
+                  }
+                },
+                {
+                  "code": "0114",
+                  "content": {
+                    "displayName": {
+                      "value": "Driver understanding"
+                    }
+                  }
+                },
+                {
+                  "code": "0115",
+                  "content": {
+                    "displayName": {
+                      "value": "Run-Off Road Mitigation"
+                    }
+                  }
+                },
+                {
+                  "code": "0116",
+                  "content": {
+                    "displayName": {
+                      "value": "Collision avoidance and mitigation"
+                    }
+                  }
+                },
+                {
+                  "code": "0117",
+                  "content": {
+                    "displayName": {
+                      "value": "Pedestrian and cyclist steering avoidance"
+                    }
+                  }
+                },
+                {
+                  "code": "0119",
+                  "content": {
+                    "displayName": {
+                      "value": "Rear cross traffic alert with low-speed auto brake"
+                    }
+                  }
+                },
+                {
+                  "code": "0120",
+                  "content": {
+                    "displayName": null
+                  }
+                },
+                {
+                  "code": "0121",
+                  "content": {
+                    "displayName": {
+                      "value": "Intersection autobrake"
+                    }
+                  }
+                },
+                {
+                  "code": "0122",
+                  "content": {
+                    "displayName": {
+                      "value": "Connected Safety"
+                    }
+                  }
+                },
+                {
+                  "code": "0123",
+                  "content": {
+                    "displayName": {
+                      "value": "Road Sign Information"
+                    }
+                  }
+                },
+                {
+                  "code": "0124",
+                  "content": {
+                    "displayName": {
+                      "value": "Volvo Assistance"
+                    }
+                  }
+                },
+                {
+                  "code": "0125",
+                  "content": {
+                    "displayName": {
+                      "value": "Volvo Cars App remote functions"
+                    }
+                  }
+                },
+                {
+                  "code": "0126",
+                  "content": {
+                    "displayName": {
+                      "value": "5G capability"
+                    }
+                  }
+                },
+                {
+                  "code": "0128",
+                  "content": {
+                    "displayName": {
+                      "value": "USB-C ports"
+                    }
+                  }
+                },
+                {
+                  "code": "0152",
+                  "content": {
+                    "displayName": {
+                      "value": "9-inch driver display"
+                    }
+                  }
+                },
+                {
+                  "code": "0156",
+                  "content": {
+                    "displayName": {
+                      "value": "14.5-inch center display"
+                    }
+                  }
+                },
+                {
+                  "code": "0162",
+                  "content": {
+                    "displayName": null
+                  }
+                },
+                {
+                  "code": "0163",
+                  "content": {
+                    "displayName": {
+                      "value": "Emergency stop assist and safety call"
+                    }
+                  }
+                },
+                {
+                  "code": "0164",
+                  "content": {
+                    "displayName": null
+                  }
+                },
+                {
+                  "code": "0165",
+                  "content": {
+                    "displayName": {
+                      "value": "In-car communication"
+                    }
+                  }
+                },
+                {
+                  "code": "0603",
+                  "content": {
+                    "displayName": null
+                  }
+                },
+                {
+                  "code": "2B02",
+                  "content": {
+                    "displayName": {
+                      "value": "Electric passenger compartment heater and cooler"
+                    }
+                  }
+                },
+                {
+                  "code": "2C03",
+                  "content": {
+                    "displayName": null
+                  }
+                },
+                {
+                  "code": "2G03",
+                  "content": {
+                    "displayName": {
+                      "value": "360° camera with 3D view"
+                    }
+                  }
+                },
+                {
+                  "code": "3C03",
+                  "content": {
+                    "displayName": null
+                  }
+                },
+                {
+                  "code": "3L02",
+                  "content": {
+                    "displayName": {
+                      "value": "Occupant sensing"
+                    }
+                  }
+                },
+                {
+                  "code": "3X01",
+                  "content": {
+                    "displayName": null
+                  }
+                },
+                {
+                  "code": "3102",
+                  "content": {
+                    "displayName": {
+                      "value": "11kw On-Board Charger (OBC)"
+                    }
+                  }
+                },
+                {
+                  "code": "6A03",
+                  "content": {
+                    "displayName": null
+                  }
+                },
+                {
+                  "code": "7N7N",
+                  "content": {
+                    "displayName": {
+                      "value": "Advanced sensing technology"
+                    }
+                  }
+                },
+                {
+                  "code": "8G04",
+                  "content": {
+                    "displayName": {
+                      "value": "Wireless Apple CarPlay"
+                    }
+                  }
+                },
+                {
+                  "code": "8X1B",
+                  "content": {
+                    "displayName": null
+                  }
+                }
+              ],
+              "model": {
+                "displayName": {
+                  "value": "EX90"
+                },
+                "key": "ex90-bev"
+              },
+              "options": [
+                {
+                  "code": "001225",
+                  "content": {
+                    "displayName": {
+                      "value": "21-inch 8-Spoke Glossy Black Diamond Cut Wheels"
+                    }
+                  }
+                },
+                {
+                  "code": "001291",
+                  "content": {
+                    "displayName": {
+                      "value": "Electrochromic panoramic roof"
+                    }
+                  }
+                },
+                {
+                  "code": "XCOVER",
+                  "content": {
+                    "displayName": {
+                      "value": "Luggage Cover"
+                    }
+                  }
+                },
+                {
+                  "code": "XMMMMM",
+                  "content": {
+                    "displayName": {
+                      "value": "Metallic Paint"
+                    }
+                  }
+                },
+                {
+                  "code": "XNACSA",
+                  "content": {
+                    "displayName": {
+                      "value": "NACS Fast Charging Adaptor*"
+                    }
+                  }
+                },
+                {
+                  "code": "XPROT1",
+                  "content": {
+                    "displayName": {
+                      "value": "Protection Package Premier*"
+                    }
+                  }
+                },
+                {
+                  "code": "XVENTN",
+                  "content": {
+                    "displayName": {
+                      "value": "Ventilated Nordico"
+                    }
+                  }
+                },
+                {
+                  "code": "XVSW38",
+                  "content": {
+                    "displayName": {
+                      "value": "2 Years of Complimentary Factory Scheduled Maintenance"
+                    }
+                  }
+                }
+              ],
+              "packages": [],
+              "pno": {
+                "pno12": "356DD370L131",
+                "pno34": "356DD370L13170700RG00000000000000"
+              },
+              "technicalData": {
+                "electricRange": {
+                  "formatted": "293 miles"
+                },
+                "horsepowerTotal": {
+                  "formatted": "329 hp"
+                }
+              },
+              "trim": {
+                "displayName": {
+                  "value": "Plus"
+                }
+              },
+              "upholstery": {
+                "code": "RG0000",
+                "content": {
+                  "displayName": {
+                    "value": "Ventilated Charcoal Nordico in Charcoal interior"
+                  },
+                  "hex": {
+                    "value": "#2C2E30"
+                  },
+                  "upholsteryBaseColour": {
+                    "formatted": "Charcoal",
+                    "value": "CHARCOAL"
+                  }
+                }
+              },
+              "visualizations": [
+                {
+                  "galleries": {
+                    "exteriorStudioProportional": {
+                      "images": [
+                        {
+                          "default": {
+                            "key": "exterior-studio-proportional-front-default",
+                            "transparentUrl": "https://wizz.volvocars.com/images/2026/356/exterior/studioProportional/front/transparent_exterior-studioProportional-front_42FCFF6C76C3DB27763B1EC85323B313579A0373.png?client=car-shop&w=600",
+                            "url": "https://wizz.volvocars.com/images/2026/356/exterior/studioProportional/front/exterior-studioProportional-front_42FCFF6C76C3DB27763B1EC85323B313579A0373.png?client=car-shop&w=600"
+                          }
+                        },
+                        {
+                          "default": {
+                            "key": "exterior-studio-proportional-rear-default",
+                            "transparentUrl": "https://wizz.volvocars.com/images/2026/356/exterior/studioProportional/rear/transparent_exterior-studioProportional-rear_D09512EB594A56042231F0DFFB852B6811C99587.png?client=car-shop&w=600",
+                            "url": "https://wizz.volvocars.com/images/2026/356/exterior/studioProportional/rear/exterior-studioProportional-rear_D09512EB594A56042231F0DFFB852B6811C99587.png?client=car-shop&w=600"
+                          }
+                        },
+                        {
+                          "default": {
+                            "key": "exterior-studio-proportional-side-left-default",
+                            "transparentUrl": "https://wizz.volvocars.com/images/2026/356/exterior/studioProportional/left/transparent_exterior-studioProportional-left_DC88EB9752A95A5E2AEC2F88DF317D035BBBD489.png?client=car-shop&w=600",
+                            "url": "https://wizz.volvocars.com/images/2026/356/exterior/studioProportional/left/exterior-studioProportional-left_DC88EB9752A95A5E2AEC2F88DF317D035BBBD489.png?client=car-shop&w=600"
+                          }
+                        },
+                        {
+                          "default": {
+                            "key": "exterior-studio-proportional-side-right-default",
+                            "transparentUrl": "https://wizz.volvocars.com/images/2026/356/exterior/studioProportional/right/transparent_exterior-studioProportional-right_E35A315DF16385805E2DFBA4717731FD8C2E3727.png?client=car-shop&w=600",
+                            "url": "https://wizz.volvocars.com/images/2026/356/exterior/studioProportional/right/exterior-studioProportional-right_E35A315DF16385805E2DFBA4717731FD8C2E3727.png?client=car-shop&w=600"
+                          }
+                        },
+                        {
+                          "default": {
+                            "key": "exterior-studio-proportional-three-quarters-front-left-default",
+                            "transparentUrl": "https://wizz.volvocars.com/images/2026/356/exterior/studioProportional/threeQuartersFrontLeft/transparent_exterior-studioProportional-threeQuartersFrontLeft_C06D6049AB748D4F478D14B992883500C25FFF21.png?client=car-shop&w=600",
+                            "url": "https://wizz.volvocars.com/images/2026/356/exterior/studioProportional/threeQuartersFrontLeft/exterior-studioProportional-threeQuartersFrontLeft_C06D6049AB748D4F478D14B992883500C25FFF21.png?client=car-shop&w=600"
+                          }
+                        },
+                        {
+                          "default": {
+                            "key": "exterior-studio-proportional-three-quarters-front-right-default",
+                            "transparentUrl": "https://wizz.volvocars.com/images/2026/356/exterior/studioProportional/threeQuartersFrontRight/transparent_exterior-studioProportional-threeQuartersFrontRight_B04CACAE320FE9A0CCBF91DD269A9BBF7E519B2E.png?client=car-shop&w=600",
+                            "url": "https://wizz.volvocars.com/images/2026/356/exterior/studioProportional/threeQuartersFrontRight/exterior-studioProportional-threeQuartersFrontRight_B04CACAE320FE9A0CCBF91DD269A9BBF7E519B2E.png?client=car-shop&w=600"
+                          }
+                        },
+                        {
+                          "default": {
+                            "key": "exterior-studio-proportional-three-quarters-rear-left-default",
+                            "transparentUrl": "https://wizz.volvocars.com/images/2026/356/exterior/studioProportional/threeQuartersRearLeft/transparent_exterior-studioProportional-threeQuartersRearLeft_BD975EE14BCFC7BD057C4613FDFA54F7FB5D5DC4.png?client=car-shop&w=600",
+                            "url": "https://wizz.volvocars.com/images/2026/356/exterior/studioProportional/threeQuartersRearLeft/exterior-studioProportional-threeQuartersRearLeft_BD975EE14BCFC7BD057C4613FDFA54F7FB5D5DC4.png?client=car-shop&w=600"
+                          }
+                        },
+                        {
+                          "default": {
+                            "key": "exterior-studio-proportional-three-quarters-rear-right-default",
+                            "transparentUrl": "https://wizz.volvocars.com/images/2026/356/exterior/studioProportional/threeQuartersRearRight/transparent_exterior-studioProportional-threeQuartersRearRight_A7E81A8C02C21AB6BA6657411222980EA49FD8AE.png?client=car-shop&w=600",
+                            "url": "https://wizz.volvocars.com/images/2026/356/exterior/studioProportional/threeQuartersRearRight/exterior-studioProportional-threeQuartersRearRight_A7E81A8C02C21AB6BA6657411222980EA49FD8AE.png?client=car-shop&w=600"
+                          }
+                        }
+                      ]
+                    },
+                    "interiorStudio": {
+                      "images": [
+                        {
+                          "default": {
+                            "key": "interior-studio-driver-default",
+                            "url": "https://wizz.volvocars.com/images/2026/356/interior/studio/driversView/interior-studio-driversView_5154A7F1FA1A867B115AEDE60A2DF1F4B71EAC76.png?client=car-shop&w=600"
+                          }
+                        },
+                        {
+                          "default": {
+                            "key": "interior-studio-rear-default",
+                            "url": "https://wizz.volvocars.com/images/2026/356/interior/studio/rear/interior-studio-rear_2489141A5479A3C44A2605D04426E0B942342D08.png?client=car-shop&w=600"
+                          }
+                        },
+                        {
+                          "default": {
+                            "key": "interior-studio-seat-configuration-default",
+                            "url": "https://wizz.volvocars.com/images/2026/356/interior/studio/seatConfiguration/interior-studio-seatConfiguration_ECA13F40992F6C4B0A903778D65523C509B97D14.png?client=car-shop&w=600"
+                          }
+                        },
+                        {
+                          "default": {
+                            "key": "interior-studio-side-default",
+                            "url": "https://wizz.volvocars.com/images/2026/356/interior/studio/side/interior-studio-side_5AA1A68FEC3547F8A50E069764C0214E7D58D59F.png?client=car-shop&w=600"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "vin": "7JDDD3VK0TG060655"
+          }
+        }
+      ],
+      "metadata": {
+        "totalHits": 1
+      }
+    }
+  }
+}

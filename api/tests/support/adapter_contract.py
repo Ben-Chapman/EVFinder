@@ -332,6 +332,20 @@ ADAPTER_FIXTURE_SPECS: tuple[AdapterFixtureSpec, ...] = (
         detail_ref={"model_slug": "id.4", "model_year": 2026, "dealer_code": "USA22507VW260090"},
         detail_cassette=CASSETTES_ROOT / "volkswagen" / "vin_detail.json",
     ),
+    AdapterFixtureSpec(
+        adapter_id="volvo",
+        make_slug="volvo",
+        model_slug="ex30",
+        search_zip="90210",
+        radius_mi=25,
+        search_cassettes=(
+            CASSETTES_ROOT / "volvo" / "ex30_90210_p1.json",
+            CASSETTES_ROOT / "volvo" / "ex30_90210_p2.json",
+        ),
+        empty_cassette=CASSETTES_ROOT / "volvo" / "ex90_99701_empty.json",
+        detail_vin="7JDDD3VK0TG060655",
+        detail_cassette=CASSETTES_ROOT / "volvo" / "vin_detail.json",
+    ),
 )
 
 

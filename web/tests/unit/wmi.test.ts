@@ -75,7 +75,9 @@ describe('vin/wmi', () => {
 			'1N4': ['nissan'],
 			'7PD': ['rivian'],
 			'7FC': ['rivian'],
-			JTM: ['subaru']
+			JTM: ['subaru'],
+			YV4: ['volvo'],
+			'7JD': ['volvo']
 		};
 
 		for (const [wmi, makes] of Object.entries(expectedSeed)) {
@@ -125,6 +127,12 @@ describe('vin/wmi', () => {
 	it('resolves representative Subaru BEV VINs to subaru', () => {
 		expect(candidateMakes('JTMBEAGC6VA001543')).toEqual(['subaru']);
 		expect(candidateMakes('jtmbdafc9vj036128')).toEqual(['subaru']);
+	});
+
+	it('resolves representative Volvo BEV VINs to volvo', () => {
+		expect(candidateMakes('7JDDD3VK0TG060655')).toEqual(['volvo']);
+		expect(candidateMakes('YV4EK3ZK5T2629281')).toEqual(['volvo']);
+		expect(candidateMakes('yv4np3dl3v1003125')).toEqual(['volvo']);
 	});
 
 	it('resolves lowercase and padded VINs identically to uppercase', () => {

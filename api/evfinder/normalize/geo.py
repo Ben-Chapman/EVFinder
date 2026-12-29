@@ -183,6 +183,7 @@ _MAKE_STOP_TOKENS: dict[str, frozenset[str]] = {
     "nissan": frozenset({"nissan"}),
     "subaru": frozenset({"subaru"}),
     "volkswagen": frozenset({"volkswagen", "vw"}),
+    "volvo": frozenset({"volvo"}),
 }
 
 _STREET_ABBR: dict[str, str] = {
@@ -256,6 +257,7 @@ _GENERIC_DOMAINS: frozenset[str] = frozenset(
         "nissanusa.com",
         "subaru.com",
         "twitter.com",
+        "volvocars.com",
         "vw.com",
         "x.com",
         "yellowpages.com",

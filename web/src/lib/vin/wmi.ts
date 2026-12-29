@@ -70,7 +70,10 @@ export const WMI_TABLE: WmiTable = Object.freeze({
 	'7FC': ['rivian'],
 	// Subaru BEVs (Solterra, Trailseeker, Uncharted) are Toyota-built in Japan: recorded Subaru BEV VINs all start with JTM.
 	// JTM is also Toyota's WMI: a future Toyota adapter must list it as a candidate make too.
-	JTM: ['subaru']
+	JTM: ['subaru'],
+	// Volvo BEVs: European/Asian SUVs (YV4: EX30, EX40, EX60; also shared with Volvo ICE/PHEV SUVs), Ridgeville SC USA (7JD: EX90)
+	YV4: ['volvo'],
+	'7JD': ['volvo']
 });
 
 /** Normalize a VIN string: trim surrounding whitespace and uppercase. */

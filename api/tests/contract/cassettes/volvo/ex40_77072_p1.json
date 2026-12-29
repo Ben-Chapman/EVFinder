@@ -1,0 +1,211 @@
+{
+  "data": {
+    "stockCars": {
+      "hits": [
+        {
+          "vehicle": {
+            "availability": {
+              "available": true
+            },
+            "closestDealer": {
+              "dealerId": "6US4241",
+              "distance": 3.09
+            },
+            "dealer": {
+              "addresses": [
+                {
+                  "addressLine1": "8305 W Sam Houston Pkwy South",
+                  "city": "Houston",
+                  "countryCode": "US",
+                  "district": "Texas",
+                  "language": "en",
+                  "postalCode": "77072"
+                }
+              ],
+              "doingBusinessAs": "Gilchrist Motors of Sugarland, LLC",
+              "id": "6US4241",
+              "location": {
+                "lat": 29.6873,
+                "lon": -95.55689
+              },
+              "names": [
+                {
+                  "language": "en",
+                  "text": "Volvo Cars Sugar Land"
+                }
+              ],
+              "parmaPartnerCode": "AFUEN"
+            },
+            "distributionChannelType": "StockCar",
+            "id": "di4odod1",
+            "order": {
+              "commonSalesType": "30A",
+              "customerDeliveryLeadTime": {
+                "units": "DAYS",
+                "value": 0
+              },
+              "deliveryDate": "2025-10-27",
+              "isDealerStock": true,
+              "isNsc": false
+            },
+            "pricePerMarket": [
+              {
+                "marketCode": "US",
+                "msrpAmount": 58795
+              }
+            ],
+            "specification": {
+              "carKeyExpanded": {
+                "carType": "536",
+                "modelYear": 2026
+              },
+              "color": {
+                "code": "70700",
+                "content": {
+                  "baseColor": {
+                    "value": "WHITE"
+                  },
+                  "baseColour": {
+                    "value": "WHITE"
+                  },
+                  "displayName": {
+                    "value": "Crystal White"
+                  },
+                  "hex": {
+                    "value": "#F2F2F2"
+                  }
+                }
+              },
+              "commercialModelYear": {
+                "name": "2026"
+              },
+              "driveline": {
+                "content": {
+                  "displayName": {
+                    "value": "Single Motor Extended Range"
+                  },
+                  "driveType": {
+                    "formatted": "RWD",
+                    "value": "RWD"
+                  }
+                }
+              },
+              "edition": null,
+              "engine": {
+                "content": {
+                  "engineType": {
+                    "formatted": "Fully electric",
+                    "value": "BEV"
+                  },
+                  "fuelType": {
+                    "formatted": "Fully electric",
+                    "value": "PURE_ELECTRIC"
+                  },
+                  "shortName": {
+                    "value": "Single Motor Extended Range"
+                  }
+                }
+              },
+              "model": {
+                "displayName": {
+                  "value": "EX40"
+                },
+                "key": "ex40-bev"
+              },
+              "trim": {
+                "displayName": {
+                  "value": "Plus"
+                }
+              },
+              "upholstery": {
+                "code": "RND000",
+                "content": {
+                  "displayName": {
+                    "value": "Dawn Microtech/Textile"
+                  },
+                  "hex": {
+                    "value": "#ECECE7"
+                  },
+                  "upholsteryBaseColour": {
+                    "formatted": "Dawn",
+                    "value": "DAWN"
+                  }
+                }
+              },
+              "visualizations": [
+                {
+                  "galleries": {
+                    "exteriorStudioProportional": {
+                      "images": [
+                        {
+                          "default": {
+                            "key": "exterior-studio-proportional-front-default",
+                            "transparentUrl": "https://wizz.volvocars.com/images/2026/536/exterior/studioProportional/front/transparent_exterior-studioProportional-front_5B31FED6ABA54E135376C28FCEAE21F1AC052DB7.png?client=car-configurator&w=600",
+                            "url": "https://wizz.volvocars.com/images/2026/536/exterior/studioProportional/front/exterior-studioProportional-front_5B31FED6ABA54E135376C28FCEAE21F1AC052DB7.png?client=car-configurator&w=600"
+                          }
+                        },
+                        {
+                          "default": {
+                            "key": "exterior-studio-proportional-rear-default",
+                            "transparentUrl": "https://wizz.volvocars.com/images/2026/536/exterior/studioProportional/rear/transparent_exterior-studioProportional-rear_22265413FEA563F1242D1BDFBA6F5B401DE97797.png?client=car-configurator&w=600",
+                            "url": "https://wizz.volvocars.com/images/2026/536/exterior/studioProportional/rear/exterior-studioProportional-rear_22265413FEA563F1242D1BDFBA6F5B401DE97797.png?client=car-configurator&w=600"
+                          }
+                        },
+                        {
+                          "default": {
+                            "key": "exterior-studio-proportional-side-left-default",
+                            "transparentUrl": "https://wizz.volvocars.com/images/2026/536/exterior/studioProportional/left/transparent_exterior-studioProportional-left_4C2E65B826A5644E8CA926AAE95EB132BF9E3E24.png?client=car-configurator&w=600",
+                            "url": "https://wizz.volvocars.com/images/2026/536/exterior/studioProportional/left/exterior-studioProportional-left_4C2E65B826A5644E8CA926AAE95EB132BF9E3E24.png?client=car-configurator&w=600"
+                          }
+                        },
+                        {
+                          "default": {
+                            "key": "exterior-studio-proportional-side-right-default",
+                            "transparentUrl": "https://wizz.volvocars.com/images/2026/536/exterior/studioProportional/right/transparent_exterior-studioProportional-right_CE033B15233361AB9447CA63BFBF5E094290666B.png?client=car-configurator&w=600",
+                            "url": "https://wizz.volvocars.com/images/2026/536/exterior/studioProportional/right/exterior-studioProportional-right_CE033B15233361AB9447CA63BFBF5E094290666B.png?client=car-configurator&w=600"
+                          }
+                        },
+                        {
+                          "default": {
+                            "key": "exterior-studio-proportional-three-quarters-front-left-default",
+                            "transparentUrl": "https://wizz.volvocars.com/images/2026/536/exterior/studioProportional/threeQuartersFrontLeft/transparent_exterior-studioProportional-threeQuartersFrontLeft_DFDE1BAEB648BF856343B882AD04342C279360DF.png?client=car-configurator&w=600",
+                            "url": "https://wizz.volvocars.com/images/2026/536/exterior/studioProportional/threeQuartersFrontLeft/exterior-studioProportional-threeQuartersFrontLeft_DFDE1BAEB648BF856343B882AD04342C279360DF.png?client=car-configurator&w=600"
+                          }
+                        },
+                        {
+                          "default": {
+                            "key": "exterior-studio-proportional-three-quarters-front-right-default",
+                            "transparentUrl": "https://wizz.volvocars.com/images/2026/536/exterior/studioProportional/threeQuartersFrontRight/transparent_exterior-studioProportional-threeQuartersFrontRight_5E361AED50245A7865E27940DC5E12449C1B8B1B.png?client=car-configurator&w=600",
+                            "url": "https://wizz.volvocars.com/images/2026/536/exterior/studioProportional/threeQuartersFrontRight/exterior-studioProportional-threeQuartersFrontRight_5E361AED50245A7865E27940DC5E12449C1B8B1B.png?client=car-configurator&w=600"
+                          }
+                        },
+                        {
+                          "default": {
+                            "key": "exterior-studio-proportional-three-quarters-rear-left-default",
+                            "transparentUrl": "https://wizz.volvocars.com/images/2026/536/exterior/studioProportional/threeQuartersRearLeft/transparent_exterior-studioProportional-threeQuartersRearLeft_C9688509F00755F7E9C0E976D3167F58B285FA2D.png?client=car-configurator&w=600",
+                            "url": "https://wizz.volvocars.com/images/2026/536/exterior/studioProportional/threeQuartersRearLeft/exterior-studioProportional-threeQuartersRearLeft_C9688509F00755F7E9C0E976D3167F58B285FA2D.png?client=car-configurator&w=600"
+                          }
+                        },
+                        {
+                          "default": {
+                            "key": "exterior-studio-proportional-three-quarters-rear-right-default",
+                            "transparentUrl": "https://wizz.volvocars.com/images/2026/536/exterior/studioProportional/threeQuartersRearRight/transparent_exterior-studioProportional-threeQuartersRearRight_35F38ADB0241595737863C80199DB20C2A16B508.png?client=car-configurator&w=600",
+                            "url": "https://wizz.volvocars.com/images/2026/536/exterior/studioProportional/threeQuartersRearRight/exterior-studioProportional-threeQuartersRearRight_35F38ADB0241595737863C80199DB20C2A16B508.png?client=car-configurator&w=600"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "vin": "YV4EH3HK6T2720673"
+          }
+        }
+      ],
+      "metadata": {
+        "totalHits": 1
+      }
+    }
+  }
+}
