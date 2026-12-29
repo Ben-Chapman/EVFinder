@@ -26,7 +26,7 @@ models:
     supportedYears: [2025, 2026]
     aliases: ["ex40", "volvo ex40", "xc40 recharge"]
     showcase:
-      - {file: "2026-volvo-ex40-1", focus: "52% 50%"}
+      - {file: "2026-volvo-ex40-1", focus: "37% 58%"}
     upstream:
       modelKey: "ex40-bev"
     capabilities: {hasDetail: true, hasWindowSticker: false, hasDealerVdp: true, needsGeo: true}
@@ -50,7 +50,7 @@ models:
     supportedYears: [2025, 2026, 2027]
     aliases: ["ex90", "volvo ex90"]
     showcase:
-      - {file: "2026-volvo-ex90-1", focus: "60% 70%"}
+      - {file: "2026-volvo-ex90-1", focus: "52% 58%"}
     upstream:
       modelKey: "ex90-bev"
     capabilities: {hasDetail: true, hasWindowSticker: false, hasDealerVdp: true, needsGeo: true}
