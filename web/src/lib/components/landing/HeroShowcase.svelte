@@ -89,7 +89,7 @@
 		const toY = to.top - parentRect.top;
 
 		// Reset grid-column/grid-row to auto during the abspos morph so the containing block is
-		// always `.slices` (CSS Grid Level 1 §9.1), never a non-zero-origin grid area.
+		// always `.slices` (CSS Grid Level 1, Section 9.1), never a non-zero-origin grid area.
 		return {
 			duration,
 			easing: cubicInOut,
