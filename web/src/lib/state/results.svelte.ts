@@ -18,7 +18,7 @@
 // Results state for one search.
 import { getContext, setContext } from 'svelte';
 import { ApiError, fetchInventory, isAbortError, reportClientError } from '../api/client.ts';
-import { isDirect } from '../api/mappers.ts';
+import { isDirect, isLocalVehicle, isPinnableDealer, isVisitableDealer } from '../api/mappers.ts';
 import type {
 	ApiErrorInfo,
 	AvailabilityStatus,
@@ -28,6 +28,7 @@ import type {
 	ModelLoad,
 	SortDir,
 	SortKey,
+	UiDealer,
 	UiInventoryResponse,
 	UiVehicle,
 	View
@@ -90,7 +91,33 @@ export const effectivePrice = (v: UiVehicle): number | null => v.pricing.adverti
 export const priceDelta = (v: UiVehicle): number | null =>
 	v.pricing.advertised != null && v.msrp != null ? v.pricing.advertised - v.msrp : null;
 
+/** The vehicle's own site key (franchised dealer, Studio, or Delivery Center). */
 export const dealerKey = (v: UiVehicle): string => v.dealerCode ?? `${v.makeSlug}:${v.dealer.code}`;
+
+/** Per-make bucket for direct vehicles that are not at a pinnable in-radius site. */
+export const directBucketKey = (v: Pick<UiVehicle, 'makeSlug'>): string => `${v.makeSlug}:direct`;
+
+/**
+ * Map/list/facet group: the vehicle's own site, except direct vehicles that are delivered
+ * (HUB, beyond-radius Studio/DC, or no site at all), which share one unpinned bucket per make.
+ */
+export const groupKey = (v: UiVehicle, radius: number): string =>
+	isLocalVehicle(v, radius) ? dealerKey(v) : directBucketKey(v);
+
+/** Placeholder site shown for a make's delivery bucket. */
+const directBucketDealer = (v: Pick<UiVehicle, 'make' | 'makeSlug'>): UiDealer => ({
+	code: 'direct',
+	name: `${v.make} Direct`,
+	address: null,
+	city: null,
+	state: null,
+	zip: null,
+	phone: null,
+	websiteUrl: null,
+	geo: null,
+	kind: null,
+	isSynthetic: true
+});
 
 export const buildKey = (v: UiVehicle): string =>
 	`${v.modelYear}|${v.modelKey}|${v.trim ?? ''}|${v.drivetrain}|${v.exteriorColor ?? ''}`;
@@ -109,7 +136,13 @@ export interface DealerGroup {
 	key: string;
 	dealer: UiVehicle['dealer'];
 	make: string;
+	/** Sold by the manufacturer (a pinned Studio/DC or the unpinned delivery bucket). */
 	isDirect: boolean;
+	/** Drawn as a map pin. */
+	pinnable: boolean;
+	/** A customer-visitable site with an address or location to show. */
+	hasLocation: boolean;
+	/** Nearest vehicle distance; null for the delivery bucket. */
 	distance: number | null;
 	vehicles: UiVehicle[];
 	onLot: number;
@@ -220,19 +253,31 @@ export class ResultsState {
 			})
 	);
 
-	/** Every vehicle from loaded models, clipped to the requested search radius. */
+	/**
+	 * Every vehicle from loaded models, clipped to the requested search radius. A response with
+	 * `radiusApplied === false` (regional direct delivery) is never clipped.
+	 */
 	all = $derived.by(() => {
 		const out: UiVehicle[] = [];
 		for (const key of this.query.models) {
 			const l = this.loads[key];
 			if (l?.state !== 'ready') continue;
+			const clip = l.response.meta.radiusApplied !== false;
 			for (const v of l.response.vehicles) {
-				if (v.distanceMiles != null && v.distanceMiles > this.query.radius) continue;
+				if (clip && v.distanceMiles != null && v.distanceMiles > this.query.radius) continue;
 				out.push(v);
 			}
 		}
 		return out;
 	});
+
+	/** At least one ready response honoured the search radius (omitted `radiusApplied` counts as yes). */
+	anyRadiusApplied = $derived(
+		this.query.models.some((k) => {
+			const l = this.loads[k];
+			return l?.state === 'ready' && l.response.meta.radiusApplied !== false;
+		})
+	);
 
 	/** Every selected model is disabled via catalog switch. */
 	allDisabled = $derived(
@@ -285,7 +330,11 @@ export class ResultsState {
 
 	#passes(v: UiVehicle, f: Filters, skip: FacetKey | null, ignoreDealerFocus = false): boolean {
 		if (this.focusModel && v.modelKey !== this.focusModel) return false;
-		if (!ignoreDealerFocus && this.dealerFocus && !this.dealerFocus.includes(dealerKey(v))) {
+		if (
+			!ignoreDealerFocus &&
+			this.dealerFocus &&
+			!this.dealerFocus.includes(groupKey(v, this.query.radius))
+		) {
 			return false;
 		}
 		if (f.belowMsrp && !((priceDelta(v) ?? 0) < 0)) return false;
@@ -328,7 +377,7 @@ export class ResultsState {
 			if (!f.trims.includes(`${v.modelKey}|${trim}`) && !f.trims.includes(trim)) return false;
 		}
 		if (skip !== 'dealers' && f.dealers.length) {
-			const dk = dealerKey(v);
+			const dk = groupKey(v, this.query.radius);
 			if (!f.dealers.includes(dk) && !f.dealers.includes(v.dealer.name)) return false;
 		}
 		return true;
@@ -354,7 +403,7 @@ export class ResultsState {
 			drivetrains: (v) => v.drivetrain,
 			availability: (v) => v.availability.status,
 			trims: (v) => (v.trim == null ? null : `${v.modelKey}|${v.trim}`),
-			dealers: (v) => dealerKey(v)
+			dealers: (v) => groupKey(v, this.query.radius)
 		};
 		for (const facet of Object.keys(keyOf) as FacetKey[]) {
 			const m = new Map<string, number>();
@@ -419,7 +468,10 @@ export class ResultsState {
 		const out: BuildGroup[] = [];
 		for (const [key, vehicles] of map) {
 			const prices = vehicles.map(effectivePrice).filter((p): p is number => p != null);
-			const dists = vehicles.map((v) => v.distanceMiles).filter((d): d is number => d != null);
+			const dists = vehicles
+				.filter((v) => isLocalVehicle(v, this.query.radius))
+				.map((v) => v.distanceMiles)
+				.filter((d): d is number => d != null);
 			out.push({
 				key,
 				lead: vehicles.find((v) => v.media.render) ?? vehicles[0],
@@ -433,10 +485,22 @@ export class ResultsState {
 		return out;
 	});
 
+	/** Display site for a group: the delivery bucket gets a synthetic dealer, everything else its own. */
+	#site(key: string, first: UiVehicle) {
+		const delivered = isDirect(first) && key === directBucketKey(first);
+		const dealer = delivered ? directBucketDealer(first) : first.dealer;
+		return {
+			delivered,
+			dealer,
+			pinnable: !delivered && isPinnableDealer(dealer),
+			hasLocation: !delivered && isVisitableDealer(dealer)
+		};
+	}
+
 	dealers = $derived.by(() => {
 		const map = new Map<string, UiVehicle[]>();
 		for (const v of this.sorted) {
-			const k = dealerKey(v);
+			const k = groupKey(v, this.query.radius);
 			const arr = map.get(k);
 			if (arr) arr.push(v);
 			else map.set(k, [v]);
@@ -445,12 +509,17 @@ export class ResultsState {
 		for (const [key, vehicles] of map) {
 			const deltas = vehicles.map(priceDelta).filter((d): d is number => d != null);
 			const first = vehicles[0];
-			const dists = vehicles.map((v) => v.distanceMiles).filter((d): d is number => d != null);
+			const site = this.#site(key, first);
+			const dists = site.delivered
+				? []
+				: vehicles.map((v) => v.distanceMiles).filter((d): d is number => d != null);
 			out.push({
 				key,
-				dealer: first.dealer,
+				dealer: site.dealer,
 				make: first.make,
 				isDirect: isDirect(first),
+				pinnable: site.pinnable,
+				hasLocation: site.hasLocation,
 				distance: dists.length ? Math.min(...dists) : null,
 				vehicles,
 				onLot: vehicles.filter((v) => v.availability.status === 'IN_STOCK').length,
@@ -473,22 +542,35 @@ export class ResultsState {
 				dealer: UiVehicle['dealer'];
 				make: string;
 				isDirect: boolean;
+				pinnable: boolean;
+				hasLocation: boolean;
+				distance: number | null;
 				vehicles: UiVehicle[];
 			}
 		>();
 		for (const v of this.all) {
 			if (!this.#passes(v, this.filters, null, true)) continue;
-			const k = dealerKey(v);
+			const k = groupKey(v, this.query.radius);
 			const e = map.get(k);
 			if (e) e.vehicles.push(v);
-			else
+			else {
+				const site = this.#site(k, v);
 				map.set(k, {
 					key: k,
-					dealer: v.dealer,
+					dealer: site.dealer,
 					make: v.make,
 					isDirect: isDirect(v),
+					pinnable: site.pinnable,
+					hasLocation: site.hasLocation,
+					distance: null,
 					vehicles: [v]
 				});
+			}
+		}
+		for (const e of map.values()) {
+			if (e.isDirect && !e.pinnable) continue; // delivery bucket: no single distance
+			const dists = e.vehicles.map((v) => v.distanceMiles).filter((d): d is number => d != null);
+			e.distance = dists.length ? Math.min(...dists) : null;
 		}
 		return [...map.values()];
 	});

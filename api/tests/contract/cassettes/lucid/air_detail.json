@@ -1,0 +1,637 @@
+{
+  "vehicleDetailsData": {
+    "uuid": "6ab6ac265c6347150a72b2dc",
+    "titleStatus": "New",
+    "batchNumber": "0000078559",
+    "lastPublishedAction": null,
+    "VIN": "50EA1PGA7VA027833",
+    "category": "Inventory",
+    "subCategory": "Available",
+    "shortCode": "IFBRGT",
+    "salesStatus": null,
+    "availability": "AVAILABLE NOW",
+    "model": {
+      "typeId": "LUCID_MODEL",
+      "zlCode": "AIR",
+      "technicalName": "Air Pure",
+      "sapCode": "AIR"
+    },
+    "modelVariant": {
+      "typeId": "LUCID_MODEL_VARIANT",
+      "zlCode": "PURE",
+      "technicalName": "Pure",
+      "sapCode": "PURE"
+    },
+    "color": {
+      "typeId": "LUCID_EXT_COLOR",
+      "zlCode": "L102",
+      "technicalName": "Stellar White",
+      "sapCode": "L102"
+    },
+    "interior": {
+      "typeId": "LUCID_INT_THEME",
+      "zlCode": "INT18",
+      "technicalName": "Mojave PurLuxe Core",
+      "sapCode": "INT18"
+    },
+    "wheels": {
+      "typeId": "LUCID_WHEELS",
+      "zlCode": "WH22",
+      "technicalName": "19\u201d Aero Range Stealth",
+      "sapCode": "WH22"
+    },
+    "roof": {
+      "typeId": "LUCID_ROOF",
+      "zlCode": "RF00",
+      "technicalName": "Aluminum",
+      "sapCode": "RF00"
+    },
+    "look": {
+      "typeId": "LUCID_TRIM",
+      "zlCode": "EXT09",
+      "technicalName": "Stealth",
+      "sapCode": "EXT09"
+    },
+    "motorDrive": {
+      "typeId": "LUCID_DRIVETRAIN",
+      "zlCode": "DV2W",
+      "technicalName": "SM-RWD",
+      "sapCode": "DV2W"
+    },
+    "edition": {
+      "typeId": "LUCID_EDITION",
+      "zlCode": "STD",
+      "technicalName": " Standard Edition",
+      "sapCode": "STD"
+    },
+    "country": {
+      "typeId": "LUCID_COUNTRY",
+      "zlCode": "COUS",
+      "technicalName": "United States",
+      "sapCode": "COUS"
+    },
+    "region": {
+      "typeId": "LUCID_REGION",
+      "zlCode": "RENA",
+      "technicalName": "North America",
+      "sapCode": "RENA"
+    },
+    "seating": {
+      "typeId": "LUCID_SEATING",
+      "zlCode": "12W2",
+      "technicalName": "12-Way",
+      "sapCode": "12W2"
+    },
+    "packages": {
+      "typeId": "LUCID_PACKAGES",
+      "zlCode": "CCP00",
+      "technicalName": "Without Comfort and Convenience Package",
+      "sapCode": "CCP00"
+    },
+    "vehiclePackage": {
+      "typeId": "LUCID_PACKAGES",
+      "zlCode": "CCP00",
+      "technicalName": "Without Comfort and Convenience Package",
+      "sapCode": "CCP00"
+    },
+    "vcLcdPackage": {
+      "typeId": "VC_LCD_PKG_CODE",
+      "zlCode": "PKG08",
+      "technicalName": "Stealth & Sound Package (19\" Wheels) ",
+      "sapCode": "PKG08"
+    },
+    "driverAssistance": {
+      "typeId": "LUCID_DREAMDRIVE",
+      "zlCode": "AD01",
+      "technicalName": "DreamDrive Premium",
+      "sapCode": "AD01"
+    },
+    "soundSystem": {
+      "typeId": "LUCID_SOUNDSYSTEM",
+      "zlCode": "AU01",
+      "technicalName": "Surreal\u00a0Sound\u00a0Pro",
+      "sapCode": "AU01"
+    },
+    "seatingOptions": {
+      "typeId": "LUCID_SEATING",
+      "zlCode": "12W2",
+      "technicalName": "12-Way",
+      "sapCode": "12W2"
+    },
+    "appearance": {
+      "typeId": "LUCID_APPEARANCE",
+      "zlCode": "EXT09M",
+      "technicalName": "Stealth with Aluminum Roof",
+      "sapCode": "EXT09M"
+    },
+    "bundle": {
+      "typeId": "LUCID_BUNDLE",
+      "zlCode": "pure",
+      "technicalName": "Lucid Air Pure",
+      "sapCode": "pure",
+      "locale": "en-us"
+    },
+    "modelYear": "2027",
+    "additionalFeatures": {
+      "soundSystem": {
+        "typeId": "LUCID_SOUNDSYSTEM",
+        "zlCode": "AU01",
+        "technicalName": "Surreal\u00a0Sound\u00a0Pro",
+        "sapCode": "AU01"
+      },
+      "dreamDrive": {
+        "typeId": "LUCID_DREAMDRIVE",
+        "zlCode": "AD01",
+        "technicalName": "DreamDrive Premium",
+        "sapCode": "AD01"
+      }
+    },
+    "discountPercentage": 0,
+    "featuredScore": 0,
+    "actual_factory_gate_date": "2026-12-01",
+    "rearSeats": {
+      "backSeatsCode": "RS02",
+      "backSeats": "Bench Seat - Short Range Without Heat"
+    },
+    "isInTransit": false,
+    "address": {
+      "addressLine1": "22707 Hawthorne Blvd",
+      "locationName": "Torrance",
+      "city": "Torrance",
+      "state": "CA",
+      "zipcode": "90505",
+      "country": "US",
+      "phone": "+1 (424) 512-8126",
+      "distanceinMeters": null,
+      "locationType": "Service;Delivery Center;Used Delivery Center;Demo Delivery Center;Hub",
+      "greaterArea": "Los Angeles",
+      "locationReferenceId": "a0g1Q000019tCfhQAE"
+    },
+    "isAtStudio": true,
+    "offers": {
+      "model": {
+        "prCode": "AIR",
+        "name": "Air"
+      },
+      "trim": {
+        "prCode": "PURE",
+        "name": "Pure"
+      },
+      "driveTrain": {
+        "prCode": "DV2W"
+      },
+      "modelYear": 2027,
+      "includeTaxAndFees": false,
+      "page": "INVENTORY_ORDER",
+      "destinationFee": 1500,
+      "documentationFee": 85,
+      "options": [],
+      "amtDueAtLeaseSign": 7442,
+      "leaseAmount": 942,
+      "leaseDownPayment": 6500,
+      "leaseTerm": 36,
+      "leaseMonthlyPayment": 942,
+      "discText": {
+        "LEASE_MONTHLY": "Assumes a vehicle price of $76,400 including destination for MY2027 and Air Pure RWD. Total capitalized cost of lease is only available if delivery is taken within 7 days of vehicle being available for delivery. Must take delivery by 11:59 PM ET on December 31, 2026. Security deposit waived. $7,442 as well as tax, title, license, registration, and fees due at signing. Lucid Credit $7,500 Offer excludes tax, title, license and other fees. Low mileage lease: 10,000 miles/year. Lessee is responsible for excess wear and mileage over 10,000 miles per year at $0.25/mile. Lucid Motors reserves the right to make changes to this offer at any time, including to the capital cost reduction and available pricing. Only available to U.S. customers. Other conditions and restrictions apply. This is not a commitment to lease. Offer available to well-qualified lessees only."
+      },
+      "creditsAppliedforlease": [
+        {
+          "name": "Lucid Credit",
+          "value": 7500,
+          "key": "LUCID_CREDIT"
+        }
+      ]
+    },
+    "credits": {
+      "lease": [
+        {
+          "key": "ORDER_DEPOSIT",
+          "value": 500,
+          "visible": false,
+          "apply": true,
+          "label": "Order deposit",
+          "disable": true,
+          "advOffer": false
+        },
+        {
+          "key": "HOME_CHARGE_ALLOWANCE",
+          "label": "Home Charge Allowance",
+          "value": 650,
+          "apply": false,
+          "disable": false,
+          "visible": true,
+          "availableVehicles": true,
+          "webCalc": false,
+          "configuratorCalc": false,
+          "advOffer": false,
+          "lookupCode": "HCA"
+        },
+        {
+          "key": "DEMO_DRIVE_CREDIT",
+          "label": "Demo Drive Credit",
+          "value": 1000,
+          "apply": false,
+          "disable": false,
+          "visible": true,
+          "availableVehicles": false,
+          "webCalc": true,
+          "configuratorCalc": false,
+          "advOffer": false,
+          "lookupCode": "DMC"
+        },
+        {
+          "key": "LUCID_CREDIT",
+          "label": "Lucid Credit",
+          "value": 7500,
+          "apply": true,
+          "disable": true,
+          "visible": true,
+          "availableVehicles": true,
+          "webCalc": true,
+          "configuratorCalc": true,
+          "advOffer": false,
+          "lookupCode": "LUC"
+        }
+      ],
+      "loan": [
+        {
+          "key": "ORDER_DEPOSIT",
+          "value": 500,
+          "visible": false,
+          "apply": true,
+          "label": "Order deposit",
+          "disable": true,
+          "advOffer": false
+        },
+        {
+          "key": "HOME_CHARGE_ALLOWANCE",
+          "label": "Home Charge Allowance",
+          "value": 650,
+          "apply": false,
+          "disable": false,
+          "visible": true,
+          "availableVehicles": true,
+          "webCalc": false,
+          "configuratorCalc": false,
+          "advOffer": false,
+          "lookupCode": "HCA"
+        },
+        {
+          "key": "DEMO_DRIVE_CREDIT",
+          "label": "Demo Drive Credit",
+          "value": 1000,
+          "apply": false,
+          "disable": false,
+          "visible": true,
+          "availableVehicles": false,
+          "webCalc": true,
+          "configuratorCalc": false,
+          "advOffer": false,
+          "lookupCode": "DMC"
+        }
+      ],
+      "cash": [
+        {
+          "key": "ORDER_DEPOSIT",
+          "value": 500,
+          "visible": false,
+          "apply": true,
+          "label": "Order deposit",
+          "disable": true,
+          "advOffer": false
+        },
+        {
+          "key": "HOME_CHARGE_ALLOWANCE",
+          "label": "Home Charge Allowance",
+          "value": 650,
+          "apply": false,
+          "disable": false,
+          "visible": true,
+          "availableVehicles": true,
+          "webCalc": false,
+          "configuratorCalc": false,
+          "advOffer": false,
+          "lookupCode": "HCA"
+        },
+        {
+          "key": "DEMO_DRIVE_CREDIT",
+          "label": "Demo Drive Credit",
+          "value": 1000,
+          "apply": false,
+          "disable": false,
+          "visible": true,
+          "availableVehicles": false,
+          "webCalc": true,
+          "configuratorCalc": false,
+          "advOffer": false,
+          "lookupCode": "DMC"
+        }
+      ]
+    },
+    "features": [],
+    "upgrades": [],
+    "zlList": "COUS,DEST_FEE,PURE,AIR,STD,L102,INT18,DV2W,RF00,AD01,AU01,12W2,EXT09M,EXT09,RENA,CCP00,PKG08,pure,WH22,air,SCL0",
+    "price": {
+      "value": 77900,
+      "currency": "USD",
+      "afterDiscountPrice": 77900
+    },
+    "isCPO": false,
+    "tags": {}
+  },
+  "checkoutData": {
+    "vin": "50EA1PGA7VA027833",
+    "model": "air",
+    "modelYear": "2027",
+    "trim": "Lucid Air Pure",
+    "bundle": "pure",
+    "shortcode": "IFBRGT",
+    "type": "New",
+    "location": "Los Angeles",
+    "availability": "AVAILABLE NOW",
+    "shortcodeCountryCode": "COUS",
+    "pricing": {
+      "currencyCode": "USD",
+      "addOns": {
+        "name": "Add-on",
+        "value": 5500,
+        "taxAmount": null,
+        "valueAfterTax": null
+      },
+      "subtotal": {
+        "name": "Subtotal",
+        "value": 76400,
+        "taxAmount": null,
+        "valueAfterTax": null
+      },
+      "fees": [
+        {
+          "name": "Destination Fee",
+          "value": 1500,
+          "taxAmount": 0,
+          "valueAfterTax": 1500,
+          "code": "DEST_FEE"
+        }
+      ],
+      "credits": [
+        {
+          "name": "RESERVATION_PAYMENT",
+          "value": 500,
+          "taxAmount": null,
+          "valueAfterTax": null
+        }
+      ],
+      "deposit": {
+        "name": "RESERVATION_PAYMENT",
+        "value": 500,
+        "taxAmount": null,
+        "valueAfterTax": null
+      },
+      "total": {
+        "name": "Total",
+        "value": 77400,
+        "taxAmount": null,
+        "valueAfterTax": null
+      }
+    },
+    "vehicleInfo": [
+      {
+        "label": "model",
+        "type": "LUCID_MODEL",
+        "description": "",
+        "code": "AIR",
+        "name": "Lucid Air",
+        "value": 0,
+        "availableFrom": null,
+        "availableFromPretty": null
+      },
+      {
+        "label": "variant",
+        "type": "LUCID_MODEL_VARIANT",
+        "description": "Up to 480 hp, rear-wheel drive with available all-wheel drive.",
+        "code": "PURE",
+        "name": "Lucid Air Pure",
+        "value": 70900,
+        "availableFrom": "1970-01-01",
+        "availableFromPretty": "Available Q1 1970"
+      },
+      {
+        "label": "edition",
+        "type": "LUCID_EDITION",
+        "description": "Standard Edition",
+        "code": "STD",
+        "name": "Standard Edition",
+        "value": 0,
+        "availableFrom": "1970-01-01",
+        "availableFromPretty": "Available Q1 1970"
+      },
+      {
+        "label": "drivetrain",
+        "type": "LUCID_DRIVETRAIN",
+        "description": "RWD Drivetrain",
+        "code": "DV2W",
+        "name": "Single Motor, Rear-Wheel Drive",
+        "value": 0,
+        "availableFrom": "1970-01-01",
+        "availableFromPretty": "Available Q1 1970"
+      },
+      {
+        "label": "color",
+        "type": "LUCID_EXT_COLOR",
+        "description": "Brilliant White Metallic Paint",
+        "code": "L102",
+        "name": "Stellar White Metallic",
+        "value": 1000,
+        "availableFrom": "1970-01-01",
+        "availableFromPretty": "Available Q1 1970"
+      },
+      {
+        "label": "appearance",
+        "type": "LUCID_APPEARANCE",
+        "description": "An optional exterior design look for Lucid Air with Stealth polished and painted finishes on exterior surfaces and trim for a more aggressive, yet understated look.",
+        "code": "EXT09M",
+        "name": "Pure Stealth with Aluminum Roof",
+        "value": 0,
+        "availableFrom": "1970-01-01",
+        "availableFromPretty": "Available Q1 1970"
+      },
+      {
+        "label": "look",
+        "type": "LUCID_TRIM",
+        "description": "An optional exterior design look for Lucid Air with Stealth polished and painted finishes on exterior surfaces and trim for a more aggressive, yet understated look.",
+        "code": "EXT09",
+        "name": "Stealth",
+        "value": 0,
+        "availableFrom": "1970-01-01",
+        "availableFromPretty": "Available Q1 1970"
+      },
+      {
+        "label": "roof",
+        "type": "LUCID_ROOF",
+        "description": "Full aluminum roof",
+        "code": "RF00",
+        "name": "Aluminum Roof",
+        "value": 0,
+        "availableFrom": "1970-01-01",
+        "availableFromPretty": "Available Q1 1970"
+      },
+      {
+        "label": "wheels",
+        "type": "LUCID_WHEELS",
+        "description": "19\u201d wheels equipped with all-season tires. All-season tires provide enhanced handling and versatility in most road and weather conditions.\nTire specifications: 245/45R19 Pirelli PZERO AS+",
+        "code": "WH22",
+        "name": "19\u201d Aero Range Stealth",
+        "value": 0,
+        "availableFrom": null,
+        "availableFromPretty": null
+      },
+      {
+        "label": "interior",
+        "type": "LUCID_INT_THEME",
+        "description": "PurLuxe Leather Alternative in Lucid Black and Graphite with Carbon Oak",
+        "code": "INT18",
+        "name": "Mojave PurLuxe Leather Alternative",
+        "value": 0,
+        "availableFrom": "1970-01-01",
+        "availableFromPretty": "Available Q1 1970"
+      },
+      {
+        "label": "features",
+        "contents": [
+          {
+            "type": "LUCID_UX",
+            "description": "An easy and intuitive way to control many vehicle functions by speaking, Lucid Assistant can be used to control navigation and audio systems, change the climate control, turn on heated seats, access the owner's manual, and more.",
+            "code": "LUX01",
+            "name": "Standard UX with Navigation",
+            "value": 0,
+            "availableFrom": "1970-01-01",
+            "availableFromPretty": "Available Q1 1970"
+          },
+          {
+            "type": "LUCID_DREAMDRIVE",
+            "description": "DreamDrive\u2122 with 3D Surround View Monitoring and Blind Spot Display",
+            "code": "AD01",
+            "name": "DreamDrive\u2122 Premium",
+            "value": 0,
+            "availableFrom": "1970-01-01",
+            "availableFromPretty": "Available Q1 1970"
+          },
+          {
+            "type": "LUCID_SOUNDSYSTEM",
+            "description": "Surreal Sound\u2122 Pro has been curated and developed especially for use in EVs, delivering clear, dynamic spatial audio through 21 speakers with minimal impact to performance or range. Surreal Sound Pro features the world's first automotive integration of Dolby Atmos, enveloping listeners with a rich, multi-directional audio experience.\n",
+            "code": "AU01",
+            "name": "Surreal Sound\u2122 Pro",
+            "value": 0,
+            "availableFrom": "1970-01-01",
+            "availableFromPretty": "Available Q1 1970"
+          },
+          {
+            "type": "LUCID_SEATING",
+            "description": "12-Way Power Heated Front Seats_test",
+            "code": "12W2",
+            "name": "12-Way Power Heated Front Seats",
+            "value": 0,
+            "availableFrom": "1970-01-01",
+            "availableFromPretty": "Available Q1 1970"
+          },
+          {
+            "type": "LUCID_PACKAGES",
+            "description": "Standard equipment offering without Comfort and Convenience Package",
+            "code": "CCP00",
+            "name": "Standard Exterior and Interior Features",
+            "value": 0,
+            "availableFrom": "1970-01-01",
+            "availableFromPretty": "Available Q1 1970"
+          },
+          {
+            "type": "VC_LCD_PKG_CODE",
+            "description": "A distinctive combination of Stealth exterior styling and Surreal Sound\u2122 Pro. Exclusive darkened finishes, 19\" Aero Range Stealth wheels, and immersive Dolby Atmos\u00ae audio through 21 speakers create a bold visual presence and an exceptional listening experience. ",
+            "code": "PKG08",
+            "name": "Stealth & Sound Package (19\" Wheels) ",
+            "value": 4500,
+            "availableFrom": "1970-01-01",
+            "availableFromPretty": "Available Q1 1970"
+          }
+        ]
+      }
+    ],
+    "additionalDisclaimers": [],
+    "images": {
+      "exterior": [
+        {
+          "imageUrl": "https://renderchain.lucidmotors.com/1280x960/filters:format(.webp)/filters:sharpen(1,0,false)/filters:quality(90)/renderchain/air/2025/pure/CAM_EXT_08/studio/3840-2880/AIR-PURE-STD-L102-SCL0-RF00-EXT09-WH22-INT18-AD01-RENA.png",
+          "angleId": "CAM_EXT_08",
+          "angleName": "3/4_Front_Angle"
+        },
+        {
+          "imageUrl": "https://renderchain.lucidmotors.com/1280x960/filters:format(.webp)/filters:sharpen(1,0,false)/filters:quality(90)/renderchain/air/2025/pure/CAM_EXT_09/studio/3840-2880/AIR-PURE-STD-L102-SCL0-RF00-EXT09-WH22-INT18-AD01-RENA.png",
+          "angleId": "CAM_EXT_09",
+          "angleName": "3/4_Rear_Closeup"
+        },
+        {
+          "imageUrl": "https://renderchain.lucidmotors.com/1280x960/filters:format(.webp)/filters:sharpen(1,0,false)/filters:quality(90)/renderchain/air/2025/pure/CAM_EXT_13/studio/3840-2880/AIR-PURE-STD-L102-SCL0-RF00-EXT09-WH22-INT18-AD01-RENA.png",
+          "angleId": "CAM_EXT_13",
+          "angleName": "Top_Roof_View"
+        },
+        {
+          "imageUrl": "https://renderchain.lucidmotors.com/1280x960/filters:format(.webp)/filters:sharpen(1,0,false)/filters:quality(90)/renderchain/air/2025/pure/CAM_EXT_15/studio/3840-2880/AIR-PURE-STD-L102-SCL0-RF00-EXT09-WH22-INT18-AD01-RENA.png",
+          "angleId": "CAM_EXT_15",
+          "angleName": "Trunk"
+        },
+        {
+          "imageUrl": "https://renderchain.lucidmotors.com/1280x960/filters:format(.webp)/filters:sharpen(1,0,false)/filters:quality(90)/renderchain/air/2025/pure/CAM_EXT_16/studio/3840-2880/AIR-PURE-STD-L102-SCL0-RF00-EXT09-WH22-INT18-AD01-RENA.png",
+          "angleId": "CAM_EXT_16",
+          "angleName": "Frunk"
+        },
+        {
+          "imageUrl": "https://renderchain.lucidmotors.com/1280x960/filters:format(.webp)/filters:sharpen(1,0,false)/filters:quality(90)/renderchain/air/2025/pure/CAM_EXT_07/studio/3840-2880/AIR-PURE-STD-L102-SCL0-RF00-EXT09-WH22-INT18-AD01-RENA.png",
+          "angleId": "CAM_EXT_07",
+          "angleName": "3/4_Rear_Left"
+        },
+        {
+          "imageUrl": "https://renderchain.lucidmotors.com/1280x960/filters:format(.webp)/filters:sharpen(1,0,false)/filters:quality(90)/renderchain/air/2025/pure/CAM_EXT_04/studio/3840-2880/AIR-PURE-STD-L102-SCL0-RF00-EXT09-WH22-INT18-AD01-RENA.png",
+          "angleId": "CAM_EXT_04",
+          "angleName": "CAM_EXT_04"
+        },
+        {
+          "imageUrl": "https://renderchain.lucidmotors.com/1280x960/filters:format(.webp)/filters:sharpen(1,0,false)/filters:quality(90)/renderchain/air/2025/pure/CAM_EXT_01/studio/3840-2880/AIR-PURE-STD-L102-SCL0-RF00-EXT09-WH22-INT18-AD01-RENA.png",
+          "angleId": "CAM_EXT_01",
+          "angleName": "Closeup_Wheels"
+        }
+      ],
+      "interior": [
+        {
+          "imageUrl": "https://renderchain.lucidmotors.com/1280x960/filters:format(.webp)/filters:sharpen(1,0,false)/filters:quality(90)/renderchain/air/2025/pure/CAM_INT_15/studio/3840-2880/AIR-PURE-STD-RF00-INT18-AD01-AU01-12W2-CCP00-RENA-COUS.png",
+          "angleId": "CAM_INT_15",
+          "angleName": "Front_dash"
+        },
+        {
+          "imageUrl": "https://renderchain.lucidmotors.com/1280x960/filters:format(.webp)/filters:sharpen(1,0,false)/filters:quality(90)/renderchain/air/2025/pure/CAM_INT_13/studio/3840-2880/AIR-PURE-STD-RF00-INT18-AD01-AU01-12W2-CCP00-RENA-COUS.png",
+          "angleId": "CAM_INT_13",
+          "angleName": "Front_Seats"
+        },
+        {
+          "imageUrl": "https://renderchain.lucidmotors.com/1280x960/filters:format(.webp)/filters:sharpen(1,0,false)/filters:quality(90)/renderchain/air/2025/pure/CAM_INT_10/studio/3840-2880/AIR-PURE-STD-RF00-INT18-AD01-AU01-12W2-CCP00-RENA-COUS.png",
+          "angleId": "CAM_INT_10",
+          "angleName": "Rear_Seats"
+        },
+        {
+          "imageUrl": "https://renderchain.lucidmotors.com/1280x960/filters:format(.webp)/filters:sharpen(1,0,false)/filters:quality(90)/renderchain/air/2025/pure/CAM_INT_09/studio/3840-2880/AIR-PURE-STD-RF00-INT18-AD01-AU01-12W2-CCP00-RENA-COUS.png",
+          "angleId": "CAM_INT_09",
+          "angleName": "Interior_Rearview"
+        },
+        {
+          "imageUrl": "https://renderchain.lucidmotors.com/1280x960/filters:format(.webp)/filters:sharpen(1,0,false)/filters:quality(90)/renderchain/air/2025/pure/CAM_INT_03/studio/3840-2880/AIR-PURE-STD-RF00-INT18-AD01-AU01-12W2-CCP00-RENA-COUS.png",
+          "angleId": "CAM_INT_03",
+          "angleName": "Front_Seats"
+        }
+      ]
+    },
+    "advertisedCredits": {
+      "lease": [],
+      "loan": [],
+      "cash": []
+    }
+  },
+  "isExpiredShortCode": false
+}

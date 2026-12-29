@@ -12,8 +12,13 @@
 		reportClientError
 	} from '#lib/api/client.ts';
 	import {
+		dealerKindLabel,
 		isDirect,
+		isHub,
+		isLocalVehicle,
 		isPdfUrl,
+		isVisitableDealer,
+		locatedCityLabel,
 		safeHttpUrl,
 		vehicleDisclaimer,
 		vehicleDisclaimerSource
@@ -27,7 +32,14 @@
 		type UiVehicle,
 		type UiVinDetail
 	} from '#lib/api/types.ts';
-	import { delta, miles, money, timestamp, updatedAgo } from '#lib/format/format.ts';
+	import {
+		delta,
+		miles,
+		money,
+		phone as formatPhone,
+		timestamp,
+		updatedAgo
+	} from '#lib/format/format.ts';
 	import {
 		STATUS_LABEL,
 		effectivePrice,
@@ -239,12 +251,27 @@
 		const city = dInfo.city ?? v.dealer.city;
 		const state = dInfo.state ?? v.dealer.state;
 		const zip = dInfo.zip ?? v.dealer.zip;
-		const address = [street, city, state, zip].filter(Boolean).join(', ');
+		const site = {
+			kind: dInfo.kind ?? v.dealer.kind,
+			isSynthetic: Boolean(dInfo.isSynthetic && v.dealer.isSynthetic),
+			address: street,
+			city,
+			state,
+			geo: dInfo.geo ?? v.dealer.geo
+		};
+		// A HUB is a non-public staging site: no address, no Directions, no distance.
+		const hub = isHub(site);
+		const place = !hub && (isVisitableDealer(site) || !direct);
+		const address = place ? [street, city, state, zip].filter(Boolean).join(', ') : '';
 		const extraFacts = (info?.sections.Dealer ?? []).filter(
 			(it) => !['name', 'address', 'phone', 'website'].includes(it.label.toLowerCase())
 		);
 		return {
-			name: dInfo.name || v.dealer.name,
+			name: hub ? `${v.make} Direct` : dInfo.name || v.dealer.name,
+			heading: hub ? 'Seller' : dealerKindLabel(site, direct),
+			hub,
+			place,
+			located: locatedCityLabel(site),
 			street,
 			address,
 			phone: dInfo.phone ?? v.dealer.phone,
@@ -255,7 +282,7 @@
 	});
 
 	const mapsHref = $derived(
-		!direct && dealer && dealer.address
+		dealer && dealer.place && dealer.address
 			? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([dealer.name, dealer.address].filter(Boolean).join(', '))}`
 			: null
 	);
@@ -273,7 +300,11 @@
 	const windowStickerIsPdf = $derived(isPdfUrl(windowStickerUrl));
 
 	// Distance is relative to the search's ZIP, so a vehicle-only link shows none.
-	const distanceFrom = $derived(!standalone && results ? results.query.zip : null);
+	const distanceFrom = $derived(
+		!standalone && results && v && isLocalVehicle(v, results.query.radius)
+			? results.query.zip
+			: null
+	);
 	const capturedAt = $derived.by(() => {
 		if (!v) return null;
 		const l = results?.loads[v.modelKey];
@@ -289,7 +320,12 @@
 
 	function isStrongPricingRow(label: string): boolean {
 		const lower = label.toLowerCase();
-		return lower === 'msrp' || lower === 'total msrp' || lower === 'dealer price';
+		return (
+			lower === 'msrp' ||
+			lower === 'total msrp' ||
+			lower === 'dealer price' ||
+			lower === 'direct price'
+		);
 	}
 
 	function rowTone(label: string, value: string): 'save' | 'markup' | undefined {
@@ -571,10 +607,13 @@
 
 							{#if dealer}
 								<section class="sec" aria-labelledby="sec-dealer">
-									<h3 id="sec-dealer" class="sec-h">{direct ? 'Seller' : 'Dealer'}</h3>
+									<h3 id="sec-dealer" class="sec-h">{dealer.heading}</h3>
 									<p class="display text-[1.0625rem] leading-snug font-semibold">{dealer.name}</p>
-									{#if direct}
+									{#if direct && !dealer.place}
 										<p class="text-[0.8125rem] text-ink-2">Direct delivery from manufacturer</p>
+										{#if dealer.located}<p class="text-[0.8125rem] text-ink-2">
+												{dealer.located}
+											</p>{/if}
 									{:else if dealer.address}
 										<p class="text-[0.8125rem] text-ink-2">
 											{dealer.address}{#if !dealer.street && (dealer.precision === 'ZIP' || dealer.precision === 'CITY')}<span
@@ -592,7 +631,7 @@
 													class="font-semibold text-ink-2 underline underline-offset-4"
 													href="tel:{dealer.phone.replace(/\D/g, '')}"
 												>
-													{dealer.phone}
+													{formatPhone(dealer.phone)}
 												</a>{/if}
 										</p>
 									{/if}

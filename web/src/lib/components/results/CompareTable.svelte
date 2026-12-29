@@ -1,7 +1,13 @@
 <script lang="ts">
 	import ArrowDown from '@lucide/svelte/icons/arrow-down';
 	import ArrowUp from '@lucide/svelte/icons/arrow-up';
-	import { isDirect, vehicleDisclaimer, vehicleDisclaimerSource } from '#lib/api/mappers.ts';
+	import {
+		isDirect,
+		isLocalVehicle,
+		locatedCityLabel,
+		vehicleDisclaimer,
+		vehicleDisclaimerSource
+	} from '#lib/api/mappers.ts';
 	import type { SortKey } from '#lib/api/types.ts';
 	import { miles, money } from '#lib/format/format.ts';
 	import { effectivePrice, useResults } from '#lib/state/results.svelte.ts';
@@ -19,6 +25,9 @@
 	// Cross-shopping: name the make so rows from different brands read apart without color codes.
 	const multi = $derived(results.query.models.length > 1);
 	const allDirect = $derived(results.sorted.length > 0 && results.sorted.every(isDirect));
+	const anyLocalDirect = $derived(
+		results.sorted.some((v) => isLocalVehicle(v, results.query.radius))
+	);
 	const allNoVin = $derived(
 		results.sorted.length > 0 && results.sorted.every((v) => v.vin == null)
 	);
@@ -44,7 +53,7 @@
 		{
 			id: 'dealer',
 			sort: 'distance',
-			label: allDirect ? 'Seller' : 'Dealer · Distance',
+			label: allDirect ? (anyLocalDirect ? 'Location · Distance' : 'Seller') : 'Dealer · Distance',
 			width: '26%'
 		},
 		{
@@ -128,7 +137,7 @@
 						{@const rowMeta = results.metaFor(v.modelKey)}
 						{@const rowDisclaimer = vehicleDisclaimer(v, rowMeta)}
 						{@const rowDisclaimerSource = vehicleDisclaimerSource(v, rowMeta)}
-						{@const direct = isDirect(v)}
+						{@const local = isLocalVehicle(v, results.query.radius)}
 						<tr class="group" onclick={() => (results.selected = v)}>
 							<td class="col-star w-11"><StarButton vehicle={v} /></td>
 							<td class="col-vehicle">
@@ -196,9 +205,13 @@
 							</td>
 							<td class="col-status text-ink-2"><Availability vehicle={v} /></td>
 							<td class="col-dealer">
-								<span class="block truncate font-medium">{v.dealer.name}</span>
-								{#if direct}
-									<span class="block truncate text-ink-3">Direct delivery</span>
+								<span class="block truncate font-medium">
+									{local ? v.dealer.name : `${v.make} Direct`}
+								</span>
+								{#if !local}
+									<span class="block truncate text-ink-3">
+										{locatedCityLabel(v.dealer) ?? 'Direct delivery'}
+									</span>
 								{:else}
 									<span class="num block truncate text-ink-3">
 										{miles(v.distanceMiles)}{v.dealer.city ? ` · ${v.dealer.city}` : ''}

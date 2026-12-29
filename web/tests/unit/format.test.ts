@@ -24,6 +24,7 @@ import {
 	formatPriceRange,
 	miles,
 	money,
+	phone,
 	plural,
 	shortDate,
 	timestamp,
@@ -67,6 +68,17 @@ describe('format', () => {
 		expect(miles(10)).toBe('10.0 mi');
 		expect(miles(null)).toBe('N/A');
 		expect(miles(Number.NaN)).toBe('N/A');
+	});
+
+	it('formats US/NANP phone numbers cleanly and preserves non-NANP strings', () => {
+		expect(phone('+13103263973')).toBe('(310) 326-3973');
+		expect(phone('3103263973')).toBe('(310) 326-3973');
+		expect(phone('1-888-555-0199')).toBe('(888) 555-0199');
+		expect(phone('(310) 326-3973')).toBe('(310) 326-3973');
+		expect(phone('  +44 20 7946 0958  ')).toBe('+44 20 7946 0958');
+		expect(phone(null)).toBe('');
+		expect(phone(undefined)).toBe('');
+		expect(phone('')).toBe('');
 	});
 
 	it('formats ISO dates without timezone shift and rejects invalid dates', () => {

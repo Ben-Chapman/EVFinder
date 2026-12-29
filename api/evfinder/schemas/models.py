@@ -49,6 +49,9 @@ ColorFamily = Literal[
 ]
 Drivetrain = Literal["AWD", "RWD", "FWD", "4WD", "UNKNOWN"]
 AvailabilityStatus = Literal["IN_STOCK", "IN_TRANSIT", "IN_PRODUCTION", "UNKNOWN"]
+# Manufacturer-operated location type for direct-sales makes; omitted for franchised dealers.
+# HUB marks non-public storage/PDI sites whose street address the maker does not publish.
+DealerKind = Literal["DELIVERY_CENTER", "STUDIO", "SERVICE_CENTER", "SHOWROOM", "HUB"]
 Section = Literal[
     "Pricing",
     "Performance",
@@ -76,6 +79,7 @@ class Dealer(Wire):
     zip: str | None = _omit()
     phone: str | None = _omit()
     website_url: str | None = _omit()
+    kind: DealerKind | None = _omit()
     geo: Geo
 
 
@@ -213,6 +217,9 @@ class InventoryMeta(Wire):
     fetched_at: datetime
     source: str
     origin: SearchOrigin | None = _omit()
+    # False when the maker's search ignores distance (regional delivery), so vehicles were not
+    # clipped to ``query.radius``. Omitted (treat as True) for radius-filtered makes.
+    radius_applied: bool | None = _omit()
 
 
 class InventoryResponse(Wire):

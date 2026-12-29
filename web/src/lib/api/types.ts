@@ -92,6 +92,8 @@ export type Drivetrain = Vehicle['drivetrain'];
 export type AvailabilityStatus = Availability['status'];
 export type Lifecycle = CatalogModelOut['lifecycle'];
 export type GeoPrecision = Geo['precision'];
+/** Direct-sales site role from the API; null/absent for franchised dealers. */
+export type DealerKind = NonNullable<Dealer['kind']>;
 
 export type View = 'table' | 'builds' | 'map' | 'dealers';
 export type SortKey =
@@ -180,6 +182,10 @@ export interface UiDealer {
 	phone: string | null;
 	websiteUrl: string | null;
 	geo: { lat: number; lon: number; precision: GeoPrecision } | null;
+	/** Direct-sales site role (Studio, Delivery Center, HUB, ...); null for franchised dealers. */
+	kind?: DealerKind | null;
+	/** True for the placeholder `{Make} Direct` built when a direct vehicle names no site. */
+	isSynthetic?: boolean;
 }
 
 export interface UiVehicle {

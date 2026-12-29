@@ -98,7 +98,7 @@ test.describe('Mercedes-Benz core E2E journeys', () => {
 			const mbIdx = makeNames.indexOf('Mercedes-Benz');
 			const vwIdx = makeNames.indexOf('Volkswagen');
 			expect(kiaIdx).toBeGreaterThanOrEqual(0);
-			expect(mbIdx).toBe(kiaIdx + 1);
+			expect(mbIdx).toBeGreaterThan(kiaIdx);
 			expect(vwIdx).toBeGreaterThan(mbIdx);
 
 			await makesRail.getByRole('button', { name: /^Mercedes-Benz/ }).click();

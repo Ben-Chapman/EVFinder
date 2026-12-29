@@ -6,7 +6,7 @@
 	import X from '@lucide/svelte/icons/x';
 	import { trackComparatorOpen } from '#lib/analytics/plausible.ts';
 	import { cachedVinDetail, loadVinDetail } from '#lib/api/client.ts';
-	import { isDirect } from '#lib/api/mappers.ts';
+	import { isDirect, isLocalVehicle, locatedCityLabel } from '#lib/api/mappers.ts';
 	import type { UiVehicle, UiVinDetail } from '#lib/api/types.ts';
 	import { delta, miles, money } from '#lib/format/format.ts';
 	import { effectivePrice, priceDelta, useResults } from '#lib/state/results.svelte.ts';
@@ -76,7 +76,10 @@
 		const prices = comparablePrices
 			? list.map((v) => v.pricing.advertised).filter((p): p is number => p != null)
 			: [];
-		const dists = list.map((v) => v.distanceMiles).filter((d): d is number => d != null);
+		const dists = list
+			.filter((v) => isLocalVehicle(v, results.query.radius))
+			.map((v) => v.distanceMiles)
+			.filter((d): d is number => d != null);
 		const ranges = list.map(rangeOf).filter((r): r is number => r != null);
 		const minPrice = prices.length > 1 ? Math.min(...prices) : null;
 		const maxPrice = prices.length > 1 ? Math.max(...prices) : null;
@@ -132,11 +135,20 @@
 		},
 		{ label: 'Interior', cell: (v) => v.interiorColor ?? 'Not listed' },
 		{ label: 'Status', cell: () => '' },
-		{ label: 'Dealer', cell: (v) => v.dealer.name },
+		{
+			label: 'Dealer',
+			cell: (v) => (isLocalVehicle(v, results.query.radius) ? v.dealer.name : `${v.make} Direct`)
+		},
 		{
 			label: 'Distance',
-			cell: (v) => (isDirect(v) ? 'Direct delivery' : miles(v.distanceMiles)),
-			best: (v) => best.dist != null && v.distanceMiles === best.dist
+			cell: (v) =>
+				isLocalVehicle(v, results.query.radius)
+					? miles(v.distanceMiles)
+					: (locatedCityLabel(v.dealer) ?? 'Direct delivery'),
+			best: (v) =>
+				isLocalVehicle(v, results.query.radius) &&
+				best.dist != null &&
+				v.distanceMiles === best.dist
 		},
 		{ label: 'VIN', cell: (v) => v.vin ?? `${v.id.slice(0, 8)}…` }
 	];

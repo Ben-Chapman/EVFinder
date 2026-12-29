@@ -28,6 +28,7 @@ from evfinder.core.validation import ListingIdFormat
 from evfinder.schemas.models import (
     Attribution,
     AvailabilityStatus,
+    DealerKind,
     DetailItem,
     DetailMedia,
     Drivetrain,
@@ -145,7 +146,9 @@ class AdapterCapabilities:
     # VINs, "hex32" for Rivian-style 32-char hex configIds or VINs).
     listing_id_format: ListingIdFormat = "vin"
     # True when upstream search depends only on the searcher ZIP (e.g. direct delivery) rather than
-    # search radius, so all radii share a single cache bucket.
+    # search radius. All radii then share a single cache bucket, and radius filtering
+    # (``normalize_inventory``, ``filter_response_by_radius``) keeps every vehicle regardless of
+    # distance and emits ``InventoryMeta.radius_applied = False``.
     radius_independent: bool = False
     # Non-200 HTTP statuses (e.g. Rivian's HTTP 400 NO_DC) that InventoryService should pass to
     # the adapter's next_requests/parse hooks instead of immediately treating as upstream failure.
@@ -177,6 +180,7 @@ class RawDealer:
     website_url: str | None = None
     lat: float | None = None
     lon: float | None = None
+    kind: DealerKind | None = None
 
 
 @dataclass(frozen=True, slots=True)

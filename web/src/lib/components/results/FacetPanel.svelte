@@ -4,7 +4,7 @@
 	import Check from '@lucide/svelte/icons/check';
 	import ChevronDown from '@lucide/svelte/icons/chevron-down';
 	import TriangleAlert from '@lucide/svelte/icons/triangle-alert';
-	import { isDirect } from '#lib/api/mappers.ts';
+	import { isLocalVehicle } from '#lib/api/mappers.ts';
 	import type { AvailabilityStatus, UiVehicle } from '#lib/api/types.ts';
 	import { count, formatPriceRange, miles, money } from '#lib/format/format.ts';
 	import { catalog } from '#lib/state/catalog.svelte.ts';
@@ -12,7 +12,7 @@
 		FAMILY_ORDER,
 		FAMILY_SWATCH,
 		STATUS_LABEL,
-		dealerKey,
+		groupKey,
 		useResults,
 		type FacetKey
 	} from '#lib/state/results.svelte.ts';
@@ -64,14 +64,23 @@
 	const interiors = $derived(byModel((v) => v.interiorColor));
 	const trims = $derived(byModel((v) => v.trim));
 	const dealers = $derived.by(() => {
-		const map = new Map<string, UiVehicle>();
-		for (const v of results.all) if (!map.has(dealerKey(v))) map.set(dealerKey(v), v);
-		return [...map.entries()].sort(
-			(a, b) => (a[1].distanceMiles ?? Infinity) - (b[1].distanceMiles ?? Infinity)
-		);
+		const map = new Map<string, { lead: UiVehicle; distance: number | null }>();
+		for (const v of results.all) {
+			const k = groupKey(v, results.query.radius);
+			const local = isLocalVehicle(v, results.query.radius);
+			const dist = local ? v.distanceMiles : null;
+			const cur = map.get(k);
+			if (!cur) map.set(k, { lead: v, distance: dist });
+			else if (dist != null && (cur.distance == null || dist < cur.distance)) cur.distance = dist;
+		}
+		return [...map.entries()]
+			.sort((a, b) => (a[1].distance ?? Infinity) - (b[1].distance ?? Infinity))
+			.map(([k, entry]): [string, UiVehicle] => [k, entry.lead]);
 	});
+	// A lone delivery bucket has nothing to choose between; a lone dealer or Studio/DC is still worth showing.
 	const showDealerFacet = $derived(
-		dealers.length > 1 || (dealers.length === 1 && !isDirect(dealers[0][1]))
+		dealers.length > 1 ||
+			(dealers.length === 1 && isLocalVehicle(dealers[0][1], results.query.radius))
 	);
 	const bounds = $derived(results.priceBounds);
 	const priceSummary = $derived(
@@ -341,12 +350,13 @@
 	{#if showDealerFacet}
 		{#snippet dealerBody()}
 			{#each showAllDealers ? dealers : dealers.slice(0, 8) as [key, v] (key)}
+				{@const local = isLocalVehicle(v, results.query.radius)}
 				{@render option(
 					'dealers',
 					key,
-					v.dealer.name,
+					local ? v.dealer.name : `${v.make} Direct`,
 					undefined,
-					isDirect(v) ? 'Direct delivery' : `${v.make} · ${miles(v.distanceMiles)}`
+					local ? `${v.make} · ${miles(v.distanceMiles)}` : 'Direct delivery'
 				)}
 			{/each}
 			{#if dealers.length > 8}

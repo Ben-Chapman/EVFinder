@@ -41,6 +41,7 @@ from evfinder.core.observability import DriftTracker, MetricsRecorder, emit_even
 from evfinder.normalize.geo import GeoResolver
 from evfinder.normalize.pipeline import (
     filter_response_by_radius,
+    meta_radius_applied,
     normalize_inventory,
     resolve_search_origin,
 )
@@ -206,6 +207,7 @@ class InventoryService:
                     fetched_at=now,
                     source=make.slug,
                     origin=resolve_search_origin(self._geo_resolver, zip_code),
+                    radius_applied=meta_radius_applied(adapter.capabilities),
                 ),
             )
             return InventoryResult(

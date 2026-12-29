@@ -3860,6 +3860,100 @@
         }
       }
     },
+    "2027-lucid-air-1": {
+      "sourceSha256": "748fb59659af0c9035eb8f659fe454ca1ec9a3eb4323171777e9c27452ebcf53",
+      "renditions": {
+        "480": {
+          "avif": {
+            "sha256": "7bce58c68d4c1126ab12cafb6882cca63370a4aec9dab112dd3369a195824dc0",
+            "bytes": 12915,
+            "quality": 60,
+            "ssim2": 76.43
+          },
+          "webp": {
+            "sha256": "ea2402d67238202a3bcdd2dbe748a4d32671d919914b4a704d0f18c649f939b8",
+            "bytes": 15052,
+            "quality": 75,
+            "ssim2": 72.98
+          }
+        },
+        "960": {
+          "avif": {
+            "sha256": "ee7d2b374ba8a1fac4ad05bc6bc89030ea86e165738fc22172f99b626e3ccaac",
+            "bytes": 38998,
+            "quality": 60,
+            "ssim2": 76.54
+          },
+          "webp": {
+            "sha256": "8542e7fbee47691667312a1dda436ec98190079253feb116b7682eb2b66c687b",
+            "bytes": 51542,
+            "quality": 79,
+            "ssim2": 73.15
+          }
+        },
+        "1600": {
+          "avif": {
+            "sha256": "386472cd553aa1eef8918a376f79a2e2890b869a91be85d4a6eb92b9ffc2003b",
+            "bytes": 75071,
+            "quality": 59,
+            "ssim2": 75.13
+          },
+          "webp": {
+            "sha256": "873d20928a236d149cc641dbc3443eac20047564c465a920f3f1404bd674cfad",
+            "bytes": 106946,
+            "quality": 80,
+            "ssim2": 72.05
+          }
+        }
+      }
+    },
+    "2027-lucid-gravity-1": {
+      "sourceSha256": "30ce6d1436a00d40cc21c0c641a2a1a83d6d856e0cce82d1625e39a3f57346ed",
+      "renditions": {
+        "480": {
+          "avif": {
+            "sha256": "c2ac58fbad585e8b72c31a373ed2430bc85b420a360553c5f50140361617f12a",
+            "bytes": 13388,
+            "quality": 59,
+            "ssim2": 75.91
+          },
+          "webp": {
+            "sha256": "8da1eb39c35a6411884845436f1b64f7e01c1cad25077dbcb3845615eff302a1",
+            "bytes": 15834,
+            "quality": 66,
+            "ssim2": 72.46
+          }
+        },
+        "960": {
+          "avif": {
+            "sha256": "d50fae3747830bb4be56b3df4eb3ec29bab7b8428f9379308bb422e589b754f9",
+            "bytes": 37622,
+            "quality": 58,
+            "ssim2": 76.22
+          },
+          "webp": {
+            "sha256": "eb4fbbe4196bfd9a445627575644c620177830f240ecfa0d58007a90bdd5bea4",
+            "bytes": 48244,
+            "quality": 74,
+            "ssim2": 72.39
+          }
+        },
+        "1600": {
+          "avif": {
+            "sha256": "ce463f14b6376300699bf7075782856087aab7dd8e740d0f7c72317e52a3c70e",
+            "bytes": 77612,
+            "quality": 58,
+            "ssim2": 76.69
+          },
+          "webp": {
+            "sha256": "543b37a18f8683a40b0108507214e6913ea7fc729cd112418090fcc3423997c1",
+            "bytes": 107188,
+            "quality": 78,
+            "ssim2": 72.58
+          }
+        }
+      }
+    },
     "2027-mercedes-benz-amg-gt-4-door-electric-1": {
       "sourceSha256": "05f63627bf3feaf3a041f88a6eacc98096c98b330c653a45ac509285f120549d",
       "renditions": {

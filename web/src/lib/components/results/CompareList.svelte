@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { isDirect } from '#lib/api/mappers.ts';
+	import { compactCityLabel, isLocalVehicle, locatedCityLabel } from '#lib/api/mappers.ts';
 	import { miles, money } from '#lib/format/format.ts';
 	import { effectivePrice, useResults } from '#lib/state/results.svelte.ts';
 	import { plainName } from '#lib/url/codec.ts';
@@ -27,7 +27,10 @@
 {:else}
 	<ul class="mt-2 grid grid-cols-1 gap-1.5" aria-label="Vehicles">
 		{#each results.sorted.slice(0, limit) as v (v.id)}
-			{@const direct = isDirect(v)}
+			{@const local = isLocalVehicle(v, results.query.radius)}
+			{@const site = local ? v.dealer.name : `${v.make} Direct`}
+			{@const delivered = locatedCityLabel(v.dealer) ?? 'Direct delivery'}
+			{@const compactDelivered = compactCityLabel(v.dealer) ?? 'Direct delivery'}
 			<li class="row relative rounded-[10px] bg-surface">
 				<button
 					type="button"
@@ -35,9 +38,9 @@
 					aria-label="{v.modelYear} {v.make} {plainName(v.model)} {v.trim ?? ''}{v.drivetrain !==
 					'UNKNOWN'
 						? ` ${v.drivetrain}`
-						: ''}, {v.exteriorColor ?? ''}, {money(effectivePrice(v))}, {v.dealer.name}{direct
-						? ', Direct delivery'
-						: `, ${miles(v.distanceMiles)}`}. Open details"
+						: ''}, {v.exteriorColor ?? ''}, {money(effectivePrice(v))}, {site}{local
+						? `, ${miles(v.distanceMiles)}`
+						: `, ${delivered}`}. Open details"
 					onclick={() => (results.selected = v)}
 				></button>
 				<div class="pointer-events-none grid grid-cols-1 gap-[3px] py-2.5 pr-12 pl-3">
@@ -70,8 +73,14 @@
 					<p class="flex items-center gap-1.5 text-[0.8125rem] text-ink-2">
 						<Availability vehicle={v} />
 						<span class="shrink-0 text-ink-3">·</span>
-						<span class="min-w-0 truncate">{v.dealer.name}</span>
-						{#if !direct}<span class="num shrink-0 text-ink-3">{miles(v.distanceMiles)}</span>{/if}
+						{#if local}
+							<span class="min-w-0 truncate">{site}</span>
+							<span class="num shrink-0 text-ink-3">{miles(v.distanceMiles)}</span>
+						{:else}
+							<span class="shrink-0">{site}</span>
+							<span class="shrink-0 text-ink-3">·</span>
+							<span class="min-w-0 truncate text-ink-3">{compactDelivered}</span>
+						{/if}
 					</p>
 				</div>
 				<div class="absolute top-1/2 right-1 z-[1] -translate-y-1/2">

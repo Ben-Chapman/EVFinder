@@ -424,6 +424,25 @@
         "geo": {
           "$ref": "#/$defs/Geo"
         },
+        "kind": {
+          "anyOf": [
+            {
+              "enum": [
+                "DELIVERY_CENTER",
+                "STUDIO",
+                "SERVICE_CENTER",
+                "SHOWROOM",
+                "HUB"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Kind"
+        },
         "name": {
           "title": "Name",
           "type": "string"
@@ -686,6 +705,18 @@
             }
           ],
           "default": null
+        },
+        "radiusApplied": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Radiusapplied"
         },
         "returned": {
           "title": "Returned",

@@ -1,0 +1,9 @@
+{
+  "statusCode": 404,
+  "errorCode": "VEHICLE_NOT_FOUND",
+  "message": "Vehicle is not available in inventory",
+  "details": {
+    "vehicleUuid": "000000000000000000000000",
+    "type": "new"
+  }
+}

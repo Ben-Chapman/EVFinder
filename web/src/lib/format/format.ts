@@ -66,6 +66,18 @@ export function delta(n: number): string {
 export const miles = (n: number | null | undefined): string =>
 	n == null || !Number.isFinite(n) ? 'N/A' : `${(Math.round(n * 10) / 10).toFixed(1)} mi`;
 
+/** Format US/NANP 10-digit (or +1 11-digit) phone numbers as "(XXX) XXX-XXXX". */
+export function phone(raw: string | null | undefined): string {
+	if (!raw) return '';
+	const trimmed = raw.trim();
+	const digits = trimmed.replace(/\D/g, '');
+	const ten = digits.length === 11 && digits.startsWith('1') ? digits.slice(1) : digits;
+	if (ten.length === 10) {
+		return `(${ten.slice(0, 3)}) ${ten.slice(3, 6)}-${ten.slice(6)}`;
+	}
+	return trimmed;
+}
+
 /** "Jun 30 2026" from the ISO date part only, so the day never shifts across timezones. */
 export function date(iso: string | null | undefined): string {
 	if (!iso) return '';

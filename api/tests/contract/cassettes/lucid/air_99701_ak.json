@@ -1,0 +1,4042 @@
+{
+  "data": [
+    {
+      "uuid": "6a47d5b27d0ba18da129858a",
+      "titleStatus": "New",
+      "batchNumber": "0000075848",
+      "lastPublishedAction": null,
+      "VIN": "50EA1TEA7VA009036",
+      "category": "Inventory",
+      "subCategory": "Available",
+      "shortCode": "CFI9MA",
+      "salesStatus": null,
+      "availability": "AVAILABLE IN 2 WEEKS",
+      "model": {
+        "typeId": "LUCID_MODEL",
+        "sapCode": "AIR",
+        "zlCode": "AIR",
+        "technicalName": "Air Touring"
+      },
+      "modelVariant": {
+        "typeId": "LUCID_MODEL_VARIANT",
+        "sapCode": "AT",
+        "zlCode": "AT",
+        "technicalName": "Touring"
+      },
+      "color": {
+        "typeId": "LUCID_EXT_COLOR",
+        "sapCode": "L901",
+        "zlCode": "L901",
+        "technicalName": "Infinite Black"
+      },
+      "interior": {
+        "typeId": "LUCID_INT_THEME",
+        "sapCode": "INT18",
+        "zlCode": "INT18",
+        "technicalName": "Mojave PurLuxe Core"
+      },
+      "wheels": {
+        "typeId": "LUCID_WHEELS",
+        "zlCode": "WH00",
+        "technicalName": "19 Aero Range",
+        "sapCode": "WH00"
+      },
+      "roof": {
+        "typeId": "LUCID_ROOF",
+        "sapCode": "RF00",
+        "zlCode": "RF00",
+        "technicalName": "Aluminum"
+      },
+      "look": {
+        "typeId": "LUCID_TRIM",
+        "sapCode": "EXT02",
+        "zlCode": "EXT02",
+        "technicalName": "Platinum"
+      },
+      "motorDrive": {
+        "typeId": "LUCID_DRIVETRAIN",
+        "sapCode": "DV4W",
+        "zlCode": "DV4W",
+        "technicalName": "DM-AWD"
+      },
+      "edition": {
+        "typeId": "LUCID_EDITION",
+        "sapCode": "STD",
+        "zlCode": "STD",
+        "technicalName": " Standard Edition"
+      },
+      "country": {
+        "typeId": "LUCID_COUNTRY",
+        "sapCode": "COUS",
+        "zlCode": "COUS",
+        "technicalName": "United States"
+      },
+      "region": {
+        "typeId": "LUCID_REGION",
+        "sapCode": "RENA",
+        "zlCode": "RENA",
+        "technicalName": "North America"
+      },
+      "seating": {
+        "typeId": "LUCID_SEATING",
+        "sapCode": "12W2",
+        "zlCode": "12W2",
+        "technicalName": "12-Way"
+      },
+      "packages": {
+        "typeId": "LUCID_PACKAGES",
+        "sapCode": "CCP00",
+        "zlCode": "CCP00",
+        "technicalName": "Without Comfort and Convenience Package"
+      },
+      "vehiclePackage": {
+        "typeId": "LUCID_PACKAGES",
+        "sapCode": "CCP00",
+        "zlCode": "CCP00",
+        "technicalName": "Without Comfort and Convenience Package"
+      },
+      "driverAssistance": {
+        "typeId": "LUCID_DREAMDRIVE",
+        "sapCode": "AD01",
+        "zlCode": "AD01",
+        "technicalName": "DreamDrive Premium"
+      },
+      "soundSystem": {
+        "typeId": "LUCID_SOUNDSYSTEM",
+        "sapCode": "AU00",
+        "zlCode": "AU00",
+        "technicalName": "Surreal Sound"
+      },
+      "seatingOptions": {
+        "typeId": "LUCID_SEATING",
+        "sapCode": "12W2",
+        "zlCode": "12W2",
+        "technicalName": "12-Way"
+      },
+      "appearance": {
+        "typeId": "LUCID_APPEARANCE",
+        "sapCode": "EXT02M",
+        "zlCode": "EXT02M",
+        "technicalName": "Platinum with Aluminum Roof"
+      },
+      "bundle": {
+        "typeId": "LUCID_BUNDLE",
+        "sapCode": "touring",
+        "zlCode": "touring",
+        "technicalName": "touring"
+      },
+      "modelYear": "2027",
+      "additionalFeatures": {
+        "soundSystem": {
+          "typeId": "LUCID_SOUNDSYSTEM",
+          "sapCode": "AU00",
+          "zlCode": "AU00",
+          "technicalName": "Surreal Sound"
+        },
+        "dreamDrive": {
+          "typeId": "LUCID_DREAMDRIVE",
+          "sapCode": "AD01",
+          "zlCode": "AD01",
+          "technicalName": "DreamDrive Premium"
+        }
+      },
+      "discountPercentage": 0,
+      "featuredScore": 0,
+      "actual_factory_gate_date": "2026-09-30",
+      "serviceCampaignCount": 0,
+      "rearSeats": {
+        "backSeatsCode": "RS02",
+        "backSeats": "Bench Seat - Short Range Without Heat"
+      },
+      "isInTransit": false,
+      "address": {
+        "addressLine1": "1737 Airport Way",
+        "locationName": "Holgate Storage",
+        "city": "Seattle",
+        "state": "WA",
+        "zipcode": "98134",
+        "country": "US",
+        "phone": null,
+        "distanceinMeters": 2446892.012861657,
+        "locationType": "Storage Yards;Hub",
+        "greaterArea": null,
+        "locationReferenceId": "a0gHp00001Y6bTXIAZ"
+      },
+      "isAtStudio": true,
+      "isAtHub": true,
+      "offers": {
+        "financeTerm": 72,
+        "leaseTerm": 36,
+        "financeRate": 2.99,
+        "leaseAmount": 762,
+        "amtDueAtLeaseSign": 7262,
+        "discText": {
+          "LOAN_MONTHLY": "Offer valid on Air Touring AWD. Must take delivery by 11:59pm ET on December 31, 2026. Your actual APR may differ based on your credit history, loan term and other factors. Payment example: Monthly payment is $15.19 for every $1,000 you finance for 72 months at 2.99% Annual Percentage Rate (APR). Rates not available to refinance any existing loans. Cannot finance 101% or more of the vehicle price. Subject to credit approval; this is not an offer to lend. Rates subject to change without notice. Only available to U.S. customers applying through Lucid Financial Services. Cannot be combined with other offers. Other conditions and restrictions apply.",
+          "LOAN_APR": "Must place order and apply for financing by 11:59 p.m. ET on December 31, 2026 and must take delivery within 30 days of placing order. Estimated monthly loan payment excludes tax, title, license, options, and any applicable transfer fees, which are all due at delivery. Assumes a vehicle price of $79,900 for a new MY2027 Air Touring AWD and that the vehicle qualifies for Lucid Credit and provides a down payment of at least ($15,000 for Air, $20,000 for Gravity). For well-qualified borrowers with excellent credit scores only. APR is 2.99 for 72 months. Total cost of this vehicle would be $79,900 at advertised APR for 72 months, excluding taxes and fees. Cannot finance more than 100.9% of vehicle sales price. Rate is not available to refinance any existing loans. Subject to credit approval; this is not an offer to lend. Only available to U.S. customers. Cannot be combined with other offers unless otherwise indicated by Lucid. Other conditions and restrictions apply.",
+          "LEASE_MONTHLY": "Assumes a vehicle price of $79,900 including destination for MY2027 and Air Touring AWD. Total capitalized cost of lease is only available if delivery is taken within 7 days of vehicle being available for delivery. Must take delivery by 11:59 PM ET on December 31, 2026. Security deposit waived. $7,262 as well as tax, title, license, registration, and fees due at signing. Lucid Credit $10,000, MyFirstEV Discount $3,500 Offer excludes tax, title, license and other fees. Low mileage lease: 10,000 miles/year. Lessee is responsible for excess wear and mileage over 10,000 miles per year at $0.25/mile. Lucid Motors reserves the right to make changes to this offer at any time, including to the capital cost reduction and available pricing. Only available to U.S. customers. Other conditions and restrictions apply. This is not a commitment to lease. Offer available to well-qualified lessees only."
+        },
+        "loanAmount": 1009
+      },
+      "credits": {
+        "lease": [
+          {
+            "key": "ORDER_DEPOSIT",
+            "value": 500,
+            "visible": false,
+            "apply": true,
+            "label": "Order deposit",
+            "disable": true,
+            "advOffer": false
+          },
+          {
+            "key": "ACCESSORIES_CREDIT",
+            "label": "Accessories Credit",
+            "value": 1000,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": false,
+            "configuratorCalc": false,
+            "advOffer": false,
+            "lookupCode": "ACC"
+          },
+          {
+            "key": "HOME_CHARGE_ALLOWANCE",
+            "label": "Home Charge Allowance",
+            "value": 650,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": false,
+            "configuratorCalc": false,
+            "advOffer": false,
+            "lookupCode": "HCA"
+          },
+          {
+            "key": "LOYALTY_CREDIT",
+            "label": "Loyalty Credit",
+            "value": 2000,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": true,
+            "configuratorCalc": true,
+            "advOffer": false,
+            "lookupCode": "LOY"
+          },
+          {
+            "key": "DEMO_DRIVE_CREDIT",
+            "label": "Demo Drive Credit",
+            "value": 1000,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": false,
+            "webCalc": true,
+            "configuratorCalc": false,
+            "advOffer": false,
+            "lookupCode": "DMC"
+          },
+          {
+            "key": "LUCID_CREDIT",
+            "label": "Lucid Credit",
+            "value": 10000,
+            "apply": true,
+            "disable": true,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": true,
+            "configuratorCalc": true,
+            "advOffer": false,
+            "lookupCode": "LUC"
+          },
+          {
+            "key": "LUCID_GO_ELECTRIC_CREDIT",
+            "label": "Lucid Go Electric Credit",
+            "value": 3500,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": true,
+            "configuratorCalc": true,
+            "advOffer": false,
+            "lookupCode": "GOE"
+          },
+          {
+            "key": "MYFIRSTEV_DISCOUNT",
+            "label": "MyFirstEV Discount",
+            "value": 3500,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": true,
+            "configuratorCalc": true,
+            "advOffer": false,
+            "lookupCode": "MFD"
+          }
+        ],
+        "loan": [
+          {
+            "key": "ORDER_DEPOSIT",
+            "value": 500,
+            "visible": false,
+            "apply": true,
+            "label": "Order deposit",
+            "disable": true,
+            "advOffer": false
+          },
+          {
+            "key": "ACCESSORIES_CREDIT",
+            "label": "Accessories Credit",
+            "value": 1000,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": false,
+            "configuratorCalc": false,
+            "advOffer": false,
+            "lookupCode": "ACC"
+          },
+          {
+            "key": "HOME_CHARGE_ALLOWANCE",
+            "label": "Home Charge Allowance",
+            "value": 650,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": false,
+            "configuratorCalc": false,
+            "advOffer": false,
+            "lookupCode": "HCA"
+          },
+          {
+            "key": "LOYALTY_CREDIT",
+            "label": "Loyalty Credit",
+            "value": 2000,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": true,
+            "configuratorCalc": true,
+            "advOffer": false,
+            "lookupCode": "LOY"
+          },
+          {
+            "key": "DEMO_DRIVE_CREDIT",
+            "label": "Demo Drive Credit",
+            "value": 1000,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": false,
+            "webCalc": true,
+            "configuratorCalc": false,
+            "advOffer": false,
+            "lookupCode": "DMC"
+          },
+          {
+            "key": "LUCID_GO_ELECTRIC_CREDIT",
+            "label": "Lucid Go Electric Credit",
+            "value": 3500,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": true,
+            "configuratorCalc": true,
+            "advOffer": false,
+            "lookupCode": "GOE"
+          },
+          {
+            "key": "MYFIRSTEV_DISCOUNT",
+            "label": "MyFirstEV Discount",
+            "value": 3500,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": true,
+            "configuratorCalc": true,
+            "advOffer": false,
+            "lookupCode": "MFD"
+          }
+        ],
+        "cash": [
+          {
+            "key": "ORDER_DEPOSIT",
+            "value": 500,
+            "visible": false,
+            "apply": true,
+            "label": "Order deposit",
+            "disable": true,
+            "advOffer": false
+          },
+          {
+            "key": "ACCESSORIES_CREDIT",
+            "label": "Accessories Credit",
+            "value": 1000,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": false,
+            "configuratorCalc": false,
+            "advOffer": false,
+            "lookupCode": "ACC"
+          },
+          {
+            "key": "HOME_CHARGE_ALLOWANCE",
+            "label": "Home Charge Allowance",
+            "value": 650,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": false,
+            "configuratorCalc": false,
+            "advOffer": false,
+            "lookupCode": "HCA"
+          },
+          {
+            "key": "LOYALTY_CREDIT",
+            "label": "Loyalty Credit",
+            "value": 2000,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": true,
+            "configuratorCalc": true,
+            "advOffer": false,
+            "lookupCode": "LOY"
+          },
+          {
+            "key": "DEMO_DRIVE_CREDIT",
+            "label": "Demo Drive Credit",
+            "value": 1000,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": false,
+            "webCalc": true,
+            "configuratorCalc": false,
+            "advOffer": false,
+            "lookupCode": "DMC"
+          },
+          {
+            "key": "LUCID_CREDIT",
+            "label": "Lucid Credit",
+            "value": 5000,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": true,
+            "configuratorCalc": true,
+            "advOffer": false,
+            "lookupCode": "LUC"
+          },
+          {
+            "key": "LUCID_GO_ELECTRIC_CREDIT",
+            "label": "Lucid Go Electric Credit",
+            "value": 3500,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": true,
+            "configuratorCalc": true,
+            "advOffer": false,
+            "lookupCode": "GOE"
+          },
+          {
+            "key": "MYFIRSTEV_DISCOUNT",
+            "label": "MyFirstEV Discount",
+            "value": 3500,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": true,
+            "configuratorCalc": true,
+            "advOffer": false,
+            "lookupCode": "MFD"
+          }
+        ]
+      },
+      "features": [],
+      "upgrades": [],
+      "zlList": "COUS,AT,AIR,STD,L901,INT18,DV4W,RF00,AD01,AU00,12W2,EXT02M,EXT02,RENA,CCP00,WH00,air,SCL0",
+      "price": {
+        "value": 81400,
+        "currency": "USD",
+        "afterDiscountPrice": 76400
+      },
+      "isCPO": false,
+      "tags": {},
+      "imageURL": "https://lucidmotors.com/portalapi/images/vehicle/?car=lucid%20air%202020&prcodes=COUS,AT,AIR,STD,L901,INT18,DV4W,RF00,AD01,AU00,12W2,EXT02M,EXT02,RENA,CCP00,WH00,air,SCL0&width=1280&format=png&background_colour=E2E2E2&camera=Angle_EXT_10_0010&env=lucid_studio",
+      "matchScore": 50,
+      "configRelevanceScore": 27.942,
+      "zetaW": 0,
+      "deltaX": 0,
+      "alphaY": 0.6,
+      "gammaZ": 1.8419999999999999,
+      "betaP": 0.5,
+      "qT": 0.05,
+      "fT": 0,
+      "rT": 0,
+      "dT": 0
+    },
+    {
+      "uuid": "6a400c43393ccdd366eb0ac2",
+      "titleStatus": "New",
+      "batchNumber": "0000075588",
+      "lastPublishedAction": null,
+      "VIN": "50EA1TEA6VA038673",
+      "category": "Inventory",
+      "subCategory": "Available",
+      "shortCode": "LLVZKJ",
+      "salesStatus": null,
+      "availability": "AVAILABLE IN 2 WEEKS",
+      "model": {
+        "typeId": "LUCID_MODEL",
+        "sapCode": "AIR",
+        "zlCode": "AIR",
+        "technicalName": "Air Touring"
+      },
+      "modelVariant": {
+        "typeId": "LUCID_MODEL_VARIANT",
+        "sapCode": "AT",
+        "zlCode": "AT",
+        "technicalName": "Touring"
+      },
+      "color": {
+        "typeId": "LUCID_EXT_COLOR",
+        "sapCode": "L806",
+        "zlCode": "L806",
+        "technicalName": "Fathom Blue"
+      },
+      "interior": {
+        "typeId": "LUCID_INT_THEME",
+        "sapCode": "INT18",
+        "zlCode": "INT18",
+        "technicalName": "Mojave PurLuxe Core"
+      },
+      "wheels": {
+        "typeId": "LUCID_WHEELS",
+        "zlCode": "WH22",
+        "technicalName": "19\u201d Aero Range Stealth",
+        "sapCode": "WH22"
+      },
+      "roof": {
+        "typeId": "LUCID_ROOF",
+        "sapCode": "RF00",
+        "zlCode": "RF00",
+        "technicalName": "Aluminum"
+      },
+      "look": {
+        "typeId": "LUCID_TRIM",
+        "sapCode": "EXT05",
+        "zlCode": "EXT05",
+        "technicalName": "Stealth"
+      },
+      "motorDrive": {
+        "typeId": "LUCID_DRIVETRAIN",
+        "sapCode": "DV4W",
+        "zlCode": "DV4W",
+        "technicalName": "DM-AWD"
+      },
+      "edition": {
+        "typeId": "LUCID_EDITION",
+        "sapCode": "STD",
+        "zlCode": "STD",
+        "technicalName": " Standard Edition"
+      },
+      "country": {
+        "typeId": "LUCID_COUNTRY",
+        "sapCode": "COUS",
+        "zlCode": "COUS",
+        "technicalName": "United States"
+      },
+      "region": {
+        "typeId": "LUCID_REGION",
+        "sapCode": "RENA",
+        "zlCode": "RENA",
+        "technicalName": "North America"
+      },
+      "seating": {
+        "typeId": "LUCID_SEATING",
+        "sapCode": "12W2",
+        "zlCode": "12W2",
+        "technicalName": "12-Way"
+      },
+      "packages": {
+        "typeId": "LUCID_PACKAGES",
+        "sapCode": "CCP00",
+        "zlCode": "CCP00",
+        "technicalName": "Without Comfort and Convenience Package"
+      },
+      "vehiclePackage": {
+        "typeId": "LUCID_PACKAGES",
+        "sapCode": "CCP00",
+        "zlCode": "CCP00",
+        "technicalName": "Without Comfort and Convenience Package"
+      },
+      "driverAssistance": {
+        "typeId": "LUCID_DREAMDRIVE",
+        "sapCode": "AD01",
+        "zlCode": "AD01",
+        "technicalName": "DreamDrive Premium"
+      },
+      "soundSystem": {
+        "typeId": "LUCID_SOUNDSYSTEM",
+        "sapCode": "AU00",
+        "zlCode": "AU00",
+        "technicalName": "Surreal Sound"
+      },
+      "seatingOptions": {
+        "typeId": "LUCID_SEATING",
+        "sapCode": "12W2",
+        "zlCode": "12W2",
+        "technicalName": "12-Way"
+      },
+      "appearance": {
+        "typeId": "LUCID_APPEARANCE",
+        "sapCode": "EXT05M",
+        "zlCode": "EXT05M",
+        "technicalName": "Stealth with Aluminum Roof"
+      },
+      "bundle": {
+        "typeId": "LUCID_BUNDLE",
+        "sapCode": "touring",
+        "zlCode": "touring",
+        "technicalName": "touring"
+      },
+      "modelYear": "2027",
+      "additionalFeatures": {
+        "soundSystem": {
+          "typeId": "LUCID_SOUNDSYSTEM",
+          "sapCode": "AU00",
+          "zlCode": "AU00",
+          "technicalName": "Surreal Sound"
+        },
+        "dreamDrive": {
+          "typeId": "LUCID_DREAMDRIVE",
+          "sapCode": "AD01",
+          "zlCode": "AD01",
+          "technicalName": "DreamDrive Premium"
+        }
+      },
+      "discountPercentage": 0,
+      "featuredScore": 0,
+      "actual_factory_gate_date": "2026-09-25",
+      "serviceCampaignCount": 0,
+      "rearSeats": {
+        "backSeatsCode": "RS02",
+        "backSeats": "Bench Seat - Short Range Without Heat"
+      },
+      "isInTransit": false,
+      "address": {
+        "addressLine1": "1737 Airport Way",
+        "locationName": "Holgate Storage",
+        "city": "Seattle",
+        "state": "WA",
+        "zipcode": "98134",
+        "country": "US",
+        "phone": null,
+        "distanceinMeters": 2446892.012861657,
+        "locationType": "Storage Yards;Hub",
+        "greaterArea": null,
+        "locationReferenceId": "a0gHp00001Y6bTXIAZ"
+      },
+      "isAtStudio": true,
+      "isAtHub": true,
+      "offers": {
+        "financeTerm": 72,
+        "leaseTerm": 36,
+        "financeRate": 2.99,
+        "leaseAmount": 806,
+        "amtDueAtLeaseSign": 7306,
+        "discText": {
+          "LOAN_MONTHLY": "Offer valid on Air Touring AWD. Must take delivery by 11:59pm ET on December 31, 2026. Your actual APR may differ based on your credit history, loan term and other factors. Payment example: Monthly payment is $15.19 for every $1,000 you finance for 72 months at 2.99% Annual Percentage Rate (APR). Rates not available to refinance any existing loans. Cannot finance 101% or more of the vehicle price. Subject to credit approval; this is not an offer to lend. Rates subject to change without notice. Only available to U.S. customers applying through Lucid Financial Services. Cannot be combined with other offers. Other conditions and restrictions apply.",
+          "LOAN_APR": "Must place order and apply for financing by 11:59 p.m. ET on December 31, 2026 and must take delivery within 30 days of placing order. Estimated monthly loan payment excludes tax, title, license, options, and any applicable transfer fees, which are all due at delivery. Assumes a vehicle price of $82,650 for a new MY2027 Air Touring AWD and that the vehicle qualifies for Lucid Credit and provides a down payment of at least ($15,000 for Air, $20,000 for Gravity). For well-qualified borrowers with excellent credit scores only. APR is 2.99 for 72 months. Total cost of this vehicle would be $82,650 at advertised APR for 72 months, excluding taxes and fees. Cannot finance more than 100.9% of vehicle sales price. Rate is not available to refinance any existing loans. Subject to credit approval; this is not an offer to lend. Only available to U.S. customers. Cannot be combined with other offers unless otherwise indicated by Lucid. Other conditions and restrictions apply.",
+          "LEASE_MONTHLY": "Assumes a vehicle price of $82,650 including destination for MY2027 and Air Touring AWD. Total capitalized cost of lease is only available if delivery is taken within 7 days of vehicle being available for delivery. Must take delivery by 11:59 PM ET on December 31, 2026. Security deposit waived. $7,306 as well as tax, title, license, registration, and fees due at signing. Lucid Credit $10,000, MyFirstEV Discount $3,500 Offer excludes tax, title, license and other fees. Low mileage lease: 10,000 miles/year. Lessee is responsible for excess wear and mileage over 10,000 miles per year at $0.25/mile. Lucid Motors reserves the right to make changes to this offer at any time, including to the capital cost reduction and available pricing. Only available to U.S. customers. Other conditions and restrictions apply. This is not a commitment to lease. Offer available to well-qualified lessees only."
+        },
+        "loanAmount": 1050
+      },
+      "credits": {
+        "lease": [
+          {
+            "key": "ORDER_DEPOSIT",
+            "value": 500,
+            "visible": false,
+            "apply": true,
+            "label": "Order deposit",
+            "disable": true,
+            "advOffer": false
+          },
+          {
+            "key": "ACCESSORIES_CREDIT",
+            "label": "Accessories Credit",
+            "value": 1000,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": false,
+            "configuratorCalc": false,
+            "advOffer": false,
+            "lookupCode": "ACC"
+          },
+          {
+            "key": "HOME_CHARGE_ALLOWANCE",
+            "label": "Home Charge Allowance",
+            "value": 650,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": false,
+            "configuratorCalc": false,
+            "advOffer": false,
+            "lookupCode": "HCA"
+          },
+          {
+            "key": "LOYALTY_CREDIT",
+            "label": "Loyalty Credit",
+            "value": 2000,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": true,
+            "configuratorCalc": true,
+            "advOffer": false,
+            "lookupCode": "LOY"
+          },
+          {
+            "key": "DEMO_DRIVE_CREDIT",
+            "label": "Demo Drive Credit",
+            "value": 1000,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": false,
+            "webCalc": true,
+            "configuratorCalc": false,
+            "advOffer": false,
+            "lookupCode": "DMC"
+          },
+          {
+            "key": "LUCID_CREDIT",
+            "label": "Lucid Credit",
+            "value": 10000,
+            "apply": true,
+            "disable": true,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": true,
+            "configuratorCalc": true,
+            "advOffer": false,
+            "lookupCode": "LUC"
+          },
+          {
+            "key": "LUCID_GO_ELECTRIC_CREDIT",
+            "label": "Lucid Go Electric Credit",
+            "value": 3500,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": true,
+            "configuratorCalc": true,
+            "advOffer": false,
+            "lookupCode": "GOE"
+          },
+          {
+            "key": "MYFIRSTEV_DISCOUNT",
+            "label": "MyFirstEV Discount",
+            "value": 3500,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": true,
+            "configuratorCalc": true,
+            "advOffer": false,
+            "lookupCode": "MFD"
+          }
+        ],
+        "loan": [
+          {
+            "key": "ORDER_DEPOSIT",
+            "value": 500,
+            "visible": false,
+            "apply": true,
+            "label": "Order deposit",
+            "disable": true,
+            "advOffer": false
+          },
+          {
+            "key": "ACCESSORIES_CREDIT",
+            "label": "Accessories Credit",
+            "value": 1000,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": false,
+            "configuratorCalc": false,
+            "advOffer": false,
+            "lookupCode": "ACC"
+          },
+          {
+            "key": "HOME_CHARGE_ALLOWANCE",
+            "label": "Home Charge Allowance",
+            "value": 650,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": false,
+            "configuratorCalc": false,
+            "advOffer": false,
+            "lookupCode": "HCA"
+          },
+          {
+            "key": "LOYALTY_CREDIT",
+            "label": "Loyalty Credit",
+            "value": 2000,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": true,
+            "configuratorCalc": true,
+            "advOffer": false,
+            "lookupCode": "LOY"
+          },
+          {
+            "key": "DEMO_DRIVE_CREDIT",
+            "label": "Demo Drive Credit",
+            "value": 1000,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": false,
+            "webCalc": true,
+            "configuratorCalc": false,
+            "advOffer": false,
+            "lookupCode": "DMC"
+          },
+          {
+            "key": "LUCID_GO_ELECTRIC_CREDIT",
+            "label": "Lucid Go Electric Credit",
+            "value": 3500,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": true,
+            "configuratorCalc": true,
+            "advOffer": false,
+            "lookupCode": "GOE"
+          },
+          {
+            "key": "MYFIRSTEV_DISCOUNT",
+            "label": "MyFirstEV Discount",
+            "value": 3500,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": true,
+            "configuratorCalc": true,
+            "advOffer": false,
+            "lookupCode": "MFD"
+          }
+        ],
+        "cash": [
+          {
+            "key": "ORDER_DEPOSIT",
+            "value": 500,
+            "visible": false,
+            "apply": true,
+            "label": "Order deposit",
+            "disable": true,
+            "advOffer": false
+          },
+          {
+            "key": "ACCESSORIES_CREDIT",
+            "label": "Accessories Credit",
+            "value": 1000,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": false,
+            "configuratorCalc": false,
+            "advOffer": false,
+            "lookupCode": "ACC"
+          },
+          {
+            "key": "HOME_CHARGE_ALLOWANCE",
+            "label": "Home Charge Allowance",
+            "value": 650,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": false,
+            "configuratorCalc": false,
+            "advOffer": false,
+            "lookupCode": "HCA"
+          },
+          {
+            "key": "LOYALTY_CREDIT",
+            "label": "Loyalty Credit",
+            "value": 2000,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": true,
+            "configuratorCalc": true,
+            "advOffer": false,
+            "lookupCode": "LOY"
+          },
+          {
+            "key": "DEMO_DRIVE_CREDIT",
+            "label": "Demo Drive Credit",
+            "value": 1000,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": false,
+            "webCalc": true,
+            "configuratorCalc": false,
+            "advOffer": false,
+            "lookupCode": "DMC"
+          },
+          {
+            "key": "LUCID_CREDIT",
+            "label": "Lucid Credit",
+            "value": 5000,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": true,
+            "configuratorCalc": true,
+            "advOffer": false,
+            "lookupCode": "LUC"
+          },
+          {
+            "key": "LUCID_GO_ELECTRIC_CREDIT",
+            "label": "Lucid Go Electric Credit",
+            "value": 3500,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": true,
+            "configuratorCalc": true,
+            "advOffer": false,
+            "lookupCode": "GOE"
+          },
+          {
+            "key": "MYFIRSTEV_DISCOUNT",
+            "label": "MyFirstEV Discount",
+            "value": 3500,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": true,
+            "configuratorCalc": true,
+            "advOffer": false,
+            "lookupCode": "MFD"
+          }
+        ]
+      },
+      "features": [],
+      "upgrades": [],
+      "zlList": "COUS,AT,AIR,STD,L806,INT18,DV4W,RF00,AD01,AU00,12W2,EXT05M,EXT05,RENA,CCP00,WH22,air,SCL0",
+      "price": {
+        "value": 84150,
+        "currency": "USD",
+        "afterDiscountPrice": 79150
+      },
+      "isCPO": false,
+      "tags": {},
+      "imageURL": "https://lucidmotors.com/portalapi/images/vehicle/?car=lucid%20air%202020&prcodes=COUS,AT,AIR,STD,L806,INT18,DV4W,RF00,AD01,AU00,12W2,EXT05M,EXT05,RENA,CCP00,WH22,air,SCL0&width=1280&format=png&background_colour=E2E2E2&camera=Angle_EXT_10_0010&env=lucid_studio",
+      "matchScore": 50,
+      "configRelevanceScore": 27.857336322869955,
+      "zetaW": 0,
+      "deltaX": 0,
+      "alphaY": 0.6,
+      "gammaZ": 1.782,
+      "betaP": 0.47533632286995514,
+      "qT": 0.05,
+      "fT": 0,
+      "rT": 0,
+      "dT": 0
+    },
+    {
+      "uuid": "6a47d58a7d0ba18da1290fce",
+      "titleStatus": "New",
+      "batchNumber": "0000075817",
+      "lastPublishedAction": null,
+      "VIN": "50EA1TEAXVA043066",
+      "category": "Inventory",
+      "subCategory": "Available",
+      "shortCode": "RPZO1F",
+      "salesStatus": null,
+      "availability": "AVAILABLE IN 2 WEEKS",
+      "model": {
+        "typeId": "LUCID_MODEL",
+        "sapCode": "AIR",
+        "zlCode": "AIR",
+        "technicalName": "Air Touring"
+      },
+      "modelVariant": {
+        "typeId": "LUCID_MODEL_VARIANT",
+        "sapCode": "AT",
+        "zlCode": "AT",
+        "technicalName": "Touring"
+      },
+      "color": {
+        "typeId": "LUCID_EXT_COLOR",
+        "sapCode": "L304",
+        "zlCode": "L304",
+        "technicalName": "Zenith Red"
+      },
+      "interior": {
+        "typeId": "LUCID_INT_THEME",
+        "sapCode": "INT21",
+        "zlCode": "INT21",
+        "technicalName": "Mojave PurLuxe"
+      },
+      "wheels": {
+        "typeId": "LUCID_WHEELS",
+        "zlCode": "WH00",
+        "technicalName": "19 Aero Range",
+        "sapCode": "WH00"
+      },
+      "roof": {
+        "typeId": "LUCID_ROOF",
+        "sapCode": "RF01",
+        "zlCode": "RF01",
+        "technicalName": "Glass Canopy"
+      },
+      "look": {
+        "typeId": "LUCID_TRIM",
+        "sapCode": "EXT02",
+        "zlCode": "EXT02",
+        "technicalName": "Platinum"
+      },
+      "motorDrive": {
+        "typeId": "LUCID_DRIVETRAIN",
+        "sapCode": "DV4W",
+        "zlCode": "DV4W",
+        "technicalName": "DM-AWD"
+      },
+      "edition": {
+        "typeId": "LUCID_EDITION",
+        "sapCode": "STD",
+        "zlCode": "STD",
+        "technicalName": " Standard Edition"
+      },
+      "country": {
+        "typeId": "LUCID_COUNTRY",
+        "sapCode": "COUS",
+        "zlCode": "COUS",
+        "technicalName": "United States"
+      },
+      "region": {
+        "typeId": "LUCID_REGION",
+        "sapCode": "RENA",
+        "zlCode": "RENA",
+        "technicalName": "North America"
+      },
+      "seating": {
+        "typeId": "LUCID_SEATING",
+        "sapCode": "12W2",
+        "zlCode": "12W2",
+        "technicalName": "12-Way"
+      },
+      "packages": {
+        "typeId": "LUCID_PACKAGES",
+        "sapCode": "CCP02",
+        "zlCode": "CCP02",
+        "technicalName": "With Comfort and Convenience Package"
+      },
+      "vehiclePackage": {
+        "typeId": "LUCID_PACKAGES",
+        "sapCode": "CCP02",
+        "zlCode": "CCP02",
+        "technicalName": "With Comfort and Convenience Package"
+      },
+      "driverAssistance": {
+        "typeId": "LUCID_DREAMDRIVE",
+        "sapCode": "AD01",
+        "zlCode": "AD01",
+        "technicalName": "DreamDrive Premium"
+      },
+      "soundSystem": {
+        "typeId": "LUCID_SOUNDSYSTEM",
+        "sapCode": "AU00",
+        "zlCode": "AU00",
+        "technicalName": "Surreal Sound"
+      },
+      "seatingOptions": {
+        "typeId": "LUCID_SEATING",
+        "sapCode": "12W2",
+        "zlCode": "12W2",
+        "technicalName": "12-Way"
+      },
+      "appearance": {
+        "typeId": "LUCID_APPEARANCE",
+        "sapCode": "EXT02G",
+        "zlCode": "EXT02G",
+        "technicalName": "Platinum with Glass Canopy"
+      },
+      "bundle": {
+        "typeId": "LUCID_BUNDLE",
+        "sapCode": "touring",
+        "zlCode": "touring",
+        "technicalName": "touring"
+      },
+      "modelYear": "2027",
+      "additionalFeatures": {
+        "soundSystem": {
+          "typeId": "LUCID_SOUNDSYSTEM",
+          "sapCode": "AU00",
+          "zlCode": "AU00",
+          "technicalName": "Surreal Sound"
+        },
+        "dreamDrive": {
+          "typeId": "LUCID_DREAMDRIVE",
+          "sapCode": "AD01",
+          "zlCode": "AD01",
+          "technicalName": "DreamDrive Premium"
+        }
+      },
+      "discountPercentage": 0,
+      "featuredScore": 0,
+      "actual_factory_gate_date": "2026-09-24",
+      "serviceCampaignCount": 0,
+      "rearSeats": {
+        "backSeatsCode": "RS01",
+        "backSeats": "Bench Seat - Short Range W Heat"
+      },
+      "isInTransit": false,
+      "address": {
+        "addressLine1": "1737 Airport Way",
+        "locationName": "Holgate Storage",
+        "city": "Seattle",
+        "state": "WA",
+        "zipcode": "98134",
+        "country": "US",
+        "phone": null,
+        "distanceinMeters": 2446892.012861657,
+        "locationType": "Storage Yards;Hub",
+        "greaterArea": null,
+        "locationReferenceId": "a0gHp00001Y6bTXIAZ"
+      },
+      "isAtStudio": true,
+      "isAtHub": true,
+      "offers": {
+        "financeTerm": 72,
+        "leaseTerm": 36,
+        "financeRate": 2.99,
+        "leaseAmount": 889,
+        "amtDueAtLeaseSign": 7389,
+        "discText": {
+          "LOAN_MONTHLY": "Offer valid on Air Touring AWD. Must take delivery by 11:59pm ET on December 31, 2026. Your actual APR may differ based on your credit history, loan term and other factors. Payment example: Monthly payment is $15.19 for every $1,000 you finance for 72 months at 2.99% Annual Percentage Rate (APR). Rates not available to refinance any existing loans. Cannot finance 101% or more of the vehicle price. Subject to credit approval; this is not an offer to lend. Rates subject to change without notice. Only available to U.S. customers applying through Lucid Financial Services. Cannot be combined with other offers. Other conditions and restrictions apply.",
+          "LOAN_APR": "Must place order and apply for financing by 11:59 p.m. ET on December 31, 2026 and must take delivery within 30 days of placing order. Estimated monthly loan payment excludes tax, title, license, options, and any applicable transfer fees, which are all due at delivery. Assumes a vehicle price of $87,900 for a new MY2027 Air Touring AWD and that the vehicle qualifies for Lucid Credit and provides a down payment of at least ($15,000 for Air, $20,000 for Gravity). For well-qualified borrowers with excellent credit scores only. APR is 2.99 for 72 months. Total cost of this vehicle would be $87,900 at advertised APR for 72 months, excluding taxes and fees. Cannot finance more than 100.9% of vehicle sales price. Rate is not available to refinance any existing loans. Subject to credit approval; this is not an offer to lend. Only available to U.S. customers. Cannot be combined with other offers unless otherwise indicated by Lucid. Other conditions and restrictions apply.",
+          "LEASE_MONTHLY": "Assumes a vehicle price of $87,900 including destination for MY2027 and Air Touring AWD. Total capitalized cost of lease is only available if delivery is taken within 7 days of vehicle being available for delivery. Must take delivery by 11:59 PM ET on December 31, 2026. Security deposit waived. $7,389 as well as tax, title, license, registration, and fees due at signing. Lucid Credit $10,000, MyFirstEV Discount $3,500 Offer excludes tax, title, license and other fees. Low mileage lease: 10,000 miles/year. Lessee is responsible for excess wear and mileage over 10,000 miles per year at $0.25/mile. Lucid Motors reserves the right to make changes to this offer at any time, including to the capital cost reduction and available pricing. Only available to U.S. customers. Other conditions and restrictions apply. This is not a commitment to lease. Offer available to well-qualified lessees only."
+        },
+        "loanAmount": 1130
+      },
+      "credits": {
+        "lease": [
+          {
+            "key": "ORDER_DEPOSIT",
+            "value": 500,
+            "visible": false,
+            "apply": true,
+            "label": "Order deposit",
+            "disable": true,
+            "advOffer": false
+          },
+          {
+            "key": "ACCESSORIES_CREDIT",
+            "label": "Accessories Credit",
+            "value": 1000,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": false,
+            "configuratorCalc": false,
+            "advOffer": false,
+            "lookupCode": "ACC"
+          },
+          {
+            "key": "HOME_CHARGE_ALLOWANCE",
+            "label": "Home Charge Allowance",
+            "value": 650,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": false,
+            "configuratorCalc": false,
+            "advOffer": false,
+            "lookupCode": "HCA"
+          },
+          {
+            "key": "LOYALTY_CREDIT",
+            "label": "Loyalty Credit",
+            "value": 2000,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": true,
+            "configuratorCalc": true,
+            "advOffer": false,
+            "lookupCode": "LOY"
+          },
+          {
+            "key": "DEMO_DRIVE_CREDIT",
+            "label": "Demo Drive Credit",
+            "value": 1000,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": false,
+            "webCalc": true,
+            "configuratorCalc": false,
+            "advOffer": false,
+            "lookupCode": "DMC"
+          },
+          {
+            "key": "LUCID_CREDIT",
+            "label": "Lucid Credit",
+            "value": 10000,
+            "apply": true,
+            "disable": true,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": true,
+            "configuratorCalc": true,
+            "advOffer": false,
+            "lookupCode": "LUC"
+          },
+          {
+            "key": "LUCID_GO_ELECTRIC_CREDIT",
+            "label": "Lucid Go Electric Credit",
+            "value": 3500,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": true,
+            "configuratorCalc": true,
+            "advOffer": false,
+            "lookupCode": "GOE"
+          },
+          {
+            "key": "MYFIRSTEV_DISCOUNT",
+            "label": "MyFirstEV Discount",
+            "value": 3500,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": true,
+            "configuratorCalc": true,
+            "advOffer": false,
+            "lookupCode": "MFD"
+          }
+        ],
+        "loan": [
+          {
+            "key": "ORDER_DEPOSIT",
+            "value": 500,
+            "visible": false,
+            "apply": true,
+            "label": "Order deposit",
+            "disable": true,
+            "advOffer": false
+          },
+          {
+            "key": "ACCESSORIES_CREDIT",
+            "label": "Accessories Credit",
+            "value": 1000,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": false,
+            "configuratorCalc": false,
+            "advOffer": false,
+            "lookupCode": "ACC"
+          },
+          {
+            "key": "HOME_CHARGE_ALLOWANCE",
+            "label": "Home Charge Allowance",
+            "value": 650,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": false,
+            "configuratorCalc": false,
+            "advOffer": false,
+            "lookupCode": "HCA"
+          },
+          {
+            "key": "LOYALTY_CREDIT",
+            "label": "Loyalty Credit",
+            "value": 2000,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": true,
+            "configuratorCalc": true,
+            "advOffer": false,
+            "lookupCode": "LOY"
+          },
+          {
+            "key": "DEMO_DRIVE_CREDIT",
+            "label": "Demo Drive Credit",
+            "value": 1000,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": false,
+            "webCalc": true,
+            "configuratorCalc": false,
+            "advOffer": false,
+            "lookupCode": "DMC"
+          },
+          {
+            "key": "LUCID_GO_ELECTRIC_CREDIT",
+            "label": "Lucid Go Electric Credit",
+            "value": 3500,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": true,
+            "configuratorCalc": true,
+            "advOffer": false,
+            "lookupCode": "GOE"
+          },
+          {
+            "key": "MYFIRSTEV_DISCOUNT",
+            "label": "MyFirstEV Discount",
+            "value": 3500,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": true,
+            "configuratorCalc": true,
+            "advOffer": false,
+            "lookupCode": "MFD"
+          }
+        ],
+        "cash": [
+          {
+            "key": "ORDER_DEPOSIT",
+            "value": 500,
+            "visible": false,
+            "apply": true,
+            "label": "Order deposit",
+            "disable": true,
+            "advOffer": false
+          },
+          {
+            "key": "ACCESSORIES_CREDIT",
+            "label": "Accessories Credit",
+            "value": 1000,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": false,
+            "configuratorCalc": false,
+            "advOffer": false,
+            "lookupCode": "ACC"
+          },
+          {
+            "key": "HOME_CHARGE_ALLOWANCE",
+            "label": "Home Charge Allowance",
+            "value": 650,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": false,
+            "configuratorCalc": false,
+            "advOffer": false,
+            "lookupCode": "HCA"
+          },
+          {
+            "key": "LOYALTY_CREDIT",
+            "label": "Loyalty Credit",
+            "value": 2000,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": true,
+            "configuratorCalc": true,
+            "advOffer": false,
+            "lookupCode": "LOY"
+          },
+          {
+            "key": "DEMO_DRIVE_CREDIT",
+            "label": "Demo Drive Credit",
+            "value": 1000,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": false,
+            "webCalc": true,
+            "configuratorCalc": false,
+            "advOffer": false,
+            "lookupCode": "DMC"
+          },
+          {
+            "key": "LUCID_CREDIT",
+            "label": "Lucid Credit",
+            "value": 5000,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": true,
+            "configuratorCalc": true,
+            "advOffer": false,
+            "lookupCode": "LUC"
+          },
+          {
+            "key": "LUCID_GO_ELECTRIC_CREDIT",
+            "label": "Lucid Go Electric Credit",
+            "value": 3500,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": true,
+            "configuratorCalc": true,
+            "advOffer": false,
+            "lookupCode": "GOE"
+          },
+          {
+            "key": "MYFIRSTEV_DISCOUNT",
+            "label": "MyFirstEV Discount",
+            "value": 3500,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": true,
+            "configuratorCalc": true,
+            "advOffer": false,
+            "lookupCode": "MFD"
+          }
+        ]
+      },
+      "features": [],
+      "upgrades": [],
+      "zlList": "COUS,AT,AIR,STD,L304,INT21,DV4W,RF01,AD01,AU00,12W2,EXT02G,EXT02,RENA,CCP02,WH00,air,SCL0",
+      "price": {
+        "value": 89400,
+        "currency": "USD",
+        "afterDiscountPrice": 84400
+      },
+      "isCPO": false,
+      "tags": {},
+      "imageURL": "https://lucidmotors.com/portalapi/images/vehicle/?car=lucid%20air%202020&prcodes=COUS,AT,AIR,STD,L304,INT21,DV4W,RF01,AD01,AU00,12W2,EXT02G,EXT02,RENA,CCP02,WH00,air,SCL0&width=1280&format=png&background_colour=E2E2E2&camera=Angle_EXT_10_0010&env=lucid_studio",
+      "matchScore": 50,
+      "configRelevanceScore": 27.705251121076234,
+      "zetaW": 0,
+      "deltaX": 0,
+      "alphaY": 0.6,
+      "gammaZ": 1.6769999999999998,
+      "betaP": 0.4282511210762332,
+      "qT": 0.05,
+      "fT": 0,
+      "rT": 0,
+      "dT": 0
+    },
+    {
+      "uuid": "6a5af34bcf0e1547024cc319",
+      "titleStatus": "New",
+      "batchNumber": "0000076233",
+      "lastPublishedAction": null,
+      "VIN": "50EA1TEA3VA021376",
+      "category": "Inventory",
+      "subCategory": "Available",
+      "shortCode": "NGCPDX",
+      "salesStatus": null,
+      "availability": "AVAILABLE IN 2 WEEKS",
+      "model": {
+        "typeId": "LUCID_MODEL",
+        "sapCode": "AIR",
+        "zlCode": "AIR",
+        "technicalName": "Air Touring"
+      },
+      "modelVariant": {
+        "typeId": "LUCID_MODEL_VARIANT",
+        "sapCode": "AT",
+        "zlCode": "AT",
+        "technicalName": "Touring"
+      },
+      "color": {
+        "typeId": "LUCID_EXT_COLOR",
+        "sapCode": "L901",
+        "zlCode": "L901",
+        "technicalName": "Infinite Black"
+      },
+      "interior": {
+        "typeId": "LUCID_INT_THEME",
+        "sapCode": "INT08",
+        "zlCode": "INT08",
+        "technicalName": "Tahoe"
+      },
+      "wheels": {
+        "typeId": "LUCID_WHEELS",
+        "zlCode": "WH08",
+        "technicalName": "20 Aero Lite Stealth",
+        "sapCode": "WH08"
+      },
+      "roof": {
+        "typeId": "LUCID_ROOF",
+        "sapCode": "RF01",
+        "zlCode": "RF01",
+        "technicalName": "Glass Canopy"
+      },
+      "look": {
+        "typeId": "LUCID_TRIM",
+        "sapCode": "EXT05",
+        "zlCode": "EXT05",
+        "technicalName": "Stealth"
+      },
+      "motorDrive": {
+        "typeId": "LUCID_DRIVETRAIN",
+        "sapCode": "DV4W",
+        "zlCode": "DV4W",
+        "technicalName": "DM-AWD"
+      },
+      "edition": {
+        "typeId": "LUCID_EDITION",
+        "sapCode": "STD",
+        "zlCode": "STD",
+        "technicalName": " Standard Edition"
+      },
+      "country": {
+        "typeId": "LUCID_COUNTRY",
+        "sapCode": "COUS",
+        "zlCode": "COUS",
+        "technicalName": "United States"
+      },
+      "region": {
+        "typeId": "LUCID_REGION",
+        "sapCode": "RENA",
+        "zlCode": "RENA",
+        "technicalName": "North America"
+      },
+      "seating": {
+        "typeId": "LUCID_SEATING",
+        "sapCode": "14W1",
+        "zlCode": "14W1",
+        "technicalName": "14-Way"
+      },
+      "packages": {
+        "typeId": "LUCID_PACKAGES",
+        "sapCode": "CCP02",
+        "zlCode": "CCP02",
+        "technicalName": "With Comfort and Convenience Package"
+      },
+      "vehiclePackage": {
+        "typeId": "LUCID_PACKAGES",
+        "sapCode": "CCP02",
+        "zlCode": "CCP02",
+        "technicalName": "With Comfort and Convenience Package"
+      },
+      "driverAssistance": {
+        "typeId": "LUCID_DREAMDRIVE",
+        "sapCode": "AD01",
+        "zlCode": "AD01",
+        "technicalName": "DreamDrive Premium"
+      },
+      "soundSystem": {
+        "typeId": "LUCID_SOUNDSYSTEM",
+        "sapCode": "AU00",
+        "zlCode": "AU00",
+        "technicalName": "Surreal Sound"
+      },
+      "seatingOptions": {
+        "typeId": "LUCID_SEATING",
+        "sapCode": "14W1",
+        "zlCode": "14W1",
+        "technicalName": "14-Way"
+      },
+      "appearance": {
+        "typeId": "LUCID_APPEARANCE",
+        "sapCode": "EXT05G",
+        "zlCode": "EXT05G",
+        "technicalName": "Stealth with Glass Canopy"
+      },
+      "bundle": {
+        "typeId": "LUCID_BUNDLE",
+        "sapCode": "touring",
+        "zlCode": "touring",
+        "technicalName": "touring"
+      },
+      "modelYear": "2027",
+      "additionalFeatures": {
+        "soundSystem": {
+          "typeId": "LUCID_SOUNDSYSTEM",
+          "sapCode": "AU00",
+          "zlCode": "AU00",
+          "technicalName": "Surreal Sound"
+        },
+        "dreamDrive": {
+          "typeId": "LUCID_DREAMDRIVE",
+          "sapCode": "AD01",
+          "zlCode": "AD01",
+          "technicalName": "DreamDrive Premium"
+        }
+      },
+      "discountPercentage": 0,
+      "featuredScore": 0,
+      "actual_factory_gate_date": "2026-10-27",
+      "serviceCampaignCount": 0,
+      "rearSeats": {
+        "backSeatsCode": "RS01",
+        "backSeats": "Bench Seat - Short Range W Heat"
+      },
+      "isInTransit": false,
+      "address": {
+        "addressLine1": "1737 Airport Way",
+        "locationName": "Holgate Storage",
+        "city": "Seattle",
+        "state": "WA",
+        "zipcode": "98134",
+        "country": "US",
+        "phone": null,
+        "distanceinMeters": 2446892.012861657,
+        "locationType": "Storage Yards;Hub",
+        "greaterArea": null,
+        "locationReferenceId": "a0gHp00001Y6bTXIAZ"
+      },
+      "isAtStudio": true,
+      "isAtHub": true,
+      "offers": {
+        "financeTerm": 72,
+        "leaseTerm": 36,
+        "financeRate": 2.99,
+        "leaseAmount": 1004,
+        "amtDueAtLeaseSign": 7504,
+        "discText": {
+          "LOAN_MONTHLY": "Offer valid on Air Touring AWD. Must take delivery by 11:59pm ET on December 31, 2026. Your actual APR may differ based on your credit history, loan term and other factors. Payment example: Monthly payment is $15.19 for every $1,000 you finance for 72 months at 2.99% Annual Percentage Rate (APR). Rates not available to refinance any existing loans. Cannot finance 101% or more of the vehicle price. Subject to credit approval; this is not an offer to lend. Rates subject to change without notice. Only available to U.S. customers applying through Lucid Financial Services. Cannot be combined with other offers. Other conditions and restrictions apply.",
+          "LOAN_APR": "Must place order and apply for financing by 11:59 p.m. ET on December 31, 2026 and must take delivery within 30 days of placing order. Estimated monthly loan payment excludes tax, title, license, options, and any applicable transfer fees, which are all due at delivery. Assumes a vehicle price of $95,150 for a new MY2027 Air Touring AWD and that the vehicle qualifies for Lucid Credit and provides a down payment of at least ($15,000 for Air, $20,000 for Gravity). For well-qualified borrowers with excellent credit scores only. APR is 2.99 for 72 months. Total cost of this vehicle would be $95,150 at advertised APR for 72 months, excluding taxes and fees. Cannot finance more than 100.9% of vehicle sales price. Rate is not available to refinance any existing loans. Subject to credit approval; this is not an offer to lend. Only available to U.S. customers. Cannot be combined with other offers unless otherwise indicated by Lucid. Other conditions and restrictions apply.",
+          "LEASE_MONTHLY": "Assumes a vehicle price of $95,150 including destination for MY2027 and Air Touring AWD. Total capitalized cost of lease is only available if delivery is taken within 7 days of vehicle being available for delivery. Must take delivery by 11:59 PM ET on December 31, 2026. Security deposit waived. $7,504 as well as tax, title, license, registration, and fees due at signing. Lucid Credit $10,000, MyFirstEV Discount $3,500 Offer excludes tax, title, license and other fees. Low mileage lease: 10,000 miles/year. Lessee is responsible for excess wear and mileage over 10,000 miles per year at $0.25/mile. Lucid Motors reserves the right to make changes to this offer at any time, including to the capital cost reduction and available pricing. Only available to U.S. customers. Other conditions and restrictions apply. This is not a commitment to lease. Offer available to well-qualified lessees only."
+        },
+        "loanAmount": 1240
+      },
+      "credits": {
+        "lease": [
+          {
+            "key": "ORDER_DEPOSIT",
+            "value": 500,
+            "visible": false,
+            "apply": true,
+            "label": "Order deposit",
+            "disable": true,
+            "advOffer": false
+          },
+          {
+            "key": "ACCESSORIES_CREDIT",
+            "label": "Accessories Credit",
+            "value": 1000,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": false,
+            "configuratorCalc": false,
+            "advOffer": false,
+            "lookupCode": "ACC"
+          },
+          {
+            "key": "HOME_CHARGE_ALLOWANCE",
+            "label": "Home Charge Allowance",
+            "value": 650,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": false,
+            "configuratorCalc": false,
+            "advOffer": false,
+            "lookupCode": "HCA"
+          },
+          {
+            "key": "LOYALTY_CREDIT",
+            "label": "Loyalty Credit",
+            "value": 2000,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": true,
+            "configuratorCalc": true,
+            "advOffer": false,
+            "lookupCode": "LOY"
+          },
+          {
+            "key": "DEMO_DRIVE_CREDIT",
+            "label": "Demo Drive Credit",
+            "value": 1000,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": false,
+            "webCalc": true,
+            "configuratorCalc": false,
+            "advOffer": false,
+            "lookupCode": "DMC"
+          },
+          {
+            "key": "LUCID_CREDIT",
+            "label": "Lucid Credit",
+            "value": 10000,
+            "apply": true,
+            "disable": true,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": true,
+            "configuratorCalc": true,
+            "advOffer": false,
+            "lookupCode": "LUC"
+          },
+          {
+            "key": "LUCID_GO_ELECTRIC_CREDIT",
+            "label": "Lucid Go Electric Credit",
+            "value": 3500,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": true,
+            "configuratorCalc": true,
+            "advOffer": false,
+            "lookupCode": "GOE"
+          },
+          {
+            "key": "MYFIRSTEV_DISCOUNT",
+            "label": "MyFirstEV Discount",
+            "value": 3500,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": true,
+            "configuratorCalc": true,
+            "advOffer": false,
+            "lookupCode": "MFD"
+          }
+        ],
+        "loan": [
+          {
+            "key": "ORDER_DEPOSIT",
+            "value": 500,
+            "visible": false,
+            "apply": true,
+            "label": "Order deposit",
+            "disable": true,
+            "advOffer": false
+          },
+          {
+            "key": "ACCESSORIES_CREDIT",
+            "label": "Accessories Credit",
+            "value": 1000,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": false,
+            "configuratorCalc": false,
+            "advOffer": false,
+            "lookupCode": "ACC"
+          },
+          {
+            "key": "HOME_CHARGE_ALLOWANCE",
+            "label": "Home Charge Allowance",
+            "value": 650,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": false,
+            "configuratorCalc": false,
+            "advOffer": false,
+            "lookupCode": "HCA"
+          },
+          {
+            "key": "LOYALTY_CREDIT",
+            "label": "Loyalty Credit",
+            "value": 2000,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": true,
+            "configuratorCalc": true,
+            "advOffer": false,
+            "lookupCode": "LOY"
+          },
+          {
+            "key": "DEMO_DRIVE_CREDIT",
+            "label": "Demo Drive Credit",
+            "value": 1000,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": false,
+            "webCalc": true,
+            "configuratorCalc": false,
+            "advOffer": false,
+            "lookupCode": "DMC"
+          },
+          {
+            "key": "LUCID_GO_ELECTRIC_CREDIT",
+            "label": "Lucid Go Electric Credit",
+            "value": 3500,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": true,
+            "configuratorCalc": true,
+            "advOffer": false,
+            "lookupCode": "GOE"
+          },
+          {
+            "key": "MYFIRSTEV_DISCOUNT",
+            "label": "MyFirstEV Discount",
+            "value": 3500,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": true,
+            "configuratorCalc": true,
+            "advOffer": false,
+            "lookupCode": "MFD"
+          }
+        ],
+        "cash": [
+          {
+            "key": "ORDER_DEPOSIT",
+            "value": 500,
+            "visible": false,
+            "apply": true,
+            "label": "Order deposit",
+            "disable": true,
+            "advOffer": false
+          },
+          {
+            "key": "ACCESSORIES_CREDIT",
+            "label": "Accessories Credit",
+            "value": 1000,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": false,
+            "configuratorCalc": false,
+            "advOffer": false,
+            "lookupCode": "ACC"
+          },
+          {
+            "key": "HOME_CHARGE_ALLOWANCE",
+            "label": "Home Charge Allowance",
+            "value": 650,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": false,
+            "configuratorCalc": false,
+            "advOffer": false,
+            "lookupCode": "HCA"
+          },
+          {
+            "key": "LOYALTY_CREDIT",
+            "label": "Loyalty Credit",
+            "value": 2000,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": true,
+            "configuratorCalc": true,
+            "advOffer": false,
+            "lookupCode": "LOY"
+          },
+          {
+            "key": "DEMO_DRIVE_CREDIT",
+            "label": "Demo Drive Credit",
+            "value": 1000,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": false,
+            "webCalc": true,
+            "configuratorCalc": false,
+            "advOffer": false,
+            "lookupCode": "DMC"
+          },
+          {
+            "key": "LUCID_CREDIT",
+            "label": "Lucid Credit",
+            "value": 5000,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": true,
+            "configuratorCalc": true,
+            "advOffer": false,
+            "lookupCode": "LUC"
+          },
+          {
+            "key": "LUCID_GO_ELECTRIC_CREDIT",
+            "label": "Lucid Go Electric Credit",
+            "value": 3500,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": true,
+            "configuratorCalc": true,
+            "advOffer": false,
+            "lookupCode": "GOE"
+          },
+          {
+            "key": "MYFIRSTEV_DISCOUNT",
+            "label": "MyFirstEV Discount",
+            "value": 3500,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": true,
+            "configuratorCalc": true,
+            "advOffer": false,
+            "lookupCode": "MFD"
+          }
+        ]
+      },
+      "features": [],
+      "upgrades": [],
+      "zlList": "COUS,AT,AIR,STD,L901,INT08,DV4W,RF01,AD01,AU00,14W1,EXT05G,EXT05,RENA,CCP02,WH08,air,SCL0",
+      "price": {
+        "value": 96650,
+        "currency": "USD",
+        "afterDiscountPrice": 91650
+      },
+      "isCPO": false,
+      "tags": {},
+      "imageURL": "https://lucidmotors.com/portalapi/images/vehicle/?car=lucid%20air%202020&prcodes=COUS,AT,AIR,STD,L901,INT08,DV4W,RF01,AD01,AU00,14W1,EXT05G,EXT05,RENA,CCP02,WH08,air,SCL0&width=1280&format=png&background_colour=E2E2E2&camera=Angle_EXT_10_0010&env=lucid_studio",
+      "matchScore": 50,
+      "configRelevanceScore": 27.51422869955157,
+      "zetaW": 0,
+      "deltaX": 0,
+      "alphaY": 0.6,
+      "gammaZ": 1.551,
+      "betaP": 0.3632286995515695,
+      "qT": 0.05,
+      "fT": 0,
+      "rT": 0,
+      "dT": 0
+    },
+    {
+      "uuid": "6a5af344cf0e1547024cbdd8",
+      "titleStatus": "New",
+      "batchNumber": "0000076216",
+      "lastPublishedAction": null,
+      "VIN": "50EA1TEAXVA032486",
+      "category": "Inventory",
+      "subCategory": "Available",
+      "shortCode": "ISTCJB",
+      "salesStatus": null,
+      "availability": "AVAILABLE IN 2 WEEKS",
+      "model": {
+        "typeId": "LUCID_MODEL",
+        "sapCode": "AIR",
+        "zlCode": "AIR",
+        "technicalName": "Air Touring"
+      },
+      "modelVariant": {
+        "typeId": "LUCID_MODEL_VARIANT",
+        "sapCode": "AT",
+        "zlCode": "AT",
+        "technicalName": "Touring"
+      },
+      "color": {
+        "typeId": "LUCID_EXT_COLOR",
+        "sapCode": "L304",
+        "zlCode": "L304",
+        "technicalName": "Zenith Red"
+      },
+      "interior": {
+        "typeId": "LUCID_INT_THEME",
+        "sapCode": "INT21",
+        "zlCode": "INT21",
+        "technicalName": "Mojave PurLuxe"
+      },
+      "wheels": {
+        "typeId": "LUCID_WHEELS",
+        "zlCode": "WH22",
+        "technicalName": "19\u201d Aero Range Stealth",
+        "sapCode": "WH22"
+      },
+      "roof": {
+        "typeId": "LUCID_ROOF",
+        "sapCode": "RF01",
+        "zlCode": "RF01",
+        "technicalName": "Glass Canopy"
+      },
+      "look": {
+        "typeId": "LUCID_TRIM",
+        "sapCode": "EXT05",
+        "zlCode": "EXT05",
+        "technicalName": "Stealth"
+      },
+      "motorDrive": {
+        "typeId": "LUCID_DRIVETRAIN",
+        "sapCode": "DV4W",
+        "zlCode": "DV4W",
+        "technicalName": "DM-AWD"
+      },
+      "edition": {
+        "typeId": "LUCID_EDITION",
+        "sapCode": "STD",
+        "zlCode": "STD",
+        "technicalName": " Standard Edition"
+      },
+      "country": {
+        "typeId": "LUCID_COUNTRY",
+        "sapCode": "COUS",
+        "zlCode": "COUS",
+        "technicalName": "United States"
+      },
+      "region": {
+        "typeId": "LUCID_REGION",
+        "sapCode": "RENA",
+        "zlCode": "RENA",
+        "technicalName": "North America"
+      },
+      "seating": {
+        "typeId": "LUCID_SEATING",
+        "sapCode": "12W2",
+        "zlCode": "12W2",
+        "technicalName": "12-Way"
+      },
+      "packages": {
+        "typeId": "LUCID_PACKAGES",
+        "sapCode": "CCP02",
+        "zlCode": "CCP02",
+        "technicalName": "With Comfort and Convenience Package"
+      },
+      "vehiclePackage": {
+        "typeId": "LUCID_PACKAGES",
+        "sapCode": "CCP02",
+        "zlCode": "CCP02",
+        "technicalName": "With Comfort and Convenience Package"
+      },
+      "driverAssistance": {
+        "typeId": "LUCID_DREAMDRIVE",
+        "sapCode": "AD02",
+        "zlCode": "AD02",
+        "technicalName": "DreamDrive Pro"
+      },
+      "soundSystem": {
+        "typeId": "LUCID_SOUNDSYSTEM",
+        "sapCode": "AU01",
+        "zlCode": "AU01",
+        "technicalName": "Surreal\u00a0Sound\u00a0Pro"
+      },
+      "seatingOptions": {
+        "typeId": "LUCID_SEATING",
+        "sapCode": "12W2",
+        "zlCode": "12W2",
+        "technicalName": "12-Way"
+      },
+      "appearance": {
+        "typeId": "LUCID_APPEARANCE",
+        "sapCode": "EXT05G",
+        "zlCode": "EXT05G",
+        "technicalName": "Stealth with Glass Canopy"
+      },
+      "bundle": {
+        "typeId": "LUCID_BUNDLE",
+        "sapCode": "touring",
+        "zlCode": "touring",
+        "technicalName": "touring"
+      },
+      "modelYear": "2027",
+      "additionalFeatures": {
+        "soundSystem": {
+          "typeId": "LUCID_SOUNDSYSTEM",
+          "sapCode": "AU01",
+          "zlCode": "AU01",
+          "technicalName": "Surreal\u00a0Sound\u00a0Pro"
+        },
+        "dreamDrive": {
+          "typeId": "LUCID_DREAMDRIVE",
+          "sapCode": "AD02",
+          "zlCode": "AD02",
+          "technicalName": "DreamDrive Pro"
+        }
+      },
+      "discountPercentage": 0,
+      "featuredScore": 0,
+      "actual_factory_gate_date": "2026-10-03",
+      "serviceCampaignCount": 0,
+      "rearSeats": {
+        "backSeatsCode": "RS01",
+        "backSeats": "Bench Seat - Short Range W Heat"
+      },
+      "isInTransit": false,
+      "address": {
+        "addressLine1": "1737 Airport Way",
+        "locationName": "Holgate Storage",
+        "city": "Seattle",
+        "state": "WA",
+        "zipcode": "98134",
+        "country": "US",
+        "phone": null,
+        "distanceinMeters": 2446892.012861657,
+        "locationType": "Storage Yards;Hub",
+        "greaterArea": null,
+        "locationReferenceId": "a0gHp00001Y6bTXIAZ"
+      },
+      "isAtStudio": true,
+      "isAtHub": true,
+      "offers": {
+        "financeTerm": 72,
+        "leaseTerm": 36,
+        "financeRate": 2.99,
+        "leaseAmount": 1097,
+        "amtDueAtLeaseSign": 7597,
+        "discText": {
+          "LOAN_MONTHLY": "Offer valid on Air Touring AWD. Must take delivery by 11:59pm ET on December 31, 2026. Your actual APR may differ based on your credit history, loan term and other factors. Payment example: Monthly payment is $15.19 for every $1,000 you finance for 72 months at 2.99% Annual Percentage Rate (APR). Rates not available to refinance any existing loans. Cannot finance 101% or more of the vehicle price. Subject to credit approval; this is not an offer to lend. Rates subject to change without notice. Only available to U.S. customers applying through Lucid Financial Services. Cannot be combined with other offers. Other conditions and restrictions apply.",
+          "LOAN_APR": "Must place order and apply for financing by 11:59 p.m. ET on December 31, 2026 and must take delivery within 30 days of placing order. Estimated monthly loan payment excludes tax, title, license, options, and any applicable transfer fees, which are all due at delivery. Assumes a vehicle price of $101,050 for a new MY2027 Air Touring AWD and that the vehicle qualifies for Lucid Credit and provides a down payment of at least ($15,000 for Air, $20,000 for Gravity). For well-qualified borrowers with excellent credit scores only. APR is 2.99 for 72 months. Total cost of this vehicle would be $101,050 at advertised APR for 72 months, excluding taxes and fees. Cannot finance more than 100.9% of vehicle sales price. Rate is not available to refinance any existing loans. Subject to credit approval; this is not an offer to lend. Only available to U.S. customers. Cannot be combined with other offers unless otherwise indicated by Lucid. Other conditions and restrictions apply.",
+          "LEASE_MONTHLY": "Assumes a vehicle price of $101,050 including destination for MY2027 and Air Touring AWD. Total capitalized cost of lease is only available if delivery is taken within 7 days of vehicle being available for delivery. Must take delivery by 11:59 PM ET on December 31, 2026. Security deposit waived. $7,597 as well as tax, title, license, registration, and fees due at signing. Lucid Credit $10,000, MyFirstEV Discount $3,500 Offer excludes tax, title, license and other fees. Low mileage lease: 10,000 miles/year. Lessee is responsible for excess wear and mileage over 10,000 miles per year at $0.25/mile. Lucid Motors reserves the right to make changes to this offer at any time, including to the capital cost reduction and available pricing. Only available to U.S. customers. Other conditions and restrictions apply. This is not a commitment to lease. Offer available to well-qualified lessees only."
+        },
+        "loanAmount": 1330
+      },
+      "credits": {
+        "lease": [
+          {
+            "key": "ORDER_DEPOSIT",
+            "value": 500,
+            "visible": false,
+            "apply": true,
+            "label": "Order deposit",
+            "disable": true,
+            "advOffer": false
+          },
+          {
+            "key": "ACCESSORIES_CREDIT",
+            "label": "Accessories Credit",
+            "value": 1000,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": false,
+            "configuratorCalc": false,
+            "advOffer": false,
+            "lookupCode": "ACC"
+          },
+          {
+            "key": "HOME_CHARGE_ALLOWANCE",
+            "label": "Home Charge Allowance",
+            "value": 650,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": false,
+            "configuratorCalc": false,
+            "advOffer": false,
+            "lookupCode": "HCA"
+          },
+          {
+            "key": "LOYALTY_CREDIT",
+            "label": "Loyalty Credit",
+            "value": 2000,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": true,
+            "configuratorCalc": true,
+            "advOffer": false,
+            "lookupCode": "LOY"
+          },
+          {
+            "key": "DEMO_DRIVE_CREDIT",
+            "label": "Demo Drive Credit",
+            "value": 1000,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": false,
+            "webCalc": true,
+            "configuratorCalc": false,
+            "advOffer": false,
+            "lookupCode": "DMC"
+          },
+          {
+            "key": "LUCID_CREDIT",
+            "label": "Lucid Credit",
+            "value": 10000,
+            "apply": true,
+            "disable": true,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": true,
+            "configuratorCalc": true,
+            "advOffer": false,
+            "lookupCode": "LUC"
+          },
+          {
+            "key": "LUCID_GO_ELECTRIC_CREDIT",
+            "label": "Lucid Go Electric Credit",
+            "value": 3500,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": true,
+            "configuratorCalc": true,
+            "advOffer": false,
+            "lookupCode": "GOE"
+          },
+          {
+            "key": "MYFIRSTEV_DISCOUNT",
+            "label": "MyFirstEV Discount",
+            "value": 3500,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": true,
+            "configuratorCalc": true,
+            "advOffer": false,
+            "lookupCode": "MFD"
+          }
+        ],
+        "loan": [
+          {
+            "key": "ORDER_DEPOSIT",
+            "value": 500,
+            "visible": false,
+            "apply": true,
+            "label": "Order deposit",
+            "disable": true,
+            "advOffer": false
+          },
+          {
+            "key": "ACCESSORIES_CREDIT",
+            "label": "Accessories Credit",
+            "value": 1000,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": false,
+            "configuratorCalc": false,
+            "advOffer": false,
+            "lookupCode": "ACC"
+          },
+          {
+            "key": "HOME_CHARGE_ALLOWANCE",
+            "label": "Home Charge Allowance",
+            "value": 650,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": false,
+            "configuratorCalc": false,
+            "advOffer": false,
+            "lookupCode": "HCA"
+          },
+          {
+            "key": "LOYALTY_CREDIT",
+            "label": "Loyalty Credit",
+            "value": 2000,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": true,
+            "configuratorCalc": true,
+            "advOffer": false,
+            "lookupCode": "LOY"
+          },
+          {
+            "key": "DEMO_DRIVE_CREDIT",
+            "label": "Demo Drive Credit",
+            "value": 1000,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": false,
+            "webCalc": true,
+            "configuratorCalc": false,
+            "advOffer": false,
+            "lookupCode": "DMC"
+          },
+          {
+            "key": "LUCID_GO_ELECTRIC_CREDIT",
+            "label": "Lucid Go Electric Credit",
+            "value": 3500,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": true,
+            "configuratorCalc": true,
+            "advOffer": false,
+            "lookupCode": "GOE"
+          },
+          {
+            "key": "MYFIRSTEV_DISCOUNT",
+            "label": "MyFirstEV Discount",
+            "value": 3500,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": true,
+            "configuratorCalc": true,
+            "advOffer": false,
+            "lookupCode": "MFD"
+          }
+        ],
+        "cash": [
+          {
+            "key": "ORDER_DEPOSIT",
+            "value": 500,
+            "visible": false,
+            "apply": true,
+            "label": "Order deposit",
+            "disable": true,
+            "advOffer": false
+          },
+          {
+            "key": "ACCESSORIES_CREDIT",
+            "label": "Accessories Credit",
+            "value": 1000,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": false,
+            "configuratorCalc": false,
+            "advOffer": false,
+            "lookupCode": "ACC"
+          },
+          {
+            "key": "HOME_CHARGE_ALLOWANCE",
+            "label": "Home Charge Allowance",
+            "value": 650,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": false,
+            "configuratorCalc": false,
+            "advOffer": false,
+            "lookupCode": "HCA"
+          },
+          {
+            "key": "LOYALTY_CREDIT",
+            "label": "Loyalty Credit",
+            "value": 2000,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": true,
+            "configuratorCalc": true,
+            "advOffer": false,
+            "lookupCode": "LOY"
+          },
+          {
+            "key": "DEMO_DRIVE_CREDIT",
+            "label": "Demo Drive Credit",
+            "value": 1000,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": false,
+            "webCalc": true,
+            "configuratorCalc": false,
+            "advOffer": false,
+            "lookupCode": "DMC"
+          },
+          {
+            "key": "LUCID_CREDIT",
+            "label": "Lucid Credit",
+            "value": 5000,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": true,
+            "configuratorCalc": true,
+            "advOffer": false,
+            "lookupCode": "LUC"
+          },
+          {
+            "key": "LUCID_GO_ELECTRIC_CREDIT",
+            "label": "Lucid Go Electric Credit",
+            "value": 3500,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": true,
+            "configuratorCalc": true,
+            "advOffer": false,
+            "lookupCode": "GOE"
+          },
+          {
+            "key": "MYFIRSTEV_DISCOUNT",
+            "label": "MyFirstEV Discount",
+            "value": 3500,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": true,
+            "configuratorCalc": true,
+            "advOffer": false,
+            "lookupCode": "MFD"
+          }
+        ]
+      },
+      "features": [],
+      "upgrades": [],
+      "zlList": "COUS,AT,AIR,STD,L304,INT21,DV4W,RF01,AD02,AU01,12W2,EXT05G,EXT05,RENA,CCP02,WH22,air,SCL0",
+      "price": {
+        "value": 102550,
+        "currency": "USD",
+        "afterDiscountPrice": 97550
+      },
+      "isCPO": false,
+      "tags": {},
+      "imageURL": "https://lucidmotors.com/portalapi/images/vehicle/?car=lucid%20air%202020&prcodes=COUS,AT,AIR,STD,L304,INT21,DV4W,RF01,AD02,AU01,12W2,EXT05G,EXT05,RENA,CCP02,WH22,air,SCL0&width=1280&format=png&background_colour=E2E2E2&camera=Angle_EXT_10_0010&env=lucid_studio",
+      "matchScore": 50,
+      "configRelevanceScore": 27.374313901345293,
+      "zetaW": 0,
+      "deltaX": 0,
+      "alphaY": 0.6,
+      "gammaZ": 1.464,
+      "betaP": 0.31031390134529147,
+      "qT": 0.05,
+      "fT": 0,
+      "rT": 0,
+      "dT": 0
+    },
+    {
+      "uuid": "6a6403df7ac572b6d78726d3",
+      "titleStatus": "New",
+      "batchNumber": "0000076399",
+      "lastPublishedAction": null,
+      "VIN": "50EA1GBA7VA015219",
+      "category": "Inventory",
+      "subCategory": "Available",
+      "shortCode": "FNAYVZ",
+      "salesStatus": null,
+      "availability": "AVAILABLE IN 2 WEEKS",
+      "model": {
+        "typeId": "LUCID_MODEL",
+        "sapCode": "AIR",
+        "zlCode": "AIR",
+        "technicalName": "Air Grand Touring"
+      },
+      "modelVariant": {
+        "typeId": "LUCID_MODEL_VARIANT",
+        "sapCode": "GT",
+        "zlCode": "GT",
+        "technicalName": "Grand Touring"
+      },
+      "color": {
+        "typeId": "LUCID_EXT_COLOR",
+        "sapCode": "L901",
+        "zlCode": "L901",
+        "technicalName": "Infinite Black"
+      },
+      "interior": {
+        "typeId": "LUCID_INT_THEME",
+        "sapCode": "INT06",
+        "zlCode": "INT06",
+        "technicalName": "Tahoe"
+      },
+      "wheels": {
+        "typeId": "LUCID_WHEELS",
+        "zlCode": "WH22",
+        "technicalName": "19\u201d Aero Range Stealth",
+        "sapCode": "WH22"
+      },
+      "roof": {
+        "typeId": "LUCID_ROOF",
+        "sapCode": "RF00",
+        "zlCode": "RF00",
+        "technicalName": "Aluminum"
+      },
+      "look": {
+        "typeId": "LUCID_TRIM",
+        "sapCode": "EXT07",
+        "zlCode": "EXT07",
+        "technicalName": "Stealth"
+      },
+      "motorDrive": {
+        "typeId": "LUCID_DRIVETRAIN",
+        "sapCode": "DV4W",
+        "zlCode": "DV4W",
+        "technicalName": "DM-AWD"
+      },
+      "edition": {
+        "typeId": "LUCID_EDITION",
+        "sapCode": "STD",
+        "zlCode": "STD",
+        "technicalName": " Standard Edition"
+      },
+      "country": {
+        "typeId": "LUCID_COUNTRY",
+        "sapCode": "COUS",
+        "zlCode": "COUS",
+        "technicalName": "United States"
+      },
+      "region": {
+        "typeId": "LUCID_REGION",
+        "sapCode": "RENA",
+        "zlCode": "RENA",
+        "technicalName": "North America"
+      },
+      "seating": {
+        "typeId": "LUCID_SEATING",
+        "sapCode": "20W1",
+        "zlCode": "20W1",
+        "technicalName": "20-Way"
+      },
+      "packages": {
+        "typeId": "LUCID_PACKAGES",
+        "sapCode": "CCP01",
+        "zlCode": "CCP01",
+        "technicalName": "With Comfort and Convenience Package"
+      },
+      "vehiclePackage": {
+        "typeId": "LUCID_PACKAGES",
+        "sapCode": "CCP01",
+        "zlCode": "CCP01",
+        "technicalName": "With Comfort and Convenience Package"
+      },
+      "driverAssistance": {
+        "typeId": "LUCID_DREAMDRIVE",
+        "sapCode": "AD01",
+        "zlCode": "AD01",
+        "technicalName": "DreamDrive Premium"
+      },
+      "soundSystem": {
+        "typeId": "LUCID_SOUNDSYSTEM",
+        "sapCode": "AU01",
+        "zlCode": "AU01",
+        "technicalName": "Surreal\u00a0Sound\u00a0Pro"
+      },
+      "seatingOptions": {
+        "typeId": "LUCID_SEATING",
+        "sapCode": "20W1",
+        "zlCode": "20W1",
+        "technicalName": "20-Way"
+      },
+      "appearance": {
+        "typeId": "LUCID_APPEARANCE",
+        "sapCode": "EXT07M",
+        "zlCode": "EXT07M",
+        "technicalName": "Stealth with Aluminum Roof"
+      },
+      "bundle": {
+        "typeId": "LUCID_BUNDLE",
+        "sapCode": "grand_touring",
+        "zlCode": "grand_touring",
+        "technicalName": "grand_touring"
+      },
+      "modelYear": "2027",
+      "additionalFeatures": {
+        "soundSystem": {
+          "typeId": "LUCID_SOUNDSYSTEM",
+          "sapCode": "AU01",
+          "zlCode": "AU01",
+          "technicalName": "Surreal\u00a0Sound\u00a0Pro"
+        },
+        "dreamDrive": {
+          "typeId": "LUCID_DREAMDRIVE",
+          "sapCode": "AD01",
+          "zlCode": "AD01",
+          "technicalName": "DreamDrive Premium"
+        }
+      },
+      "discountPercentage": 0,
+      "featuredScore": 0,
+      "actual_factory_gate_date": "2026-10-15",
+      "serviceCampaignCount": 0,
+      "rearSeats": {
+        "backSeatsCode": "RS00",
+        "backSeats": "Bench Seat - Extended Range"
+      },
+      "isInTransit": false,
+      "address": {
+        "addressLine1": "1737 Airport Way",
+        "locationName": "Holgate Storage",
+        "city": "Seattle",
+        "state": "WA",
+        "zipcode": "98134",
+        "country": "US",
+        "phone": null,
+        "distanceinMeters": 2446892.012861657,
+        "locationType": "Storage Yards;Hub",
+        "greaterArea": null,
+        "locationReferenceId": "a0gHp00001Y6bTXIAZ"
+      },
+      "isAtStudio": true,
+      "isAtHub": true,
+      "offers": {
+        "financeTerm": 72,
+        "leaseTerm": 36,
+        "financeRate": 2.99,
+        "leaseAmount": 1635,
+        "amtDueAtLeaseSign": 8135,
+        "discText": {
+          "LOAN_MONTHLY": "Offer valid on Air Grand Touring AWD. Must take delivery by 11:59pm ET on December 31, 2026. Your actual APR may differ based on your credit history, loan term and other factors. Payment example: Monthly payment is $15.19 for every $1,000 you finance for 72 months at 2.99% Annual Percentage Rate (APR). Rates not available to refinance any existing loans. Cannot finance 101% or more of the vehicle price. Subject to credit approval; this is not an offer to lend. Rates subject to change without notice. Only available to U.S. customers applying through Lucid Financial Services. Cannot be combined with other offers. Other conditions and restrictions apply.",
+          "LOAN_APR": "Must place order and apply for financing by 11:59 p.m. ET on December 31, 2026 and must take delivery within 30 days of placing order. Estimated monthly loan payment excludes tax, title, license, options, and any applicable transfer fees, which are all due at delivery. Assumes a vehicle price of $122,150 for a new MY2027 Air Grand Touring AWD and that the vehicle qualifies for Lucid Credit and provides a down payment of at least ($15,000 for Air, $20,000 for Gravity). For well-qualified borrowers with excellent credit scores only. APR is 2.99 for 72 months. Total cost of this vehicle would be $122,150 at advertised APR for 72 months, excluding taxes and fees. Cannot finance more than 100.9% of vehicle sales price. Rate is not available to refinance any existing loans. Subject to credit approval; this is not an offer to lend. Only available to U.S. customers. Cannot be combined with other offers unless otherwise indicated by Lucid. Other conditions and restrictions apply.",
+          "LEASE_MONTHLY": "Assumes a vehicle price of $122,150 including destination for MY2027 and Air Grand Touring AWD. Total capitalized cost of lease is only available if delivery is taken within 7 days of vehicle being available for delivery. Must take delivery by 11:59 PM ET on December 31, 2026. Security deposit waived. $8,135 as well as tax, title, license, registration, and fees due at signing. Lucid Credit $15,000, Lucid Go Electric Credit $3,500 Offer excludes tax, title, license and other fees. Low mileage lease: 10,000 miles/year. Lessee is responsible for excess wear and mileage over 10,000 miles per year at $0.25/mile. Lucid Motors reserves the right to make changes to this offer at any time, including to the capital cost reduction and available pricing. Only available to U.S. customers. Other conditions and restrictions apply. This is not a commitment to lease. Offer available to well-qualified lessees only."
+        },
+        "loanAmount": 1650
+      },
+      "credits": {
+        "lease": [
+          {
+            "key": "ORDER_DEPOSIT",
+            "value": 500,
+            "visible": false,
+            "apply": true,
+            "label": "Order deposit",
+            "disable": true,
+            "advOffer": false
+          },
+          {
+            "key": "ACCESSORIES_CREDIT",
+            "label": "Accessories Credit",
+            "value": 1000,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": false,
+            "configuratorCalc": false,
+            "advOffer": false,
+            "lookupCode": "ACC"
+          },
+          {
+            "key": "HOME_CHARGE_ALLOWANCE",
+            "label": "Home Charge Allowance",
+            "value": 650,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": false,
+            "configuratorCalc": false,
+            "advOffer": false,
+            "lookupCode": "HCA"
+          },
+          {
+            "key": "LOYALTY_CREDIT",
+            "label": "Loyalty Credit",
+            "value": 2000,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": true,
+            "configuratorCalc": true,
+            "advOffer": false,
+            "lookupCode": "LOY"
+          },
+          {
+            "key": "DEMO_DRIVE_CREDIT",
+            "label": "Demo Drive Credit",
+            "value": 1000,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": false,
+            "webCalc": true,
+            "configuratorCalc": false,
+            "advOffer": false,
+            "lookupCode": "DMC"
+          },
+          {
+            "key": "HOLIDAY_CREDIT",
+            "label": "Holiday Credit",
+            "value": 3500,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": true,
+            "configuratorCalc": true,
+            "advOffer": false,
+            "lookupCode": "HLD"
+          },
+          {
+            "key": "LUCID_CREDIT",
+            "label": "Lucid Credit",
+            "value": 17500,
+            "apply": true,
+            "disable": true,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": true,
+            "configuratorCalc": true,
+            "advOffer": false,
+            "lookupCode": "LUC"
+          },
+          {
+            "key": "LUCID_GO_ELECTRIC_CREDIT",
+            "label": "Lucid Go Electric Credit",
+            "value": 3500,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": true,
+            "configuratorCalc": true,
+            "advOffer": false,
+            "lookupCode": "GOE"
+          },
+          {
+            "key": "MYFIRSTEV_DISCOUNT",
+            "label": "MyFirstEV Discount",
+            "value": 3500,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": true,
+            "configuratorCalc": true,
+            "advOffer": false,
+            "lookupCode": "MFD"
+          }
+        ],
+        "loan": [
+          {
+            "key": "ORDER_DEPOSIT",
+            "value": 500,
+            "visible": false,
+            "apply": true,
+            "label": "Order deposit",
+            "disable": true,
+            "advOffer": false
+          },
+          {
+            "key": "ACCESSORIES_CREDIT",
+            "label": "Accessories Credit",
+            "value": 1000,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": false,
+            "configuratorCalc": false,
+            "advOffer": false,
+            "lookupCode": "ACC"
+          },
+          {
+            "key": "HOME_CHARGE_ALLOWANCE",
+            "label": "Home Charge Allowance",
+            "value": 650,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": false,
+            "configuratorCalc": false,
+            "advOffer": false,
+            "lookupCode": "HCA"
+          },
+          {
+            "key": "LOYALTY_CREDIT",
+            "label": "Loyalty Credit",
+            "value": 2000,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": true,
+            "configuratorCalc": true,
+            "advOffer": false,
+            "lookupCode": "LOY"
+          },
+          {
+            "key": "DEMO_DRIVE_CREDIT",
+            "label": "Demo Drive Credit",
+            "value": 1000,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": false,
+            "webCalc": true,
+            "configuratorCalc": false,
+            "advOffer": false,
+            "lookupCode": "DMC"
+          },
+          {
+            "key": "HOLIDAY_CREDIT",
+            "label": "Holiday Credit",
+            "value": 3500,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": true,
+            "configuratorCalc": true,
+            "advOffer": false,
+            "lookupCode": "HLD"
+          },
+          {
+            "key": "LUCID_GO_ELECTRIC_CREDIT",
+            "label": "Lucid Go Electric Credit",
+            "value": 3500,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": true,
+            "configuratorCalc": true,
+            "advOffer": false,
+            "lookupCode": "GOE"
+          },
+          {
+            "key": "MYFIRSTEV_DISCOUNT",
+            "label": "MyFirstEV Discount",
+            "value": 3500,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": true,
+            "configuratorCalc": true,
+            "advOffer": false,
+            "lookupCode": "MFD"
+          }
+        ],
+        "cash": [
+          {
+            "key": "ORDER_DEPOSIT",
+            "value": 500,
+            "visible": false,
+            "apply": true,
+            "label": "Order deposit",
+            "disable": true,
+            "advOffer": false
+          },
+          {
+            "key": "ACCESSORIES_CREDIT",
+            "label": "Accessories Credit",
+            "value": 1000,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": false,
+            "configuratorCalc": false,
+            "advOffer": false,
+            "lookupCode": "ACC"
+          },
+          {
+            "key": "HOME_CHARGE_ALLOWANCE",
+            "label": "Home Charge Allowance",
+            "value": 650,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": false,
+            "configuratorCalc": false,
+            "advOffer": false,
+            "lookupCode": "HCA"
+          },
+          {
+            "key": "LOYALTY_CREDIT",
+            "label": "Loyalty Credit",
+            "value": 2000,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": true,
+            "configuratorCalc": true,
+            "advOffer": false,
+            "lookupCode": "LOY"
+          },
+          {
+            "key": "DEMO_DRIVE_CREDIT",
+            "label": "Demo Drive Credit",
+            "value": 1000,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": false,
+            "webCalc": true,
+            "configuratorCalc": false,
+            "advOffer": false,
+            "lookupCode": "DMC"
+          },
+          {
+            "key": "HOLIDAY_CREDIT",
+            "label": "Holiday Credit",
+            "value": 3500,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": true,
+            "configuratorCalc": true,
+            "advOffer": false,
+            "lookupCode": "HLD"
+          },
+          {
+            "key": "LUCID_GO_ELECTRIC_CREDIT",
+            "label": "Lucid Go Electric Credit",
+            "value": 3500,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": true,
+            "configuratorCalc": true,
+            "advOffer": false,
+            "lookupCode": "GOE"
+          },
+          {
+            "key": "MYFIRSTEV_DISCOUNT",
+            "label": "MyFirstEV Discount",
+            "value": 3500,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": true,
+            "configuratorCalc": true,
+            "advOffer": false,
+            "lookupCode": "MFD"
+          }
+        ]
+      },
+      "features": [],
+      "upgrades": [],
+      "zlList": "COUS,GT,AIR,STD,L901,INT06,DV4W,RF00,AD01,AU01,20W1,EXT07M,EXT07,RENA,CCP01,WH22,air,SCL0",
+      "price": {
+        "value": 123650,
+        "currency": "USD",
+        "afterDiscountPrice": 123650
+      },
+      "isCPO": false,
+      "tags": {},
+      "imageURL": "https://lucidmotors.com/portalapi/images/vehicle/?car=lucid%20air%202020&prcodes=COUS,GT,AIR,STD,L901,INT06,DV4W,RF00,AD01,AU01,20W1,EXT07M,EXT07,RENA,CCP01,WH22,air,SCL0&width=1280&format=png&background_colour=E2E2E2&camera=Angle_EXT_10_0010&env=lucid_studio",
+      "matchScore": 50,
+      "configRelevanceScore": 25.676233183856503,
+      "zetaW": 0,
+      "deltaX": 0,
+      "alphaY": 0.6,
+      "gammaZ": 0,
+      "betaP": 0.07623318385650224,
+      "qT": 0.05,
+      "fT": 0,
+      "rT": 0,
+      "dT": 0
+    },
+    {
+      "uuid": "6a5af6d3cf0e1547024d9dac",
+      "titleStatus": "New",
+      "batchNumber": "0000076258",
+      "lastPublishedAction": null,
+      "VIN": "50EA1GBA8VA006688",
+      "category": "Inventory",
+      "subCategory": "Available",
+      "shortCode": "AE4UCU",
+      "salesStatus": null,
+      "availability": "AVAILABLE IN 2 WEEKS",
+      "model": {
+        "typeId": "LUCID_MODEL",
+        "sapCode": "AIR",
+        "zlCode": "AIR",
+        "technicalName": "Air Grand Touring"
+      },
+      "modelVariant": {
+        "typeId": "LUCID_MODEL_VARIANT",
+        "sapCode": "GT",
+        "zlCode": "GT",
+        "technicalName": "Grand Touring"
+      },
+      "color": {
+        "typeId": "LUCID_EXT_COLOR",
+        "sapCode": "L901",
+        "zlCode": "L901",
+        "technicalName": "Infinite Black"
+      },
+      "interior": {
+        "typeId": "LUCID_INT_THEME",
+        "sapCode": "INT06",
+        "zlCode": "INT06",
+        "technicalName": "Tahoe"
+      },
+      "wheels": {
+        "typeId": "LUCID_WHEELS",
+        "zlCode": "WH08",
+        "technicalName": "20 Aero Lite Stealth",
+        "sapCode": "WH08"
+      },
+      "roof": {
+        "typeId": "LUCID_ROOF",
+        "sapCode": "RF01",
+        "zlCode": "RF01",
+        "technicalName": "Glass Canopy"
+      },
+      "look": {
+        "typeId": "LUCID_TRIM",
+        "sapCode": "EXT07",
+        "zlCode": "EXT07",
+        "technicalName": "Stealth"
+      },
+      "motorDrive": {
+        "typeId": "LUCID_DRIVETRAIN",
+        "sapCode": "DV4W",
+        "zlCode": "DV4W",
+        "technicalName": "DM-AWD"
+      },
+      "edition": {
+        "typeId": "LUCID_EDITION",
+        "sapCode": "STD",
+        "zlCode": "STD",
+        "technicalName": " Standard Edition"
+      },
+      "country": {
+        "typeId": "LUCID_COUNTRY",
+        "sapCode": "COUS",
+        "zlCode": "COUS",
+        "technicalName": "United States"
+      },
+      "region": {
+        "typeId": "LUCID_REGION",
+        "sapCode": "RENA",
+        "zlCode": "RENA",
+        "technicalName": "North America"
+      },
+      "seating": {
+        "typeId": "LUCID_SEATING",
+        "sapCode": "20W1",
+        "zlCode": "20W1",
+        "technicalName": "20-Way"
+      },
+      "packages": {
+        "typeId": "LUCID_PACKAGES",
+        "sapCode": "CCP01",
+        "zlCode": "CCP01",
+        "technicalName": "With Comfort and Convenience Package"
+      },
+      "vehiclePackage": {
+        "typeId": "LUCID_PACKAGES",
+        "sapCode": "CCP01",
+        "zlCode": "CCP01",
+        "technicalName": "With Comfort and Convenience Package"
+      },
+      "driverAssistance": {
+        "typeId": "LUCID_DREAMDRIVE",
+        "sapCode": "AD01",
+        "zlCode": "AD01",
+        "technicalName": "DreamDrive Premium"
+      },
+      "soundSystem": {
+        "typeId": "LUCID_SOUNDSYSTEM",
+        "sapCode": "AU01",
+        "zlCode": "AU01",
+        "technicalName": "Surreal\u00a0Sound\u00a0Pro"
+      },
+      "seatingOptions": {
+        "typeId": "LUCID_SEATING",
+        "sapCode": "20W1",
+        "zlCode": "20W1",
+        "technicalName": "20-Way"
+      },
+      "appearance": {
+        "typeId": "LUCID_APPEARANCE",
+        "sapCode": "EXT07G",
+        "zlCode": "EXT07G",
+        "technicalName": "Stealth with Glass Canopy"
+      },
+      "bundle": {
+        "typeId": "LUCID_BUNDLE",
+        "sapCode": "grand_touring",
+        "zlCode": "grand_touring",
+        "technicalName": "grand_touring"
+      },
+      "modelYear": "2027",
+      "additionalFeatures": {
+        "soundSystem": {
+          "typeId": "LUCID_SOUNDSYSTEM",
+          "sapCode": "AU01",
+          "zlCode": "AU01",
+          "technicalName": "Surreal\u00a0Sound\u00a0Pro"
+        },
+        "dreamDrive": {
+          "typeId": "LUCID_DREAMDRIVE",
+          "sapCode": "AD01",
+          "zlCode": "AD01",
+          "technicalName": "DreamDrive Premium"
+        }
+      },
+      "discountPercentage": 0,
+      "featuredScore": 0,
+      "actual_factory_gate_date": "2026-10-15",
+      "serviceCampaignCount": 0,
+      "rearSeats": {
+        "backSeatsCode": "RS00",
+        "backSeats": "Bench Seat - Extended Range"
+      },
+      "isInTransit": false,
+      "address": {
+        "addressLine1": "1737 Airport Way",
+        "locationName": "Holgate Storage",
+        "city": "Seattle",
+        "state": "WA",
+        "zipcode": "98134",
+        "country": "US",
+        "phone": null,
+        "distanceinMeters": 2446892.012861657,
+        "locationType": "Storage Yards;Hub",
+        "greaterArea": null,
+        "locationReferenceId": "a0gHp00001Y6bTXIAZ"
+      },
+      "isAtStudio": true,
+      "isAtHub": true,
+      "offers": {
+        "financeTerm": 72,
+        "leaseTerm": 36,
+        "financeRate": 2.99,
+        "leaseAmount": 1743,
+        "amtDueAtLeaseSign": 8243,
+        "discText": {
+          "LOAN_MONTHLY": "Offer valid on Air Grand Touring AWD. Must take delivery by 11:59pm ET on December 31, 2026. Your actual APR may differ based on your credit history, loan term and other factors. Payment example: Monthly payment is $15.19 for every $1,000 you finance for 72 months at 2.99% Annual Percentage Rate (APR). Rates not available to refinance any existing loans. Cannot finance 101% or more of the vehicle price. Subject to credit approval; this is not an offer to lend. Rates subject to change without notice. Only available to U.S. customers applying through Lucid Financial Services. Cannot be combined with other offers. Other conditions and restrictions apply.",
+          "LOAN_APR": "Must place order and apply for financing by 11:59 p.m. ET on December 31, 2026 and must take delivery within 30 days of placing order. Estimated monthly loan payment excludes tax, title, license, options, and any applicable transfer fees, which are all due at delivery. Assumes a vehicle price of $127,900 for a new MY2027 Air Grand Touring AWD and that the vehicle qualifies for Lucid Credit and provides a down payment of at least ($15,000 for Air, $20,000 for Gravity). For well-qualified borrowers with excellent credit scores only. APR is 2.99 for 72 months. Total cost of this vehicle would be $127,900 at advertised APR for 72 months, excluding taxes and fees. Cannot finance more than 100.9% of vehicle sales price. Rate is not available to refinance any existing loans. Subject to credit approval; this is not an offer to lend. Only available to U.S. customers. Cannot be combined with other offers unless otherwise indicated by Lucid. Other conditions and restrictions apply.",
+          "LEASE_MONTHLY": "Assumes a vehicle price of $127,900 including destination for MY2027 and Air Grand Touring AWD. Total capitalized cost of lease is only available if delivery is taken within 7 days of vehicle being available for delivery. Must take delivery by 11:59 PM ET on December 31, 2026. Security deposit waived. $8,243 as well as tax, title, license, registration, and fees due at signing. Lucid Credit $15,000, Lucid Go Electric Credit $3,500 Offer excludes tax, title, license and other fees. Low mileage lease: 10,000 miles/year. Lessee is responsible for excess wear and mileage over 10,000 miles per year at $0.25/mile. Lucid Motors reserves the right to make changes to this offer at any time, including to the capital cost reduction and available pricing. Only available to U.S. customers. Other conditions and restrictions apply. This is not a commitment to lease. Offer available to well-qualified lessees only."
+        },
+        "loanAmount": 1738
+      },
+      "credits": {
+        "lease": [
+          {
+            "key": "ORDER_DEPOSIT",
+            "value": 500,
+            "visible": false,
+            "apply": true,
+            "label": "Order deposit",
+            "disable": true,
+            "advOffer": false
+          },
+          {
+            "key": "ACCESSORIES_CREDIT",
+            "label": "Accessories Credit",
+            "value": 1000,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": false,
+            "configuratorCalc": false,
+            "advOffer": false,
+            "lookupCode": "ACC"
+          },
+          {
+            "key": "HOME_CHARGE_ALLOWANCE",
+            "label": "Home Charge Allowance",
+            "value": 650,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": false,
+            "configuratorCalc": false,
+            "advOffer": false,
+            "lookupCode": "HCA"
+          },
+          {
+            "key": "LOYALTY_CREDIT",
+            "label": "Loyalty Credit",
+            "value": 2000,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": true,
+            "configuratorCalc": true,
+            "advOffer": false,
+            "lookupCode": "LOY"
+          },
+          {
+            "key": "DEMO_DRIVE_CREDIT",
+            "label": "Demo Drive Credit",
+            "value": 1000,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": false,
+            "webCalc": true,
+            "configuratorCalc": false,
+            "advOffer": false,
+            "lookupCode": "DMC"
+          },
+          {
+            "key": "HOLIDAY_CREDIT",
+            "label": "Holiday Credit",
+            "value": 3500,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": true,
+            "configuratorCalc": true,
+            "advOffer": false,
+            "lookupCode": "HLD"
+          },
+          {
+            "key": "LUCID_CREDIT",
+            "label": "Lucid Credit",
+            "value": 17500,
+            "apply": true,
+            "disable": true,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": true,
+            "configuratorCalc": true,
+            "advOffer": false,
+            "lookupCode": "LUC"
+          },
+          {
+            "key": "LUCID_GO_ELECTRIC_CREDIT",
+            "label": "Lucid Go Electric Credit",
+            "value": 3500,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": true,
+            "configuratorCalc": true,
+            "advOffer": false,
+            "lookupCode": "GOE"
+          },
+          {
+            "key": "MYFIRSTEV_DISCOUNT",
+            "label": "MyFirstEV Discount",
+            "value": 3500,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": true,
+            "configuratorCalc": true,
+            "advOffer": false,
+            "lookupCode": "MFD"
+          }
+        ],
+        "loan": [
+          {
+            "key": "ORDER_DEPOSIT",
+            "value": 500,
+            "visible": false,
+            "apply": true,
+            "label": "Order deposit",
+            "disable": true,
+            "advOffer": false
+          },
+          {
+            "key": "ACCESSORIES_CREDIT",
+            "label": "Accessories Credit",
+            "value": 1000,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": false,
+            "configuratorCalc": false,
+            "advOffer": false,
+            "lookupCode": "ACC"
+          },
+          {
+            "key": "HOME_CHARGE_ALLOWANCE",
+            "label": "Home Charge Allowance",
+            "value": 650,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": false,
+            "configuratorCalc": false,
+            "advOffer": false,
+            "lookupCode": "HCA"
+          },
+          {
+            "key": "LOYALTY_CREDIT",
+            "label": "Loyalty Credit",
+            "value": 2000,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": true,
+            "configuratorCalc": true,
+            "advOffer": false,
+            "lookupCode": "LOY"
+          },
+          {
+            "key": "DEMO_DRIVE_CREDIT",
+            "label": "Demo Drive Credit",
+            "value": 1000,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": false,
+            "webCalc": true,
+            "configuratorCalc": false,
+            "advOffer": false,
+            "lookupCode": "DMC"
+          },
+          {
+            "key": "HOLIDAY_CREDIT",
+            "label": "Holiday Credit",
+            "value": 3500,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": true,
+            "configuratorCalc": true,
+            "advOffer": false,
+            "lookupCode": "HLD"
+          },
+          {
+            "key": "LUCID_GO_ELECTRIC_CREDIT",
+            "label": "Lucid Go Electric Credit",
+            "value": 3500,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": true,
+            "configuratorCalc": true,
+            "advOffer": false,
+            "lookupCode": "GOE"
+          },
+          {
+            "key": "MYFIRSTEV_DISCOUNT",
+            "label": "MyFirstEV Discount",
+            "value": 3500,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": true,
+            "configuratorCalc": true,
+            "advOffer": false,
+            "lookupCode": "MFD"
+          }
+        ],
+        "cash": [
+          {
+            "key": "ORDER_DEPOSIT",
+            "value": 500,
+            "visible": false,
+            "apply": true,
+            "label": "Order deposit",
+            "disable": true,
+            "advOffer": false
+          },
+          {
+            "key": "ACCESSORIES_CREDIT",
+            "label": "Accessories Credit",
+            "value": 1000,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": false,
+            "configuratorCalc": false,
+            "advOffer": false,
+            "lookupCode": "ACC"
+          },
+          {
+            "key": "HOME_CHARGE_ALLOWANCE",
+            "label": "Home Charge Allowance",
+            "value": 650,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": false,
+            "configuratorCalc": false,
+            "advOffer": false,
+            "lookupCode": "HCA"
+          },
+          {
+            "key": "LOYALTY_CREDIT",
+            "label": "Loyalty Credit",
+            "value": 2000,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": true,
+            "configuratorCalc": true,
+            "advOffer": false,
+            "lookupCode": "LOY"
+          },
+          {
+            "key": "DEMO_DRIVE_CREDIT",
+            "label": "Demo Drive Credit",
+            "value": 1000,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": false,
+            "webCalc": true,
+            "configuratorCalc": false,
+            "advOffer": false,
+            "lookupCode": "DMC"
+          },
+          {
+            "key": "HOLIDAY_CREDIT",
+            "label": "Holiday Credit",
+            "value": 3500,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": true,
+            "configuratorCalc": true,
+            "advOffer": false,
+            "lookupCode": "HLD"
+          },
+          {
+            "key": "LUCID_GO_ELECTRIC_CREDIT",
+            "label": "Lucid Go Electric Credit",
+            "value": 3500,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": true,
+            "configuratorCalc": true,
+            "advOffer": false,
+            "lookupCode": "GOE"
+          },
+          {
+            "key": "MYFIRSTEV_DISCOUNT",
+            "label": "MyFirstEV Discount",
+            "value": 3500,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": true,
+            "configuratorCalc": true,
+            "advOffer": false,
+            "lookupCode": "MFD"
+          }
+        ]
+      },
+      "features": [],
+      "upgrades": [],
+      "zlList": "COUS,GT,AIR,STD,L901,INT06,DV4W,RF01,AD01,AU01,20W1,EXT07G,EXT07,RENA,CCP01,WH08,air,SCL0",
+      "price": {
+        "value": 129400,
+        "currency": "USD",
+        "afterDiscountPrice": 129400
+      },
+      "isCPO": false,
+      "tags": {},
+      "imageURL": "https://lucidmotors.com/portalapi/images/vehicle/?car=lucid%20air%202020&prcodes=COUS,GT,AIR,STD,L901,INT06,DV4W,RF01,AD01,AU01,20W1,EXT07G,EXT07,RENA,CCP01,WH08,air,SCL0&width=1280&format=png&background_colour=E2E2E2&camera=Angle_EXT_10_0010&env=lucid_studio",
+      "matchScore": 50,
+      "configRelevanceScore": 25.624663677130044,
+      "zetaW": 0,
+      "deltaX": 0,
+      "alphaY": 0.6,
+      "gammaZ": 0,
+      "betaP": 0.02466367713004486,
+      "qT": 0.05,
+      "fT": 0,
+      "rT": 0,
+      "dT": 0
+    },
+    {
+      "uuid": "6a8728236f60c59d58ff2e99",
+      "titleStatus": "New",
+      "batchNumber": "0000077293",
+      "lastPublishedAction": null,
+      "VIN": "50EA1GBA9VA029624",
+      "category": "Inventory",
+      "subCategory": "Available",
+      "shortCode": "E9ZSKO",
+      "salesStatus": null,
+      "availability": "AVAILABLE IN 2 WEEKS",
+      "model": {
+        "typeId": "LUCID_MODEL",
+        "sapCode": "AIR",
+        "zlCode": "AIR",
+        "technicalName": "Air Grand Touring"
+      },
+      "modelVariant": {
+        "typeId": "LUCID_MODEL_VARIANT",
+        "sapCode": "GT",
+        "zlCode": "GT",
+        "technicalName": "Grand Touring"
+      },
+      "color": {
+        "typeId": "LUCID_EXT_COLOR",
+        "sapCode": "L102",
+        "zlCode": "L102",
+        "technicalName": "Stellar White"
+      },
+      "interior": {
+        "typeId": "LUCID_INT_THEME",
+        "sapCode": "INT02",
+        "zlCode": "INT02",
+        "technicalName": "Mojave"
+      },
+      "wheels": {
+        "typeId": "LUCID_WHEELS",
+        "zlCode": "WH04",
+        "technicalName": "21 Aero Sport Stealth",
+        "sapCode": "WH04"
+      },
+      "roof": {
+        "typeId": "LUCID_ROOF",
+        "sapCode": "RF01",
+        "zlCode": "RF01",
+        "technicalName": "Glass Canopy"
+      },
+      "look": {
+        "typeId": "LUCID_TRIM",
+        "sapCode": "EXT07",
+        "zlCode": "EXT07",
+        "technicalName": "Stealth"
+      },
+      "motorDrive": {
+        "typeId": "LUCID_DRIVETRAIN",
+        "sapCode": "DV4W",
+        "zlCode": "DV4W",
+        "technicalName": "DM-AWD"
+      },
+      "edition": {
+        "typeId": "LUCID_EDITION",
+        "sapCode": "STD",
+        "zlCode": "STD",
+        "technicalName": " Standard Edition"
+      },
+      "country": {
+        "typeId": "LUCID_COUNTRY",
+        "sapCode": "COUS",
+        "zlCode": "COUS",
+        "technicalName": "United States"
+      },
+      "region": {
+        "typeId": "LUCID_REGION",
+        "sapCode": "RENA",
+        "zlCode": "RENA",
+        "technicalName": "North America"
+      },
+      "seating": {
+        "typeId": "LUCID_SEATING",
+        "sapCode": "20W1",
+        "zlCode": "20W1",
+        "technicalName": "20-Way"
+      },
+      "packages": {
+        "typeId": "LUCID_PACKAGES",
+        "sapCode": "CCP01",
+        "zlCode": "CCP01",
+        "technicalName": "With Comfort and Convenience Package"
+      },
+      "vehiclePackage": {
+        "typeId": "LUCID_PACKAGES",
+        "sapCode": "CCP01",
+        "zlCode": "CCP01",
+        "technicalName": "With Comfort and Convenience Package"
+      },
+      "driverAssistance": {
+        "typeId": "LUCID_DREAMDRIVE",
+        "sapCode": "AD01",
+        "zlCode": "AD01",
+        "technicalName": "DreamDrive Premium"
+      },
+      "soundSystem": {
+        "typeId": "LUCID_SOUNDSYSTEM",
+        "sapCode": "AU01",
+        "zlCode": "AU01",
+        "technicalName": "Surreal\u00a0Sound\u00a0Pro"
+      },
+      "seatingOptions": {
+        "typeId": "LUCID_SEATING",
+        "sapCode": "20W1",
+        "zlCode": "20W1",
+        "technicalName": "20-Way"
+      },
+      "appearance": {
+        "typeId": "LUCID_APPEARANCE",
+        "sapCode": "EXT07G",
+        "zlCode": "EXT07G",
+        "technicalName": "Stealth with Glass Canopy"
+      },
+      "bundle": {
+        "typeId": "LUCID_BUNDLE",
+        "sapCode": "grand_touring",
+        "zlCode": "grand_touring",
+        "technicalName": "grand_touring"
+      },
+      "modelYear": "2027",
+      "additionalFeatures": {
+        "soundSystem": {
+          "typeId": "LUCID_SOUNDSYSTEM",
+          "sapCode": "AU01",
+          "zlCode": "AU01",
+          "technicalName": "Surreal\u00a0Sound\u00a0Pro"
+        },
+        "dreamDrive": {
+          "typeId": "LUCID_DREAMDRIVE",
+          "sapCode": "AD01",
+          "zlCode": "AD01",
+          "technicalName": "DreamDrive Premium"
+        }
+      },
+      "discountPercentage": 0,
+      "featuredScore": 0,
+      "actual_factory_gate_date": "2026-11-05",
+      "serviceCampaignCount": 0,
+      "rearSeats": {
+        "backSeatsCode": "RS00",
+        "backSeats": "Bench Seat - Extended Range"
+      },
+      "isInTransit": false,
+      "address": {
+        "addressLine1": "1737 Airport Way",
+        "locationName": "Holgate Storage",
+        "city": "Seattle",
+        "state": "WA",
+        "zipcode": "98134",
+        "country": "US",
+        "phone": null,
+        "distanceinMeters": 2446892.012861657,
+        "locationType": "Storage Yards;Hub",
+        "greaterArea": null,
+        "locationReferenceId": "a0gHp00001Y6bTXIAZ"
+      },
+      "isAtStudio": true,
+      "isAtHub": true,
+      "offers": {
+        "financeTerm": 72,
+        "leaseTerm": 36,
+        "financeRate": 2.99,
+        "leaseAmount": 1795,
+        "amtDueAtLeaseSign": 8295,
+        "discText": {
+          "LOAN_MONTHLY": "Offer valid on Air Grand Touring AWD. Must take delivery by 11:59pm ET on December 31, 2026. Your actual APR may differ based on your credit history, loan term and other factors. Payment example: Monthly payment is $15.19 for every $1,000 you finance for 72 months at 2.99% Annual Percentage Rate (APR). Rates not available to refinance any existing loans. Cannot finance 101% or more of the vehicle price. Subject to credit approval; this is not an offer to lend. Rates subject to change without notice. Only available to U.S. customers applying through Lucid Financial Services. Cannot be combined with other offers. Other conditions and restrictions apply.",
+          "LOAN_APR": "Must place order and apply for financing by 11:59 p.m. ET on December 31, 2026 and must take delivery within 30 days of placing order. Estimated monthly loan payment excludes tax, title, license, options, and any applicable transfer fees, which are all due at delivery. Assumes a vehicle price of $130,650 for a new MY2027 Air Grand Touring AWD and that the vehicle qualifies for Lucid Credit and provides a down payment of at least ($15,000 for Air, $20,000 for Gravity). For well-qualified borrowers with excellent credit scores only. APR is 2.99 for 72 months. Total cost of this vehicle would be $130,650 at advertised APR for 72 months, excluding taxes and fees. Cannot finance more than 100.9% of vehicle sales price. Rate is not available to refinance any existing loans. Subject to credit approval; this is not an offer to lend. Only available to U.S. customers. Cannot be combined with other offers unless otherwise indicated by Lucid. Other conditions and restrictions apply.",
+          "LEASE_MONTHLY": "Assumes a vehicle price of $130,650 including destination for MY2027 and Air Grand Touring AWD. Total capitalized cost of lease is only available if delivery is taken within 7 days of vehicle being available for delivery. Must take delivery by 11:59 PM ET on December 31, 2026. Security deposit waived. $8,295 as well as tax, title, license, registration, and fees due at signing. Lucid Credit $15,000, Lucid Go Electric Credit $3,500 Offer excludes tax, title, license and other fees. Low mileage lease: 10,000 miles/year. Lessee is responsible for excess wear and mileage over 10,000 miles per year at $0.25/mile. Lucid Motors reserves the right to make changes to this offer at any time, including to the capital cost reduction and available pricing. Only available to U.S. customers. Other conditions and restrictions apply. This is not a commitment to lease. Offer available to well-qualified lessees only."
+        },
+        "loanAmount": 1779
+      },
+      "credits": {
+        "lease": [
+          {
+            "key": "ORDER_DEPOSIT",
+            "value": 500,
+            "visible": false,
+            "apply": true,
+            "label": "Order deposit",
+            "disable": true,
+            "advOffer": false
+          },
+          {
+            "key": "ACCESSORIES_CREDIT",
+            "label": "Accessories Credit",
+            "value": 1000,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": false,
+            "configuratorCalc": false,
+            "advOffer": false,
+            "lookupCode": "ACC"
+          },
+          {
+            "key": "HOME_CHARGE_ALLOWANCE",
+            "label": "Home Charge Allowance",
+            "value": 650,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": false,
+            "configuratorCalc": false,
+            "advOffer": false,
+            "lookupCode": "HCA"
+          },
+          {
+            "key": "LOYALTY_CREDIT",
+            "label": "Loyalty Credit",
+            "value": 2000,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": true,
+            "configuratorCalc": true,
+            "advOffer": false,
+            "lookupCode": "LOY"
+          },
+          {
+            "key": "DEMO_DRIVE_CREDIT",
+            "label": "Demo Drive Credit",
+            "value": 1000,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": false,
+            "webCalc": true,
+            "configuratorCalc": false,
+            "advOffer": false,
+            "lookupCode": "DMC"
+          },
+          {
+            "key": "HOLIDAY_CREDIT",
+            "label": "Holiday Credit",
+            "value": 3500,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": true,
+            "configuratorCalc": true,
+            "advOffer": false,
+            "lookupCode": "HLD"
+          },
+          {
+            "key": "LUCID_CREDIT",
+            "label": "Lucid Credit",
+            "value": 17500,
+            "apply": true,
+            "disable": true,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": true,
+            "configuratorCalc": true,
+            "advOffer": false,
+            "lookupCode": "LUC"
+          },
+          {
+            "key": "LUCID_GO_ELECTRIC_CREDIT",
+            "label": "Lucid Go Electric Credit",
+            "value": 3500,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": true,
+            "configuratorCalc": true,
+            "advOffer": false,
+            "lookupCode": "GOE"
+          },
+          {
+            "key": "MYFIRSTEV_DISCOUNT",
+            "label": "MyFirstEV Discount",
+            "value": 3500,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": true,
+            "configuratorCalc": true,
+            "advOffer": false,
+            "lookupCode": "MFD"
+          }
+        ],
+        "loan": [
+          {
+            "key": "ORDER_DEPOSIT",
+            "value": 500,
+            "visible": false,
+            "apply": true,
+            "label": "Order deposit",
+            "disable": true,
+            "advOffer": false
+          },
+          {
+            "key": "ACCESSORIES_CREDIT",
+            "label": "Accessories Credit",
+            "value": 1000,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": false,
+            "configuratorCalc": false,
+            "advOffer": false,
+            "lookupCode": "ACC"
+          },
+          {
+            "key": "HOME_CHARGE_ALLOWANCE",
+            "label": "Home Charge Allowance",
+            "value": 650,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": false,
+            "configuratorCalc": false,
+            "advOffer": false,
+            "lookupCode": "HCA"
+          },
+          {
+            "key": "LOYALTY_CREDIT",
+            "label": "Loyalty Credit",
+            "value": 2000,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": true,
+            "configuratorCalc": true,
+            "advOffer": false,
+            "lookupCode": "LOY"
+          },
+          {
+            "key": "DEMO_DRIVE_CREDIT",
+            "label": "Demo Drive Credit",
+            "value": 1000,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": false,
+            "webCalc": true,
+            "configuratorCalc": false,
+            "advOffer": false,
+            "lookupCode": "DMC"
+          },
+          {
+            "key": "HOLIDAY_CREDIT",
+            "label": "Holiday Credit",
+            "value": 3500,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": true,
+            "configuratorCalc": true,
+            "advOffer": false,
+            "lookupCode": "HLD"
+          },
+          {
+            "key": "LUCID_GO_ELECTRIC_CREDIT",
+            "label": "Lucid Go Electric Credit",
+            "value": 3500,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": true,
+            "configuratorCalc": true,
+            "advOffer": false,
+            "lookupCode": "GOE"
+          },
+          {
+            "key": "MYFIRSTEV_DISCOUNT",
+            "label": "MyFirstEV Discount",
+            "value": 3500,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": true,
+            "configuratorCalc": true,
+            "advOffer": false,
+            "lookupCode": "MFD"
+          }
+        ],
+        "cash": [
+          {
+            "key": "ORDER_DEPOSIT",
+            "value": 500,
+            "visible": false,
+            "apply": true,
+            "label": "Order deposit",
+            "disable": true,
+            "advOffer": false
+          },
+          {
+            "key": "ACCESSORIES_CREDIT",
+            "label": "Accessories Credit",
+            "value": 1000,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": false,
+            "configuratorCalc": false,
+            "advOffer": false,
+            "lookupCode": "ACC"
+          },
+          {
+            "key": "HOME_CHARGE_ALLOWANCE",
+            "label": "Home Charge Allowance",
+            "value": 650,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": false,
+            "configuratorCalc": false,
+            "advOffer": false,
+            "lookupCode": "HCA"
+          },
+          {
+            "key": "LOYALTY_CREDIT",
+            "label": "Loyalty Credit",
+            "value": 2000,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": true,
+            "configuratorCalc": true,
+            "advOffer": false,
+            "lookupCode": "LOY"
+          },
+          {
+            "key": "DEMO_DRIVE_CREDIT",
+            "label": "Demo Drive Credit",
+            "value": 1000,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": false,
+            "webCalc": true,
+            "configuratorCalc": false,
+            "advOffer": false,
+            "lookupCode": "DMC"
+          },
+          {
+            "key": "HOLIDAY_CREDIT",
+            "label": "Holiday Credit",
+            "value": 3500,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": true,
+            "configuratorCalc": true,
+            "advOffer": false,
+            "lookupCode": "HLD"
+          },
+          {
+            "key": "LUCID_GO_ELECTRIC_CREDIT",
+            "label": "Lucid Go Electric Credit",
+            "value": 3500,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": true,
+            "configuratorCalc": true,
+            "advOffer": false,
+            "lookupCode": "GOE"
+          },
+          {
+            "key": "MYFIRSTEV_DISCOUNT",
+            "label": "MyFirstEV Discount",
+            "value": 3500,
+            "apply": false,
+            "disable": false,
+            "visible": true,
+            "availableVehicles": true,
+            "webCalc": true,
+            "configuratorCalc": true,
+            "advOffer": false,
+            "lookupCode": "MFD"
+          }
+        ]
+      },
+      "features": [],
+      "upgrades": [],
+      "zlList": "COUS,GT,AIR,STD,L102,INT02,DV4W,RF01,AD01,AU01,20W1,EXT07G,EXT07,RENA,CCP01,WH04,air,SCL0",
+      "price": {
+        "value": 132150,
+        "currency": "USD",
+        "afterDiscountPrice": 132150
+      },
+      "isCPO": false,
+      "tags": {},
+      "imageURL": "https://lucidmotors.com/portalapi/images/vehicle/?car=lucid%20air%202020&prcodes=COUS,GT,AIR,STD,L102,INT02,DV4W,RF01,AD01,AU01,20W1,EXT07G,EXT07,RENA,CCP01,WH04,air,SCL0&width=1280&format=png&background_colour=E2E2E2&camera=Angle_EXT_10_0010&env=lucid_studio",
+      "matchScore": 50,
+      "configRelevanceScore": 25.6,
+      "zetaW": 0,
+      "deltaX": 0,
+      "alphaY": 0.6,
+      "gammaZ": 0,
+      "betaP": 0,
+      "qT": 0.05,
+      "fT": 0,
+      "rT": 0,
+      "dT": 0
+    }
+  ]
+}

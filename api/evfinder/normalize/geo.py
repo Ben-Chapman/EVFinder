@@ -949,6 +949,9 @@ class GeoResolver:
         """Resolve dealer coordinates in strict precision order with distance sanity checks."""
         search_geo = self.lookup_zip(search_zip) if search_zip else None
         candidates: list[Geo] = []
+        # Non-public hubs publish no street address and are never in the reviewed registry or
+        # Overture, so they skip both layers and never raise registry drift.
+        use_registry = geo_registry_allowed and dealer.kind != "HUB"
 
         # 1. Upstream exact coordinates (EXACT).
         if (
@@ -959,7 +962,7 @@ class GeoResolver:
             candidates.append(Geo(lat=dealer.lat, lon=dealer.lon, precision="EXACT"))
 
         # 2. Reviewed per-make override layer keyed by dealerCode (ADDRESS).
-        if geo_registry_allowed:
+        if use_registry:
             self._ensure_dealers(make_slug)
             make_registry = self._dealers.get(make_slug, {})
             reg_coords = make_registry.get(dealer_code)
@@ -1006,7 +1009,10 @@ class GeoResolver:
         if place_coords is not None:
             candidates.append(Geo(lat=place_coords[0], lon=place_coords[1], precision="CITY"))
 
-        overture_active = geo_registry_allowed and make_slug in self._overture_all
+        # Drift alerts fire for any make with a reviewed registry: Overture and/or override-only.
+        registry_active = use_registry and (
+            make_slug in self._overture_all or make_slug in self._dealers
+        )
         saw_mismatch = False
         for cand in candidates:
             if (
@@ -1031,7 +1037,7 @@ class GeoResolver:
                     )
                 continue
             if (
-                overture_active
+                registry_active
                 and drift is not None
                 and cand.precision not in ("EXACT", "ADDRESS")
                 and not saw_mismatch
@@ -1044,9 +1050,9 @@ class GeoResolver:
                 )
             return cand
 
-        # 6. Unmatched -> NONE; emit privacy-safe drift alert when Overture registry is active
+        # 6. Unmatched -> NONE; emit privacy-safe drift alert when a reviewed registry is active
         # (dealer code + name ONLY, never user ZIP).
-        if overture_active and drift is not None:
+        if registry_active and drift is not None:
             drift.record(
                 make=make_slug,
                 kind="DEALER_GEO_UNMATCHED",
