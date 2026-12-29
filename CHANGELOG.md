@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.6.0](https://github.com/Ben-Chapman/EVFinder/compare/v2.5.0...v2.6.0) (2026-12-29)
+
+
+### Features
+
+* **web:** display multi-vehicle landing selections as a full-bleed mosaic on mobile portrait and landscape ([e95c116](https://github.com/Ben-Chapman/EVFinder/commit/e95c11653849f9d6902699332f652b35417cc291))
+* **web:** enlarge model year and identical-build count chips on grouped build cards ([e95c116](https://github.com/Ben-Chapman/EVFinder/commit/e95c11653849f9d6902699332f652b35417cc291))
+
 ## [2.5.0](https://github.com/Ben-Chapman/EVFinder/compare/v2.4.0...v2.5.0) (2026-12-28)
 
 
