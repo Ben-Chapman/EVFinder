@@ -59,19 +59,26 @@
 		</HeroShowcase>
 	</main>
 
-	<SiteFooter overlay />
+	<SiteFooter overlay={models.length <= 1} />
 </div>
 
 <style>
-	/* Phone landscape (667x375, 844x390, 932x430): overlap the hero stage bottom cleanly above the
-	   non-overlay footer instead of reserving space for a desktop overlay footer. Mirror via
-	   data-phone-landscape so static Percy Cloud captures preserve the landscape branch. */
+	/* Phone landscape (667x375, 844x390, 932x430) and multi-vehicle mosaic (any viewport):
+	   overlap the hero stage bottom cleanly above the non-overlay footer instead of reserving space
+	   for a desktop overlay footer. Mirror via data-phone-landscape so static Percy Cloud captures
+	   preserve the landscape branch. */
 	.landing-shell[data-phone-landscape] .landing-header {
 		height: 3.5rem;
 	}
-	.landing-shell[data-phone-landscape] .landing-console {
+	.landing-shell[data-phone-landscape] .landing-console,
+	.landing-shell:has(:global(.stage[data-multi])) .landing-console {
 		margin-top: -1.5rem;
 		padding-bottom: 0.5rem;
+	}
+	@media (min-width: 768px) {
+		.landing-shell:not([data-phone-landscape]):has(:global(.stage[data-multi])) .landing-console {
+			padding-bottom: 0.75rem;
+		}
 	}
 	@media (orientation: landscape) and (max-height: 500px) {
 		.landing-header {

@@ -229,7 +229,7 @@ test.describe('Phone landscape layout, sticky CompareTable, 3-4 col Builds, and 
 				const slices = page.locator('section.stage figure.slice');
 				await expect(slices).toHaveCount(count);
 				await expect(page.locator('section.stage .mobile-kicker')).toHaveCount(0);
-				await expect(page.locator('section.stage .multi-titles')).toBeHidden();
+				await expect(page.locator('section.stage .multi-titles')).toHaveCount(0);
 				await assertZeroHorizontalOverflow(page, `landscape-mosaic-${count}@${vp.name}`);
 
 				const metrics = await page.evaluate(() => {

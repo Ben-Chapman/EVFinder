@@ -20,13 +20,14 @@ import percySnapshot from '@percy/playwright';
 import { openFirstVehicle, prepVisualPage, resultRows } from './helpers.ts';
 
 interface Viewport {
-	label: 'desktop' | 'tablet' | 'phone' | 'phone-landscape';
+	label: 'desktop' | 'tablet' | 'tablet-landscape' | 'phone' | 'phone-landscape';
 	width: number;
 	height: number;
 }
 
 const DESKTOP: Viewport = { label: 'desktop', width: 1280, height: 800 };
 const TABLET: Viewport = { label: 'tablet', width: 820, height: 1180 };
+const TABLET_LANDSCAPE: Viewport = { label: 'tablet-landscape', width: 1180, height: 820 };
 const PHONE: Viewport = { label: 'phone', width: 390, height: 844 };
 const PHONE_LANDSCAPE: Viewport = { label: 'phone-landscape', width: 844, height: 390 };
 
@@ -117,7 +118,7 @@ test.describe('Percy visual review snapshots (chromium)', () => {
 			await page.goto(`/search?models=${CROSS_SHOP_MODELS.slice(0, count).join(',')}`);
 			await expect(page.locator('section.stage figure.slice')).toHaveCount(count);
 			await expect(page.locator('section.stage .tile-caption')).toHaveCount(count);
-			await expect(page.locator('section.stage .multi-titles')).toBeHidden();
+			await expect(page.locator('section.stage .multi-titles')).toHaveCount(0);
 			await expect(page.getByLabel('ZIP code')).toBeVisible();
 			await capturePercy(page, `Landing Cross-Shop ${count} EVs (light)`, PHONE);
 		});
@@ -128,7 +129,7 @@ test.describe('Percy visual review snapshots (chromium)', () => {
 		await page.goto(`/search?models=${CROSS_SHOP_MODELS.slice(0, 4).join(',')}`);
 		await expect(page.locator('section.stage figure.slice')).toHaveCount(4);
 		await expect(page.locator('section.stage .tile-caption')).toHaveCount(4);
-		await expect(page.locator('section.stage .multi-titles')).toBeHidden();
+		await expect(page.locator('section.stage .multi-titles')).toHaveCount(0);
 		await expect(page.getByLabel('ZIP code')).toBeVisible();
 		await capturePercy(page, 'Landing Cross-Shop 4 EVs (dark)', PHONE);
 	});
@@ -142,7 +143,7 @@ test.describe('Percy visual review snapshots (chromium)', () => {
 			await expect(stage).toHaveAttribute('data-phone-landscape', '');
 			await expect(slices).toHaveCount(count);
 			await expect(stage.locator('.tile-caption')).toHaveCount(count);
-			await expect(stage.locator('.multi-titles')).toBeHidden();
+			await expect(stage.locator('.multi-titles')).toHaveCount(0);
 			await expect(page.getByLabel('ZIP code')).toBeVisible();
 			const tiles = await slices.evaluateAll((els) =>
 				els.map((el) => {
@@ -171,14 +172,33 @@ test.describe('Percy visual review snapshots (chromium)', () => {
 		});
 	}
 
-	test('Landing Cross-Shop 4 EVs (light) [desktop]', async ({ page }) => {
-		await prepPercyPage(page, DESKTOP, 'light');
-		await page.goto(`/search?models=${CROSS_SHOP_MODELS.slice(0, 4).join(',')}`);
-		await expect(page.locator('section.stage figure.slice')).toHaveCount(4);
-		await expect(page.locator('section.stage .multi-titles')).toBeVisible();
-		await expect(page.locator('section.stage .tile-caption').first()).toBeHidden();
-		await capturePercy(page, 'Landing Cross-Shop 4 EVs (light)', DESKTOP);
-	});
+	// Desktop and tablet share the mosaic: landscape viewports tile left-hero + right stack, portrait
+	// viewports tile top-hero + bottom row, with the footer grounded below the console in both.
+	for (const { vp, counts, themes } of [
+		{ vp: DESKTOP, counts: [2, 3, 4, 5], themes: ['light'] },
+		{ vp: DESKTOP, counts: [4, 5], themes: ['dark'] },
+		{ vp: TABLET, counts: [4, 5], themes: ['light'] },
+		{ vp: TABLET_LANDSCAPE, counts: [4], themes: ['light'] }
+	] as const) {
+		for (const theme of themes) {
+			for (const count of counts) {
+				test(`Landing Cross-Shop ${count} EVs (${theme}) [${vp.label}]`, async ({ page }) => {
+					await prepPercyPage(page, vp, theme);
+					await page.goto(`/search?models=${CROSS_SHOP_MODELS.slice(0, count).join(',')}`);
+					const stage = page.locator('section.stage');
+					await expect(stage.locator('figure.slice')).toHaveCount(count);
+					await expect(stage.locator('.tile-caption')).toHaveCount(count);
+					await expect(stage.locator('.multi-titles')).toHaveCount(0);
+					await expect(stage).toHaveAttribute(
+						'data-mosaic-orientation',
+						vp.width > vp.height ? 'landscape' : 'portrait'
+					);
+					await expect(page.getByLabel('ZIP code')).toBeVisible();
+					await capturePercy(page, `Landing Cross-Shop ${count} EVs (${theme})`, vp);
+				});
+			}
+		}
+	}
 
 	for (const theme of ['light', 'dark'] as const) {
 		test(`IONIQ 5 Compare (${theme}) [desktop]`, async ({ page }) => {
