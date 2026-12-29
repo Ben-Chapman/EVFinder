@@ -391,8 +391,9 @@
 		pointer-events: none;
 		background: linear-gradient(
 			180deg,
-			rgb(6 8 11 / 0.34) 0%,
-			transparent 18%,
+			rgb(6 8 11 / 0.68) 0px,
+			rgb(6 8 11 / 0.44) 56px,
+			transparent 128px,
 			transparent 68%,
 			rgb(6 8 11 / 0.58) 100%
 		);
