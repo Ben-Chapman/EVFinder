@@ -18,6 +18,7 @@
 from __future__ import annotations
 
 import asyncio
+import json
 from dataclasses import dataclass
 from datetime import datetime, timedelta
 
@@ -69,6 +70,29 @@ class InventoryResult:
     fetched_at: datetime
     expires_at: datetime
     cache_status: str
+
+
+def _header_value(headers: dict[str, str], name: str) -> str | None:
+    target = name.lower()
+    for key, val in headers.items():
+        if key.lower() == target:
+            return val
+    return None
+
+
+def _relay_error_code(resp: UpstreamResponse) -> str | None:
+    """Extract a short relay-generated error code (never upstream bodies) for failure logs."""
+    if _header_value(resp.headers, "x-evf-relay") != "upstream" or len(resp.body) > 512:
+        return None
+    try:
+        payload = json.loads(resp.body.decode("utf-8"))
+    except UnicodeDecodeError, json.JSONDecodeError:
+        return None
+    if not isinstance(payload, dict):
+        return None
+    err = payload.get("error")
+    code = err.get("code") if isinstance(err, dict) else None
+    return code if isinstance(code, str) and len(code) <= 64 else None
 
 
 class InventoryService:
@@ -463,6 +487,18 @@ class InventoryService:
         except UpstreamError as exc:
             breaker.record_failure()
             self._metrics.adapter_errors[(make.slug, "upstream")] += 1
+            emit_event(
+                "inventory_search",
+                version=self._settings.version,
+                severity="ERROR",
+                requestId=request_id,
+                make=make.slug,
+                model=model.slug,
+                zip3=zip3(zip_code),
+                radius=bucket,
+                outcome="upstream_error",
+                error=type(exc).__name__,
+            )
             raise ApiError(
                 502,
                 "UPSTREAM_ERROR",
@@ -475,6 +511,21 @@ class InventoryService:
         ):
             breaker.record_failure()
             self._metrics.adapter_errors[(make.slug, f"http_{first_resp.status_code}")] += 1
+            emit_event(
+                "inventory_search",
+                version=self._settings.version,
+                severity="ERROR",
+                requestId=request_id,
+                make=make.slug,
+                model=model.slug,
+                zip3=zip3(zip_code),
+                radius=bucket,
+                outcome="upstream_status",
+                upstreamStatus=first_resp.status_code,
+                upstreamRelay=_header_value(first_resp.headers, "x-evf-relay"),
+                relayErrorCode=_relay_error_code(first_resp),
+                contentType=_header_value(first_resp.headers, "content-type"),
+            )
             raise ApiError(
                 502,
                 "UPSTREAM_ERROR",
@@ -505,6 +556,21 @@ class InventoryService:
             except (UpstreamPayloadError, UpstreamStatusError) as exc:
                 breaker.record_failure()
                 self._metrics.adapter_errors[(make.slug, "payload")] += 1
+                emit_event(
+                    "inventory_search",
+                    version=self._settings.version,
+                    severity="ERROR",
+                    requestId=request_id,
+                    make=make.slug,
+                    model=model.slug,
+                    zip3=zip3(zip_code),
+                    radius=bucket,
+                    outcome="upstream_payload",
+                    upstreamStatus=first_resp.status_code,
+                    upstreamRelay=_header_value(first_resp.headers, "x-evf-relay"),
+                    contentType=_header_value(first_resp.headers, "content-type"),
+                    error=type(exc).__name__,
+                )
                 raise ApiError(
                     502,
                     "UPSTREAM_ERROR",
@@ -517,6 +583,21 @@ class InventoryService:
             except (UpstreamPayloadError, UpstreamStatusError) as exc:
                 breaker.record_failure()
                 self._metrics.adapter_errors[(make.slug, "payload")] += 1
+                emit_event(
+                    "inventory_search",
+                    version=self._settings.version,
+                    severity="ERROR",
+                    requestId=request_id,
+                    make=make.slug,
+                    model=model.slug,
+                    zip3=zip3(zip_code),
+                    radius=bucket,
+                    outcome="upstream_payload",
+                    upstreamStatus=first_resp.status_code,
+                    upstreamRelay=_header_value(first_resp.headers, "x-evf-relay"),
+                    contentType=_header_value(first_resp.headers, "content-type"),
+                    error=type(exc).__name__,
+                )
                 raise ApiError(
                     502,
                     "UPSTREAM_ERROR",
@@ -586,6 +667,21 @@ class InventoryService:
         except (UpstreamPayloadError, UpstreamStatusError) as exc:
             breaker.record_failure()
             self._metrics.adapter_errors[(make.slug, "payload")] += 1
+            emit_event(
+                "inventory_search",
+                version=self._settings.version,
+                severity="ERROR",
+                requestId=request_id,
+                make=make.slug,
+                model=model.slug,
+                zip3=zip3(zip_code),
+                radius=bucket,
+                outcome="upstream_payload",
+                upstreamStatus=first_resp.status_code,
+                upstreamRelay=_header_value(first_resp.headers, "x-evf-relay"),
+                contentType=_header_value(first_resp.headers, "content-type"),
+                error=type(exc).__name__,
+            )
             raise ApiError(
                 502,
                 "UPSTREAM_ERROR",

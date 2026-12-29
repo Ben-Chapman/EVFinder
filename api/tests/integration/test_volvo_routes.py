@@ -17,13 +17,17 @@
 
 from __future__ import annotations
 
+import json
+import logging
 from datetime import timedelta
 from pathlib import Path
+
+import pytest
 
 from evfinder.adapters.volvo import VOLVO_IMAGE_ORIGIN
 from evfinder.app import create_app
 from evfinder.clock import FixedClock
-from evfinder.upstream.types import UpstreamRequest
+from evfinder.upstream.types import UpstreamRequest, UpstreamResponse
 from tests.conftest import make_test_settings
 from tests.support.cassettes import CassetteTransport
 from tests.support.euro_app import FIXED_NOW, asgi_client, build_app, make_web_dir
@@ -99,17 +103,64 @@ async def test_page_two_failure_returns_partial_results_with_short_ttl() -> None
         assert res.headers["cache-control"] == "public, max-age=300"
 
 
-async def test_first_page_challenge_html_is_502_and_never_cached() -> None:
+async def test_first_page_challenge_html_is_502_and_never_cached(
+    caplog: pytest.LogCaptureFixture,
+) -> None:
     transport = _volvo_transport()
     transport.inject_fault("challenge_403", host=VOLVO_HOST, times=1)
     app = build_app(transport=transport, enable=["volvo"])
 
-    async with asgi_client(app) as client:
-        blocked = await client.get(EX90_90210)
-        assert blocked.status_code == 502
-        ok = await client.get(EX90_90210)
-        assert ok.status_code == 200
-        assert ok.json()["meta"]["returned"] == 41
+    with caplog.at_level(logging.ERROR, logger="evfinder"):
+        async with asgi_client(app) as client:
+            blocked = await client.get(EX90_90210)
+            assert blocked.status_code == 502
+            ok = await client.get(EX90_90210)
+            assert ok.status_code == 200
+            assert ok.json()["meta"]["returned"] == 41
+
+    err_events = [
+        json.loads(record.getMessage()) for record in caplog.records if record.name == "evfinder"
+    ]
+    assert any(
+        e["event"] == "inventory_search"
+        and e["make"] == "volvo"
+        and e["outcome"] == "upstream_status"
+        and e["upstreamStatus"] == 403
+        for e in err_events
+    )
+
+
+async def test_relay_error_status_emits_structured_relay_code(
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    transport = CassetteTransport()
+    transport.register_handler(
+        VOLVO_HOST,
+        lambda _req: UpstreamResponse(
+            status_code=404,
+            headers={"content-type": "application/json", "x-evf-relay": "upstream"},
+            body=b'{"error":{"code":"NOT_RELAYED"}}',
+        ),
+        make="volvo",
+    )
+    app = build_app(transport=transport, enable=["volvo"])
+
+    with caplog.at_level(logging.ERROR, logger="evfinder"):
+        async with asgi_client(app) as client:
+            res = await client.get(EX90_90210)
+            assert res.status_code == 502
+
+    err_events = [
+        json.loads(record.getMessage()) for record in caplog.records if record.name == "evfinder"
+    ]
+    assert any(
+        e["event"] == "inventory_search"
+        and e["outcome"] == "upstream_status"
+        and e["upstreamStatus"] == 404
+        and e["upstreamRelay"] == "upstream"
+        and e["relayErrorCode"] == "NOT_RELAYED"
+        for e in err_events
+    )
 
 
 async def test_ex60_and_empty_99701_and_vin_detail_routes() -> None:
