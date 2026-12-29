@@ -8,7 +8,11 @@
 
 	// Editorial showroom stage: one model full-bleed, morphing into a full-bleed varied-square
 	// mosaic of 2–5 models on every viewport (portrait or landscape orientation).
-	let { models, children }: { models: string[]; children?: Snippet } = $props();
+	let {
+		models,
+		consoleClear = 0,
+		children
+	}: { models: string[]; consoleClear?: number; children?: Snippet } = $props();
 
 	const list = $derived(
 		models.map((k) => catalog.get(k)).filter((m): m is CatalogModel => m != null)
@@ -169,6 +173,7 @@
 	data-multi={shown.length > 1 ? '' : undefined}
 	data-mosaic-orientation={landscape.current ? 'landscape' : 'portrait'}
 	data-phone-landscape={phoneLandscape.current ? '' : undefined}
+	style={consoleClear > 0 ? `--console-clear: ${consoleClear}px` : undefined}
 >
 	<div class="media">
 		<div class="slices" role="group" aria-label="Selected vehicles">
@@ -249,6 +254,8 @@
 		--photo-h: clamp(330px, 46dvh, 440px);
 		/* Typography/padding scale for mosaic captions (raised on tablet and desktop below). */
 		--k: 1;
+		/* Clearance for bottom-row mosaic captions above the overlapping/floating SearchConsole. */
+		--lift-base: 1.5rem;
 		position: relative;
 		display: flex;
 		flex-direction: column;
@@ -275,6 +282,8 @@
 	.slices {
 		position: absolute;
 		inset: 0;
+		z-index: 1;
+		isolation: isolate;
 		display: flex;
 		gap: 3px;
 	}
@@ -378,7 +387,7 @@
 	.scrim {
 		position: absolute;
 		inset: 0;
-		z-index: 1;
+		z-index: 2;
 		pointer-events: none;
 		background: linear-gradient(
 			180deg,
@@ -447,6 +456,9 @@
 			grid-template-columns: minmax(0, 1fr);
 			grid-template-rows: minmax(220px, 1fr) auto;
 		}
+		.stage[data-multi] {
+			grid-template-rows: minmax(340px, 1fr) auto;
+		}
 		.media {
 			position: relative;
 			inset: auto;
@@ -500,27 +512,36 @@
 		grid-area: 2 / 1;
 	}
 
-	/* Multi-vehicle cross-shop (2–5 EVs), every viewport: a full-bleed varied-square mosaic fills
-	   the first grid row behind the transparent header down to the SearchConsole, which overlaps
-	   its bottom edge by 24px; the footer is grounded below, so the page fits in 100dvh. */
-	.stage[data-multi] {
-		flex: 1 1 auto;
-		min-height: 0;
-		display: grid;
-		grid-template-columns: minmax(0, 1fr);
-		grid-template-rows: minmax(340px, 1fr) auto;
+	/* Multi-vehicle cross-shop (2–5 EVs): phones and tablet portrait (< 1024px, where the console
+	   stacks into multiple rows) place the mosaic above the console; desktop and tablet landscape
+	   (>= 1024px, sleek 1-row console) keep the mosaic full-bleed to the bottom of the viewport
+	   behind the floating SearchConsole and overlay SiteFooter, lifting bottom-row captions clear. */
+	@media (max-width: 1023px) {
+		.stage[data-multi] {
+			flex: 1 1 auto;
+			min-height: 0;
+			display: grid;
+			grid-template-columns: minmax(0, 1fr);
+			grid-template-rows: minmax(340px, 1fr) auto;
+		}
+		.stage[data-multi] .media {
+			position: relative;
+			inset: auto;
+			grid-area: 1 / 1;
+			height: auto;
+		}
+		.stage[data-multi] .content {
+			display: contents;
+		}
+		.stage[data-multi] .content > :global(:not(.headline):not(.sr-only)) {
+			grid-area: 2 / 1;
+		}
 	}
-	.stage[data-multi] .media {
-		position: relative;
-		inset: auto;
-		grid-area: 1 / 1;
-		height: auto;
-	}
-	.stage[data-multi] .content {
-		display: contents;
-	}
-	.stage[data-multi] .content > :global(:not(.headline):not(.sr-only)) {
-		grid-area: 2 / 1;
+	@media (min-width: 768px) and (max-width: 1023px) {
+		.stage[data-multi] {
+			--k: 1.4;
+			grid-template-rows: minmax(420px, 1fr) auto;
+		}
 	}
 	.stage[data-multi] .poster span {
 		display: none;
@@ -534,12 +555,22 @@
 		);
 	}
 
-	/* Fluid caption scale: phones 1x, tablets 1.4x, laptops 1.75x, large desktops 2.1x (short
-	   windows step down so five stacked captions never crowd their tiles). */
-	@media (min-width: 768px) {
+	/* Desktop & tablet landscape (>= 1024px, non-phone-landscape): full-bleed mosaic to viewport
+	   bottom behind floating 1-row SearchConsole + overlay SiteFooter. */
+	@media (min-width: 1024px) {
 		.stage[data-multi] {
 			--k: 1.4;
-			grid-template-rows: minmax(420px, 1fr) auto;
+			--lift-base: var(--console-clear, 146px);
+		}
+		.stage[data-multi]:not([data-phone-landscape]) .scrim.multi-active {
+			background: linear-gradient(
+				180deg,
+				rgb(6 8 11 / 0.68) 0px,
+				rgb(6 8 11 / 0.44) 56px,
+				transparent 128px,
+				transparent calc(100% - 110px),
+				rgb(6 8 11 / 0.62) 100%
+			);
 		}
 	}
 	@media (min-width: 1200px) and (min-height: 700px) {
@@ -554,12 +585,13 @@
 	}
 	.stage[data-multi][data-phone-landscape] {
 		--k: 1;
+		--lift-base: 1.5rem;
 		grid-template-rows: clamp(280px, 84dvh, 356px) auto;
 	}
 
 	/* ---- Portrait mosaic (height >= width): phones and tablet portrait. ---- */
 
-	/* 2 EVs: stacked 2-up (bottom row absorbs the 24px console overlap). */
+	/* 2 EVs: stacked 2-up (bottom row absorbs console clearance). */
 	.stage[data-mosaic-orientation='portrait'][data-slices='2'] .slices {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
@@ -575,7 +607,7 @@
 	}
 	.stage[data-mosaic-orientation='portrait'][data-slices='2']
 		.slice[data-slot='2']:not([data-exiting]) {
-		--c-lift: 1.5rem;
+		--c-lift: var(--lift-base);
 	}
 
 	/* 3 EVs: 1 wide hero on top + 2 squares below. */
@@ -589,7 +621,7 @@
 		--c-pr: 10px;
 		--c-pb: 10px;
 		--c-pl: 10px;
-		--c-lift: 1.5rem;
+		--c-lift: var(--lift-base);
 		--c-make: 0.6875rem;
 		--c-name: clamp(0.95rem, 4.4vw, 1.15rem);
 	}
@@ -616,7 +648,7 @@
 		--c-pr: 7px;
 		--c-pb: 10px;
 		--c-pl: 7px;
-		--c-lift: 1.5rem;
+		--c-lift: var(--lift-base);
 		--c-make: 0.625rem;
 		--c-name: clamp(0.75rem, 3.3vw, 0.875rem);
 	}
@@ -643,7 +675,7 @@
 		--c-pr: 10px;
 		--c-pb: 10px;
 		--c-pl: 10px;
-		--c-lift: 1.5rem;
+		--c-lift: var(--lift-base);
 		--c-make: 0.72rem;
 		--c-name: clamp(0.95rem, 4.4vw, 1.125rem);
 	}
@@ -704,7 +736,7 @@
 		--c-pr: 16px;
 		--c-pb: 8px;
 		--c-pl: 16px;
-		--c-lift: 1.5rem;
+		--c-lift: var(--lift-base);
 		--c-make: 0.85rem;
 		--c-name: clamp(1.35rem, 3.2vw, 1.75rem);
 	}
@@ -718,6 +750,12 @@
 		display: grid;
 		grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
 		grid-template-rows: minmax(0, 1fr) minmax(0, 1.12fr);
+	}
+	@media (min-width: 1024px) {
+		.stage[data-mosaic-orientation='landscape'][data-slices='3']:not([data-phone-landscape])
+			.slices {
+			grid-template-rows: minmax(0, 1fr) minmax(0, 1.45fr);
+		}
 	}
 	.stage[data-mosaic-orientation='landscape'][data-slices='3'] .slice:not([data-exiting]) {
 		--c-pt: 24px;
@@ -735,14 +773,14 @@
 		--c-pr: 16px;
 		--c-pb: 8px;
 		--c-pl: 20px;
-		--c-lift: 1.5rem;
+		--c-lift: var(--lift-base);
 		--c-make: 0.875rem;
 		--c-name: clamp(1.5rem, 3.6vw, 2rem);
 	}
 	.stage[data-mosaic-orientation='landscape'][data-slices='3']
 		.slice[data-slot='3']:not([data-exiting]) {
 		--c-pb: 8px;
-		--c-lift: 1.5rem;
+		--c-lift: var(--lift-base);
 	}
 
 	/* 4 EVs: 1 large hero left + 3 stacked right. */
@@ -750,6 +788,12 @@
 		display: grid;
 		grid-template-columns: minmax(0, 2.85fr) minmax(0, 1fr);
 		grid-template-rows: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.2fr);
+	}
+	@media (min-width: 1024px) {
+		.stage[data-mosaic-orientation='landscape'][data-slices='4']:not([data-phone-landscape])
+			.slices {
+			grid-template-rows: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.85fr);
+		}
 	}
 	.stage[data-mosaic-orientation='landscape'][data-slices='4'] .slice:not([data-exiting]) {
 		--c-pt: 18px;
@@ -767,14 +811,14 @@
 		--c-pr: 16px;
 		--c-pb: 8px;
 		--c-pl: 20px;
-		--c-lift: 1.5rem;
+		--c-lift: var(--lift-base);
 		--c-make: 0.875rem;
 		--c-name: clamp(1.5rem, 3.6vw, 2rem);
 	}
 	.stage[data-mosaic-orientation='landscape'][data-slices='4']
 		.slice[data-slot='4']:not([data-exiting]) {
 		--c-pb: 8px;
-		--c-lift: 1.5rem;
+		--c-lift: var(--lift-base);
 	}
 
 	/* 5 EVs: left hero + 2x2 grid on the right. */
@@ -782,6 +826,12 @@
 		display: grid;
 		grid-template-columns: minmax(0, 2.15fr) repeat(2, minmax(0, 1fr));
 		grid-template-rows: minmax(0, 1fr) minmax(0, 1.14fr);
+	}
+	@media (min-width: 1024px) {
+		.stage[data-mosaic-orientation='landscape'][data-slices='5']:not([data-phone-landscape])
+			.slices {
+			grid-template-rows: minmax(0, 1fr) minmax(0, 1.45fr);
+		}
 	}
 	.stage[data-mosaic-orientation='landscape'][data-slices='5'] .slice:not([data-exiting]) {
 		--c-pt: 20px;
@@ -799,7 +849,7 @@
 		--c-pr: 16px;
 		--c-pb: 8px;
 		--c-pl: 20px;
-		--c-lift: 1.5rem;
+		--c-lift: var(--lift-base);
 		--c-make: 0.875rem;
 		--c-name: clamp(1.45rem, 3.4vw, 1.9rem);
 	}
@@ -807,6 +857,6 @@
 		.slice[data-slot='4']:not([data-exiting]),
 	.stage[data-mosaic-orientation='landscape'][data-slices='5']
 		.slice[data-slot='5']:not([data-exiting]) {
-		--c-lift: 1.5rem;
+		--c-lift: var(--lift-base);
 	}
 </style>

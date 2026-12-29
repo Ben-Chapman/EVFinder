@@ -395,17 +395,23 @@ test.describe('Make-agnostic UI contracts', () => {
 					};
 				});
 
-				// The page fits the viewport: no scrolling, a grounded footer, the mosaic running from the
-				// top edge down to the console's 24px overlap.
+				// Desktop & tablet landscape (>= 1024px) keep the mosaic full-bleed all the way to the
+				// bottom of the viewport behind the floating SearchConsole and overlay SiteFooter; tablet
+				// portrait (< 1024px, taller multi-row console) stacks the mosaic above a grounded footer.
 				expect(m.scrollHeight, at).toBeLessThanOrEqual(m.innerHeight + 1);
 				expect(m.scrollWidth, at).toBeLessThanOrEqual(m.innerWidth);
-				expect(m.footerPosition, at).toBe('static');
 				expect(m.footerBottom, at).toBeLessThanOrEqual(m.innerHeight + 1);
 				expect(m.footerTop, at).toBeGreaterThan(m.formTop);
 				expect(m.media.top, at).toBeLessThanOrEqual(1);
-				expect(m.formTop, at).toBeGreaterThan(m.media.bottom - 30);
-				expect(m.formTop, at).toBeLessThan(m.media.bottom - 18);
-				// No vehicle or caption is buried under the SearchConsole.
+				if (size.width >= 1024) {
+					expect(m.footerPosition, at).toBe('absolute');
+					expect(m.media.bottom, at).toBeGreaterThanOrEqual(m.innerHeight - 1);
+				} else {
+					expect(m.footerPosition, at).toBe('static');
+					expect(m.formTop, at).toBeGreaterThan(m.media.bottom - 30);
+					expect(m.formTop, at).toBeLessThan(m.media.bottom - 18);
+				}
+				// Every tile's model label clears the floating SearchConsole.
 				for (const t of m.tiles) {
 					expect(t.nameBottom, at).toBeLessThanOrEqual(m.formTop + 2);
 				}
@@ -504,12 +510,26 @@ test.describe('Make-agnostic UI contracts', () => {
 
 		await picker.getByPlaceholder(/Search \d+ EVs by make or model/).fill('Audi');
 
-		// 1 → 5: each pick morphs the surviving tiles and fades the new one in.
+		// 1 → 5: each pick morphs the surviving tiles and fades the new one in while the header
+		// scrim stays strictly above the isolated .slices stacking context throughout the morph.
 		for (let count = 2; count <= 5; count++) {
 			await picker.locator('button[aria-pressed="false"]').first().click();
 			await expect(slices).toHaveCount(count);
 			await expect(page.locator('section.stage')).toHaveAttribute('data-slices', String(count));
-			if (count === 2) expect(await animCount()).toBeGreaterThan(0);
+			if (count === 2) {
+				expect(await animCount()).toBeGreaterThan(0);
+				const stacking = await page.evaluate(() => {
+					const slicesEl = document.querySelector('section.stage .slices')!;
+					const scrimEl = document.querySelector('section.stage .scrim')!;
+					return {
+						slicesIsolation: getComputedStyle(slicesEl).isolation,
+						slicesZ: Number(getComputedStyle(slicesEl).zIndex),
+						scrimZ: Number(getComputedStyle(scrimEl).zIndex)
+					};
+				});
+				expect(stacking.slicesIsolation).toBe('isolate');
+				expect(stacking.scrimZ).toBeGreaterThan(stacking.slicesZ);
+			}
 			await settle();
 		}
 

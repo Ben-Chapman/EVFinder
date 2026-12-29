@@ -172,8 +172,8 @@ test.describe('Percy visual review snapshots (chromium)', () => {
 		});
 	}
 
-	// Desktop and tablet share the mosaic: landscape viewports tile left-hero + right stack, portrait
-	// viewports tile top-hero + bottom row, with the footer grounded below the console in both.
+	// Desktop and tablet share the full-bleed mosaic extending behind the floating SearchConsole and
+	// overlay footer: landscape tiles left-hero + right stack, portrait tiles top-hero + bottom row.
 	for (const { vp, counts, themes } of [
 		{ vp: DESKTOP, counts: [2, 3, 4, 5], themes: ['light'] },
 		{ vp: DESKTOP, counts: [4, 5], themes: ['dark'] },
