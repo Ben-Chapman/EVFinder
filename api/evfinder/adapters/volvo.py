@@ -15,10 +15,11 @@
 
 """Volvo Car USA federated GraphQL ``stockCars`` inventory and VIN-detail adapter.
 
-Queries ``https://www.volvocars.com/api/graphql`` using the public site-navigation client key
-published on ``volvocars.com``. Supports ZIP+radius search via ``dealerLocation`` (filtered in
-miles with ``referenceLocation`` and sorted by distance) and standalone VIN-only detail via the
-``vin`` filter.
+Queries ``https://www.volvocars.com/api/graphql`` (or the configured Cloudflare relay route
+``POST <relay>/volvo/graphql`` when ``EVF_RELAY_URL`` / ``EVF_RELAY_KEY`` are set) using the public
+site-navigation client key published on ``volvocars.com``. Supports ZIP+radius search via
+``dealerLocation`` (filtered in miles with ``referenceLocation`` and sorted by distance) and
+standalone VIN-only detail via the ``vin`` filter.
 
 Key upstream contract details:
 - ``dealerLocation`` accepts ``uom: "mi"`` for radius filtering, but ``closestDealer.distance``
@@ -72,6 +73,7 @@ from evfinder.schemas.models import (
     MediaVariant,
 )
 from evfinder.settings import Settings
+from evfinder.upstream.relay import RELAY_KEY_HEADER, UpstreamRelay
 from evfinder.upstream.types import (
     UpstreamPayloadError,
     UpstreamRequest,
@@ -81,6 +83,7 @@ from evfinder.upstream.types import (
 )
 
 VOLVO_GRAPHQL_URL = "https://www.volvocars.com/api/graphql"
+VOLVO_RELAY_PATH = "/volvo/graphql"
 VOLVO_TERMS_URL = "https://www.volvocars.com/us/legal/terms/user-agreement-and-copyright-notice/"
 VOLVO_VDP_BASE = "https://www.volvocars.com/us/inventory/cars"
 VOLVO_MEDIA_HOST = "wizz.volvocars.com"
@@ -691,6 +694,7 @@ class VolvoAdapter:
     version = "1.0.0"
 
     capabilities = AdapterCapabilities(
+        requires_relay=True,
         needs_geo=True,
         has_detail=True,
         has_window_sticker=False,
@@ -725,9 +729,10 @@ class VolvoAdapter:
         scope_label="participating Volvo retailers",
         notes=(
             "Read-only personal/non-commercial adapter querying www.volvocars.com/api/graphql "
-            "stockCars with the public site-navigation client identifier, cached for 1 hour, "
-            "hotlink-only studio renders from wizz.volvocars.com, and direct links to each "
-            "vehicle's volvocars.com listing."
+            "(through the Cloudflare relay when configured because Volvo's Akamai edge denies "
+            "Google Cloud egress) stockCars with the public site-navigation client identifier, "
+            "cached for 1 hour, hotlink-only studio renders from wizz.volvocars.com, and direct "
+            "links to each vehicle's volvocars.com listing."
         ),
     )
 
@@ -737,6 +742,7 @@ class VolvoAdapter:
         page_size: int = DEFAULT_VOLVO_PAGE_SIZE,
         client_name: str = DEFAULT_VOLVO_CLIENT_NAME,
         client_key: str = DEFAULT_VOLVO_CLIENT_KEY,
+        relay: UpstreamRelay | None = None,
         clock: Clock | None = None,
     ) -> None:
         if not 1 <= page_size <= MAX_VOLVO_PAGE_SIZE:
@@ -744,6 +750,7 @@ class VolvoAdapter:
                 f"Volvo stockCars page_size must be between 1 and {MAX_VOLVO_PAGE_SIZE}."
             )
         self._page_size = page_size
+        self._relay = relay
         self._clock: Clock = clock or SystemClock()
         self._headers: dict[str, str] = {
             "Accept": "application/json",
@@ -752,11 +759,22 @@ class VolvoAdapter:
             "federated-graph-client-name": client_name,
             "federated-graph-client-key": client_key,
         }
+        if relay is not None:
+            self._headers[RELAY_KEY_HEADER] = relay.key
 
     @classmethod
     def from_settings(cls, cfg: Settings, *, clock: Clock | None = None) -> VolvoAdapter:
-        """Build from application Settings (per-adapter page size override)."""
-        return cls(page_size=cfg.page_size_for(cls.id, DEFAULT_VOLVO_PAGE_SIZE), clock=clock)
+        """Build from application Settings (per-adapter page size and relay settings)."""
+        return cls(
+            page_size=cfg.page_size_for(cls.id, DEFAULT_VOLVO_PAGE_SIZE),
+            relay=UpstreamRelay.from_settings(cfg),
+            clock=clock,
+        )
+
+    def _graphql_url(self) -> str:
+        if self._relay is not None:
+            return f"{self._relay.url}{VOLVO_RELAY_PATH}"
+        return VOLVO_GRAPHQL_URL
 
     def _search_request(self, q: AdapterQuery, *, skip: int) -> UpstreamRequest:
         if q.geo is None or q.geo.lat is None or q.geo.lon is None:
@@ -768,7 +786,7 @@ class VolvoAdapter:
 
         return UpstreamRequest(
             method="POST",
-            url=VOLVO_GRAPHQL_URL,
+            url=self._graphql_url(),
             headers=dict(self._headers),
             json_body={
                 "operationName": "VolvoStockCarsSearch",
@@ -1037,7 +1055,7 @@ class VolvoAdapter:
             return None
         return UpstreamRequest(
             method="POST",
-            url=VOLVO_GRAPHQL_URL,
+            url=self._graphql_url(),
             headers=dict(self._headers),
             json_body={
                 "operationName": "VolvoStockCarDetail",

@@ -265,6 +265,9 @@ def test_gate2_probes_send_gm_through_the_relay_from_env(monkeypatch: pytest.Mon
             assert req.url == "https://gm-relay.example.workers.dev/nissan/graphql"
             assert req.headers["X-EVF-Relay-Key"] == "relay-k3y"
             assert req.forward_user_agent is True
+        elif make == "volvo":
+            assert req.url == "https://gm-relay.example.workers.dev/volvo/graphql"
+            assert req.headers["X-EVF-Relay-Key"] == "relay-k3y"
         else:
             assert req == direct[make]
 

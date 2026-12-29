@@ -40,7 +40,7 @@ def test_deployed_env_without_relay_fails_naming_makes_and_env_vars(env: str) ->
     with pytest.raises(SettingsError) as exc:
         create_app(settings=cfg, transport=CassetteTransport())
     message = str(exc.value)
-    for make in ("honda", "nissan", "chevrolet", "gmc", "cadillac"):
+    for make in ("honda", "nissan", "volvo", "chevrolet", "gmc", "cadillac"):
         assert make in message
     assert "EVF_RELAY_URL" in message
     assert "EVF_RELAY_KEY" in message
@@ -54,7 +54,7 @@ def test_deployed_env_with_relay_starts(env: str) -> None:
 
 def test_deployed_env_without_relay_starts_when_relay_only_makes_are_disabled() -> None:
     catalog = load_catalog(CATALOG_DIR)
-    for make in ("honda", "nissan", "chevrolet", "gmc", "cadillac"):
+    for make in ("honda", "nissan", "volvo", "chevrolet", "gmc", "cadillac"):
         catalog = with_make_disabled(catalog, make)
     create_app(settings=make_test_settings(**_PROD), catalog=catalog, transport=CassetteTransport())
 

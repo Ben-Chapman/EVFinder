@@ -209,6 +209,7 @@ const HONDA_QUERY =
 	'productDivisionCode=A&modelYear=2026&modelGroup=prologue&zipCode=90210' +
 	'&maxDealers=50&preferredDealerId=&showOnlineRetailingURL=true';
 const NISSAN = '/nissan/graphql';
+const VOLVO = '/volvo/graphql';
 const CHROME_UA =
 	'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.0.0 Safari/537.36';
 
@@ -265,9 +266,10 @@ test('rejects Honda queries with unknown or repeated names or unsafe values', as
 	assert.equal(calls.length, 0);
 });
 
-test('accepts Honda only as GET and Nissan only as POST', async () => {
+test('accepts Honda only as GET and Nissan/Volvo only as POST', async () => {
 	assert.equal((await worker.fetch(relayRequest(`${HONDA}?${HONDA_QUERY}`), ENV)).status, 405);
 	assert.equal((await worker.fetch(relayRequest(NISSAN, { method: 'GET' }), ENV)).status, 405);
+	assert.equal((await worker.fetch(relayRequest(VOLVO, { method: 'GET' }), ENV)).status, 405);
 	assert.equal(calls.length, 0);
 });
 
@@ -299,12 +301,54 @@ test('forwards a Nissan GraphQL POST to the fixed target and refuses a query str
 	assert.equal(calls.length, 1);
 });
 
-test('requires the key on the Honda and Nissan routes too', async () => {
+test('requires the key on the Honda, Nissan and Volvo routes too', async () => {
 	assert.equal(
 		(await worker.fetch(relayRequest(`${HONDA}?${HONDA_QUERY}`, { method: 'GET', key: null }), ENV))
 			.status,
 		401
 	);
 	assert.equal((await worker.fetch(relayRequest(NISSAN, { key: 'wrong' }), ENV)).status, 401);
+	assert.equal((await worker.fetch(relayRequest(VOLVO, { key: 'wrong' }), ENV)).status, 401);
 	assert.equal(calls.length, 0);
+});
+
+test('forwards a Volvo GraphQL POST with only base and Volvo client headers and refuses queries', async () => {
+	const body = '{"operationName":"VolvoStockCarsSearch"}';
+	const res = await worker.fetch(
+		relayRequest(VOLVO, {
+			headers: {
+				accept: 'application/json',
+				'content-type': 'application/json',
+				'user-agent': 'python-httpx2/1.0',
+				'apollographql-client-name': 'site-navigation',
+				'federated-graph-client-name': 'site-navigation',
+				'federated-graph-client-key': 'public-nav-key',
+				cookie: 'session=1',
+				oemId: 'GM'
+			},
+			body
+		}),
+		ENV
+	);
+	assert.equal(res.status, 200);
+	const { url, init } = calls[0];
+	assert.equal(url, 'https://www.volvocars.com/api/graphql');
+	assert.equal(init.method, 'POST');
+	assert.equal(init.redirect, 'manual');
+	assert.equal(new TextDecoder().decode(init.body), body);
+	assert.deepEqual(Object.fromEntries(init.headers.entries()), {
+		accept: 'application/json',
+		'apollographql-client-name': 'site-navigation',
+		'content-type': 'application/json',
+		'federated-graph-client-key': 'public-nav-key',
+		'federated-graph-client-name': 'site-navigation',
+		'user-agent': 'python-httpx2/1.0'
+	});
+
+	assert.equal((await worker.fetch(relayRequest(`${VOLVO}?operationName=x`), ENV)).status, 404);
+	assert.equal(
+		(await worker.fetch(relayRequest(VOLVO, { body: 'x'.repeat(MAX_BODY_BYTES + 1) }), ENV)).status,
+		413
+	);
+	assert.equal(calls.length, 1);
 });

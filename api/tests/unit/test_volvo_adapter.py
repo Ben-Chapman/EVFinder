@@ -22,9 +22,12 @@ from datetime import UTC, date, datetime
 from typing import Any
 
 import pytest
+from pydantic import SecretStr
 
 from evfinder.adapters.base import MALFORMED_PAGE, AdapterQuery
 from evfinder.adapters.volvo import (
+    DEFAULT_VOLVO_CLIENT_KEY,
+    DEFAULT_VOLVO_CLIENT_NAME,
     DEFAULT_VOLVO_PAGE_SIZE,
     MAX_VOLVO_PAGE_SIZE,
     VOLVO_GRAPHQL_URL,
@@ -35,6 +38,8 @@ from evfinder.catalog.loader import load_catalog
 from evfinder.catalog.models import CatalogModel
 from evfinder.clock import FixedClock
 from evfinder.schemas.models import Geo
+from evfinder.settings import Settings
+from evfinder.upstream.relay import RELAY_KEY_HEADER, UpstreamRelay
 from evfinder.upstream.types import UpstreamPayloadError, UpstreamResponse, UpstreamStatusError
 from tests.conftest import CATALOG_DIR
 from tests.support.cassettes import CHALLENGE_403_HTML, read_cassette
@@ -436,3 +441,49 @@ def test_state_normalization_passthrough_and_unmapped_drift_and_bev_fallbacks() 
     assert parsed.vehicles[0].dealer is not None and parsed.vehicles[0].dealer.state == "NY"
     assert parsed.vehicles[1].dealer is not None and parsed.vehicles[1].dealer.state is None
     assert any(d.kind == "UNMAPPED_STATE" and d.value == "Atlantis" for d in parsed.drift)
+
+
+def test_volvo_relay_routing_for_search_pagination_and_detail() -> None:
+    assert VolvoAdapter.capabilities.requires_relay is True
+
+    direct = VolvoAdapter()
+    q = _query("ex30", radius=25)
+    (d_search,) = direct.build_requests(q)
+    assert d_search.url == VOLVO_GRAPHQL_URL
+    assert RELAY_KEY_HEADER not in d_search.headers
+    d_detail = direct.build_detail_request("7JDDD3VK0TG060655", None)
+    assert d_detail is not None
+    assert d_detail.url == VOLVO_GRAPHQL_URL
+    assert RELAY_KEY_HEADER not in d_detail.headers
+
+    relayed = VolvoAdapter(
+        relay=UpstreamRelay(url="https://relay.example.workers.dev/", key="volvo-k")
+    )
+    (r_search,) = relayed.build_requests(q)
+    assert r_search.url == "https://relay.example.workers.dev/volvo/graphql"
+    assert r_search.headers[RELAY_KEY_HEADER] == "volvo-k"
+    assert r_search.headers["apollographql-client-name"] == DEFAULT_VOLVO_CLIENT_NAME
+    assert r_search.headers["federated-graph-client-name"] == DEFAULT_VOLVO_CLIENT_NAME
+    assert r_search.headers["federated-graph-client-key"] == DEFAULT_VOLVO_CLIENT_KEY
+
+    p1 = _json_resp(read_cassette("volvo", "ex30_90210_p1.json"))
+    next_reqs = relayed.next_requests(p1, q, max_pages=5)
+    assert len(next_reqs) == 1
+    assert next_reqs[0].url == "https://relay.example.workers.dev/volvo/graphql"
+    assert next_reqs[0].headers[RELAY_KEY_HEADER] == "volvo-k"
+
+    r_detail = relayed.build_detail_request("7JDDD3VK0TG060655", None)
+    assert r_detail is not None
+    assert r_detail.url == "https://relay.example.workers.dev/volvo/graphql"
+    assert r_detail.headers[RELAY_KEY_HEADER] == "volvo-k"
+
+    cfg = Settings(
+        env="test",
+        edge_auth_enabled=False,
+        relay_url="https://relay.example.workers.dev",
+        relay_key=SecretStr("cfg-secret"),
+    )
+    from_cfg = VolvoAdapter.from_settings(cfg)
+    (cfg_req,) = from_cfg.build_requests(q)
+    assert cfg_req.url == "https://relay.example.workers.dev/volvo/graphql"
+    assert cfg_req.headers[RELAY_KEY_HEADER] == "cfg-secret"
