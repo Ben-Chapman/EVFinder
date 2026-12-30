@@ -77,6 +77,7 @@ export interface Dealer {
 	city?: string | null;
 	code?: string | null;
 	geo: Geo;
+	kind?: "DELIVERY_CENTER" | "STUDIO" | "SERVICE_CENTER" | "SHOWROOM" | "HUB" | null;
 	name: string;
 	phone?: string | null;
 	state?: string | null;
@@ -118,6 +119,7 @@ export interface InventoryMeta {
 	disclaimers?: string[];
 	fetchedAt: string;
 	origin?: SearchOrigin | null;
+	radiusApplied?: boolean | null;
 	returned: number;
 	scopeLabel?: string | null;
 	source: string;

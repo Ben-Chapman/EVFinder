@@ -21,6 +21,7 @@ from datetime import datetime
 
 from evfinder.adapters.base import (
     Adapter,
+    AdapterCapabilities,
     AdapterQuery,
     ParsedInventory,
     RawDealer,
@@ -65,6 +66,23 @@ def resolve_search_origin(geo_resolver: GeoResolver, zip_code: str) -> SearchOri
     return SearchOrigin(zip=zip_code, lat=round(geo.lat, 5), lng=round(geo.lon, 5))
 
 
+def meta_radius_applied(capabilities: AdapterCapabilities) -> bool | None:
+    """Wire value of ``InventoryMeta.radius_applied``: False for radius-independent adapters,
+    otherwise None (omitted) so radius-filtered payloads stay byte-identical."""
+    return False if capabilities.radius_independent else None
+
+
+def should_clip_by_radius(
+    distance_miles: float | None, radius_mi: int, *, radius_applied: bool | None
+) -> bool:
+    """True when a vehicle at ``distance_miles`` falls outside ``radius_mi`` and must be dropped.
+
+    Unknown distances are always kept; ``radius_applied is False`` (radius-independent makes)
+    keeps every vehicle.
+    """
+    return radius_applied is not False and distance_miles is not None and distance_miles > radius_mi
+
+
 def normalize_dealer(
     *,
     make_slug: str,
@@ -96,6 +114,7 @@ def normalize_dealer(
         zip=raw.zip.strip()[:5] if raw.zip and raw.zip.strip() else None,
         phone=format_phone_e164(raw.phone),
         website_url=normalize_https_url(raw.website_url),
+        kind=raw.kind,
         geo=geo,
     )
     return code, dealer
@@ -227,6 +246,7 @@ def normalize_inventory(
     vehicles: list[Vehicle] = []
     dealers: dict[str, Dealer] = {}
     id_format = adapter.capabilities.listing_id_format
+    radius_applied = meta_radius_applied(adapter.capabilities)
 
     for raw in parsed.vehicles:
         raw_key = raw.listing_id if raw.listing_id is not None else raw.vin
@@ -246,7 +266,9 @@ def normalize_inventory(
             )
 
         # Skip vehicles already known to be beyond the bucket radius before resolving dealers.
-        if raw.distance_miles is not None and raw.distance_miles > query.radius_mi:
+        if should_clip_by_radius(
+            raw.distance_miles, query.radius_mi, radius_applied=radius_applied
+        ):
             continue
 
         dealer_code: str | None = None
@@ -281,7 +303,7 @@ def normalize_inventory(
             )
 
         # Keep vehicles inside the bucket radius (or with unknown distance).
-        if distance is not None and distance > query.radius_mi:
+        if should_clip_by_radius(distance, query.radius_mi, radius_applied=radius_applied):
             continue
 
         seen_ids.add(canonical_id)
@@ -340,6 +362,7 @@ def normalize_inventory(
             fetched_at=fetched_at,
             source=make.slug,
             origin=origin,
+            radius_applied=radius_applied,
         ),
     )
 
@@ -347,9 +370,16 @@ def normalize_inventory(
 def filter_response_by_radius(
     response: InventoryResponse, *, radius: int, make_name: str | None = None
 ) -> InventoryResponse:
-    """Filter a bucketed InventoryResponse down to the user's requested radius."""
+    """Filter a bucketed InventoryResponse down to the user's requested radius.
+
+    Responses with ``meta.radius_applied is False`` keep every vehicle; only ``query.radius``
+    changes.
+    """
+    radius_applied = response.meta.radius_applied
     filtered = [
-        v for v in response.vehicles if v.distance_miles is None or v.distance_miles <= radius
+        v
+        for v in response.vehicles
+        if not should_clip_by_radius(v.distance_miles, radius, radius_applied=radius_applied)
     ]
     referenced = {v.dealer_code for v in filtered if v.dealer_code is not None}
     dealers = {k: d for k, d in response.dealers.items() if k in referenced}
@@ -383,5 +413,6 @@ def filter_response_by_radius(
             fetched_at=response.meta.fetched_at,
             source=response.meta.source,
             origin=response.meta.origin,
+            radius_applied=radius_applied,
         ),
     )

@@ -82,6 +82,7 @@ class AdapterFixtureSpec:
     detail_vin: str | None = None
     detail_ref: dict[str, Any] | None = None
     detail_cassette: Path | None = None
+    detail_status_code: int = 200
 
 
 # Each registered adapter appends its AdapterFixtureSpec here.
@@ -248,6 +249,40 @@ ADAPTER_FIXTURE_SPECS: tuple[AdapterFixtureSpec, ...] = (
         detail_vin="5XYC3DJC6TG016805",
         detail_ref={"model_slug": "ev6", "model_year": 2026, "dealer_zip": "90404"},
         detail_cassette=CASSETTES_ROOT / "kia" / "ev6_vin_detail.json",
+    ),
+    AdapterFixtureSpec(
+        adapter_id="lucid",
+        make_slug="lucid",
+        model_slug="air",
+        search_zip="90210",
+        radius_mi=25,
+        search_cassettes=(CASSETTES_ROOT / "lucid" / "air_90210.json",),
+        empty_cassette=CASSETTES_ROOT / "lucid" / "air_empty.json",
+        detail_vin="50EA1PGA7VA027833",
+        detail_ref={
+            "model_slug": "air",
+            "model_year": 2027,
+            "dealer_code": "6ab6ac265c6347150a72b2dc.IFBRGT",
+        },
+        detail_cassette=CASSETTES_ROOT / "lucid" / "air_detail.json",
+        detail_status_code=201,
+    ),
+    AdapterFixtureSpec(
+        adapter_id="lucid",
+        make_slug="lucid",
+        model_slug="gravity",
+        search_zip="90210",
+        radius_mi=25,
+        search_cassettes=(CASSETTES_ROOT / "lucid" / "gravity_90210.json",),
+        empty_cassette=CASSETTES_ROOT / "lucid" / "air_empty.json",
+        detail_vin="7UUG1TJK0VA009201",
+        detail_ref={
+            "model_slug": "gravity",
+            "model_year": 2027,
+            "dealer_code": "69c9275ac2cd6e8f4b38a5ad.2VEYS1",
+        },
+        detail_cassette=CASSETTES_ROOT / "lucid" / "gravity_detail.json",
+        detail_status_code=201,
     ),
     AdapterFixtureSpec(
         adapter_id="mercedes-benz",

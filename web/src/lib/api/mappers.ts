@@ -95,8 +95,85 @@ export function mapColorFamily(family: ApiVehicle['exteriorColorFamily']): strin
 	return COLOR_FAMILY_MAP[family] ?? 'other';
 }
 
+/** Sales channel: the manufacturer sells this vehicle itself (price, stock, and purchase wording). */
 export function isDirect(vehicle: Pick<UiVehicle, 'seller'>): boolean {
 	return vehicle.seller.type === 'MANUFACTURER_DIRECT';
+}
+
+/** Non-public staging site: never shown as an address, a Directions link, or a map pin. */
+export function isHub(dealer: Pick<UiDealer, 'kind'>): boolean {
+	return dealer.kind === 'HUB';
+}
+
+/** A customer can go there: real (non-synthetic), not a HUB, and has an address, city, or coordinates. */
+export function isVisitableDealer(
+	dealer: Pick<UiDealer, 'isSynthetic' | 'kind' | 'address' | 'city' | 'geo'>
+): boolean {
+	return (
+		!dealer.isSynthetic && !isHub(dealer) && Boolean(dealer.address || dealer.city || dealer.geo)
+	);
+}
+
+/** A map pin may be drawn for it: real, not a HUB, and geolocated. */
+export function isPinnableDealer(dealer: Pick<UiDealer, 'isSynthetic' | 'kind' | 'geo'>): boolean {
+	return !dealer.isSynthetic && !isHub(dealer) && dealer.geo != null;
+}
+
+/**
+ * The vehicle sits at a site inside the search. Franchised dealers are already radius-filtered by
+ * the API; direct sales count only when their site is pinnable and within `radius` miles.
+ */
+export function isLocalVehicle(
+	vehicle: Pick<UiVehicle, 'seller' | 'dealer' | 'distanceMiles'>,
+	radius: number
+): boolean {
+	if (!isDirect(vehicle)) return true;
+	return (
+		isPinnableDealer(vehicle.dealer) &&
+		(vehicle.distanceMiles == null || vehicle.distanceMiles <= radius)
+	);
+}
+
+/** Configuration-only listings carry no VIN. */
+export function hasVin(vehicle: Pick<UiVehicle, 'vin'>): boolean {
+	return Boolean(vehicle.vin);
+}
+
+/** "City, ST" for a real site's city; null when unknown. */
+export function compactCityLabel(
+	dealer: Pick<UiDealer, 'city' | 'state' | 'isSynthetic'>
+): string | null {
+	if (dealer.isSynthetic || !dealer.city) return null;
+	return dealer.state ? `${dealer.city}, ${dealer.state}` : dealer.city;
+}
+
+/** "Located in City, ST" for a real site's city; null when unknown. Never "Ships from": cars may be in transit. */
+export function locatedCityLabel(
+	dealer: Pick<UiDealer, 'city' | 'state' | 'isSynthetic'>
+): string | null {
+	const city = compactCityLabel(dealer);
+	return city ? `Located in ${city}` : null;
+}
+
+/** Human label for a site's role; `direct` picks the fallback wording for kind-less sites. */
+export function dealerKindLabel(
+	dealer: Pick<UiDealer, 'kind' | 'isSynthetic'>,
+	direct: boolean
+): string {
+	switch (dealer.kind) {
+		case 'STUDIO':
+			return 'Studio';
+		case 'DELIVERY_CENTER':
+			return 'Delivery center';
+		case 'SERVICE_CENTER':
+			return 'Service center';
+		case 'SHOWROOM':
+			return 'Showroom';
+		case 'HUB':
+			return 'Delivery hub';
+		default:
+			return direct ? (dealer.isSynthetic ? 'Seller' : 'Delivery center') : 'Dealer';
+	}
 }
 
 export function mapDealer(
@@ -115,7 +192,9 @@ export function mapDealer(
 				zip: null,
 				phone: null,
 				websiteUrl: null,
-				geo: null
+				geo: null,
+				kind: null,
+				isSynthetic: true
 			};
 		}
 		return {
@@ -127,7 +206,9 @@ export function mapDealer(
 			zip: null,
 			phone: null,
 			websiteUrl: null,
-			geo: null
+			geo: null,
+			kind: null,
+			isSynthetic: false
 		};
 	}
 	const hasCoords =
@@ -150,7 +231,9 @@ export function mapDealer(
 					lon: dealer.geo.lon as number,
 					precision: dealer.geo.precision
 				}
-			: null
+			: null,
+		kind: dealer.kind ?? null,
+		isSynthetic: false
 	};
 }
 
@@ -272,7 +355,7 @@ export function mapInventoryResponse(res: ApiInventoryResponse): UiInventoryResp
 		origin,
 		center,
 		fetchedAt: res.meta.fetchedAt,
-		meta: res.meta,
+		meta: { ...res.meta, radiusApplied: res.meta.radiusApplied !== false },
 		vehicles
 	};
 }

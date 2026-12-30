@@ -4,7 +4,8 @@
 	import ExternalLink from '@lucide/svelte/icons/external-link';
 	import Navigation from '@lucide/svelte/icons/navigation';
 	import Phone from '@lucide/svelte/icons/phone';
-	import { delta, miles, money, plural } from '#lib/format/format.ts';
+	import { dealerKindLabel, locatedCityLabel } from '#lib/api/mappers.ts';
+	import { delta, miles, money, phone as formatPhone, plural } from '#lib/format/format.ts';
 	import { catalog } from '#lib/state/catalog.svelte.ts';
 	import { effectivePrice, useResults, type DealerGroup } from '#lib/state/results.svelte.ts';
 	import { plainName } from '#lib/url/codec.ts';
@@ -31,8 +32,14 @@
 		return list;
 	});
 
-	const hasLocation = (d: DealerGroup) =>
-		!d.isDirect && Boolean(d.dealer.address || d.dealer.city || d.dealer.geo);
+	/** Rows are dealers (all franchise), delivery sellers (all unpinned direct), or locations (any direct center or a mix). */
+	const countWord = $derived(
+		ranked.every((d) => !d.isDirect)
+			? 'dealer'
+			: ranked.every((d) => d.isDirect && !d.pinnable)
+				? 'seller'
+				: 'location'
+	);
 
 	const mapsHref = (d: DealerGroup) =>
 		`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([d.dealer.name, d.dealer.address, d.dealer.city, d.dealer.state, d.dealer.zip].filter(Boolean).join(', '))}`;
@@ -59,7 +66,7 @@
 			</button>
 		{/each}
 	</div>
-	<p class="num text-[0.8125rem] text-ink-3">{plural(ranked.length, 'dealer')}</p>
+	<p class="num text-[0.8125rem] text-ink-3">{plural(ranked.length, countWord)}</p>
 </div>
 
 <!-- Columns follow the list's own width, so opening or closing the filter rail re-flows the cards. -->
@@ -86,7 +93,9 @@
 						<div class="min-w-0 flex-1">
 							<p class="label-micro flex min-w-0 items-center gap-1.5">
 								<span class="truncate">
-									{d.make}{multi
+									{d.make}{d.isDirect && d.hasLocation
+										? ` · ${dealerKindLabel(d.dealer, true)}`
+										: ''}{multi
 										? ` · ${d.models.map((k) => plainName(catalog.get(k)?.model ?? k)).join(' + ')}`
 										: ''}
 								</span>
@@ -100,7 +109,7 @@
 								{d.dealer.name}
 							</h3>
 							<p class="truncate text-[0.8125rem] text-ink-3">
-								{#if d.isDirect}
+								{#if d.isDirect && !d.hasLocation}
 									Direct delivery to {results.query.zip}
 								{:else}
 									{[d.dealer.address, d.dealer.city, d.dealer.zip].filter(Boolean).join(', ') ||
@@ -109,7 +118,7 @@
 							</p>
 						</div>
 						<p class="num shrink-0 text-right font-mono text-[0.9375rem] font-bold">
-							{d.isDirect ? 'Direct' : miles(d.distance)}
+							{d.isDirect && !d.hasLocation ? 'Direct' : miles(d.distance)}
 						</p>
 					</div>
 
@@ -169,7 +178,7 @@
 								: 'View listings'}
 							<ChevronDown size={15} class="transition-transform {isOpen ? 'rotate-180' : ''}" />
 						</button>
-						{#if hasLocation(d)}<a
+						{#if d.hasLocation}<a
 								class="chip-toggle"
 								href={mapsHref(d)}
 								target="_blank"
@@ -181,7 +190,7 @@
 								class="chip-toggle"
 								href="tel:{d.dealer.phone.replace(/\D/g, '')}"
 							>
-								<Phone size={14} />{d.dealer.phone}
+								<Phone size={14} />{formatPhone(d.dealer.phone)}
 							</a>{/if}
 						{#if d.dealer.websiteUrl}<a
 								class="chip-toggle"
@@ -214,8 +223,14 @@
 														{v.drivetrain}
 													</span>{/if}
 											</span>
-											<span class="mt-0.5 flex items-center text-[0.75rem] text-ink-3">
+											<span class="mt-0.5 flex items-center gap-1 text-[0.75rem] text-ink-3">
 												<Availability vehicle={v} />
+												{#if d.isDirect && !d.hasLocation}
+													<span class="shrink-0">·</span>
+													<span class="min-w-0 truncate">
+														{locatedCityLabel(v.dealer) ?? 'Direct delivery'}
+													</span>
+												{/if}
 											</span>
 										</span>
 										<span class="shrink-0 text-right">

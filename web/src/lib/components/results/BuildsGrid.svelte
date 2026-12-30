@@ -3,7 +3,14 @@
 	import { slide } from 'svelte/transition';
 	import ChevronDown from '@lucide/svelte/icons/chevron-down';
 	import ChevronRight from '@lucide/svelte/icons/chevron-right';
-	import { isDirect, vehicleDisclaimer, vehicleDisclaimerSource } from '#lib/api/mappers.ts';
+	import {
+		hasVin,
+		isDirect,
+		isLocalVehicle,
+		locatedCityLabel,
+		vehicleDisclaimer,
+		vehicleDisclaimerSource
+	} from '#lib/api/mappers.ts';
 	import { buildCountTier, count, delta, miles, money, plural } from '#lib/format/format.ts';
 	import {
 		effectivePrice,
@@ -58,7 +65,10 @@
 	{@const groupMeta = results.metaFor(g.lead.modelKey)}
 	{@const disclaimer = vehicleDisclaimer(g.lead, groupMeta)}
 	{@const disclaimerSource = vehicleDisclaimerSource(g.lead, groupMeta)}
-	{@const groupDirect = g.nearest == null && isDirect(g.lead)}
+	{@const groupNearest =
+		g.nearest == null && g.vehicles.some(isDirect)
+			? 'Direct delivery'
+			: `Nearest ${miles(g.nearest)}`}
 	{#if !g.totalsAllowed}
 		<p class="num flex flex-wrap items-center gap-x-1.5 text-ink-2">
 			<span class="inline-flex items-center gap-0.5">
@@ -74,7 +84,7 @@
 			<span class="text-ink-3">·</span>
 			<span>{g.vehicles.length > 1 ? 'Multiple nearby' : 'Nearby listing'}</span>
 			<span class="text-ink-3">·</span>
-			<span>{groupDirect ? 'Direct delivery' : `Nearest ${miles(g.nearest)}`}</span>
+			<span>{groupNearest}</span>
 		</p>
 	{:else}
 		<div class="num text-ink-2">
@@ -99,11 +109,9 @@
 			<p class="flex flex-wrap gap-x-1.5">
 				<span class={g.onLot ? 'text-volt-ink font-semibold' : ''}>
 					{g.onLot}
-					{groupDirect ? 'in stock' : 'on lot'}
+					{isDirect(g.lead) ? 'in stock' : 'on lot'}
 				</span>
-				<span class="text-ink-3">·</span><span>
-					{groupDirect ? 'Direct delivery' : `Nearest ${miles(g.nearest)}`}
-				</span>
+				<span class="text-ink-3">·</span><span>{groupNearest}</span>
 			</p>
 		</div>
 	{/if}
@@ -175,7 +183,9 @@
 									<Availability vehicle={v} /><span class="shrink-0">·</span><span
 										class="min-w-0 truncate"
 									>
-										{v.dealer.name}
+										{isLocalVehicle(v, results.query.radius)
+											? v.dealer.name
+											: (locatedCityLabel(v.dealer) ?? 'Direct delivery')}
 									</span>
 								</p>
 							{:else}
@@ -185,8 +195,10 @@
 									aria-expanded={open}
 									onclick={() => (expanded[g.key] = !open)}
 								>
-									{#if g.vehicles.every(isDirect)}
+									{#if g.vehicles.every((x) => !hasVin(x))}
 										{open ? 'Hide' : 'Choose'} configuration
+									{:else if g.vehicles.every(isDirect)}
+										{open ? 'Hide' : 'Choose'} exact VIN &amp; location
 									{:else}
 										{open ? 'Hide' : 'Choose'} exact VIN &amp; dealer
 									{/if}
@@ -203,10 +215,15 @@
 												>
 													<span class="min-w-0 flex-1">
 														<span class="block truncate font-medium">
-															{isDirect(x) ? (x.interiorColor ?? x.dealer.name) : x.dealer.name}
+															{isLocalVehicle(x, results.query.radius)
+																? x.dealer.name
+																: (locatedCityLabel(x.dealer) ?? x.interiorColor ?? x.dealer.name)}
 														</span>
 														<span class="num flex items-center gap-1.5 text-[0.75rem] text-ink-3">
-															<Availability vehicle={x} detailed={isDirect(x)} />{#if !isDirect(x)}
+															<Availability
+																vehicle={x}
+																detailed={!isLocalVehicle(x, results.query.radius)}
+															/>{#if isLocalVehicle(x, results.query.radius)}
 																· {miles(x.distanceMiles)}{/if}
 														</span>
 													</span>
@@ -234,8 +251,14 @@
 								<VehicleMedia vehicle={v} />
 								<span class="tag-pill tag-year num">{v.modelYear}</span>
 								<span class="ribbon num">
-									<span class="truncate">{v.dealer.name}</span>
-									<span>{isDirect(v) ? 'Direct' : miles(v.distanceMiles)}</span>
+									<span class="truncate">
+										{isLocalVehicle(v, results.query.radius)
+											? v.dealer.name
+											: (locatedCityLabel(v.dealer) ?? v.dealer.name)}
+									</span>
+									<span>
+										{isLocalVehicle(v, results.query.radius) ? miles(v.distanceMiles) : 'Direct'}
+									</span>
 									<span
 										class={d == null
 											? 'text-white/70'

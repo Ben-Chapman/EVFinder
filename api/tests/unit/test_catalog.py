@@ -46,6 +46,7 @@ def test_catalog_loads_all_makes_in_alphabetical_order(catalog: Catalog) -> None
         "honda",
         "hyundai",
         "kia",
+        "lucid",
         "mercedes-benz",
         "mini",
         "nissan",
@@ -67,6 +68,41 @@ def test_hyundai_ioniq5_remains_enabled_in_catalog(catalog: Catalog) -> None:
     assert ioniq5.enabled is True
     assert ioniq5.upstream["code"] == "5004"
     assert catalog.years_in_window(ioniq5) == (2025, 2026, 2027)
+
+
+def test_lucid_catalog_models_and_upcoming_notices(catalog: Catalog) -> None:
+    lucid = catalog.make("lucid")
+    assert lucid is not None
+    assert lucid.enabled is True
+    assert lucid.adapter == "lucid"
+    assert [m.slug for m in lucid.models] == ["air", "gravity", "cosmos", "earth"]
+
+    air = lucid.model("air")
+    gravity = lucid.model("gravity")
+    cosmos = lucid.model("cosmos")
+    earth = lucid.model("earth")
+    assert air is not None and gravity is not None and cosmos is not None and earth is not None
+
+    assert air.enabled is True
+    assert air.upstream == {"model": "air"}
+    assert air.capabilities.needs_geo is True
+    assert air.capabilities.direct_sales is True
+    assert air.capabilities.has_detail is True
+    assert catalog.years_in_window(air) == (2025, 2026, 2027)
+
+    assert gravity.enabled is True
+    assert gravity.upstream == {"model": "gravity"}
+    assert gravity.capabilities.needs_geo is True
+    assert gravity.capabilities.direct_sales is True
+    assert gravity.capabilities.has_detail is True
+    assert catalog.years_in_window(gravity) == (2026, 2027)
+
+    for upcoming in (cosmos, earth):
+        assert upcoming.enabled is False
+        assert upcoming.capabilities.direct_sales is True
+        assert upcoming.capabilities.has_detail is False
+        assert upcoming.notice is not None
+        assert upcoming.notice.url is not None and upcoming.notice.url.startswith("https://")
 
 
 def test_enabled_makes_registered_disabled_makes_have_notice(catalog: Catalog) -> None:

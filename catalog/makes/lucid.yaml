@@ -1,0 +1,62 @@
+# Make catalog entry. Validated by catalog.schema.json.
+slug: lucid
+name: "Lucid"
+brandColor: "#1b1d1e"
+adapter: lucid
+availability:
+  enabled: true
+models:
+  - slug: "air"
+    displayName: "Air"
+    bodyStyle: "Sedan"
+    lifecycle: active
+    commercial: false
+    supportedYears: [2025, 2026, 2027]
+    aliases: ["air", "lucid air"]
+    showcase:
+      - {file: "2027-lucid-air-1", focus: "49% 46%"}
+    upstream:
+      model: "air"
+    capabilities: {hasDetail: true, hasWindowSticker: false, hasDealerVdp: false, needsGeo: true, directSales: true}
+  - slug: "gravity"
+    displayName: "Gravity"
+    bodyStyle: "SUV"
+    lifecycle: active
+    commercial: false
+    supportedYears: [2026, 2027]
+    aliases: ["gravity", "lucid gravity"]
+    showcase:
+      - {file: "2027-lucid-gravity-1", focus: "48% 55%"}
+    upstream:
+      model: "gravity"
+    capabilities: {hasDetail: true, hasWindowSticker: false, hasDealerVdp: false, needsGeo: true, directSales: true}
+  - slug: "cosmos"
+    displayName: "Cosmos"
+    bodyStyle: "SUV"
+    lifecycle: active
+    commercial: false
+    supportedYears: [2027]
+    aliases: ["cosmos", "lucid cosmos", "midsize", "lucid midsize"]
+    showcase: []
+    availability:
+      enabled: false
+      notice:
+        title: "Not yet available in Lucid inventory"
+        body: "The Lucid Cosmos midsize SUV is planned for production in the second half of 2027 and does not yet have ready-to-deliver inventory."
+        url: "https://lucidmotors.com/stories"
+    capabilities: {hasDetail: false, hasWindowSticker: false, hasDealerVdp: false, needsGeo: false, directSales: true}
+  - slug: "earth"
+    displayName: "Earth"
+    bodyStyle: "SUV"
+    lifecycle: active
+    commercial: false
+    supportedYears: [2027]
+    aliases: ["earth", "lucid earth"]
+    showcase: []
+    availability:
+      enabled: false
+      notice:
+        title: "Not yet available in Lucid inventory"
+        body: "The Lucid Earth midsize SUV is an upcoming model on Lucid's Midsize platform and does not yet have ready-to-deliver inventory."
+        url: "https://lucidmotors.com"
+    capabilities: {hasDetail: false, hasWindowSticker: false, hasDealerVdp: false, needsGeo: false, directSales: true}

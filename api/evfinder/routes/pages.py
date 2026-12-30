@@ -331,7 +331,8 @@ def _vehicle_preview(
     )
     color = listing.exterior_color
     is_direct = getattr(getattr(listing, "seller", None), "type", None) == "MANUFACTURER_DIRECT"
-    where = listing.dealer.name if listing.dealer is not None else None
+    dealer = listing.dealer
+    where = dealer.name if dealer is not None and getattr(dealer, "kind", None) != "HUB" else None
     description = f"{color} {name}" if color else name
     if where:
         description += f" at {where}"

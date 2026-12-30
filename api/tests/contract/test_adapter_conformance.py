@@ -126,7 +126,7 @@ def test_registered_adapter_fixture_conformance(spec: AdapterFixtureSpec) -> Non
 
     if spec.detail_cassette is not None and spec.detail_vin is not None:
         detail_resp = UpstreamResponse(
-            status_code=200,
+            status_code=spec.detail_status_code,
             headers={"content-type": "application/json"},
             body=spec.detail_cassette.read_bytes(),
         )

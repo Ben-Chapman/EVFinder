@@ -81,6 +81,7 @@ def test_r1s_radius_independent_cache_direct_seller_and_csp(tmp_path: Path) -> N
         assert body["dealers"] == {}
         assert body["meta"]["returned"] == 30
         assert body["meta"]["complete"] is False
+        assert body["meta"]["radiusApplied"] is False
         assert body["meta"]["scopeLabel"] == RivianAdapter.policy.scope_label
         assert body["meta"]["disclaimers"] == list(RivianAdapter.policy.required_disclaimers)
 
@@ -107,6 +108,7 @@ def test_r1s_radius_independent_cache_direct_seller_and_csp(tmp_path: Path) -> N
         assert r2.status_code == 200
         assert r2.json()["query"]["radius"] == 250
         assert r2.json()["meta"]["returned"] == 30
+        assert r2.json()["meta"]["radiusApplied"] is False
         assert _search_calls(transport) == 1
 
         # HTML page CSP img-src allows Rivian compositor image host.

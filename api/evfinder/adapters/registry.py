@@ -35,6 +35,7 @@ from evfinder.adapters.gm_aec import CadillacAdapter, ChevroletAdapter, GmcAdapt
 from evfinder.adapters.honda import HondaAdapter
 from evfinder.adapters.hyundai import HyundaiAdapter
 from evfinder.adapters.kia import KiaAdapter
+from evfinder.adapters.lucid import LucidAdapter
 from evfinder.adapters.mercedes_benz import MercedesBenzAdapter
 from evfinder.adapters.mini import MiniAdapter
 from evfinder.adapters.nissan import NissanAdapter
@@ -60,6 +61,7 @@ REGISTERED_ADAPTERS: tuple[AdapterFactory, ...] = (
     HondaAdapter,
     HyundaiAdapter,
     KiaAdapter,
+    LucidAdapter,
     MercedesBenzAdapter,
     MiniAdapter,
     NissanAdapter,

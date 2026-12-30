@@ -1,0 +1,322 @@
+{
+  "lucid:a0g1Q00000MSHLwQAP": {
+    "dealerCode": "lucid:a0g1Q00000MSHLwQAP",
+    "name": "Lucid Tysons Galleria",
+    "address": "2031 International Drive",
+    "city": "McLean",
+    "state": "VA",
+    "zip": "22102",
+    "lat": 38.92524,
+    "lon": -77.22528
+  },
+  "lucid:a0g1Q00000MSHM6QAP": {
+    "dealerCode": "lucid:a0g1Q00000MSHM6QAP",
+    "name": "Lucid Seattle",
+    "address": "3412 Airport Way S",
+    "city": "Seattle",
+    "state": "WA",
+    "zip": "98134",
+    "lat": 47.57338,
+    "lon": -122.32167
+  },
+  "lucid:a0g1Q00000MSJ77QAH": {
+    "dealerCode": "lucid:a0g1Q00000MSJ77QAH",
+    "name": "Lucid Fashion Island",
+    "address": "1083B Newport Center Dr",
+    "city": "Newport Beach",
+    "state": "CA",
+    "zip": "92660",
+    "lat": 33.61441,
+    "lon": -117.87809
+  },
+  "lucid:a0g1Q00000mjYZ6QAM": {
+    "dealerCode": "lucid:a0g1Q00000mjYZ6QAM",
+    "name": "Lucid University Village",
+    "address": "2624 NE University Village St",
+    "city": "Seattle",
+    "state": "WA",
+    "zip": "98105",
+    "lat": 47.66411,
+    "lon": -122.29909
+  },
+  "lucid:a0g1Q00000mjYZAQA2": {
+    "dealerCode": "lucid:a0g1Q00000mjYZAQA2",
+    "name": "Lucid Westfield Valley Fair",
+    "address": "2855 Stevens Creek Blvd Suite 1707",
+    "city": "San Jose",
+    "state": "CA",
+    "zip": "95050",
+    "lat": 37.32342,
+    "lon": -121.94478
+  },
+  "lucid:a0g1Q00000mjYZDQA2": {
+    "dealerCode": "lucid:a0g1Q00000mjYZDQA2",
+    "name": "Lucid CityPlace",
+    "address": "700 S Rosemary Ave Suite 100",
+    "city": "West Palm Beach",
+    "state": "FL",
+    "zip": "33401",
+    "lat": 26.70738,
+    "lon": -80.05712
+  },
+  "lucid:a0g1Q00000mjYZFQA2": {
+    "dealerCode": "lucid:a0g1Q00000mjYZFQA2",
+    "name": "Lucid Riviera Beach",
+    "address": "4651 Dyer Blvd",
+    "city": "Riviera Beach",
+    "state": "FL",
+    "zip": "33407",
+    "lat": 26.77815,
+    "lon": -80.11016
+  },
+  "lucid:a0g1Q00000mjYZIQA2": {
+    "dealerCode": "lucid:a0g1Q00000mjYZIQA2",
+    "name": "Lucid Scottsdale Fashion Square",
+    "address": "7014 E Camelback Rd Suite 1428",
+    "city": "Scottsdale",
+    "state": "AZ",
+    "zip": "85251",
+    "lat": 33.50227,
+    "lon": -111.92952
+  },
+  "lucid:a0g1Q00000mjYZJQA2": {
+    "dealerCode": "lucid:a0g1Q00000mjYZJQA2",
+    "name": "Lucid The Gate at Manhasset",
+    "address": "1950 Northern Blvd Suite C-1",
+    "city": "Manhasset",
+    "state": "NY",
+    "zip": "11030",
+    "lat": 40.79562,
+    "lon": -73.67573
+  },
+  "lucid:a0g1Q00000mjYZKQA2": {
+    "dealerCode": "lucid:a0g1Q00000mjYZKQA2",
+    "name": "Lucid Seaport District",
+    "address": "131 Seaport Blvd Suite 100",
+    "city": "Boston",
+    "state": "MA",
+    "zip": "02210",
+    "lat": 42.35026,
+    "lon": -71.04249
+  },
+  "lucid:a0g1Q00000mjYZLQA2": {
+    "dealerCode": "lucid:a0g1Q00000mjYZLQA2",
+    "name": "Lucid Houston",
+    "address": "14820 North Freeway Suite 600",
+    "city": "Houston",
+    "state": "TX",
+    "zip": "77090",
+    "lat": 29.97895,
+    "lon": -95.42111
+  },
+  "lucid:a0g1Q00000mjYZNQA2": {
+    "dealerCode": "lucid:a0g1Q00000mjYZNQA2",
+    "name": "Lucid Westfield UTC",
+    "address": "4305 La Jolla Village Dr Suite 2435",
+    "city": "San Diego",
+    "state": "CA",
+    "zip": "92122",
+    "lat": 32.87254,
+    "lon": -117.21389
+  },
+  "lucid:a0g1Q00000mjYZOQA2": {
+    "dealerCode": "lucid:a0g1Q00000mjYZOQA2",
+    "name": "Lucid Headquarters",
+    "address": "7373 Gateway Blvd",
+    "city": "Newark",
+    "state": "CA",
+    "zip": "94560",
+    "lat": 37.54233,
+    "lon": -122.0599
+  },
+  "lucid:a0g1Q00000mjYZPQA2": {
+    "dealerCode": "lucid:a0g1Q00000mjYZPQA2",
+    "name": "Lucid Village at Corte Madera",
+    "address": "1802 Redwood Hwy Suite B037",
+    "city": "Corte Madera",
+    "state": "CA",
+    "zip": "94925",
+    "lat": 37.93237,
+    "lon": -122.51595
+  },
+  "lucid:a0g1Q00000mjYZRQA2": {
+    "dealerCode": "lucid:a0g1Q00000mjYZRQA2",
+    "name": "Lucid Cherry Creek Shopping Center",
+    "address": "3000 E. 1st Ave. Suite 159",
+    "city": "Denver",
+    "state": "CO",
+    "zip": "80206",
+    "lat": 39.71798,
+    "lon": -104.95579
+  },
+  "lucid:a0g1Q000016uaOLQAY": {
+    "dealerCode": "lucid:a0g1Q000016uaOLQAY",
+    "name": "Lucid Scottsdale",
+    "address": "3020 N Scottsdale Rd",
+    "city": "Scottsdale",
+    "state": "AZ",
+    "zip": "85251",
+    "lat": 33.48185,
+    "lon": -111.92622
+  },
+  "lucid:a0g1Q000019sTS0QAM": {
+    "dealerCode": "lucid:a0g1Q000019sTS0QAM",
+    "name": "Lucid Costa Mesa",
+    "address": "3050 Pullman Street",
+    "city": "Costa Mesa",
+    "state": "CA",
+    "zip": "92626",
+    "lat": 33.67495,
+    "lon": -117.88256
+  },
+  "lucid:a0g1Q000019sTS5QAM": {
+    "dealerCode": "lucid:a0g1Q000019sTS5QAM",
+    "name": "Lucid Goose Island",
+    "address": "1350-1360 N Cherry Ave",
+    "city": "Chicago",
+    "state": "IL",
+    "zip": "60642",
+    "lat": 41.90626,
+    "lon": -87.6555
+  },
+  "lucid:a0g1Q000019tCfhQAE": {
+    "dealerCode": "lucid:a0g1Q000019tCfhQAE",
+    "name": "Lucid Torrance",
+    "address": "22707 Hawthorne Blvd",
+    "city": "Torrance",
+    "state": "CA",
+    "zip": "90505",
+    "lat": 33.82187,
+    "lon": -118.35124
+  },
+  "lucid:a0g1Q000019tHHLQA2": {
+    "dealerCode": "lucid:a0g1Q000019tHHLQA2",
+    "name": "Lucid Plainview",
+    "address": "45 S Service Rd Suite 900",
+    "city": "Plainview",
+    "state": "NY",
+    "zip": "11803",
+    "lat": 40.78703,
+    "lon": -73.45255
+  },
+  "lucid:a0g1Q000019tHHaQAM": {
+    "dealerCode": "lucid:a0g1Q000019tHHaQAM",
+    "name": "Lucid Miami Worldcenter",
+    "address": "951 NE 1st Ave",
+    "city": "Miami",
+    "state": "FL",
+    "zip": "33132",
+    "lat": 25.78333,
+    "lon": -80.19217
+  },
+  "lucid:a0g1Q000019tTgOQAU": {
+    "dealerCode": "lucid:a0g1Q000019tTgOQAU",
+    "name": "Lucid Rocklin",
+    "address": "4425 Granite Drive",
+    "city": "Rocklin",
+    "state": "CA",
+    "zip": "95677",
+    "lat": 38.79698,
+    "lon": -121.21541
+  },
+  "lucid:a0g1Q000019tTiAQAU": {
+    "dealerCode": "lucid:a0g1Q000019tTiAQAU",
+    "name": "Lucid Natick Mall",
+    "address": "1245 Worcester St. Suite 3210",
+    "city": "Natick",
+    "state": "MA",
+    "zip": "01760",
+    "lat": 42.29922,
+    "lon": -71.38707
+  },
+  "lucid:a0g1Q000019tgBPQAY": {
+    "dealerCode": "lucid:a0g1Q000019tgBPQAY",
+    "name": "Lucid Millbrae",
+    "address": "355 Adrian Rd",
+    "city": "Millbrae",
+    "state": "CA",
+    "zip": "94030",
+    "lat": 37.60043,
+    "lon": -122.38091
+  },
+  "lucid:a0g1Q000019tgBUQAY": {
+    "dealerCode": "lucid:a0g1Q000019tgBUQAY",
+    "name": "Lucid Beverly Hills",
+    "address": "9022 Wilshire Blvd",
+    "city": "Beverly Hills",
+    "state": "CA",
+    "zip": "90211",
+    "lat": 34.067,
+    "lon": -118.38847
+  },
+  "lucid:a0g1Q000019ufFgQAI": {
+    "dealerCode": "lucid:a0g1Q000019ufFgQAI",
+    "name": "Lucid King of Prussia",
+    "address": "250 Mall Blvd",
+    "city": "King of Prussia",
+    "state": "PA",
+    "zip": "19406",
+    "lat": 40.09087,
+    "lon": -75.39372
+  },
+  "lucid:a0gHp00001D5i1iIAB": {
+    "dealerCode": "lucid:a0gHp00001D5i1iIAB",
+    "name": "Lucid Roswell",
+    "address": "950 Sun Valley Drive",
+    "city": "Roswell",
+    "state": "GA",
+    "zip": "30076",
+    "lat": 34.04946,
+    "lon": -84.33518
+  },
+  "lucid:a0gHp00001OPQXoIAP": {
+    "dealerCode": "lucid:a0gHp00001OPQXoIAP",
+    "name": "Lucid Rutherford",
+    "address": "290 Veterans Blvd.",
+    "city": "Rutherford",
+    "state": "NJ",
+    "zip": "07070",
+    "lat": 40.81701,
+    "lon": -74.1003
+  },
+  "lucid:a0gHp00001T1b5NIAR": {
+    "dealerCode": "lucid:a0gHp00001T1b5NIAR",
+    "name": "Lucid San Jose",
+    "address": "250 Stockton Ave.",
+    "city": "San Jose",
+    "state": "CA",
+    "zip": "95126",
+    "lat": 37.33309,
+    "lon": -121.90506
+  },
+  "lucid:a0gHp00001T3RIhIAN": {
+    "dealerCode": "lucid:a0gHp00001T3RIhIAN",
+    "name": "Lucid San Diego",
+    "address": "4141 Ruffin Rd.",
+    "city": "San Diego",
+    "state": "CA",
+    "zip": "92123",
+    "lat": 32.81685,
+    "lon": -117.12393
+  },
+  "lucid:a0gPm00000VyKq1IAF": {
+    "dealerCode": "lucid:a0gPm00000VyKq1IAF",
+    "name": "Lucid Mission Viejo",
+    "address": "28471 Marguerite Pkwy",
+    "city": "Mission Viejo",
+    "state": "CA",
+    "zip": "92692",
+    "lat": 33.54964,
+    "lon": -117.67072
+  },
+  "lucid:a0gPm00000kqAs1IAE": {
+    "dealerCode": "lucid:a0gPm00000kqAs1IAE",
+    "name": "Lucid Downtown LA",
+    "address": "1800 S Figueroa St",
+    "city": "Los Angeles",
+    "state": "CA",
+    "zip": "90015",
+    "lat": 34.03556,
+    "lon": -118.27089
+  }
+}

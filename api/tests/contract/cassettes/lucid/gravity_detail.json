@@ -1,0 +1,818 @@
+{
+  "vehicleDetailsData": {
+    "uuid": "69c9275ac2cd6e8f4b38a5ad",
+    "titleStatus": "New",
+    "batchNumber": "0000071987",
+    "lastPublishedAction": null,
+    "VIN": "7UUG1TJK0VA009201",
+    "category": "Inventory",
+    "subCategory": "Available",
+    "shortCode": "2VEYS1",
+    "salesStatus": null,
+    "availability": "AVAILABLE NOW",
+    "model": {
+      "typeId": "LUCID_MODEL",
+      "zlCode": "GRAVITY",
+      "technicalName": "Gravity Touring",
+      "sapCode": "GRAVITY"
+    },
+    "modelVariant": {
+      "typeId": "LUCID_MODEL_VARIANT",
+      "zlCode": "AT",
+      "technicalName": "Touring",
+      "sapCode": "AT"
+    },
+    "color": {
+      "typeId": "LUCID_EXT_COLOR",
+      "zlCode": "L205",
+      "technicalName": "Quantum Grey",
+      "sapCode": "L205"
+    },
+    "interior": {
+      "typeId": "LUCID_INT_THEME",
+      "zlCode": "INT30",
+      "technicalName": "Mojave PurLuxe",
+      "sapCode": "INT30"
+    },
+    "wheels": {
+      "typeId": "LUCID_WHEELS",
+      "zlCode": "WH13",
+      "technicalName": "21\u201d Front / 22\" Rear Orion Stealth",
+      "sapCode": "WH13"
+    },
+    "roof": {
+      "typeId": "LUCID_ROOF",
+      "zlCode": "RF01",
+      "technicalName": "Glass Canopy",
+      "sapCode": "RF01"
+    },
+    "motorDrive": {
+      "typeId": "LUCID_DRIVETRAIN",
+      "zlCode": "DV4W",
+      "technicalName": "DM-AWD",
+      "sapCode": "DV4W"
+    },
+    "edition": {
+      "typeId": "LUCID_EDITION",
+      "zlCode": "STD",
+      "technicalName": " Standard Edition",
+      "sapCode": "STD"
+    },
+    "country": {
+      "typeId": "LUCID_COUNTRY",
+      "zlCode": "COUS",
+      "technicalName": "United States",
+      "sapCode": "COUS"
+    },
+    "region": {
+      "typeId": "LUCID_REGION",
+      "zlCode": "RENA",
+      "technicalName": "North America",
+      "sapCode": "RENA"
+    },
+    "seating": {
+      "typeId": "LUCID_SEATING",
+      "zlCode": "12W2",
+      "technicalName": "12-Way",
+      "sapCode": "12W2"
+    },
+    "packages": {
+      "typeId": "LUCID_PACKAGES",
+      "zlCode": "CCP06",
+      "technicalName": "Without Comfort and Convenience Package",
+      "sapCode": "CCP06"
+    },
+    "vehiclePackage": {
+      "typeId": "LUCID_PACKAGES",
+      "zlCode": "CCP06",
+      "technicalName": "Without Comfort and Convenience Package",
+      "sapCode": "CCP06"
+    },
+    "driverAssistance": {
+      "typeId": "LUCID_DREAMDRIVE",
+      "zlCode": "AD01",
+      "technicalName": "DreamDrive Premium",
+      "sapCode": "AD01"
+    },
+    "soundSystem": {
+      "typeId": "LUCID_SOUNDSYSTEM",
+      "zlCode": "AU00",
+      "technicalName": "Surreal Sound",
+      "sapCode": "AU00"
+    },
+    "seatingOptions": {
+      "typeId": "LUCID_SEATING",
+      "zlCode": "12W2",
+      "technicalName": "12-Way",
+      "sapCode": "12W2"
+    },
+    "appearance": {
+      "typeId": "LUCID_APPEARANCE",
+      "zlCode": "EXT12",
+      "technicalName": "Stealth Appearance",
+      "sapCode": "EXT12"
+    },
+    "rearSeating": {
+      "typeId": "LUCID_SEATING_REAR",
+      "zlCode": "5RSC",
+      "technicalName": "5-Passenger Seating Configuration",
+      "sapCode": "5RSC"
+    },
+    "dynamicPackage": {
+      "typeId": "VC_LCD_DYPKG",
+      "zlCode": "DHP00",
+      "technicalName": "Without Dynamic Handling Package",
+      "sapCode": "DHP00"
+    },
+    "techPackage": {
+      "typeId": "VC_LCD_TECPKG",
+      "zlCode": "TNP02",
+      "technicalName": "Power Package",
+      "sapCode": "TNP02"
+    },
+    "towingPackage": {
+      "typeId": "VC_LCD_TPKG",
+      "zlCode": "TP00",
+      "technicalName": "Without Towing Package",
+      "sapCode": "TP00"
+    },
+    "bundle": {
+      "typeId": "LUCID_BUNDLE",
+      "zlCode": "touring",
+      "technicalName": "Lucid Gravity Touring",
+      "sapCode": "touring",
+      "locale": "en-us"
+    },
+    "modelYear": "2027",
+    "additionalFeatures": {
+      "soundSystem": {
+        "typeId": "LUCID_SOUNDSYSTEM",
+        "zlCode": "AU00",
+        "technicalName": "Surreal Sound",
+        "sapCode": "AU00"
+      },
+      "dreamDrive": {
+        "typeId": "LUCID_DREAMDRIVE",
+        "zlCode": "AD01",
+        "technicalName": "DreamDrive Premium",
+        "sapCode": "AD01"
+      }
+    },
+    "discountPercentage": 0,
+    "featuredScore": 0,
+    "actual_factory_gate_date": "2026-08-12",
+    "rearSeats": {
+      "backSeatsCode": "5RSC",
+      "backSeats": "5 Seat Configuration"
+    },
+    "isInTransit": false,
+    "address": {
+      "addressLine1": "3050 Pullman Street",
+      "locationName": "Costa Mesa",
+      "city": "Costa Mesa",
+      "state": "CA",
+      "zipcode": "92626",
+      "country": "US",
+      "phone": "+1 (714) 922-3117",
+      "distanceinMeters": null,
+      "locationType": "Studio;Service;Delivery Center;Used Delivery Center;Demo Delivery Center;Hub",
+      "greaterArea": "Orange County",
+      "locationReferenceId": "a0g1Q000019sTS0QAM"
+    },
+    "isAtStudio": true,
+    "offers": {
+      "model": {
+        "prCode": "GRAVITY",
+        "name": "Gravity"
+      },
+      "trim": {
+        "prCode": "AT",
+        "name": "Touring"
+      },
+      "driveTrain": {
+        "prCode": "DV4W"
+      },
+      "modelYear": 2027,
+      "includeTaxAndFees": false,
+      "page": "INVENTORY_ORDER",
+      "destinationFee": 1850,
+      "documentationFee": 85,
+      "options": [],
+      "amtDueAtLeaseSign": 7222,
+      "financeRate": 2.99,
+      "financeTerm": 72,
+      "leaseAmount": 722,
+      "leaseDownPayment": 6500,
+      "leaseTerm": 36,
+      "leaseMonthlyPayment": 722,
+      "loanAmount": 992,
+      "amountFinanced": 65300,
+      "discText": {
+        "LOAN_MONTHLY": "Offer valid on Gravity Touring AWD. Must take delivery by 11:59pm ET on December 31, 2026. Your actual APR may differ based on your credit history, loan term and other factors. Payment example: Monthly payment is $15.19 for every $1,000 you finance for 72 months at 2.99% Annual Percentage Rate (APR). Rates not available to refinance any existing loans. Cannot finance 101% or more of the vehicle price. Subject to credit approval; this is not an offer to lend. Rates subject to change without notice. Only available to U.S. customers applying through Lucid Financial Services. Cannot be combined with other offers. Other conditions and restrictions apply.",
+        "LOAN_APR": "Must place order and apply for financing by 11:59 p.m. ET on December 31, 2026 and must take delivery within 30 days of placing order. Estimated monthly loan payment excludes tax, title, license, options, and any applicable transfer fees, which are all due at delivery. Assumes a vehicle price of $83,450 for a new MY2027 Gravity Touring AWD and that the vehicle qualifies for Lucid Credit and provides a down payment of at least ($15,000 for Air, $20,000 for Gravity). For well-qualified borrowers with excellent credit scores only. APR is 2.99 for 72 months. Total cost of this vehicle would be $83,450 at advertised APR for 72 months, excluding taxes and fees. Cannot finance more than 100.9% of vehicle sales price. Rate is not available to refinance any existing loans. Subject to credit approval; this is not an offer to lend. Only available to U.S. customers. Cannot be combined with other offers unless otherwise indicated by Lucid. Other conditions and restrictions apply.",
+        "LEASE_MONTHLY": "Assumes a vehicle price of $83,450 including destination for MY2027 and Gravity Touring AWD. Total capitalized cost of lease is only available if delivery is taken within 7 days of vehicle being available for delivery. Must take delivery by 11:59 PM ET on December 31, 2026. Security deposit waived. $7,222 as well as tax, title, license, registration, and fees due at signing. Lucid Credit $10,000, MyFirstEV Discount $3,500 Offer excludes tax, title, license and other fees. Low mileage lease: 10,000 miles/year. Lessee is responsible for excess wear and mileage over 10,000 miles per year at $0.25/mile. Lucid Motors reserves the right to make changes to this offer at any time, including to the capital cost reduction and available pricing. Only available to U.S. customers. Other conditions and restrictions apply. This is not a commitment to lease. Offer available to well-qualified lessees only."
+      },
+      "creditsAppliedforloan": [],
+      "creditsAppliedforlease": [
+        {
+          "name": "Lucid Credit",
+          "value": 10000,
+          "key": "LUCID_CREDIT"
+        },
+        {
+          "name": "MyFirstEV Discount",
+          "value": 3500,
+          "key": "MYFIRSTEV_DISCOUNT"
+        }
+      ]
+    },
+    "credits": {
+      "lease": [
+        {
+          "key": "ORDER_DEPOSIT",
+          "label": "Order deposit",
+          "value": 1000,
+          "apply": true,
+          "disable": true,
+          "visible": false,
+          "availableVehicles": false,
+          "webCalc": true,
+          "configuratorCalc": true,
+          "advOffer": false
+        },
+        {
+          "key": "ACCESSORIES_CREDIT",
+          "label": "Accessories Credit",
+          "value": 1000,
+          "apply": false,
+          "disable": false,
+          "visible": true,
+          "availableVehicles": true,
+          "webCalc": false,
+          "configuratorCalc": false,
+          "advOffer": false,
+          "lookupCode": "ACC"
+        },
+        {
+          "key": "LOYALTY_CREDIT",
+          "label": "Loyalty Credit",
+          "value": 3000,
+          "apply": false,
+          "disable": false,
+          "visible": true,
+          "availableVehicles": true,
+          "webCalc": true,
+          "configuratorCalc": true,
+          "advOffer": false,
+          "lookupCode": "LOY"
+        },
+        {
+          "key": "DEMO_DRIVE_CREDIT",
+          "label": "Demo Drive Credit",
+          "value": 1000,
+          "apply": false,
+          "disable": false,
+          "visible": true,
+          "availableVehicles": false,
+          "webCalc": true,
+          "configuratorCalc": false,
+          "advOffer": false,
+          "lookupCode": "DMC"
+        },
+        {
+          "key": "HOLIDAY_CREDIT",
+          "label": "Holiday Credit",
+          "value": 1500,
+          "apply": false,
+          "disable": false,
+          "visible": true,
+          "availableVehicles": true,
+          "webCalc": true,
+          "configuratorCalc": true,
+          "advOffer": false,
+          "lookupCode": "HLD"
+        },
+        {
+          "key": "LUCID_CREDIT",
+          "label": "Lucid Credit",
+          "value": 10000,
+          "apply": true,
+          "disable": true,
+          "visible": true,
+          "availableVehicles": true,
+          "webCalc": true,
+          "configuratorCalc": true,
+          "advOffer": false,
+          "lookupCode": "LUC"
+        },
+        {
+          "key": "LUCID_GO_ELECTRIC_CREDIT",
+          "label": "Lucid Go Electric Credit",
+          "value": 3500,
+          "apply": false,
+          "disable": false,
+          "visible": true,
+          "availableVehicles": true,
+          "webCalc": true,
+          "configuratorCalc": true,
+          "advOffer": false,
+          "lookupCode": "GOE"
+        },
+        {
+          "key": "MYFIRSTEV_DISCOUNT",
+          "label": "MyFirstEV Discount",
+          "value": 3500,
+          "apply": false,
+          "disable": false,
+          "visible": true,
+          "availableVehicles": true,
+          "webCalc": true,
+          "configuratorCalc": true,
+          "advOffer": false,
+          "lookupCode": "MFD"
+        }
+      ],
+      "loan": [
+        {
+          "key": "ORDER_DEPOSIT",
+          "label": "Order deposit",
+          "value": 1000,
+          "apply": true,
+          "disable": true,
+          "visible": false,
+          "availableVehicles": false,
+          "webCalc": true,
+          "configuratorCalc": true,
+          "advOffer": false
+        },
+        {
+          "key": "ACCESSORIES_CREDIT",
+          "label": "Accessories Credit",
+          "value": 1000,
+          "apply": false,
+          "disable": false,
+          "visible": true,
+          "availableVehicles": true,
+          "webCalc": false,
+          "configuratorCalc": false,
+          "advOffer": false,
+          "lookupCode": "ACC"
+        },
+        {
+          "key": "LOYALTY_CREDIT",
+          "label": "Loyalty Credit",
+          "value": 3000,
+          "apply": false,
+          "disable": false,
+          "visible": true,
+          "availableVehicles": true,
+          "webCalc": true,
+          "configuratorCalc": true,
+          "advOffer": false,
+          "lookupCode": "LOY"
+        },
+        {
+          "key": "DEMO_DRIVE_CREDIT",
+          "label": "Demo Drive Credit",
+          "value": 1000,
+          "apply": false,
+          "disable": false,
+          "visible": true,
+          "availableVehicles": false,
+          "webCalc": true,
+          "configuratorCalc": false,
+          "advOffer": false,
+          "lookupCode": "DMC"
+        },
+        {
+          "key": "HOLIDAY_CREDIT",
+          "label": "Holiday Credit",
+          "value": 1500,
+          "apply": false,
+          "disable": false,
+          "visible": true,
+          "availableVehicles": true,
+          "webCalc": true,
+          "configuratorCalc": true,
+          "advOffer": false,
+          "lookupCode": "HLD"
+        },
+        {
+          "key": "LUCID_CREDIT",
+          "label": "Lucid Credit",
+          "value": 2500,
+          "apply": true,
+          "disable": true,
+          "visible": true,
+          "availableVehicles": true,
+          "webCalc": true,
+          "configuratorCalc": true,
+          "advOffer": false,
+          "lookupCode": "LUC"
+        },
+        {
+          "key": "LUCID_GO_ELECTRIC_CREDIT",
+          "label": "Lucid Go Electric Credit",
+          "value": 3500,
+          "apply": false,
+          "disable": false,
+          "visible": true,
+          "availableVehicles": true,
+          "webCalc": true,
+          "configuratorCalc": true,
+          "advOffer": false,
+          "lookupCode": "GOE"
+        },
+        {
+          "key": "MYFIRSTEV_DISCOUNT",
+          "label": "MyFirstEV Discount",
+          "value": 3500,
+          "apply": false,
+          "disable": false,
+          "visible": true,
+          "availableVehicles": true,
+          "webCalc": true,
+          "configuratorCalc": true,
+          "advOffer": false,
+          "lookupCode": "MFD"
+        }
+      ],
+      "cash": [
+        {
+          "key": "ORDER_DEPOSIT",
+          "label": "Order deposit",
+          "value": 1000,
+          "apply": true,
+          "disable": true,
+          "visible": false,
+          "availableVehicles": false,
+          "webCalc": true,
+          "configuratorCalc": true,
+          "advOffer": false
+        },
+        {
+          "key": "ACCESSORIES_CREDIT",
+          "label": "Accessories Credit",
+          "value": 1000,
+          "apply": false,
+          "disable": false,
+          "visible": true,
+          "availableVehicles": true,
+          "webCalc": false,
+          "configuratorCalc": false,
+          "advOffer": false,
+          "lookupCode": "ACC"
+        },
+        {
+          "key": "LOYALTY_CREDIT",
+          "label": "Loyalty Credit",
+          "value": 3000,
+          "apply": false,
+          "disable": false,
+          "visible": true,
+          "availableVehicles": true,
+          "webCalc": true,
+          "configuratorCalc": true,
+          "advOffer": false,
+          "lookupCode": "LOY"
+        },
+        {
+          "key": "DEMO_DRIVE_CREDIT",
+          "label": "Demo Drive Credit",
+          "value": 1000,
+          "apply": false,
+          "disable": false,
+          "visible": true,
+          "availableVehicles": false,
+          "webCalc": true,
+          "configuratorCalc": false,
+          "advOffer": false,
+          "lookupCode": "DMC"
+        },
+        {
+          "key": "HOLIDAY_CREDIT",
+          "label": "Holiday Credit",
+          "value": 1500,
+          "apply": false,
+          "disable": false,
+          "visible": true,
+          "availableVehicles": true,
+          "webCalc": true,
+          "configuratorCalc": true,
+          "advOffer": false,
+          "lookupCode": "HLD"
+        },
+        {
+          "key": "LUCID_CREDIT",
+          "label": "Lucid Credit",
+          "value": 7500,
+          "apply": false,
+          "disable": false,
+          "visible": true,
+          "availableVehicles": true,
+          "webCalc": true,
+          "configuratorCalc": true,
+          "advOffer": false,
+          "lookupCode": "LUC"
+        },
+        {
+          "key": "LUCID_GO_ELECTRIC_CREDIT",
+          "label": "Lucid Go Electric Credit",
+          "value": 3500,
+          "apply": false,
+          "disable": false,
+          "visible": true,
+          "availableVehicles": true,
+          "webCalc": true,
+          "configuratorCalc": true,
+          "advOffer": false,
+          "lookupCode": "GOE"
+        },
+        {
+          "key": "MYFIRSTEV_DISCOUNT",
+          "label": "MyFirstEV Discount",
+          "value": 3500,
+          "apply": false,
+          "disable": false,
+          "visible": true,
+          "availableVehicles": true,
+          "webCalc": true,
+          "configuratorCalc": true,
+          "advOffer": false,
+          "lookupCode": "MFD"
+        }
+      ]
+    },
+    "features": [],
+    "upgrades": [],
+    "zlList": "COUS,DEST_FEE,AT,GRAVITY,STD,L205,INT30,DV4W,RF01,AD01,AU00,5RSC,12W2,EXT12,RENA,CCP06,DHP00,TNP02,TP00,touring,WH13,gravity,L929",
+    "price": {
+      "value": 85100,
+      "currency": "USD",
+      "afterDiscountPrice": 77600
+    },
+    "isCPO": false,
+    "tags": {}
+  },
+  "checkoutData": {
+    "vin": "7UUG1TJK0VA009201",
+    "model": "gravity",
+    "modelYear": "2027",
+    "trim": "Lucid Gravity Touring",
+    "bundle": "touring",
+    "shortcode": "2VEYS1",
+    "type": "New",
+    "location": "Orange County",
+    "availability": "AVAILABLE NOW",
+    "shortcodeCountryCode": "COUS",
+    "pricing": {
+      "currencyCode": "USD",
+      "addOns": {
+        "name": "Add-on",
+        "value": 3350,
+        "taxAmount": null,
+        "valueAfterTax": null
+      },
+      "subtotal": {
+        "name": "Subtotal",
+        "value": 83250,
+        "taxAmount": null,
+        "valueAfterTax": null
+      },
+      "fees": [
+        {
+          "name": "Destination Fee",
+          "value": 1850,
+          "taxAmount": 0,
+          "valueAfterTax": 1850,
+          "code": "DEST_FEE"
+        }
+      ],
+      "credits": [
+        {
+          "name": "RESERVATION_PAYMENT",
+          "value": 1000,
+          "taxAmount": null,
+          "valueAfterTax": null
+        }
+      ],
+      "deposit": {
+        "name": "RESERVATION_PAYMENT",
+        "value": 1000,
+        "taxAmount": null,
+        "valueAfterTax": null
+      },
+      "total": {
+        "name": "Total",
+        "value": 84100,
+        "taxAmount": null,
+        "valueAfterTax": null
+      }
+    },
+    "vehicleInfo": [
+      {
+        "label": "model",
+        "type": "LUCID_MODEL",
+        "description": "",
+        "code": "GRAVITY",
+        "name": "Lucid Gravity",
+        "value": 0,
+        "availableFrom": null,
+        "availableFromPretty": null
+      },
+      {
+        "label": "variant",
+        "type": "LUCID_MODEL_VARIANT",
+        "description": "Touring",
+        "code": "AT",
+        "name": "Lucid Gravity Touring",
+        "value": 79900,
+        "availableFrom": "1970-01-01",
+        "availableFromPretty": "Available Q1 1970"
+      },
+      {
+        "label": "edition",
+        "type": "LUCID_EDITION",
+        "description": "Standard Edition",
+        "code": "STD",
+        "name": "Standard Edition",
+        "value": 0,
+        "availableFrom": "1970-01-01",
+        "availableFromPretty": "Available Q1 1970"
+      },
+      {
+        "label": "drivetrain",
+        "type": "LUCID_DRIVETRAIN",
+        "description": "AWD Drivetrain",
+        "code": "DV4W",
+        "name": "Front and Rear Motor, All-Wheel Drive",
+        "value": 0,
+        "availableFrom": "1970-01-01",
+        "availableFromPretty": "Available Q1 1970"
+      },
+      {
+        "label": "color",
+        "type": "LUCID_EXT_COLOR",
+        "description": "Quantum Grey Metallic",
+        "code": "L205",
+        "name": "Quantum Grey Metallic",
+        "value": 1000,
+        "availableFrom": "1970-01-01",
+        "availableFromPretty": "Available Q1 1970"
+      },
+      {
+        "label": "appearance",
+        "type": "LUCID_APPEARANCE",
+        "description": "Stealth Appearance",
+        "code": "EXT12",
+        "name": "Stealth Appearance",
+        "value": 0,
+        "availableFrom": "1970-01-01",
+        "availableFromPretty": "Available Q1 1970"
+      },
+      {
+        "label": "roof",
+        "type": "LUCID_ROOF",
+        "description": "Full Glass Canopy roof",
+        "code": "RF01",
+        "name": "Glass Canopy",
+        "value": 0,
+        "availableFrom": "1970-01-01",
+        "availableFromPretty": "Available Q1 1970"
+      },
+      {
+        "label": "wheels",
+        "type": "LUCID_WHEELS",
+        "description": "21\u201d Front / 22\" Rear Orion Stealth",
+        "code": "WH13",
+        "name": "21\u201d Front / 22\" Rear Orion Stealth",
+        "value": 1750,
+        "availableFrom": "1970-01-01",
+        "availableFromPretty": "Available Q1 1970"
+      },
+      {
+        "label": "interior",
+        "type": "LUCID_INT_THEME",
+        "description": "Step inside Gravity and be transported by an interior meticulously crafted to evoke California\u2019s iconic scenery \u2013 every surface infused with the spirit of Mojave desert at night. PurLuxe Leather Alternative in Lucid Black and Black Ash d\u00e9cor.",
+        "code": "INT30",
+        "name": "Mojave PurLuxe",
+        "value": 0,
+        "availableFrom": "1970-01-01",
+        "availableFromPretty": "Available Q1 1970"
+      },
+      {
+        "label": "features",
+        "contents": [
+          {
+            "type": "LUCID_DREAMDRIVE",
+            "description": "Lucid\u2019s advanced driver-assistance system, DreamDrive\u2122 2 Premium, builds upon DreamDrive\u2122 by adding 3D Surround View Monitoring and Blind Spot Display for effortless parking and passing. ",
+            "code": "AD01",
+            "name": "DreamDrive\u2122 2 Premium",
+            "value": 0,
+            "availableFrom": "1970-01-01",
+            "availableFromPretty": "Available Q1 1970"
+          },
+          {
+            "type": "LUCID_SOUNDSYSTEM",
+            "description": "Surreal Sound\u2122",
+            "code": "AU00",
+            "name": "Surreal Sound\u2122",
+            "value": 0,
+            "availableFrom": "1970-01-01",
+            "availableFromPretty": "Available Q1 1970"
+          },
+          {
+            "type": "LUCID_SEATING_REAR",
+            "description": "5-Passenger Seating Configuration",
+            "code": "5RSC",
+            "name": "5-Passenger Seating Configuration",
+            "value": 0,
+            "availableFrom": "1970-01-01",
+            "availableFromPretty": "Available Q1 1970"
+          },
+          {
+            "type": "LUCID_SEATING",
+            "description": "12-Way Power Front Seats with Memory (does not include seatback tray tables or massage feature)",
+            "code": "12W2",
+            "name": "12-Way Power Front Seats with Memory (does not include seatback tray tables or massage feature)",
+            "value": 0,
+            "availableFrom": "1970-01-01",
+            "availableFromPretty": "Available Q1 1970"
+          },
+          {
+            "type": "VC_LCD_TECPKG",
+            "description": "Power Package",
+            "code": "TNP02",
+            "name": "Power Package",
+            "value": 600,
+            "availableFrom": "1970-01-01",
+            "availableFromPretty": "Available Q1 1970"
+          }
+        ]
+      }
+    ],
+    "additionalDisclaimers": [],
+    "images": {
+      "exterior": [
+        {
+          "imageUrl": "https://renderchain.lucidmotors.com/1280x960/filters:format(.webp)/filters:sharpen(1,0,false)/filters:quality(90)/renderchain/gravity/2026/touring/CAM_EXT_08/studio/3840-2880/GRAVITY-AT-STD-L205-L929S-RF01-EXT12-WH13-INT30-12W2-5RSC-AD01-DHP00-RENA.png",
+          "angleId": "CAM_EXT_08",
+          "angleName": "3/4_Front_Angle"
+        },
+        {
+          "imageUrl": "https://renderchain.lucidmotors.com/1280x960/filters:format(.webp)/filters:sharpen(1,0,false)/filters:quality(90)/renderchain/gravity/2026/touring/CAM_EXT_07/studio/3840-2880/GRAVITY-AT-STD-L205-L929S-RF01-EXT12-WH13-INT30-12W2-5RSC-AD01-DHP00-RENA.png",
+          "angleId": "CAM_EXT_07",
+          "angleName": "3/4_Rear_Left"
+        },
+        {
+          "imageUrl": "https://renderchain.lucidmotors.com/1280x960/filters:format(.webp)/filters:sharpen(1,0,false)/filters:quality(90)/renderchain/gravity/2026/touring/CAM_EXT_11/studio/3840-2880/GRAVITY-AT-STD-L205-L929S-RF01-EXT12-WH13-INT30-12W2-5RSC-AD01-DHP00-RENA.png",
+          "angleId": "CAM_EXT_11",
+          "angleName": "1/4_Front_Left_Top"
+        },
+        {
+          "imageUrl": "https://renderchain.lucidmotors.com/1280x960/filters:format(.webp)/filters:sharpen(1,0,false)/filters:quality(90)/renderchain/gravity/2026/touring/CAM_EXT_01/studio/3840-2880/GRAVITY-AT-STD-L205-L929S-RF01-EXT12-WH13-INT30-12W2-5RSC-AD01-DHP00-RENA.png",
+          "angleId": "CAM_EXT_01",
+          "angleName": "Closeup_Wheels"
+        },
+        {
+          "imageUrl": "https://renderchain.lucidmotors.com/1280x960/filters:format(.webp)/filters:sharpen(1,0,false)/filters:quality(90)/renderchain/gravity/2026/touring/CAM_EXT_19/studio/3840-2880/GRAVITY-AT-STD-L205-L929S-RF01-EXT12-WH13-INT30-12W2-5RSC-AD01-DHP00-RENA.png",
+          "angleId": "CAM_EXT_19",
+          "angleName": "CAM_EXT_19"
+        }
+      ],
+      "interior": [
+        {
+          "imageUrl": "https://renderchain.lucidmotors.com/1280x960/filters:format(.webp)/filters:sharpen(1,0,false)/filters:quality(90)/renderchain/gravity/2026/touring/CAM_INT_03/studio/3840-2880/GRAVITY-AT-STD-RF01-INT30-12W2-5RSC-AD01-AU00-CCP06-TNP02-RENA-COUS.png",
+          "angleId": "CAM_INT_03",
+          "angleName": "Front_Seats"
+        },
+        {
+          "imageUrl": "https://renderchain.lucidmotors.com/1280x960/filters:format(.webp)/filters:sharpen(1,0,false)/filters:quality(90)/renderchain/gravity/2026/touring/CAM_INT_08/studio/3840-2880/GRAVITY-AT-STD-RF01-INT30-12W2-5RSC-AD01-AU00-CCP06-TNP02-RENA-COUS.png",
+          "angleId": "CAM_INT_08",
+          "angleName": "Interior_Rearview"
+        },
+        {
+          "imageUrl": "https://renderchain.lucidmotors.com/1280x960/filters:format(.webp)/filters:sharpen(1,0,false)/filters:quality(90)/renderchain/gravity/2026/touring/CAM_INT_07/studio/3840-2880/GRAVITY-AT-STD-RF01-INT30-12W2-5RSC-AD01-AU00-CCP06-TNP02-RENA-COUS.png",
+          "angleId": "CAM_INT_07",
+          "angleName": "Rear_Seats"
+        },
+        {
+          "imageUrl": "https://renderchain.lucidmotors.com/1280x960/filters:format(.webp)/filters:sharpen(1,0,false)/filters:quality(90)/renderchain/gravity/2026/touring/CAM_INT_09/studio/3840-2880/GRAVITY-AT-STD-RF01-INT30-12W2-5RSC-AD01-AU00-CCP06-TNP02-RENA-COUS.png",
+          "angleId": "CAM_INT_09",
+          "angleName": "3/4_Rear_Seats"
+        },
+        {
+          "imageUrl": "https://renderchain.lucidmotors.com/1280x960/filters:format(.webp)/filters:sharpen(1,0,false)/filters:quality(90)/renderchain/gravity/2026/touring/CAM_INT_12/studio/3840-2880/GRAVITY-AT-STD-RF01-INT30-12W2-5RSC-AD01-AU00-CCP06-TNP02-RENA-COUS.png",
+          "angleId": "CAM_INT_12",
+          "angleName": "Trunk_Space"
+        }
+      ]
+    },
+    "advertisedCredits": {
+      "lease": [],
+      "loan": [],
+      "cash": []
+    }
+  },
+  "isExpiredShortCode": false
+}

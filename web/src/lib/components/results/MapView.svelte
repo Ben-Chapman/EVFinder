@@ -4,7 +4,7 @@
 	import Crosshair from '@lucide/svelte/icons/crosshair';
 	import List from '@lucide/svelte/icons/list';
 	import type { UiVehicle } from '#lib/api/types.ts';
-	import { computeMapFitTarget } from '#lib/api/mappers.ts';
+	import { compactCityLabel, computeMapFitTarget, isLocalVehicle } from '#lib/api/mappers.ts';
 	import { count, miles, money, plural } from '#lib/format/format.ts';
 	import { isCapWarningCode } from '#lib/format/warnings.ts';
 	import { catalog } from '#lib/state/catalog.svelte.ts';
@@ -73,17 +73,30 @@
 
 	const focusedVehicles = $derived(results.dealerFocus ? results.sorted : []);
 	const listDealers = $derived(
-		[...results.mapDealers].sort(
-			(a, b) =>
-				(a.vehicles[0].distanceMiles ?? Infinity) - (b.vehicles[0].distanceMiles ?? Infinity)
-		)
+		[...results.mapDealers].sort((a, b) => (a.distance ?? Infinity) - (b.distance ?? Infinity))
 	);
-	const pinDealers = $derived(
-		results.mapDealers.filter((d) => !d.isDirect && d.dealer.geo != null)
+	/** Only in-radius, public, geolocated sites get a pin; beyond-radius Studios and HUBs never do. */
+	const pinDealers = $derived(results.mapDealers.filter((d) => d.pinnable));
+	/** Per-make delivery buckets (no pin): HUB, beyond-radius Studio/DC, or no site at all. */
+	const unpinnedDirectDealers = $derived(
+		results.mapDealers.filter((d) => d.isDirect && !d.pinnable)
 	);
-	const directDealers = $derived(results.mapDealers.filter((d) => d.isDirect));
-	const directVehicleCount = $derived(directDealers.reduce((sum, d) => sum + d.vehicles.length, 0));
-	const directOnly = $derived(pinDealers.length === 0 && directVehicleCount > 0);
+	const unpinnedDirectVehicleCount = $derived(
+		unpinnedDirectDealers.reduce((sum, d) => sum + d.vehicles.length, 0)
+	);
+	const directOnly = $derived(pinDealers.length === 0 && unpinnedDirectVehicleCount > 0);
+	const pinNoun = $derived(
+		pinDealers.length > 0 && pinDealers.every((d) => d.isDirect)
+			? 'delivery center'
+			: pinDealers.some((d) => d.isDirect)
+				? 'location'
+				: 'dealer'
+	);
+	const pinsAllDirect = $derived(pinDealers.length > 0 && pinDealers.every((d) => d.isDirect));
+	/** The ring explains why only nearby sites are pinned; skipped for delivery-only searches. */
+	const showRing = $derived(
+		origin != null && !directOnly && (results.anyRadiusApplied || pinDealers.length > 0)
+	);
 	const focusedDealers = $derived(
 		results.dealerFocus
 			? results.mapDealers.filter((d) => results.dealerFocus!.includes(d.key))
@@ -94,17 +107,16 @@
 	const searchFitKey = $derived.by(() => {
 		const coords: string[] = [];
 		const seen = new Set<string>();
-		for (const v of results.all) {
-			const g = v.dealer.geo;
-			if (!g) continue;
-			const k = `${v.dealerCode ?? v.dealer.code}:${g.lat.toFixed(5)},${g.lon.toFixed(5)}`;
+		for (const d of pinDealers) {
+			const g = d.dealer.geo!;
+			const k = `${d.key}:${g.lat.toFixed(5)},${g.lon.toFixed(5)}`;
 			if (!seen.has(k)) {
 				seen.add(k);
 				coords.push(k);
 			}
 		}
 		coords.sort();
-		return `${origin ? `${origin.zip}:${origin.lat.toFixed(5)},${origin.lng.toFixed(5)}` : 'none'}|${results.query.radius}|${directOnly ? 'direct' : 'pins'}|${coords.join(';')}`;
+		return `${origin ? `${origin.zip}:${origin.lat.toFixed(5)},${origin.lng.toFixed(5)}` : 'none'}|${results.query.radius}|${directOnly ? 'direct' : 'pins'}|${showRing ? 'ring' : 'noring'}|${coords.join(';')}`;
 	});
 
 	// Phone legend: what each searched model puts on the map (capped makes show their nearest/first window).
@@ -180,7 +192,7 @@
 		if (!map) return;
 		if (!force && !map.isStyleLoaded()) return;
 		const data =
-			origin && !directOnly ? circle(origin.lng, origin.lat, results.query.radius) : EMPTY_FC;
+			origin && showRing ? circle(origin.lng, origin.lat, results.query.radius) : EMPTY_FC;
 		const src = map.getSource('radius') as GeoJSONSource | undefined;
 		if (src) {
 			src.setData(data);
@@ -211,10 +223,10 @@
 	 */
 	function fit() {
 		if (!map) return;
-		const padding = desktop.current ? 48 : { top: 58, left: 20, right: 20, bottom: 52 };
-		const pins = results.mapDealers
-			.filter((d) => d.dealer.geo != null)
-			.map((d) => ({ lat: d.dealer.geo!.lat, lon: d.dealer.geo!.lon }));
+		const padding = desktop.current
+			? { top: 72, right: 48, bottom: 52, left: 48 }
+			: { top: 104, left: 24, right: 24, bottom: 80 };
+		const pins = pinDealers.map((d) => ({ lat: d.dealer.geo!.lat, lon: d.dealer.geo!.lon }));
 		const target = computeMapFitTarget(origin, pins, results.query.radius);
 
 		if (target.kind === 'bounds') {
@@ -231,8 +243,7 @@
 
 	function recluster() {
 		if (!map) return;
-		const pts = results.mapDealers
-			.filter((d) => d.dealer.geo)
+		const pts = pinDealers
 			.map((d) => ({ d, p: map!.project([d.dealer.geo!.lon, d.dealer.geo!.lat]) }))
 			.sort((a, b) => b.d.vehicles.length - a.d.vehicles.length);
 		const out: (Cluster & { p: { x: number; y: number } })[] = [];
@@ -283,6 +294,10 @@
 		el.classList.toggle('hollow', s.onLot === 0);
 		el.classList.toggle('approx', s.approx);
 		el.classList.toggle('focused', focused);
+		el.toggleAttribute(
+			'data-direct-pin',
+			c.members.every((m) => m.isDirect)
+		);
 		el.classList.toggle('hot', Boolean(hovered && c.members.some((m) => m.key === hovered)));
 		const names = c.members.map((m) => `${m.dealer.name} (${m.make})`).join(', ');
 		const precisions = c.members.map((m) => m.dealer.geo?.precision).filter(Boolean);
@@ -486,7 +501,9 @@
 	}
 
 	function openDirectSellers() {
-		results.dealerFocus = directDealers.length === 1 ? [directDealers[0].key] : null;
+		results.dealerFocus = unpinnedDirectDealers.length
+			? unpinnedDirectDealers.map((d) => d.key)
+			: null;
 		mapDealersPanel.set(true);
 	}
 
@@ -524,15 +541,17 @@
 {/snippet}
 
 {#snippet vehicleRow(v: UiVehicle)}
+	{@const local = isLocalVehicle(v, results.query.radius)}
+	{@const place = local ? v.dealer.name : (compactCityLabel(v.dealer) ?? 'Direct delivery')}
 	<li class="flex items-center rounded-md bg-surface-2">
 		<button
 			type="button"
-			class="flex min-h-12 min-w-0 flex-1 items-center gap-2 px-2.5 py-1.5 text-left"
+			class="flex min-h-12 min-w-0 flex-1 items-start gap-2 px-2.5 py-2 text-left"
 			onclick={() => (results.selected = v)}
 		>
-			<PaintChip swatch={v.exteriorSwatch} size={14} />
-			<span class="min-w-0 flex-1">
-				<span class="flex items-center gap-1.5 text-[0.875rem] font-semibold">
+			<span class="mt-0.5 shrink-0"><PaintChip swatch={v.exteriorSwatch} size={14} /></span>
+			<span class="grid min-w-0 flex-1 grid-cols-1 gap-0.5">
+				<span class="flex items-center gap-1.5 text-[0.875rem] leading-tight font-semibold">
 					<span class="min-w-0 truncate">
 						<span class="num text-ink-3">{v.modelYear}</span>
 						{plainName(v.model)}
@@ -541,16 +560,13 @@
 					{#if v.drivetrain !== 'UNKNOWN'}<span class="drive-tag shrink-0">
 							{v.drivetrain}
 						</span>{/if}
+					<span class="num ml-auto shrink-0 font-bold">{money(effectivePrice(v))}</span>
 				</span>
-				<span class="mt-0.5 flex items-center gap-1 text-[0.75rem] text-ink-3">
+				<span class="flex items-center justify-between gap-2 text-[0.75rem] text-ink-3">
 					<Availability vehicle={v} />
-					<span class="shrink-0">·</span>
-					<span class="min-w-0 truncate">{v.dealer.name}</span>
+					<PriceDelta vehicle={v} />
 				</span>
-			</span>
-			<span class="shrink-0 text-right">
-				<span class="num block text-[0.875rem] font-bold">{money(effectivePrice(v))}</span>
-				<PriceDelta vehicle={v} />
+				<span class="truncate text-[0.75rem] text-ink-3">{place}</span>
 			</span>
 		</button>
 		<StarButton vehicle={v} />
@@ -559,15 +575,17 @@
 
 {#snippet list()}
 	{#if results.dealerFocus}
+		{@const focusedDirectDelivery =
+			focusedDealers.length > 0 && focusedDealers.every((d) => d.isDirect && !d.pinnable)}
 		<div class="flex items-center justify-between gap-2 px-1 pb-2">
 			<div class="min-w-0">
 				<p class="label-micro truncate">
 					{[...new Set(focusedDealers.map((d) => d.make))].join(' · ')}
 				</p>
 				<p class="truncate text-[0.8125rem] text-ink-2">
-					<b class="text-ink">{plural(focusedVehicles.length, 'vehicle')}</b> at {focusedDealers
-						.map((d) => d.dealer.name)
-						.join(', ') || 'selected dealer'}
+					<b class="text-ink">{plural(focusedVehicles.length, 'vehicle')}</b>
+					{focusedDirectDelivery ? ' via ' : ' at '}
+					{focusedDealers.map((d) => d.dealer.name).join(', ') || 'selected dealer'}
 				</p>
 			</div>
 			<button
@@ -603,7 +621,7 @@
 								{d.dealer.name}
 							</span>
 							<span class="block truncate text-[0.75rem] text-ink-3">
-								{#if d.isDirect}
+								{#if d.isDirect && !d.pinnable}
 									{dealerCounts(d)} · Direct delivery to {results.query.zip}
 								{:else}
 									{dealerCounts(d)}{d.dealer.geo?.precision === 'ZIP'
@@ -615,7 +633,7 @@
 							</span>
 						</span>
 						<span class="num shrink-0 font-mono text-[0.8125rem] font-semibold">
-							{d.isDirect ? 'Direct' : miles(d.vehicles[0].distanceMiles)}
+							{d.pinnable || !d.isDirect ? miles(d.distance) : 'Direct'}
 						</span>
 					</button>
 				</li>
@@ -632,17 +650,23 @@
 			<p class="num min-w-0 truncate text-[0.8125rem] text-ink-3">
 				{#if directOnly}
 					<b class="font-semibold text-ink-2">Direct delivery to {results.query.zip}</b> · {plural(
-						directVehicleCount,
+						unpinnedDirectVehicleCount,
 						'vehicle'
 					)}
 				{:else}
-					<b class="font-semibold text-ink-2">{plural(pinDealers.length, 'dealer')}</b><span
-						class="max-[380px]:hidden"
-					>
-						{' '}within {results.query.radius} mi of {results.query.zip}
-					</span><span class="min-[381px]:hidden">
-						{' '}· {results.query.radius} mi
-					</span>{#if directVehicleCount > 0}{' '}· +{directVehicleCount} direct{/if}
+					<b class="font-semibold text-ink-2">
+						{plural(pinDealers.length, pinNoun)}
+					</b>{#if pinsAllDirect}{#if unpinnedDirectVehicleCount > 0}{' '}· +{count(
+								unpinnedDirectVehicleCount
+							)} direct{:else}<span class="max-[380px]:hidden">
+								{' '}· Direct delivery to {results.query.zip}
+							</span><span class="min-[381px]:hidden">
+								{' '}· {results.query.radius} mi
+							</span>{/if}{:else}<span class="max-[380px]:hidden">
+							{' '}within {results.query.radius} mi of {results.query.zip}
+						</span><span class="min-[381px]:hidden">
+							{' '}· {results.query.radius} mi
+						</span>{#if unpinnedDirectVehicleCount > 0}{' '}· +{count(unpinnedDirectVehicleCount)} direct{/if}{/if}
 				{/if}
 			</p>
 			<button
@@ -704,7 +728,7 @@
 					{/if}
 					{#if !dealersOpen}
 						<button type="button" class="direct-view-btn mt-2" onclick={openDirectSellers}>
-							View {plural(directVehicleCount, 'vehicle')}
+							View {plural(unpinnedDirectVehicleCount, 'vehicle')}
 						</button>
 					{/if}
 				</div>
@@ -714,14 +738,17 @@
 					<span><i class="lg hollow" aria-hidden="true"></i>Arriving only</span>
 					<span><i class="lg approx" aria-hidden="true"></i>Approx. location</span>
 					<span><i class="lg cluster" aria-hidden="true">2</i># dealers</span>
-					{#if directVehicleCount > 0}
+					{#if pinDealers.some((d) => d.isDirect)}
+						<span><i class="lg direct" aria-hidden="true"></i>Delivery center</span>
+					{/if}
+					{#if unpinnedDirectVehicleCount > 0}
 						<button
 							type="button"
 							class="legend-direct-btn"
 							data-map-direct-pill
 							onclick={openDirectSellers}
 						>
-							+{count(directVehicleCount)} direct delivery (no pin)
+							+{count(unpinnedDirectVehicleCount)} direct delivery (no pin)
 						</button>
 					{/if}
 					{@render modelCountChips()}
@@ -924,6 +951,12 @@
 		outline: 1px dashed var(--ink-3);
 		outline-offset: 1px;
 	}
+	.lg.direct {
+		border-radius: 999px;
+		background: var(--volt);
+		border: 1.5px solid #0a1400;
+		box-shadow: inset 0 0 0 1.5px var(--surface);
+	}
 	.lg.cluster {
 		display: inline-grid;
 		place-items: center;
@@ -1010,6 +1043,7 @@
 	:global(.evf-pin) {
 		display: inline-flex;
 		align-items: center;
+		justify-content: center;
 		gap: 3px;
 		min-width: 34px;
 		height: 30px;
@@ -1080,6 +1114,19 @@
 		color: var(--ink);
 		border: 1.5px solid var(--volt-ink);
 		box-shadow: 0 4px 10px -2px rgb(0 0 0 / 0.35);
+	}
+	:global(.evf-pin[data-direct-pin]) {
+		border-radius: 999px;
+	}
+	:global(.evf-pin[data-direct-pin].solid) {
+		box-shadow:
+			inset 0 0 0 2px var(--surface),
+			0 4px 10px -2px rgb(0 0 0 / 0.45);
+	}
+	:global(.evf-pin[data-direct-pin].hollow) {
+		box-shadow:
+			inset 0 0 0 2px var(--volt-tint),
+			0 4px 10px -2px rgb(0 0 0 / 0.35);
 	}
 	:global(.evf-pin.approx) {
 		border-style: dashed;
