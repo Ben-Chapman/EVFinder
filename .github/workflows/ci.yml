@@ -170,9 +170,10 @@ jobs:
           npm run build
 
       - name: Install Playwright ${{ matrix.browser }}
-        uses: ./.github/actions/install-playwright
-        with:
-          browser: ${{ matrix.browser }}
+        working-directory: web
+        env:
+          BROWSER: ${{ matrix.browser }}
+        run: npx playwright install --with-deps "$BROWSER"
 
       - name: Run Playwright E2E journeys and screenshot baselines
         working-directory: web

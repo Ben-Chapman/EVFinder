@@ -92,9 +92,10 @@ jobs:
           npm run build
 
       - name: Install Playwright ${{ matrix.browser }}
-        uses: ./.github/actions/install-playwright
-        with:
-          browser: ${{ matrix.browser }}
+        working-directory: web
+        env:
+          BROWSER: ${{ matrix.browser }}
+        run: npx playwright install --with-deps "$BROWSER"
 
       - name: Re-render changed and missing baselines
         working-directory: web

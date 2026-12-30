@@ -9,8 +9,6 @@ on:
       - 'catalog/**'
       - 'data/**'
       - 'scripts/**'
-      - '.github/actions/install-playwright/**'
-      - '.github/scripts/install-playwright.sh'
       - '.github/workflows/percy-visual-tests.yml'
   push:
     branches:
@@ -21,8 +19,6 @@ on:
       - 'catalog/**'
       - 'data/**'
       - 'scripts/**'
-      - '.github/actions/install-playwright/**'
-      - '.github/scripts/install-playwright.sh'
       - '.github/workflows/percy-visual-tests.yml'
   workflow_dispatch:
 
@@ -77,9 +73,8 @@ jobs:
           npm run build
 
       - name: Install Playwright Chromium
-        uses: ./.github/actions/install-playwright
-        with:
-          browser: chromium
+        working-directory: web
+        run: npx playwright install --with-deps chromium
 
       - name: Run Percy visual tests against offline fixture server
         working-directory: web
