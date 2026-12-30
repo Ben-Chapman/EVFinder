@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.7.0](https://github.com/Ben-Chapman/EVFinder/compare/v2.6.0...v2.7.0) (2026-12-30)
+
+
+### Features
+
+* **volvo:** add Volvo EX30, EX40, EX60, and EX90 inventory ([b88cf7d](https://github.com/Ben-Chapman/EVFinder/commit/b88cf7d232bc3691d67bd5078f98733aa0a9c2b6))
+* **web:** use the varied-square multi-vehicle landing mosaic across desktop, tablet, and phone viewports ([b88cf7d](https://github.com/Ben-Chapman/EVFinder/commit/b88cf7d232bc3691d67bd5078f98733aa0a9c2b6))
+
 ## [2.6.0](https://github.com/Ben-Chapman/EVFinder/compare/v2.5.0...v2.6.0) (2026-12-29)
 
 
