@@ -61,10 +61,45 @@ async function prepPercyPage(
 async function waitForStableVisual(page: Page): Promise<void> {
 	await page.evaluate(async () => {
 		await document.fonts.ready;
+		// Yield a frame so newly mounted CSS animations/transitions appear in getAnimations().
+		await new Promise<void>((r) => requestAnimationFrame(() => r()));
 		const finite = document
 			.getAnimations()
 			.filter((a) => Number.isFinite(a.effect?.getComputedTiming().iterations ?? 1));
 		await Promise.allSettled(finite.map((a) => a.finished));
+
+		// Wait for in-viewport images (including lazy ModelThumb thumbnails) to load and decode.
+		const imgs = [...document.querySelectorAll('img')].filter((img) => {
+			const r = img.getBoundingClientRect();
+			return (
+				r.width > 0 &&
+				r.height > 0 &&
+				r.bottom > 0 &&
+				r.top < window.innerHeight &&
+				r.right > 0 &&
+				r.left < window.innerWidth
+			);
+		});
+		await Promise.allSettled(
+			imgs.map(async (img) => {
+				if (!img.complete) {
+					await new Promise<void>((resolve) => {
+						const timer = window.setTimeout(resolve, 4000);
+						const done = () => {
+							window.clearTimeout(timer);
+							resolve();
+						};
+						img.addEventListener('load', done, { once: true });
+						img.addEventListener('error', done, { once: true });
+					});
+				}
+				if (img.naturalWidth > 0 && typeof img.decode === 'function') {
+					await img.decode().catch(() => {});
+				}
+			})
+		);
+
+		await new Promise<void>((r) => requestAnimationFrame(() => r()));
 		await new Promise<void>((r) => requestAnimationFrame(() => r()));
 	});
 }
@@ -106,8 +141,30 @@ test.describe('Percy visual review snapshots (chromium)', () => {
 			await prepPercyPage(page, vp, 'light');
 			await page.goto('/');
 			await expect(page.getByLabel('ZIP code')).toBeVisible();
+			await waitForStableVisual(page);
 			await page.locator('[data-model-picker]').click();
-			await expect(page.getByPlaceholder(/Search \d+ EVs by make or model/)).toBeVisible();
+			const searchInput = page.getByPlaceholder(/Search \d+ EVs by make or model/);
+			await expect(searchInput).toBeVisible();
+			// Wait for the vaul-svelte phone sheet / desktop popover to settle at its final geometry.
+			await expect
+				.poll(async () =>
+					searchInput.evaluate(async (el) => {
+						const overlay =
+							el.closest('[data-vaul-drawer], [role="dialog"], [data-popover-content]') ?? el;
+						const snap = () => {
+							const r = overlay.getBoundingClientRect();
+							const t = getComputedStyle(overlay).transform;
+							return `${Math.round(r.left)},${Math.round(r.top)},${Math.round(r.width)},${Math.round(r.height)}|${t}`;
+						};
+						const samples: string[] = [];
+						for (let i = 0; i < 3; i++) {
+							await new Promise<void>((r) => requestAnimationFrame(() => r()));
+							samples.push(snap());
+						}
+						return samples.every((s) => s === samples[0]);
+					})
+				)
+				.toBe(true);
 			await capturePercy(page, 'Model Picker (light)', vp);
 		});
 	}
@@ -341,42 +398,91 @@ test.describe('Percy visual review snapshots (chromium)', () => {
 		test(`Map View with Dealers Panel (light) [${vp.label}]`, async ({ page }) => {
 			await prepPercyPage(page, vp, 'light');
 			await page.goto('/inventory/hyundai/ioniq-5?zip=10001&radius=50&view=map');
-			await expect(page.getByRole('region', { name: 'Dealer map' })).toBeVisible();
+			const mapHost = page.getByRole('region', { name: 'Dealer map' });
+			await expect(mapHost).toBeVisible();
+			await expect(mapHost).toHaveAttribute('data-map-zoom', /.+/);
 			await expect(page.locator('button.evf-pin').first()).toBeVisible();
+			await expect(page.locator('.evf-center[data-origin-zip]')).toBeVisible();
+			await waitForStableVisual(page);
+
+			const stage = page.locator('[data-map-stage]');
+			const preStageBox = (await stage.boundingBox())!;
+			const preOriginBox = (await page.locator('.evf-center[data-origin-zip]').boundingBox())!;
+			const preCamera = `${await mapHost.getAttribute('data-map-zoom')}|${await mapHost.getAttribute('data-map-center')}`;
+
 			const toggle = page.locator('[data-map-dealers-toggle]');
 			await toggle.click();
 			const panel = page.locator('#map-dealers-panel');
 			await expect(panel).toBeVisible();
 			await expect(panel.locator('button.dealer-row').first()).toBeVisible();
-			// Wait for MapLibre to resize to the updated stage and finish re-clustering pins.
-			const stage = page.locator('[data-map-stage]');
-			const canvas = page.locator('.maplibregl-canvas');
-			const stageBox = (await stage.boundingBox())!;
-			await expect
-				.poll(async () => {
-					const cb = await canvas.boundingBox();
-					if (!cb) return false;
-					return (
-						Math.abs(cb.width - stageBox.width) <= 4 && Math.abs(cb.height - stageBox.height) <= 4
-					);
-				})
-				.toBe(true);
+			await page.evaluate(() => document.fonts.ready);
+
+			// Wait for the stage to resize, MapLibre's canvas to match it, fit() + marker projection
+			// to reposition the origin/pins into the smaller stage, and everything to stay identical
+			// across 3 consecutive animation frames.
 			await expect
 				.poll(async () =>
-					page.evaluate(async () => {
-						const snap = () =>
-							[...document.querySelectorAll('button.evf-pin')]
-								.map((el) => {
-									const r = el.getBoundingClientRect();
-									return `${Math.round(r.left)},${Math.round(r.top)}`;
-								})
-								.join('|');
-						const a = snap();
-						await new Promise<void>((r) => requestAnimationFrame(() => r()));
-						await new Promise<void>((r) => requestAnimationFrame(() => r()));
-						const b = snap();
-						return a.length > 0 && a === b;
-					})
+					page.evaluate(
+						async ({ isDesktop, preWidth, preHeight, preOriginX, preOriginY, preCam }) => {
+							const stageEl = document.querySelector('[data-map-stage]');
+							const canvasEl = document.querySelector('.maplibregl-canvas');
+							const hostEl = document.querySelector('[role="region"][aria-label="Dealer map"]');
+							if (!stageEl || !canvasEl || !hostEl) return false;
+
+							const snap = () => {
+								const sr = stageEl.getBoundingClientRect();
+								const cr = canvasEl.getBoundingClientRect();
+								const shrunk = isDesktop ? sr.width < preWidth - 20 : sr.height < preHeight - 20;
+								const canvasMatches =
+									Math.abs(cr.width - sr.width) <= 1 && Math.abs(cr.height - sr.height) <= 1;
+								const cam = `${hostEl.getAttribute('data-map-zoom') ?? ''}|${hostEl.getAttribute('data-map-center') ?? ''}`;
+								const pins = [...document.querySelectorAll('button.evf-pin')];
+								const centerEl = document.querySelector('.evf-center[data-origin-zip]');
+								if (!shrunk || !canvasMatches || pins.length === 0 || !centerEl) {
+									return null;
+								}
+								const oc = centerEl.getBoundingClientRect();
+								// Desktop bounds can stay height-constrained (same zoom/center), so verify the
+								// projected origin shifted horizontally; phone height shrinks so zoom also changes.
+								const repositioned = isDesktop
+									? Math.abs(oc.left - preOriginX) > 20
+									: Math.abs(oc.top - preOriginY) > 20 && cam !== preCam;
+								if (!repositioned) return null;
+
+								const runningFinite = document
+									.getAnimations()
+									.some(
+										(a) =>
+											a.playState === 'running' &&
+											Number.isFinite(a.effect?.getComputedTiming().iterations ?? 1)
+									);
+								if (runningFinite) return null;
+
+								const pinSnap = pins
+									.map((el) => {
+										const r = el.getBoundingClientRect();
+										return `${el.getAttribute('data-dealer-pin')}:${Math.round(r.left)},${Math.round(r.top)},${(el as HTMLElement).style.transform}`;
+									})
+									.join('|');
+								return `${Math.round(sr.width)}x${Math.round(sr.height)}|${cam}|${Math.round(oc.left)},${Math.round(oc.top)}|${pinSnap}`;
+							};
+
+							const samples: (string | null)[] = [];
+							for (let i = 0; i < 3; i++) {
+								await new Promise<void>((r) => requestAnimationFrame(() => r()));
+								samples.push(snap());
+							}
+							return samples[0] !== null && samples.every((s) => s === samples[0]);
+						},
+						{
+							isDesktop: vp.label === 'desktop',
+							preWidth: preStageBox.width,
+							preHeight: preStageBox.height,
+							preOriginX: preOriginBox.x,
+							preOriginY: preOriginBox.y,
+							preCam: preCamera
+						}
+					)
 				)
 				.toBe(true);
 			// Hide the WebGL canvas in Percy so toDataURL blank-buffer differences cannot flake;
