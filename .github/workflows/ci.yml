@@ -18,11 +18,10 @@ concurrency:
 jobs:
   api:
     name: API
-    # Release-please PRs and their merge commits only bump versions and the changelog.
+    # Runs on release-please PRs to validate bumped pyproject.toml/uv.lock; skipped on the post-merge push.
     if: >-
       ${{
-        !(github.event_name == 'pull_request' && startsWith(github.head_ref, 'release-please--'))
-        && !(github.event_name == 'push' && startsWith(github.event.head_commit.message, 'chore(main): release '))
+        !(github.event_name == 'push' && startsWith(github.event.head_commit.message, 'chore(main): release '))
       }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -70,10 +69,10 @@ jobs:
 
   web:
     name: Web
+    # Runs on release-please PRs to validate bumped package.json/package-lock.json; skipped on the post-merge push.
     if: >-
       ${{
-        !(github.event_name == 'pull_request' && startsWith(github.head_ref, 'release-please--'))
-        && !(github.event_name == 'push' && startsWith(github.event.head_commit.message, 'chore(main): release '))
+        !(github.event_name == 'push' && startsWith(github.event.head_commit.message, 'chore(main): release '))
       }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -240,10 +239,10 @@ jobs:
 
   format:
     name: Format (YAML & Markdown)
+    # Runs on release-please PRs; skipped on the post-merge push.
     if: >-
       ${{
-        !(github.event_name == 'pull_request' && startsWith(github.head_ref, 'release-please--'))
-        && !(github.event_name == 'push' && startsWith(github.event.head_commit.message, 'chore(main): release '))
+        !(github.event_name == 'push' && startsWith(github.event.head_commit.message, 'chore(main): release '))
       }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -276,11 +275,10 @@ jobs:
       - name: Verify all required CI jobs passed
         shell: bash
         env:
-          IS_RELEASE_PLEASE: >-
-            ${{
-              (github.event_name == 'pull_request' && startsWith(github.head_ref, 'release-please--'))
-              || (github.event_name == 'push' && startsWith(github.event.head_commit.message, 'chore(main): release '))
-            }}
+          IS_RELEASE_PLEASE_PR: >-
+            ${{ github.event_name == 'pull_request' && startsWith(github.head_ref, 'release-please--') }}
+          IS_RELEASE_PLEASE_PUSH: >-
+            ${{ github.event_name == 'push' && startsWith(github.event.head_commit.message, 'chore(main): release ') }}
           API_RESULT: ${{ needs.api.result }}
           WEB_RESULT: ${{ needs.web.result }}
           E2E_RESULT: ${{ needs.e2e.result }}
@@ -288,21 +286,39 @@ jobs:
           FORMAT_RESULT: ${{ needs.format.result }}
         run: |
           set -euo pipefail
-          echo "api=${API_RESULT} web=${WEB_RESULT} e2e=${E2E_RESULT} relay=${RELAY_RESULT} format=${FORMAT_RESULT} release_please=${IS_RELEASE_PLEASE}"
+          echo "api=${API_RESULT} web=${WEB_RESULT} e2e=${E2E_RESULT} relay=${RELAY_RESULT} format=${FORMAT_RESULT} release_please_pr=${IS_RELEASE_PLEASE_PR} release_please_push=${IS_RELEASE_PLEASE_PUSH}"
 
-          for result in "${API_RESULT}" "${WEB_RESULT}" "${E2E_RESULT}" "${RELAY_RESULT}" "${FORMAT_RESULT}"; do
-            if [ "${IS_RELEASE_PLEASE}" = "true" ]; then
+          if [ "${IS_RELEASE_PLEASE_PUSH}" = "true" ]; then
+            for result in "${API_RESULT}" "${WEB_RESULT}" "${E2E_RESULT}" "${RELAY_RESULT}" "${FORMAT_RESULT}"; do
               case "${result}" in
                 success|skipped) ;;
                 *)
-                  echo "::error::One or more CI jobs failed or were cancelled on a release-please run."
+                  echo "::error::One or more CI jobs failed or were cancelled on a release-please push."
                   exit 1
                   ;;
               esac
-            else
+            done
+          elif [ "${IS_RELEASE_PLEASE_PR}" = "true" ]; then
+            for result in "${API_RESULT}" "${WEB_RESULT}" "${FORMAT_RESULT}"; do
+              if [ "${result}" != "success" ]; then
+                echo "::error::One or more required release-please PR CI jobs did not succeed (api=${API_RESULT}, web=${WEB_RESULT}, format=${FORMAT_RESULT})."
+                exit 1
+              fi
+            done
+            for result in "${E2E_RESULT}" "${RELAY_RESULT}"; do
+              case "${result}" in
+                success|skipped) ;;
+                *)
+                  echo "::error::Skipped release-please PR CI job failed or was cancelled (e2e=${E2E_RESULT}, relay=${RELAY_RESULT})."
+                  exit 1
+                  ;;
+              esac
+            done
+          else
+            for result in "${API_RESULT}" "${WEB_RESULT}" "${E2E_RESULT}" "${RELAY_RESULT}" "${FORMAT_RESULT}"; do
               if [ "${result}" != "success" ]; then
                 echo "::error::One or more CI jobs did not succeed (api=${API_RESULT}, web=${WEB_RESULT}, e2e=${E2E_RESULT}, relay=${RELAY_RESULT}, format=${FORMAT_RESULT})."
                 exit 1
               fi
-            fi
-          done
+            done
+          fi

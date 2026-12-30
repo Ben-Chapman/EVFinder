@@ -1,5 +1,11 @@
 name: Release Please
 
+# Uses a dedicated GitHub App installation token when RELEASE_PLEASE_APP_CLIENT_ID and
+# RELEASE_PLEASE_APP_PRIVATE_KEY are configured as repository secrets so release PRs trigger
+# pull_request workflows automatically without GitHub's "workflows awaiting approval" gate for
+# github-actions[bot]. Required GitHub App repository permissions: Contents (Read and write),
+# Pull requests (Read and write), Issues (Read and write). Falls back to GITHUB_TOKEN if unset.
+
 on:
   push:
     branches:
@@ -19,11 +25,37 @@ jobs:
   release-please:
     runs-on: ubuntu-latest
     steps:
+      - name: Check GitHub App credentials
+        id: app-auth
+        shell: bash
+        env:
+          HAS_CLIENT_ID: ${{ secrets.RELEASE_PLEASE_APP_CLIENT_ID != '' }}
+          HAS_PRIVATE_KEY: ${{ secrets.RELEASE_PLEASE_APP_PRIVATE_KEY != '' }}
+        run: |
+          set -euo pipefail
+          if [ "${HAS_CLIENT_ID}" = "true" ] && [ "${HAS_PRIVATE_KEY}" = "true" ]; then
+            echo "enabled=true" >> "${GITHUB_OUTPUT}"
+          elif [ "${HAS_CLIENT_ID}" = "true" ] || [ "${HAS_PRIVATE_KEY}" = "true" ]; then
+            echo "::warning::Both RELEASE_PLEASE_APP_CLIENT_ID and RELEASE_PLEASE_APP_PRIVATE_KEY must be set; falling back to GITHUB_TOKEN."
+            echo "enabled=false" >> "${GITHUB_OUTPUT}"
+          else
+            echo "::notice::GitHub App secrets not configured; falling back to GITHUB_TOKEN (release PR workflows will require manual approval)."
+            echo "enabled=false" >> "${GITHUB_OUTPUT}"
+          fi
+
+      - name: Generate GitHub App token
+        id: app-token
+        if: steps.app-auth.outputs.enabled == 'true'
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          client-id: ${{ secrets.RELEASE_PLEASE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.RELEASE_PLEASE_APP_PRIVATE_KEY }}
+
       - name: Run release-please
         id: release
         uses: googleapis/release-please-action@668c1de704f17c706ec89857d41bc761a4835d9a # v5.0.2
         with:
-          token: ${{ secrets.GITHUB_TOKEN }}
+          token: ${{ steps.app-token.outputs.token || secrets.GITHUB_TOKEN }}
           target-branch: main
           config-file: release-please-config.json
           manifest-file: .release-please-manifest.json
