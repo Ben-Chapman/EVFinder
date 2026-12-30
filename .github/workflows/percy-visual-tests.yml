@@ -6,6 +6,9 @@ on:
     paths:
       - 'web/**'
       - 'api/**'
+      - '!api/tests/**'
+      - 'api/tests/e2e_fixture_server.py'
+      - 'api/tests/contract/cassettes/**'
       - 'catalog/**'
       - 'data/**'
       - 'scripts/**'
@@ -16,6 +19,9 @@ on:
     paths:
       - 'web/**'
       - 'api/**'
+      - '!api/tests/**'
+      - 'api/tests/e2e_fixture_server.py'
+      - 'api/tests/contract/cassettes/**'
       - 'catalog/**'
       - 'data/**'
       - 'scripts/**'
