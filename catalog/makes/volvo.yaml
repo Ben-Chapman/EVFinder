@@ -1,0 +1,56 @@
+# Make catalog entry. Validated by catalog.schema.json.
+slug: volvo
+name: "Volvo"
+brandColor: "#003057"
+adapter: volvo
+availability:
+  enabled: true
+models:
+  - slug: "ex30"
+    displayName: "EX30"
+    bodyStyle: "SUV"
+    lifecycle: winding-down
+    commercial: false
+    supportedYears: [2025, 2026]
+    aliases: ["ex30", "volvo ex30", "ex30 cross country"]
+    showcase:
+      - {file: "2026-volvo-ex30-1", focus: "48% 52%"}
+    upstream:
+      modelKey: "ex30-bev"
+    capabilities: {hasDetail: true, hasWindowSticker: false, hasDealerVdp: true, needsGeo: true}
+  - slug: "ex40"
+    displayName: "EX40"
+    bodyStyle: "SUV"
+    lifecycle: winding-down
+    commercial: false
+    supportedYears: [2025, 2026]
+    aliases: ["ex40", "volvo ex40", "xc40 recharge"]
+    showcase:
+      - {file: "2026-volvo-ex40-1", focus: "37% 58%"}
+    upstream:
+      modelKey: "ex40-bev"
+    capabilities: {hasDetail: true, hasWindowSticker: false, hasDealerVdp: true, needsGeo: true}
+  - slug: "ex60"
+    displayName: "EX60"
+    bodyStyle: "SUV"
+    lifecycle: active
+    commercial: false
+    supportedYears: [2027]
+    aliases: ["ex60", "volvo ex60"]
+    showcase:
+      - {file: "2027-volvo-ex60-1", focus: "46% 65%"}
+    upstream:
+      modelKey: "ex60-bev"
+    capabilities: {hasDetail: true, hasWindowSticker: false, hasDealerVdp: true, needsGeo: true}
+  - slug: "ex90"
+    displayName: "EX90"
+    bodyStyle: "SUV"
+    lifecycle: active
+    commercial: false
+    supportedYears: [2025, 2026, 2027]
+    aliases: ["ex90", "volvo ex90"]
+    showcase:
+      - {file: "2026-volvo-ex90-1", focus: "52% 58%"}
+    upstream:
+      modelKey: "ex90-bev"
+    capabilities: {hasDetail: true, hasWindowSticker: false, hasDealerVdp: true, needsGeo: true}

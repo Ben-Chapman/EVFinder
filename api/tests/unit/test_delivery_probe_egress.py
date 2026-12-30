@@ -84,18 +84,18 @@ async def test_probe_egress_all_pass_recommends_httpx2_default() -> None:
         sleep_fn=fake_sleep,
     )
 
-    # 3 UA profiles * 2 rounds * 2 endpoints = 12 Ford requests + 16 makes = 28 total.
-    assert len(transport.requests) == 28
-    assert len(sleeps) == 28
+    # 3 UA profiles * 2 rounds * 2 endpoints = 12 Ford requests + 17 makes = 29 total.
+    assert len(transport.requests) == 29
+    assert len(sleeps) == 29
     assert report["gate1_ford_ua"]["recommendation"] == "use_httpx2_default_ua"
     assert report["summary"]["fordGatePassed"] is True
-    assert report["summary"]["legacyMakesTotal"] == 16
-    assert report["summary"]["legacyMakesPassed"] == 16
+    assert report["summary"]["legacyMakesTotal"] == 17
+    assert report["summary"]["legacyMakesPassed"] == 17
     assert report["summary"]["legacyMakesFailed"] == []
 
     # Verify real Gate 2 upstream probe contracts across makes.
     by_make = dict(probe_egress.build_legacy_make_probes())
-    assert len(by_make) == 16
+    assert len(by_make) == 17
 
     # Hyundai probe comes directly from HyundaiAdapter.build_requests (no duplicated payload).
     cfg = Settings(env="test", edge_auth_enabled=False)
@@ -198,6 +198,14 @@ async def test_probe_egress_all_pass_recommends_httpx2_default() -> None:
     assert subaru_req.url == "https://www.subaru.com/services/dealers/distances/by/zipcode"
     assert subaru_req.headers == {"Accept": "application/json"}
 
+    # Volvo queries GraphQL stockCars with ZIP-resolved coordinates and modelKey.
+    volvo_req = by_make["volvo"]
+    assert volvo_req.method == "POST"
+    assert volvo_req.url == "https://www.volvocars.com/api/graphql"
+    assert not {"referer", "origin"} & {h.lower() for h in volvo_req.headers}
+    assert volvo_req.json_body is not None
+    assert volvo_req.json_body["operationName"] == "VolvoStockCarsSearch"
+
 
 async def test_probe_egress_fallback_ua_recommendation_and_legacy_failure() -> None:
     def handler(req: UpstreamRequest) -> UpstreamResponse:
@@ -257,6 +265,9 @@ def test_gate2_probes_send_gm_through_the_relay_from_env(monkeypatch: pytest.Mon
             assert req.url == "https://gm-relay.example.workers.dev/nissan/graphql"
             assert req.headers["X-EVF-Relay-Key"] == "relay-k3y"
             assert req.forward_user_agent is True
+        elif make == "volvo":
+            assert req.url == "https://gm-relay.example.workers.dev/volvo/graphql"
+            assert req.headers["X-EVF-Relay-Key"] == "relay-k3y"
         else:
             assert req == direct[make]
 

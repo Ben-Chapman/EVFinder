@@ -336,33 +336,224 @@ test.describe('Make-agnostic UI contracts', () => {
 		expect(inventoryRequests).toEqual([]);
 	});
 
-	test('desktop multi-vehicle landing keeps vertical filmstrip slices and desktop captions', async ({
+	test('multi-vehicle landing mosaic fills desktop and tablet in both orientations with nothing buried or scrolling', async ({
 		page
 	}) => {
 		const vp = page.viewportSize();
 		test.skip((vp?.width ?? 0) < 768 || (vp?.height ?? 0) <= 500, 'Desktop/tablet tall viewport');
 		await installOfflineRoutes(page);
+		const models = [
+			'subaru/trailseeker',
+			'audi/a6-sportback-etron',
+			'audi/s6-sportback-etron',
+			'audi/etron-gt',
+			'audi/rs-etron-gt'
+		];
 
-		await page.goto(
-			'/search?models=subaru/trailseeker,audi/a6-sportback-etron,audi/s6-sportback-etron,audi/etron-gt'
-		);
+		for (const size of [
+			{ width: 1280, height: 800, orientation: 'landscape' },
+			{ width: 1440, height: 900, orientation: 'landscape' },
+			{ width: 1920, height: 1080, orientation: 'landscape' },
+			{ width: 1180, height: 820, orientation: 'landscape' },
+			{ width: 820, height: 1180, orientation: 'portrait' },
+			{ width: 768, height: 1024, orientation: 'portrait' }
+		] as const) {
+			await page.setViewportSize({ width: size.width, height: size.height });
+
+			for (const count of [2, 3, 4, 5] as const) {
+				const at = `${count} EVs @${size.width}x${size.height}`;
+				await page.goto(`/search?models=${models.slice(0, count).join(',')}`);
+				const stage = page.locator('section.stage');
+				const slices = stage.locator('figure.slice');
+				await expect(slices).toHaveCount(count);
+				await expect(stage).toHaveAttribute('data-mosaic-orientation', size.orientation);
+				await expect(stage.locator('.multi-titles')).toHaveCount(0);
+				await expect(stage.locator('.tile-caption')).toHaveCount(count);
+
+				const m = await page.evaluate(() => {
+					const media = document.querySelector('section.stage .media')!.getBoundingClientRect();
+					const form = document.querySelector('form.console')!.getBoundingClientRect();
+					const footer = document.querySelector('footer')!;
+					const footerRect = footer.getBoundingClientRect();
+					const tiles = [...document.querySelectorAll('section.stage figure.slice')].map((el) => {
+						const r = el.getBoundingClientRect();
+						const name = el.querySelector('.tile-name')!.getBoundingClientRect();
+						return { x: r.x, y: r.y, w: r.width, h: r.height, nameBottom: name.bottom };
+					});
+					const root = document.documentElement;
+					return {
+						media: { top: media.top, bottom: media.bottom, width: media.width },
+						formTop: form.top,
+						footerTop: footerRect.top,
+						footerBottom: footerRect.bottom,
+						footerPosition: getComputedStyle(footer).position,
+						scrollHeight: root.scrollHeight,
+						scrollWidth: root.scrollWidth,
+						innerHeight: window.innerHeight,
+						innerWidth: window.innerWidth,
+						tiles
+					};
+				});
+
+				// Desktop & tablet landscape (>= 1024px) keep the mosaic full-bleed all the way to the
+				// bottom of the viewport behind the floating SearchConsole and overlay SiteFooter; tablet
+				// portrait (< 1024px, taller multi-row console) stacks the mosaic above a grounded footer.
+				expect(m.scrollHeight, at).toBeLessThanOrEqual(m.innerHeight + 1);
+				expect(m.scrollWidth, at).toBeLessThanOrEqual(m.innerWidth);
+				expect(m.footerBottom, at).toBeLessThanOrEqual(m.innerHeight + 1);
+				expect(m.footerTop, at).toBeGreaterThan(m.formTop);
+				expect(m.media.top, at).toBeLessThanOrEqual(1);
+				if (size.width >= 1024) {
+					expect(m.footerPosition, at).toBe('absolute');
+					expect(m.media.bottom, at).toBeGreaterThanOrEqual(m.innerHeight - 1);
+				} else {
+					expect(m.footerPosition, at).toBe('static');
+					expect(m.formTop, at).toBeGreaterThan(m.media.bottom - 30);
+					expect(m.formTop, at).toBeLessThan(m.media.bottom - 18);
+				}
+				// Every tile's model label clears the floating SearchConsole.
+				for (const t of m.tiles) {
+					expect(t.nameBottom, at).toBeLessThanOrEqual(m.formTop + 2);
+				}
+
+				const t = m.tiles;
+				if (size.orientation === 'landscape') {
+					if (count === 2) {
+						expect(Math.abs(t[0].y - t[1].y), at).toBeLessThanOrEqual(2);
+						expect(t[1].x, at).toBeGreaterThan(t[0].x + 200);
+					} else if (count === 3) {
+						expect(t[0].h, at).toBeGreaterThan(t[1].h * 1.6);
+						expect(Math.abs(t[1].x - t[2].x), at).toBeLessThanOrEqual(2);
+						expect(t[2].y, at).toBeGreaterThan(t[1].y + 80);
+					} else if (count === 4) {
+						expect(t[0].w, at).toBeGreaterThan(t[1].w * 2.2);
+						expect(t[0].h, at).toBeGreaterThan(t[1].h * 2.4);
+						expect(t[1].y, at).toBeLessThan(t[2].y);
+						expect(t[2].y, at).toBeLessThan(t[3].y);
+					} else {
+						expect(t[0].h, at).toBeGreaterThan(t[1].h * 1.6);
+						expect(Math.abs(t[1].y - t[2].y), at).toBeLessThanOrEqual(2);
+						expect(Math.abs(t[3].y - t[4].y), at).toBeLessThanOrEqual(2);
+						expect(t[3].y, at).toBeGreaterThan(t[1].y + 80);
+					}
+				} else if (count === 2) {
+					expect(t[0].w, at).toBeGreaterThan(size.width - 4);
+					expect(t[1].y, at).toBeGreaterThan(t[0].y + 200);
+				} else if (count === 3) {
+					expect(t[0].w, at).toBeGreaterThan(size.width - 4);
+					expect(Math.abs(t[1].y - t[2].y), at).toBeLessThanOrEqual(2);
+					expect(t[2].x, at).toBeGreaterThan(t[1].x + 200);
+				} else if (count === 4) {
+					expect(t[0].w, at).toBeGreaterThan(size.width - 4);
+					expect(Math.abs(t[1].y - t[2].y), at).toBeLessThanOrEqual(2);
+					expect(Math.abs(t[2].y - t[3].y), at).toBeLessThanOrEqual(2);
+					expect(t[1].y, at).toBeGreaterThan(t[0].y + 200);
+				} else {
+					expect(t[0].w, at).toBeGreaterThan(t[1].w * 1.8);
+					expect(Math.abs(t[1].x - t[2].x), at).toBeLessThanOrEqual(2);
+					expect(Math.abs(t[3].y - t[4].y), at).toBeLessThanOrEqual(2);
+					expect(t[3].y, at).toBeGreaterThan(t[0].y + 200);
+				}
+			}
+		}
+	});
+
+	test('a single-vehicle landing keeps the full-bleed hero behind an overlay footer on desktop', async ({
+		page
+	}) => {
+		const vp = page.viewportSize();
+		test.skip((vp?.width ?? 0) < 768 || (vp?.height ?? 0) <= 500, 'Desktop/tablet tall viewport');
+		await installOfflineRoutes(page);
+		await page.goto('/search?models=subaru/trailseeker');
+
+		const stage = page.locator('section.stage');
+		await expect(stage.locator('figure.slice')).toHaveCount(1);
+		await expect(stage).not.toHaveAttribute('data-multi', '');
+		const g = await page.evaluate(() => {
+			const media = document.querySelector('section.stage .media')!.getBoundingClientRect();
+			return {
+				mediaTop: media.top,
+				mediaBottom: media.bottom,
+				innerHeight: window.innerHeight,
+				footerPosition: getComputedStyle(document.querySelector('footer')!).position
+			};
+		});
+		expect(g.footerPosition).toBe('absolute');
+		expect(g.mediaTop).toBeLessThanOrEqual(1);
+		expect(g.mediaBottom).toBeGreaterThanOrEqual(g.innerHeight - 1);
+	});
+
+	test('desktop multi-vehicle mosaic morphs through 1 → 5 → 1 vehicles and settles with clean styles', async ({
+		page
+	}) => {
+		const vp = page.viewportSize();
+		test.skip((vp?.width ?? 0) < 768 || (vp?.height ?? 0) <= 500, 'Desktop/tablet tall viewport');
+		await installOfflineRoutes(page);
+		await page.emulateMedia({ reducedMotion: 'no-preference' });
+		await page.setViewportSize({ width: 1440, height: 900 });
+		await page.goto('/search?models=subaru/trailseeker');
 
 		const slices = page.locator('section.stage figure.slice');
-		await expect(slices).toHaveCount(4);
-		await expect(page.locator('section.stage .multi-titles')).toBeVisible();
-		await expect(page.locator('section.stage .mobile-kicker')).toHaveCount(0);
-		await expect(page.locator('section.stage .tile-caption').first()).toBeHidden();
+		await expect(slices).toHaveCount(1);
+		const animCount = () =>
+			page.evaluate(() =>
+				[...document.querySelectorAll('section.stage figure.slice')].reduce(
+					(sum, el) => sum + el.getAnimations().length,
+					0
+				)
+			);
+		const settle = () => expect.poll(animCount).toBe(0);
 
-		const boxes = await slices.evaluateAll((els) =>
-			els.map((el) => {
-				const r = el.getBoundingClientRect();
-				return { x: r.x, y: r.y, h: r.height };
-			})
-		);
-		for (let i = 1; i < boxes.length; i++) {
-			expect(Math.abs(boxes[i].y - boxes[0].y)).toBeLessThanOrEqual(2);
-			expect(Math.abs(boxes[i].h - boxes[0].h)).toBeLessThanOrEqual(2);
-			expect(boxes[i].x).toBeGreaterThan(boxes[i - 1].x);
+		await page.locator('[data-model-picker]').click();
+		const picker = page.locator('[data-popover-content]');
+		await expect(picker).toBeVisible();
+
+		await picker.getByPlaceholder(/Search \d+ EVs by make or model/).fill('Audi');
+
+		// 1 → 5: each pick morphs the surviving tiles and fades the new one in while the header
+		// scrim stays strictly above the isolated .slices stacking context throughout the morph.
+		for (let count = 2; count <= 5; count++) {
+			await picker.locator('button[aria-pressed="false"]').first().click();
+			await expect(slices).toHaveCount(count);
+			await expect(page.locator('section.stage')).toHaveAttribute('data-slices', String(count));
+			if (count === 2) {
+				expect(await animCount()).toBeGreaterThan(0);
+				const stacking = await page.evaluate(() => {
+					const slicesEl = document.querySelector('section.stage .slices')!;
+					const scrimEl = document.querySelector('section.stage .scrim')!;
+					return {
+						slicesIsolation: getComputedStyle(slicesEl).isolation,
+						slicesZ: Number(getComputedStyle(slicesEl).zIndex),
+						scrimZ: Number(getComputedStyle(scrimEl).zIndex)
+					};
+				});
+				expect(stacking.slicesIsolation).toBe('isolate');
+				expect(stacking.scrimZ).toBeGreaterThan(stacking.slicesZ);
+			}
+			await settle();
 		}
+
+		// 5 → 1: exiting tiles are pinned and fade out; the survivor grows back to the full-bleed hero.
+		for (let count = 4; count >= 1; count--) {
+			await picker
+				.getByRole('button', { name: /^Remove / })
+				.first()
+				.click();
+			await settle();
+			await expect(slices).toHaveCount(count);
+			await expect(page.locator('section.stage')).toHaveAttribute('data-slices', String(count));
+		}
+		await expect(slices).toHaveCount(1);
+		const settled = await page.evaluate(() =>
+			[...document.querySelectorAll('section.stage figure.slice')].map((el) => ({
+				exiting: (el as HTMLElement).dataset.exiting ?? '',
+				inlineCss: el.getAttribute('style') ?? ''
+			}))
+		);
+		for (const tile of settled) {
+			expect(tile.exiting).toBe('');
+			expect(tile.inlineCss).toBe('');
+		}
+		await expect(page.locator('section.stage')).not.toHaveAttribute('data-multi', '');
 	});
 });

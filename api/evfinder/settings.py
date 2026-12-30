@@ -164,7 +164,7 @@ class Settings(BaseSettings):
     vw_bff_api_key: SecretStr | None = None
     vw_config_ttl_seconds: int = Field(default=6 * 60 * 60, ge=60)
 
-    # GM, Honda and Nissan reject Google Cloud egress, so their calls go through our
+    # GM, Honda, Nissan and Volvo reject Google Cloud egress, so their calls go through our
     # Cloudflare Worker (relay/upstream-relay) when both are set. Unset means direct calls.
     relay_url: str | None = None
     relay_key: SecretStr | None = None

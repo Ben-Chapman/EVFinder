@@ -13,7 +13,7 @@
 // You should have received a copy of the GNU General Public License
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-// Upstream relay: GM, Honda and Nissan reject requests from Google Cloud egress, so
+// Upstream relay: GM, Honda, Nissan and Volvo reject requests from Google Cloud egress, so
 // the API sends those calls here and this Worker forwards them unchanged from Cloudflare's
 // network. It forwards only the fixed endpoints below, only for callers holding the relay key,
 // and adds no identity of its own: the User-Agent is whatever the API sent.
@@ -23,6 +23,12 @@ import { MAX_BODY_BYTES, MAX_QUERY_VALUE_LENGTH, RELAY_KEY_HEADER } from './limi
 // The adapters' own headers; everything else the caller sends is dropped.
 const BASE_HEADERS = ['accept', 'content-type', 'user-agent'];
 const GM_HEADERS = [...BASE_HEADERS, 'oemid', 'programid', 'tenantid', 'dealerid', 'client'];
+const VOLVO_HEADERS = [
+	...BASE_HEADERS,
+	'apollographql-client-name',
+	'federated-graph-client-name',
+	'federated-graph-client-key'
+];
 
 // Relay path -> route. Targets are built from constants only, so a caller can never choose the
 // host or path. `query` lists the parameter names a route forwards; routes without one take none.
@@ -60,6 +66,10 @@ const ROUTES = new Map([
 	[
 		'/nissan/graphql',
 		{ target: 'https://graphql.nissanusa.com/graphql', method: 'POST', headers: BASE_HEADERS }
+	],
+	[
+		'/volvo/graphql',
+		{ target: 'https://www.volvocars.com/api/graphql', method: 'POST', headers: VOLVO_HEADERS }
 	]
 ]);
 const QUERY_VALUE = new RegExp(`^[A-Za-z0-9_-]{0,${MAX_QUERY_VALUE_LENGTH}}$`);

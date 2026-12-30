@@ -2,7 +2,7 @@
 	import { untrack } from 'svelte';
 	import { goto } from '$app/navigation';
 	import { catalog } from '#lib/state/catalog.svelte.ts';
-	import { phoneLandscape, readStoredView } from '#lib/state/ui.svelte.ts';
+	import { phoneLandscape, readStoredView, wide } from '#lib/state/ui.svelte.ts';
 	import { DEFAULT_RADIUS, resultsHref, type SearchQuery } from '#lib/url/codec.ts';
 	import Logo from '../ui/Logo.svelte';
 	import SiteFooter from '../ui/SiteFooter.svelte';
@@ -29,6 +29,7 @@
 	let models = $state([...startModels]);
 	let zip = $state(initial?.zip ?? '');
 	let radius = $state(initial?.radius ?? DEFAULT_RADIUS);
+	let consoleHeight = $state(0);
 </script>
 
 <div
@@ -45,8 +46,9 @@
 	</header>
 
 	<main id="main" class="flex flex-1 flex-col">
-		<HeroShowcase {models}>
+		<HeroShowcase {models} consoleClear={wide.current ? consoleHeight : 0}>
 			<div
+				bind:clientHeight={consoleHeight}
 				class="landing-console relative z-[2] mx-auto -mt-6 w-full max-w-[1240px] px-3 pb-2 md:mt-0 md:px-6 md:pb-[54px] lg:px-3"
 			>
 				<SearchConsole
@@ -59,19 +61,31 @@
 		</HeroShowcase>
 	</main>
 
-	<SiteFooter overlay />
+	<SiteFooter overlay={models.length <= 1 || wide.current} />
 </div>
 
 <style>
-	/* Phone landscape (667x375, 844x390, 932x430): overlap the hero stage bottom cleanly above the
-	   non-overlay footer instead of reserving space for a desktop overlay footer. Mirror via
-	   data-phone-landscape so static Percy Cloud captures preserve the landscape branch. */
+	/* Phone landscape (667x375, 844x390, 932x430) and multi-vehicle tablet portrait (< 1024px):
+	   overlap the hero stage bottom cleanly above the grounded footer instead of reserving space
+	   for a desktop overlay footer. Mirror via data-phone-landscape so static Percy Cloud captures
+	   preserve the landscape branch. */
 	.landing-shell[data-phone-landscape] .landing-header {
 		height: 3.5rem;
 	}
 	.landing-shell[data-phone-landscape] .landing-console {
 		margin-top: -1.5rem;
 		padding-bottom: 0.5rem;
+	}
+	@media (max-width: 1023px) {
+		.landing-shell:has(:global(.stage[data-multi])) .landing-console {
+			margin-top: -1.5rem;
+			padding-bottom: 0.5rem;
+		}
+	}
+	@media (min-width: 768px) and (max-width: 1023px) {
+		.landing-shell:not([data-phone-landscape]):has(:global(.stage[data-multi])) .landing-console {
+			padding-bottom: 0.75rem;
+		}
 	}
 	@media (orientation: landscape) and (max-height: 500px) {
 		.landing-header {

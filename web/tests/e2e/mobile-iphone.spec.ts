@@ -171,7 +171,7 @@ test.describe('WebKit iPhone mobile fit, overflow & focus-zoom suite', () => {
 				const slices = page.locator('section.stage figure.slice');
 				await expect(slices).toHaveCount(count);
 				await expect(page.locator('section.stage .mobile-kicker')).toHaveCount(0);
-				await expect(page.locator('section.stage .multi-titles')).toBeHidden();
+				await expect(page.locator('section.stage .multi-titles')).toHaveCount(0);
 				await expect(page.locator('section.stage .tile-caption')).toHaveCount(count);
 				await assertZeroHorizontalOverflow(page, `portrait-mosaic-${count}@${width}x${height}`);
 

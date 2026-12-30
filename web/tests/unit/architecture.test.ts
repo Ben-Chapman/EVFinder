@@ -52,7 +52,7 @@ describe('web architecture boundaries', () => {
 	it('holds no hardcoded make names or make slugs inside UI components', () => {
 		const uiFiles = allSrcFiles.filter((f) => f.includes('/components/') || f.includes('/routes/'));
 		const makePattern =
-			/\b(hyundai|kia|ford|bmw|chevrolet|audi|cadillac|genesis|gmc|honda|mini|nissan|rivian|subaru|volkswagen)\b/i;
+			/\b(hyundai|kia|ford|bmw|chevrolet|audi|cadillac|genesis|gmc|honda|mini|nissan|rivian|subaru|volkswagen|volvo)\b/i;
 
 		for (const file of uiFiles) {
 			// Strip comments before checking executable/template text

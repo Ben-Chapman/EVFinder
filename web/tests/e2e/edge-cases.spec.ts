@@ -21,7 +21,7 @@ import { installOfflineRoutes, openFirstVehicle, resultRows } from './helpers.ts
 /**
  * High-value edge cases the make-specific journeys and the visual baselines do not cover:
  * the random landing draw, invalid and missing ZIPs, unknown/retired/over-limit/malformed URLs, the
- * 5-model picker cap with the hero filmstrip, theme persistence, multi-make cross-shopping, and the
+ * 5-model picker cap with the hero mosaic, theme persistence, multi-make cross-shopping, and the
  * desktop Escape affordances. 100% offline through {@link installOfflineRoutes}.
  */
 
@@ -251,7 +251,7 @@ test.describe('edge cases', () => {
 		expect(probe.consoleErrors).toEqual([]);
 	});
 
-	test('model picker caps at five EVs and the hero filmstrip follows the selection', async ({
+	test('model picker caps at five EVs and the hero mosaic follows the selection', async ({
 		page
 	}) => {
 		await installOfflineRoutes(page);
@@ -284,7 +284,7 @@ test.describe('edge cases', () => {
 
 		await picker.getByRole('button', { name: /^Done/ }).click();
 		await expect(picker).toBeHidden();
-		// The hero filmstrip renders one slice per selected model.
+		// The hero mosaic renders one tile per selected model.
 		await expect(page.locator('section.stage [aria-label="Selected vehicles"] figure')).toHaveCount(
 			5
 		);

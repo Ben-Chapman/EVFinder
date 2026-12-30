@@ -41,6 +41,7 @@ from evfinder.adapters.nissan import NissanAdapter
 from evfinder.adapters.rivian import RivianAdapter
 from evfinder.adapters.subaru import SubaruAdapter
 from evfinder.adapters.volkswagen import VolkswagenAdapter
+from evfinder.adapters.volvo import VolvoAdapter
 from evfinder.catalog.models import Catalog
 from evfinder.clock import Clock
 from evfinder.settings import Settings, SettingsError
@@ -65,6 +66,7 @@ REGISTERED_ADAPTERS: tuple[AdapterFactory, ...] = (
     RivianAdapter,
     SubaruAdapter,
     VolkswagenAdapter,
+    VolvoAdapter,
 )
 
 

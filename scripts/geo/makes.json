@@ -160,6 +160,15 @@
       "websitePatterns": ["volkswagen", "vw"],
       "excludeNamePatterns": [],
       "stopTokens": ["volkswagen", "vw"]
+    },
+    {
+      "slug": "volvo",
+      "include": false,
+      "brandPatterns": ["\\bvolvo\\b"],
+      "namePatterns": ["\\bvolvo\\b"],
+      "websitePatterns": ["volvo"],
+      "excludeNamePatterns": ["\\bvolvo\\s+trucks?\\b", "\\bvolvo\\s+penta\\b"],
+      "stopTokens": ["volvo"]
     }
   ]
 }
