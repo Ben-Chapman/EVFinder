@@ -109,15 +109,48 @@ def test_release_please_workflow_manifest_mode_permissions_and_concurrency() -> 
     assert wf["concurrency"]["cancel-in-progress"] is False
 
     steps = wf["jobs"]["release-please"]["steps"]
+    app_token_steps = [
+        s for s in steps if str(s.get("uses", "")).startswith("actions/create-github-app-token@")
+    ]
+    assert len(app_token_steps) == 1
+    app_token_step = app_token_steps[0]
+    assert app_token_step["id"] == "app-token"
+    assert app_token_step["if"] == "steps.app-auth.outputs.enabled == 'true'"
+    assert app_token_step["with"] == {
+        "client-id": "${{ secrets.RELEASE_PLEASE_APP_CLIENT_ID }}",
+        "private-key": "${{ secrets.RELEASE_PLEASE_APP_PRIVATE_KEY }}",
+    }
+
     rp_steps = [
         s for s in steps if str(s.get("uses", "")).startswith("googleapis/release-please-action@")
     ]
     assert len(rp_steps) == 1
     rp_step = rp_steps[0]
     with_args = rp_step["with"]
-    assert with_args["token"] == "${{ secrets.GITHUB_TOKEN }}"
+    assert with_args["token"] == "${{ steps.app-token.outputs.token || secrets.GITHUB_TOKEN }}"
     assert with_args["target-branch"] == "main"
     assert with_args["config-file"] == "release-please-config.json"
     assert with_args["manifest-file"] == ".release-please-manifest.json"
     # Manifest mode must read release-type from release-please-config.json.
     assert "release-type" not in with_args
+
+
+def test_ci_workflow_runs_fast_validation_on_release_please_prs() -> None:
+    wf: dict[Any, Any] = yaml.safe_load(
+        (_REPO_ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
+    )
+    jobs = wf["jobs"]
+
+    for fast_job in ("api", "web", "format"):
+        job_if = str(jobs[fast_job]["if"])
+        assert "release-please--" not in job_if, f"{fast_job} must run on release-please PRs"
+        assert "chore(main): release " in job_if
+
+    for skipped_job in ("e2e", "relay"):
+        job_if = str(jobs[skipped_job]["if"])
+        assert "release-please--" in job_if, f"{skipped_job} should skip release-please PRs"
+        assert "chore(main): release " in job_if
+
+    ci_ok_step = jobs["ci-ok"]["steps"][0]
+    assert "IS_RELEASE_PLEASE_PR" in ci_ok_step["env"]
+    assert "IS_RELEASE_PLEASE_PUSH" in ci_ok_step["env"]
