@@ -1,5 +1,18 @@
 # Changelog
 
+## [2.8.0](https://github.com/Ben-Chapman/EVFinder/compare/v2.7.0...v2.8.0) (2026-12-30)
+
+
+### Features
+
+* **lucid:** add Lucid Air and Gravity inventory with upcoming Cosmos and Earth model pages ([9b7766c](https://github.com/Ben-Chapman/EVFinder/commit/9b7766c613ec2f1ea8897a9e0b4fe859ed56a922))
+* **web:** pin nearby direct-sales delivery centers on the map while keeping regional direct-delivery inventory accessible ([9b7766c](https://github.com/Ben-Chapman/EVFinder/commit/9b7766c613ec2f1ea8897a9e0b4fe859ed56a922))
+
+
+### Bug Fixes
+
+* **web:** format dealer and delivery-center phone numbers in Dealers view and Window Sticker ([9b7766c](https://github.com/Ben-Chapman/EVFinder/commit/9b7766c613ec2f1ea8897a9e0b4fe859ed56a922))
+
 ## [2.7.0](https://github.com/Ben-Chapman/EVFinder/compare/v2.6.0...v2.7.0) (2026-12-30)
 
 
